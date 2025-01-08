@@ -335,7 +335,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                         tabindex="-1">ARR</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
-                                    <a role="tab" aria-selected="false" href="#pts" data-bs-toggle="tab"
+                                    <a role="tab" aria-selected="false" href="#pts" data-bs-toggle="tab" id="ptsTab"
                                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                                         tabindex="-1">PTS</a>
                                 </li>
@@ -433,7 +433,10 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     {{-- End Begin --}}
 
                     {{-- PTS Start --}}
-                    @include('pages.apps.flight-comms.partials.pts_bottom')
+                    <div class="tab-pane fade bg-color-white editable_div" id="pts" role="tabpanel">
+                        <div id="ptsForm"></div>
+                    </div>
+{{--                    @include('pages.apps.flight-comms.partials.pts_bottom')--}}
                     {{-- PTS End --}}
 
                     {{-- DSR Begin --}}
@@ -444,7 +447,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     <div class="tab-pane fade bg-color-white editable_div" id="fhr" role="tabpanel">
                         <div id="fhrForm"></div>
                     </div>
-                    {{-- 
+                    {{--
                     @include('pages.apps.flight-comms.partials.fhr_bottom')
                     --}}
                     {{-- FHR End --}}
@@ -2681,7 +2684,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         });
     }
 
-    
+
 
     function get_chat(flight_id = "") {
         if (flight_id == "") {
@@ -3305,7 +3308,8 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             return `${formattedHours}:${formattedMinutes}`;
             return now.toUTCString();
         }
-        $('.getTimeButton').click(function() {
+
+        $(document).on('click','.getTimeButton',function(){
             const utcTime = getCurrentUTCTime();
             let parentDiv = $(this).parent();
             parentDiv.find('.utcTimeInput').val(utcTime).change();
@@ -3330,6 +3334,35 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 },
                 success: function(response) {
                     jQuery('#fhrForm').html(response);
+                },
+                error: function() {
+                    console.log("error in getting attach");
+                },
+            });
+        });
+
+        $(document).on('click','#ptsTab',function(){
+            var flight_id = getQueryParam('flight_id');
+
+            $.ajax({
+                type: 'GET',
+                url: 'flight-comm/get_pts_form',
+                data: {
+                    flight_id: flight_id
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    jQuery('#ptsForm').html(response);
+                    $(".kt_datepicker_8").flatpickr({
+                        enableTime: true,
+                        noCalendar: true,
+                        dateFormat: "H:i",
+                        time_24hr: true,
+                    });
+
+
                 },
                 error: function() {
                     console.log("error in getting attach");

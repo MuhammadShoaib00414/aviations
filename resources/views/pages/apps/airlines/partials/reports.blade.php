@@ -613,8 +613,6 @@
         $(document).ready(function () {
 
 
-
-
             function loadTableData(filters = {}) {
                 const tableID = '#kt_airline_reports_yearly';
                 const sectionID = '#yearly';
@@ -715,10 +713,9 @@
                     table.columns.adjust().fixedColumns().relayout();
                 });
             }
-            loadTableData();
-
-
-
+            $(document).on('click','#report_tab',function(){
+                loadTableData();
+            });
 
             $('#generateButton').on('click', function () {
                 let data;
@@ -1300,49 +1297,105 @@
                 }
 
 
+
                 if (period === 'daily' && dateFrom && dateTo) {
-                    const fromDate = new Date(dateFrom);
-                    const toDate = new Date(dateTo);
-                    const totalDays = Math.ceil(Math.abs(toDate - fromDate) / (1000 * 60 * 60 * 24));
+                    console.log('Step 1: Iterating over selected months');
+                    if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
+                        console.log('Step 2: Iterating over selected months', selectedMonths);
+                        console.log('Step 2: Iterating over selected years', selectedYears);
+                        let columnTitles = []; // Initialize columns
+                        selectedYears.forEach(function (year) {
+                            console.log('Step 4: Iterating over selected years', year);
+                            selectedMonths.forEach(function (month) {
+                                console.log('Step 5: Iterating over selected months', month);
+                                // Validate the month parameter
+                                if (month < 1 || month > 12) {
+                                    console.error('Invalid month:', month);
+                                    return;
+                                }
+                                // Correct the days in the current month
+                                let daysInMonth = new Date(year, month, 0).getDate();
+                                console.log(`Step 6: Number of days in month ${month}, year ${year}:`, daysInMonth);
+                                for (let day = 1; day <= daysInMonth; day++) {
+                                    console.log('Step 7: Iterating over days', day);
+                                    // Correct initialization of the date
+                                    let date = new Date(year, month - 1, day);
+                                    let utcDate = new Date(Date.UTC(year, month - 1, day));
 
-                    console.log('Total days:', totalDays);
+                                    let formattedDate = utcDate.toISOString().split('T')[0].replace(/-/g, '_');
+                                    let columnTitle = utcDate.toLocaleDateString('en-US', {
+                                        day: '2-digit',
+                                        month: 'short',
+                                        year: 'numeric',
+                                    });
 
-                    // Initialize an array to hold the column configurations
-                    let columnTitles = [];
-
-                    // Loop through each day in the specified date range
-                    for (let date = new Date(fromDate); date <= toDate; date.setDate(date.getDate() + 1)) {
-                        const utcDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-                        const formattedDate = utcDate.toISOString().split('T')[0].replace(/-/g, '_'); // Format as Y_m_d
-                        const columnTitle = utcDate.toLocaleDateString('en-US', {
-                            day: '2-digit',
-                            month: 'short',
-                            year: 'numeric',
-                        });
-
-                        // Avoid duplicates in column titles
-                        if (!columnTitles.some(column => column.data === formattedDate)) {
-                            columnTitles.push({
-                                data: formattedDate,
-                                title: columnTitle,
-                                visible: true,
-                                class: 'text-center',
-                                searchable: false,
-                                orderable: false
+                                    // Ensure no duplicates
+                                    if (!columnTitles.includes(formattedDate)) {
+                                        columnTitles.push(formattedDate); // Add to avoid duplicates
+                                        columns.push({
+                                            data: formattedDate,
+                                            title: columnTitle,
+                                            visible: true,
+                                            class: 'text-center',
+                                            searchable: false,
+                                            orderable: false
+                                        });
+                                        console.log('Added column:', { data: formattedDate, title: columnTitle });
+                                    } else {
+                                        console.warn('Duplicate column skipped:', { data: formattedDate, title: columnTitle });
+                                    }
+                                }
                             });
-                            console.log('Added column:', { data: formattedDate, title: columnTitle });
-                        } else {
-                            console.warn('Duplicate column skipped:', { data: formattedDate, title: columnTitle });
-                        }
+                        });
+                    } else {
+                        console.error('No selected months or years provided.');
                     }
-
-                    // Log final column configuration for debugging
-                    console.log('Final columns:', columnTitles);
-
-                    // Further code to apply the columns in your table configuration...
-                } else {
-                    console.error('Invalid period or date range.');
                 }
+
+
+                // if (period === 'daily' && dateFrom && dateTo) {
+                //     const fromDate = new Date(dateFrom);
+                //     const toDate = new Date(dateTo);
+                //     const totalDays = Math.ceil(Math.abs(toDate - fromDate) / (1000 * 60 * 60 * 24));
+
+                //     console.log('Total days:', totalDays);
+
+                //     // Initialize an array to hold the column configurations
+                //     let columnTitles = [];
+
+                //     // Loop through each day in the specified date range
+                //     for (let date = new Date(fromDate); date <= toDate; date.setDate(date.getDate() + 1)) {
+                //         const utcDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+                //         const formattedDate = utcDate.toISOString().split('T')[0].replace(/-/g, '_'); // Format as Y_m_d
+                //         const columnTitle = utcDate.toLocaleDateString('en-US', {
+                //             day: '2-digit',
+                //             month: 'short',
+                //             year: 'numeric',
+                //         });
+
+                //         // Avoid duplicates in column titles
+                //         if (!columnTitles.some(column => column.data === formattedDate)) {
+                //             columnTitles.push({
+                //                 data: formattedDate,
+                //                 title: columnTitle,
+                //                 visible: true,
+                //                 class: 'text-center',
+                //                 searchable: false,
+                //                 orderable: false
+                //             });
+                //             console.log('Added column:', { data: formattedDate, title: columnTitle });
+                //         } else {
+                //             console.warn('Duplicate column skipped:', { data: formattedDate, title: columnTitle });
+                //         }
+                //     }
+
+                //     // Log final column configuration for debugging
+                //     console.log('Final columns:', columnTitles);
+
+                //     // Further code to apply the columns in your table configuration...
+                // } else {
+                //     console.error('Invalid period or date range.');
+                // }
 
                 if (period === 'yearly') {
                     // if (group_by_airport) {

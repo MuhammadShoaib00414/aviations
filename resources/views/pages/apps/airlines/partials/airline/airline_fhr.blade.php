@@ -277,92 +277,103 @@
     </script>
     <script>
         $(document).ready(function () {
+            var fhrTable;
+            
+            function initializeFHRDataTable(){
+                if ($.fn.DataTable.isDataTable('#airlineFHRTable')) {
+                    $('#airlineFHRTable').DataTable().destroy();
+                }
+            
+                fhrTable = $('#airlineFHRTable').DataTable({
+                    processing: true,
+                            serverSide: true,
+                            searching: true,
+                            enableExport: true,
+                            paging: true,
+                            pageLength: 500,
+                            lengthMenu: [
+                                [10, 25, 50, 100, 500, -1],
+                                [10, 25, 50, 100, 500, "All"]
+                            ],
+                            dom: 'lfrtip',
+                            scrollX: true,
+                            fixedColumns: {
+                                leftColumns: 6,
+                            },
 
-
-            const fhrTable = $('#airlineFHRTable').DataTable({
-                processing: true,
-                        serverSide: true,
-                        searching: true,
-                        enableExport: true,
-                        paging: true,
-                        pageLength: 500,
-                        lengthMenu: [
-                            [10, 25, 50, 100, 500, -1],
-                            [10, 25, 50, 100, 500, "All"]
-                        ],
-                        dom: 'lfrtip',
-                        scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 2,
-                    },
-
-                ajax: {
-                    url: "{{ route('admin.airlineFHR.data', ['id' => $id, 'mode' => $mode]) }}",
-                    type: 'GET',
-                    data: function (d) {
-                        // Add filter values to the request
-                        d.airport_iata = $('#airport_field').val();
-                        d.fromDate = $('#fromDate').val();
-                        d.toDate = $('#toDate').val();
-                    },
-                },
-
-                columns: [
-                    { data: 'flight_datetime', name: 'flight_datetime'},
-                    { data: 'departure_airport_code', name: 'departure_airport_code' }, // Station
-                    { data: 'flight_info', name: 'flight_info' },               // DEP FLT No
-                    { data: 'arrival_airport_code', name: 'arrival_airport_code' }, // TO
-                    { data: 'std', name: 'std',
-                        render: function(data, type, row) {
-                            return new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-                        }
-                    },
-                    { data: 'fo', name: 'fo' },                                 // ARR FLT No
-                    {data: 'arrival_airport_code', name: 'arrival_airport_code'},
-                    { data: 'statime', name: 'statime' ,
-                        render: function(data, type, row) {
-                            return new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-                        }
-                    },
-                    { data: 'ACR', name: 'ACR' },                               // A/C Reg
-                    { data: 'aircraft_type', name: 'aircraft_type' },
-                    { data: 'atatime', name: 'atatime',
-                        render: function(data, type, row) {
-                            return data ? new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
-                        }
-                    },
-                    { data: 'atd', name: 'atd',
-                        render: function(data, type, row) {
-                            return data ? new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
-                        }
-                    },
-                    { data: 'delay_type',
-                        render: function(data, type, row) {
-                            if(data){
-                                return `${row.delay_type} ${row.delay_code}`;
-                            }
-                            return data || 'N/A';
-                        }, name: 'delay_type'
-                    },
-                    { data: 'delay_time', name: 'delay_time',
-                        render: function(data, type, row) {
-                            if (data && data.length === 4) {
-                                return `${data.substring(0, 2)}:${data.substring(2, 4)}`; // Format to 00:28
-                            }
-                            return data || 'N/A'; // Return original value or fallback
+                    ajax: {
+                        url: "{{ route('admin.airlineFHR.data', ['id' => $id, 'mode' => $mode]) }}",
+                        type: 'GET',
+                        data: function (d) {
+                            // Add filter values to the request
+                            d.airport_iata = $('#airport_field').val();
+                            d.fromDate = $('#fromDate').val();
+                            d.toDate = $('#toDate').val();
                         },
                     },
-                    {data: 'pax_y_actual', name: 'pax_y_actual'},
-                    {data: 'pax_inf_actual', name: 'pax_inf_actual'},
-                    {data: 'pax_mvt_total', name: 'pax_mvt_total'},           // PAX - OUT
-                    {data: 'pax_mvt_inf', name: 'pax_mvt_inf'},
-                    {data: 'fhr', name: 'fhr',
-                        render: function(data, type, row) {
-                            return `<a href="{{ url('/FHR-Report') }}?id=${row.id}">FHR</a>`;
-                        }
-                    },
-                ],
+
+                    columns: [
+                        { data: 'flight_datetime', name: 'flight_datetime'},
+                        { data: 'departure_airport_code', name: 'departure_airport_code' }, // Station
+                        { data: 'flight_info', name: 'flight_info' },               // DEP FLT No
+                        { data: 'arrival_airport_code', name: 'arrival_airport_code' }, // TO
+                        { data: 'std', name: 'std',
+                            render: function(data, type, row) {
+                                return new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+                            }
+                        },
+                        { data: 'fo', name: 'fo' },                                 // ARR FLT No
+                        {data: 'arrival_airport_code', name: 'arrival_airport_code'},
+                        { data: 'statime', name: 'statime' ,
+                            render: function(data, type, row) {
+                                return new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+                            }
+                        },
+                        { data: 'ACR', name: 'ACR' },                               // A/C Reg
+                        { data: 'aircraft_type', name: 'aircraft_type' },
+                        { data: 'atatime', name: 'atatime',
+                            render: function(data, type, row) {
+                                return data ? new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
+                            }
+                        },
+                        { data: 'atd', name: 'atd',
+                            render: function(data, type, row) {
+                                return data ? new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
+                            }
+                        },
+                        { data: 'delay_type',
+                            render: function(data, type, row) {
+                                if(data){
+                                    return `${row.delay_type} ${row.delay_code}`;
+                                }
+                                return data || ' ';
+                            }, name: 'delay_type'
+                        },
+                        { data: 'delay_time', name: 'delay_time',
+                            render: function(data, type, row) {
+                                if (data && data.length === 4) {
+                                    return `${data.substring(0, 2)}:${data.substring(2, 4)}`; // Format to 00:28
+                                }
+                                return data || ' '; // Return original value or fallback
+                            },
+                        },
+                        {data: 'pax_y_actual', name: 'pax_y_actual'},
+                        {data: 'pax_inf_actual', name: 'pax_inf_actual'},
+                        {data: 'pax_mvt_total', name: 'pax_mvt_total'},           // PAX - OUT
+                        {data: 'pax_mvt_inf', name: 'pax_mvt_inf'},
+                        {data: 'fhr', name: 'fhr',
+                            render: function(data, type, row) {
+                                return `<a href="{{ url('/FHR-Report') }}?id=${row.id}">FHR</a>`;
+                            }
+                        },
+                    ],
+                });
+            }
+
+            $(document).on('click','#clickFhr',function(){
+                initializeFHRDataTable();
             });
+
             $('#reset_fhr').on('click', function () {
                 $('#airport_field').val('');
                 $('#fromDate').val('');
