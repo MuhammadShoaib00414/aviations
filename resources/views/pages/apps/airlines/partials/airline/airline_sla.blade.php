@@ -878,9 +878,10 @@
 
         $(document).ready(function() {
             var defaultAirportId = "{{ $defaultAirportId }}";
-            initializeDataTable(defaultAirportId);
-            $('.airport-tab[data-airport-id="' + defaultAirportId + '"]').addClass('active').attr('aria-selected',
-                true);
+            $(document).on('click','#sla',function(){
+                initializeDataTable(defaultAirportId);
+            })
+            $('.airport-tab[data-airport-id="' + defaultAirportId + '"]').addClass('active').attr('aria-selected',true);
         });
 
         $(document).on('click', '.airport-tab', function() {
@@ -1172,10 +1173,7 @@
 
 
         $(document).ready(function() {
-            // initializeDataTable();
-            // var headerHeight = $('#kt_app_header').outerHeight(); // Adjust the selector if needed
-
-            // $('.dataTables_scrollHead').css('top', headerHeight + 'px');
+           
             function getCurrentUTCTime() {
                 const now = new Date();
                 const hours = now.getUTCHours();
@@ -1191,21 +1189,6 @@
                 parentDiv.find('.utcTimeInput').val(utcTime);
             });
 
-            // $(document).on('click', '.airport-tab', function () {
-            //     var selectedAirportId = $(this).data('airport-id');
-            //     initializeDataTable(selectedAirportId);
-            //     $('.airport-tab').attr('aria-selected', false); // Deselect all tabs
-            //     $(this).attr('aria-selected', true); // Select clicked tab
-            // });
-            //
-            // $('#sla').on('click', function (e) {
-            //     var selectedAirportId = $(this).data('airport-id');
-            //     initializeDataTable(selectedAirportId);
-            // });
-
-            // $('.all-airports-tab').on('click', function (e) {
-            //     initializeDataTable();
-            // });
             var fetchedId;
 
             $(document).on('click', '.editBtn-sla', function() {
