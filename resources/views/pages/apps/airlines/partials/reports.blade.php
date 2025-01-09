@@ -4,10 +4,11 @@
         justify-content: center
     }
 
-    #ms-list-1 button,
-    #ms-list-2 button,
-    #ms-list-4 button {
-        width: 94% !important;
+    #ms-list-1 button {
+        width: 88% !important;
+    }
+    #ms-list-1 {
+        justify-content: end
     }
 </style>
 
@@ -25,12 +26,11 @@
         <div class="row">
             <h4 class="text-muted">Filter Criteria</h4>
             <hr class="m-0">
-            <div class="col-md-4 mt-4">
-                <label class="mb-0 ps-6">Airline</label>
+            <div class="col mt-4">
+                <label class="mb-0 ps-8">Airline</label>
                 <div class="d-flex">
-                    <div class="w-10px"></div>
                     <div class="input-group justify-content-center">
-                        <select class="multiselect" name="airline[]" multiple style="width: 90%">
+                        <select class="multiselect" name="airline[]" multiple>
                             @foreach ($airlines as $airline)
                                 <option value="{{ $airline->id }}" {{ in_array($airline->id, (array) request('airline')) ? 'selected' : '' }}>
                                     <span class=" mb-0 ml-0 w-35px"> {{ $airline->iata }} | {{ $airline->icao }} |
@@ -41,8 +41,8 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 mt-4 ">
-                <label class="mb-0 ps-5 w-65px">Airport</label>
+            <div class="col mt-4 ">
+                <label class="mb-0 ps-2 w-65px">Airport</label>
                 <select class="multiselect" name="airport[]" multiple="multiple">
                     @foreach ($airports as $airport)
                         <option value="{{ $airport->id }}" {{ in_array($airport->id, (array) request('airport')) ? 'selected' : '' }}>
@@ -51,24 +51,17 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-4 mt-4 ">
-                <label class="mb-0 ps-6 w-60px">Type</label>
+            <div class="col mt-4 ">
+                <label class="mb-0 ps-2 w-60px">Type</label>
                 <div class="input-group justify-content-center">
-                    <select class="input rounded h-25px" name="type" style="width:90%">
+                    <select class="input rounded h-25px" name="type">
                         <option value="All" selected>All</option>
                         <option value="Departure">Departure</option>
                         <option value="Arrival">Arrival</option>
                     </select>
                 </div>
             </div>
-
-
-        </div>
-
-
-
-        <div class="row">
-            <div class="col-md-3 mt-4">
+            <div class="col mt-4">
                 <div>
                     <label class="mb-0 ps-8">From</label>
                 </div>
@@ -79,12 +72,17 @@
                         autocomplete="off">
                 </div>
             </div>
-            <div class="col-md-3 mt-4">
+            <div class="col mt-4">
                 <label class="mb-0 ps-2 w-65px">To </label>
                 <input placeholder="" class="input rounded h-25px datepicker" name="date_to" autocomplete="off"
                     id="dateTo">
             </div>
-            <div class="col-md-3 mt-4 from_to_show_default">
+        </div>
+
+
+
+        <div class="row">
+            <div class="col mt-4 from_to_show_default">
                 <div>
                     <label class="mb-0 ps-8">Month</label>
                 </div>
@@ -110,9 +108,9 @@
                 </div>
             </div>
 
-            <div class="col-md-3 mt-4 from_to_show_default">
+            <div class="col mt-4 from_to_show_default">
                 <div>
-                    <label class="mb-0 ps-4 w-65px">Year</label>
+                    <label class="mb-0 ps-2 w-65px">Year</label>
                 </div>
                 <div class="d-flex">
                     <select id="yearSelect" name="year[]" class="multiselect input rounded h-25px" multiple>
@@ -124,7 +122,7 @@
             </div>
 
 
-            <div class="col-md-3 mt-4 from_to_show_none d-none">
+            <div class="col mt-4 from_to_show_none d-none">
                 <div>
                     <label class="mb-0 ps-8">Month</label>
                 </div>
@@ -150,9 +148,9 @@
                 </div>
             </div>
 
-            <div class="col-md-3 mt-4 from_to_show_none d-none">
+            <div class="col mt-4 from_to_show_none d-none">
                 <div>
-                    <label class="mb-0 ps-4 w-65px">Year</label>
+                    <label class="mb-0 ps-2 w-65px">Year</label>
                 </div>
                 <div class="d-flex">
                     <select id="yearSelect" name="year[]" class="multiselect input rounded h-25px" multiple>
@@ -162,28 +160,25 @@
                     </select>
                 </div>
             </div>
-
-        </div>
-    </div>
-    <div class="row">
-
-        <div class="col-md-4 mt-4">
-            <div>
-                <label class="mb-0 ps-6">Period</label>
-            </div>
-            <div class="d-flex">
-                <div class="w-10px"></div>
-                <div class="input-group justify-content-center">
-                    <select class="input rounded h-25px" id="tabSelector" style="width: 90%">
-                        <option value="yearly" selected>Yearly</option>
-                        <option value="quarterly">Quarterly</option>
-                        <option value="monthly">Monthly</option>
-                        <option value="weekly">Weekly</option>
-                        <option value="weekdays">Weekdays</option>
-                        <option value="daily">Daily</option>
-                    </select>
+            <div class="col mt-4">
+                <div>
+                    <label class="mb-0 ps-2">Period</label>
+                </div>
+                <div class="d-flex">
+                    <div class="input-group justify-content-center">
+                        <select class="input rounded h-25px" id="tabSelector">
+                            <option value="yearly" selected>Yearly</option>
+                            <option value="quarterly">Quarterly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="weekdays">Weekdays</option>
+                            <option value="daily">Daily</option>
+                        </select>
+                    </div>
                 </div>
             </div>
+            <div class="col"></div>
+            <div class="col"></div>
         </div>
     </div>
 
@@ -227,14 +222,14 @@
 
     </div>
     <div class="col-sm-5 mt-1 ">
-        <div class="d-flex justify-content-end exportBtns pe-9">
+        <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
                 <i class="ki-duotone ki-exit-up fs-2">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                Export Report
+                Export
             </button>
             <div id="kt_datatable_export_menu"
                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"

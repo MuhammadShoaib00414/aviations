@@ -248,6 +248,7 @@ Route::get('/export-billing-report', [BillingReportController::class, 'exportBil
 
 Route::get('/Billing-Report-2', [BillingReportController::class, 'index2'])->name('billingreport2');
 Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBillingReportData2'])->name('billing.report.data2');
+Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel'])->name('export.flights2');
     Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index')->middleware('can:Device Registration');
 
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
