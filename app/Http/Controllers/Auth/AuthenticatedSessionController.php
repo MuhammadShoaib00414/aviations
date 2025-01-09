@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
@@ -8,7 +9,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Cache;
+use Stevebauman\Location\Facades\Location;
 class AuthenticatedSessionController extends Controller
 {
     public function create()
@@ -19,52 +22,129 @@ class AuthenticatedSessionController extends Controller
 
     public function store(LoginRequest $request)
     {
-        
-        // Check if the incoming IP address is blocked
         $userIp = $request->ip();
-        $isBlocked = DB::table('blocked_ips')->where('ip_address', $userIp)->exists();
 
+        // Check if IP is blocked
+        $isBlocked = DB::table('blocked_ips')->where('ip_address', $userIp)
+                      ->where('blocked_until', '>', Carbon::now())
+                      ->exists();
+        
         if ($isBlocked) {
-            return redirect()->back()->withErrors(['message' => 'Your IP address is blocked and you cannot log in from this location.']);
+            return redirect()->back()
+                ->withErrors(['message' => 'Your IP address is blocked. Please try again later.']);
         }
 
-        // Proceed with normal authentication
-        $request->authenticate();
-        $request->session()->regenerate();
+        // Check for VPN only during login attempt
+        try {
+            $isVpn = $this->checkVpnUsage($userIp);
+            
+            if ($isVpn) {
+                return redirect()->back()
+                    ->withErrors(['message' => 'VPN usage is not allowed. Please disable VPN and try again.']);
+            }
 
-        // Log the login event
-        DB::table('user_logs')->insert([
-            'user_id' => $request->user()->id,
-            'event' => 'login',
-            'ip_address' => $userIp,
-            'created_at' => Carbon::now(),
-        ]);
+            // Proceed with normal authentication
+            $request->authenticate();
+            $request->session()->regenerate();
 
-        // Update last login details
-        $request->user()->update([
-            'last_login_at' => Carbon::now()->toDateTimeString(),
-            'last_login_ip' => $userIp
-        ]);
+            // Log successful login
+            $this->logLoginAttempt($request->user(), $userIp, true);
 
-        return redirect()->intended(RouteServiceProvider::HOME);
+            // Update last login details
+            $request->user()->update([
+                'last_login_at' => Carbon::now()->toDateTimeString(),
+                'last_login_ip' => $userIp
+            ]);
+
+            return redirect()->intended(RouteServiceProvider::HOME);
+
+        } catch (\Exception $e) {
+            // Log failed login attempt
+            $this->logLoginAttempt(null, $userIp, false);
+
+            return redirect()->back()
+                ->withErrors(['email' => 'These credentials do not match our records.']);
+        }
     }
 
-    public function destroy(Request $request)
+    private function checkVpnUsage($ip)
     {
-        // Log the logout event
+        // Debug line to see the IP
+        \Log::info('Checking IP: ' . $ip);
+        
+        // Check if cached result exists
+        $cachedResult = Cache::get('vpn_check_' . $ip);
+        \Log::info('Cached Result: ', ['result' => $cachedResult]);
+    
+        return Cache::remember('vpn_check_' . $ip, 60, function () use ($ip) {
+            try {
+                // Debug API call
+                \Log::info('Making API call for IP: ' . $ip);
+                
+                $response = Http::get("https://www.ipqualityscore.com/api/json/ip/5tDA59h7ECl58YaJ6rfKf25d7w4xyLIO/" . $ip, [
+                    'strictness' => 1,
+                    'allow_public_access_points' => 'true'
+                ]);
+                
+                $result = $response->json();
+                \Log::info('API Response: ', $result);
+                
+                return false; // Temporarily return false to allow all access
+                
+            } catch (\Exception $e) {
+                \Log::error('VPN check failed: ' . $e->getMessage());
+                return false;
+            }
+        });
+    }
+
+    private function logLoginAttempt($user, $ip, $success)
+    {
         DB::table('user_logs')->insert([
-            'user_id' => $request->user()->id,
-            'event' => 'logout',
-            'ip_address' => $request->ip(),
+            'user_id' => $user ? $user->id : null,
+            'event' => $success ? 'login_success' : 'login_failed',
+            'ip_address' => $ip,
             'created_at' => Carbon::now(),
         ]);
+    }
 
+    // public function destroy(Request $request)
+    // {
+    //     Auth::guard('web')->logout();
+    //     $request->session()->invalidate();
+    //     $request->session()->regenerateToken();
+
+    //     return redirect('/');
+    // }
+    public function destroy(Request $request)
+    {
+        $user = Auth::user();
+        $ip = request()->ip();
+        
+        // For testing, use a fixed IP
+        $ip = '72.229.28.185';
+        $location = Location::get($ip);
+    
+        try {
+            // Log logout event with debug info
+            DB::table('user_logs')->insert([
+                'user_id' => $user->id,
+                'event' => 'logout',  // Make sure this is exactly 'logout'
+                'ip_address' => $ip,
+                'latitude' => $location ? $location->latitude : null,
+                'longitude' => $location ? $location->longitude : null,
+                'created_at' => now()
+            ]);
+    
+            \Log::info('Logout logged successfully for user: ' . $user->id);
+        } catch (\Exception $e) {
+            \Log::error('Error logging logout: ' . $e->getMessage());
+        }
+    
         Auth::guard('web')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-
+    
         return redirect('/');
     }
 }
-
-

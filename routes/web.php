@@ -990,6 +990,7 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
         Route::get('/Delay-codes', [AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index')->middleware('can:Delay Codes View');
     });
     Route::get('/profile', [UserManagementController::class, 'profile'])->name('profile');
+    Route::get('/login-map', [UserManagementController::class, 'showLoginMap']);
 });
 
 Route::get('/error', function () {
