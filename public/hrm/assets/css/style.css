@@ -29710,3 +29710,7 @@ input[type="file"]::file-selector-button {
 .w-250px {
     width: 250px !important;
 }
+.ms-options-wrap>.ms-options .ms-selectall {
+    text-transform: capitalize!important;
+
+}

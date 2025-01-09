@@ -5,8 +5,8 @@
 </style>
 <div class="tab-pane fade bg-color-white editable_div " id="ssr" role="tabpanel">
 
-                <div class="col-lg-4 ">
-                    <div class="input-group mb-4">
+                <div class="col-lg-3 col-sm-6 ">
+                    <div class="input-group my-4">
                         <select  name="ssr_name[]" autocomplete="off"
                                  class="input rounded w-lg-25"   id="ssr_name" multiple>
                             <option value="UMNR" >UMNR</option>
@@ -45,7 +45,7 @@
 {{--                            </div>--}}
 {{--                        </div>--}}
                         <div class="d-flex">
-                            <button class="submitButton w-100px" onclick="ssr_save()">Save
+                            <button class="submitButton submitButton-green saveChangesBtn w-100px ms-0 mt-4" onclick="ssr_save()">Save
                                 Changes</button>
                         </div>
                     </div>

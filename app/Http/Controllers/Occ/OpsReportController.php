@@ -46,8 +46,8 @@ class OpsReportController extends Controller
                 'airline:id,name',
                 'flightSequence:id,paired_id,flight_id',
                 'flightSequence.pairedFlight:id,flight_info,std,atd,sta,ata,tdn'
-            ]);
-
+            ])->limit(20);
+// dd( $flights);
         if ($request->has('type') && !empty($request->type)) {
             $depart = $request->type;
             if ($depart !== 'all') {
@@ -176,11 +176,21 @@ class OpsReportController extends Controller
                 'atd' => $flight->atd ? \Carbon\Carbon::parse($flight->atd)->format('H:i') : 'N/A',
                 'abn' => $flight->abn ? \Carbon\Carbon::parse($flight->abn)->format('H:i') : 'N/A',
                 'pkd' => $flight->gate ? $flight->gate : 'N/A',
-                'dlcode' => $flight->flightDelays
-                    ? $flight->flightDelays->delay_type . '-' . $flight->flightDelays->delay_code : 'N/A',
-                'delay_time' => $flight->flightDelays?->delay_date
-                    ? substr($flight->flightDelays->delay_date, 0, 2) . ':' . substr($flight->flightDelays->delay_date, 2, 2) : 'N/A',
-                'pax_bkd' => ((int) $flight->pax_y_actual + (int) $flight->pax_inf_actual) ?: 'N/A',
+                // 'dlcode' => $flight->flightDelays
+                //     ? $flight->flightDelays->delay_type . '-' . $flight->flightDelays->delay_code : 'N/A',
+                // 'delay_time' => $flight->flightDelays?->delay_date
+                //     ? substr($flight->flightDelays->delay_date, 0, 2) . ':' . substr($flight->flightDelays->delay_date, 2, 2) : 'N/A',
+'dlcode' => $flight->flightDelays->isNotEmpty()
+    ? $flight->flightDelays->first()->delay_type . '-' . $flight->flightDelays->first()->delay_code
+    : 'N/A',
+
+'delay_time' => $flight->flightDelays->isNotEmpty() && $flight->flightDelays->first()->delay_date
+    ? substr($flight->flightDelays->first()->delay_date, 0, 2) . ':' . substr($flight->flightDelays->first()->delay_date, 2, 2)
+    : 'N/A',
+
+
+
+                    'pax_bkd' => ((int) $flight->pax_y_actual + (int) $flight->pax_inf_actual) ?: 'N/A',
                 'pax_act' => trim((($flight->pax_c_actual ?? 'N/A') . '/' . ($flight->pax_y_actual ?? 'N/A')),
                     '/N/A'
                 ),

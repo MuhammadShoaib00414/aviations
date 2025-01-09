@@ -93,10 +93,7 @@
 
             $('#kt_table_handling_airline_info').DataTable().destroy();
         }
-
-        // var table_1 = $('#kt_table_handling_airline_info').DataTable();
-        // table_1.destroy();
-
+        
         Airline_Info_tables = $('#kt_table_handling_airline_info').DataTable({
             reportName: "Export Handli ng Airlines Infos",
             serverSide: true,

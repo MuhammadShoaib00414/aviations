@@ -59,6 +59,7 @@
                 </div> --}}
             </div>
             <div class=" col-lg-1 col-xl-1 px-0 my-2 col-sm-6">
+            <button id="saveDraff" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center  float-end me-0">Draff<i class="fa-save fa-solid"></i></button>
                 {{-- <div class="input-group">
                     <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
                         @foreach ($airlines as $airline)
@@ -231,6 +232,30 @@
                 if (numSelected > 0) {
                     $select.next('span.select2').find('ul').html(function() {
                         return `<li class="class="select2-selection__choice">${numSelected} selected</li>`;
+                    });
+                }
+            });
+            
+            jQuery('#saveDraff').on('click', function() {
+                let airport_id = $('#airport').find(":selected").val();
+                let date = $('.dateFilter').val();
+                if(airport_id){
+                    $('#loader').show()
+                    $.ajax({
+                        url: "{{url('api/staff-sequence-draff')}}",
+                        method: 'post',
+                        data: {
+                            'airport_id': airport_id,
+                            'date': date,
+                        },
+                        success: function (data) {
+                            $('#loader').hide();
+                        },
+                        error: function (xhr, status, error) {
+                            $('#loader').hide();
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add draff ";
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
                     });
                 }
             });
