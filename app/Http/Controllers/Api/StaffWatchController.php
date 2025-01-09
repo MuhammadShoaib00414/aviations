@@ -802,7 +802,7 @@ class StaffWatchController extends Controller
 
         $jsonData    = [];
         $date        = Carbon::parse($startDate)->format('Y-m-d');
-        StaffSequence::where('date', $date)->delete();
+        StaffSequence::where('date', $date)->where('airport_id', $airport_id)->delete();
         $sla_flights = $this->filghtSlaService->getSlaTimeLine($airport_id, $startDate, $endDate, $group_id);
         if ($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
