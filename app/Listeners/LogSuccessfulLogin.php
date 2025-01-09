@@ -24,8 +24,8 @@ class LogSuccessfulLogin
     {
         // Use a real IP for testing
         // $ip = '8.8.8.8'; // Google's DNS IP for testing
-        // Or $ip = request()->ip() for production
-        $ip = '72.229.28.185';
+        $ip = request()->ip();
+        // $ip = '72.229.28.185';
         $location = Location::get($ip);
         // dd($location);
         if ($location) {
