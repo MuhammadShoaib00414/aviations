@@ -15,8 +15,19 @@
             text-align: right;
             /* Align the Select All checkbox to the right */
         }
+        .sticky-employee-row {
+    position: sticky !important;
+    top: 37px !important; /* DataTable ke header ke baad */
+    background-color: white !important;
+    z-index: 99;
+    border-bottom: 1px solid #dee2e6;
+}
     </style>
+    @php
+        // $profile = asset(Storage::url('uploads/avatar/'));
+        $profile = \App\Models\Utility::get_file('uploads/avatar/');
 
+    @endphp
 
     @section('title')
     User Admin
@@ -194,12 +205,10 @@
                 <tr class="toggleRow" data-id="{{ $employee->id }}">
                     <td class="text-center align-middle text-nowrap px-5">{{ $loop->iteration }}</td>
                     <td class="text-center align-middle text-nowrap px-5">
-                        <span class="theme-avtar">
-                            <img id="blah" width="35"
-                                src="{{ isset($employee->user) && !empty($employee->user->avatar) ? asset('uploads/avatar/' . $employee->user->avatar) : asset('uploads/avatar/avatar.png') }}" />
-
-                        </span>
-                    </td>
+                    <span class="theme-avtar">
+                        <img id="blah" width="35" src="{{ $employee->profileImage }}" />
+                    </span>
+                </td>
                     <td class="text-center align-middle text-nowrap px-5">{{ $employee->first_name }}</td>
                     <td class="text-center align-middle text-nowrap px-5">{{ $employee->last_name }}</td>
                     <td class="text-center align-middle text-nowrap px-5">{{ $employee->user->email }}</td>
@@ -255,6 +264,7 @@
                                 data-user-id="{{ $employee->user->id }}">
                                 <option value="">Select an action</option>
                                 <option value="Delete staff">Delete staff</option>
+                                <option value="Bypass Proxy">Bypass Proxy</option>
                                 <option value="Permanent delete staff">Permanent delete staff</option>
                                 <option value="Activate staff">Activate staff</option>
                                 <option value="Reset password">Reset password</option>
@@ -313,12 +323,12 @@
 
                     if (row.child.isShown()) {
                         row.child.hide();
-                        tr.removeClass('shown');
+                        tr.removeClass('shown sticky-employee-row');
                     } else if (selectedRole) {
                         userTable.rows().every(function() {
                             if (this.child.isShown()) {
                                 this.child.hide();
-                                $(this.node()).removeClass('shown');
+                                $(this.node()).removeClass('shown sticky-employee-row');
                             }
                         });
 
@@ -341,7 +351,7 @@
                 `;
 
                         row.child(permissionTable).show();
-                        tr.addClass('shown');
+                        tr.addClass('shown sticky-employee-row');
                         fetchPermissions(selectedRole, employeeId, $(row.child()));
                     }
                 }

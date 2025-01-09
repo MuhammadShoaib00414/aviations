@@ -51,9 +51,114 @@ class RolesPermissionsController extends Controller
         $modules = Module::with('childModules')->where('parent_id', 0)->get();
         $permissionsByModule = [];
 
+        // foreach ($modules as $module) {
+        //     $moduleRow = [
+        //         "name"          => $module->name,
+        //         "permission_id" => $module->permission ? $module->permission->id : "",
+        //         "row_span"      => 0,
+        //     ];
+
+        //     $childrenLinks = [];
+        //     foreach ($module->childModules as $child) {
+        //         $subLinks   =   [];
+        //         $childRowSpan = 0;
+        //         $subLinks1  =   [];
+        //         if ($child->childModules->isNotEmpty()) {
+        //             foreach ($child->childModules as $child1) {
+        //                 $subLinks1 = [];
+        //                 $child1RowSpan = 0;
+
+        //                 if ($child1->childModules->isNotEmpty()) {
+        //                     foreach ($child1->childModules as $child2) {
+        //                         $permissions = [];
+        //                         foreach ($child2->permissions as $permission) {
+        //                             if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+        //                                 $permissions[] = [
+        //                                     'permission_id' => $permission->id,
+        //                                     'name'          => $matches[1],
+        //                                 ];
+        //                             }
+        //                         }
+
+        //                         $subLinks1[] = [
+        //                             "name"          => $child2->name,
+        //                             "permission_id" => $child2->permission ? $child2->permission->id : "",
+        //                             "children"      => $permissions,
+        //                             "row_span"      => 1, // Each child2 counts as 1 row span
+        //                         ];
+        //                         $child1RowSpan += 1;
+        //                     }
+        //                 } else {
+        //                     $permissions = [];
+        //                     foreach ($child1->permissions as $permission) {
+        //                         if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+        //                             $permissions[] = [
+        //                                 'permission_id' => $permission->id,
+        //                                 'name'          => $matches[1],
+        //                             ];
+        //                         }
+        //                     }
+
+        //                     $subLinks1[] = [
+        //                         "name"          => "",
+        //                         "permission_id" => "",
+        //                         "children"      => $permissions,
+        //                         "row_span"      => 1,
+        //                     ];
+        //                     $child1RowSpan += 1;
+        //                 }
+
+        //                 $subLinks[] = [
+        //                     "name"          => $child1->name,
+        //                     "permission_id" => $child1->permission ? $child1->permission->id : "",
+        //                     "children"      => $subLinks1,
+        //                     "row_span"      => $child1RowSpan,
+        //                 ];
+        //                 $childRowSpan += $child1RowSpan;
+        //             }
+        //         } else {
+        //             $permissions = [];
+        //             foreach ($child->permissions as $permission) {
+        //                 if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+        //                     $permissions[] = [
+        //                         'permission_id' => $permission->id,
+        //                         'name'          => $matches[1],
+        //                     ];
+        //                 }
+        //             }
+
+        //             $subLinks1[] = [
+        //                 "name"          => "",
+        //                 "permission_id" => "",
+        //                 "children"      => $permissions,
+        //                 "row_span"      => 1,
+        //             ];
+
+        //             $subLinks[] = [
+        //                 "name"          => "",
+        //                 "permission_id" => "",
+        //                 "children"      => $subLinks1,
+        //                 "row_span"      => 1,
+        //             ];
+
+        //             $childRowSpan = 1;
+        //         }
+
+        //         $childrenLinks[] = [
+        //             "name"          => $child->name,
+        //             "permission_id" => $child->permission ? $child->permission->id : "",
+        //             "children"      => $subLinks,
+        //             "row_span"      => $childRowSpan,
+        //         ];
+        //         $moduleRow['row_span'] += $childRowSpan;
+        //     }
+
+        //     $moduleRow['children'] = $childrenLinks;
+        //     $permissionsByModule[] = $moduleRow;
+        // }
         foreach ($modules as $module) {
             $moduleRow = [
-                "name"          => $module->name,
+                "name"          => $module->subname,
                 "permission_id" => $module->permission ? $module->permission->id : "",
                 "row_span"      => 0,
             ];
@@ -81,7 +186,7 @@ class RolesPermissionsController extends Controller
                                 }
 
                                 $subLinks1[] = [
-                                    "name"          => $child2->name,
+                                    "name"          => $child2->subname,
                                     "permission_id" => $child2->permission ? $child2->permission->id : "",
                                     "children"      => $permissions,
                                     "row_span"      => 1, // Each child2 counts as 1 row span
@@ -109,7 +214,7 @@ class RolesPermissionsController extends Controller
                         }
 
                         $subLinks[] = [
-                            "name"          => $child1->name,
+                            "name"          => $child1->subname,
                             "permission_id" => $child1->permission ? $child1->permission->id : "",
                             "children"      => $subLinks1,
                             "row_span"      => $child1RowSpan,
@@ -145,7 +250,7 @@ class RolesPermissionsController extends Controller
                 }
 
                 $childrenLinks[] = [
-                    "name"          => $child->name,
+                    "name"          => $child->subname,
                     "permission_id" => $child->permission ? $child->permission->id : "",
                     "children"      => $subLinks,
                     "row_span"      => $childRowSpan,
