@@ -713,7 +713,7 @@
                     table.columns.adjust().fixedColumns().relayout();
                 });
             }
-            $(document).on('click','#report_tab',function(){
+            $(document).on('click', '#report_tab', function () {
                 loadTableData();
             });
 
@@ -1297,62 +1297,60 @@
                 }
 
 
-
                 if (period === 'daily' && dateFrom && dateTo) {
-                    console.log('Step 1: Iterating over selected months');
-                    if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
-                        console.log('Step 2: Iterating over selected months', selectedMonths);
-                        console.log('Step 2: Iterating over selected years', selectedYears);
-                        let columnTitles = []; // Initialize columns
-                        selectedYears.forEach(function (year) {
-                            console.log('Step 4: Iterating over selected years', year);
-                            selectedMonths.forEach(function (month) {
-                                console.log('Step 5: Iterating over selected months', month);
-                                // Validate the month parameter
-                                if (month < 1 || month > 12) {
-                                    console.error('Invalid month:', month);
-                                    return;
-                                }
-                                // Correct the days in the current month
-                                let daysInMonth = new Date(year, month, 0).getDate();
-                                console.log(`Step 6: Number of days in month ${month}, year ${year}:`, daysInMonth);
-                                for (let day = 1; day <= daysInMonth; day++) {
-                                    console.log('Step 7: Iterating over days', day);
-                                    // Correct initialization of the date
-                                    let date = new Date(year, month - 1, day);
-                                    let utcDate = new Date(Date.UTC(year, month - 1, day));
+                    const fromDate = new Date(dateFrom);
+                    const toDate = new Date(dateTo);
+                    
+                    const selectedMonths = [];
+                    const selectedYears = [];
+                    let currentDate = new Date(dateFrom); // Clone the start date
 
-                                    let formattedDate = utcDate.toISOString().split('T')[0].replace(/-/g, '_');
-                                    let columnTitle = utcDate.toLocaleDateString('en-US', {
+                    console.log('Step 1: Looping through all dates');
+                    while (currentDate <= new Date(dateTo)) {
+                        const month = currentDate.getMonth() + 1;
+                        const year = currentDate.getFullYear();
+
+                        console.log('Step 2: Checking if month and year are selected');
+                        if (!selectedMonths.includes(month)) {
+                            selectedMonths.push(month);
+                        }
+
+                        if (!selectedYears.includes(year)) {
+                            selectedYears.push(year);
+                        }
+
+                        currentDate.setDate(currentDate.getDate() + 1); // Increment date
+                    }
+
+                    console.log('Step 3: Initializing columns');
+                    let columnTitles = []; // Initialize columns
+                    selectedYears.forEach(function (year) {
+                        selectedMonths.forEach(function (month) {
+                            let daysInMonth = new Date(year, month, 0).getDate();
+                            for (let day = 1; day <= daysInMonth; day++) {
+                                let date = new Date(year, month - 1, day);
+                                if (date >= new Date(dateFrom) && date <= new Date(dateTo)) {
+                                    let formattedDate = date.toISOString().split('T')[0].replace(/-/g, '_');
+                                    let columnTitle = date.toLocaleDateString('en-US', {
                                         day: '2-digit',
                                         month: 'short',
                                         year: 'numeric',
                                     });
 
-                                    // Ensure no duplicates
-                                    if (!columnTitles.includes(formattedDate)) {
-                                        columnTitles.push(formattedDate); // Add to avoid duplicates
+                                    console.log('Step 4: Adding column');
+                                    if (!columnTitles.includes(columnTitle)) {
+                                        columnTitles.push(columnTitle);
                                         columns.push({
                                             data: formattedDate,
                                             title: columnTitle,
                                             visible: true,
-                                            class: 'text-center',
-                                            searchable: false,
-                                            orderable: false
                                         });
-                                        console.log('Added column:', { data: formattedDate, title: columnTitle });
-                                    } else {
-                                        console.warn('Duplicate column skipped:', { data: formattedDate, title: columnTitle });
                                     }
                                 }
-                            });
+                            }
                         });
-                    } else {
-                        console.error('No selected months or years provided.');
-                    }
+                    });
                 }
-
-
                 // if (period === 'daily' && dateFrom && dateTo) {
                 //     const fromDate = new Date(dateFrom);
                 //     const toDate = new Date(dateTo);
