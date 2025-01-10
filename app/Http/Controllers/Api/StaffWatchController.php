@@ -886,6 +886,7 @@ class StaffWatchController extends Controller
                 ->where('date', $date)
                 ->where('airport_id', $airport_id)
                 ->get();
+            if(count($services)>0){
                 $services = $services->sortBy(function ($service) {
                     return [
                         Carbon::parse($service->sla_time_in),
@@ -1254,7 +1255,7 @@ class StaffWatchController extends Controller
         
 
 
-
+            }
          
         echo "Services have been assigned to rows.";
 
