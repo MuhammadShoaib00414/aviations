@@ -54,9 +54,9 @@
             @endCan
         </span> --}}
         @php
-            $uniqueAirports = collect($slaData)->unique('airport_id');
+            $uniqueAirports = collect($slaData ?? [])->unique('airport_id');
 
-            $defaultAirportId = $uniqueAirports->first()->airport_id;
+            $defaultAirportId = $uniqueAirports->count() ? $uniqueAirports->first()->airport_id : null;
         @endphp
 
         @foreach ($uniqueAirports as $sla)

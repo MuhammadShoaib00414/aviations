@@ -193,7 +193,7 @@ class OTPNetworkController extends Controller
 
         // Fetch the filtered data
         $delayFlights = $query->get();
-dd(count($delayFlights));
+// dd(count($delayFlights));
         // Map data for response
         $data = $delayFlights->map(function ($flight, $key) {
             $itineraryParts = explode('-', $flight->itinerary ?? '');
