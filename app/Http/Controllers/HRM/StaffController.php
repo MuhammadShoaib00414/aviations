@@ -146,7 +146,7 @@ class StaffController extends Controller
 
                 // Check permissions for Edit
                 if (auth()->user()->can('Staff List')) {
-                    $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded w-45px h-25px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
+                    $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded w-50px h-25px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
                 }
 
                 // Check permissions for Delete
@@ -154,7 +154,7 @@ class StaffController extends Controller
                     $actionButtons .= "
                     <form method='POST' action='{$deleteUrl}' id='delete-form-{$employee->id}' style='display: inline;'>
                         " . csrf_field() . method_field('DELETE') . "
-                        <button type='button' class='align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2'
+                        <button type='button' class='align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2 w-50px h-25px text-center' style='line-height:2.2'
                                 data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
                                 data-form-id='{$employee->id}' data-bs-original-title='Delete'>
                             Delete
@@ -605,6 +605,7 @@ class StaffController extends Controller
             $query->where('handling_airport', 1);
         })->with('airports')->get();
         $allAirports = Airport::where('handling_airport', 1)->get();
+
         $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
         $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
 
@@ -816,7 +817,8 @@ class StaffController extends Controller
         $employees_airport = Employee::whereHas('airports', function ($query) {
             $query->where('handling_airport', 1);
         })->with('airports')->get();
-        $allAirports = Airport::where('handling_airport', 1)->get();
+        $allAirports = Airport::where('handling_airport', '>=', 1)->get();
+
         $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
         $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
 
@@ -3199,6 +3201,28 @@ class StaffController extends Controller
             'data' => $data,
             'staffairports' => $staffairports // Pass staffairports here
         ]);
+    }
+
+    public function deleteEmployeeAirline(Request $request)
+    {
+        // dd('sa');
+        $employeeId = $request->input('employee_id');
+        $airlineId = $request->input('airline_id');
+        // dd($request->all());
+        $user = Employee::where('id', $employeeId)->first();
+        // dd($user->user_id);
+        // Perform the deletion logic here. For example:
+        DB::table('staff_airport')
+            ->where('employee_id', $employeeId)
+            ->where('airline_id', $airlineId)
+            ->delete();
+        DB::table('staff_airline_slas')
+            ->where('staff_id', $user->user_id)
+            ->delete();
+
+        Flasher::addSuccess('Employee Airline deleted successfully.');
+        // , 'data' => $newData
+        return response()->json(['success' => 'Employee Airline deleted successfully'], 200);
     }
 
 }

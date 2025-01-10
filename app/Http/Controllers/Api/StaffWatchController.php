@@ -802,7 +802,7 @@ class StaffWatchController extends Controller
 
         $jsonData    = [];
         $date        = Carbon::parse($startDate)->format('Y-m-d');
-        StaffSequence::where('date', $date)->delete();
+        StaffSequence::where('date', $date)->where('airport_id', $airport_id)->delete();
         $sla_flights = $this->filghtSlaService->getSlaTimeLine($airport_id, $startDate, $endDate, $group_id);
         if ($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
@@ -855,15 +855,41 @@ class StaffWatchController extends Controller
             StaffSequence::insert($jsonData);
         }
 
+        $servicesDraffs = StaffSequence::with('slaService.airlineSla')
+                                    ->where('row', null)
+                                    ->where('date', $date)
+                                    ->where('airport_id', $airport_id)
+                                    ->get();
+
+        $servicesDraffs->map(function ($servicesDraff) {
+            $updateFromDraff = StaffSequencesDraff::where('airport_id', $servicesDraff->airport_id)
+                                                ->where('flight_no', $servicesDraff->flight_no)
+                                                ->where('sla_id', $servicesDraff->sla_id)
+                                                ->where('airline_id', $servicesDraff->airline_id)
+                                                ->where('dep_service', $servicesDraff->dep_service)
+                                                ->where('arr_service', $servicesDraff->arr_service)
+                                                ->where('turn_around_service', $servicesDraff->turn_around_service)
+                                                ->where('loop_count', $servicesDraff->loop_count)
+                                                ->first();
+
+            if ($updateFromDraff) {
+                $servicesDraff->row = $updateFromDraff->row;
+                $servicesDraff->save();
+            }
+        });
+
+
+
             // Fetch services ordered by flight and time
             $services = StaffSequence::with('slaService.airlineSla')
                 ->where('row', null)
                 ->where('date', $date)
+                ->where('airport_id', $airport_id)
                 ->get();
                 $services = $services->sortBy(function ($service) {
                     return [
                         Carbon::parse($service->sla_time_in),
-                       // $service->loop_count,
+                        $service->loop_count,
                         $service->slaService->airlineSla->services->position??50,
                         $service->flight_id,
                     ];
@@ -880,10 +906,10 @@ class StaffWatchController extends Controller
                 return $service->slaService->airlineSla->service_id == 37;
             });
             $otherServices = $services->reject(function ($service) {
-                return in_array($service->slaService->airlineSla->service_id, [36,56,38, 57, 37]);
+                return in_array($service->slaService->airlineSla->service_id, [36, 56, 38, 57, 37]);
             });
             $otherServices2 = $services->filter(function ($service) {
-                return in_array($service->slaService->airlineSla->service_id, [36,56]);
+                return in_array($service->slaService->airlineSla->service_id, [36, 56]);
             });
 
             // Function to calculate the total time for a row, including gaps
@@ -947,8 +973,94 @@ class StaffWatchController extends Controller
                 return false;
             }
 
-            // Assign general and specific services (other than 38, 57, and 37)
-            foreach ($otherServices as $service) {
+            
+
+
+        foreach ($otherServices as $service) {
+            if ($service->loop_count == 1) {
+                $timeIn = Carbon::parse($service->sla_time_in);
+                $timeOut = Carbon::parse($service->sla_time_out);
+                $serviceId = $service->slaService->airlineSla->service_id;
+                $flightId = $service->flight_id; // Ensure flight_id identifies "SAMA"
+
+                $assignedRow = null;
+
+                if (in_array($serviceId, [34, 35, 39])) {
+                    // Check if there's already a row for this flight_id with the specified services
+                    foreach ($rows as $rowNumber => $row) {
+                        $rowContainsFlight = false;
+
+                        // Check if the row contains a service with the same flight_id
+                        foreach ($row as $existingService) {
+                            if ($existingService->flight_id == $flightId) {
+                                $rowContainsFlight = true;
+                                break;
+                            }
+                        }
+
+                        if ($rowContainsFlight) {
+                            // If row already has this flight's services, assign the current service here
+                            $rowTotalTime = calculateRowTotalTime($row);
+                            $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+                            if (($rowTotalTime + $newServiceTime) <= 10) {
+                                $assignedRow = $rowNumber;
+                                break;
+                            }
+                        }
+                    }
+
+                    // If no suitable row exists, create a new one
+                    if (is_null($assignedRow)) {
+                        $assignedRow = $rowCounter++;
+                        $rows[$assignedRow] = [];
+                    }
+
+                    // Assign the service to the row
+                    $rows[$assignedRow][] = $service;
+
+                    // Update the database
+                    DB::table('staff_sequences')
+                    ->where('id', $service->id)
+                        ->update(['row' => $assignedRow]);
+                }
+                 else {
+                    // Handle other services as per the original logic
+                    foreach ($rows as $rowNumber => $row) {
+                        $rowTotalTime = calculateRowTotalTime($row);
+                        $lastService = end($row);
+                        $lastEndTime = $lastService ? Carbon::parse($lastService->sla_time_out) : null;
+
+                        if (!isGapTooLarge($lastEndTime, $timeIn) && !isOverlap($timeIn, $timeOut, $row)) {
+                            $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+                            if (($rowTotalTime + $newServiceTime) <= 10) {
+                                $assignedRow = $rowNumber;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (is_null($assignedRow)) {
+                        $assignedRow = $rowCounter++;
+                        $rows[$assignedRow] = [];
+                    }
+
+                    // Assign the service to the row
+                    $rows[$assignedRow][] = $service;
+
+                    // Update the database
+                    DB::table('staff_sequences')
+                    ->where('id', $service->id)
+                        ->update(['row' => $assignedRow]);
+                }
+            }
+        }
+
+
+        // Assign general and specific services (other than 38, 57, and 37)
+        foreach ($otherServices as $service) {
+            if($service->loop_count>1){
                 $timeIn = Carbon::parse($service->sla_time_in);
                 $timeOut = Carbon::parse($service->sla_time_out);
                 $serviceId = $service->slaService->airlineSla->service_id;
@@ -962,7 +1074,7 @@ class StaffWatchController extends Controller
                     // Try to find a row that contains a service of ID 56 but not exceeding 5 services
                     foreach ($rows as $rowNumber => $row) {
                         if (!containsSpecificService($row, [34, 35]) &&  containsSpecificService($row, [56])) {
-                        //if (!containsSpecificService($row, [34, 35]) &&  containsSpecificService($row, [56]) && !isMaxServicesReached($row, $serviceId)) {
+                            //if (!containsSpecificService($row, [34, 35]) &&  containsSpecificService($row, [56]) && !isMaxServicesReached($row, $serviceId)) {
                             $rowTotalTime = calculateRowTotalTime($row);
                             $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
 
@@ -983,8 +1095,7 @@ class StaffWatchController extends Controller
                         if (containsSpecificService($row, [36])) {
                             $rowTotalTime = calculateRowTotalTime($row);
                             $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-                            if (($rowTotalTime + $newServiceTime) <= 8) {
+                            if (($rowTotalTime + $newServiceTime) <= 10) {
                                 $assignedRow = $rowNumber;
                                 break;
                             }
@@ -1009,7 +1120,7 @@ class StaffWatchController extends Controller
                         if (!isGapTooLarge($lastEndTime, $timeIn) && !isOverlap($timeIn, $timeOut, $row)) {
                             $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
 
-                            if (($rowTotalTime + $newServiceTime) <= 8) {
+                            if (($rowTotalTime + $newServiceTime) <= 10) {
                                 $assignedRow = $rowNumber;
                                 break;
                             }
@@ -1029,6 +1140,7 @@ class StaffWatchController extends Controller
                     ->where('id', $service->id)
                     ->update(['row' => $assignedRow]);
             }
+        }
 
 
             // Assign general and specific services (other than 38, 57, and 37)
@@ -1183,10 +1295,43 @@ class StaffWatchController extends Controller
             }
 
 
-            echo "Services have been assigned to rows.";
 
 
 
+        // Fetch services ordered by flight and time
+        $filghtServices = StaffSequence::where('date', $date)
+                ->where('airport_id', $airport_id)
+                ->select('flight_id', 'loop_count')
+                ->groupBy('flight_id', 'loop_count')
+                ->get();
+                // Assuming $filghtServices is already populated
+                foreach ($filghtServices as $filghtService) {
+                    // Fetch services flights for the current flight
+                    $servicesFlights = StaffSequence::with('slaService.airlineSla')->where('date', $date)
+                    ->where('airport_id', $airport_id)
+                    ->where('flight_id', $filghtService->flight_id)  // Assuming flight_id is always 36972
+                    ->where('loop_count', $filghtService->loop_count)
+                    ->orderBy('loop_count')
+                    ->get();
+
+                    $servicesFlights = $servicesFlights->filter(function ($service) {
+                        return in_array($service->slaService->airlineSla->service_id, [34, 35, 39]);
+                    });
+                    // Check if there are any services for the current flight
+                    if (isset($servicesFlights[0]) && $servicesFlights->isNotEmpty()) {
+                        // Get the row from the first service flight
+                        $row = $servicesFlights[0]->row;
+
+                        // Update the row for all services of the same flight
+                        $servicesFlights->each(function ($servicesFlight) use ($row) {
+                            $servicesFlight->row = $row;
+                            $servicesFlight->save();
+                        });
+                    }
+                }
+
+         
+        echo "Services have been assigned to rows.";
 
 
         // // Fetch services ordered by flight and time
