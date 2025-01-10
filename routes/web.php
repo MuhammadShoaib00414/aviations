@@ -793,6 +793,7 @@ Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBilling
         // Route::view('/Shifts', 'pages.apps.hr-module.shifts.index');
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
         Route::resource('otpnetwork', OTPNetworkController::class);
+        
         Route::get('get-opt-data', [OTPNetworkController::class, 'getOPTData'])->name('get-opt-data');
         Route::get('get-opt-punctuality-data', [OTPNetworkController::class, 'GetOptPunctualityData'])->name('get-opt-punctuality-data');
 

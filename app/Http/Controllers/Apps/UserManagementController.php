@@ -298,6 +298,7 @@ class UserManagementController extends Controller
     public function updateUserType(Request $request, $id)
     {
         $employee = Employee::findOrFail($id);
+       
         $roleId = $request->input('privilege');
         $permissions = $request->input('permissions', []);
     
@@ -333,14 +334,11 @@ class UserManagementController extends Controller
             Flasher::addSuccess('Existing role assigned successfully.');
             return response()->json(['success' => true, 'flash' => true]);
         }
-    
         // Create a new dynamic role if permissions changed
         $dynamicRoleName = $role->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
         $newRole = Role::firstOrCreate(['name' => $dynamicRoleName]);
-        
         // Use only the new permissions instead of merging with current permissions
         $newRole->syncPermissions($permissions);
-    
         $user = $employee->user;
         $user->type = $role->name;
         $user->syncRoles([$newRole->name]);
