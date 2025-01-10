@@ -106,7 +106,7 @@ class TelephoneDirectoryController extends Controller
                     ->addColumn('action', function ($row) {
                         return '
                             <div class="btn-group">
-                                <a href="' . route('admin.telephone-directory.index', $row->id) . '" class="btn btn-info btn-sm">View</a>
+                                <a href="' . route('admin.telephone-directory.update', $row->id) . '" class="editBtn rounded-start">Edit</a>
                             </div>';
                     })
 

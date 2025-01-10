@@ -802,7 +802,7 @@ class StaffWatchController extends Controller
 
         $jsonData    = [];
         $date        = Carbon::parse($startDate)->format('Y-m-d');
-        StaffSequence::where('date', $date)->delete();
+        StaffSequence::where('date', $date)->where('airport_id', $airport_id)->delete();
         $sla_flights = $this->filghtSlaService->getSlaTimeLine($airport_id, $startDate, $endDate, $group_id);
         if ($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
@@ -886,6 +886,7 @@ class StaffWatchController extends Controller
                 ->where('date', $date)
                 ->where('airport_id', $airport_id)
                 ->get();
+            if(count($services)>0){
                 $services = $services->sortBy(function ($service) {
                     return [
                         Carbon::parse($service->sla_time_in),
@@ -976,91 +977,9 @@ class StaffWatchController extends Controller
             
 
 
-        foreach ($otherServices as $service) {
-            if ($service->loop_count == 1) {
-                $timeIn = Carbon::parse($service->sla_time_in);
-                $timeOut = Carbon::parse($service->sla_time_out);
-                $serviceId = $service->slaService->airlineSla->service_id;
-                $flightId = $service->flight_id; // Ensure flight_id identifies "SAMA"
-
-                $assignedRow = null;
-
-                if (in_array($serviceId, [34, 35, 39])) {
-                    // Check if there's already a row for this flight_id with the specified services
-                    foreach ($rows as $rowNumber => $row) {
-                        $rowContainsFlight = false;
-
-                        // Check if the row contains a service with the same flight_id
-                        foreach ($row as $existingService) {
-                            if ($existingService->flight_id == $flightId) {
-                                $rowContainsFlight = true;
-                                break;
-                            }
-                        }
-
-                        if ($rowContainsFlight) {
-                            // If row already has this flight's services, assign the current service here
-                            $rowTotalTime = calculateRowTotalTime($row);
-                            $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-                            if (($rowTotalTime + $newServiceTime) <= 10) {
-                                $assignedRow = $rowNumber;
-                                break;
-                            }
-                        }
-                    }
-
-                    // If no suitable row exists, create a new one
-                    if (is_null($assignedRow)) {
-                        $assignedRow = $rowCounter++;
-                        $rows[$assignedRow] = [];
-                    }
-
-                    // Assign the service to the row
-                    $rows[$assignedRow][] = $service;
-
-                    // Update the database
-                    DB::table('staff_sequences')
-                    ->where('id', $service->id)
-                        ->update(['row' => $assignedRow]);
-                }
-                 else {
-                    // Handle other services as per the original logic
-                    foreach ($rows as $rowNumber => $row) {
-                        $rowTotalTime = calculateRowTotalTime($row);
-                        $lastService = end($row);
-                        $lastEndTime = $lastService ? Carbon::parse($lastService->sla_time_out) : null;
-
-                        if (!isGapTooLarge($lastEndTime, $timeIn) && !isOverlap($timeIn, $timeOut, $row)) {
-                            $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-                            if (($rowTotalTime + $newServiceTime) <= 10) {
-                                $assignedRow = $rowNumber;
-                                break;
-                            }
-                        }
-                    }
-
-                    if (is_null($assignedRow)) {
-                        $assignedRow = $rowCounter++;
-                        $rows[$assignedRow] = [];
-                    }
-
-                    // Assign the service to the row
-                    $rows[$assignedRow][] = $service;
-
-                    // Update the database
-                    DB::table('staff_sequences')
-                    ->where('id', $service->id)
-                        ->update(['row' => $assignedRow]);
-                }
-            }
-        }
-
-
         // Assign general and specific services (other than 38, 57, and 37)
         foreach ($otherServices as $service) {
-            if($service->loop_count>1){
+           // if($service->loop_count>1){
                 $timeIn = Carbon::parse($service->sla_time_in);
                 $timeOut = Carbon::parse($service->sla_time_out);
                 $serviceId = $service->slaService->airlineSla->service_id;
@@ -1139,7 +1058,7 @@ class StaffWatchController extends Controller
                 DB::table('staff_sequences')
                     ->where('id', $service->id)
                     ->update(['row' => $assignedRow]);
-            }
+           // }
         }
 
 
@@ -1330,6 +1249,13 @@ class StaffWatchController extends Controller
                     }
                 }
 
+
+
+
+        
+
+
+            }
          
         echo "Services have been assigned to rows.";
 

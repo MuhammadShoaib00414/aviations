@@ -94,14 +94,14 @@
     <table class="table mt-4 align-middle" id="kt_table_handling_airline_service">
         <thead>
             <tr>
-                <th class="text-center">No</th>
-                <th class="text-center">Airline</th>
-                <th class="text-center">Name</th>
-                <th class="text-center">IATA</th>
-                <th class="text-center">ICAO</th>
-                <th class="text-center">Airport</th>
+                <th class="text-center text-nowrap align-middle px-2">No</th>
+                <th class="text-center text-nowrap align-middle px-2">Airline</th>
+                <th class="text-center text-nowrap align-middle px-2">Name</th>
+                <th class="text-center text-nowrap align-middle px-2">IATA</th>
+                <th class="text-center text-nowrap align-middle px-2">ICAO</th>
+                <th class="text-center text-nowrap align-middle px-2">Airport</th>
                 @foreach ($services as $service)
-                    <th class="text-center">{{ $service->abbr }}</th>
+                    <th class="text-center text-nowrap align-middle px-2">{{ $service->abbr }}</th>
                 @endforeach
             </tr>
         </thead>
@@ -186,7 +186,6 @@
                             },
                             {
                                 data: 'name',
-                                className: 'text-center'
                             },
                             {
                                 data: 'iata',

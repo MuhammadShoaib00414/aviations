@@ -248,6 +248,7 @@ Route::get('/export-billing-report', [BillingReportController::class, 'exportBil
 
 Route::get('/Billing-Report-2', [BillingReportController::class, 'index2'])->name('billingreport2');
 Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBillingReportData2'])->name('billing.report.data2');
+Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel'])->name('export.flights2');
     Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index')->middleware('can:Device Registration');
 
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
@@ -795,6 +796,7 @@ Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBilling
         // Route::view('/Shifts', 'pages.apps.hr-module.shifts.index');
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
         Route::resource('otpnetwork', OTPNetworkController::class);
+        
         Route::get('get-opt-data', [OTPNetworkController::class, 'getOPTData'])->name('get-opt-data');
         Route::get('get-opt-punctuality-data', [OTPNetworkController::class, 'GetOptPunctualityData'])->name('get-opt-punctuality-data');
 
@@ -973,7 +975,7 @@ Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBilling
             Route::get('airlines', [TelephoneDirectoryController::class, 'indexAirlines'])->name('telephone-directory-airlines');
             Route::post('/airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
             Route::get('/airlines/show', [TelephoneDirectoryController::class, 'index'])->name('telephone-directory.index');
-            Route::put('airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline']);
+            Route::put('airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline'])->name('telephone-directory.update');
             Route::delete('airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline']);
 
             // Airport Routes
@@ -991,6 +993,7 @@ Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBilling
         Route::get('/Delay-codes', [AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index')->middleware('can:Delay Codes View');
     });
     Route::get('/profile', [UserManagementController::class, 'profile'])->name('profile');
+    Route::get('/login-map', [UserManagementController::class, 'showLoginMap']);
 });
 
 Route::get('/error', function () {
