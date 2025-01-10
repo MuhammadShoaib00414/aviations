@@ -577,6 +577,8 @@ Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBilling
         Route::get('/fhr-settings/{id}', [FhrController::class, 'fhrSettings'])->name('fhr-settings');
         Route::post('/fhr-settings/{id}', [FhrController::class, 'saveFhrSettings'])->name('fhr-settings.saveFhrSettings');
 
+        Route::get('/fhr-report/{id}', [FhrController::class, 'fhrReport'])->name('fhr-report');
+
         /*Route::get('/fhr_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_fhr_setting');
         });*/
@@ -608,7 +610,7 @@ Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBilling
         //     return view('pages.apps.airlines.partials.addService');
         // });
         // Route::resource('/admin/services', ServiceController::class);
-        Route::view('/FHR-Report', 'pages.apps.airlines.partials.airline.fhr-detail-report');
+//        Route::view('/FHR-Report', 'pages.apps.airlines.partials.airline.fhr-detail-report');
         Route::get('/admin/services', [ServiceController::class, 'index'])->name('services.index')->middleware('can:Services');
         Route::get('/admin/services/create', [ServiceController::class, 'create'])->name('services.create')->middleware('can:Services Create');
         Route::post('admin/airline/service/add', [ServiceController::class, 'store'])->name('services.store');
