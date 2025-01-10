@@ -278,12 +278,12 @@
     <script>
         $(document).ready(function () {
             var fhrTable;
-            
+
             function initializeFHRDataTable(){
                 if ($.fn.DataTable.isDataTable('#airlineFHRTable')) {
                     $('#airlineFHRTable').DataTable().destroy();
                 }
-            
+
                 fhrTable = $('#airlineFHRTable').DataTable({
                     processing: true,
                             serverSide: true,
@@ -363,7 +363,7 @@
                         {data: 'pax_mvt_inf', name: 'pax_mvt_inf'},
                         {data: 'fhr', name: 'fhr',
                             render: function(data, type, row) {
-                                return `<a href="{{ url('/FHR-Report') }}?id=${row.id}">FHR</a>`;
+                                return `<a href="{{ url('/fhr-report') }}/${row.id}">FHR</a>`;
                             }
                         },
                     ],
