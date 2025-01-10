@@ -29,7 +29,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep w-200px">Telephone Directory</a></li>
+                <li><a href="#" class="secondStep w-225px">Telephone Directory</a></li>
             </ul>
         </div>
     </div>
@@ -203,7 +203,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
+                    <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add Airline Number
                     </h5>
@@ -468,32 +468,25 @@
         <script>
             $(document).ready(function() {
                 $("#addAirlineNumberForms").submit(function(event) {
-                    event.preventDefault(); // Prevent the default form submission
-
-                    // Prepare the form data
+                    event.preventDefault();
                     var form = $("#addAirlineNumberForms")[0];
                     var data = new FormData(form);
 
                     $("#btnSubmit").prop("disabled",
-                        true); // Disable the submit button to prevent duplicate submissions
+                        true);
 
                     const url = 'airlines/store';
 
                     $.ajax({
-                        url: url, // Laravel route
-                        type: 'POST', // Use 'POST' or your desired HTTP method
+                        url: url,
+                        type: 'POST',
                         data: data,
-                        processData: false, // Prevent jQuery from automatically processing the FormData
-                        contentType: false, // Prevent jQuery from setting contentType (it needs to be multipart/form-data)
+                        processData: false,
+                        contentType: false,
                         success: function(response) {
-                            // Handle successful response
                             $('#flash-message-container').html(response.flasher);
-
-                            // Hide modal and reload DataTable
                             $('#addairlineNum').modal('hide');
                             $('#airlineTelephoneTable').DataTable().ajax.reload(null, false);
-
-                            // Update form fields with response data
                             $('#airline_id').val(response.airline_id);
                             $('#department_id').val(response.department_id);
                             $('#phone_number').val(response.phone_number);
@@ -501,19 +494,14 @@
                             $('#location').val(response.location);
 
                             $("#btnSubmit").prop("disabled", false);
-
-                            // Reset the form
                             $('#addAirlineNumberForms')[0].reset();
                         },
                         error: function(xhr) {
-                            // Handle error response
                             if (xhr.status === 422) {
                                 const errors = xhr.responseJSON.errors;
-
-                                // Display validation errors
                                 if (errors.airline_id) {
                                     $('#nameError').text(errors.airline_id[
-                                        0]); // Example error field
+                                        0]);
                                 }
                                 $('#flash-message-container').html(xhr.responseJSON.flasher);
                             }
@@ -523,48 +511,6 @@
                         }
                     });
                 });
-                // const airlineNumberTable = $('#airlineTelephoneTable').DataTable({
-                //     processing: true,
-                //     serverSide: false,
-                //     ajax: {
-                //         url: '/telephone/directory/airlines',
-                //         type: 'GET',
-                //     },
-                //     columns: [{
-                //             data: null,
-                //             name: 'serial',
-                //             render: function(data, type, row, meta) {
-                //                 return meta.row + 1;
-                //             }
-                //         },
-                //         {
-                //             data: 'name',
-                //             name: 'name'
-                //         },
-                //         {
-                //             data: 'created_by',
-                //             name: 'created_by'
-                //         },
-                //         {
-                //             data: 'created_date',
-                //             name: 'created_date'
-                //         },
-                //         {
-                //             data: 'updated_by',
-                //             name: 'updated_by'
-                //         },
-                //         {
-                //             data: 'updated_date',
-                //             name: 'updated_date'
-                //         },
-                //         {
-                //             data: 'actions',
-                //             name: 'actions',
-                //             orderable: false,
-                //             searchable: false
-                //         },
-                //     ],
-                // });
                 $('#airlineTelephoneTable').DataTable({
                     serverSide: false,
                     processing: true,
@@ -613,13 +559,66 @@
                             name: 'email'
                         },
                         {
-                            data: 'action',
-                            name: 'action',
+                            data: 'actions',
+                            name: 'actions',
                             orderable: false,
                             searchable: false
                         }
                     ]
                 });
+                // $(document).on('click', '.editAirlineTelephone', function() {
+                //     var id = $(this).attr('data-id');
+                //     var url = $(this).attr('data-url');
+                //     $('#addEditModalTitle').text('Edit Airline Number');
+                //     $.ajax({
+                //         url: url,
+                //         type: 'GET',
+                //         success: function(response) {
+                //             $('select[name="airline_id"]').val(response.airline_id).trigger(
+                //                 'change'); // Use trigger for Select2
+                //             $('select[name="department_id"]').val(response.department_id).trigger(
+                //                 'change');
+                //             $('input[name="phone_number"]').val(response.phone_number);
+                //             $('input[name="email"]').val(response.email);
+                //             $('input[name="location"]').val(response.location);
+                //         },
+                //         error: function(xhr) {
+                //             console.error('Error fetching asset details:', xhr);
+                //         }
+                //     });
+
+                //     // Open the modal
+                //     $('#addairlineNum').modal('show');
+                // });
+                $(document).on('click', '.deleteAirlineTelephone', function() {
+                    var id = $(this).attr('data-id');
+                    var url = $(this).attr('data-url');
+                    var result = confirm("Are you sure you want to delete?");
+
+                    if (result) {
+                        $.ajax({
+                            url: url,
+                            type: 'DELETE',
+                            data: {
+                                _token: $('meta[name="csrf-token"]').attr('content')
+                            },
+                            success: function(response) {
+                                $('#flash-message-container').html(response.flasher);
+
+                                if (response.success) {
+                                    setTimeout(function() {
+                                        location.reload();
+                                    }, 1000);
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                console.error(xhr.responseJSON.message || error);
+                                alert('Failed to delete. Please try again.');
+                            }
+                        });
+                    }
+                });
+
 
             });
         </script>
