@@ -310,6 +310,22 @@ if ($request->has('period') && !empty($request->period)) {
 
     public function exportBillingReport(Request $request)
 {
+
+    $requestData = $request->all();
+
+// Normalize "null" strings to actual null values
+foreach ($requestData as $key => $value) {
+    if ($value === "null") {
+        $requestData[$key] = null;
+    }
+}
+// dd([
+//     'original' => $request->all(),
+//     'normalized' => $requestData,
+// ]);
+// Use the normalized data
+$request->merge($requestData);
+
     $query = DB::table('flights')
     ->join('airports as departure_airports', 'flights.departure_airport_id', '=', 'departure_airports.id')
     ->join('airports as arrival_airports', 'flights.arrival_airport_id', '=', 'arrival_airports.id')
@@ -342,8 +358,9 @@ if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
     $query->where('flights.airline_id', $request->airlines_ids);
 }
 
-if ($request->has('airport_iata_code') && !empty($request->airport_iata_code)) {
+if ($request->has('airport_iata_code') && !empty($request->airport_iata_code) && $request->airport_iata_code[0] !== null) {
     $query->whereIn('departure_airports.iata_code', $request->airport_iata_code);
+
 }
 
 if ($request->has('fromDate') && !empty($request->fromDate)) {
@@ -532,12 +549,20 @@ return Excel::download(new BillingReportExport($data),'billing_report_' . now()-
 
 public function exportToExcel(Request $request)
 {
-    // $fromDate = $request->get('fromDate');
-    // $toDate = $request->get('toDate');
+$requestData = $request->all();
 
-    // $data = Flight::query()
-    //     ->whereBetween('flight_datetime', [$fromDate, $toDate])
-    //     ->get();
+// Normalize "null" strings to actual null values
+foreach ($requestData as $key => $value) {
+    if ($value === "null") {
+        $requestData[$key] = null;
+    }
+}
+// dd([
+//     'original' => $request->all(),
+//     'normalized' => $requestData,
+// ]);
+// Use the normalized data
+$request->merge($requestData);
     $query = DB::table('flights')
     ->join('airports as departure_airports', 'flights.departure_airport_id', '=', 'departure_airports.id')
     ->join('airports as arrival_airports', 'flights.arrival_airport_id', '=', 'arrival_airports.id')
@@ -570,7 +595,7 @@ if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
     $query->where('flights.airline_id', $request->airlines_ids);
 }
 
-if ($request->has('airport_iata_code') && !empty($request->airport_iata_code)) {
+if ($request->has('airport_iata_code') && !empty($request->airport_iata_code) && $request->airport_iata_code[0] !== null) {
     $query->whereIn('departure_airports.iata_code', $request->airport_iata_code);
 }
 
