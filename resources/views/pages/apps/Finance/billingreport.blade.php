@@ -11,6 +11,9 @@
             display: none;
             /* Hidden by default */
         }
+        .text-success{
+            color: #25ab62 !important
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -187,8 +190,8 @@
     </form>
 
     <div class="row">
-        <div class="col-12 mt-1 m-t-1 pe-lg-8">
-            <div class="d-flex justify-content-end exportBtns pe-4">
+        <div class="col-12 mt-1 m-t-1">
+            <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
@@ -205,26 +208,18 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        {{-- <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                            clipboard</a> --}}
-                        <button id="copyToClipboard" class="menu-link px-3">Copy to Clipboard</button>
+                        <button id="copyToClipboard" class="menu-link px-3 tableExportBtns">Copy to Clipboard</button>
 
                     </div>
                     <div class="menu-item px-3">
-                        {{-- <a href="#" id="exportExcel" class="menu-link px-3" data-kt-export="excel">Export as
-                            Excel</a> --}}
-                        <button id="exportExcel" class="menu-link px-3">Export to Excel</button>
+                        <button id="exportExcel" class="menu-link px-3 tableExportBtns">Export to Excel</button>
 
                     </div>
                     <div class="menu-item px-3">
-                        {{-- <a href="#" id="exportCsv" class="menu-link px-3" data-kt-export="csv">Export as
-                            CSV</a> --}}
-                        <button id="exportCsv" class="menu-link px-3">Export to CSV</button>
+                        <button id="exportCsv" class="menu-link px-3 tableExportBtns">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        {{-- <a href="#" id="exportPdf" class="menu-link px-3" data-kt-export="pdf">Export as
-                            PDF</a> --}}
-                        <button id="exportPdf" class="menu-link px-3">Export to PDF</button>
+                        <button id="exportPdf" class="menu-link px-3 tableExportBtns">Export to PDF</button>
 
                     </div>
                 </div>
@@ -292,8 +287,8 @@
                     <th class="text-nowrap px-5 align-middle" rowspan="2">No Of CKIN Counters</th>
                     <th class="text-nowrap px-5 align-middle" colspan="4">Cancelled</th>
                 <tr>
-                    <th class="text-nowrap px-5 align-middle">DL Code</th>
-                    <th class="text-nowrap px-5 align-middle">Minutes</th>
+                    <th class="text-nowrap px-5 align-middle text-dark">DL Code</th>
+                    <th class="text-nowrap px-5 align-middle text-dark">Minutes</th>
                     <th class="text-nowrap px-5 align-middle">Total Delay MINs</th>
                     <th class="text-nowrap px-5 align-middle">Ind.Min</th>
                     <th class="text-nowrap px-5 align-middle">IN</th>
@@ -516,7 +511,7 @@
                             }
                             return data; // Fallback for other types or if data is missing
                         }
-                    }, //I/B FLT NO  
+                    }, //I/B FLT NO
                     {
                         data: 'arrival_airport_code',
                         name: 'arrival_airport_code'
@@ -615,11 +610,13 @@
                             }
                             return data || '';
                         },
-                        name: 'delay_type'
+                        name: 'delay_type',
+                        class: 'text-danger'
                     }, // DL Code - Code
                     {
                         data: null, // Use null to handle custom rendering logic for multiple fields
                         name: 'delay_time_combined',
+                        class: 'text-danger',
                         render: function(data, type, row) {
                             // Format the delay_time for the current flight
                             const delayTime = row.delay_time && row.delay_time.length === 4 ?
@@ -865,392 +862,6 @@
         // Initialize table on page load
         // initializeDataTable();
     });
-
-    // $(document).ready(function () {
-    //     let dataTable;
-
-    //     $('#filterForm').on('submit', function (e) {
-    //         e.preventDefault();
-
-    //         const airline = $('#airline_id').val();
-    //         const airport = $('#airport').val();
-    //         const formdata = $('#fromDate').val(); 
-    //         const todate = $('#toDate').val();  
-    //         const year =$('#yearSelect').val();
-    //         const month = $('#monthSelect').val();
-    //         const period = $('#periodSelect').val();
-
-    //         if ($.fn.DataTable.isDataTable('#BillingReportTable')) {
-    //     $('#BillingReportTable').DataTable().destroy();
-    // }
-    // // $('#BillingReportTable').empty(); // Optional: Clear the table if needed before reinitialization.
-
-
-    //         $('#tableContainer').show(); // Show the table container
-
-
-    // $('#BillingReportTable').DataTable({
-    //     dom: 'Bftip',
-    //         buttons: [
-    //             {
-    //             extend: 'excelHtml5',
-    //             text: '<i class="fa fa-file-excel-o"></i> Excel', // Add icon and custom text
-    //             className: 'btn btn-success',
-    //             title : function() {
-    //                     return "Billing-Report";
-    //                 },
-    //             titleAttr: 'Excel',
-    //             filename: 'Biling_Report_' + new Date().toISOString().slice(0, 10),
-    //             exportOptions: {
-    //                 columns: ':visible' // Export only visible columns
-    //             }
-    //         },  
-    //               {
-    //             extend: 'csvHtml5',
-    //             text: 'CSV',
-    //             className: 'btn btn-info'
-    //         },
-    //         {
-    //                 extend : 'pdfHtml5',
-    //                 title : function() {
-    //                     return "Billing-Report";
-    //                 },
-    //                 orientation : 'landscape',
-    //                 pageSize : 'A2',
-    //                 text : '<i class="fa fa-file-pdf-o"> PDF</i>',
-    //                 titleAttr : 'PDF',
-    //                 customize: function (doc) {
-    //         doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-    //         doc.content[1].layout = {
-    //             hLineWidth: function () { return 0.5; },
-    //             vLineWidth: function () { return 0.1; },
-    //             paddingLeft: function () { return 4; },
-    //             paddingRight: function () { return 4; }
-    //         };
-    //     }
-    //             } 
-    //         ],
-    //     processing: true,
-    //     serverSide: false,
-    //     searching: true,
-    //     ajax: {
-    //         url: '/Billing-Report-data', // API endpoint
-    //         type: 'GET',
-    //         data: function (d) {
-    //             d.airlines_ids = airline; 
-    //             d.airport_iata_code = airport;
-    //             d.fromDate = formdata;
-    //             d.toDate = todate;
-    //             d.year = year;  // Multi-select year
-    //             d.month = month;
-    //             d.period = period; // Include the selected period
-    //         },
-    //         error: function (xhr, error, thrown) {
-    //             // Handle error response
-    //             const response = xhr.responseJSON;
-    //             if (response && response.error) {
-    //                 alert(response.message); // Display the error message
-    //             } else {
-    //                 alert('An unexpected error occurred.');
-    //             }
-    //         }
-
-    //     },
-    //      paging: true,
-    //         pageLength: 50,
-    //         lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-    //         fixedHeader: true,
-    //         scrollX: true,   // Enable horizontal scrolling
-    //         fixedColumns: {
-    //             leftColumns: 6,
-    //         },
-
-    //     columns: [
-    //         { data: 'flight_datetime', name: 'flight_datetime', 
-
-    //     },       // Date
-    //         { data: 'departure_airport_code', name: 'departure_airport_code' }, // Station
-    //         {
-    //     data: 'flight_info', // The data field
-    //     name: 'flight_info', // The column name
-    //     render: function(data, type, row) {
-    //         if (type === 'display' && data) {
-    //             // Return the formatted HTML with styled text
-    //             return `<span class="text-danger">${data}</span>`;
-    //         }
-    //         return data; // Fallback for other types or if data is missing
-    //     }
-    // },
-    //         { data: 'ACR', name: 'ACR' },   // A/C Reg
-    //         { data: 'aircraft_type', name: 'aircraft_type' },           // A/C Type
-    //         { data: 'fo', name: 'fo',
-    //         render: function (data, type, row) {
-    //             if (type === 'display' && data) {
-    //                 return `<span class="text-success">${data}</span>`;
-    //             }
-    //                  return data; // Fallback for other types or if data is missing
-    //         }
-    //         },//I/B FLT NO  
-    //         { data: 'arrival_airport_code', name: 'arrival_airport_code' }, // TO
-    //         { data: 'statime', name: 'statime' ,
-    //         render: function(data, type, row) {
-    //             return new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-    //         } 
-    //         },  
-
-    //     { data: 'atatime', name: 'atatime',
-    //         render: function(data, type, row) {
-    //             return data ? new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
-    //         }
-    //         },                      // STD
-    //         {
-    //     data: null, // Custom rendering logic
-    //     name: 'late_arrival_minutes',
-    //     render: function(data, type, row) {
-    //         const parseTime = (timeString) => {
-    //             const [hours, minutes] = timeString.split(':').map(Number);
-    //             return hours * 60 + minutes; // Convert to total minutes
-    //         };
-
-    //         const formatMinutesToHours = (minutes) => {
-    //             const hours = Math.floor(minutes / 60);
-    //             const mins = minutes % 60;
-    //             return `${hours}.${mins.toString().padStart(2, '0')}`;
-    //         };
-
-    //         if (row.statime && row.atatime) {
-    //             const staMinutes = parseTime(new Date(row.statime).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
-    //             const ataMinutes = parseTime(new Date(row.atatime).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
-
-    //             if (ataMinutes > staMinutes) {
-    //                 const lateMinutes = ataMinutes - staMinutes;
-    //                 return formatMinutesToHours(lateMinutes); // Convert late minutes to hours with decimal precision
-    //             }
-    //         }
-
-    //         return ''; // Show nothing if conditions are not met
-    //     }
-    // }, 
-
-    //         { data: 'arrival_airport_code', name: 'arrival_airport_code' }, // FROM
-    //         // STA
-    //         { data: 'std', name: 'std',           
-    //          render: function(data, type, row) {
-    //             return new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-    //         } 
-    //     }, 
-    //                       // ATA
-    //         { data: 'atd', name: 'atd',
-    //         render: function(data, type, row) {
-    //             return data ? new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
-    //         }
-    //          },    
-    //                             // ATD
-    //         { data: 'delay_type',
-    //         render: function(data, type, row) {
-    //             if(data){
-    //                 return `${row.delay_type} ${row.delay_code}`;
-    //             }
-    //             return data || '';
-    //         }, name: 'delay_type'
-    //         },                 // DL Code - Code
-    //         {
-    //     data: null, // Use null to handle custom rendering logic for multiple fields
-    //     name: 'delay_time_combined',
-    //     render: function (data, type, row) {
-    //         // Format the delay_time for the current flight
-    //         const delayTime = row.delay_time && row.delay_time.length === 4
-    //             ? `${row.delay_time.substring(0, 2)}:${row.delay_time.substring(2, 4)}`
-    //             : null;
-
-    //         // Format the delay_time_fo for the paired flight
-    //         const delayTimeFo = row.delay_time_fo && row.delay_time_fo.length === 4
-    //             ? `${row.delay_time_fo.substring(0, 2)}:${row.delay_time_fo.substring(2, 4)}`
-    //             : null;
-
-    //         // Combine the two values based on their existence
-    //         if (delayTime && delayTimeFo) {
-    //             return `${delayTime}/${delayTimeFo}`;
-    //         } else if (delayTime) {
-    //             return delayTime;
-    //         } else if (delayTimeFo) {
-    //             return delayTimeFo;
-    //         } else {
-    //             return ''; // Return empty if both are null
-    //         }
-    //     }
-    // },
-
-    // {
-    //     data: null, // Use null for custom rendering
-    //     name: 'total_delay',
-    //     render: function (data, type, row) {
-    //         const formatTime = (time) => {
-    //             if (time && time.length === 4) {
-    //                 const hours = parseInt(time.substring(0, 2), 10);
-    //                 const minutes = parseInt(time.substring(2, 4), 10);
-    //                 return hours * 60 + minutes; // Convert to total minutes
-    //             }
-    //             return 0; // Default to 0 if invalid
-    //         };
-
-    //         // Parse delay times
-    //         const delayTime = formatTime(row.delay_time);
-    //         const delayTimeFo = formatTime(row.delay_time_fo);
-
-    //         // Calculate total delay in minutes
-    //         const totalMinutes = delayTime + delayTimeFo;
-
-    //         // If total delay is 0, return an empty string
-    //         if (totalMinutes === 0) {
-    //             return ''; // Don't show anything
-    //         }
-
-    //         // Convert total minutes back to HH:mm format
-    //         const hours = Math.floor(totalMinutes / 60);
-    //         const minutes = totalMinutes % 60;
-
-    //         return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
-    //     }
-    // },     // DL Code - Time
-    // {
-    //     data: null, // Use null for custom rendering logic
-    //     name: 'total_delay',
-    //     render: function (data, type, row) {
-    //         // Helper function to parse time in HHMM format to total minutes
-    //         const formatTime = (time) => {
-    //             if (time && time.length === 4) {
-    //                 const hours = parseInt(time.substring(0, 2), 10);
-    //                 const minutes = parseInt(time.substring(2, 4), 10);
-    //                 return hours * 60 + minutes; // Convert to total minutes
-    //             }
-    //             return 0; // Default to 0 if invalid or N/A
-    //         };
-
-    //         // Helper function to round to the nearest specified step
-    //         const roundToStep = (value, step) => {
-    //             return Math.round(value / step) * step;
-    //         };
-
-    //         // Parse delay times into minutes
-    //         const delayTimeMinutes = formatTime(row.delay_time);
-    //         const delayTimeFoMinutes = formatTime(row.delay_time_fo);
-
-    //         // Calculate total delay in minutes
-    //         const totalMinutes = delayTimeMinutes + delayTimeFoMinutes;
-
-    //         // Convert total minutes to hours as a decimal
-    //         const delayInHours = totalMinutes / 60;
-
-    //         // Round the delay in hours to the nearest 0.25
-    //         const roundedDelay = roundToStep(delayInHours, 0.25);
-
-    //         // If rounded delay is 0, return an empty string
-    //         if (roundedDelay === 0) {
-    //             return '';
-    //         }
-
-    //         // Return the rounded delay
-    //         return roundedDelay.toFixed(2); // Ensure 2 decimal places for consistency
-    //     }
-    // },
-    // {
-    //     data: 'total_pax_In', // This matches the computed column from the query
-    //     name: 'total_pax_In', // The column name
-    //     render: function(data, type, row) {
-    //         return data !== null ? data : ''; // Show 'N/A' if the data is null
-    //     }
-    // },        
-    //         { data: 'pax_inf_fo', name: 'pax_inf_fo'}, 
-    //         {
-    //     data: 'pax_tra',
-    //     name: 'pax_tra',
-    //     render: function (data) {
-    //         return data ? data : ''; // Return empty string for null values
-    //     }
-    // },
-    // {
-    //     data: 'inf',
-    //     name: 'inf',
-    //     render: function (data) {
-    //         return data ? data : ''; // Return empty string for null values
-    //     }
-    // },
-    //         {
-    //     data: null, // Use null because the data will be computed
-    //     name: 'total_pax_out', // Name for the column
-    //     render: function(data, type, row) {
-    //         // Ensure the required fields are available and handle null values
-    //         const paxYActual = row.pax_y_actual ? parseInt(row.pax_y_actual, 10) : '';
-    //         const paxCActual = row.pax_c_actual ? parseInt(row.pax_c_actual, 10) : '';
-
-    //         // Compute the total
-    //         const totalPaxOut = paxYActual + paxCActual;
-
-    //         // Return the computed value
-    //         return totalPaxOut;
-    //     }
-    // },
-    //         { data: 'pax_inf_actual', name: 'pax_inf_actual' },         // PAX - INF
-    //         { data: 'umnr_value', name: 'UMNR' },
-    //         { data: 'umnr_out_value', name: 'UMNR_out' },         // Baggage IN - PCs
-    //         { data: 'No_Of_Ckin', name: 'No_Of_Ckin'}, // No_Of_Ckin Counter
-    //         { data: 'cancel_by_name', name: 'cancel_by_name'},
-    //         { data: 'cancellation_received_at', name: 'DateTime'}, // Cancelation Date Time
-    //         { data: 'cancellation_received_at', name: 'cancel_time' },// Cancellation Recived At
-    //         { data: 'cancellation_reason', name: 'cancellation_reason' },//cancellation_reason
-    //         // { data: 'cargo_pcs', name: 'cargo_pcs' },             // Cargo IN - PCs
-
-    //         // No. of CKIN Counters
-
-    //     ],
-
-    //         order: [[0, 'desc']] // Default sorting by the first column (flight_datetime) in ascending order
-
-    //     });
-
-    // // $('#generate').on('click', function () {
-    // //     table.ajax.reload();
-    // // });
-
-    //     var table = $('#BillingReportTable').DataTable();
-
-    //     // // Custom search
-    //     $('#search').on('keyup', function() {
-    //         table.search(this.value).draw();
-    //     });
-
-    // // $('#reset').on('click', function() {
-    // //     location.reload();
-    // // });
-    // // Reset Filters and Reload DataTable
-    // // $('#resetButton').on('click', function () {
-    // //     $('#airline_id').val('').trigger('change');  // Reset airline filter
-    // //     $('#airport').val('').trigger('change');  // Reset airport filter
-    // //     $('#fromDate').val('');  // Reset from date
-    // //     $('#toDate').val('');  // Reset to date
-    // //     $('#BillingReportTable').DataTable().ajax.reload();  // Reload DataTable
-    // // });
-    //     // Reset filters
-    //     $('#resetButton').on('click', function () {
-    //         $('#airline_id').val('');
-    //         $('select[name="airlines_ids[]"]').val('')
-    //         $('#airport').val('');
-    //         $('#fromDate').val('');
-    //         $('#toDate').val('');
-    //         $('#yearSelect').val('');
-    //         $('#monthSelect').val('');
-    //         $('#periodSelect').val('');
-    //         $('#search').val('');
-    //         $('#tableContainer').hide(); // Show the table container
-    //         table.ajax.reload();
-    //     });
-    // // Generate Report with Filters
-    // $('#generateButton').on('click', function () {
-    //     $('#BillingReportTable').DataTable().ajax.reload();  // Reload DataTable with filters
-    // });
-    // });
-    // });
 
 
 
