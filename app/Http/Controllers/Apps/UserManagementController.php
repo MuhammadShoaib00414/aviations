@@ -82,6 +82,21 @@ class UserManagementController extends Controller
                 }
             })
             ->get();
+            foreach ($employees as $employee) {
+                // Default image logic based on avatar or gender
+                if (isset($employee->user) && !empty($employee->user->avatar)) {
+                    $employee->profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+                } else {
+                    if ($employee->gender === 'Male') {
+                        $employee->profileImage = asset('uploads/avatar/male.jpg');
+                    } elseif ($employee->gender === 'Female') {
+                        $employee->profileImage = asset('uploads/avatar/female.jpg');
+                    } else {
+                        $employee->profileImage = asset('uploads/avatar/male.jpg'); // Default image
+                    }
+                }
+            }
+        
 
         return view('pages.apps.user-management.users.list', compact('employees', 'filteredRoles', 'departments'));
     }
@@ -120,7 +135,7 @@ class UserManagementController extends Controller
 
         foreach ($modules as $module) {
             $moduleRow = [
-                "name"          => $module->name,
+                "name"          => $module->subname,
                 "permission_id" => $module->permission ? $module->permission->id : "",
                 "row_span"      => 0,
             ];
@@ -148,7 +163,7 @@ class UserManagementController extends Controller
                                 }
 
                                 $subLinks1[] = [
-                                    "name"          => $child2->name,
+                                    "name"          => $child2->subname,
                                     "permission_id" => $child2->permission ? $child2->permission->id : "",
                                     "children"      => $permissions,
                                     "row_span"      => 1,
@@ -176,7 +191,7 @@ class UserManagementController extends Controller
                         }
 
                         $subLinks[] = [
-                            "name"          => $child1->name,
+                            "name"          => $child1->subname,
                             "permission_id" => $child1->permission ? $child1->permission->id : "",
                             "children"      => $subLinks1,
                             "row_span"      => $child1RowSpan,
@@ -212,7 +227,7 @@ class UserManagementController extends Controller
                 }
 
                 $childrenLinks[] = [
-                    "name"          => $child->name,
+                    "name"          => $child->subname,
                     "permission_id" => $child->permission ? $child->permission->id : "",
                     "children"      => $subLinks,
                     "row_span"      => $childRowSpan,
@@ -357,6 +372,7 @@ class UserManagementController extends Controller
     {
         $employee = Employee::findOrFail($id);
         $selectedAction = $request->input('user_actions');
+        // dd($selectedAction);
 
         if (!$selectedAction) {
             Flasher::addError('No action selected.');
@@ -400,7 +416,11 @@ class UserManagementController extends Controller
         } elseif ($action === 'Permanent delete staff') {
             $employee->delete();
             Flasher::addSuccess('Employee permanently deleted.');
-        }
+        } elseif ($action === 'Bypass Proxy') {
+            $employee->bypass_proxy = 1;
+            $employee->save();
+            Flasher::addSuccess('Bypass Proxy activated successfully.');
+        } 
 
         return response()->json(['success' => true, 'flash' => true]);
     }
@@ -413,6 +433,37 @@ class UserManagementController extends Controller
         // Use Laravel's Password Reset functionality
         \Password::broker()->sendResetLink(['email' => $employee->user->email]);
     }
+
+
+    public function showLoginMap()
+    {
+        $loginLocations = DB::table('user_logs as l1')
+            ->join('users', 'l1.user_id', '=', 'users.id')
+            ->select(
+                'l1.latitude',
+                'l1.longitude',
+                'l1.created_at',
+                'l1.event',  // Add this
+                'users.name as user_name',
+                DB::raw('(
+                    SELECT event 
+                    FROM user_logs as l2 
+                    WHERE l2.user_id = l1.user_id 
+                    ORDER BY l2.created_at DESC 
+                    LIMIT 1
+                ) as last_event')
+            )
+            ->whereNotNull('l1.latitude')
+            ->whereNotNull('l1.longitude')
+            ->whereIn('l1.event', ['login', 'logout'])  // Add this line
+            ->get();
+        
+        // Debug output
+        \Log::info('Map data:', $loginLocations->toArray());
+                
+        return view('login-map', compact('loginLocations'));
+    }
+    
 
     private function deleteUserSessions($employee)
     {

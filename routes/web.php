@@ -248,6 +248,7 @@ Route::get('/export-billing-report', [BillingReportController::class, 'exportBil
 
 Route::get('/Billing-Report-2', [BillingReportController::class, 'index2'])->name('billingreport2');
 Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBillingReportData2'])->name('billing.report.data2');
+Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel'])->name('export.flights2');
     Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index')->middleware('can:Device Registration');
 
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
@@ -990,6 +991,7 @@ Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBilling
         Route::get('/Delay-codes', [AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index')->middleware('can:Delay Codes View');
     });
     Route::get('/profile', [UserManagementController::class, 'profile'])->name('profile');
+    Route::get('/login-map', [UserManagementController::class, 'showLoginMap']);
 });
 
 Route::get('/error', function () {
