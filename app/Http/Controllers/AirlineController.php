@@ -577,7 +577,7 @@ class AirlineController extends Controller
 
                         // Make the total flight count bold
                         $firstFlightsCount = $data['flights_count'];
-                       
+
 
                         return $firstFlightsCount > 0 ? $data : null;
                     })->filter()->sortByDesc('flights_count')->values();
@@ -2212,7 +2212,7 @@ class AirlineController extends Controller
                     })->filter(function ($data) {
                         return $data['flights_count'] > 0; // Only include airlines with a flights_count greater than 0
                     })->sortByDesc('flights_count') // Sort by flights_count in descending order
-                        ->values(); // Re-index the filtered and sorted collection
+                    ->values(); // Re-index the filtered and sorted collection
 
                     return response()->json([
                         'data' => $monthlyData->values(), // Ensure the filtered and sorted collection is re-indexed
@@ -3064,7 +3064,8 @@ class AirlineController extends Controller
         $airports = Airport::where('handling_airport', 1)->get();
         return view('pages.apps.airlines.index', compact('airlines', 'years', 'airports'));
     }
-    
+
+
     public function store(Request $request)
     {
         $request->validate([
@@ -3388,13 +3389,8 @@ class AirlineController extends Controller
                 ->where('caam.airline_id', $airlineId)
                 ->whereNotIn('u.id', $employees_ids)
                 ->get();
-            // dd(($employees));
             $staffapproservices = Service::select('name', 'id', 'abbr')->get();
             // $airportData = DB::table('airports')->pluck('icao_code', 'id');
-            // $airportData = DB::table('airports')->pluck('iata_code', 'id')->toArray();
-            
-            
-
             return view(
                 'pages.apps.airlines.partials.list',
                 [
@@ -4245,50 +4241,39 @@ class AirlineController extends Controller
             $isEdit = $request->isEdit;
             \DB::statement("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
             $records = \App\Models\StaffAirport::query()->with('employee','employee.user')->where('airline_id',$airline_id)->groupBy('employee_id')->get();
-
             $airport_ids = DB::table('airline_sla')->where('airline_id', $airline_id)->distinct()->pluck('airport_id')->toArray();
-
             $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code','icao_code')->whereIn('id',$airport_ids)->orderBy('iata_code', 'ASC')->get();
-
             // $airport_ids = DB::table('airline_sla')->where('airline_id', $airline_id)->distinct()->pluck('airport_id')->toArray();
-
             $staffServiceedit_ids = DB::table('airline_sla')
                 // ->whereIn('airport_id', $airport_ids)
                 ->where('airline_id', $airline_id)
                 ->pluck('service_id')
                 ->toArray();
-
             $customOrder = ['CKIN', 'GATE', 'ADMN', 'LOFO', 'QHOST', 'ASVC', 'SPVR', 'TRC'];
             $orderByCase = [];
             foreach ($customOrder as $index => $abbr) {
                 $orderByCase[] = "WHEN abbr = '{$abbr}' THEN {$index}";
             }
             $orderByQuery = implode(' ', $orderByCase);
-
             $staffServiceedit = DB::table('services')
                 ->whereIn('id', $staffServiceedit_ids)
                 ->orderByRaw("CASE {$orderByQuery} ELSE 99 END")
                 ->get();
 
             $servicesGroupedByUser = DB::table('staff_airline_slas')
-                ->where('airline_id', $airline_id ?? 0) 
+                ->where('airline_id', $airline_id ?? 0)
                 ->groupBy('service_id')
                 ->pluck('service_id')
                 ->toArray();
-
             $tableHtml = view('pages.apps.airlines.table.approved_staff_listing', compact('records','h_airports','servicesGroupedByUser','staffServiceedit','airline_id','isEdit'))->render();
-
             return response()->json(['html' => $tableHtml]);
-
             /*return DataTables::of($instance)
                 ->addIndexColumn()
                 ->addColumn('action', function ($row) {
                     return '<a  href="javascript:void(0);" data-id="2" class="AirlineDeletes" id="AirlineDelete" data-employee-id="'.$row->employee_id.'" data-airline-id="'. $row->id.'">
                             <button class="deleteBtn rounded">Delete</button>
                         </a>';
-
                 })
-
                 ->addColumn('picture', function ($row) {
                     $profileImage = isset($row->employee->user) && !empty($row->employee->user->avatar)
                         ? asset('uploads/avatar/' . $row->employee->user->avatar)
@@ -4297,23 +4282,21 @@ class AirlineController extends Controller
                             : asset('uploads/avatar/male.jpg'));
                     return '<img class="rounded-circle" width="40" height="40" src="'.$profileImage.'" alt="Profile Image">';
                 })
-
                 ->addColumn('name', function ($row) {
                     $route = route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($row->employee->id)]);
                     return '<a href="'.$route.'">'.$row->employee?->name.'</a>';
                 })
-
                 ->addColumn('station', function ($row) {
                     return $row->employee?->user?->airport->iata_code;
                 })
-
                 ->addColumn('authorized_airports', function ($item) use($h_airports) {
                     return view('pages.apps.airlines.table.authorized_airports', compact('h_airports'))->render();
                 })
-
                 ->rawColumns(['action','picture','name','station','authorized_airports'])
                 ->make(true);*/
         }
     }
+
+
 
 }

@@ -3623,6 +3623,46 @@ class FlightCommController extends Controller
             $group_3 = trim($group_3);
         }
 
+        $group_4 ="";
+        $before_arrival = !empty($request->before_arrival)?$request->before_arrival : '';
+        $before_departure = !empty($request->before_departure)?$request->before_departure : '';
+        $after_departure = !empty($request->after_departure)?$request->after_departure : '';
+
+        $group_4 .= '<table class="table chat-table"><tbody>';
+
+        if (!empty($before_arrival)) {
+            $before_arrival = !empty($before_arrival) ? $this->highlightChanges($trc_exist->before_arrival ?? '', $before_arrival) : ($trc_exist->before_arrival ?? null);
+
+            $group_4 .= '<tr>';
+            $group_4 .= '<td>Before Arrival</td>';
+            $group_4 .= '<th>' . $before_arrival . '</th>';
+            $group_4 .= '</tr>';
+        }
+
+        if (!empty($before_departure)) {
+            $before_departure = !empty($before_departure) ? $this->highlightChanges($trc_exist->before_departure ?? '', $before_departure) : ($trc_exist->before_departure ?? null);
+
+            $group_4 .= '<tr>';
+            $group_4 .= '<td>Before Departure</td>';
+            $group_4 .= '<th>' . $before_departure . '</th>';
+            $group_4 .= '</tr>';
+        }
+
+        if (!empty($after_departure)) {
+            $after_departure = !empty($after_departure) ? $this->highlightChanges($trc_exist->after_departure ?? '', $after_departure) : ($trc_exist->after_departure ?? null);
+
+            $group_4 .= '<tr>';
+            $group_4 .= '<td>After Departure</td>';
+            $group_4 .= '<th>' . $after_departure . '</th>';
+            $group_4 .= '</tr>';
+        }
+
+        $group_4 .= '</tbody></table>';
+
+        $group_4 = preg_replace('/\s+/', ' ', $group_4);
+        $group_4 = trim($group_4);
+
+
         if (!is_null($request->aircraft_type_id)) {
             $flight_update_array['aircraft_type_id']   =  $request->aircraft_type_id;
             $flight_seq_update_array['aircraft_type_id']   =  $request->aircraft_type_id;
@@ -3655,6 +3695,16 @@ class FlightCommController extends Controller
 
 
         if ($trc_exist) {
+            if (!is_null($request->before_arrival)) {
+                $trc_exist->before_arrival = $request->before_arrival;
+            }
+            if (!is_null($request->before_departure)) {
+                $trc_exist->before_departure = $request->before_departure;
+            }
+            if (!is_null($request->after_departure)) {
+                $trc_exist->after_departure = $request->after_departure;
+            }
+
             if (!is_null($request->name)) {
                 $trc_exist->name = $request->name;
             }
@@ -3762,6 +3812,15 @@ class FlightCommController extends Controller
             $trc_exist->save();
         } else {
             $trc = new TRC();
+            if (!is_null($request->before_arrival)) {
+                $trc->before_arrival = $request->before_arrival;
+            }
+            if (!is_null($request->before_departure)) {
+                $trc->before_departure = $request->before_departure;
+            }
+            if (!is_null($request->after_departure)) {
+                $trc->after_departure = $request->after_departure;
+            }
             if (!is_null($request->name)) {
                 $trc->name = $request->name;
             }
@@ -3867,11 +3926,11 @@ class FlightCommController extends Controller
             $trc->save();
         }
 
-        if (!empty($group_1) || !empty($group_2) || !empty($group_3)) {
+        if (!empty($group_1) || !empty($group_2) || !empty($group_3) || !empty($group_4)) {
             $data = [
                 'flight_id' => $request->flight_id,
                 'sender_id' => Auth::user()->id,
-                'other' => "<div class='rounded'>$group_1$group_2$group_3</div>",
+                'other' => "<div class='rounded'>$group_1$group_2$group_3$group_4</div>",
                  'message_from' =>  'TRC'
             ];
 

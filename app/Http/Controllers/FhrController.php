@@ -5,7 +5,10 @@ use App\Models\Admin\AirlineFhrField;
 use App\Models\Admin\AirlinePtsField;
 use App\Models\Admin\Airport;
 use App\Models\Fhr;
+use App\Models\HRM\RosterService;
+use App\Models\HRM\RosterServiceClient;
 use App\Models\Pts;
+use App\Models\TRC;
 use Illuminate\Http\Request;
 use App\Models\Admin\Flight;
 use Carbon\Carbon;
@@ -119,6 +122,8 @@ class FhrController extends Controller
             ->where('id', $id)
             ->first();
 
+
+
         // Find Out-Bound or In-Bound
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
@@ -171,12 +176,17 @@ class FhrController extends Controller
             }
 
         }
-//        dd($inbound_pairing_flight);
+
 
 
 
         $fhr = Fhr::where('flight_id', $id)->get();
         $pts = Pts::where('flight_id', $id)->first();
+        $trc = TRC::where('flight_id', $id)->first();
+
+        // Show Staff
+        $staffs = RosterService::where('flight_id', $id)->get();
+
 
         // Calculate Total Time on Land
         $on_land = strtotime($flight->atd ?? '00:00:00');
@@ -226,6 +236,6 @@ class FhrController extends Controller
                 'totalBoardingTime','inbound_pairing_flight','outbound_pairing_flight'
             ,'totalTimeOnLand','totalFuelingTime','totalLoadingTime','totalUnloadingTime',
             'totalCateringTime','totalLandMinute','totalCleaningMinute','totalBoardingMinute',
-            'totalFuelingMinute','totalLoadingMinute','totalUnloadingMinute'));
+            'totalFuelingMinute','totalLoadingMinute','totalUnloadingMinute','trc','staffs'));
     }
 }
