@@ -93,34 +93,11 @@
                             </div>
                         @endforeach
                     @endif
-                    {{-- <div class="row mt-2">
-                            <div class="col-3 p-0">
-                                <div class="input-group">
-                                    <input type="text" name="fhr_fields[]" autocomplete="off" class="input rounded ">
-                                </div>
-                            </div>
-                            <div class="col-4 ps-0">
-                                <div class="d-flex text-end">
-                                    <button type="button" class="button ms-1 border-0 bg-transparent">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon addField">
-                                            <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
-                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                        </svg>
-                                    </button>
-                                    <button type="button" class="button border-0 bg-transparent">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus removeField">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-                        </div> --}}
                 </div>
 
 
                 <div class="col-lg-4 col-sm-6">
-                    <label class="text-16px">Select Pts Option</label>
+                    <label class="text-16px">Select PIS Option</label>
                     <div class="row mt-2">
                         <div class="col-8 p-0">
                             <div class="input-group">
@@ -149,9 +126,14 @@
             $(document).ready(function() {
                 $(document).on('click', '.addField', function() {
                     var self = $(this);
-                    let row = self.closest('.row').clone();
-                    row.find('input').val('');
-                    self.closest('.row').after(row);
+                    let rowCount = $('.row').length;
+                    if (rowCount < 17) {
+                        let row = self.closest('.row').clone();
+                        row.find('input').val('');
+                        self.closest('.row').after(row);
+                    } else {
+                        alert('You can only add a maximum of 10 rows.');
+                    }
                 });
 
                 $(document).on('click', '.removeField', function() {
