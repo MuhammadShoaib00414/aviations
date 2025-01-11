@@ -521,6 +521,10 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
         Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index');
         Route::post('/authorize-access', [AirlineController::class, 'authorizeAccess'])->name('authorize.access');
 
+        //Approved Staff
+        Route::get('/admin/airlines/approved-staff/{id}', [AirlineController::class, 'approvedStaffList'])->name('airline.approvedStaffList');
+
+
         Route::post('/admin/airlines/general/update', [AirlineController::class, 'generalupdate'])->name('airline.generalupdate');
         Route::get('/admin/airline/info', [AirlineController::class, 'airline_info'])->name('airline-info.index');
         Route::get('/admin/airline/sla', [AirlineController::class, 'sla'])->name('airline-sla.index');
