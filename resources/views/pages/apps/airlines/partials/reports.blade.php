@@ -3,13 +3,6 @@
         display: flex;
         justify-content: center
     }
-
-    #ms-list-1 button {
-        width: 88% !important;
-    }
-    #ms-list-1 {
-        justify-content: end
-    }
 </style>
 
 <div class="card my-2">
@@ -29,6 +22,8 @@
             <div class="col mt-4">
                 <label class="mb-0 ps-8">Airline</label>
                 <div class="d-flex">
+                    <div class="w-25px">
+                    </div>
                     <div class="input-group justify-content-center">
                         <select class="multiselect" name="airline[]" multiple>
                             @foreach ($airlines as $airline)
@@ -1295,7 +1290,7 @@
                 if (period === 'daily' && dateFrom && dateTo) {
                     const fromDate = new Date(dateFrom);
                     const toDate = new Date(dateTo);
-                    
+
                     const selectedMonths = [];
                     const selectedYears = [];
                     let currentDate = new Date(dateFrom); // Clone the start date
@@ -1507,35 +1502,6 @@
 <style>
     .ms-options-wrap>.ms-options .ms-selectall {
         text-transform: capitalize !important;
-
-    }
-
-    .ms-options-wrap>.ms-options .ms-selectall {
-        text-transform: capitalize !important;
-    }
-
-    div#kt_airline_reports_yearly_length {
-        position: absolute !important;
-        right: 0 !important;
-    }
-
-    div#kt_table_handling_airlines_length {
-        position: absolute !important;
-        right: 0 !important;
-    }
-
-    div.dataTables_wrapper div.dataTables_filter {
-        text-align: left !important;
-    }
-</style>
-<style scoped>
-    /* .dataTables_scrollHeadInner {
-        width: 1588px !important;
-        padding-right: 0px !important;
-    } */
-
-    td {
-        text-align: center !important;
     }
 
     table.dataTable {

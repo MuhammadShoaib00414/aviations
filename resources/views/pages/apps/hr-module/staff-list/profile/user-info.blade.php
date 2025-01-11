@@ -47,7 +47,7 @@
 
 
 <div class="card-body">
-    
+
     <div class="d-flex flex-wrap flex-sm-nowrap">
         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
             @csrf
@@ -347,10 +347,10 @@
                     <div class="mt-6 col-lg-6 col-sm-6 {{ $userDetail->contractor == 0 ? 'hidden' : '' }}"
                         id="companySelect">
                         <div class="row w-100">
-                            <div class="col-5 pe-0">
+                            <div class="col-4">
                                 {{ Form::label('company_id', __('Select Company'), ['class' => 'text-nowrap text-dark']) }}
                             </div>
-                            <div class="col-7 px-0">
+                            <div class="col-8">
                                 <div class="form-icon-user">
                                     <select name="company_id" id="company_id" class="input rounded h-30px "
                                         required>
@@ -376,14 +376,14 @@
                                         'class' => 'h-40px',
                                         'id' => 'contractor_yes',
                                     ]) !!}
-                                    {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                                    {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-n2 fs-5']) !!}
                                 </div>
                                 <div class="d-flex justify-content-center align-items-center">
                                     {!! Form::radio('contractor', '0', $userDetail->contractor == 0, [
                                         'class' => 'h-40px',
                                         'id' => 'contractor_no',
                                     ]) !!}
-                                    {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                                    {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-n2 fs-5']) !!}
                                 </div>
                             </div>
                         </div>
@@ -420,19 +420,19 @@
                                 <div class="d-flex justify-content-center align-items-center">
                                     <input type="radio" id="g_male" value="Male" name="gender" class="h-40px"
                                         {{ $userDetail->gender == 'Male' ? 'checked' : '' }}>
-                                    <label class="form-check-label bg-transparent mt-2 fs-5"
+                                    <label class="form-check-label bg-transparent mt-n2 fs-5"
                                         for="g_male">{{ __('Male') }}</label>
                                 </div>
                                 <div class="d-flex justify-content-center align-items-center">
                                     <input type="radio" id="g_female" value="Female" name="gender" class="h-40px"
                                         {{ $userDetail->gender == 'Female' ? 'checked' : '' }}>
-                                    <label class="form-check-label bg-transparent mt-2 fs-5"
+                                    <label class="form-check-label bg-transparent mt-n2 fs-5"
                                         for="g_female">{{ __('Female') }}</label>
                                 </div>
                                 <div class="d-flex justify-content-center align-items-center">
                                     <input type="radio" id="g_diver" value="Diver" name="gender" class="h-40px"
                                         {{ $userDetail->gender == 'Diver' ? 'checked' : '' }}>
-                                    <label class="form-check-label bg-transparent mt-2 fs-5"
+                                    <label class="form-check-label bg-transparent mt-n2 fs-5"
                                         for="g_diver">{{ __('Diver') }}</label>
                                 </div>
 

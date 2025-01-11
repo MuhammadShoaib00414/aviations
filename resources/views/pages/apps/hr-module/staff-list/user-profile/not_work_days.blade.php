@@ -71,7 +71,7 @@
                             </div>
                         @else
                             <div class="d-flex align-items-center">
-                                <div class=" bg-transparent border-0 ms-1 remove-time-range">
+                                <div class=" bg-transparent border-0 ms-1 remove-time-range px-0">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                                         <path stroke-linecap="round" stroke-linejoin="round"
                                             d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -93,7 +93,7 @@
                 <strong><label class="col-form-label text-dark">{{ __('Date') }}</label></strong>
             </div>
         </div>
-        <div class="col-lg-9 col-sm-12  date-range">
+        <div class="col-lg-9 col-sm-12  date-range px-0">
             <div class="container">
                 <div class="row my-2 date-range-row">
                     @if (!empty($employeenotavailabilityDate) && count($employeenotavailabilityDate) > 0)
@@ -127,7 +127,7 @@
                                         </button>
                                     @else
                                         <!-- Remove Button -->
-                                        <button class="bg-transparent border-0 ms-1 remove-date-range" type="button">
+                                        <button class="bg-transparent border-0 ms-1 remove-date-range px-0" type="button">
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                                                 <path stroke-linecap="round" stroke-linejoin="round"
                                                     d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -154,7 +154,7 @@
                         <div class="col-lg-4 col-sm-12 mb-4">
                             <div class="d-flex align-items-center">
                                 <!-- Add Button -->
-                                <button class="bg-transparent border-0 ms-1 add-date-range" type="button">
+                                <button class="bg-transparent border-0 ms-1 add-date-range px-0" type="button">
                                     <svg xmlns="http://www.w3.org/2000/svg"
                                         style="width: 23px; height: 23px; cursor: pointer;" viewBox="0 0 24 24"
                                         class="icon">
@@ -219,7 +219,7 @@
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-12">
-                                            <button class=" bg-transparent border-0 ms-1 remove-time-range" type="submit">
+                                            <button class=" bg-transparent border-0 ms-1 remove-time-range px-0" type="submit">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
                         </svg>
@@ -276,27 +276,27 @@
             <div class="row time-range my-2">
                 <div class="col-lg-4 col-sm-12 mb-4">
                     <div class="form-group">
-                        <input class="input rounded datepicker" 
-                               type="text" 
-                               name="from_date_time[]" 
-                               autocomplete="off" 
-                               readonly="readonly" 
+                        <input class="input rounded datepicker"
+                               type="text"
+                               name="from_date_time[]"
+                               autocomplete="off"
+                               readonly="readonly"
                                value="">
                     </div>
                 </div>
                 <div class="col-lg-4 col-sm-12 mb-4">
                     <div class="form-group">
-                        <input class="input rounded datepicker" 
-                               type="text" 
-                               name="to_date_time[]" 
-                               autocomplete="off" 
-                               readonly="readonly" 
+                        <input class="input rounded datepicker"
+                               type="text"
+                               name="to_date_time[]"
+                               autocomplete="off"
+                               readonly="readonly"
                                value="">
                     </div>
                 </div>
                 <div class="col-lg-4 col-sm-12 mb-4">
                     <div class="d-flex align-items-center">
-                        <button class="bg-transparent border-0 ms-1 remove-date-range" type="button">
+                        <button class="bg-transparent border-0 ms-1 remove-date-range px-0" type="button">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
                             </svg>
