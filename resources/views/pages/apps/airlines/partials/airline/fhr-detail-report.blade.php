@@ -19,6 +19,13 @@
             border: 0px !important;
             border-right: 0px !important;
         }
+ textarea:disabled ~ label {
+    transform: translateY(-50%) scale(0.8);
+    background-color: #ffffff;
+    padding: 0rem;
+    color: #032e66;
+    height: 5px;
+}
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -114,11 +121,11 @@
                                                     <td> : {{$flight_outbound->flight_info}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td> Aircraft Type</td>
+                                                    <td> A/C Type</td>
                                                     <td> : {{$aircraftType->icao}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td> Aircraft Reg</td>
+                                                    <td> A/C Reg</td>
                                                     <td> : {{$aircraft->icao_code}}</td>
                                                 </tr>
                                                 <tr>
@@ -158,11 +165,11 @@
                                                     <td>: {{$flight->flight_info}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td> Aircraft Type</td>
+                                                    <td>A/C Type</td>
                                                     <td>: {{$flight->aircraftType->icao}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td> Aircraft Reg</td>
+                                                    <td>A/C Reg</td>
                                                     <td>@if($flight->aircraft)
                                                             : {{ $flight->aircraft->icao_code }}
                                                         @else
@@ -210,12 +217,13 @@
                                                     <td>{{$inbound_pairing_flight->flight_info}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td> Aircraft Type</td>
+                                                    <td>A/C Type</td>
                                                     <td> : {{$aircraftType->icao}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td> Aircraft Reg</td>
-                                                    <td> : {{$aircraft->icao_code }}</td>
+                                                    <td> A/C Reg</td>
+                                                    <td> : {{ $aircraft ? $aircraft->icao_code :''}}
+                                                    </td>
                                                 </tr>
                                                 <tr>
                                                     <td> STA</td>
@@ -244,7 +252,7 @@
                                                     <td>: {{$flight->aircraftType->icao}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td> Aircraft Reg</td>
+                                                    <td> A/C Reg</td>
                                                     <td> : <td>@if($flight->aircraft)
                                                             : {{ $flight->aircraft->icao_code }}
                                                         @else
@@ -394,7 +402,7 @@
                                             <div class="col-2 text-center">
                                                 Y
                                             </div>
-                                            <div class="col-2 text-center">
+                                            <div class="col-2 text-center px-1">
                                                 Total
                                             </div>
                                             <div class="col-2 text-center">
@@ -402,19 +410,19 @@
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-2">
+                                            <div class="col-2 text-center">
                                                 {{ $flight->pax_a_booked ?? ''}}
                                             </div>
-                                            <div class="col-2">
+                                            <div class="col-2 text-center">
                                                 {{ $flight->pax_c_booked ?? ''}}
                                             </div>
-                                            <div class="col-2">
+                                            <div class="col-2 text-center">
                                                 {{ $flight->pax_w_booked ?? ''}}
                                             </div>
-                                            <div class="col-2">
+                                            <div class="col-2 text-center">
                                                 {{ $flight->pax_y_booked ?? ''}}
                                             </div>
-                                            <div class="col-2">
+                                            <div class="col-2 text-center">
                                                 {{
                                                       ($flight->pax_a_booked ?? '0') +
                                                       ($flight->pax_c_booked ?? '0') +
@@ -422,7 +430,7 @@
                                                       ($flight->pax_y_booked ?? '0')
                                                   }}
                                             </div>
-                                            <div class="col-2">
+                                            <div class="col-2 text-center">
                                                 {{ $flight->pax_inf_booked ?? ''}}
                                             </div>
                                         </div>
@@ -444,7 +452,7 @@
                                             <div class="col-2 text-center">
                                                 Y
                                             </div>
-                                            <div class="col-2 text-center">
+                                            <div class="col-2 text-center px-1">
                                                 Total
                                             </div>
                                             <div class="col-2 text-center">
@@ -452,19 +460,19 @@
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-2">
+                                            <div class="col-2 text-center">
                                                 {{ $flight->pax_a_actual ?? ''}}
                                             </div>
-                                            <div class="col-2">
+                                            <div class="col-2 text-center">
                                                 {{ $flight->pax_c_actual ?? ''}}
                                             </div>
-                                            <div class="col-2">
+                                            <div class="col-2 text-center">
                                                 {{ $flight->pax_w_actual ?? ''}}
                                             </div>
-                                            <div class="col-2">
+                                            <div class="col-2 text-center">
                                                 {{ $flight->pax_y_actual ?? ''}}
                                             </div>
-                                            <div class="col-2">
+                                            <div class="col-2 text-center">
 
                                                 {{
                                                     (int) ($flight->pax_a_actual ?? 0) +
@@ -473,7 +481,7 @@
                                                     (int) ($flight->pax_y_actual ?? 0)
                                                 }}
                                             </div>
-                                            <div class="col-2">
+                                            <div class="col-2 text-center">
                                                 {{ $flight->pax_inf_actual ?? ''}}
                                             </div>
                                         </div>
@@ -493,27 +501,30 @@
                                             <div class="col-2 text-center">TOTAL</div>
                                         </div>
                                         <div class="row">
+                                            <div class="col-2 text-center">WT</div>
+                                            <div class="col-1 text-center">PCS</div>
                                             <div class="col-1 text-center">WT</div>
-                                            <div class="col-1 text-center">PCS WT</div>
-                                            <div class="col-1 text-center">WT</div>
-                                            <div class="col-1 text-center">WT</div>
-                                            <div class="col-1 text-center">WT</div>
+                                            <div class="col-2 text-center">WT</div>
+                                            <div class="col-2 text-center">WT</div>
+                                            <div class="col-2 text-center">WT</div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-1">
+                                            <div class="col-2 text-center">
                                                 {{ $flight->cargo ?? '' }}
                                             </div>
-                                            <div class="col-1">
-                                                {{ $flight->baggage ?? '' }}
+                                            <div class="col-2 text-center">
                                                 {{ $flight->baggage_pcs ?? '' }}
                                             </div>
-                                            <div class="col-1">
+                                            <div class="col-2 text-center">
+                                                {{ $flight->baggage ?? '' }}
+                                            </div>
+                                            <div class="col-2 text-center">
                                                 {{ $flight->mail ?? '' }}
                                             </div>
-                                            <div class="col-1">
+                                            <div class="col-2 text-center">
                                                 {{ $flight->eic ?? '' }}
                                             </div>
-                                            <div class="col-1">
+                                            <div class="col-2 text-center">
                                                 {{ $flight->transit ?? '' }}
                                             </div>
                                             <div class="col-2 text-center">
@@ -736,8 +747,8 @@
                     <tbody>
                     @if(!empty($trc->before_arrival) || !empty($trc->before_departure) || !empty($trc->after_departure))
                         <tr>
-                            <td class="d-flex justify-content-between">
-                                <div class="">
+                            <td class="d-flex">
+                                <div class="w-150px">
                                     F.O.D.
                                 </div>
                                 <table>
@@ -779,8 +790,8 @@
                     @endif
 
                     <tr>
-                        <td class="d-flex justify-content-between">
-                            <div class="">
+                        <td class="d-flex">
+                            <div class="w-150px">
                                 Arrival
                             </div>
 
@@ -811,8 +822,8 @@
                     @if(!empty($pts->jetway_steps) || !empty($pts->jetway_on) ||
                         (!empty($pts->back_steps_used)) || !empty($pts->jetway_steps_off))
                         <tr>
-                            <td class="d-flex justify-content-between">
-                                <div class="">
+                            <td class="d-flex">
+                                <div class="w-150px">
                                     JETWAY
                                 </div>
 
@@ -873,8 +884,8 @@
                             !empty($pts->first_pax_on_board) || !empty($pts->last_pax_on_board) ||
                             !empty($pts->accepted_pax) || !empty($pts->first_pax_boarding_at_gate) ||
                             !empty($pts->last_pax_boarding_at_gate))
-                            <td class="d-flex justify-content-between">
-                                <div class="">
+                            <td class="d-flex">
+                                <div class="w-150px">
                                     PAX
                                 </div>
 
@@ -958,8 +969,8 @@
                     {{--Cleaning--}}
                     @if(!empty($pts->clearners_on_board) || !empty($pts->clearners_off_board))
                         <tr>
-                            <td class="d-flex justify-content-between">
-                                <div class="">
+                            <td class="d-flex">
+                                <div class="w-150px">
                                     CLEANING
                                 </div>
 
@@ -995,8 +1006,8 @@
                     {{--Fueling--}}
                     @if(!empty($pts->fueling_start) || !empty($pts->fueling_completed))
                         <tr>
-                            <td class="d-flex justify-content-between">
-                                <div class="">
+                            <td class="d-flex">
+                                <div class="w-150px">
                                     FUELLING
                                 </div>
 
@@ -1038,8 +1049,8 @@
                         !empty($pts->gate_bags_collects_by_loading_team))
 
                         <tr>
-                            <td class="d-flex justify-content-between">
-                                <div class="">
+                            <td class="d-flex">
+                                <div class="w-150px">
                                     BAGGAGE
                                 </div>
 
@@ -1157,8 +1168,8 @@
                     {{--Ckin--}}
                     @if(!empty($pts->ckin_open) || !empty($pts->ckin_closed))
                         <tr>
-                            <td class="d-flex justify-content-between">
-                                <div class="">
+                            <td class="d-flex">
+                                <div class="w-150px">
                                     CKIN
                                 </div>
 
@@ -1194,8 +1205,8 @@
                     {{--Boarding--}}
                     @if(!empty($pts->boarding_start_time) || !empty($pts->pre_boarding_started))
                         <tr>
-                            <td class="d-flex justify-content-between">
-                                <div class="">
+                            <td class="d-flex">
+                                <div class="w-150px">
                                     BOARDING
                                 </div>
 
@@ -1231,8 +1242,8 @@
                     {{--CATERING--}}
                     @if(!empty($pts->catering_start) || !empty($pts->catering_end))
                         <tr>
-                            <td class="d-flex justify-content-between">
-                                <div class="">
+                            <td class="d-flex">
+                                <div class="w-150px">
                                     CATERING
                                 </div>
 
@@ -1268,8 +1279,8 @@
                     {{--GATE--}}
                     @if(!empty($pts->gate_open) || !empty($pts->crew_at_gate))
                         <tr>
-                            <td class="d-flex justify-content-between">
-                                <div class="">
+                            <td class="d-flex">
+                                <div class="w-150px">
                                     GATE
                                 </div>
 
@@ -1308,8 +1319,8 @@
                         !empty($pts->ready_to_go) || !empty($pts->pushback)) || !empty($pts->loadsheet_on_board))
 
                         <tr>
-                            <td class="d-flex justify-content-between">
-                                <div class="">
+                            <td class="d-flex">
+                                <div class="w-150px">
                                     OTHER
                                 </div>
 
@@ -1399,8 +1410,8 @@
                     {{--MBH--}}
                     @if(!empty($pts->mhb_ahl) || !empty($pts->mhb_ahl) || !empty($pts->mhb_dhr))
                         <tr>
-                            <td class="d-flex justify-content-between">
-                                <div class="">
+                            <td class="d-flex">
+                                <div class="w-150px">
                                     MHB
                                 </div>
 

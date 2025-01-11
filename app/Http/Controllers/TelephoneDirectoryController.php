@@ -110,7 +110,7 @@ class TelephoneDirectoryController extends Controller
         }
     }
     public function destroyAirline($id)
-    {
+    {   
         $TelephoneDirectory = TelephoneDirectory::where('id', $id)->first();
 
         if (!$TelephoneDirectory) {
