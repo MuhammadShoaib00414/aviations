@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\FlightStaffController;
+use App\Http\Controllers\NetworkOTPController;
 use App\Http\Controllers\StaffModulePermissionController;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
@@ -512,6 +513,7 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
         Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
 
         Route::resource('/admin/airlines', AirlineController::class);
+        Route::resource('/otp-network', NetworkOTPController::class);
 
 
 
