@@ -114,12 +114,12 @@
                         <td class="text-center">
 
                             <div class="btn-group btn-group-sm" role="group">
-                                <a href="{{ route('admin.roles.edit', $role->id) }}"><button  class="editBtn w-45px h-25 rounded-start">Edit</button></a>
+                                <a href="{{ route('admin.roles.edit', $role->id) }}"><button  class="editBtn w-45px h-25px rounded-start">Edit</button></a>
                                 @if(strpos($role->name, 'admin') === false)
                                     <form action="{{ route('admin.roles.destroy', $role->id) }}" method="POST" class="d-inline">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="deleteBtn w-45px h-25 rounded-end">Delete</button>
+                                        <button type="submit" class="deleteBtn w-45px h-25px rounded-end">Delete</button>
                                     </form>
                                 @endif
                             </div>
