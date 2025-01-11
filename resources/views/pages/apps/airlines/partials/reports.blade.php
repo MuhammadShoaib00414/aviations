@@ -3,12 +3,6 @@
         display: flex;
         justify-content: center
     }
-
-    #ms-list-1 button,
-    #ms-list-2 button,
-    #ms-list-4 button {
-        width: 94% !important;
-    }
 </style>
 
 <div class="card my-2">
@@ -25,12 +19,13 @@
         <div class="row">
             <h4 class="text-muted">Filter Criteria</h4>
             <hr class="m-0">
-            <div class="col-md-4 mt-4">
-                <label class="mb-0 ps-6">Airline</label>
+            <div class="col mt-4">
+                <label class="mb-0 ps-8">Airline</label>
                 <div class="d-flex">
-                    <div class="w-10px"></div>
+                    <div class="w-25px">
+                    </div>
                     <div class="input-group justify-content-center">
-                        <select class="multiselect" name="airline[]" multiple style="width: 90%">
+                        <select class="multiselect" name="airline[]" multiple>
                             @foreach ($airlines as $airline)
                                 <option value="{{ $airline->id }}" {{ in_array($airline->id, (array) request('airline')) ? 'selected' : '' }}>
                                     <span class=" mb-0 ml-0 w-35px"> {{ $airline->iata }} | {{ $airline->icao }} |
@@ -41,8 +36,8 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 mt-4 ">
-                <label class="mb-0 ps-5 w-65px">Airport</label>
+            <div class="col mt-4 ">
+                <label class="mb-0 ps-2 w-65px">Airport</label>
                 <select class="multiselect" name="airport[]" multiple="multiple">
                     @foreach ($airports as $airport)
                         <option value="{{ $airport->id }}" {{ in_array($airport->id, (array) request('airport')) ? 'selected' : '' }}>
@@ -51,24 +46,17 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-4 mt-4 ">
-                <label class="mb-0 ps-6 w-60px">Type</label>
+            <div class="col mt-4 ">
+                <label class="mb-0 ps-2 w-60px">Type</label>
                 <div class="input-group justify-content-center">
-                    <select class="input rounded h-25px" name="type" style="width:90%">
+                    <select class="input rounded h-25px" name="type">
                         <option value="All" selected>All</option>
                         <option value="Departure">Departure</option>
                         <option value="Arrival">Arrival</option>
                     </select>
                 </div>
             </div>
-
-
-        </div>
-
-
-
-        <div class="row">
-            <div class="col-md-3 mt-4">
+            <div class="col mt-4">
                 <div>
                     <label class="mb-0 ps-8">From</label>
                 </div>
@@ -79,12 +67,17 @@
                         autocomplete="off">
                 </div>
             </div>
-            <div class="col-md-3 mt-4">
+            <div class="col mt-4">
                 <label class="mb-0 ps-2 w-65px">To </label>
                 <input placeholder="" class="input rounded h-25px datepicker" name="date_to" autocomplete="off"
                     id="dateTo">
             </div>
-            <div class="col-md-3 mt-4 from_to_show_default">
+        </div>
+
+
+
+        <div class="row">
+            <div class="col mt-4 from_to_show_default">
                 <div>
                     <label class="mb-0 ps-8">Month</label>
                 </div>
@@ -110,9 +103,9 @@
                 </div>
             </div>
 
-            <div class="col-md-3 mt-4 from_to_show_default">
+            <div class="col mt-4 from_to_show_default">
                 <div>
-                    <label class="mb-0 ps-4 w-65px">Year</label>
+                    <label class="mb-0 ps-2 w-65px">Year</label>
                 </div>
                 <div class="d-flex">
                     <select id="yearSelect" name="year[]" class="multiselect input rounded h-25px" multiple>
@@ -124,7 +117,7 @@
             </div>
 
 
-            <div class="col-md-3 mt-4 from_to_show_none d-none">
+            <div class="col mt-4 from_to_show_none d-none">
                 <div>
                     <label class="mb-0 ps-8">Month</label>
                 </div>
@@ -150,9 +143,9 @@
                 </div>
             </div>
 
-            <div class="col-md-3 mt-4 from_to_show_none d-none">
+            <div class="col mt-4 from_to_show_none d-none">
                 <div>
-                    <label class="mb-0 ps-4 w-65px">Year</label>
+                    <label class="mb-0 ps-2 w-65px">Year</label>
                 </div>
                 <div class="d-flex">
                     <select id="yearSelect" name="year[]" class="multiselect input rounded h-25px" multiple>
@@ -162,28 +155,25 @@
                     </select>
                 </div>
             </div>
-
-        </div>
-    </div>
-    <div class="row">
-
-        <div class="col-md-4 mt-4">
-            <div>
-                <label class="mb-0 ps-6">Period</label>
-            </div>
-            <div class="d-flex">
-                <div class="w-10px"></div>
-                <div class="input-group justify-content-center">
-                    <select class="input rounded h-25px" id="tabSelector" style="width: 90%">
-                        <option value="yearly" selected>Yearly</option>
-                        <option value="quarterly">Quarterly</option>
-                        <option value="monthly">Monthly</option>
-                        <option value="weekly">Weekly</option>
-                        <option value="weekdays">Weekdays</option>
-                        <option value="daily">Daily</option>
-                    </select>
+            <div class="col mt-4">
+                <div>
+                    <label class="mb-0 ps-2">Period</label>
+                </div>
+                <div class="d-flex">
+                    <div class="input-group justify-content-center">
+                        <select class="input rounded h-25px" id="tabSelector">
+                            <option value="yearly" selected>Yearly</option>
+                            <option value="quarterly">Quarterly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="weekdays">Weekdays</option>
+                            <option value="daily">Daily</option>
+                        </select>
+                    </div>
                 </div>
             </div>
+            <div class="col"></div>
+            <div class="col"></div>
         </div>
     </div>
 
@@ -227,14 +217,14 @@
 
     </div>
     <div class="col-sm-5 mt-1 ">
-        <div class="d-flex justify-content-end exportBtns pe-9">
+        <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
                 <i class="ki-duotone ki-exit-up fs-2">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                Export Report
+                Export
             </button>
             <div id="kt_datatable_export_menu"
                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -713,7 +703,7 @@
                     table.columns.adjust().fixedColumns().relayout();
                 });
             }
-            $(document).on('click','#report_tab',function(){
+            $(document).on('click', '#report_tab', function () {
                 loadTableData();
             });
 
@@ -781,7 +771,7 @@
                         title: 'Airline',
                         data: 'name'
                     });
-                   
+
                     columns.push({
                         title: 'IATA',
                         data: 'iata'
@@ -800,7 +790,7 @@
                         title: 'Airline',
                         data: 'name'
                     });
-                  
+
                     columns.push({
                         title: 'IATA',
                         data: 'iata'
@@ -1300,17 +1290,17 @@
                 if (period === 'daily' && dateFrom && dateTo) {
                     const fromDate = new Date(dateFrom);
                     const toDate = new Date(dateTo);
-                    const totalDays = Math.ceil(Math.abs(toDate.getTime() - fromDate.getTime()) / (1000 *
-                        60 * 60 * 24));
-                    console.log('Total days:', totalDays);
+
                     const selectedMonths = [];
                     const selectedYears = [];
+                    let currentDate = new Date(dateFrom); // Clone the start date
 
-                    for (let date = fromDate; date <= toDate; date = new Date(date.setDate(date.getDate() +
-                        1))) {
-                        const month = date.getMonth() + 1;
-                        const year = date.getFullYear();
+                    console.log('Step 1: Looping through all dates');
+                    while (currentDate <= new Date(dateTo)) {
+                        const month = currentDate.getMonth() + 1;
+                        const year = currentDate.getFullYear();
 
+                        console.log('Step 2: Checking if month and year are selected');
                         if (!selectedMonths.includes(month)) {
                             selectedMonths.push(month);
                         }
@@ -1318,62 +1308,82 @@
                         if (!selectedYears.includes(year)) {
                             selectedYears.push(year);
                         }
+
+                        currentDate.setDate(currentDate.getDate() + 1); // Increment date
                     }
 
                     console.log('Step 3: Initializing columns');
                     let columnTitles = []; // Initialize columns
-
-                    if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
-                        console.log('Step 2: Iterating over selected months', selectedMonths);
-                        console.log('Step 2: Iterating over selected years', selectedYears);
-                        let columnTitles = []; // Initialize columns
-                        selectedYears.forEach(function (year) {
-                            console.log('Step 4: Iterating over selected years', year);
-                            selectedMonths.forEach(function (month) {
-                                console.log('Step 5: Iterating over selected months', month);
-                                // Validate the month parameter
-                                if (month < 1 || month > 12) {
-                                    console.error('Invalid month:', month);
-                                    return;
-                                }
-                                // Correct the days in the current month
-                                let daysInMonth = new Date(year, month, 0).getDate();
-                                console.log(`Step 6: Number of days in month ${month}, year ${year}:`, daysInMonth);
-                                for (let day = 1; day <= 30; day++) {
-                                    console.log('Step 7: Iterating over days', day);
-                                    // Correct initialization of the date
-                                    let date = new Date(year, month - 1, day);
-                                    let utcDate = new Date(Date.UTC(year, month - 1, day));
-
-                                    let formattedDate = utcDate.toISOString().split('T')[0].replace(/-/g, '_');
-                                    let columnTitle = utcDate.toLocaleDateString('en-US', {
+                    selectedYears.forEach(function (year) {
+                        selectedMonths.forEach(function (month) {
+                            let daysInMonth = new Date(year, month, 0).getDate();
+                            for (let day = 1; day <= daysInMonth; day++) {
+                                let date = new Date(year, month - 1, day);
+                                if (date >= new Date(dateFrom) && date <= new Date(dateTo)) {
+                                    let formattedDate = date.toISOString().split('T')[0].replace(/-/g, '_');
+                                    let columnTitle = date.toLocaleDateString('en-US', {
                                         day: '2-digit',
                                         month: 'short',
                                         year: 'numeric',
                                     });
 
-                                    // Ensure no duplicates
-                                    if (!columnTitles.includes(formattedDate)) {
-                                        columnTitles.push(formattedDate); // Add to avoid duplicates
+                                    console.log('Step 4: Adding column');
+                                    if (!columnTitles.includes(columnTitle)) {
+                                        columnTitles.push(columnTitle);
                                         columns.push({
                                             data: formattedDate,
                                             title: columnTitle,
                                             visible: true,
-                                            class: 'text-center',
-                                            searchable: false,
-                                            orderable: false
                                         });
-                                        console.log('Added column:', { data: formattedDate, title: columnTitle });
-                                    } else {
-                                        console.warn('Duplicate column skipped:', { data: formattedDate, title: columnTitle });
                                     }
                                 }
-                            });
+                            }
                         });
-                    } else {
-                        console.error('No selected months or years provided.');
-                    }
+                    });
                 }
+                // if (period === 'daily' && dateFrom && dateTo) {
+                //     const fromDate = new Date(dateFrom);
+                //     const toDate = new Date(dateTo);
+                //     const totalDays = Math.ceil(Math.abs(toDate - fromDate) / (1000 * 60 * 60 * 24));
+
+                //     console.log('Total days:', totalDays);
+
+                //     // Initialize an array to hold the column configurations
+                //     let columnTitles = [];
+
+                //     // Loop through each day in the specified date range
+                //     for (let date = new Date(fromDate); date <= toDate; date.setDate(date.getDate() + 1)) {
+                //         const utcDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+                //         const formattedDate = utcDate.toISOString().split('T')[0].replace(/-/g, '_'); // Format as Y_m_d
+                //         const columnTitle = utcDate.toLocaleDateString('en-US', {
+                //             day: '2-digit',
+                //             month: 'short',
+                //             year: 'numeric',
+                //         });
+
+                //         // Avoid duplicates in column titles
+                //         if (!columnTitles.some(column => column.data === formattedDate)) {
+                //             columnTitles.push({
+                //                 data: formattedDate,
+                //                 title: columnTitle,
+                //                 visible: true,
+                //                 class: 'text-center',
+                //                 searchable: false,
+                //                 orderable: false
+                //             });
+                //             console.log('Added column:', { data: formattedDate, title: columnTitle });
+                //         } else {
+                //             console.warn('Duplicate column skipped:', { data: formattedDate, title: columnTitle });
+                //         }
+                //     }
+
+                //     // Log final column configuration for debugging
+                //     console.log('Final columns:', columnTitles);
+
+                //     // Further code to apply the columns in your table configuration...
+                // } else {
+                //     console.error('Invalid period or date range.');
+                // }
 
                 if (period === 'yearly') {
                     // if (group_by_airport) {
@@ -1382,7 +1392,7 @@
                     //         title: 'Airports',
                     //     });
                     // }
-                    console.log('yearly' , selectedYears);
+                    console.log('yearly', selectedYears);
                     if (dateFrom && dateTo) {
                         const fromYear = new Date(dateFrom).getFullYear();
                         const toYear = new Date(dateTo).getFullYear();
@@ -1403,8 +1413,8 @@
                             });
                         });
                     } else {
-                        alert('Please select at least one year or provide From and To dates.');
-                        return;
+                        // alert('Please select at least one year or provide From and To dates.');
+                        // return;
                     }
 
 
@@ -1418,22 +1428,22 @@
                 thead.append(headerRow);
 
 
-            
+
                 $(tableID).DataTable({
                     processing: true,
-                        searching: true,
-                        paging: true,
-                        pageLength: 500,
-                        lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                        dom: 'lfrtip',
-                        fixedHeader: true,
-                        scrollX: true, // Enable horizontal scrolling
-                        fixedColumns: {
-                            leftColumns: 5 // Freeze the first three columns
-                        },
-                        language: {
-                            info: "_TOTAL_ entries"
-                        },
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true, // Enable horizontal scrolling
+                    fixedColumns: {
+                        leftColumns: 5 // Freeze the first three columns
+                    },
+                    language: {
+                        info: "_TOTAL_ entries"
+                    },
                     ajax: {
                         url: '/admin/airlines',
                         type: 'GET',
@@ -1472,7 +1482,7 @@
                     //     [10, 25, 50, 100, 500]
                     // ]
                 });
-            
+
                 loadTableData(filters);
             });
 
@@ -1491,35 +1501,7 @@
 @endpush
 <style>
     .ms-options-wrap>.ms-options .ms-selectall {
-    text-transform: capitalize!important;
-
-}
-.ms-options-wrap>.ms-options .ms-selectall {
-    text-transform: capitalize !important;
-}
-    div#kt_airline_reports_yearly_length {
-        position: absolute !important;
-        right: 0 !important;
-    }
-
-    div#kt_table_handling_airlines_length {
-        position: absolute !important;
-        right: 0 !important;
-    }
-
-    div.dataTables_wrapper div.dataTables_filter {
-        text-align: left !important;
-    }
-</style>
-<style scoped>
-
-    /* .dataTables_scrollHeadInner {
-        width: 1588px !important;
-        padding-right: 0px !important;
-    } */
-
-    td {
-        text-align: center !important;
+        text-transform: capitalize !important;
     }
 
     table.dataTable {

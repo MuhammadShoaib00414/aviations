@@ -94,7 +94,8 @@
         "toastr": "^2.1.4",
         "typed.js": "2.0.16",
         "vis-timeline": "^7.4.9",
-        "wnumb": "^1.2.0"
+        "wnumb": "^1.2.0",
+        "xlsx": "^0.18.5"
     },
     "devDependencies": {
         "alpinejs": "^3.7.1",

@@ -164,7 +164,7 @@
             <thead>
                 <tr>
                     <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                    <th class="text-center align-middle text-nowrap px-5">Comment</th>
+                    <th class="text-center align-middle text-nowrap px-5 w-25">Comment</th>
                     <th class="text-center align-middle text-nowrap px-5">Resource Name</th>
                     <th class="text-center align-middle text-nowrap px-5">Date</th>
                     <th class="text-center align-middle text-nowrap px-5">Document</th>
@@ -677,7 +677,7 @@ $(document).on('click', '.uploadDocument', function() {
         },
         columns: [
             { data: 'id', name: 'id' },
-            { data: 'comment', name: 'comment' },
+            { data: 'comment', name: 'comment', class:'text-wrap' },
             { data: 'resource_name', name: 'resource_name' },
             { data: 'date', name: 'date' },
             {
@@ -687,9 +687,9 @@ $(document).on('click', '.uploadDocument', function() {
                                 if (row.resource_name && data && data !== 'N/A') {
                                     return `
                           <div class="btn-group btn-group-sm" role="group">
-                              <button class="greenBtn w-45px viewDocument" data-url="${data}">View</button>
+                              <button class="greenBtn rounded-start w-45px viewDocument" data-url="${data}">View</button>
                               <button class="editBtn w-45px editDocument" data-id="${row.id}">Edit</button>
-                              <button class="deleteBtn w-45px deleteDocument" data-id="${row.id}">Delete</button>
+                              <button class="deleteBtn w-45px deleteDocument rounded-end" data-id="${row.id}">Delete</button>
                           </div>`;
                                 } else if (row.resource_name) {
                                     return `<button class="blueBtn rounded uploadDocument" data-id="${row.id}">Upload</button>`;

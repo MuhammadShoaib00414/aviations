@@ -21,8 +21,8 @@ var KTChartsWidget6 = function () {
         
         var options = {
             series: [{
-                name: 'Sales',
-                data: [15, 12, 10, 8, 7]                                                                                                             
+                name: 'Time',
+                data: [1.07, 0.30, 0.57, 1.09, 0.39,0.44,0.26]                                                                                                             
             }],           
             chart: {
                 fontFamily: 'inherit',
@@ -35,7 +35,7 @@ var KTChartsWidget6 = function () {
             plotOptions: {
                 bar: {
                     borderRadius: 8,
-                    horizontal: true,
+                    vertical: true,
                     distributed: true,
                     barHeight: 50,
                     dataLabels: {
@@ -43,36 +43,21 @@ var KTChartsWidget6 = function () {
 			        }                                                       
                 }
             },
-            dataLabels: {  // Docs: https://apexcharts.com/docs/options/datalabels/
-                enabled: true,              
-                textAnchor: 'start',  
-                offsetX: 0,                 
-                formatter: function (val, opts) {
-                    var val = val * 1000;
-                    var Format = wNumb({
-                        //prefix: '$',
-                        //suffix: ',-',
-                        thousand: ','
-                    });
-
-                    return Format.to(val);
-                },
-                style: {
-                    fontSize: '14px',
-                    fontWeight: '600',
-                    align: 'left',                                                            
-                }                                       
-            },             
+            // dataLabels: {  // Docs: https://apexcharts.com/docs/options/datalabels/
+            //     enabled: true,              
+            //     textAnchor: 'start',  
+            //     offsetX: -25,                 
+			// 	formatter: function (val) {
+			// 		return val + ' mins';
+			// 	}                                      
+            // },             
             legend: {
                 show: false
             },                               
             colors: ['#3E97FF', '#F1416C', '#50CD89', '#FFC700', '#7239EA'],                                                                      
             xaxis: {
-                categories: ["ECR - 90%", "FGI - 82%", 'EOQ - 75%', 'FMG - 60%', 'PLG - 50%'],
+                categories: ["Ground Time", "Cleaning", 'Loading', 'Unloading', 'Boarding','Catering','Fueling'],
                 labels: {
-                    formatter: function (val) {
-                        return val + "K"
-                    },
                     style: {
                         colors: [labelColor],
                         fontSize: '14px',
@@ -85,15 +70,7 @@ var KTChartsWidget6 = function () {
 				}                         
             },
             yaxis: {
-                labels: {       
-                    formatter: function (val, opt) {
-                        if (Number.isInteger(val)) {
-                            var percentage = parseInt(val * 100 / maxValue) . toString(); 
-                            return val + ' - ' + percentage + '%';
-                        } else {
-                            return val;
-                        }
-                    },            
+                labels: {                  
                     style: {
                         colors: labelColor,
                         fontSize: '14px',
@@ -123,7 +100,7 @@ var KTChartsWidget6 = function () {
                 },
                 y: {
                     formatter: function (val) {
-                        return val + 'K';
+                        return val + ' mins';
                     }
                 }
             }                                 
@@ -154,6 +131,7 @@ var KTChartsWidget6 = function () {
         }   
     }
 }();
+
 
 // Webpack support
 if (typeof module !== 'undefined') {
