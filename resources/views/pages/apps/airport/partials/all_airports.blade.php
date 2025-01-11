@@ -350,18 +350,8 @@
 
                             }
                         },
-                        // success: function(response) {
-                        //     if (response.status == false) {
-                        //         toastr.error(response.message);
-                        //     } else {
-                        //         toastr.success(response.message);
-                        //         allAirportTable.ajax.reload();
-                        //     }
-                        // },
                         error: function(xhr, status, error) {
-                            // Handle the error response
                             console.error(error);
-                            // toastr.error(error);
                             $('#flash-message-container').html(response.flasher);
                         }
                     });
