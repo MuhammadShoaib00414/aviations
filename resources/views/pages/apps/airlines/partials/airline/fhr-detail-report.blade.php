@@ -94,6 +94,7 @@
                                     <td>
                                         @if(!empty($outbound_pairing_flight))
                                             @php
+                                                $aircraft=\App\Models\Admin\Aircraft::where('id',$outbound_pairing_flight->aircraft_id)->select('icao_code')->first();
                                                 $aircraftType = \App\Models\Admin\AircraftType::where('id',$outbound_pairing_flight->aircraft_type_id)->select('icao')->first();
                                                 $flight_outbound = \App\Models\Admin\Flight::find($outbound_pairing_flight->flight_id);
                                                 $delay_codes = \App\Models\Admin\FlightDelays::where('flight_id', $outbound_pairing_flight->flight_id)->get();
@@ -118,7 +119,7 @@
                                                 </tr>
                                                 <tr>
                                                     <td> Aircraft Reg</td>
-                                                    <td> :</td>
+                                                    <td> : {{$aircraft->icao_code}}</td>
                                                 </tr>
                                                 <tr>
                                                     <td> STD</td>
@@ -163,7 +164,7 @@
                                                 <tr>
                                                     <td> Aircraft Reg</td>
                                                     <td>@if($flight->aircraft)
-                                                            :{{ $flight->aircraft->icao_code }}
+                                                            : {{ $flight->aircraft->icao_code }}
                                                         @else
                                                             :
                                                         @endif </td>
@@ -196,8 +197,9 @@
                                     <td class="align-top">
                                         @if(!empty($inbound_pairing_flight))
                                             @php
-                                                $aircraftType = \App\Models\Admin\AircraftType::where('id',$inbound_pairing_flight->aircraft_type_id)->select('icao')->first();
-                                               $flight_inbound = \App\Models\Admin\Flight::find($inbound_pairing_flight->flight_id);
+                                                $aircraft=\App\Models\Admin\Aircraft::where('id',$inbound_pairing_flight->aircraft_id)->select('icao_code')->first();
+                                                 $aircraftType = \App\Models\Admin\AircraftType::where('id',$inbound_pairing_flight->aircraft_type_id)->select('icao')->first();
+                                                $flight_inbound = \App\Models\Admin\Flight::find($inbound_pairing_flight->flight_id);
                                             @endphp
                                             <table>
                                                 <tr>
@@ -213,7 +215,7 @@
                                                 </tr>
                                                 <tr>
                                                     <td> Aircraft Reg</td>
-                                                    <td> :</td>
+                                                    <td> : {{$aircraft->icao_code }}</td>
                                                 </tr>
                                                 <tr>
                                                     <td> STA</td>
@@ -243,7 +245,11 @@
                                                 </tr>
                                                 <tr>
                                                     <td> Aircraft Reg</td>
-                                                    <td> : 1234</td>
+                                                    <td> : <td>@if($flight->aircraft)
+                                                            : {{ $flight->aircraft->icao_code }}
+                                                        @else
+                                                            :
+                                                        @endif </td>
                                                 </tr>
                                                 <tr>
                                                     <td> STA</td>

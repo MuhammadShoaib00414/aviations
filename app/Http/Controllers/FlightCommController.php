@@ -3628,7 +3628,13 @@ class FlightCommController extends Controller
         $before_departure = !empty($request->before_departure)?$request->before_departure : '';
         $after_departure = !empty($request->after_departure)?$request->after_departure : '';
 
-        $group_4 .= '<table class="table chat-table"><tbody>';
+        $group_4 .= '<table class="table chat-table">
+                 <thead>
+                    <tr>
+                        <th colspan="8">F.O.D.</th>
+                    </tr>
+                </thead>
+                <tbody>';
 
         if (!empty($before_arrival)) {
             $before_arrival = !empty($before_arrival) ? $this->highlightChanges($trc_exist->before_arrival ?? '', $before_arrival) : ($trc_exist->before_arrival ?? null);
