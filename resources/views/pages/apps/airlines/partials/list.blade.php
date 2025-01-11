@@ -160,7 +160,7 @@
                             
                             @can('Airline Detail Approved Staff')
                                 <li class="nav-item-inner" role="presentation">
-                                    <a id="approvedStaffTab" class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#appstaff" role="tab" tabindex="-1">Approved Staff</a>
+                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="approvedStaffTab" href="#appstaff" role="tab" tabindex="-1">Approved Staff</a>
                                 </li>
                             @endCan
 
@@ -238,12 +238,12 @@
                             </div>
                         @endcan
                         
-                            @can('Airline Detail Approved Staff')
-                                <div class="tab-pane fade airlineDetailsTable" id="appstaff" role="tabpanel"
-                                    aria-labelledby="approvedStaffTab">
-                                    @include('pages.apps.airlines.partials.airline.airline_approved_staff')
-                                </div>
-                            @endcan
+                        @can('Airline Detail Approved Staff')
+                            <div class="tab-pane fade airlineDetailsTable" id="appstaff" role="tabpanel"
+                                aria-labelledby="approvedStaffTab">
+                                @include('pages.apps.airlines.partials.airline.airline_approved_staff')
+                            </div>
+                        @endcan
                         
                         @can('Aircraft')
                             <div class="tab-pane fade airlineDetailsTable" id="tabaircraft" role="tabpanel"
@@ -554,7 +554,8 @@
                     }
                 });
             });
-            document.addEventListener('DOMContentLoaded', () => {
+
+            /*document.addEventListener('DOMContentLoaded', () => {
                 const tabElement = document.getElementById('approvedStaffTab');
                 const tabPane = document.getElementById('appstaff');
                 const currentUrl = window.location.href;
@@ -573,7 +574,7 @@
                     }
                     activateTab(tabElement, tabPane); // Activate the tab and pane
                 });
-            });
+            });*/
 
             // Function to activate the tab and its pane
             function activateTab(tabElement, tabPane) {
