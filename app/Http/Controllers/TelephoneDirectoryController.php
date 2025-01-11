@@ -31,7 +31,7 @@ class TelephoneDirectoryController extends Controller
             $TelephoneDirectory = TelephoneDirectory::findOrFail($id);
             return response()->json($TelephoneDirectory);
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Telephone Directory not found'], 404);
+            return response()->json(['error' => 'Airline Number not found'], 404);
         }
     }
     public function store(Request $request)
@@ -72,7 +72,7 @@ class TelephoneDirectoryController extends Controller
         if ($request->ajax()) {
             try {
                 $instance = TelephoneDirectory::query()
-                    ->with(['airline', 'department']) 
+                    ->with(['airline', 'department'])
                     ->orderBy('id', 'desc');
                 return DataTables::of($instance)
                     ->addIndexColumn()
@@ -96,7 +96,7 @@ class TelephoneDirectoryController extends Controller
                     })
                     ->addColumn('actions', function ($row) {
                         $actions = '<div class="btn-group btn-group-sm" role="group">
-                                        <button type="button" data-id="' . $row->id . '" href="' . route('admin.telephone-directory.update', $row->id) . '" class="rounded-start editBtn text-nowrap w-45px editAirlineTelephone">Edit</button>
+                                        <button type="button" data-id="' . $row->id . '" href="' . route('admin.telephone-directory.edit', $row->id) . '" class="rounded-start editBtn text-nowrap w-45px editAirlineTelephone">Edit</button>
                                         <button type="button" class="deleteBtn deleteAirlineTelephone btn-disable text-nowrap rounded-end w-45px" data-url="' . route('admin.telephone-directory.delete', $row->id) . '" data-id="' . $row->id . '">Delete</button>
                                     </div>';
 
@@ -112,52 +112,68 @@ class TelephoneDirectoryController extends Controller
     public function destroyAirline($id)
     {
         $TelephoneDirectory = TelephoneDirectory::where('id', $id)->first();
-    
+
         if (!$TelephoneDirectory) {
-            Flasher::addError('Telephone Directory not found!');
+            Flasher::addError('Airline Number not found!');
             $flasher = Flasher::render();
-    
+
             return response()->json([
                 'success' => false,
                 'flasher' => $flasher
             ], 404);
         }
-    
+
         $TelephoneDirectory->delete();
-        Flasher::addSuccess('Telephone Directory successfully deleted!');
+        Flasher::addSuccess('Airline Number successfully deleted!');
         $flasher = Flasher::render();
-    
+
         return response()->json([
             'success' => true,
             'flasher' => $flasher
         ]);
     }
-    // public function updateAirline(Request $request, $id)
-    // {
-    //     $TelephoneDirectory = TelephoneDirectory::find($id);
+    public function editAirline($id)
+    {
+        $TelephoneDirectory = TelephoneDirectory::findOrFail($id);
 
-    //     if (!$TelephoneDirectory) {
-    //         return response()->json([
-    //             'success' => false,
-    //             'message' => 'Telephone Directory not found.',
-    //         ], 404);
-    //     }
+        return response()->json($TelephoneDirectory);
+    }
 
-    //     // Validate only fields that are present in the request
-    //     $validatedData = $request->validate([
-    //         'airline_id' => 'required|string',
-    //         'department_id' => 'required|string',
-    //         'phone_number' => 'required|string',
-    //         'email' => 'required|string',
-    //         'location' => 'required|string'
-    //     ]);
-    //     // Update the asset with validated data
-    //     $TelephoneDirectory->update([
-    //         'airline_id' => $validatedData['airline_id'],
-    //         'department_id' => $validatedData['department_id'],
-    //         'phone_number' => $validatedData['phone_number'],
-    //         'email' => $validatedData['email'],
-    //         'location' => $validatedData['location']
-    //     ]);
-    // }
+    public function updateAirline(Request $request, $id)
+    {
+        try {
+            $request->validate([
+                'airline_id' => 'required|string',
+                'department_id' => 'required|string',
+                'phone_number' => 'required|string',
+                'email' => 'required|string',
+                'location' => 'required|string'
+            ]);
+
+            $TelephoneDirectory = TelephoneDirectory::findOrFail($id);
+            $TelephoneDirectory->update([
+                'airline_id' => $request->airline_id,
+                'department_id' => $request->department_id,
+                'phone_number' => $request->phone_number,
+                'email' => $request->email,
+                'location' => $request->location,
+            ]);
+
+            Flasher::addSuccess('Airline Number successfully updated!');
+
+            return response()->json([
+                'success' => true,
+                'flasher' => Flasher::render(),
+            ]);
+        } catch (\Exception $e) {
+            Flasher::addError('Error updating Airline Number.');
+
+            return response()->json([
+                'success' => false,
+                'flasher' => Flasher::render(),
+                'errors' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
 }

@@ -203,10 +203,12 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
+                    <div class="d-flex align-items-center">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add Airline Number
-                    </h5>
+                        <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
+                            Add Airline Number
+                        </h5>
+                    </div>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
@@ -467,10 +469,11 @@
     @push('scripts')
         <script>
             $(document).ready(function() {
+
                 $("#addAirlineNumberForms").submit(function(event) {
                     event.preventDefault();
-                    var form = $("#addAirlineNumberForms")[0];
-                    var data = new FormData(form);
+                    const form = $("#addAirlineNumberForms")[0];
+                    const formData = new FormData(form);
 
                     $("#btnSubmit").prop("disabled",
                         true);
@@ -480,7 +483,7 @@
                     $.ajax({
                         url: url,
                         type: 'POST',
-                        data: data,
+                        data: formData,
                         processData: false,
                         contentType: false,
                         success: function(response) {
@@ -566,30 +569,39 @@
                         }
                     ]
                 });
-                // $(document).on('click', '.editAirlineTelephone', function() {
-                //     var id = $(this).attr('data-id');
-                //     var url = $(this).attr('data-url');
-                //     $('#addEditModalTitle').text('Edit Airline Number');
-                //     $.ajax({
-                //         url: url,
-                //         type: 'GET',
-                //         success: function(response) {
-                //             $('select[name="airline_id"]').val(response.airline_id).trigger(
-                //                 'change'); // Use trigger for Select2
-                //             $('select[name="department_id"]').val(response.department_id).trigger(
-                //                 'change');
-                //             $('input[name="phone_number"]').val(response.phone_number);
-                //             $('input[name="email"]').val(response.email);
-                //             $('input[name="location"]').val(response.location);
-                //         },
-                //         error: function(xhr) {
-                //             console.error('Error fetching asset details:', xhr);
-                //         }
-                //     });
+                $('#addairlineNum').on('hidden.bs.modal', function() {
+                    $('#addEditModalTitle').text('Add New Number');
+                    $('#addAirlineNumberForms')[0].reset();
+                    $('#addAirlineNumberForms').attr('action', '/airlines/store');
+                    $("input[name='_method']").remove(); // Remove the _method field
+                });
 
-                //     // Open the modal
-                //     $('#addairlineNum').modal('show');
-                // });
+                // Edit button logic
+                $('#airlineTelephoneTable').on('click', '.editAirlineTelephone', function() {
+                    const id = $(this).data('id');
+                    $('#addEditModalTitle').text('Edit Airline Number');
+
+                    // Fetch existing airline data
+                    $.get(`airlines/${id}/edit`, function(data) {
+                        // Populate the form fields with existing data
+                        $('select[name="airline_id"]').val(data.airline_id).trigger('change');
+                        $('select[name="department_id"]').val(data.department_id).trigger('change');
+                        $('input[name="location"]').val(data.location);
+                        $('input[name="phone_number"]').val(data.phone_number);
+                        $('input[name="email"]').val(data.email);
+
+                        // Set the form action and method
+                        $('#addAirlineNumberForms').attr('action', `/airlines/${id}`);
+                        if (!$("input[name='_method']").length) {
+                            $('#addAirlineNumberForms').append(
+                                '<input type="hidden" name="_method" value="PUT">');
+                        }
+
+                        // Show the modal
+                        $('#addairlineNum').modal('show');
+                    });
+                });
+
                 $(document).on('click', '.deleteAirlineTelephone', function() {
                     var id = $(this).attr('data-id');
                     var url = $(this).attr('data-url');
@@ -623,6 +635,4 @@
             });
         </script>
     @endpush
-
-
 </x-default-layout>
