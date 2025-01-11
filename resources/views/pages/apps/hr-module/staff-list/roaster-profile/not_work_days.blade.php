@@ -5,20 +5,21 @@
     {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
     @csrf
     <div class="">
+        <h6>Not Available</h6>
     <div class="row">
-        <div class="col-lg-2 col-sm-12">
+        <div class="col-lg-4 col-sm-12">
             <div class="form-group">
                 <strong><label class="col-form-label text-dark">{{ __('Day') }}</label></strong>
             </div>
         </div>
 
-        <div class="col-lg-3 col-sm-12">
+        <div class="col-lg-4 col-sm-12 px-0">
             <div class="form-group">
                 <strong><label class="col-form-label text-dark">{{ __('From') }}</label></strong>
             </div>
         </div>
 
-        <div class="col-lg-3 col-sm-12">
+        <div class="col-lg-4 col-sm-12 px-0">
             <div class="form-group">
                 <strong><label class="col-form-label text-dark">{{ __('To') }}</label></strong>
             </div>
@@ -30,15 +31,15 @@
         @if ($currentDay !== $availability->days)
             @php        $currentDay = $availability->days; @endphp
             <div class="row main-container">
-                <div class="col-lg-2 col-sm-12">
+                <div class="col-lg-4 col-sm-12">
                     <div class="form-group">
                         <label class="col-form-label text-dark">{{ ucfirst($availability->days) }}</label>
                     </div>
                 </div>
-                <div class="col-lg-9 col-sm-12 time-ranges">
+                <div class="col-lg-8 col-sm-12 time-ranges">
                 @endif
-                <div class="row time-range my-2">
-                    <div class="col-lg-4 col-sm-12">
+                <div class="row time-range my-2 me-8">
+                    <div class="col-lg-6 col-sm-12 ps-0">
                         <div class="form-group">
                             <input class="input rounded disabled"
                                 name="days[{{ $availability->days }}][{{ $availability->time_index }}][from]" type="text"
@@ -47,7 +48,7 @@
                                 autocomplete="off">
                         </div>
                     </div>
-                    <div class="col-lg-4 col-sm-12">
+                    <div class="col-lg-6 col-sm-12">
                         <div class="form-group">
                             <input class="input rounded disabled" id="timePicker"
                                 name="days[{{ $availability->days }}][{{ $availability->time_index }}][to]" type="text"
@@ -55,7 +56,7 @@
                                 autocomplete="off" disabled>
                         </div>
                     </div>
-                    <div class="col-lg-4 col-sm-12">
+                    {{-- <div class="col-lg-4 col-sm-12">
                         <!-- @if ($availability->time_index == 0)
                             <div class="d-flex align-items-center">
                                 <div class="bg-transparent border-0 ms-1 add-time-range">
@@ -79,7 +80,7 @@
                                 </div>
                             </div>
                         @endif -->
-                    </div>
+                    </div> --}}
                 </div>
                 @if ($loop->last || $availability->days !== $employeenotavailability[$loop->index + 1]->days)
                         </div>
@@ -88,32 +89,32 @@
     @endforeach
     <hr class="ms-9 me-2">
     <div class="row ">
-        <div class="col-lg-2 col-sm-12">
+        <div class="col-lg-4 col-sm-12">
             <div class="form-group">
                 <strong><label class="col-form-label text-dark">{{ __('Date') }}</label></strong>
             </div>
         </div>
-        <div class="col-lg-9 col-sm-12  date-range">
+        <div class="col-lg-8 col-sm-12  date-range ps-0">
             <div class="container">
-                <div class="row my-2 date-range-row">
+                <div class="row my-2 date-range-row me-5">
                     @if (!empty($employeenotavailabilityDate) && count($employeenotavailabilityDate) > 0)
                         @foreach ($employeenotavailabilityDate as $index => $datetime)
-                            <div class="col-lg-4 col-sm-12 mb-4">
+                            <div class="col-lg-6 col-sm-12 mb-4 ps-0">
                                 <div class="form-group">
                                     <input class="input rounded datepicker" type="text" name="from_date_time[]"
                                         autocomplete="off" disabled readonly="readonly" value="{{ $datetime->from_date_time ?? ' ' }}">
                                 </div>
                             </div>
-                            <div class="col-lg-4 col-sm-12 mb-4">
+                            <div class="col-lg-6 col-sm-12 mb-4">
                                 <div class="form-group">
                                     <input class="input rounded datepicker disabled" type="text" name="to_date_time[]" autocomplete="off"
                                         readonly="readonly" disabled value="{{ $datetime->to_date_time  ?? '' }} " >
                                 </div>
                             </div>
-                            <div class="col-lg-4 col-sm-12 mb-4">
+                            {{-- <div class="col-lg-4 col-sm-12 mb-4">
                                 <!-- <div class="d-flex align-items-center">
                                     @if ($index === count($employeenotavailabilityDate) - 1)
-                                        
+
                                         <button class="bg-transparent border-0 ms-1 add-date-range" type="button">
                                             <svg xmlns="http://www.w3.org/2000/svg"
                                                 style="width: 23px; height: 23px; cursor: pointer;" viewBox="0 0 24 24"
@@ -126,7 +127,7 @@
                                             </svg>
                                         </button>
                                     @else
-                                       
+
                                         <button class="bg-transparent border-0 ms-1 remove-date-range" type="button">
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -135,23 +136,23 @@
                                         </button>
                                     @endif
                                 </div> -->
-                            </div>
+                            </div> --}}
                         @endforeach
                     @else
-                      
-                        <div class="col-lg-4 col-sm-12 mb-4">
+
+                        <div class="col-lg-6 col-sm-12 mb-4 ps-0">
                             <div class="form-group">
                                 <input class="input rounded datepicker" type="text" name="from_date_time[]"
-                                    autocomplete="off" readonly="readonly" value="">
+                                    autocomplete="off" readonly="readonly" value="" disabled>
                             </div>
                         </div>
-                        <div class="col-lg-4 col-sm-12 mb-4">
+                        <div class="col-lg-6 col-sm-12 mb-4">
                             <div class="form-group">
                                 <input class="input rounded datepicker" type="text" name="to_date_time[]" autocomplete="off"
                                     readonly="readonly" value="" disabled>
                             </div>
                         </div>
-                        <div class="col-lg-4 col-sm-12 mb-4">
+                        {{-- <div class="col-lg-4 col-sm-12 mb-4">
                             <div class="d-flex align-items-center">
                                 <!-- Add Button -->
                                 <!-- <button class="bg-transparent border-0 ms-1 add-date-range" type="button">
@@ -166,7 +167,7 @@
                                     </svg> -->
                                 </button>
                             </div>
-                        </div>
+                        </div> --}}
                     @endif
                 </div>
             </div>
@@ -268,21 +269,21 @@
             <div class="row time-range my-2">
                 <div class="col-lg-4 col-sm-12 mb-4">
                     <div class="form-group">
-                        <input class="input rounded datepicker" 
-                               type="text" 
-                               name="from_date_time[]" 
-                               autocomplete="off" 
-                               readonly="readonly" 
+                        <input class="input rounded datepicker"
+                               type="text"
+                               name="from_date_time[]"
+                               autocomplete="off"
+                               readonly="readonly"
                                value="">
                     </div>
                 </div>
                 <div class="col-lg-4 col-sm-12 mb-4">
                     <div class="form-group">
-                        <input class="input rounded datepicker" 
-                               type="text" 
-                               name="to_date_time[]" 
-                               autocomplete="off" 
-                               readonly="readonly" 
+                        <input class="input rounded datepicker"
+                               type="text"
+                               name="to_date_time[]"
+                               autocomplete="off"
+                               readonly="readonly"
                                value="">
                     </div>
                 </div>
