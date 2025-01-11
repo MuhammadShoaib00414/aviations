@@ -203,45 +203,46 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
             DataTable.search($('#editAirlineHandlingAirportSearch').val()).draw();
         });
     }
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
+    
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
 
-        $(document).on('change','.formCheckInput',function(){
+    $(document).on('change','.formCheckInput',function(){
 
-            var is_checked = 0;
-            if($(this).is(':checked')) {
-                var is_checked = 1;
-            }
-            var airline_id = $(this).attr('airline');
-            var terminal = $(this).attr('terminal')?$(this).attr('terminal'):0;
-            var airport_id = $(this).val();
+        var is_checked = 0;
+        if($(this).is(':checked')) {
+            var is_checked = 1;
+        }
+        var airline_id = $(this).attr('airline');
+        var terminal = $(this).attr('terminal')?$(this).attr('terminal'):0;
+        var airport_id = $(this).val();
 
-            $.ajax({
-                    url: "{{route('admin.airline.airline_handling_airports.submit')}}",
-                    method: 'POST',
-                    data: {
-                        is_checked:is_checked,
-                        airline_id:airline_id,
-                        terminal:terminal,
-                        airport_id:airport_id
-                    },
-                    success: function(data) {
-                        if (data.status == false) {
-                            toastr.error("", data.message, '');
-                        } else {
-                            DataTable.ajax.reload();
-                            // toastr.success("", data.message, '');
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to remove flight";
-                        toastr.error("", errorMessage, '');
+        $.ajax({
+                url: "{{route('admin.airline.airline_handling_airports.submit')}}",
+                method: 'POST',
+                data: {
+                    is_checked:is_checked,
+                    airline_id:airline_id,
+                    terminal:terminal,
+                    airport_id:airport_id
+                },
+                success: function(data) {
+                    if (data.status == false) {
+                        toastr.error("", data.message, '');
+                    } else {
+                        DataTable.ajax.reload();
+                        // toastr.success("", data.message, '');
                     }
-                });
-        });
+                },
+                error: function(xhr, status, error) {
+                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                        .responseJSON.message : "Failed to remove flight";
+                    toastr.error("", errorMessage, '');
+                }
+            });
+    });
 </script>
 @endpush
