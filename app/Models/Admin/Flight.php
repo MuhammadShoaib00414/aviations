@@ -13,6 +13,8 @@ use App\Models\Arr;
 use App\Models\TRC;
 use App\Models\FlightSectorLdm;
 use App\Models\ChatSsr;
+use App\Models\flight_comm;
+use App\Models\HRM\Employee;
 use App\Models\Chat;
 use App\Models\FlightSequence;
 use App\Models\User;
@@ -165,7 +167,15 @@ class Flight extends Model
         'comment',
         'c_next_week',
     ];
+    public function hrm_emp()
+    {
+        return $this->hasOne(Employee::class, 'id', 'updated_by_id');
+    }
 
+    public function flight_comm_ckin()
+    {
+        return $this->hasOne(flight_comm::class, 'flight_id');
+    }
     public function flightSequence()
     {
         return $this->hasOne(FlightSequences::class, 'flight_id','id');

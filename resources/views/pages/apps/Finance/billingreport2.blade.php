@@ -186,8 +186,8 @@
     </form>
 
     <div class="row">
-        <div class="col-12 mt-1 m-t-1 pe-lg-8">
-            <div class="d-flex justify-content-end exportBtns pe-4">
+        <div class="col-12 mt-1 m-t-1">
+            <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
