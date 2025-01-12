@@ -21,7 +21,8 @@ class MonthlyDataExport implements WithMultipleSheets
 
         // Group data by month
         $groupedByMonth = $this->data->groupBy(function ($item) {
-            return \Carbon\Carbon::parse($item->flight_datetime)->format('Y-m');
+            return \Carbon\Carbon::parse($item['flight_datetime'])->format('Y-m'); // Use array syntax for access
+
         });
 
         foreach ($groupedByMonth as $month => $data) {
