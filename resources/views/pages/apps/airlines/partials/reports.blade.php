@@ -1139,57 +1139,41 @@
                             });
                         });
 
-                        // Add column for total flights
-                        // columns.push({
-                        //     data: 'total_flights',
-                        //     title: 'Total Flights',
-                        // });
-                    } else {
-                        // alert('Please select at least one month and one year.');
-                        // return;
                     }
                 }
                 if (period === 'weekdays' && dateFrom && dateTo) {
-
                     const fromDate = new Date(dateFrom);
                     const toDate = new Date(dateTo);
                     const selectedMonths = [];
                     const selectedYears = [];
+                    const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-                    for (let date = fromDate; date <= toDate; date = new Date(date.setDate(date.getDate() +
-                        1))) {
+                    for (let date = fromDate; date <= toDate; date.setDate(date.getDate() + 1)) {
                         const month = date.getMonth() + 1;
                         const year = date.getFullYear();
+                        const dayOfWeek = date.getDay(); // 0 is Sunday, 1 is Monday, etc.
 
+                        // Add unique months and years
                         if (!selectedMonths.includes(month)) {
                             selectedMonths.push(month);
                         }
-
                         if (!selectedYears.includes(year)) {
                             selectedYears.push(year);
                         }
-                    }
-                    if (selectedMonths.length > 0 && selectedYears.length > 0) {
-                        const weekdayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday',
-                            'Saturday', 'Sunday'
-                        ];
 
-                        // Add columns for weekdays
-                        weekdayNames.forEach(weekday => {
-                            columns.push({
-                                data: weekday,
-                                title: weekday,
-                                class: 'text-center'
-                            });
-                        });
+                        // Check if it's a weekday (Monday to Friday)
+                        if (dayOfWeek > 0 && dayOfWeek < 6) {
+                            const weekdayName = weekdayNames[dayOfWeek];
 
-                        // Add column for total flights
-                        // columns.push({
-                        //     data: 'total_flights',
-                        //     title: 'Total Flights',
-                        // });
-                    } else {
-
+                            // Check if the column for the weekday already exists
+                            if (!columns.some(column => column.title === weekdayName)) {
+                                columns.push({
+                                    data: weekdayName,
+                                    title: weekdayName,
+                                    class: 'text-center'
+                                });
+                            }
+                        }
                     }
                 }
 
@@ -1232,7 +1216,32 @@
                 //         });
                 //     }
                 // }
-                if (period === 'daily' && !dateFrom && !dateTo) {
+                if (period === 'daily' && dateFrom && dateTo) {
+                    const fromDate = new Date(dateFrom);
+                    const toDate = new Date(dateTo);
+
+                    let currentDate = new Date(fromDate); // Start from the correct date
+                    let columnTitles = []; // Initialize columns
+
+                    console.log('Step 1: Looping through all dates from dateFrom to dateTo');
+                    while (currentDate <= toDate) {
+                        let formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                        console.log(`Step 2: Adding column for date ${formattedDate}`);
+
+                        columnTitles.push(formattedDate); // Collect the formatted date
+                        columns.push({
+                            data: formattedDate.replace(/-/g, '_'), // Replace hyphens with underscores for data field
+                            title: formattedDate, // Use YYYY-MM-DD format for the title
+                            visible: true,
+                            class: 'text-center',
+                            searchable: false,
+                            orderable: false
+                        });
+
+                        currentDate.setDate(currentDate.getDate() + 1); // Increment date by one day
+                        console.log(`Step 3: Incremented date to ${currentDate.toISOString().split('T')[0]}`);
+                    }
+                } else if (period === 'daily' && !dateFrom && !dateTo) {
                     console.log('Step 1: Iterating over selected months');
                     if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
                         console.log('Step 2: Iterating over selected months', selectedMonths);
@@ -1256,18 +1265,14 @@
                                     let date = new Date(year, month - 1, day);
                                     let utcDate = new Date(Date.UTC(year, month - 1, day));
 
-                                    let formattedDate = utcDate.toISOString().split('T')[0].replace(/-/g, '_');
-                                    let columnTitle = utcDate.toLocaleDateString('en-US', {
-                                        day: '2-digit',
-                                        month: 'short',
-                                        year: 'numeric',
-                                    });
+                                    let formattedDate = utcDate.toISOString().split('T')[0];
+                                    let columnTitle = formattedDate; // Directly use formattedDate for consistency
 
                                     // Ensure no duplicates
                                     if (!columnTitles.includes(formattedDate)) {
                                         columnTitles.push(formattedDate); // Add to avoid duplicates
                                         columns.push({
-                                            data: formattedDate,
+                                            data: formattedDate.replace(/-/g, '_'),
                                             title: columnTitle,
                                             visible: true,
                                             class: 'text-center',
@@ -1291,55 +1296,24 @@
                     const fromDate = new Date(dateFrom);
                     const toDate = new Date(dateTo);
 
-                    const selectedMonths = [];
-                    const selectedYears = [];
-                    let currentDate = new Date(dateFrom); // Clone the start date
-
-                    console.log('Step 1: Looping through all dates');
-                    while (currentDate <= new Date(dateTo)) {
-                        const month = currentDate.getMonth() + 1;
-                        const year = currentDate.getFullYear();
-
-                        console.log('Step 2: Checking if month and year are selected');
-                        if (!selectedMonths.includes(month)) {
-                            selectedMonths.push(month);
-                        }
-
-                        if (!selectedYears.includes(year)) {
-                            selectedYears.push(year);
-                        }
-
-                        currentDate.setDate(currentDate.getDate() + 1); // Increment date
-                    }
-
-                    console.log('Step 3: Initializing columns');
+                    let currentDate = new Date(fromDate); // Start from the correct date
                     let columnTitles = []; // Initialize columns
-                    selectedYears.forEach(function (year) {
-                        selectedMonths.forEach(function (month) {
-                            let daysInMonth = new Date(year, month, 0).getDate();
-                            for (let day = 1; day <= daysInMonth; day++) {
-                                let date = new Date(year, month - 1, day);
-                                if (date >= new Date(dateFrom) && date <= new Date(dateTo)) {
-                                    let formattedDate = date.toISOString().split('T')[0].replace(/-/g, '_');
-                                    let columnTitle = date.toLocaleDateString('en-US', {
-                                        day: '2-digit',
-                                        month: 'short',
-                                        year: 'numeric',
-                                    });
 
-                                    console.log('Step 4: Adding column');
-                                    if (!columnTitles.includes(columnTitle)) {
-                                        columnTitles.push(columnTitle);
-                                        columns.push({
-                                            data: formattedDate,
-                                            title: columnTitle,
-                                            visible: true,
-                                        });
-                                    }
-                                }
-                            }
+                    console.log('Step 1: Looping through all dates from dateFrom to dateTo');
+                    while (currentDate <= toDate) {
+                        let formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                        console.log(`Step 2: Adding column for date ${formattedDate}`);
+
+                        columnTitles.push(formattedDate); // Collect the formatted date
+                        columns.push({
+                            data: formattedDate.replace(/-/g, '_'), // Replace hyphens with underscores for data field
+                            title: formattedDate, // Use YYYY-MM-DD format for the title
+                            visible: true,
                         });
-                    });
+
+                        currentDate.setDate(currentDate.getDate() + 1); // Increment date by one day
+                        console.log(`Step 3: Incremented date to ${currentDate.toISOString().split('T')[0]}`);
+                    }
                 }
                 // if (period === 'daily' && dateFrom && dateTo) {
                 //     const fromDate = new Date(dateFrom);

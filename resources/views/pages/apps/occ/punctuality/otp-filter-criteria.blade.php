@@ -12,7 +12,7 @@
                         <div class="col-md-3 mt-4 ">
                             <label class="mb-0 w-60px ms-2">Airline</label>
                             <select class="multiselect" id="airline_id" name="airline[]" multiple>
-                                <option value="" selected disabled>Select airline</option>
+                             
                                 @foreach ($airlines as $airline)
                                     <option value="{{ $airline->id }}">
                                         {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
