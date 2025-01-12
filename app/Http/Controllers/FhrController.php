@@ -177,9 +177,6 @@ class FhrController extends Controller
 
         }
 
-
-
-
         $fhr = Fhr::where('flight_id', $id)->get();
         $pts = Pts::where('flight_id', $id)->first();
         $trc = TRC::where('flight_id', $id)->first();
