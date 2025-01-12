@@ -301,7 +301,9 @@ class AirlineController extends Controller
                                 $isFirstAirport = false; // Subsequent rows won't have the logo
                             }
                         }
-
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
                         // Airline totals row
                         if (array_sum($totalFlightCount) > 0) {
                             $airlineTotalRow = [
@@ -309,8 +311,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '',
-                                'icao' => '',
+                                 'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum($totalFlightCount) . '</strong>',
                             ];
 
@@ -684,8 +686,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '',
-                                'icao' => '',
+                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum($totalFlightCount) . '</strong>',
                             ];
 
@@ -869,8 +871,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '',
-                                'icao' => '',
+                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum($totalFlightCount) . '</strong>',
                             ];
 
@@ -997,21 +999,6 @@ class AirlineController extends Controller
                                     foreach (range(1, $daysInMonth) as $day) {
                                         $date = Carbon::create($year, $month, $day);
                                         $dayOfWeek = $date->format('l'); // Get weekday name
-
-                                        // $count = \DB::table('flights')
-                                        // ->whereDate('scheduled_arrival_time', $date->toDateString())
-                                        //         // ->whereYear('scheduled_arrival_time', $year)
-                                        // // ->whereYear('scheduled_arrival_time', $year)
-                                        // ->where('airline_id', $airline->id)
-                                        // ->where('status', 'Active')
-                                        // ->whereNotNull('airline_id')
-                                        // ->whereNull('deleted_at')
-                                        // ->where(function ($query) use ($h_airports) {
-                                        //     $query->whereIn('arrival_airport_id', $h_airports)
-                                        //           ->orWhereIn('departure_airport_id', $h_airports);
-                                        // })
-                                        // // ->whereDate('scheduled_arrival_time', $date->toDateString())
-                                        // ->count();
                                         $count = \DB::table('flights')
                                             ->where('airline_id', $airline->id)
                                             ->where(function ($query) use ($airport, $request) {
@@ -1047,15 +1034,18 @@ class AirlineController extends Controller
                                 $isFirstAirport = false; // Update flag after first airport
                             }
                         }
-
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
                         if ($airlineTotalRow['flights_count'] > 0) {
                             $monthlyData[] = array_merge(
                                 [
                                     'airline' => '<strong>Total for ' . $airline->name . '</strong>',
                                     'name' => '',
-                                    'iata' => '',
-                                    'icao' => '',
+                                    'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                    'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                     'airports' => '<strong>Total</strong>',
+                                    
                                 ],
                                 $airlineTotalRow
                             );
@@ -1298,7 +1288,9 @@ class AirlineController extends Controller
                                 $isFirstAirport = false; // Subsequent rows won't have the logo
                             }
                         }
-
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
                         // Add total row for the airline
                         if (array_sum($totalFlightCount) > 0) {
                             $airlineTotalRow = [
@@ -1306,8 +1298,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '',
-                                'icao' => '',
+                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum($totalFlightCount) . '</strong>',
                             ];
 
@@ -1503,15 +1495,17 @@ class AirlineController extends Controller
                                 $firstAirport = false; // Ensure logo is not repeated
                             }
                         }
-
+                      
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
                         if (array_sum(array_map('array_sum', $totalFlightCount)) > 0) {
                             $airlineTotalRow = [
                                 'id' => '',
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '',
-                                'icao' => '',
+                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum(array_map('array_sum', $totalFlightCount)) . '</strong>',
                             ];
 
@@ -1861,8 +1855,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '',
-                                'icao' => '',
+                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum($totalFlightCount) . '</strong>',
                             ];
 
@@ -2093,6 +2087,9 @@ class AirlineController extends Controller
                                 $firstAirport = false; // Ensure logo is not repeated
                             }
                         }
+                      
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
 
                         if (array_sum(array_map('array_sum', $totalFlightCount)) > 0) {
                             $airlineTotalRow = [
@@ -2100,8 +2097,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '',
-                                'icao' => '',
+                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum(array_map('array_sum', $totalFlightCount)) . '</strong>',
                             ];
 
@@ -2297,6 +2294,8 @@ class AirlineController extends Controller
                                 $isFirstAirport = false;
                             }
                         }
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
 
                         if (array_sum(array_map('array_sum', $totalFlightCount)) > 0) {
                             $airlineTotalRow = [
@@ -2304,8 +2303,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '',
-                                'icao' => '',
+                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum(array_map('array_sum', $totalFlightCount)) . '</strong>',
                             ];
 
@@ -2529,14 +2528,16 @@ class AirlineController extends Controller
                             }
                         }
 
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
                         if (array_sum($totalFlightCount) > 0) {
                             $airlineTotalRow = [
                                 'id' => '',
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '',
-                                'icao' => '',
+                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum($totalFlightCount) . '</strong>',
                             ];
 
@@ -2741,14 +2742,15 @@ class AirlineController extends Controller
                                 $isFirstAirport = false; // Update flag after first airport
                             }
                         }
-
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
                         if ($airlineTotalRow['flights_count'] > 0) {
                             $monthlyData[] = array_merge(
                                 [
                                     'airline' => '<strong>Total for ' . $airline->name . '</strong>',
                                     'name' => '',
-                                    'iata' => '',
-                                    'icao' => '',
+                                    'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                     'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                     'airports' => '<strong>Total</strong>',
                                 ],
                                 $airlineTotalRow
@@ -2923,6 +2925,8 @@ class AirlineController extends Controller
 
                             $isFirstAirport = false; // After the first airport, set the flag to false
                         }
+                         $icao = $airline->icao;
+                        $iata = $airline->iata;
 
                         $airlineTotalRow['flights_count'] = array_sum($airlineTotalRow);
                         if ($airlineTotalRow['flights_count'] > 0) {
@@ -2931,8 +2935,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '<strong>Total</strong>',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '',
-                                'icao' => '',
+                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . $airlineTotalRow['flights_count'] . '</strong>',
                             ], $airlineTotalRow);
                             $weeklyData[] = $airlineTotalRow;
