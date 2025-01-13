@@ -1010,6 +1010,7 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
             Route::get('airlines', [TelephoneDirectoryController::class, 'indexAirlines'])->name('telephone-directory-airlines');
             Route::post('/airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
             Route::get('/airlines/show', [TelephoneDirectoryController::class, 'index'])->name('telephone-directory.index');
+            Route::get('/airlines/{id}', [TelephoneDirectoryController::class, 'showAirline'])->name('telephone-directory.show');
             Route::get('/airlines/{id}/edit', [TelephoneDirectoryController::class, 'editAirline'])->name('telephone-directory.edit');
             Route::put('/airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline'])->name('telephone-directory.update');
             Route::delete('airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline'])->name('telephone-directory.delete');
