@@ -30,7 +30,8 @@
         in_array('tug_connected', $airline_pts_fields) || in_array('final_walk_around', $airline_pts_fields) ||
         in_array('pilot_headset', $airline_pts_fields) || in_array('ready_to_go', $airline_pts_fields) ||
         in_array('pushback', $airline_pts_fields) || in_array('cabin_bags_at_checkin', $airline_pts_fields) ||
-        in_array('cabin_bags_at_gate', $airline_pts_fields) || in_array('all_doors_and_panels_are_closed', $airline_pts_fields) )
+        in_array('cabin_bags_at_gate', $airline_pts_fields) || in_array('all_doors_and_panels_are_closed', $airline_pts_fields) ||
+        in_array('first_bag_offloaded', $airline_pts_fields) || in_array('last_bag_offloaded', $airline_pts_fields) )
 
         <div class="tabLowerTrc1 tables-structure">
             <div class="row ptsRow h-100-md mt-5">
@@ -316,6 +317,42 @@
                     </div>
                 @endif
 
+                @if(in_array('first_bag_offloaded', $airline_pts_fields))
+                    <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
+                        <div class="form-group d-flex flex-column justify-content-center align-items-center">
+                            <label class="y-row w-100-md h-30px text-center">1ST BAG OFFLOADED</label>
+                            <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                     stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-30px">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <input type="text" id="first_bag_offloaded" name="first_bag_offloaded"
+                                   value="{{!empty( $lastpts ) ? $lastpts->first_bag_offloaded : ''}}"
+                                   class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+                        </div>
+                    </div>
+                @endif
+
+                @if(in_array('last_bag_offloaded', $airline_pts_fields))
+                    <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
+                        <div class="form-group d-flex flex-column justify-content-center align-items-center">
+                            <label class="y-row w-100-md h-30px text-center">LAST BAG OFFLOADED</label>
+                            <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                     stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-30px">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <input type="text" id="last_bag_offloaded" name="last_bag_offloaded"
+                                   value="{{!empty( $lastpts ) ? $lastpts->last_bag_offloaded : ''}}"
+                                   class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+                        </div>
+                    </div>
+                @endif
+
                 @if(in_array('bag_search_started', $airline_pts_fields))
                     <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
                         <div class="form-group d-flex flex-column justify-content-center align-items-center">
@@ -553,7 +590,8 @@
     @if(in_array('ckin_open', $airline_pts_fields) || in_array('ckin_closed', $airline_pts_fields) || in_array('accepted_pax',
         $airline_pts_fields) || in_array('boarding_start_time', $airline_pts_fields) || in_array('pre_boarding_started', $airline_pts_fields)
         || in_array('first_pax_boarded_gate', $airline_pts_fields) || in_array('last_pax_boarded_gate', $airline_pts_fields)
-         || in_array('gate_bags_collected_by_loading_team', $airline_pts_fields))
+         || in_array('gate_bags_collected_by_loading_team', $airline_pts_fields)
+         || in_array('catering_start', $airline_pts_fields) || in_array('catering_end', $airline_pts_fields))
 
         <div class="tabLowerTrc1 tables-structure mt-3">
             <div class="row">
@@ -589,6 +627,42 @@
                             </div>
                             <input type="text" id="ckin_closed" name="ckin_closed"
                                    value="{{!empty( $lastpts ) ? $lastpts->ckin_closed : ''}}"
+                                   class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+                        </div>
+                    </div>
+                @endif
+
+                @if(in_array('catering_start', $airline_pts_fields))
+                    <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
+                        <div class="form-group d-flex flex-column justify-content-center align-items-center">
+                            <label class="y-row w-100-md h-30px text-center">CATERING LOADING STARTED</label>
+                            <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                     stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-30px">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <input type="text" id="catering_start" name="catering_start"
+                                   value="{{!empty( $lastpts ) ? $lastpts->catering_start : ''}}"
+                                   class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+                        </div>
+                    </div>
+                @endif
+
+                @if(in_array('catering_end', $airline_pts_fields))
+                    <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
+                        <div class="form-group d-flex flex-column justify-content-center align-items-center">
+                            <label class="y-row w-100-md h-30px text-center">CATERING LOADING COMPLETED</label>
+                            <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                     stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-30px">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <input type="text" id="catering_end" name="catering_end"
+                                   value="{{!empty( $lastpts ) ? $lastpts->catering_end : ''}}"
                                    class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                         </div>
                     </div>
@@ -703,15 +777,54 @@
                         </div>
                     </div>
                 @endif
+
             </div>
         </div>
 
     @endif
 
-    @if(in_array('mhb_ahl', $airline_pts_fields) || in_array('mhb_ohd', $airline_pts_fields) || in_array('mhb_dhr', $airline_pts_fields))
+    @if(in_array('mhb_ahl', $airline_pts_fields) || in_array('mhb_ohd', $airline_pts_fields) || in_array('mhb_dhr', $airline_pts_fields) ||
+    in_array('first_bag_baggage_belt', $airline_pts_fields) || in_array('last_bag_baggage_belt', $airline_pts_fields))
         <div class="tabLowerTrc1 tables-structure mt-3 min-h-100">
 
             <div class="row">
+                @if(in_array('first_bag_baggage_belt', $airline_pts_fields))
+                    <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
+                        <div class="form-group d-flex flex-column justify-content-center align-items-center">
+                            <label class="y-row w-100-md h-30px text-center">1ST BAG ON BAGGAGE BELT</label>
+                            <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                     stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-30px">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <input type="text" id="first_bag_baggage_belt" name="first_bag_baggage_belt"
+                                   value="{{!empty( $lastpts ) ? $lastpts->first_bag_baggage_belt : ''}}"
+                                   class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+                        </div>
+                    </div>
+                @endif
+
+                @if(in_array('last_bag_baggage_belt', $airline_pts_fields))
+                    <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
+                        <div class="form-group d-flex flex-column justify-content-center align-items-center">
+                            <label class="y-row w-100-md h-30px text-center">LAST BAG ON BAGGAGE BELT</label>
+                            <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                     stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-30px">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <input type="text" id="last_bag_baggage_belt" name="last_bag_baggage_belt"
+                                   value="{{!empty( $lastpts ) ? $lastpts->last_bag_baggage_belt : ''}}"
+                                   class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+                        </div>
+                    </div>
+                @endif
+
+
                 @if(in_array('mhb_ahl', $airline_pts_fields))
                     <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
                         <div class="form-group ">
@@ -996,6 +1109,38 @@
 
             <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
+                    <label class="y-row w-100-md h-30px text-center">1ST BAG OFFLOADED</label>
+                    <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-30px">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <input type="text" id="first_bag_offloaded" name="first_bag_offloaded"
+                           value="{{!empty( $lastpts ) ? $lastpts->first_bag_offloaded : ''}}"
+                           class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+                </div>
+            </div>
+
+            <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
+                <div class="form-group d-flex flex-column justify-content-center align-items-center">
+                    <label class="y-row w-100-md h-30px text-center">LAST BAG OFFLOADED</label>
+                    <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-30px">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <input type="text" id="last_bag_offloaded" name="last_bag_offloaded"
+                           value={{!empty( $lastpts ) ? $lastpts->last_bag_offloaded : ''}}""
+                           class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+                </div>
+            </div>
+
+            <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
+                <div class="form-group d-flex flex-column justify-content-center align-items-center">
                     <label class="y-row w-100-md h-30px text-center">BAG SEARCH STARTED</label>
                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -1223,6 +1368,38 @@
 
             <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
+                    <label class="y-row w-100-md h-30px text-center">CATERING LOADING STARTED</label>
+                    <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-30px">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <input type="text" id="catering_start" name="catering_start"
+                           value="{{!empty( $lastpts ) ? $lastpts->catering_start : ''}}"
+                           class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+                </div>
+            </div>
+
+            <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
+                <div class="form-group d-flex flex-column justify-content-center align-items-center">
+                    <label class="y-row w-100-md h-30px text-center">CATERING LOADING COMPLETED</label>
+                    <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-30px">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <input type="text" id="catering_end" name="catering_end"
+                           value="{{!empty( $lastpts ) ? $lastpts->catering_end : ''}}"
+                           class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+                </div>
+            </div>
+
+            <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
+                <div class="form-group d-flex flex-column justify-content-center align-items-center">
                     <label class="y-row w-100-md h-30px text-center">ACCEPTED PAX</label>
                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -1314,10 +1491,43 @@
                            class="input-field shortInput kt_datepicker_8 utcTimeInput w-100-md">
                 </div>
             </div>
+
         </div>
     </div>
     <div class="tabLowerTrc1 tables-structure mt-3 min-h-100">
         <div class="row">
+            <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
+                <div class="form-group d-flex flex-column justify-content-center align-items-center">
+                    <label class="y-row w-100-md h-30px text-center">1ST BAG ON BAGGAGE BELT</label>
+                    <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-30px">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <input type="text" id="first_bag_baggage_belt" name="first_bag_baggage_belt"
+                           value="{{!empty( $lastpts ) ? $lastpts->first_bag_baggage_belt : ''}}"
+                           class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+                </div>
+            </div>
+
+            <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
+                <div class="form-group d-flex flex-column justify-content-center align-items-center">
+                    <label class="y-row w-100-md h-30px text-center">LAST BAG ON BAGGAGE BELT</label>
+                    <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-30px">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <input type="text" id="last_bag_baggage_belt" name="last_bag_baggage_belt"
+                           value="{{!empty( $lastpts ) ? $lastpts->last_bag_baggage_belt : ''}}"
+                           class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+                </div>
+            </div>
+
             <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
                 <div class="form-group ">
                     <label class="y-row w-100-md text-center">MHB AHL</label>

@@ -15,14 +15,14 @@
 @else
     <div class="">
         <div class="input-group my-4">
-            <textarea type="text" name="MISSED ARTSG 5 EXPLANATION" autocomplete="off" class="input rounded fhr_fields" rows="3"
+            <textarea type="text" name="MISSED_ARTSG_5_EXPLANATION" autocomplete="off" class="input rounded fhr_fields" rows="3"
                 id="missed_artsg">{{ $lastfhr['MISSED ARTSG 5 EXPLANATION'] ?? '' }}</textarea>
             <label class="user-label">MISSED ARTSG 5 EXPLANATION</label>
         </div>
     </div>
     <div class="">
         <div class="input-group mb-4">
-            <textarea type="text" name="DELAY EXPLANATION" autocomplete="off" class="input rounded fhr_fields" rows="3"
+            <textarea type="text" name="DELAY_EXPLANATION" autocomplete="off" class="input rounded fhr_fields" rows="3"
                 id="delay_explanation">{{ $lastfhr['DELAY EXPLANATION'] ?? '' }}</textarea>
             <label class="user-label">DELAY EXPLANATION</label>
         </div>

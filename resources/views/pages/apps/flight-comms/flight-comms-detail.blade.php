@@ -2999,6 +2999,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
     function fhr_save() {
         var fhrFieldArray = [];
+        var fhrFormFieldArray = [];
 
         // fhrFieldArray.push({ name: 'flight_id', value: flight_id });
 
@@ -3015,28 +3016,10 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             'records':fhrFormFieldArray
         }
 
-        // var flight_id = document.getElementById('c_flight_id').value;
-        // var missed_artsg = document.getElementById('missed_artsg').value;
-        // var delay_explanation = document.getElementById('delay_explanation').value;
-        // var checkin_issue = document.getElementById('checkin_issue').value;
-        // var ramp = document.getElementById('ramp').value;
-        // var safety = document.getElementById('safety').value;
-        // var other = document.getElementById('other').value;
-        // var invol_denied_boarding = document.getElementById('invol_denied_boarding').value;
 
         $.ajax({
             type: 'POST',
             url: 'flight-comm/fhr_save',
-            // data: {
-            //     flight_id: flight_id,
-            //     missed_artsg: missed_artsg,
-            //     delay_explanation: delay_explanation,
-            //     checkin_issue: checkin_issue,
-            //     ramp: ramp,
-            //     safety: safety,
-            //     other: other,
-            //     invol_denied_boarding: invol_denied_boarding
-            // },
             data: fhrFieldArray,
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -3045,13 +3028,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 $('.saveChangesBtn').prop('disabled', true).text('Wait...');
             },
             success: function(response) {
-                // document.getElementById('missed_artsg').value = '';
-                // document.getElementById('delay_explanation').value ='';
-                // document.getElementById('checkin_issue').value ='';
-                // document.getElementById('ramp').value = '';
-                // document.getElementById('safety').value ='';
-                // document.getElementById('other').value='';
-                // document.getElementById('invol_denied_boarding').value='';
 
                 $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
@@ -3143,7 +3119,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
     var ptsFieldsArray  =   [];
     $(document).ready(function(){
-        $(document).on("change","#jetway_steps, #jetway_on, #back_steps_used, #first_pax_off,#final_walk_around, #last_pax_off, #clearners_off_board, #fueling_start, #fueling_completed, #gate_open, #crew_at_gate, #first_pax_on_board, #last_pax_on_board, #first_bag_loaded, #last_bag_loaded, #bag_search_started, #bag_search_finished, #loadsheet_on_board,#all_doors_closed,#jetway_steps_off, #tug_connected, #pilot_headset, #ready_to_go, #pushback, #cabin_bags_at_checkin, #cabin_bags_at_gate, #all_doors_and_panels_are_closed, #ckin_open, #ckin_closed, #accepted_pax, #boarding_start_time, #pre_boarding_started, #first_pax_boarding_at_gate, #last_pax_boarding_at_gate, #gate_bags_collects_by_loading_team, #mhb_ahl, #mhb_ohd, #mhb_dhr,#clearners_on_board",function(){
+        $(document).on("change","#jetway_steps, #first_bag_baggage_belt, #last_bag_baggage_belt, #catering_start, #catering_end, #first_bag_offloaded, #last_bag_offloaded, #jetway_on, #back_steps_used, #first_pax_off,#final_walk_around, #last_pax_off, #clearners_off_board, #fueling_start, #fueling_completed, #gate_open, #crew_at_gate, #first_pax_on_board, #last_pax_on_board, #first_bag_loaded, #last_bag_loaded, #bag_search_started, #bag_search_finished, #loadsheet_on_board,#all_doors_closed,#jetway_steps_off, #tug_connected, #pilot_headset, #ready_to_go, #pushback, #cabin_bags_at_checkin, #cabin_bags_at_gate, #all_doors_and_panels_are_closed, #ckin_open, #ckin_closed, #accepted_pax, #boarding_start_time, #pre_boarding_started, #first_pax_boarding_at_gate, #last_pax_boarding_at_gate, #gate_bags_collects_by_loading_team, #mhb_ahl, #mhb_ohd, #mhb_dhr,#clearners_on_board",function(){
 
             const fieldName = $(this).attr('name');
 
@@ -3217,7 +3193,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         var trcFieldsArray  =   [];
         $(document).ready(function(){
 
-            $(document).on("change","#aircraft_type_id_trc, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",function(){
+            $(document).on("change","#aircraft_type_id_trc, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",function(){
                 const fieldName = $(this).attr('name');
                 const fieldValue = $(this).val();
 

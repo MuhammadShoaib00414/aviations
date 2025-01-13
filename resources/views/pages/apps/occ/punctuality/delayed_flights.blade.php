@@ -1,3 +1,72 @@
+<div class="row mt-2">
+    <div class="col-sm-12 mt-1 ">
+        <div class="d-flex justify-content-end exportBtns">
+            <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                data-kt-menu-placement="bottom-end" fdprocessedid="6avpvp">
+                <i class="ki-duotone ki-exit-up fs-2">
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                </i>
+                Export
+            </button>
+            <div id="kt_datatable_export_menu"
+                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                data-kt-menu="true">
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                </div>
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                </div>
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                </div>
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                </div>
+            </div>
+            <div id="kt_datatable_export_buttons" class="d-none"></div>
+
+            <div data-kt-docs-table-toolbar="base">
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end" fdprocessedid="s394fo">
+                    <i class="ki-duotone ki-filter fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Filters
+                </button>
+                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                    id="kt-toolbar-filter">
+                    <div class="px-7 py-5">
+                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                    </div>
+                    <div class="separator border-gray-200"></div>
+                    <div class="px-7 py-5">
+                        <section class="mb-10">
+                            <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                            <div class="d-flex flex-column flex-wrap fw-semibold">
+                                <select class="form-select form-select-sm form-select-solid" name="filter_status"
+                                    id="filter_status">
+
+                                    <option selected="" value="Y">Online</option>
+                                    <option value="N">Offline</option>&gt;
+                                </select>
+                            </div>
+                        </section>
+
+                        <div class="d-flex justify-content-end">
+                            <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                            <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                data-kt-docs-table-filter="filter">Apply</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <div class="data-table table-responsive  ">
     <table class="table tableStandard table-bordered border-dark mt-0 align-middle staffListTable" id="optnetworkTable">
         <thead class="text-center">
@@ -35,286 +104,178 @@
         </tbody>
     </table>
 </div>
-<div class="data-table table-responsive" style="display:none;">
-    <table class="table  dataTable mt-4 tableStandard">
-        <thead>
-            <tr>
-                <th class="px-4">No</th>
-                <th class="px-4">Airline</th>
-                <th class="px-4">Date</th>
-                <th class="px-4 text-nowrap">Flight Number</th>
-                <th class="px-4">Note</th>
-                <th class="px-4">From</th>
-                <th class="px-4">To</th>
-                <th class="px-4">AC</th>
-                <th class="px-4 text-nowrap">AC Type</th>
-                <th class="px-4">STD</th>
-                <th class="px-4">PTD</th>
-                <th class="px-4">ETD</th>
-                <th class="px-4">ATD</th>
-                <th class="px-4">ABN</th>
-                <th class="px-4">DL</th>
-                <th class="px-4">TIME</th>
-                <th class="px-4">DL</th>
-                <th class="px-4">TIME</th>
-                <th class="px-4">DL</th>
-                <th class="px-4">TIME</th>
-                <th class="px-4">STA</th>
-                <th class="px-4">PTA</th>
-                <th class="px-4">ETA</th>
-                <th class="px-4">ATA</th>
-                <th class="px-4">TDN</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>1</td>
-                <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                <td class="text-nowrap">01-Sep-23</td>
-                <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                <td></td>
-                <td>DUS</td>
-                <td>DUB</td>
-                <td class="text-nowrap">IE-DEP</td>
-                <td>A320</td>
-                <td class="text-nowrap">01-Sep-23 08:25</td>
-                <td>08:25</td>
-                <td>---</td>
-                <td>08:39</td>
-                <td>08:46</td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td class="text-nowrap">01-Sep-23 10:20</td>
-                <td>10:20</td>
-                <td>10:15</td>
-                <td>10:15</td>
-                <td>10:22</td>
-            </tr>
-            @php
-                $i = 1;
-            @endphp
-
-            @foreach ($delayFlights as $data)
-                    @if($data->airline)
-                            <tr>
-                                <td>{{$i++}}</td>
-                                <td>
-                                    @php
-
-                                        $image_path = ($data->airline->picture) ? asset('storage/airline_img/' . $data->airline->picture) : asset('storage/airline_img/no_logo.png');
-                                    @endphp
-                                    <a target="_blank" href="#">
-                                        <img src="{{$image_path}}" alt="{{$data->name}}" style="max-width: 60px; max-height: 40px;" />
-                                    </a>
-                                </td>
-                                <td class="text-nowrap">
-                                    {{ $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-y H:i') : 'N/A' }}
-                                </td>
-                                <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                                <td></td>
-                                <td>DUS</td>
-                                <td>DUB</td>
-                                <td class="text-nowrap">IE-DEP</td>
-                                <td>A320</td>
-                                <td class="text-nowrap">01-Sep-23 08:25</td>
-                                <td>08:25</td>
-                                <td>---</td>
-                                <td>08:39</td>
-                                <td>08:46</td>
-                                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                                </td>
-                                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">01-Sep-23 10:20</td>
-                                <td>10:20</td>
-                                <td>10:15</td>
-                                <td>10:15</td>
-                                <td>10:22</td>
-                            </tr>
-                    @endif
-            @endforeach
-
-        </tbody>
-    </table>
-</div>
-
-
 
 @push('scripts')
     <script>
-        $(document).ready(function () {
-            // On click of the Generate button
-            $('#generateBtn').on('click', function (e) {
-                e.preventDefault(); // Prevent form submission
-
-                var filters = {
-                    airline_id: $("select[name='airline_id']").val(),
-                    airport_id: $("select[name='airport_id']").val(),
-                    type: $("select[name='type']").val(),
-                    sector: $("select[name='sector']").val(),
-                    flight_id: $("select[name='flight_id']").val(),
-                    from_date: $("input[name='from_date']").val(),
-                    to_date: $("input[name='to_date']").val(),
-                    year: $("select[name='year']").val(),
-                    month: $("select[name='month']").val(),
-                    period: $("select[name='period']").val(),
-                };
-
-                // AJAX request to fetch filtered data
-                $.ajax({
-                    url: '/get-opt-data', // Your backend route
-                    type: 'GET',
-                    data: filters,
-                    success: function (data) {
-                        // Update the page with the filtered data
-                        $('#filteredResults').html(data); // Assuming your results are inside this container
+        var table = $('#optnetworkTable').DataTable({
+            processing: true,
+            searching: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [
+                [10, 25, 50, 100, 500, -1],
+                [10, 25, 50, 100, 500, "All"]
+            ],
+            dom: 'lfrtip',
+            fixedHeader: true,
+            scrollX: true, // Enable horizontal scrolling
+            fixedColumns: {
+                leftColumns: 5 // Freeze the first five columns
+            },
+            language: {
+                info: "_TOTAL_ entries"
+            },
+            ajax: {
+                url: "{{ url('get-opt-data') }}",
+                type: "GET",
+                data: function(d) {
+                    // Gather filter data dynamically
+                    d.airline_id = $('select[name="airline[]"]').val();
+                    d.airport_id = $('select[name="airport[]"]').val();
+                    d.type = $('select[name="type"]').val(); // type is single select
+                    d.sector = $('select[name="itinerary[]"]').val();
+                    d.flight_number = $('select[name="flights[]"]').val();
+                    d.from_date = $('input[name="date_from"]').val();
+                    d.to_date = $('input[name="date_to"]').val();
+                    d.year = $('select[name="year[]"]').val();
+                    d.month = $('select[name="month[]"]').val();
+                    d.period = $('select[name="period"]').val();
+                }
+            },
+            columns: [{
+                    data: 'no',
+                    orderable: false,
+                    searchable: false
+                },
+                {
+                    data: 'airline',
+                    render: function(data) {
+                        return `
+                                    <div class="d-flex align-items-center">
+                                        ${data.logo_url ? `<img src="/storage/airline_img/${data.logo_url}" alt="${data.name}" class="me-2" style="max-width: 60px; max-height: 40px;">` : ''}
+                                    </div>
+                                `;
+                    },
+                    orderable: false,
+                    searchable: true
+                },
+                {
+                    data: 'date'
+                },
+                {
+                    data: 'flight_number',
+                    render: function(data) {
+                        return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
+                    },
+                    orderable: true,
+                    searchable: true
+                },
+                {
+                    data: 'note'
+                },
+                {
+                    data: 'from'
+                },
+                {
+                    data: 'to'
+                },
+                {
+                    data: 'ac'
+                },
+                {
+                    data: 'ac_type'
+                },
+                {
+                    data: 'std'
+                },
+                {
+                    data: 'ptd'
+                },
+                {
+                    data: 'etd'
+                },
+                {
+                    data: 'abn'
+                },
+                {
+                    data: 'dl1',
+                    render: function(data) {
+                        return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
                     }
-                });
-            });
-
-            // On click of Reset button
-            $('#resetBtn').on('click', function () {
-                // Alert for debugging purposes (optional)
-                alert('Resetting filters');
-
-                // Reset all dropdowns and inputs
-                $("select").val('').trigger('change'); // Reset all select elements and trigger change for select2/multiselect updates
-                $("input[type='radio']").prop('checked', false); // Uncheck all radio buttons
-                $(".datepicker").val(''); // Clear datepicker fields
-
-                // Reset specific multiselect
-                $(".multiselect").multiselect("clearSelection"); // Clear selections for multiselect
-
-                // Clear additional filter fields if necessary
-                $(".fillter").val('');
-                $(".year").val('');
-            });
-
+                },
+                {
+                    data: 'time1',
+                    render: function(data) {
+                        return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
+                    }
+                },
+                {
+                    data: 'dl2',
+                    render: function(data) {
+                        return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
+                    }
+                },
+                {
+                    data: 'time2',
+                    render: function(data) {
+                        return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
+                    }
+                },
+                {
+                    data: 'dl3',
+                    render: function(data) {
+                        return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
+                    }
+                },
+                {
+                    data: 'time3',
+                    render: function(data) {
+                        return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
+                    }
+                },
+                {
+                    data: 'sta'
+                },
+                {
+                    data: 'pta'
+                },
+                {
+                    data: 'eta'
+                },
+                {
+                    data: 'ata'
+                },
+                {
+                    data: 'tdn'
+                }
+            ]
         });
 
-        $(document).ready(function () {
-            var staffList = $('#optnetworkTable').DataTable({
-                processing: true,
-                serverSide: false,
-                paging: true,
-                pageLength: 100,
-                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                fixedHeader: true,
-                scrollX: true,
-                fixedColumns: {
-                    leftColumns: 4,
-                },
-                ajax: {
-                    url: "{{ url('get-opt-data') }}",
-                    type: "GET",
-                    data: function (d) {
-                        // Gather filter data dynamically
-                        d.airline_id = $('select[name="airline_ids[]"]').val();
-                        d.airport_id = $('select[name="airport_id[]"]').val();
-                        d.type = $('select[name="type[]"]').val();
-                        d.sector = $('select[name="itinerary[]"]').val();
-                        d.flight_number = $('select[name="flights[]"]').val();
-                        d.from_date = $('input[name="from_date"]').val();
-                        d.to_date = $('input[name="to_date"]').val();
-                        d.year = $('select[name="year"]').val();
-                        d.month = $('select[name="month"]').val();
-                        d.period = $('select[name="period"]').val();
-                    }
-                },
-                columns: [
-                    { data: 'no', orderable: false, searchable: false },
-                    {
-                        data: 'airline',
-                        render: function (data) {
-                            return `
-                                                    <div class="d-flex align-items-center">
-                                                        ${data.logo_url ? `<img src="/storage/airline_img/${data.logo_url}" alt="${data.name}" class="me-2" style="max-width: 60px; max-height: 40px;">` : ''}
+        // Update the DataTable when any filter is changed
+        // $('.multiselect, .datepicker, input[name="filter"], .type, .filter, #tabSelector').on('change', function () {
+        //     table.ajax.reload();
+        // });
+        $('#service_sla').on('click', function() {
+            // $('#approvedstaff_table').hide(); // Hide the first table
+            // $('#approvedstaff_tables_edit').show(); // Show the edit table
 
-                                                    </div>
-                                                `;
-                        },
-                        orderable: false,
-                        searchable: true
-                    },
-                    { data: 'date' },
-                    {
-                        data: 'flight_number',
-                        render: function (data) {
-                            // Replace "#" with the desired URL or dynamic link
-                            return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
-                        },
-                        orderable: true,
-                        searchable: true
-                    },
-                    { data: 'note' },
-                    { data: 'from' },
-                    { data: 'to' },
-                    { data: 'ac' },
-                    { data: 'ac_type' },
-                    { data: 'std' },
-                    { data: 'ptd' },
-                    { data: 'etd' },
-                    { data: 'abn' },
-
-                    {
-                        data: 'dl1',
-                        render: function (data) {
-                            return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
-                        }
-                    },
-                    {
-                        data: 'time1',
-                        render: function (data) {
-                            return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
-                        }
-                    },
-                    {
-                        data: 'dl2',
-                        render: function (data) {
-                            return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
-                        }
-                    },
-                    {
-                        data: 'time2',
-                        render: function (data) {
-                            return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
-                        }
-                    },
-                    {
-                        data: 'dl3',
-                        render: function (data) {
-                            return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
-                        }
-                    },
-                    {
-                        data: 'time3',
-                        render: function (data) {
-                            return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
-                        }
-                    },
-                    { data: 'sta' },
-                    { data: 'pta' },
-                    { data: 'eta' },
-                    { data: 'ata' },
-                    { data: 'tdn' },
-                ],
-            });
-
-            $('#search-input').on('keyup', function () {
-                staffList.search($(this).val()).draw();
-            });
-            $('.multiselect, .datepicker, input[name="fillter"], .fillter, year').on('change', function () {
-                staffList.ajax.reload();
-            });
+            // Ensure proper column alignment for the edit table
+            var table = $('#optnetworkTable').DataTable();
+            table.columns.adjust().fixedColumns().relayout();
         });
 
+        // Optional: Trigger the DataTable reload when the search button is clicked
+        $('#generateBtn').on('click', function() {
+            table.ajax.reload();
+        });
+
+        // Optional: Add functionality for the Reset button
+        $('#resetBtn').on('click', function() {
+            // Reset all filters
+            $('select[name="airline[]"], select[name="airport[]"], select[name="itinerary[]"], select[name="flights[]"], select[name="year[]"], select[name="month[]"], select[name="period"]')
+                .val([]).trigger('change');
+            $('input[name="date_from"], input[name="date_to"]').val('');
+            table.ajax.reload();
+        });
     </script>
 @endpush

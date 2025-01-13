@@ -935,7 +935,7 @@
                                     } else {
                                         alert(
                                             "Delay codes deleted successfully!"
-                                            ); // Fallback message if Flasher isn't available
+                                        ); // Fallback message if Flasher isn't available
                                     }
                                 } else {
                                     alert("Failed to delete delay codes.");
@@ -945,7 +945,7 @@
                                 console.error(xhr.responseText);
                                 alert(
                                     'An error occurred while deleting delay codes. Please check the console for more details.'
-                                    );
+                                );
                             }
                         });
 
