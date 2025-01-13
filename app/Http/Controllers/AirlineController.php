@@ -4190,9 +4190,30 @@ class AirlineController extends Controller
     //         return response()->json(['message' => 'An error occurred while authorizing access.'], 500);
     //     }
     // }
+
+    public function unAuthorizeEmployees(Request $request)
+    {
+        $staffAirlineSla = DB::table('staff_airport')
+            ->where('airline_id', $request->airline_id)
+            ->groupBy('employee_id')
+            ->pluck('employee_id')
+            ->toArray();
+
+        $employees = Employee::select('id', 'first_name', 'last_name', 'user_id')
+            ->with('user.airport')
+            ->whereNotIn('id', $staffAirlineSla)
+            ->get()
+            ->sortBy([
+                ['user.airport.name', 'asc'],
+                ['first_name', 'asc']
+            ])
+            ->values();
+
+        return response()->json(['employees' => $employees]);
+    }
+
     public function authorizeAccess(Request $request)
     {
-
         $validated = $request->validate([
             'employee_ids' => 'required|array',
             'airport_ids' => 'required|array',
@@ -4203,7 +4224,6 @@ class AirlineController extends Controller
         $airlineId = $validated['airline_id'];
         try {
             foreach ($employeeIds as $index => $employeeId) {
-                // Match each employee with the corresponding airport_id
                 $airportId = $airportIds[$index] ?? null;
                 if (!$airportId) {
                     continue; // Skip if there's no corresponding airport_id
@@ -4226,13 +4246,9 @@ class AirlineController extends Controller
                 }
             }
 
-            $newData = Employee::whereIn('id', $employeeIds)
-                ->with(['user.airport'])
-                ->get();
-
             Flasher::addSuccess('Employees successfully authorized.');
 
-            return response()->json(['success' => true, 'data' => $newData]);
+            return response()->json(['success' => true]);
         } catch (\Exception $e) {
             \Log::error('Error authorizing access: ' . $e->getMessage());
             return response()->json(['message' => 'An error occurred while authorizing access.'], 500);
@@ -4271,33 +4287,7 @@ class AirlineController extends Controller
                 ->toArray();
             $tableHtml = view('pages.apps.airlines.table.approved_staff_listing', compact('records','h_airports','servicesGroupedByUser','staffServiceedit','airline_id','isEdit'))->render();
             return response()->json(['html' => $tableHtml]);
-            /*return DataTables::of($instance)
-                ->addIndexColumn()
-                ->addColumn('action', function ($row) {
-                    return '<a  href="javascript:void(0);" data-id="2" class="AirlineDeletes" id="AirlineDelete" data-employee-id="'.$row->employee_id.'" data-airline-id="'. $row->id.'">
-                            <button class="deleteBtn rounded">Delete</button>
-                        </a>';
-                })
-                ->addColumn('picture', function ($row) {
-                    $profileImage = isset($row->employee->user) && !empty($row->employee->user->avatar)
-                        ? asset('uploads/avatar/' . $row->employee->user->avatar)
-                        : ($row->employee->gender === 'Female'
-                            ? asset('uploads/avatar/female.jpg')
-                            : asset('uploads/avatar/male.jpg'));
-                    return '<img class="rounded-circle" width="40" height="40" src="'.$profileImage.'" alt="Profile Image">';
-                })
-                ->addColumn('name', function ($row) {
-                    $route = route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($row->employee->id)]);
-                    return '<a href="'.$route.'">'.$row->employee?->name.'</a>';
-                })
-                ->addColumn('station', function ($row) {
-                    return $row->employee?->user?->airport->iata_code;
-                })
-                ->addColumn('authorized_airports', function ($item) use($h_airports) {
-                    return view('pages.apps.airlines.table.authorized_airports', compact('h_airports'))->render();
-                })
-                ->rawColumns(['action','picture','name','station','authorized_airports'])
-                ->make(true);*/
+
         }
     }
 

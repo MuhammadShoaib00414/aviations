@@ -4,7 +4,6 @@
 	        <thead>
 	            <tr>
 	                <th class="text-center px-3 align-middle">No.</th>
-	                <th class="text-center px-3 align-middle">Action</th>
 	                <th class="text-center px-3 align-middle">Picture</th>
 	                <th class="text-center px-3 align-middle">Name</th>
 	                <th class="text-center px-3 align-middle">Station</th>
@@ -14,6 +13,7 @@
 	                        <th class="text-center text-nowrap px-3 align-middle">{{ $staffapproservice->abbr }}</th>
 	                    @endif
 	                @endforeach
+	                <th class="text-center px-3 align-middle">Action</th>
 	            </tr>
 	        </thead>
 	    </table>
@@ -23,6 +23,7 @@
 @push('scripts')
     <script>
         function view_airline_approved_staff(isEdit = 0) {
+
             if ($.fn.DataTable.isDataTable('#approved_staff_listing')) {
                 $('#approved_staff_listing').DataTable().clear().destroy(); // Clear data and destroy
             }
@@ -49,6 +50,9 @@
 	            method: 'GET',
                 data: { 
                     "isEdit": isEdit
+                },
+                beforeSend: function() {
+                    $('#loader').show();
                 },
 	            success: function(response) {
 	                $('#items-table-container').html(response.html);
@@ -89,15 +93,14 @@
 	            },
 	            error: function(error) {
 	                console.error("Error fetching data", error);
-	            }
+	            },
+                complete: function() {
+                    $('#loader').hide();
+                }
 	        });
 
         };
 
-        $(document).on('click','#approvedStaffTab',function(){
-            $('#submitSelection').addClass('d-none');
-            $('#approvedStaffSwitch').prop('checked', false);
-            view_airline_approved_staff();
-        });
+        
     </script>
 @endpush
