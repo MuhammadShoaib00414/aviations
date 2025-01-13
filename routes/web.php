@@ -521,6 +521,7 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
         Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
 
         Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index');
+        Route::get('/un-authorize-employees', [AirlineController::class, 'unAuthorizeEmployees'])->name('un-authorize-employees');
         Route::post('/authorize-access', [AirlineController::class, 'authorizeAccess'])->name('authorize.access');
 
         //Approved Staff

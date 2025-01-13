@@ -2,7 +2,6 @@
     <thead>
         <tr>
             <th class="text-center px-3 align-middle">No.</th>
-            <th class="text-center px-3 align-middle">Action</th>
             <th class="text-center px-3 align-middle">Picture</th>
             <th class="text-center px-3 align-middle">Name</th>
             <th class="text-center px-3 align-middle">Station</th>
@@ -17,6 +16,7 @@
                     @endif
                 @endif
             @endforeach
+            <th class="text-center px-3 align-middle">Action</th>
         </tr>
     </thead>
     <tbody>
@@ -26,16 +26,6 @@
             @foreach ($h_airports as $k => $h_airport)                
                 <tr>
                     <td class="text-center">{{ ($k == 0) ?($mainKey + 1):'' }}</td>
-
-                    <td class="text-center">
-                        @if($k == 0)
-                            <a href="javascript:void(0);" class="AirlineDeletes" id="AirlineDelete" 
-                               data-employee-id="{{ $record->employee_id }}" 
-                               data-airline-id="{{ $record->airline_id }}">
-                                <button class="deleteBtn rounded">Delete</button>
-                            </a>
-                        @endif
-                    </td>
 
                     <td class="text-center">
                         @if($k == 0)
@@ -97,6 +87,17 @@
                         </td>
                        
                     @endforeach
+
+
+                    <td class="text-center">
+                        @if($k == 0)
+                            <a href="javascript:void(0);" class="AirlineDeletes" id="AirlineDelete" 
+                               data-employee-id="{{ $record->employee_id }}" 
+                               data-airline-id="{{ $record->airline_id }}">
+                                <button class="deleteBtn rounded">Delete</button>
+                            </a>
+                        @endif
+                    </td>
                 </tr>
             @endforeach
 
