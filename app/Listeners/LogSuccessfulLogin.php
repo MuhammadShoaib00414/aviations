@@ -5,8 +5,10 @@ namespace App\Listeners;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Auth\Events\Login;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Stevebauman\Location\Facades\Location;
+use Illuminate\Http\Request;
 class LogSuccessfulLogin
 {
     /**
@@ -23,8 +25,8 @@ class LogSuccessfulLogin
     public function handle(Login $event)
     {
         // Use a real IP for testing
-        // $ip = '8.8.8.8'; // Google's DNS IP for testing
-        $ip = request()->ip();
+        $ip = '8.8.8.8'; // Google's DNS IP for testing
+        // $ip = request()->ip();
         // $ip = '72.229.28.185';
         $location = Location::get($ip);
         // dd($location);
@@ -44,7 +46,8 @@ class LogSuccessfulLogin
     public function destroy(Request $request)
     {
         $user = Auth::user();
-        $ip = request()->ip();
+        // $ip = request()->ip();
+        $ip = '8.8.8.8';
         $location = Location::get($ip);
 
         // Log logout event

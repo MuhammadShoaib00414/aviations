@@ -98,6 +98,31 @@ Route::get('email-test', function () {
     dd('done');
 });
 
+Route::get('/logout', function() {
+    Auth::logout();
+    session()->flush();
+    return redirect()->route('login');
+})->name('logout');
+
+Route::post('/update-activity', function () {
+    if (Auth::check()) {
+        // Check if user has been inactive for 30 minutes
+        $lastActivity = session('last_activity');
+        if ($lastActivity) {
+            $lastActivityTime = Carbon::parse($lastActivity);
+            if (Carbon::now()->diffInMinutes($lastActivityTime) >= 30) {
+                Auth::logout();
+                session()->flush();
+                return response()->json(['status' => 'logout'], 401);
+            }
+        }
+        
+        session(['last_activity' => Carbon::now()]);
+        return response()->json(['status' => 'active']);
+    }
+    return response()->json(['status' => 'unauthorized'], 401);
+})->middleware('web');
+
 //Route::get('test-email', function () {
 //    $delayCode = App\Models\Admin\DelayCode::find(51);
 //
@@ -576,6 +601,8 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
         })->name('admin.airline-settings.index');*/
         Route::get('/airline_setting/{id}', [AirlineSettingController::class, 'edit'])->name('airline-settings.edit');
         Route::post('/airline-settings', [AirlineSettingController::class, 'store'])->name('airline-settings.store');
+        Route::post('/save-airport-fields', [AirlineSettingController::class, 'saveAirportFields'])->name('save-airport-fields');
+        Route::get('/get-airport-settings', [AirlineSettingController::class, 'getAirportSettings'])->name('get-airport-settings');
 
 
         Route::get('/sla_setting', function () {

@@ -586,8 +586,9 @@
 
                 // Fetch the fields from the database for the selected airport and airline
                 function fetchAirportFields(airportId, airlineId) {
+                    var airlinegetrecordSettingsUrl = "{{ route('admin.get-airport-settings') }}";
                     $.ajax({
-                        url: '/get-airport-settings', // Update this URL as needed for your route
+                        url: airlinegetrecordSettingsUrl, // Update this URL as needed for your route
                         type: 'GET',
                         data: {
                             airport_id: airportId,
@@ -754,10 +755,10 @@
                     var symbolPremiumEconomy = $('input[name="symbol_premium_economy[]"]').map(function() {
                         return $(this).val();
                     }).get();
-
+                    var airlineSettingsUrl = "{{ route('admin.save-airport-fields') }}";
                     // AJAX request
                     $.ajax({
-                        url: '/save-airport-fields',
+                        url: airlineSettingsUrl,
                         type: 'POST',
                         data: {
                             _token: '{{ csrf_token() }}',
