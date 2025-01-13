@@ -1,0 +1,106 @@
+<div class="table-responsive">
+	<div id="items-table-container">
+	    <table class="table mt-4 align-middle tableStandard" id="approved_staff_listing">
+	        <thead>
+	            <tr>
+	                <th class="text-center px-3 align-middle">No.</th>
+	                <th class="text-center px-3 align-middle">Picture</th>
+	                <th class="text-center px-3 align-middle">Name</th>
+	                <th class="text-center px-3 align-middle">Station</th>
+	                <th class="text-center text-nowrap px-3 align-middle">Authorized Airport</th>
+	                @foreach($staffServiceedit as $staffapproservice)
+	                     @if (in_array($staffapproservice->id, $servicesGroupedByUser))
+	                        <th class="text-center text-nowrap px-3 align-middle">{{ $staffapproservice->abbr }}</th>
+	                    @endif
+	                @endforeach
+	                <th class="text-center px-3 align-middle">Action</th>
+	            </tr>
+	        </thead>
+	    </table>
+	</div>
+</div>
+
+@push('scripts')
+    <script>
+        function view_airline_approved_staff(isEdit = 0) {
+
+            if ($.fn.DataTable.isDataTable('#approved_staff_listing')) {
+                $('#approved_staff_listing').DataTable().clear().destroy(); // Clear data and destroy
+            }
+
+            $('#approved_staff_listing').DataTable({
+                reportName: "Export Airline Handling Airports",
+                serverSide: false,
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                scrollX: true
+            });
+
+            $.ajax({
+	            url: "{{ route('admin.airline.approvedStaffList',$airline_id) }}",
+	            method: 'GET',
+                data: { 
+                    "isEdit": isEdit
+                },
+                beforeSend: function() {
+                    $('#loader').show();
+                },
+	            success: function(response) {
+	                $('#items-table-container').html(response.html);
+                    
+                    if ($.fn.DataTable.isDataTable('#approved_staff_listing')) {
+                        $('#approved_staff_listing').DataTable().destroy();
+                    }
+
+	                $('#approved_staff_listing').DataTable({
+                        reportName: "Export Airline Handling Airports",
+                        serverSide: false,
+                        processing: true,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        scrollX: true,
+                        ordering: true, // Enable ordering globally
+                        order: [], // Remove default ordering
+                        columnDefs: [
+                            { 
+                                targets: 0, // First column (No.)
+                                orderable: false // Disable ordering for first column
+                            },
+                            {
+                                targets: '_all', // All other columns
+                                orderable: true
+                            }
+                        ],
+                        
+                    });
+	            },
+	            error: function(error) {
+	                console.error("Error fetching data", error);
+	            },
+                complete: function() {
+                    $('#loader').hide();
+                }
+	        });
+
+        };
+
+        
+    </script>
+@endpush

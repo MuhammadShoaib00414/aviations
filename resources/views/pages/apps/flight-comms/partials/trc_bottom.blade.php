@@ -260,6 +260,47 @@
                 </tbody>
             </table>
         </div>
+
+        <div class="col-lg-6 col-sm-12">
+            <table class="inline-table ms-lg-1 w-100">
+                <thead>
+                <tr>
+                    <th colspan="10" class="table-heading-conf border-bottom py-0 border-dark fw-semibold"> F.O.D</th>
+                </tr>
+                <tr class="h-25px">
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="fs-9 text-dark">Before Arrival</td>
+                    <td class="border-0 text-center">
+                        <input type="input" value="{{!empty( $lastTrc ) ? $lastTrc->before_arrival : ''}}" name="before_arrival"
+                               autocomplete="off" class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                               id="before_arrival">
+                    </td>
+                    <td class="fs-9 text-dark">Before Departure</td>
+                    <td class="border-0 text-center">
+                        <input type="text" name="before_departure" autocomplete="off"
+                               class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                               value="{{!empty( $lastTrc ) ? $lastTrc->before_departure : ''}}" id="before_departure">
+                    </td>
+                    <td class="fs-9 text-dark">After Departure</td>
+                    <td class="border-0 text-center">
+                        <input type="text" name="after_departure" autocomplete="off"
+                               class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                               value="{{!empty( $lastTrc ) ? $lastTrc->after_departure : ''}}" id="after_departure">
+                    </td>
+
+                </tr>
+
+
+
+
+                </tbody>
+            </table>
+        </div>
+
         <div class="col-lg-3 col-sm-12">
             <div class="d-flex flex-column">
                 <table class="">

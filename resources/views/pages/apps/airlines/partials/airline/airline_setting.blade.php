@@ -96,7 +96,7 @@
 
 
             <div class="row mt-4">
-                <h3 class="mb-3">Cabin Class</h3>
+                <h3 class="mb-3">Cabin Configration</h3>
                 <div class="col-lg-3 col-sm-6">
 
                     <!-- First Class Section -->
@@ -293,104 +293,6 @@
                     </table>
                 </div>
                 <div class="col-lg-3 col-sm-6">
-                    <!-- Economy Class Section -->
-                    <h4 class="mb-0">
-                        <label>
-                            <input type="checkbox" name="economy_class_enabled" class="cabin-checkbox"
-                                id="economyClassCheckbox" {{ isset($cabins['Economy Class']) ? 'checked' : '' }}>
-                            Economy Class
-                        </label>
-                    </h4>
-                    <table class="table align-middle w-100 tableStandard">
-                        <thead class="text-center">
-                            <tr>
-                                <th class="px-11" nowrap="nowrap">Category</th>
-                                <th class="px-2">Symbol</th>
-                                <th class="px-2">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="economyClassRows">
-                            @if (isset($cabins['Economy Class']))
-                                @foreach ($cabins['Economy Class'] as $cabin)
-                                    <tr class="dynamicRow">
-                                        <td style="padding:2px !important">
-                                            <select name="category_economy_class[]" autocomplete="off"
-                                                class="input rounded h-25px">
-                                                <option value="">Not Applicable</option>
-                                                <option value="L/H"
-                                                    {{ $cabin->category == 'L/H' ? 'selected' : '' }}>
-                                                    Long Haul</option>
-                                                <option value="S/H"
-                                                    {{ $cabin->category == 'S/H' ? 'selected' : '' }}>
-                                                    Short Haul</option>
-                                                <option value="M/H"
-                                                    {{ $cabin->category == 'M/H' ? 'selected' : '' }}>
-                                                    Mid Haul</option>
-                                            </select>
-                                        </td>
-                                        <td style="padding:3px !important">
-                                            <input type="text" name="symbol_economy_class[]"
-                                                class="input rounded h-25px" value="{{ $cabin->symbol }}">
-                                        </td>
-                                        <td style="padding:3px !important">
-                                            <button class="button ms-1 border-0 bg-transparent addRow px-0"
-                                                data-class="economyClassRows">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                    class="icon">
-                                                    <path
-                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                        stroke-width="1.5"></path>
-                                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                                </svg>
-                                            </button>
-                                            <button class="button bg-transparent border-0 removeRow"
-                                                type="button">-</button>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            @else
-                                <!-- Default empty row -->
-                                <tr class="dynamicRow">
-                                    <td style="padding:2px !important">
-                                        <select name="category_economy_class[]" autocomplete="off"
-                                            class="input rounded h-25px">
-                                            <option value="">Not Applicable</option>
-                                            <option value="L/H">Long Haul</option>
-                                            <option value="S/H">Short Haul</option>
-                                            <option value="M/H">Mid Haul</option>
-                                        </select>
-                                    </td>
-                                    <td style="padding:3px !important">
-                                        <input type="text" name="symbol_economy_class[]"
-                                            class="input rounded h-25px">
-                                    </td>
-                                    <td style="padding:3px !important">
-                                        <button class="button ms-1 border-0 bg-transparent addRow px-0"
-                                            data-class="economyClassRows">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                class="icon">
-                                                <path
-                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                    stroke-width="1.5"></path>
-                                                <path d="M8 12H16" stroke-width="1.5"></path>
-                                                <path d="M12 16V8" stroke-width="1.5"></path>
-                                            </svg>
-                                        </button>
-                                        <button class="button border-0 bg-transparent px-0 removeRow">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                class="iconMinus">
-                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                            </svg>
-                                        </button>
-                                    </td>
-                                </tr>
-                            @endif
-                        </tbody>
-                    </table>
-                </div>
-                <div class="col-lg-3 col-sm-6">
                     <!-- Premium Economy Class Section -->
                     <h4 class="mb-0">
                         <label>
@@ -489,6 +391,105 @@
                     </table>
 
                 </div>
+                <div class="col-lg-3 col-sm-6">
+                    <!-- Economy Class Section -->
+                    <h4 class="mb-0">
+                        <label>
+                            <input type="checkbox" name="economy_class_enabled" class="cabin-checkbox"
+                                id="economyClassCheckbox" {{ isset($cabins['Economy Class']) ? 'checked' : '' }}>
+                            Economy Class
+                        </label>
+                    </h4>
+                    <table class="table align-middle w-100 tableStandard">
+                        <thead class="text-center">
+                            <tr>
+                                <th class="px-11" nowrap="nowrap">Category</th>
+                                <th class="px-2">Symbol</th>
+                                <th class="px-2">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="economyClassRows">
+                            @if (isset($cabins['Economy Class']))
+                                @foreach ($cabins['Economy Class'] as $cabin)
+                                    <tr class="dynamicRow">
+                                        <td style="padding:2px !important">
+                                            <select name="category_economy_class[]" autocomplete="off"
+                                                class="input rounded h-25px">
+                                                <option value="">Not Applicable</option>
+                                                <option value="L/H"
+                                                    {{ $cabin->category == 'L/H' ? 'selected' : '' }}>
+                                                    Long Haul</option>
+                                                <option value="S/H"
+                                                    {{ $cabin->category == 'S/H' ? 'selected' : '' }}>
+                                                    Short Haul</option>
+                                                <option value="M/H"
+                                                    {{ $cabin->category == 'M/H' ? 'selected' : '' }}>
+                                                    Mid Haul</option>
+                                            </select>
+                                        </td>
+                                        <td style="padding:3px !important">
+                                            <input type="text" name="symbol_economy_class[]"
+                                                class="input rounded h-25px" value="{{ $cabin->symbol }}">
+                                        </td>
+                                        <td style="padding:3px !important">
+                                            <button class="button ms-1 border-0 bg-transparent addRow px-0"
+                                                data-class="economyClassRows">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                    class="icon">
+                                                    <path
+                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                        stroke-width="1.5"></path>
+                                                    <path d="M8 12H16" stroke-width="1.5"></path>
+                                                    <path d="M12 16V8" stroke-width="1.5"></path>
+                                                </svg>
+                                            </button>
+                                            <button class="button bg-transparent border-0 removeRow"
+                                                type="button">-</button>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            @else
+                                <!-- Default empty row -->
+                                <tr class="dynamicRow">
+                                    <td style="padding:2px !important">
+                                        <select name="category_economy_class[]" autocomplete="off"
+                                            class="input rounded h-25px">
+                                            <option value="">Not Applicable</option>
+                                            <option value="L/H">Long Haul</option>
+                                            <option value="S/H">Short Haul</option>
+                                            <option value="M/H">Mid Haul</option>
+                                        </select>
+                                    </td>
+                                    <td style="padding:3px !important">
+                                        <input type="text" name="symbol_economy_class[]"
+                                            class="input rounded h-25px">
+                                    </td>
+                                    <td style="padding:3px !important">
+                                        <button class="button ms-1 border-0 bg-transparent addRow px-0"
+                                            data-class="economyClassRows">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
+                                        <button class="button border-0 bg-transparent px-0 removeRow">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                class="iconMinus">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                            @endif
+                        </tbody>
+                    </table>
+                </div>
+              
 
 
             </div>

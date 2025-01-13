@@ -100,7 +100,7 @@
     </div>
 </div>
 
-<div class=" table-responsive">
+<div class="table-responsive">
     <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_airline_listing">
         <thead>
             <tr>

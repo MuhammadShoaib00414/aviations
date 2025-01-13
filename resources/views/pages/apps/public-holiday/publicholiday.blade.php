@@ -233,7 +233,7 @@ hr {
                                             <h5 class="modal-title fs-6 text-white fw-light">
                                                 <img class="py-2 px-1"
                                                     src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                                                Edit Leave Type
+                                                Edit Holiday
                                             </h5>
                                             <button type="button" class="close w-30px rounded-circle deleteBtn"
                                                 data-bs-dismiss="modal" aria-label="Close">
