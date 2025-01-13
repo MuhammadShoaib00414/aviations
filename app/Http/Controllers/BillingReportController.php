@@ -22,8 +22,9 @@ class BillingReportController extends Controller
 
             $airlines = DB::table('airline')
             ->select('id', 'name', 'icao', 'iata')
-            ->orderBy('name', 'asc')
+            ->orderBy('name', 'asc') // Ascending order
             ->get();
+
         return view('pages.apps.Finance.billingreport2', [
             'handling' => $handling,
             'airlines' => $airlines,
@@ -234,6 +235,7 @@ if ($request->has('period') && !empty($request->period)) {
 
         $airlines = DB::table('airline')
             ->select('id', 'name', 'icao', 'iata')
+            ->orderBy('name', 'asc') // Ascending order
             ->get();
 
         return view('pages.apps.Finance.billingreport', [
@@ -409,8 +411,8 @@ if ($request->has('period') && !empty($request->period)) {
                 'atatime' => $flight->flightSequence?->pairedFlight?->ata ? \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->ata)->format('H:i') : '',
                 'late_arrival_minutes' => $lateArrivalHours ?? '', // Late arrival formatted as "hours.minutes"
                 'arrival_airport_code' => $flight->arrivalAirport->iata_code ?? '',
-                'std' => $flight->flightSequence?->pairedFlight?->std ? \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->std)->format('H:i') : '',
-                'atd' => $flight->flightSequence?->pairedFlight?->atd ? \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->atd)->format('H:i') : '',
+                'std' => $flight->std ? \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->std)->format('H:i') : '',
+                'atd' => $flight->atd ? \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->atd)->format('H:i') : '',
 
                 // 'delays' => $flight->flightDelays->map(function ($delay) {
                 //     return [
@@ -536,10 +538,10 @@ if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
 $flights->where('airline_id', $request->airlines_ids);
 }
 
-if ($request->has('airport_iata_code') && !empty($request->airport_iata_code && $request->airport_iata_code[0] !== null)) {
-$flights->whereHas('departureAirport', function ($query) use ($request) {
-$query->whereIn('iata_code', $request->airport_iata_code);
-});
+if ($request->has('airport_iata_code') && !empty($request->airport_iata_code)) {
+    $flights->whereHas('departureAirport', function ($query) use ($request) {
+        $query->whereIn('iata_code', $request->airport_iata_code);
+    });
 }
 
 if ($request->has('fromDate') && !empty($request->fromDate)) {
@@ -668,8 +670,8 @@ $totalDelayTime = $totalDelayMinutes > 0
         'atatime' => $flight->flightSequence?->pairedFlight?->ata ? \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->ata)->format('H:i') : '',
         'late_arrival_minutes' => $lateArrivalHours ?? '', // Late arrival formatted as "hours.minutes"
         'arrival_airport_code' => $flight->arrivalAirport->iata_code ?? '',
-        'std' => $flight->flightSequence?->pairedFlight?->std ? \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->std)->format('H:i') : '',
-        'atd' => $flight->flightSequence?->pairedFlight?->atd ? \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->atd)->format('H:i') : '',
+        'std' => $flight->std ? \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->std)->format('H:i') : '',
+        'atd' => $flight->atd ? \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->atd)->format('H:i') : '',
 
         // 'delays' => $flight->flightDelays->map(function ($delay) {
         //     return [

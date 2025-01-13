@@ -252,7 +252,7 @@ class AssetsController extends Controller
         return response()->json([
             'success' => true,
             'redirect_to_assignment' => true,
-            'asset_id' => $asset->id,
+            'asset_id_new' => $asset->id,
             'message' => 'Asset created and ready for assignment!',
         ]);
     }
@@ -264,14 +264,13 @@ class AssetsController extends Controller
         // 'message' => 'Asset created successfully!',
     ], 201);
 } catch (\Illuminate\Validation\ValidationException $e) {
-    Flasher::addError('Validation error occurred.');
-
-    return response()->json([
-        'success' => false,
-        'flasher' => Flasher::render(),
-        'errors' => $e->errors(),
-    ], 422);
-}
+        Flasher::addError('Validation error occurred.');
+        return response()->json([
+            'success' => false,
+            'flasher' => Flasher::render(),
+            'errors' => $e->errors(),
+        ], 422);
+    }
 }
 public function updateAsset(Request $request, $id)
 {
@@ -327,7 +326,7 @@ public function updateAsset(Request $request, $id)
         return response()->json([
             'success' => true,
             'redirect_to_assignment' => true,
-            'asset_id' => $asset->id,
+            'asset_id_new' => $asset->id,
             'department_id' => $assetassign->department_id ?? null,
             'position_id' => $assetassign->position_id ?? null,
             'staff_id' => $assetassign->staff_id ?? null,

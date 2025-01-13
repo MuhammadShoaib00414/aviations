@@ -799,9 +799,9 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="submit"
+                    <button type="submit" disabled
                     class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButtonasset"
-                    id="nextAssetButton" data-bs-toggle="modal" data-bs-target="#allocateStaff">
+                    id="nextAssetButton" >
                         Next
                         <i class="fa-arrow-right fa-solid"></i>
                     </button>
@@ -1285,7 +1285,7 @@
                 <form id="assignAssetForm" enctype="multipart/form-data" class="p-4 border rounded">
                     @csrf
                     <input type="hidden" name="asset_id" id="asset_id" value="" />
-
+                    <input type="hidden" name="asset_id" id="asset_id_new" value="" />
                     <div class="modal-header darkbluebg text-white px-2 py-0">
                         <h5 class="modal-title fs-6 text-white fw-bold">
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
@@ -1807,155 +1807,7 @@ $('#position_id').on('change', function () {
     // Enable staff dropdown
     $('#staff_id').prop('disabled', false);
 });
-// $(document).ready(function () {
-//     // Fetch positions on department change
-//     $('#department_id').change(function () {
-//         const departmentId = $(this).val();
-//         // $('#position_id').empty().append('<option value="" disabled selected>Loading...</option>');
-//         // $('#staff_id').empty().append('<option value="" disabled selected>Loading...</option>');
 
-//         $.ajax({
-//             url: `/get-positions-by-department/${departmentId}`,
-//             type: 'GET',
-//             // success: function (response) {
-//             //     $('#position_id').empty().append('<option value="" disabled selected>Select Position</option>');
-//             //     response.positions.forEach(function (position) {
-//             //         $('#position_id').append(`<option value="${position.id}">${position.name}</option>`);
-//             //     });
-//             // },
-//             success: function (response) {
-//                     $('#position_id').prop('disabled', false).html('<option value="" selected disabled>Select Position</option>');
-//                     response.positions.forEach(function (position) {
-//                         $('#position_id').append(`<option value="${position.id}">${position.name}</option>`);
-//                     });
-//                 },
-//             error: function () {
-//                 alert('Failed to fetch positions.');
-//             }
-//         });
-//     });
-
-//     // Fetch employees on position change
-//     $('#position_id').change(function () {
-//         const departmentId = $('#department_id').val();
-//         const positionId = $(this).val();
-//         $('#staff_id').empty().append('<option value="" disabled selected>Loading...</option>');
-
-//         $.ajax({
-//             url: `/get-employees-by-department-and-position`,
-//             type: 'GET',
-//             data: { department_id: departmentId, position_id: positionId },
-//             // success: function (response) {
-//             //     $('#staff_id').empty().append('<option value="" disabled selected>Select Staff</option>');
-//             //     response.employees.forEach(function (employee) {
-//             //         $('#staff_id').append(`<option value="${employee.id}">${employee.name}</option>`);
-//             //     });
-//             // },
-//             success: function (response) {
-//                     $('#staff_id').prop('disabled', false).html('<option value="" selected disabled>Select Staff</option>');
-//                     response.employees.forEach(function (employee) {
-//                         $('#staff_id').append(`<option value="${employee.id}">${employee.name}</option>`);
-//                     });
-//                 },
-//             error: function () {
-//                 alert('Failed to fetch employees.');
-//             }
-//         });
-//     });
-// });
-// $(document).ready(function () {
-//     // Listen for changes in the Department dropdown
-//     $('#department_id').on('change', function () {
-//         const departmentId = $(this).val();
-
-//         // Clear and disable the Position and Staff dropdowns while loading
-//         $('#position_id').html('<option value="" selected disabled>Loading...</option>').prop('disabled', true);
-//         $('#staff_id').html('<option value="" selected disabled>Loading...</option>').prop('disabled', true);
-
-//         if (departmentId) {
-//             // Fetch related positions
-//             $.ajax({
-//                 url: '/get-positions-by-department/' + departmentId, // Your backend route for fetching positions
-//                 type: 'GET',
-//                 success: function (response) {
-//                     $('#position_id').prop('disabled', false).html('<option value="" selected disabled>Select Position</option>');
-//                     response.positions.forEach(function (position) {
-//                         $('#position_id').append(`<option value="${position.id}">${position.name}</option>`);
-//                     });
-//                 },
-//                 error: function () {
-//                     alert('Failed to load positions. Please try again.');
-//                 },
-//             });
-//         } else {
-//             // Reset the dropdowns if no department is selected
-//             $('#position_id').html('<option value="" selected disabled>Select Position</option>').prop('disabled', true);
-//             $('#staff_id').html('<option value="" selected disabled>Select Staff</option>').prop('disabled', true);
-//         }
-//     });
-//     $('#position_id').on('change', function () {
-//         const positionId = $(this).val();           
-//          $.ajax({
-//                 url: '/get-staff-by-department/' + positionId, // Your backend route for fetching staff
-//                 type: 'GET',
-//                 success: function (response) {
-//                     $('#staff_id').prop('disabled', false).html('<option value="" selected disabled>Select Staff</option>');
-//                     response.staff.forEach(function (staff) {
-//                         $('#staff_id').append(`<option value="${staff.id}">${staff.name}</option>`);
-//                     });
-//                 },
-//                 error: function () {
-//                     alert('Failed to load staff. Please try again.');
-//                 },
-//             });
-//         });
-
-// });
-// $(document).ready(function () {
-//         // Handle department selection
-//         $('#departmentid').change(function () {
-//             let departmentId = $(this).val();
-            
-//             if (departmentId) {
-//                 // Fetch positions
-//                 $.ajax({
-//                     url: '/get-positions', // Backend route for fetching positions
-//                     method: 'GET',
-//                     data: { department_id: departmentId },
-//                     success: function (response) {
-//                         // Populate the position dropdown
-//                         $('#positionid').empty().append('<option value="" selected disabled>Select Position</option>');
-//                         response.positions.forEach(position => {
-//                             $('#positionid').append(`<option value="${position.id}">${position.name}</option>`);
-//                         });
-
-//                         // Reset the employee dropdown
-//                         $('#employeeid').empty().append('<option value="" selected disabled>Select Employee</option>');
-//                     },
-//                     error: function () {
-//                         alert('Failed to fetch positions.');
-//                     }
-//                 });
-
-//                 // Fetch employees
-//                 $.ajax({
-//                     url: '/get-employees', // Backend route for fetching employees
-//                     method: 'GET',
-//                     data: { department_id: departmentId },
-//                     success: function (response) {
-//                         // Populate the employee dropdown
-//                         $('#employeeid').empty().append('<option value="" selected disabled>Select Employee</option>');
-//                         response.employees.forEach(employee => {
-//                             $('#employeeid').append(`<option value="${employee.id}">${employee.name}</option>`);
-//                         });
-//                     },
-//                     error: function () {
-//                         alert('Failed to fetch employees.');
-//                     }
-//                 });
-//             }
-//         });
-//     });
 
 
             $(document).ready(function() {
@@ -2961,7 +2813,9 @@ $(document).ready(function () {
                                 false); // Reload without resetting pagination
                             // Show assignment form if applicable
                             if (response.redirect_to_assignment) {
-                                $('#asset_id').val(response.asset_id);
+                                $('#allocateStaff').modal('show');
+
+                                $('#asset_id_new').val(response.asset_id_new);
                                 $('#department_id').val(response.department_id);
                                 $('#position_id').val(response.position_id);
                                 $('#staff_id').val(response.staff_id);
@@ -2987,6 +2841,8 @@ $(document).ready(function () {
 
                         },
                         error: function(xhr) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
+
                             if (xhr.status === 422) {
                                 const errors = xhr.responseJSON.errors;
 
