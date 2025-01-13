@@ -11,9 +11,6 @@
             display: none;
             /* Hidden by default */
         }
-        .text-success{
-            color: #25ab62 !important
-        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -287,8 +284,8 @@
                     <th class="text-nowrap px-5 align-middle" rowspan="2">No Of CKIN Counters</th>
                     <th class="text-nowrap px-5 align-middle" colspan="4">Cancelled</th>
                 <tr>
-                    <th class="text-nowrap px-5 align-middle text-dark">DL Code</th>
-                    <th class="text-nowrap px-5 align-middle text-dark">Minutes</th>
+                    <th class="text-nowrap px-5 align-middle">DL Code</th>
+                    <th class="text-nowrap px-5 align-middle">Minutes</th>
                     <th class="text-nowrap px-5 align-middle">Total Delay MINs</th>
                     <th class="text-nowrap px-5 align-middle">Ind.Min</th>
                     <th class="text-nowrap px-5 align-middle">IN</th>
@@ -317,6 +314,16 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
 
+@if(session('alert'))
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    Swal.fire({
+        icon: 'warning',
+        title: 'Alert',
+        text: "{{ session('alert') }}",
+    });
+</script>
+@endif
 <script>
     $('#exportButton').on('click', function() {
         const airline = $('#airline_id').val();
@@ -519,60 +526,16 @@
                     {
                         data: 'statime',
                         name: 'statime',
-                        render: function(data, type, row) {
-                            return new Date(data).toLocaleTimeString('en-GB', {
-                                hour: '2-digit',
-                                minute: '2-digit'
-                            });
-                        }
+
                     },
 
                     {
                         data: 'atatime',
                         name: 'atatime',
-                        render: function(data, type, row) {
-                            return data ? new Date(data).toLocaleTimeString('en-GB', {
-                                hour: '2-digit',
-                                minute: '2-digit'
-                            }) : '';
-                        }
                     }, // STD
                     {
-                        data: null, // Custom rendering logic
+                        data: 'late_arrival_minutes', // Custom rendering logic
                         name: 'late_arrival_minutes',
-                        render: function(data, type, row) {
-                            const parseTime = (timeString) => {
-                                const [hours, minutes] = timeString.split(':').map(Number);
-                                return hours * 60 + minutes; // Convert to total minutes
-                            };
-
-                            const formatMinutesToHours = (minutes) => {
-                                const hours = Math.floor(minutes / 60);
-                                const mins = minutes % 60;
-                                return `${hours}.${mins.toString().padStart(2, '0')}`;
-                            };
-
-                            if (row.statime && row.atatime) {
-                                const staMinutes = parseTime(new Date(row.statime)
-                                    .toLocaleTimeString('en-GB', {
-                                        hour: '2-digit',
-                                        minute: '2-digit'
-                                    }));
-                                const ataMinutes = parseTime(new Date(row.atatime)
-                                    .toLocaleTimeString('en-GB', {
-                                        hour: '2-digit',
-                                        minute: '2-digit'
-                                    }));
-
-                                if (ataMinutes > staMinutes) {
-                                    const lateMinutes = ataMinutes - staMinutes;
-                                    return formatMinutesToHours(
-                                    lateMinutes); // Convert late minutes to hours with decimal precision
-                                }
-                            }
-
-                            return ''; // Show nothing if conditions are not met
-                        }
                     },
 
                     {
@@ -583,23 +546,11 @@
                     {
                         data: 'std',
                         name: 'std',
-                        render: function(data, type, row) {
-                            return new Date(data).toLocaleTimeString('en-GB', {
-                                hour: '2-digit',
-                                minute: '2-digit'
-                            });
-                        }
                     },
                     // ATA
                     {
                         data: 'atd',
                         name: 'atd',
-                        render: function(data, type, row) {
-                            return data ? new Date(data).toLocaleTimeString('en-GB', {
-                                hour: '2-digit',
-                                minute: '2-digit'
-                            }) : '';
-                        }
                     },
                     // ATD
                     {
@@ -610,111 +561,20 @@
                             }
                             return data || '';
                         },
-                        name: 'delay_type',
-                        class: 'text-danger'
+                        name: 'delay_type'
                     }, // DL Code - Code
                     {
-                        data: null, // Use null to handle custom rendering logic for multiple fields
+                        data: 'delay_time_combined', // Use null to handle custom rendering logic for multiple fields
                         name: 'delay_time_combined',
-                        class: 'text-danger',
-                        render: function(data, type, row) {
-                            // Format the delay_time for the current flight
-                            const delayTime = row.delay_time && row.delay_time.length === 4 ?
-                                `${row.delay_time.substring(0, 2)}:${row.delay_time.substring(2, 4)}` :
-                                null;
-
-                            // Format the delay_time_fo for the paired flight
-                            const delayTimeFo = row.delay_time_fo && row.delay_time_fo
-                                .length === 4 ?
-                                `${row.delay_time_fo.substring(0, 2)}:${row.delay_time_fo.substring(2, 4)}` :
-                                null;
-
-                            // Combine the two values based on their existence
-                            if (delayTime && delayTimeFo) {
-                                return `${delayTime}/${delayTimeFo}`;
-                            } else if (delayTime) {
-                                return delayTime;
-                            } else if (delayTimeFo) {
-                                return delayTimeFo;
-                            } else {
-                                return ''; // Return empty if both are null
-                            }
-                        }
                     },
 
                     {
-                        data: null, // Use null for custom rendering
+                        data: 'total_delay_time', // Use null for custom rendering
                         name: 'total_delay',
-                        render: function(data, type, row) {
-                            const formatTime = (time) => {
-                                if (time && time.length === 4) {
-                                    const hours = parseInt(time.substring(0, 2), 10);
-                                    const minutes = parseInt(time.substring(2, 4), 10);
-                                    return hours * 60 + minutes; // Convert to total minutes
-                                }
-                                return 0; // Default to 0 if invalid
-                            };
-
-                            // Parse delay times
-                            const delayTime = formatTime(row.delay_time);
-                            const delayTimeFo = formatTime(row.delay_time_fo);
-
-                            // Calculate total delay in minutes
-                            const totalMinutes = delayTime + delayTimeFo;
-
-                            // If total delay is 0, return an empty string
-                            if (totalMinutes === 0) {
-                                return ''; // Don't show anything
-                            }
-
-                            // Convert total minutes back to HH:mm format
-                            const hours = Math.floor(totalMinutes / 60);
-                            const minutes = totalMinutes % 60;
-
-                            return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
-                        }
                     }, // DL Code - Time
                     {
-                        data: null, // Use null for custom rendering logic
+                        data: 'total_delay', // Use null for custom rendering logic
                         name: 'total_delay',
-                        render: function(data, type, row) {
-                            // Helper function to parse time in HHMM format to total minutes
-                            const formatTime = (time) => {
-                                if (time && time.length === 4) {
-                                    const hours = parseInt(time.substring(0, 2), 10);
-                                    const minutes = parseInt(time.substring(2, 4), 10);
-                                    return hours * 60 + minutes; // Convert to total minutes
-                                }
-                                return 0; // Default to 0 if invalid or N/A
-                            };
-
-                            // Helper function to round to the nearest specified step
-                            const roundToStep = (value, step) => {
-                                return Math.round(value / step) * step;
-                            };
-
-                            // Parse delay times into minutes
-                            const delayTimeMinutes = formatTime(row.delay_time);
-                            const delayTimeFoMinutes = formatTime(row.delay_time_fo);
-
-                            // Calculate total delay in minutes
-                            const totalMinutes = delayTimeMinutes + delayTimeFoMinutes;
-
-                            // Convert total minutes to hours as a decimal
-                            const delayInHours = totalMinutes / 60;
-
-                            // Round the delay in hours to the nearest 0.25
-                            const roundedDelay = roundToStep(delayInHours, 0.25);
-
-                            // If rounded delay is 0, return an empty string
-                            if (roundedDelay === 0) {
-                                return '';
-                            }
-
-                            // Return the rounded delay
-                            return roundedDelay.toFixed(
-                            2); // Ensure 2 decimal places for consistency
-                        }
                     },
                     {
                         data: 'total_pax_In', // This matches the computed column from the query
@@ -742,21 +602,8 @@
                         }
                     },
                     {
-                        data: null, // Use null because the data will be computed
+                        data: 'total_pax_out', // Use null because the data will be computed
                         name: 'total_pax_out', // Name for the column
-                        render: function(data, type, row) {
-                            // Ensure the required fields are available and handle null values
-                            const paxYActual = row.pax_y_actual ? parseInt(row.pax_y_actual,
-                                10) : '';
-                            const paxCActual = row.pax_c_actual ? parseInt(row.pax_c_actual,
-                                10) : '';
-
-                            // Compute the total
-                            const totalPaxOut = paxYActual + paxCActual;
-
-                            // Return the computed value
-                            return totalPaxOut;
-                        }
                     },
                     {
                         data: 'pax_inf_actual',
