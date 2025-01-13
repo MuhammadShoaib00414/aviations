@@ -11,6 +11,9 @@
             display: none;
             /* Hidden by default */
         }
+        .text-success{
+            color: #25ab62 !important
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -284,8 +287,8 @@
                     <th class="text-nowrap px-5 align-middle" rowspan="2">No Of CKIN Counters</th>
                     <th class="text-nowrap px-5 align-middle" colspan="4">Cancelled</th>
                 <tr>
-                    <th class="text-nowrap px-5 align-middle">DL Code</th>
-                    <th class="text-nowrap px-5 align-middle">Minutes</th>
+                    <th class="text-nowrap px-5 align-middle text-dark">DL Code</th>
+                    <th class="text-nowrap px-5 align-middle text-dark">Minutes</th>
                     <th class="text-nowrap px-5 align-middle">Total Delay MINs</th>
                     <th class="text-nowrap px-5 align-middle">Ind.Min</th>
                     <th class="text-nowrap px-5 align-middle">IN</th>
@@ -561,11 +564,15 @@
                             }
                             return data || '';
                         },
-                        name: 'delay_type'
+                        name: 'delay_type',
+                        class: 'text-danger'
+
                     }, // DL Code - Code
                     {
                         data: 'delay_time_combined', // Use null to handle custom rendering logic for multiple fields
                         name: 'delay_time_combined',
+                        class: 'text-danger'
+
                     },
 
                     {
