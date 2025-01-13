@@ -36,15 +36,15 @@ class EquipmentsController extends Controller
             $request->validate([
                 'name' => 'required|string|unique:equipment_types,name',
             ]);
-    
+
             $equipmentType = EquipmentType::create([
                 'name' => $request->name,
                 'created_by' => auth()->user()->name,
                 'created_date' => now(),
             ]);
-    
+
             Flasher::addSuccess('Equipment Type Created successfully!');
-    
+
             return response()->json([
                 'success' => true,
                 'flasher' => Flasher::render(),
@@ -52,7 +52,7 @@ class EquipmentsController extends Controller
             ]);
         } catch (\Illuminate\Validation\ValidationException $e) {
             Flasher::addError('Validation error occurred.');
-    
+
             return response()->json([
                 'success' => false,
                 'errors' => $e->errors(),
@@ -74,12 +74,12 @@ class EquipmentsController extends Controller
                 'updated_by' => $equipmentTypes->updated_by ?? 'N/A',
                 'updated_date' => $equipmentTypes->updated_date ?? 'N/A',
                 'actions' => '
-                    <button class="editBtn w-45px rounded edit-btn" data-id="'.$equipmentTypes->id.'">Edit</button>
-                    <button class="deleteBtn w-45px rounded delete-btn" data-id="'.$equipmentTypes->id.'">Delete</button>
+                    <button class="editBtn w-45px rounded edit-btn" data-id="' . $equipmentTypes->id . '">Edit</button>
+                    <button class="deleteBtn w-45px rounded delete-btn" data-id="' . $equipmentTypes->id . '">Delete</button>
                 ',
             ];
         });
-    
+
         return response()->json(['data' => $formattedequipmentTypes]);
     }
 
@@ -91,13 +91,13 @@ class EquipmentsController extends Controller
         $data = $request->validate([
             'name' => 'required|string|unique:equipment_types,name,' . $id . '|max:100',
         ]);
-    
+
         $equipmentType = EquipmentType::find($id);
-    
+
         if (!$equipmentType) {
             return response()->json(['message' => 'Asset type not found'], 404);
         }
-    
+
         $equipmentType->update([
             'name' => $data['name'],
             'updated_by' => Auth::user()->name, // Add your logic for updated_by
@@ -105,9 +105,9 @@ class EquipmentsController extends Controller
         ]);
 
         Flasher::addSuccess('Equipment Type successfully updated!');
-    
+
         return response()->json([
-            'flasher' =>Flasher::render(),
+            'flasher' => Flasher::render(),
         ]);
     }
 
@@ -117,38 +117,37 @@ class EquipmentsController extends Controller
     public function edittype($id)
     {
         $equipmentType = EquipmentType::find($id);
-        
+
         if (!$equipmentType) {
             return response()->json(['message' => 'Asset type not found'], 404);
         }
-    
+
         return response()->json(['equipmentType' => $equipmentType]);
     }
 
 //Equipment Type Delete
 
-    public function equipmentTypeDelete($id){
+    public function equipmentTypeDelete($id)
+    {
         $equipmentTypes = EquipmentType::find($id);
 
         if (!$equipmentTypes) {
             return response()->json(['message' => 'Asset type not found'], 404);
         }
-    
+
         $equipmentTypes->delete();
         Flasher::addSuccess('Equipment type deleted successfully!');
 
         return response()->json([
-            'flasher' =>Flasher::render(),
+            'flasher' => Flasher::render(),
         ]);
     }
-
-
 
 
     public function getEquipmentTypes()
     {
         $equipmentTypes = EquipmentType::latest()->get(['id', 'name']); // Get the latest data
-    
+
         return response()->json([
             'success' => true,
             'data' => $equipmentTypes,
@@ -158,17 +157,17 @@ class EquipmentsController extends Controller
     public function getNextEquipmentId($equipmentType)
     {
         // $prefix = ucfirst(strtolower(substr($equipmentType, 0, 3))); // Capitalize prefix
-    
+
         // // Get the last equipment with the same prefix
         // $lastEquipment = Equipment::where('equipment_id', 'like', $prefix . '-%')
         //     ->orderBy('equipment_id', 'desc')
         //     ->first();
-        
+
         // // Determine the next sequence number
-        // $nextSequence = $lastEquipment 
+        // $nextSequence = $lastEquipment
         //     ? intval(substr($lastEquipment->equipment_id, strlen($prefix) + 1)) + 1 // Adjust for hyphen
         //     : 1;
-        
+
         // // Generate the next equipment_id with 4-digit padding
         // $nextEquipmentId = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
         $equipmentType = EquipmentType::find($equipmentType); // Ensure input is the equipment_type ID
@@ -176,15 +175,15 @@ class EquipmentsController extends Controller
         if (!$equipmentType) {
             return response()->json(['error' => 'Invalid equipment type'], 400); // Handle invalid equipment type gracefully
         }
-        
+
         // Extract the first three letters of the equipment type name, convert to lowercase
         $prefix = strtolower(substr($equipmentType->name, 0, 3)); // "Camera" becomes "cam"
-        
+
         // Get the last equipment with the same prefix
         $lastEquipment = Equipment::where('equipment_id', 'like', $prefix . '-%')
             ->orderBy('equipment_id', 'desc')
             ->first();
-        
+
         // Determine the next sequence number
         if ($lastEquipment) {
             // Extract the numeric part of the equipment_id
@@ -193,378 +192,380 @@ class EquipmentsController extends Controller
         } else {
             $nextSequence = 1; // Start from 1 if no equipment exists with this prefix
         }
-        
+
         // Generate the new equipment_id with a hyphen separator
         $nextEquipmentId = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
-    
+
         return response()->json(['nextEquipmentId' => $nextEquipmentId]);
     }
+
     public function NewEquipment(Request $request)
-{
+    {
 
-    try {
-    // Validate the input
-    $request->validate([
-        'equipment_type' => 'required|string',
-        'Equipment_name' => 'required|string',
-        'Company_name' => 'required|string',
-        'Model' => 'required|string',
-        'Serial_number' => 'required|string',
-        'Registration_number' => 'required|string',
-        'QR_code' => 'required|string',
-        'Purchase_date' => 'required|string',
-        'Warranty_date' => 'required|string',
-        'authorised_by' => 'required|string',
-        'order_by' => 'required|string',
-        'receive_by' => 'required|string',
-        'year_of_manufacture' => 'required|string',
-        'details' => 'required|string',
-        'fuel_type' => 'required|string',
-        'operational_use' => 'required|string',
-        'purchase_cost' => 'required|string',
-        'current_value' => 'required|string',
-        'asset_life_span' => 'required|string',
-        'allocate_now2' => 'required|boolean',
-    ]);
-
-    $equipmentType = EquipmentType::find($request->input('equipment_type')); // Ensure input is the equipment_type ID
-
-    if (!$equipmentType) {
-        return response()->json(['error' => 'Invalid equipment type'], 400); // Handle invalid equipment type gracefully
-    }
-    
-    // Extract the first three letters of the equipment type name, convert to lowercase
-    $prefix = strtolower(substr($equipmentType->name, 0, 3)); // "Camera" becomes "cam"
-    
-    // Get the last equipment with the same prefix
-    $lastEquipment = Equipment::where('equipment_id', 'like', $prefix . '-%')
-        ->orderBy('equipment_id', 'desc')
-        ->first();
-    
-    // Determine the next sequence number
-    if ($lastEquipment) {
-        // Extract the numeric part of the equipment_id
-        $lastSequence = intval(substr($lastEquipment->equipment_id, strlen($prefix) + 1));
-        $nextSequence = $lastSequence + 1; // Increment the sequence
-    } else {
-        $nextSequence = 1; // Start from 1 if no equipment exists with this prefix
-    }
-    
-    // Generate the new equipment_id with a hyphen separator
-    $equipment_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
-    
-
-    // Insert the asset into the database
-    $equipment =Equipment::create([
-        'equipment_type' => $request->input('equipment_type'), // Correct way to get input
-        'equipment_id' => $equipment_id, // Placeholder for now
-        'equipment_name' => $request->input('Equipment_name'),
-        'company_name' => $request->input('Company_name'),
-        'model' => $request->input('Model'),
-        'serial_number' => $request->input('Serial_number'),
-        'registration_number' => $request->input('Registration_number'),
-        'qr_code' => $request->input('QR_code'),
-        'purchase_date' => $request->input('Purchase_date'),
-        'warranty_date' => $request->input('Warranty_date'),
-        'authorised_by' => $request->input('authorised_by'),
-        'order_by' => $request->input('order_by'),
-        'authorised_by' => $request->input('authorised_by'),
-        'receive_by' => $request->input('receive_by'),
-        'year_of_manufacture' => $request->input('year_of_manufacture'),
-        'details' => $request->input('details'),
-        'fuel_type' => $request->input('fuel_type'),
-        'operational_use' => $request->input('operational_use'),
-        'purchase_cost' => $request->input('purchase_cost'),
-        'current_value' => $request->input('current_value'),
-        'asset_life_span' => $request->input('asset_life_span'),
-        'equipment_status' => 'In Stock'
-
-    ]);
-    if ($request->allocate_now2) {
-
-        Flasher::addSuccess('Equipment has been successfully created and ready for assign!');
-        
-        return response()->json([
-            'success' => true,
-            'redirect_to_assignment' => true,
-            'equipment_id' => $equipment->id,
-            'message' => 'Equipment has been successfully created and ready for assign!',
-        ]);
-    }
-    
-    Flasher::addSuccess('Equipment has been successfully Created!');
-
-    return response()->json([
-        'success' => true,
-        'flasher' =>Flasher::render(),
-    ], 201);
-} catch (\Illuminate\Validation\ValidationException $e) {
-    Flasher::addError('Validation error occurred.');
-    return response()->json([
-        'success' => false,
-        'flasher' => Flasher::render(),
-        'errors' => $e->errors(),
-    ], 422);
-} catch (Exception $e) {
-    Flasher::addError($e->getMessage());
-    return response()->json([
-        'success' => false,
-        'flasher' => Flasher::render(),
-        'message' => $e->getMessage(),
-    ], 400);
-}
-}
-
-
-public function EquipmentAssign(Request $request){
-    try {
-
-    $validated = $request->validate([
-        'equipment_id' => 'required|exists:equipments,id',
-        'asset_location' => 'nullable|string',
-        'attachment' => 'nullable|file|mimes:jpg,png,pdf',
-        'department_id' => 'nullable|string',
-        'position_id' => 'nullable|string',
-        'employee_id' => 'nullable|exists:hrm_employees,id',
-        'assignment_date' => 'nullable|date',
-    ]);
-      // Handle file uploads
-      if ($request->hasFile('attachment')) {
-        $file = $request->file('attachment');
-        $filename = time() . '_' . $file->getClientOriginalName();
-        $file->move(public_path('attachments'), $filename);
-        $validated['attachment'] = 'attachments/' . $filename;
-    }
-
-        // Both checked
-        EquipmentAssignment::updateOrCreate(
-            ['equipment_id' => $validated['equipment_id']], // Search criteria
-            [
-                'asset_location' => $validated['asset_location'],
-                'attachment' => $validated['attachment'] ?? null,
-                'department_id' => $validated['department_id'],
-                'position_id' => $validated['position_id'],
-                'employee_id' => $validated['employee_id'],
-                'assignment_date' => $validated['assignment_date'],
-            ]
-        );
-
-        // Update asset status
-        Equipment::findOrFail($validated['equipment_id'])->update(['equipment_status' => 'In Use']);
-    
-        Flasher::addSuccess('Equipment assigned successfully!');
-
-    return response()->json([
-        'flasher' =>Flasher::render(),
-    ], 201);
-} catch (\Illuminate\Validation\ValidationException $e) {
-    // Add error flash message
-    Flasher::addError('Validation error occurred.');
-
-    return response()->json([
-        'success' => false,
-        'flasher' => Flasher::render(),
-        'errors' => $e->errors(),
-    ], 422);
-} catch (\Exception $e) {
-    // Add generic error flash message
-    Flasher::addError('An unexpected error occurred.');
-
-    return response()->json([
-        'success' => false,
-        'flasher' => Flasher::render(),
-        'message' => $e->getMessage(),
-    ], 500);
-}
-}
-
-public function getAssignments(Request $request)
-{
-    $equipments = Equipment::with(['authorisedBy','orderBy','receiveBy','EquipmentsAssign.department', 'EquipmentsAssign.position', 'EquipmentsAssign.employee' ,'equipmentType'])
-    ->get()
-    ->map(function ($equipment) {
-        $EquipmentsAssign = $equipment->EquipmentsAssign; // Assuming this is a relationship returning one or many assignments
-        
-        return [
-            'id' => $equipment->id,
-            'equipment_id' => $equipment->equipment_id,
-            'equipment_type' => $equipment->equipmentType->name ?? 'N/A',
-            'company_name' => $equipment->company_name ?? 'N/A',
-            'equipment_name' => $equipment->equipment_name ?? 'N/A',
-            'model' => $equipment->model ?? 'N/A',
-            'serial_number' => $equipment->serial_number ?? 'N/A',
-            'registration_number' => $equipment->registration_number ?? 'N/A',
-            'qr_code' => $equipment->qr_code ?? 'N/A',
-            'purchase_date' => $equipment->purchase_date ?? 'N/A',
-            'warranty_date' => $equipment->warranty_date ?? 'N/A',
-            'authorised_by' => $equipment->authorisedBy->name ?? 'N/A',
-            'order_by' => $equipment->orderBy->name ?? 'N/A',
-            'receive_by' => $equipment->receiveBy->name ?? 'N/A',
-            'asset_location' => $EquipmentsAssign->asset_location ?? 'N/A',
-            'department' => $EquipmentsAssign->department->name ?? 'N/A',
-            'position' => $EquipmentsAssign->position->name ?? 'N/A',
-            'employee' => $EquipmentsAssign->employee->name ?? null,
-            'attachment' => $EquipmentsAssign->attachment ?? 'N/A',
-            'year_of_manufacture' => $equipment->year_of_manufacture ?? 'N/A',
-            'details' => $equipment->details ?? 'N/A',
-            'fuel_type' => $equipment->fuel_type ?? 'N/A',
-            'operational_use' => $equipment->operational_use ?? 'N/A',
-            'purchase_cost' => $equipment->purchase_cost ?? 'N/A',
-            'current_value' => $equipment->current_value ?? 'N/A',
-            'asset_life_span' => $equipment->asset_life_span ?? 'N/A',
-            'last_maintenance_date' => $equipment->asset_life_span ?? 'N/A',
-            'maintenance_schedule' => $equipment->asset_life_span ?? 'N/A',
-            'condition' => $equipment->asset_life_span ?? 'N/A',
-            'tracking_number' => $equipment->asset_life_span ?? 'N/A',
-            'operating_hours' => $equipment->asset_life_span ?? 'N/A',
-            'mileage_usage' => $equipment->asset_life_span ?? 'N/A',
-            'fuel_consumption' => $equipment->asset_life_span ?? 'N/A',
-            'equipment_status' => $equipment->equipment_status ?? 'N/A',
-
-        ];
-    });
-
-    return datatables()->of($equipments)->make(true);
-}
-
-public function equipmentupdateDocument(Request $request){
-    $validated = $request->validate([
-        'equipment_id' => 'required|exists:equipment_assignments,equipment_id',
-        'attachment' => 'required|file|mimes:jpg,png,pdf',
-    ]);
-    $equipment = EquipmentAssignment::where('equipment_id', $validated['equipment_id'])->firstOrFail();
-
-    // $assignment = AssetAssignment::findOrFail($validated['assignment_id']);
-    // Delete the old document if it exists
-    if ($equipment->attachment && Storage::exists($equipment->attachment)) {
-        Storage::delete($equipment->attachment);
-    }
-
-    if ($request->hasFile('attachment')) {
-        $file = $request->file('attachment');
-        $filename = time() . '_' . $file->getClientOriginalName();
-        $file->move(public_path('attachments'), $filename);
-        $equipment->attachment = 'attachments/' . $filename;
-    }
-
-    // Save the updated assignment
-    $equipment->save();
-
-    Flasher::addSuccess('Document updated successfully!');
-
-    return response()->json([
-        'flasher' =>Flasher::render(),
-    ]);
-}
-
-
-
-public function EQuploadDocument(Request $request)
-{
-    $validated = $request->validate([
-        'equipment_id' => 'required|exists:equipment_assignments,equipment_id',
-        'attachment' => 'required|file|mimes:jpg,png,pdf',
-    ]);
-
-    // $assignment = AssetAssignment::findOrFail($validated['assignment_id']);
-    $equipment = EquipmentAssignment::where('equipment_id', $validated['equipment_id'])->firstOrFail();
-
-    if ($request->hasFile('attachment')) {
-        $file = $request->file('attachment');
-        $filename = time() . '_' . $file->getClientOriginalName();
-        $file->move(public_path('attachments'), $filename);
-        $equipment->attachment = 'attachments/' . $filename;
-    }
-    $equipment->save();
-
-    Flasher::addSuccess('Document uploaded successfully!');
-
-    return response()->json([
-        'flasher' =>Flasher::render(),
-    ]);
-}
-
-public function deleteDocument($id)
-{
-    // Fetch the asset assignment by ID
-    $equipment = EquipmentAssignment::where('equipment_id', $id)->firstOrFail();
-    // dd($Comment);
-    if ($equipment->attachment) {
-        // Construct the full file path
-        $filePath = public_path($equipment->attachment);
-
-        // Check if the file exists
-        if (file_exists($filePath)) {
-            // Delete the file from the server
-            unlink($filePath);
-            $equipment->attachment = null; // Remove the file reference in the database
-            $equipment->save();
-
-            Flasher::addSuccess('Document deleted successfully!');
-
-            return response()->json([
-                'flasher' =>Flasher::render(),
+        try {
+            // Validate the input
+            $request->validate([
+                'equipment_type' => 'required|string',
+                'Equipment_name' => 'required|string',
+                'Company_name' => 'required|string',
+                'Model' => 'required|string',
+                'Serial_number' => 'required|string',
+                'Registration_number' => 'required|string',
+                'QR_code' => 'required|string',
+                'Purchase_date' => 'required|string',
+                'Warranty_date' => 'required|string',
+                'authorised_by' => 'required|string',
+                'order_by' => 'required|string',
+                'receive_by' => 'required|string',
+                'year_of_manufacture' => 'required|string',
+                'details' => 'required|string',
+                'fuel_type' => 'required|string',
+                'operational_use' => 'required|string',
+                'purchase_cost' => 'required|string',
+                'current_value' => 'required|string',
+                'asset_life_span' => 'required|string',
+                'allocate_now2' => 'required|boolean',
             ]);
-        } else {
-            Flasher::addSuccess('File not found on server!');
+
+            $equipmentType = EquipmentType::find($request->input('equipment_type')); // Ensure input is the equipment_type ID
+
+            if (!$equipmentType) {
+                return response()->json(['error' => 'Invalid equipment type'], 400); // Handle invalid equipment type gracefully
+            }
+
+            // Extract the first three letters of the equipment type name, convert to lowercase
+            $prefix = strtolower(substr($equipmentType->name, 0, 3)); // "Camera" becomes "cam"
+
+            // Get the last equipment with the same prefix
+            $lastEquipment = Equipment::where('equipment_id', 'like', $prefix . '-%')
+                ->orderBy('equipment_id', 'desc')
+                ->first();
+
+            // Determine the next sequence number
+            if ($lastEquipment) {
+                // Extract the numeric part of the equipment_id
+                $lastSequence = intval(substr($lastEquipment->equipment_id, strlen($prefix) + 1));
+                $nextSequence = $lastSequence + 1; // Increment the sequence
+            } else {
+                $nextSequence = 1; // Start from 1 if no equipment exists with this prefix
+            }
+
+            // Generate the new equipment_id with a hyphen separator
+            $equipment_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+
+
+            // Insert the asset into the database
+            $equipment = Equipment::create([
+                'equipment_type' => $request->input('equipment_type'), // Correct way to get input
+                'equipment_id' => $equipment_id, // Placeholder for now
+                'equipment_name' => $request->input('Equipment_name'),
+                'company_name' => $request->input('Company_name'),
+                'model' => $request->input('Model'),
+                'serial_number' => $request->input('Serial_number'),
+                'registration_number' => $request->input('Registration_number'),
+                'qr_code' => $request->input('QR_code'),
+                'purchase_date' => $request->input('Purchase_date'),
+                'warranty_date' => $request->input('Warranty_date'),
+                'authorised_by' => $request->input('authorised_by'),
+                'order_by' => $request->input('order_by'),
+                'authorised_by' => $request->input('authorised_by'),
+                'receive_by' => $request->input('receive_by'),
+                'year_of_manufacture' => $request->input('year_of_manufacture'),
+                'details' => $request->input('details'),
+                'fuel_type' => $request->input('fuel_type'),
+                'operational_use' => $request->input('operational_use'),
+                'purchase_cost' => $request->input('purchase_cost'),
+                'current_value' => $request->input('current_value'),
+                'asset_life_span' => $request->input('asset_life_span'),
+                'equipment_status' => 'In Stock'
+
+            ]);
+            if ($request->allocate_now2) {
+
+                Flasher::addSuccess('Equipment has been successfully created and ready for assign!');
+
+                return response()->json([
+                    'success' => true,
+                    'redirect_to_assignment' => true,
+                    'equipment_id' => $equipment->id,
+                    'message' => 'Equipment has been successfully created and ready for assign!',
+                ]);
+            }
+
+            Flasher::addSuccess('Equipment has been successfully Created!');
 
             return response()->json([
-                'flasher' =>Flasher::render(),
-            ], 404);
+                'success' => true,
+                'flasher' => Flasher::render(),
+            ], 201);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            Flasher::addError('Validation error occurred.');
+            return response()->json([
+                'success' => false,
+                'flasher' => Flasher::render(),
+                'errors' => $e->errors(),
+            ], 422);
+        } catch (Exception $e) {
+            Flasher::addError($e->getMessage());
+            return response()->json([
+                'success' => false,
+                'flasher' => Flasher::render(),
+                'message' => $e->getMessage(),
+            ], 400);
         }
     }
-    Flasher::addSuccess('No document found to delete!');
-
-    return response()->json([
-        'flasher' =>Flasher::render(),
-    ], 404);
-}
-
-public function edit($id)
-{
-    $equipments = Equipment::findOrFail($id);
-
-    return response()->json($equipments);
-}
 
 
-public function updateEquipment(Request $request, $id)
-{
-    // Find the asset by ID or fail
-    $equipments = Equipment::find($id);
-    if (!$equipments) {
+    public function EquipmentAssign(Request $request)
+    {
+        try {
+
+            $validated = $request->validate([
+                'equipment_id' => 'required|exists:equipments,id',
+                'asset_location' => 'nullable|string',
+                'attachment' => 'nullable|file|mimes:jpg,png,pdf',
+                'department_id' => 'nullable|string',
+                'position_id' => 'nullable|string',
+                'employee_id' => 'nullable|exists:hrm_employees,id',
+                'assignment_date' => 'nullable|date',
+            ]);
+            // Handle file uploads
+            if ($request->hasFile('attachment')) {
+                $file = $request->file('attachment');
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('attachments'), $filename);
+                $validated['attachment'] = 'attachments/' . $filename;
+            }
+
+            // Both checked
+            EquipmentAssignment::updateOrCreate(
+                ['equipment_id' => $validated['equipment_id']], // Search criteria
+                [
+                    'asset_location' => $validated['asset_location'],
+                    'attachment' => $validated['attachment'] ?? null,
+                    'department_id' => $validated['department_id'],
+                    'position_id' => $validated['position_id'],
+                    'employee_id' => $validated['employee_id'],
+                    'assignment_date' => $validated['assignment_date'],
+                ]
+            );
+
+            // Update asset status
+            Equipment::findOrFail($validated['equipment_id'])->update(['equipment_status' => 'In Use']);
+
+            Flasher::addSuccess('Equipment assigned successfully!');
+
+            return response()->json([
+                'flasher' => Flasher::render(),
+            ], 201);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            // Add error flash message
+            Flasher::addError('Validation error occurred.');
+
+            return response()->json([
+                'success' => false,
+                'flasher' => Flasher::render(),
+                'errors' => $e->errors(),
+            ], 422);
+        } catch (\Exception $e) {
+            // Add generic error flash message
+            Flasher::addError('An unexpected error occurred.');
+
+            return response()->json([
+                'success' => false,
+                'flasher' => Flasher::render(),
+                'message' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function getAssignments(Request $request)
+    {
+        $equipments = Equipment::with(['authorisedBy', 'orderBy', 'receiveBy', 'EquipmentsAssign.department', 'EquipmentsAssign.position', 'EquipmentsAssign.employee', 'equipmentType'])
+            ->get()
+            ->map(function ($equipment) {
+                $EquipmentsAssign = $equipment->EquipmentsAssign; // Assuming this is a relationship returning one or many assignments
+
+                return [
+                    'id' => $equipment->id,
+                    'equipment_id' => $equipment->equipment_id,
+                    'equipment_type' => $equipment->equipmentType->name ?? 'N/A',
+                    'company_name' => $equipment->company_name ?? 'N/A',
+                    'equipment_name' => $equipment->equipment_name ?? 'N/A',
+                    'model' => $equipment->model ?? 'N/A',
+                    'serial_number' => $equipment->serial_number ?? 'N/A',
+                    'registration_number' => $equipment->registration_number ?? 'N/A',
+                    'qr_code' => $equipment->qr_code ?? 'N/A',
+                    'purchase_date' => $equipment->purchase_date ?? 'N/A',
+                    'warranty_date' => $equipment->warranty_date ?? 'N/A',
+                    'authorised_by' => $equipment->authorisedBy->name ?? 'N/A',
+                    'order_by' => $equipment->orderBy->name ?? 'N/A',
+                    'receive_by' => $equipment->receiveBy->name ?? 'N/A',
+                    'asset_location' => $EquipmentsAssign->asset_location ?? 'N/A',
+                    'department' => $EquipmentsAssign->department->name ?? 'N/A',
+                    'position' => $EquipmentsAssign->position->name ?? 'N/A',
+                    'employee' => $EquipmentsAssign->employee->name ?? null,
+                    'attachment' => $EquipmentsAssign->attachment ?? 'N/A',
+                    'year_of_manufacture' => $equipment->year_of_manufacture ?? 'N/A',
+                    'details' => $equipment->details ?? 'N/A',
+                    'fuel_type' => $equipment->fuel_type ?? 'N/A',
+                    'operational_use' => $equipment->operational_use ?? 'N/A',
+                    'purchase_cost' => $equipment->purchase_cost ?? 'N/A',
+                    'current_value' => $equipment->current_value ?? 'N/A',
+                    'asset_life_span' => $equipment->asset_life_span ?? 'N/A',
+                    'last_maintenance_date' => $equipment->asset_life_span ?? 'N/A',
+                    'maintenance_schedule' => $equipment->asset_life_span ?? 'N/A',
+                    'condition' => $equipment->asset_life_span ?? 'N/A',
+                    'tracking_number' => $equipment->asset_life_span ?? 'N/A',
+                    'operating_hours' => $equipment->asset_life_span ?? 'N/A',
+                    'mileage_usage' => $equipment->asset_life_span ?? 'N/A',
+                    'fuel_consumption' => $equipment->asset_life_span ?? 'N/A',
+                    'equipment_status' => $equipment->equipment_status ?? 'N/A',
+
+                ];
+            });
+
+        return datatables()->of($equipments)->make(true);
+    }
+
+    public function equipmentupdateDocument(Request $request)
+    {
+        $validated = $request->validate([
+            'equipment_id' => 'required|exists:equipment_assignments,equipment_id',
+            'attachment' => 'required|file|mimes:jpg,png,pdf',
+        ]);
+        $equipment = EquipmentAssignment::where('equipment_id', $validated['equipment_id'])->firstOrFail();
+
+        // $assignment = AssetAssignment::findOrFail($validated['assignment_id']);
+        // Delete the old document if it exists
+        if ($equipment->attachment && Storage::exists($equipment->attachment)) {
+            Storage::delete($equipment->attachment);
+        }
+
+        if ($request->hasFile('attachment')) {
+            $file = $request->file('attachment');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('attachments'), $filename);
+            $equipment->attachment = 'attachments/' . $filename;
+        }
+
+        // Save the updated assignment
+        $equipment->save();
+
+        Flasher::addSuccess('Document updated successfully!');
+
         return response()->json([
-            'success' => false,
-            'message' => 'Asset not found.',
+            'flasher' => Flasher::render(),
+        ]);
+    }
+
+
+    public function EQuploadDocument(Request $request)
+    {
+        $validated = $request->validate([
+            'equipment_id' => 'required|exists:equipment_assignments,equipment_id',
+            'attachment' => 'required|file|mimes:jpg,png,pdf',
+        ]);
+
+        // $assignment = AssetAssignment::findOrFail($validated['assignment_id']);
+        $equipment = EquipmentAssignment::where('equipment_id', $validated['equipment_id'])->firstOrFail();
+
+        if ($request->hasFile('attachment')) {
+            $file = $request->file('attachment');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('attachments'), $filename);
+            $equipment->attachment = 'attachments/' . $filename;
+        }
+        $equipment->save();
+
+        Flasher::addSuccess('Document uploaded successfully!');
+
+        return response()->json([
+            'flasher' => Flasher::render(),
+        ]);
+    }
+
+    public function deleteDocument($id)
+    {
+        // Fetch the asset assignment by ID
+        $equipment = EquipmentAssignment::where('equipment_id', $id)->firstOrFail();
+        // dd($Comment);
+        if ($equipment->attachment) {
+            // Construct the full file path
+            $filePath = public_path($equipment->attachment);
+
+            // Check if the file exists
+            if (file_exists($filePath)) {
+                // Delete the file from the server
+                unlink($filePath);
+                $equipment->attachment = null; // Remove the file reference in the database
+                $equipment->save();
+
+                Flasher::addSuccess('Document deleted successfully!');
+
+                return response()->json([
+                    'flasher' => Flasher::render(),
+                ]);
+            } else {
+                Flasher::addSuccess('File not found on server!');
+
+                return response()->json([
+                    'flasher' => Flasher::render(),
+                ], 404);
+            }
+        }
+        Flasher::addSuccess('No document found to delete!');
+
+        return response()->json([
+            'flasher' => Flasher::render(),
         ], 404);
     }
 
-    $validator = Validator::make($request->all(), [
-        'Equipment_ID' => 'nullable|integer|exists:equipments,id',
-        'equipment_type' => 'required|string|max:255',
-        'equipment' => 'required|string|max:255',
-        'Equipment_name' => 'required|string|max:255',
-        'Company_name' => 'required|string|max:255',
-        'Model' => 'nullable|string|max:255',
-        'Serial_number' => 'nullable|string|max:255',
-        'Registration_number' => 'nullable|string|max:255',
-        'QR_code' => 'nullable|string|max:255',
-        'Purchase_date' => 'nullable|date|before:tomorrow',
-        'Warranty_date' => 'nullable|date|after_or_equal:Purchase_date',
-        'authorised_by' => 'required|integer|exists:hrm_employees,id',
-        'order_by' => 'required|integer|exists:hrm_employees,id',
-        'receive_by' => 'required|integer|exists:hrm_employees,id',
-        'year_of_manufacture' => 'nullable|string',
-        'details' => 'nullable|string|max:500',
-        'fuel_type' => 'nullable|string|max:255',
-        'operational_use' => 'nullable|string|max:255',
-        'purchase_cost' => 'nullable|numeric|min:0',
-        'current_value' => 'nullable|numeric|min:0|lte:purchase_cost',
-        'asset_life_span' => 'nullable|string|max:255',
-        'allocate_now2' => 'required|boolean',
-    ]);
+    public function edit($id)
+    {
+        $equipments = Equipment::findOrFail($id);
 
-    
+        return response()->json($equipments);
+    }
+
+
+    public function updateEquipment(Request $request, $id)
+    {
+        // Find the asset by ID or fail
+        $equipments = Equipment::find($id);
+        if (!$equipments) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Asset not found.',
+            ], 404);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'Equipment_ID' => 'nullable|integer|exists:equipments,id',
+            'equipment_type' => 'required|string|max:255',
+            'equipment' => 'required|string|max:255',
+            'Equipment_name' => 'required|string|max:255',
+            'Company_name' => 'required|string|max:255',
+            'Model' => 'nullable|string|max:255',
+            'Serial_number' => 'nullable|string|max:255',
+            'Registration_number' => 'nullable|string|max:255',
+            'QR_code' => 'nullable|string|max:255',
+            'Purchase_date' => 'nullable|date|before:tomorrow',
+            'Warranty_date' => 'nullable|date|after_or_equal:Purchase_date',
+            'authorised_by' => 'required|integer|exists:hrm_employees,id',
+            'order_by' => 'required|integer|exists:hrm_employees,id',
+            'receive_by' => 'required|integer|exists:hrm_employees,id',
+            'year_of_manufacture' => 'nullable|string',
+            'details' => 'nullable|string|max:500',
+            'fuel_type' => 'nullable|string|max:255',
+            'operational_use' => 'nullable|string|max:255',
+            'purchase_cost' => 'nullable|numeric|min:0',
+            'current_value' => 'nullable|numeric|min:0|lte:purchase_cost',
+            'asset_life_span' => 'nullable|string|max:255',
+            'allocate_now2' => 'required|boolean',
+        ]);
+
+
         // Handle validation errors
         if ($validator->fails()) {
 
@@ -572,76 +573,152 @@ public function updateEquipment(Request $request, $id)
 
             return response()->json([
                 'success' => false,
-                'flasher' =>Flasher::render(),
+                'flasher' => Flasher::render(),
                 'errors' => $validator->errors(),
             ], 422);
         }
-    // Update equipment details
-    $equipments->update([
-        'equipment_type' => $request->input('equipment_type'),
-        'equipment_id' => $request->input('equipment'),
-        'equipment_name' => $request->input('Equipment_name'),
-        'company_name' => $request->input('Company_name'),
-        'model' => $request->input('Model'),
-        'serial_number' => $request->input('Serial_number'),
-        'registration_number' => $request->input('Registration_number'),
-        'qr_code' => $request->input('QR_code'),
-        'purchase_date' => $request->input('Purchase_date'),
-        'warranty_date' => $request->input('Warranty_date'),
-        'authorised_by' => $request->input('authorised_by'),
-        'order_by' => $request->input('order_by'),
-        'receive_by' => $request->input('receive_by'),
-        'year_of_manufacture' => $request->input('year_of_manufacture'),
-        'details' => $request->input('details'),
-        'fuel_type' => $request->input('fuel_type'),
-        'operational_use' => $request->input('operational_use'),
-        'purchase_cost' => $request->input('purchase_cost'),
-        'current_value' => $request->input('current_value'),
-        'asset_life_span' => $request->input('asset_life_span'),
-        'allocate_now2' => $request->input('allocate_now2'),
-    ]);
+        // Update equipment details
+        $equipments->update([
+            'equipment_type' => $request->input('equipment_type'),
+            'equipment_id' => $request->input('equipment'),
+            'equipment_name' => $request->input('Equipment_name'),
+            'company_name' => $request->input('Company_name'),
+            'model' => $request->input('Model'),
+            'serial_number' => $request->input('Serial_number'),
+            'registration_number' => $request->input('Registration_number'),
+            'qr_code' => $request->input('QR_code'),
+            'purchase_date' => $request->input('Purchase_date'),
+            'warranty_date' => $request->input('Warranty_date'),
+            'authorised_by' => $request->input('authorised_by'),
+            'order_by' => $request->input('order_by'),
+            'receive_by' => $request->input('receive_by'),
+            'year_of_manufacture' => $request->input('year_of_manufacture'),
+            'details' => $request->input('details'),
+            'fuel_type' => $request->input('fuel_type'),
+            'operational_use' => $request->input('operational_use'),
+            'purchase_cost' => $request->input('purchase_cost'),
+            'current_value' => $request->input('current_value'),
+            'asset_life_span' => $request->input('asset_life_span'),
+            'allocate_now2' => $request->input('allocate_now2'),
+        ]);
 
-    $equipmentassign = EquipmentAssignment::where('equipment_id', $id)->first();
+        $equipmentassign = EquipmentAssignment::where('equipment_id', $id)->first();
 
-    if ($request->allocate_now2) {
+        if ($request->allocate_now2) {
+            return response()->json([
+                'success' => true,
+                'redirect_to_assignment' => true,
+                'equipment_id' => $equipments->id,
+                'asset_location' => $equipmentassign->asset_location ?? null,
+                'department_id' => $equipmentassign->department_id ?? null,
+                'position_id' => $equipmentassign->position_id ?? null,
+                'employee_id' => $equipmentassign->employee_id ?? null,
+                'assignment_date' => $equipmentassign->assignment_date ?? null,
+                'message' => 'Equipment has been successfully created and ready for assign!',
+            ]);
+        }
+
+        Flasher::addSuccess('Equipment updated successfully!');
+
         return response()->json([
             'success' => true,
-            'redirect_to_assignment' => true,
-            'equipment_id' => $equipments->id,
-            'asset_location' => $equipmentassign->asset_location ?? null,
-            'department_id' => $equipmentassign->department_id ?? null,
-            'position_id' => $equipmentassign->position_id ?? null,
-            'employee_id' => $equipmentassign->employee_id ?? null,
-            'assignment_date' => $equipmentassign->assignment_date ?? null,
-            'message' => 'Equipment has been successfully created and ready for assign!',
+            'flasher' => Flasher::render(),
+            'data' => $equipments,
+        ], 200);
+    }
+
+    public function destroy($id)
+    {
+        // Find and delete the asset
+        $equipemts = Equipment::findOrFail($id);
+        $equipemts->delete();
+
+        // Find and delete the related AssetAssignment, if it exists
+        $equipemtsassign = EquipmentAssignment::where('equipment_id', $id)->first();
+        if ($equipemtsassign) {
+            $equipemtsassign->delete();
+        }
+
+        Flasher::addSuccess('Equipment deleted successfully!');
+
+        return response()->json([
+            'flasher' => Flasher::render(),
         ]);
     }
 
-    Flasher::addSuccess('Equipment updated successfully!');
+    public function getStaffEquipment()
+    {
+        $user_id = Auth::user()->id;
+        $employee_id = Employee::where('user_id', $user_id)->first()->id;
 
-    return response()->json([
-        'success' => true,
-        'flasher' =>Flasher::render(),
-        'data' => $equipments,
-    ], 200);
-}
+        $equipments = EquipmentAssignment::where('employee_id', $employee_id)
+            ->with(['equipment','employee', 'department', 'position'])
+            ->get();
 
-public function destroy($id)
-{
-    // Find and delete the asset
-    $equipemts = Equipment::findOrFail($id);
-    $equipemts->delete();
+        return datatables()->of($equipments)
+            ->addIndexColumn()
+            ->addColumn('equipment_id', function ($row) {
+                return $row->equipment->equipment_id ?? '-';
+            })
+            ->addColumn('equipment_type', function ($row) {
 
-    // Find and delete the related AssetAssignment, if it exists
-    $equipemtsassign = EquipmentAssignment::where('equipment_id', $id)->first();
-    if ($equipemtsassign) {
-        $equipemtsassign->delete();
+                return $row->equipment->equipmentType->name ?? '-';
+            })
+            ->addColumn('equipment_name', function ($row) {
+                return $row->equipment->equipment_name ?? '-';
+            })
+            ->addColumn('model', function ($row) {
+                return $row->equipment->model ?? '-';
+            })
+            ->addColumn('serial_number', function ($row) {
+                return $row->equipment->serial_number ?? '-';
+            })
+            ->addColumn('registration_number', function ($row) {
+                return $row->equipment->registration_number ?? '-';
+            })
+            ->addColumn('purchase_date', function ($row) {
+                return $row->equipment->purchase_date
+                    ? date('d-M-y', strtotime($row->equipment->purchase_date))
+                    : '-';
+            })
+            ->addColumn('assigned_by', function ($row) {
+                $authorizedBy = Employee::where('id', $row->equipment->authorised_by)->first()->name;
+                return $authorizedBy ?? '-';
+            })
+            ->addColumn('attachment', function ($row) {
+                if (!empty($row->equipment->registration_number)) {
+                    $filePath = public_path('attachments/' . $row->equipment->registration_number);
+                    if (file_exists($filePath)) {
+                        $publicUrl = asset('attachments/' . $row->equipment->registration_number);
+                        return '<img src="' . $publicUrl . '" alt="Attachment" class="img-fluid" style="max-width: 100px; height: auto;">';
+                    }
+                }
+                return '-';
+            })
+            ->addColumn('last_location', function ($row) {
+                return $row->asset_location ?? '-';
+            })
+            ->addColumn('operating_hours', function ($row) {
+                return  '-';
+            })
+            ->addColumn('mileage_usage', function ($row) {
+                return  '-';
+            })
+            ->addColumn('fuel_consumption', function ($row) {
+                return  '-';
+            })
+            ->addColumn('action', function ($row) {
+                return '<div class="btn-group btn-group-sm" role="group">
+                    <button class="editBtn rounded-start w-80px"
+                        data-bs-target="#markHours" data-bs-toggle="modal">Mark Hours</button>
+                    <a href="'.url('EquipmentHistory/'.$row->id).'" target="_blank">
+                        <button class="blueBtn rounded-end">History</button>
+                    </a>
+                </div>';
+            })
+            ->rawColumns(['action'])
+
+            ->make(true);
+
     }
-
-    Flasher::addSuccess('Equipment deleted successfully!');
-
-    return response()->json([    
-        'flasher' =>Flasher::render(),
-    ]);
-}
 }

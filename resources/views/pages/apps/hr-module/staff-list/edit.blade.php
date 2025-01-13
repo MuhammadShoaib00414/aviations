@@ -148,7 +148,7 @@
                         </a>
                     </li>
                     <li class="nav-item-inner ms-1" role="presentation">
-                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="staffEquipmentTab"
                             class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                             href="#StaffEquipment">
                             {{ __('Staff Equipment') }}
@@ -329,86 +329,7 @@
                     </div>
                     <div class="tab-pane fade" id="StaffEquipment">
                         <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table dataTable no-footer mt-4 tableStandard">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center align-middle text-nowrap px-5">No</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Equipment ID</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Equipment Type</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Equipment Name</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Model</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Serial Number</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Registration Number
-                                            </th>
-                                            <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Attachment</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Last Location</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Operating Hours</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Mileage/Usage Count
-                                            </th>
-                                            <th class="text-center align-middle text-nowrap px-5">Fuel Consumption</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="">1</td>
-                                            <td class="">ASSET001</td>
-                                            <td class="">Ground Support Equipment</td>
-                                            <td class="">Pushback Tug</td>
-                                            <td class="">TLD TMX-150</td>
-                                            <td class="">TMX15020231234</td>
-                                            <td class="">REG12345TG</td>
-                                            <td class="">2023-01-15</td>
-                                            <td class="">Abdul Rehman Lodhi</td>
-                                            <td><button class="greenBtn rounded">View</button></td>
-                                            <td class="">Location</td>
-                                            <td class="">3,000 hrs</td>
-                                            <td class="">50,000 miles</td>
-                                            <td class="">15 MPG</td>
-                                            <td class="">
-                                                <div class="btn-group btn-group-sm" role="group">
-                                                    <button class="editBtn rounded-start w-80px"
-                                                        data-bs-target="#markHours" data-bs-toggle="modal">Mark
-                                                        Hours</button>
-                                                        <a href="{{ url('EquipmentHistory') }}" target="_blank">
-                                                            <button class="blueBtn rounded-end">History</button>
-                                                        </a>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="">2</td>
-                                            <td class="">ASSET002</td>
-                                            <td class="">Ground Support Equipment</td>
-                                            <td class="">Aircraft Loader</td>
-                                            <td class="">Genie GTH-844</td>
-                                            <td class="">GTH84412345678</td>
-                                            <td class="">ALD22344G</td>
-                                            <td class="">2022-08-10</td>
-                                            <td class="">Abdul Rehman Lodhi</td>
-                                            <td><button class="greenBtn rounded">View</button></td>
-                                            <td class="">Location</td>
-                                            <td class="">1,200 hrs</td>
-                                            <td class="">10,000 miles</td>
-                                            <td class="">20 MPG</td>
-                                            <td class="">
-                                                <div class="btn-group btn-group-sm" role="group">
-                                                    <button class="editBtn rounded-start w-80px"
-                                                        data-bs-target="#markHours" data-bs-toggle="modal">Mark
-                                                        Hours</button>
-                                                    <a href="{{ url('EquipmentHistory') }}" target="_blank">
-                                                        <button class="blueBtn rounded-end">History</button>
-                                                    </a>
-                                                </div>
-                                            </td>
-                                        </tr>
-
-                                    </tbody>
-                                </table>
-                            </div>
+                            @include('pages.apps.hr-module.staff-list.profile.staff-equipment')
                         </div>
                     </div>
                     <div class="tab-pane fade" id="AccountableEquipment">

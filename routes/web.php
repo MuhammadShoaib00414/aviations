@@ -116,7 +116,7 @@ Route::post('/update-activity', function () {
                 return response()->json(['status' => 'logout'], 401);
             }
         }
-        
+
         session(['last_activity' => Carbon::now()]);
         return response()->json(['status' => 'active']);
     }
@@ -397,6 +397,7 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
         Route::get('/get-total-roster-hours', [StaffController::class, 'getTotalRosterHours']);
 
         Route::get('user-profile/assets/data', [AssetsController::class, 'getUserProfileAssets'])->name('asset-profile-data');
+        Route::get('staff-equipment.data', [EquipmentsController::class, 'getStaffEquipment'])->name('staff-equipment.data');
 
 
         //Conditions

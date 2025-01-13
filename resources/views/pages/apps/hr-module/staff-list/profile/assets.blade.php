@@ -17,19 +17,6 @@
                 </thead>
                 <tbody>
 
-{{--                    <tr>--}}
-{{--                        <td class="">2</td>--}}
-{{--                        <td class="">P45678</td>--}}
-{{--                        <td class="">Smartphone</td>--}}
-{{--                        <td class="">iPhone 15 Pro</td>--}}
-{{--                        <td class="">2024-10-01</td>--}}
-{{--                        <td class="">$1,300</td>--}}
-{{--                        <td class="">New</td>--}}
-{{--                        <td class="">Linana Dispaci</td>--}}
-{{--                        <td class="">2024-12-11</td>--}}
-{{--                        <td class="">2025-09-27</td>--}}
-{{--                        <td class="">Personal Use</td>--}}
-{{--                    </tr>--}}
                 </tbody>
             </table>
 </div>
@@ -58,12 +45,12 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
                     {data: 'asset_id', name: 'asset_id'},
-                    {data: 'asset_type', name: 'asset_type'}, // Adjust field based on your assetType relationship
+                    {data: 'asset_type', name: 'asset_type'},
                     {data: 'asset_name', name: 'asset_name'},
                     {data: 'warranty_expiry_date', name: 'warranty_expiry_date'},
                     {data: 'purchase_cost', name: 'purchase_cost'},
                     {data: 'condition', name: 'condition'},
-                    {data: 'assigned_by', name: 'assigned_by'}, // Adjust for the assigned_by field
+                    {data: 'assigned_by', name: 'assigned_by'},
                     {data: 'assignment_date', name: 'assignment_date'}, // Adjust based on relationship
                     {data: 'review_date', name: 'review_date'},
                     {data: 'usage_purpose', name: 'usage_purpose'},
