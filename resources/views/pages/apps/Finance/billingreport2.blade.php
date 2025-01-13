@@ -393,7 +393,7 @@ $('#exportButton').on('click', function () {
     if (period) params.append('period', period);
 
     // Redirect with dynamically generated query string
-    window.location.href = `/export-billing-report?${params.toString()}`;
+    window.location.href = `/export-to-excel?${params.toString()}`;
 });
 
     document.addEventListener("DOMContentLoaded", function() {
@@ -569,7 +569,7 @@ $('#exportButton').on('click', function () {
                     }, //I/B FLT NO
 
                     {
-                        data: 'atatime',
+                        data: 'std',
                         name: 'atatime',
                     }, // STD
                     // ATA

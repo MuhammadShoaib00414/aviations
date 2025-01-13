@@ -885,42 +885,42 @@
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Model</label>
                                     <div class="input-group">
-                                        <input required="" type="text" autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="input rounded" value="" name="Model">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Serial Number</label>
                                     <div class="input-group">
-                                        <input required="" type="text" autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="input rounded" value="" name="Serial_number">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Registration Number</label>
                                     <div class="input-group">
-                                        <input required="" type="text" autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="input rounded" value="" name="Registration_number">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">QR Code</label>
                                     <div class="input-group">
-                                        <input required="" type="text" autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="input rounded" value="" name="QR_code">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Purchase Date</label>
                                     <div class="input-group">
-                                        <input required="" type="text" autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="input rounded datepicker" value="" name="Purchase_date">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Warranty Date</label>
                                     <div class="input-group">
-                                        <input required="" type="text" autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="input rounded datepicker" value="" name="Warranty_date">
                                     </div>
                                 </div>
@@ -979,28 +979,28 @@
                                         <div class="col-sm-12 d-flex mt-4">
                                             <label class="w-250px">Year of Manufacture</label>
                                             <div class="input-group">
-                                                <input required="" type="text" autocomplete="off"
+                                                <input type="text" autocomplete="off"
                                                     class="input rounded" value="" name="year_of_manufacture">
                                             </div>
                                         </div>
                                         <div class="col-sm-12 d-flex mt-4">
                                             <label class="w-250px">Details</label>
                                             <div class="input-group">
-                                                <textarea required="" type="text" autocomplete="off" class="input rounded" rows="1"
+                                                <textarea type="text" autocomplete="off" class="input rounded" rows="1"
                                                     value="" name="details"></textarea>
                                             </div>
                                         </div>
                                         <div class="col-sm-12 d-flex mt-4">
                                             <label class="w-250px">Fuel Type</label>
                                             <div class="input-group">
-                                                <input required="" type="text" autocomplete="off"
+                                                <input type="text" autocomplete="off"
                                                     class="input rounded" value="" name="fuel_type">
                                             </div>
                                         </div>
                                         <div class="col-sm-12 d-flex mt-4">
                                             <label class="w-250px">Operational Use</label>
                                             <div class="input-group">
-                                                <input required="" type="text" autocomplete="off"
+                                                <input type="text" autocomplete="off"
                                                     class="input rounded" value="" name="operational_use">
                                             </div>
                                         </div>
@@ -1019,21 +1019,21 @@
                                         <div class="col-sm-12 d-flex mt-4">
                                             <label class="w-250px">Purchase Cost</label>
                                             <div class="input-group">
-                                                <input required="" type="text" autocomplete="off"
+                                                <input type="text" autocomplete="off"
                                                     class="input rounded" value="" name="purchase_cost">
                                             </div>
                                         </div>
                                         <div class="col-sm-12 d-flex mt-4">
                                             <label class="w-250px">Current Value</label>
                                             <div class="input-group">
-                                                <input required="" type="text" autocomplete="off"
+                                                <input type="text" autocomplete="off"
                                                     class="input rounded" value="" name="current_value">
                                             </div>
                                         </div>
                                         <div class="col-sm-12 d-flex mt-4">
                                             <label class="w-250px">Asset Life Span</label>
                                             <div class="input-group">
-                                                <input required="" type="text" autocomplete="off"
+                                                <input type="text" autocomplete="off"
                                                     class="input rounded" value="" name="asset_life_span">
                                             </div>
                                         </div>
@@ -1070,9 +1070,9 @@
 
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="submit"
+                    <button type="submit" disabled
                         class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButton"
-                        data-bs-toggle="modal" data-bs-target="#allocateEquipmentStaff">
+                        >
                         Next
                         <i class="fa-arrow-right fa-solid"></i>
                     </button>
@@ -1452,7 +1452,7 @@
                                     </div>
                                 </div>
 
-                                <input type="hidden" name="equipment_id" id="equipment_id" value="" />
+                                <input type="hidden" name="equipment_id" id="equipment_id_new" value="" />
 
 
                                 <div class="col-sm-12 d-flex mt-4">
@@ -2166,12 +2166,15 @@ $('#position_id').on('change', function () {
                 if (response.success) {
 
                 if (response.redirect_to_assignment) {
-                                $('#equipment_id').val(response.equipment_id);
+                                $('#allocateEquipmentStaff').modal('show');
+
+                                $('#equipment_id_new').val(response.equipment_id);
                                 $('#asset_location').val(response.asset_location);
                                 $('#departmentid').val(response.department_id);
                                 $('#positionid').val(response.position_id);
                                 $('#employeeid').val(response.employee_id);
                                 $('#assignment_date').val(response.assignment_date);
+                                $('#addNewEquipment').modal('hide');
 
                             }
                             if (!response.redirect_to_assignment) {
