@@ -213,32 +213,34 @@ class OTPNetworkController extends Controller
             $aircraft = $flight->aircraft;
             $aircraft_type = $aircraft ? $aircraft->aircraftType : null;
             $delays = [
-                'dl1' => 'N/A',
-                'time1' => 'N/A',
-                'dl2' => 'N/A',
-                'time2' => 'N/A',
-                'dl3' => 'N/A',
-                'time3' => 'N/A',
+                'dl1' => '',
+                'time1' => '',
+                'dl2' => '',
+                'time2' => '',
+                'dl3' => '',
+                'time3' => '',
             ];
             foreach ($flight->flightDelays as $index => $delay) {
                 if ($index < 3) {
-                    $delays["dl" . ($index + 1)] = $delay->delay_code ?? 'N/A';
-                    $delays["time" . ($index + 1)] = $delay->delay_date ?? 'N/A';
+                    $delays["dl" . ($index + 1)] = $delay->delay_code ?? '';
+                    $delays["time" . ($index + 1)] = $delay->delay_date ?? '';
                 }
             }
+            $departureAirport = Airport::where('id', $flight->departure_airport_id)->first();
+            $arrivalAirport = Airport::where('id', $flight->departure_arrival_id)->first();
             return [
                 'no' => $key + 1,
                 'airline' => [
-                    'name' => $flight->airline->name ?? 'N/A',
+                    'name' => $flight->airline->name ?? '',
                     'logo_url' => $flight->airline->picture ?? null,
                 ],
                 'date' => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-y') : '---',
-                'flight_number' => $flight->flight_info ?? 'N/A',
+                'flight_number' => $flight->flight_info ?? '',
                 'note' => $flight->note ?? '',
-                'from' => $itineraryParts[0] ?? 'N/A',
-                'to' => $itineraryParts[1] ?? 'N/A',
-                'ac' => $aircraft->name ?? 'N/A',
-                'ac_type' => $aircraft_type->icao ?? 'N/A',
+                'from' => $departureAirport->iata_code ?? '',
+                'to' => $arrivalAirport->iata_codeZ ?? '',
+                'ac' => $aircraft->name ?? '',
+                'ac_type' => $aircraft_type->icao ?? '',
                 'std' => $flight->std ? \Carbon\Carbon::parse($flight->std)->format('d-M-y H:i') : '---',
                 'ptd' => $flight->ptd ? \Carbon\Carbon::parse($flight->ptd)->format('H:i') : '---',
                 'etd' => $flight->etd ? \Carbon\Carbon::parse($flight->etd)->format('H:i') : '---',
