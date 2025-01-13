@@ -1466,7 +1466,7 @@
                     <div class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
                         <i class="fa-regular text-dark me-3 ms-1 fa-chart-bar"></i><b>GRAPH </b>
                     </div>
-                    <div id="kt_charts_widget_6" class="h-325px w-100 ps-4 pe-6"></div>
+                    <div id="kt_charts_6" class="h-325px w-100 ps-4 pe-6"></div>
                 </div>
             </div>
         </div>
@@ -1474,135 +1474,174 @@
 </x-default-layout>
 
 <script>
-    var chartDataMinutes = [
-        {{ $totalLandMinute }},
-        {{ $totalCleaningMinute }},
-        {{ $totalBoardingMinute }},
-        {{ $totalFuelingMinute }},
-        {{ $totalLoadingMinute }},
-        {{ $totalUnloadingMinute }},
-        {{ $totalCateringMinute }}
-    ];
 
-    // Convert minutes to H:i format
-    var chartData = chartDataMinutes.map(function (minutes) {
-        var hours = Math.floor(minutes / 60);
-        var mins = minutes % 60;
-        return `${hours}:${mins.toString().padStart(2, '0')}`;
-    });
 
-    var initChart = function (chart) {
-        var element = document.getElementById("kt_charts_widget_6");
+    var KTChartsWidget60 = function () {
+        var chart = {
+            self: null,
+            rendered: false
+        };
 
-        if (!element) {
-            return;
-        }
 
-        var labelColor = KTUtil.getCssVariableValue('--bs-gray-800');
-        var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
+        var chartDataMinutes = [
+            {{ $totalLandMinute }},
+            {{ $totalCleaningMinute }},
+            {{ $totalBoardingMinute }},
+            {{ $totalFuelingMinute }},
+            {{ $totalLoadingMinute }},
+            {{ $totalUnloadingMinute }},
+            {{ $totalCateringMinute }}
+        ];
 
-        var options = {
-            series: [{
-                name: 'Time (H:i)',
-                data: chartDataMinutes // Still use minutes for internal calculation if required
-            }],
-            chart: {
-                fontFamily: 'inherit',
-                type: 'bar',
-                height: 350,
-                toolbar: {
-                    show: false
-                }
-            },
-            plotOptions: {
-                bar: {
-                    borderRadius: 8,
-                    vertical: true,
-                    distributed: true,
-                    barHeight: 50,
-                    dataLabels: {
-                        enabled: true,
-                        formatter: function (val) {
-                            var hours = Math.floor(val / 60);
-                            var mins = val % 60;
-                            return `${hours}:${mins.toString().padStart(2, '0')}`; // Display H:i format on bars
-                        },
-                        style: {
-                            fontSize: '14px',
-                            fontWeight: '600',
-                            colors: ['#000']
-                        }
-                    }
-                }
-            },
-            legend: {
-                show: false
-            },
-            colors: ['#3E97FF', '#F1416C', '#50CD89', '#FFC700', '#7239EA'],
-            xaxis: {
-                categories: ["Ground Time", "Cleaning", "Boarding", "Fueling", "Loading", "Unloading", "Catering"],
-                labels: {
-                    style: {
-                        colors: [labelColor],
-                        fontSize: '14px',
-                        fontWeight: '600',
-                        align: 'left'
-                    }
-                },
-                axisBorder: {
-                    show: false
-                }
-            },
-            yaxis: {
-                labels: {
-                    style: {
-                        colors: labelColor,
-                        fontSize: '14px',
-                        fontWeight: '600'
-                    },
-                    offsetY: 2,
-                    align: 'left',
-                    formatter: function (val) {
-                        var hours = Math.floor(val / 60);
-                        var mins = val % 60;
-                        return `${hours}:${mins.toString().padStart(2, '0')}`;
-                    }
-                }
-            },
-            grid: {
-                borderColor: borderColor,
-                xaxis: {
-                    lines: {
-                        show: true
-                    }
-                },
-                yaxis: {
-                    lines: {
+        // Convert minutes to H:i format
+        var chartData = chartDataMinutes.map(function (minutes) {
+            var hours = Math.floor(minutes / 60);
+            var mins = minutes % 60;
+            return `${hours}:${mins.toString().padStart(2, '0')}`;
+        });
+
+        var initChart = function (chart) {
+            var element = document.getElementById("kt_charts_6");
+
+            if (!element) {
+                return;
+            }
+
+            var labelColor = KTUtil.getCssVariableValue('--bs-gray-800');
+            var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
+
+            var options = {
+                series: [{
+                    name: 'Time (H:i)',
+                    data: chartDataMinutes // Still use minutes for internal calculation if required
+                }],
+                chart: {
+                    fontFamily: 'inherit',
+                    type: 'bar',
+                    height: 350,
+                    toolbar: {
                         show: false
                     }
                 },
-                strokeDashArray: 4
-            },
-            tooltip: {
-                style: {
-                    fontSize: '12px'
+                plotOptions: {
+                    bar: {
+                        borderRadius: 8,
+                        vertical: true,
+                        distributed: true,
+                        barHeight: 50,
+                        dataLabels: {
+                            enabled: true,
+                            formatter: function (val) {
+                                var hours = Math.floor(val / 60);
+                                var mins = val % 60;
+                                return `${hours}:${mins.toString().padStart(2, '0')}`; // Display H:i format on bars
+                            },
+                            style: {
+                                fontSize: '14px',
+                                fontWeight: '600',
+                                colors: ['#000']
+                            }
+                        }
+                    }
                 },
-                y: {
-                    formatter: function (val) {
-                        var hours = Math.floor(val / 60);
-                        var mins = val % 60;
-                        return `${hours}:${mins.toString().padStart(2, '0')}`;
+                legend: {
+                    show: false
+                },
+                colors: ['#3E97FF', '#F1416C', '#50CD89', '#FFC700', '#7239EA'],
+                xaxis: {
+                    categories: ["Ground Time", "Cleaning", "Boarding", "Fueling", "Loading", "Unloading", "Catering"],
+                    labels: {
+                        style: {
+                            colors: [labelColor],
+                            fontSize: '14px',
+                            fontWeight: '600',
+                            align: 'left'
+                        }
+                    },
+                    axisBorder: {
+                        show: false
+                    }
+                },
+                yaxis: {
+                    labels: {
+                        style: {
+                            colors: labelColor,
+                            fontSize: '14px',
+                            fontWeight: '600'
+                        },
+                        offsetY: 2,
+                        align: 'left',
+                        formatter: function (val) {
+                            var hours = Math.floor(val / 60);
+                            var mins = val % 60;
+                            return `${hours}:${mins.toString().padStart(2, '0')}`;
+                        }
+                    }
+                },
+                grid: {
+                    borderColor: borderColor,
+                    xaxis: {
+                        lines: {
+                            show: true
+                        }
+                    },
+                    yaxis: {
+                        lines: {
+                            show: false
+                        }
+                    },
+                    strokeDashArray: 4
+                },
+                tooltip: {
+                    style: {
+                        fontSize: '12px'
+                    },
+                    y: {
+                        formatter: function (val) {
+                            var hours = Math.floor(val / 60);
+                            var mins = val % 60;
+                            return `${hours}:${mins.toString().padStart(2, '0')}`;
+                        }
                     }
                 }
+            };
+
+            chart.self = new ApexCharts(element, options);
+
+            setTimeout(function () {
+                chart.self.render();
+                chart.rendered = true;
+            }, 200);
+        }
+
+        // Public methods
+        return {
+            init: function () {
+                initChart(chart);
+
+                // Update chart on theme mode change
+                KTThemeMode.on("kt.thememode.change", function() {
+                    if (chart.rendered) {
+                        chart.self.destroy();
+                    }
+
+                    initChart(chart);
+                });
             }
-        };
+        }
+    }();
 
-        chart.self = new ApexCharts(element, options);
 
-        setTimeout(function () {
-            chart.self.render();
-            chart.rendered = true;
-        }, 200);
+    // Webpack support
+    if (typeof module !== 'undefined') {
+        module.exports = KTChartsWidget60;
     }
+
+    // On document ready
+    KTUtil.onDOMContentLoaded(function() {
+        KTChartsWidget60.init();
+    });
+
+
 </script>
 
