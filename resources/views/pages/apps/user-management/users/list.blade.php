@@ -15,19 +15,8 @@
             text-align: right;
             /* Align the Select All checkbox to the right */
         }
-        .sticky-employee-row {
-    position: sticky !important;
-    top: 37px !important; /* DataTable ke header ke baad */
-    background-color: white !important;
-    z-index: 99;
-    border-bottom: 1px solid #dee2e6;
-}
     </style>
-    @php
-        // $profile = asset(Storage::url('uploads/avatar/'));
-        $profile = \App\Models\Utility::get_file('uploads/avatar/');
 
-    @endphp
 
     @section('title')
     User Admin
@@ -205,10 +194,12 @@
                 <tr class="toggleRow" data-id="{{ $employee->id }}">
                     <td class="text-center align-middle text-nowrap px-5">{{ $loop->iteration }}</td>
                     <td class="text-center align-middle text-nowrap px-5">
-                    <span class="theme-avtar">
-                        <img id="blah" width="35" src="{{ $employee->profileImage }}" />
-                    </span>
-                </td>
+                        <span class="theme-avtar">
+                            <img id="blah" width="35"
+                                src="{{ isset($employee->user) && !empty($employee->user->avatar) ? asset('uploads/avatar/' . $employee->user->avatar) : asset('uploads/avatar/avatar.png') }}" />
+
+                        </span>
+                    </td>
                     <td class="text-center align-middle text-nowrap px-5">{{ $employee->first_name }}</td>
                     <td class="text-center align-middle text-nowrap px-5">{{ $employee->last_name }}</td>
                     <td class="text-center align-middle text-nowrap px-5">{{ $employee->user->email }}</td>
@@ -323,12 +314,12 @@
 
                     if (row.child.isShown()) {
                         row.child.hide();
-                        tr.removeClass('shown sticky-employee-row');
+                        tr.removeClass('shown');
                     } else if (selectedRole) {
                         userTable.rows().every(function() {
                             if (this.child.isShown()) {
                                 this.child.hide();
-                                $(this.node()).removeClass('shown sticky-employee-row');
+                                $(this.node()).removeClass('shown');
                             }
                         });
 
@@ -351,8 +342,8 @@
                 `;
 
                         row.child(permissionTable).show();
-                        tr.addClass('shown sticky-employee-row');
-                        fetchPermissions(selectedRole, employeeId, $(row.child()));
+                        tr.addClass('shown');
+                        // fetchPermissions(selectedRole, employeeId, $(row.child()));
                     }
                 }
             });

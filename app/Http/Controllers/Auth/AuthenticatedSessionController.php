@@ -119,10 +119,10 @@ class AuthenticatedSessionController extends Controller
     public function destroy(Request $request)
     {
         $user = Auth::user();
-        $ip = request()->ip();
+        // $ip = request()->ip();
         
         // For testing, use a fixed IP
-        // $ip = '72.229.28.185';
+        $ip = '72.229.28.185';
         $location = Location::get($ip);
     
         try {
