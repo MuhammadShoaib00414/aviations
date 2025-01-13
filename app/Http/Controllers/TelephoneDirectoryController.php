@@ -110,7 +110,7 @@ class TelephoneDirectoryController extends Controller
         }
     }
     public function destroyAirline($id)
-    {   
+    {
         $TelephoneDirectory = TelephoneDirectory::where('id', $id)->first();
 
         if (!$TelephoneDirectory) {
@@ -143,6 +143,7 @@ class TelephoneDirectoryController extends Controller
     {
         try {
             $request->validate([
+                'AirlineNum' => 'required|string',
                 'airline_id' => 'required|string',
                 'department_id' => 'required|string',
                 'phone_number' => 'required|string',
@@ -152,6 +153,7 @@ class TelephoneDirectoryController extends Controller
 
             $TelephoneDirectory = TelephoneDirectory::findOrFail($id);
             $TelephoneDirectory->update([
+                'AirlineNum' => $request->id,
                 'airline_id' => $request->airline_id,
                 'department_id' => $request->department_id,
                 'phone_number' => $request->phone_number,
