@@ -1218,41 +1218,93 @@ class StaffWatchController extends Controller
 
 
         // Fetch services ordered by flight and time
-        $filghtServices = StaffSequence::where('date', $date)
-                ->where('airport_id', $airport_id)
-                ->select('flight_id', 'loop_count')
-                ->groupBy('flight_id', 'loop_count')
-                ->get();
-                // Assuming $filghtServices is already populated
-                foreach ($filghtServices as $filghtService) {
-                    // Fetch services flights for the current flight
-                    $servicesFlights = StaffSequence::with('slaService.airlineSla')->where('date', $date)
-                    ->where('airport_id', $airport_id)
-                    ->where('flight_id', $filghtService->flight_id)  // Assuming flight_id is always 36972
-                    ->where('loop_count', $filghtService->loop_count)
-                    ->orderBy('loop_count')
-                    ->get();
+        // $filghtServices = StaffSequence::where('date', $date)
+        //         ->where('airport_id', $airport_id)
+        //         ->select('flight_id', 'loop_count')
+        //         ->groupBy('flight_id', 'loop_count')
+        //         ->get();
+        //         // Assuming $filghtServices is already populated
+        //         foreach ($filghtServices as $filghtService) {
+        //             // Fetch services flights for the current flight
+        //             $servicesFlights = StaffSequence::with('slaService.airlineSla')->where('date', $date)
+        //             ->where('airport_id', $airport_id)
+        //             ->where('flight_id', $filghtService->flight_id)  // Assuming flight_id is always 36972
+        //             ->where('loop_count', $filghtService->loop_count)
+        //             ->orderBy('loop_count')
+        //             ->get();
 
-                    $servicesFlights = $servicesFlights->filter(function ($service) {
-                        return in_array($service->slaService->airlineSla->service_id, [34, 35, 39]);
-                    });
-                    // Check if there are any services for the current flight
-                    if (isset($servicesFlights[0]) && $servicesFlights->isNotEmpty()) {
-                        // Get the row from the first service flight
-                        $row = $servicesFlights[0]->row;
+        //             $servicesFlights = $servicesFlights->filter(function ($service) {
+        //                 return in_array($service->slaService->airlineSla->service_id, [34, 35, 39]);
+        //             });
+        //             // Check if there are any services for the current flight
+        //             if (isset($servicesFlights[0]) && $servicesFlights->isNotEmpty()) {
+        //                 // Get the row from the first service flight
+        //                 $row = $servicesFlights[0]->row;
 
-                        // Update the row for all services of the same flight
-                        $servicesFlights->each(function ($servicesFlight) use ($row) {
-                            $servicesFlight->row = $row;
-                            $servicesFlight->save();
-                        });
-                    }
-                }
-
-
+        //                 // Update the row for all services of the same flight
+        //                 $servicesFlights->each(function ($servicesFlight) use ($row) {
+        //                     $servicesFlight->row = $row;
+        //                     $servicesFlight->save();
+        //                 });
+        //             }
+        //         }
 
 
-        
+
+
+            // $flightServices = StaffSequence::where('date', $date)
+            // ->where('airport_id', $airport_id)
+            // ->select('flight_id', 'loop_count')
+            // ->groupBy('flight_id', 'loop_count')
+            // ->get();
+
+            // // Assuming $flightServices is already populated
+            // foreach ($flightServices as $flightService) {
+            //     // Fetch services flights for the current flight, ordered by sla_time_in
+            //     $servicesFlights = StaffSequence::with('slaService.airlineSla')
+            //     ->where('date', $date)
+            //     ->where('airport_id', $airport_id)
+            //     ->where('flight_id', $flightService->flight_id)
+            //     ->where('loop_count', $flightService->loop_count)
+            //     ->orderBy('sla_time_in')  // Order by sla_time_in to process services in the correct order
+            //     ->get();
+
+            //     $servicesFlights = $servicesFlights->filter(function ($service) {
+            //         return in_array($service->slaService->airlineSla->service_id, [34, 35, 39]);
+            //     });
+
+            //     // Check if there are any services for the current flight
+            //     if ($servicesFlights->isNotEmpty()) {
+            //         // Loop through each service flight and assign rows
+            //         foreach ($servicesFlights as $serviceFlight) {
+            //             $timeIn = Carbon::parse($serviceFlight->sla_time_in);
+            //             $timeOut = Carbon::parse($serviceFlight->sla_time_out);
+            //             $assignedRow = null;
+
+            //             // Loop through existing rows and check for overlap
+            //             foreach ($rows as $rowNumber => $rowServices) {
+            //                 if (!isOverlap($timeIn, $timeOut, $rowServices)) {
+            //                     // Assign to this row if no overlap is found
+            //                     $assignedRow = $rowNumber;
+            //                     break;
+            //                 }
+            //             }
+
+            //             // If no row found or overlap occurs, create a new row
+            //             if (is_null($assignedRow)) {
+            //                 $assignedRow = $rowCounter++;
+            //                 $rows[$assignedRow] = [];
+            //             }
+
+            //             // Assign the service to the row
+            //             $serviceFlight->row = $assignedRow;
+            //             $serviceFlight->save();
+
+            //             // Add the service to the assigned row
+            //             $rows[$assignedRow][] = $serviceFlight;
+            //         }
+            //     }
+            // }
 
 
             }
