@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\FlightStaffController;
+use App\Http\Controllers\NetworkOTPController;
 use App\Http\Controllers\StaffModulePermissionController;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
@@ -512,6 +513,7 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
         Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
 
         Route::resource('/admin/airlines', AirlineController::class);
+        Route::resource('/otp-network', NetworkOTPController::class);
 
 
 
@@ -519,7 +521,12 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
         Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
 
         Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index');
+        Route::get('/un-authorize-employees', [AirlineController::class, 'unAuthorizeEmployees'])->name('un-authorize-employees');
         Route::post('/authorize-access', [AirlineController::class, 'authorizeAccess'])->name('authorize.access');
+
+        //Approved Staff
+        Route::get('/admin/airlines/approved-staff/{id}', [AirlineController::class, 'approvedStaffList'])->name('airline.approvedStaffList');
+
 
         Route::post('/admin/airlines/general/update', [AirlineController::class, 'generalupdate'])->name('airline.generalupdate');
         Route::get('/admin/airline/info', [AirlineController::class, 'airline_info'])->name('airline-info.index');
@@ -578,6 +585,8 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
         Route::get('/fhr-settings/{id}', [FhrController::class, 'fhrSettings'])->name('fhr-settings');
         Route::post('/fhr-settings/{id}', [FhrController::class, 'saveFhrSettings'])->name('fhr-settings.saveFhrSettings');
 
+        Route::get('/fhr-report/{id}', [FhrController::class, 'fhrReport'])->name('fhr-report');
+
         /*Route::get('/fhr_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_fhr_setting');
         });*/
@@ -609,7 +618,7 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
         //     return view('pages.apps.airlines.partials.addService');
         // });
         // Route::resource('/admin/services', ServiceController::class);
-        Route::view('/FHR-Report', 'pages.apps.airlines.partials.airline.fhr-detail-report');
+//        Route::view('/FHR-Report', 'pages.apps.airlines.partials.airline.fhr-detail-report');
         Route::get('/admin/services', [ServiceController::class, 'index'])->name('services.index')->middleware('can:Services');
         Route::get('/admin/services/create', [ServiceController::class, 'create'])->name('services.create')->middleware('can:Services Create');
         Route::post('admin/airline/service/add', [ServiceController::class, 'store'])->name('services.store');
@@ -794,7 +803,7 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
         // Route::view('/Shifts', 'pages.apps.hr-module.shifts.index');
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
         Route::resource('otpnetwork', OTPNetworkController::class);
-        
+
         Route::get('get-opt-data', [OTPNetworkController::class, 'getOPTData'])->name('get-opt-data');
         Route::get('get-opt-punctuality-data', [OTPNetworkController::class, 'GetOptPunctualityData'])->name('get-opt-punctuality-data');
 
@@ -973,8 +982,9 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
             Route::get('airlines', [TelephoneDirectoryController::class, 'indexAirlines'])->name('telephone-directory-airlines');
             Route::post('/airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
             Route::get('/airlines/show', [TelephoneDirectoryController::class, 'index'])->name('telephone-directory.index');
-            Route::put('airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline'])->name('telephone-directory.update');
-            Route::delete('airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline']);
+            Route::get('/airlines/{id}/edit', [TelephoneDirectoryController::class, 'editAirline'])->name('telephone-directory.edit');
+            Route::put('/airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline'])->name('telephone-directory.update');
+            Route::delete('airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline'])->name('telephone-directory.delete');
 
             // Airport Routes
             Route::get('airports', [TelephoneDirectoryController::class, 'indexAirports'])->name('telephone-directory-airports');

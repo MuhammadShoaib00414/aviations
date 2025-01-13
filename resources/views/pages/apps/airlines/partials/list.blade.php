@@ -15,8 +15,57 @@
             .steps [aria-current] {
                 display: flex;
             }
+
+            .oceanBg {
+                background: #016064d6 !important
+            }
+
+            #loader {
+                text-align: center;
+                background: rgb(0 0 0 / 31%);
+                position: fixed;
+                z-index: 100000;
+                height: 100vh;
+                width: 100%;
+                top: 0px;
+                backdrop-filter: blur(3px);
+                left: 0;
+                display: none;
+            }
+            .w-190{
+                width: 190px;
+            }
+            .stLoader {
+                width: 85px;
+                padding: 17px;
+                aspect-ratio: 1;
+                border-radius: 50%;
+                background: #3378b9;
+                --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
+                -webkit-mask: var(--_m);
+                mask: var(--_m);
+                -webkit-mask-composite: source-out;
+                mask-composite: subtract;
+                animation: l3 1s infinite linear;
+                margin: auto;
+                position: relative;
+                top: 50%;
+            }
+
+            @keyframes l3 {
+                to {
+                    transform: rotate(1turn)
+                }
+            }
+            .oceanText{
+                color: #016064d6 !important
+            }
         </style>
     @endpush
+
+    <div id="loader">
+        <div class="stLoader"></div>
+    </div>
 
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -160,7 +209,7 @@
                             
                             @can('Airline Detail Approved Staff')
                                 <li class="nav-item-inner" role="presentation">
-                                    <a id="approvedStaffTab" class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#appstaff" role="tab" tabindex="-1">Approved Staff</a>
+                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="approvedStaffTab" href="#appstaff" role="tab" tabindex="-1">Approved Staff</a>
                                 </li>
                             @endCan
 
@@ -238,12 +287,12 @@
                             </div>
                         @endcan
                         
-                            @can('Airline Detail Approved Staff')
-                                <div class="tab-pane fade airlineDetailsTable" id="appstaff" role="tabpanel"
-                                    aria-labelledby="approvedStaffTab">
-                                    @include('pages.apps.airlines.partials.airline.airline_approved_staff')
-                                </div>
-                            @endcan
+                        @can('Airline Detail Approved Staff')
+                            <div class="tab-pane fade airlineDetailsTable" id="appstaff" role="tabpanel"
+                                aria-labelledby="approvedStaffTab">
+                                @include('pages.apps.airlines.partials.airline.airline_approved_staff')
+                            </div>
+                        @endcan
                         
                         @can('Aircraft')
                             <div class="tab-pane fade airlineDetailsTable" id="tabaircraft" role="tabpanel"
@@ -364,6 +413,7 @@
 
             // Call the function on page load
             $(document).ready(function () {
+                
                 $('.multiselect').multiselect({
                     columns: 1,
                     texts: {
@@ -554,7 +604,8 @@
                     }
                 });
             });
-            document.addEventListener('DOMContentLoaded', () => {
+
+            /*document.addEventListener('DOMContentLoaded', () => {
                 const tabElement = document.getElementById('approvedStaffTab');
                 const tabPane = document.getElementById('appstaff');
                 const currentUrl = window.location.href;
@@ -573,7 +624,7 @@
                     }
                     activateTab(tabElement, tabPane); // Activate the tab and pane
                 });
-            });
+            });*/
 
             // Function to activate the tab and its pane
             function activateTab(tabElement, tabPane) {

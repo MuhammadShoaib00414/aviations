@@ -2405,6 +2405,7 @@ class FlightCommController extends Controller
 
     public function fhr_save(Request $request)
     {
+
         $group   =   "";
         if (isset($request->records) && count($request->records) > 0) {
 
@@ -2412,10 +2413,11 @@ class FlightCommController extends Controller
             $group   .=  '<table class="table chat-table">
                            <tbody>';
             foreach ($request->records as $key => $record) {
-
+                $normalizedName = str_replace('_', ' ', $record['name']);
+                $record['name'] = $normalizedName;
                 $group .= '
                     <tr>
-                        <td>'.$record['name'].':</td>
+                        <td>'.$normalizedName.':</td>
                     </tr>
                     <tr>
                         <td><div class="border">'.$record['value'].'</div></td>
@@ -2434,16 +2436,19 @@ class FlightCommController extends Controller
          $records = $request->records;
 
          foreach ($records as $record){
+             $normalizedName = str_replace('_', ' ', $record['name']);
+             $record['name'] = $normalizedName;
+
             $exist = Fhr::where(['flight_id'=>$flight_id,'name'=>$record['name']])->first();
             if (!empty($exist)) {
                 $exist->update([
-                    'name' => $record['name'],
+                    'name' => $normalizedName,
                     'value' => $record['value'],
                 ]);
             } else {
                 Fhr::create([
                     'flight_id' => $flight_id,
-                    'name' => $record['name'],
+                    'name' =>$normalizedName,
                      'value' => $record['value'],
                 ]);
             }
@@ -2663,6 +2668,12 @@ class FlightCommController extends Controller
         $last_pax_boarding_at_gate   = !empty($request->last_pax_boarding_at_gate)?$request->last_pax_boarding_at_gate : '';
         $gate_bags_collects_by_loading_team = !empty($request->gate_bags_collects_by_loading_team)?$request->gate_bags_collects_by_loading_team : '';
 
+        $catering_start              = !empty($request->catering_start)?$request->catering_start : '';
+        $catering_end                = !empty($request->catering_end)?$request->catering_end : '';
+        $first_bag_offloaded         = !empty($request->first_bag_offloaded)?$request->first_bag_offloaded : '';
+        $last_bag_offloaded          = !empty($request->last_bag_offloaded)?$request->last_bag_offloaded : '';
+        $first_bag_baggage_belt      = !empty($request->first_bag_baggage_belt)?$request->first_bag_baggage_belt : '';
+        $last_bag_baggage_belt       = !empty($request->last_bag_baggage_belt)?$request->last_bag_baggage_belt : '';
 
         $mhb_ahl = !empty($request->mhb_ahl)?$request->mhb_ahl : '';
         $mhb_ohd = !empty($request->mhb_ohd)?$request->mhb_ohd : '';
@@ -2798,6 +2809,30 @@ class FlightCommController extends Controller
             $group_1 .= '</tr>';
         }
 
+        if (!empty($first_bag_offloaded)) {
+            $first_bag_offloaded = $this->highlightChanges(
+                $Pts_exist->first_bag_offloaded ?? '',
+                $first_bag_offloaded
+            ) ?: ($Pts_exist->first_bag_offloaded ?? null);
+
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>1ST BAG OFFLOADED</td>';
+            $group_1 .= '<th>' . $first_bag_offloaded . '</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if (!empty($last_bag_offloaded)) {
+            $last_bag_offloaded = $this->highlightChanges(
+                $Pts_exist->last_bag_offloaded ?? '',
+                $last_bag_offloaded
+            ) ?: ($Pts_exist->last_bag_offloaded ?? null);
+
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>LAST BAG OFFLOADED</td>';
+            $group_1 .= '<th>' . $last_bag_offloaded . '</th>';
+            $group_1 .= '</tr>';
+        }
+
 
         if(!empty($bag_search_started)){
             $bag_search_started = !empty($bag_search_started) ? $this->highlightChanges( $Pts_exist->bag_search_started??'', $bag_search_started):$Pts_exist->bag_search_started??null;
@@ -2927,6 +2962,22 @@ class FlightCommController extends Controller
             $group_1 .= '</tr>';
         }
 
+        if(!empty($catering_start)){
+            $catering_start  = !empty($catering_start) ? $this->highlightChanges($Pts_exist->catering_start??'', $catering_start):$Pts_exist->catering_start??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>CATERING LOADING STARTED</td>';
+            $group_1 .= '<th>'.$catering_start.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($catering_end)){
+            $catering_end  = !empty($catering_end) ? $this->highlightChanges($Pts_exist->catering_end??'', $catering_end):$Pts_exist->catering_end??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>CATERING LOADING COMPLETED</td>';
+            $group_1 .= '<th>'.$catering_end.'</th>';
+            $group_1 .= '</tr>';
+        }
+
         if(!empty($accepted_pax)){
             $accepted_pax = !empty($accepted_pax) ? $this->highlightChanges($Pts_exist->accepted_pax??'', $accepted_pax):$Pts_exist->accepted_pax??null;
             $group_1 .= '<tr>';
@@ -2979,6 +3030,24 @@ class FlightCommController extends Controller
             $group_1 .= '</tr>';
         }
 
+        if(!empty($first_bag_baggage_belt)){
+            $first_bag_baggage_belt = !empty($first_bag_baggage_belt) ? $this->highlightChanges($Pts_exist->first_bag_baggage_belt??'', $first_bag_baggage_belt):$Pts_exist->first_bag_baggage_belt??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>1ST BAG ON BAGGAGE BELT</td>';
+            $group_1 .= '<th>'.$first_bag_baggage_belt.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($last_bag_baggage_belt)){
+            $last_bag_baggage_belt = !empty($last_bag_baggage_belt) ? $this->highlightChanges($Pts_exist->last_bag_baggage_belt??'', $last_bag_baggage_belt):$Pts_exist->last_bag_baggage_belt??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>LAST BAG ON BAGGAGE BELT</td>';
+            $group_1 .= '<th>'.$last_bag_baggage_belt.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+
+
         if(!empty($mhb_ahl)){
             $mhb_ahl    = !empty($mhb_ahl) ? $this->highlightChanges($Pts_exist->mhb_ahl??'', $mhb_ahl):$Pts_exist->mhb_ahl??null;
             $group_1 .= '<tr>';
@@ -3020,6 +3089,29 @@ class FlightCommController extends Controller
             if (!is_null($request->utc_or_local)) {
                 $Pts_exist->utc_or_local = $request->utc_or_local;
             }
+            if (!is_null($request->first_bag_baggage_belt)) {
+                $Pts_exist->first_bag_baggage_belt = $request->first_bag_baggage_belt;
+            }
+
+            if (!is_null($request->last_bag_baggage_belt)) {
+                $Pts_exist->last_bag_baggage_belt = $request->last_bag_baggage_belt;
+            }
+            if (!is_null($request->first_bag_offloaded)) {
+                $Pts_exist->first_bag_offloaded = $request->first_bag_offloaded;
+            }
+            if (!is_null($request->last_bag_offloaded)) {
+                $Pts_exist->last_bag_offloaded = $request->last_bag_offloaded;
+            }
+
+
+            if (!is_null($request->catering_start)) {
+                $Pts_exist->catering_start = $request->catering_start;
+            }
+            if (!is_null($request->catering_end)) {
+                $Pts_exist->catering_end = $request->catering_end;
+            }
+
+
             if (!is_null($request->jetway_steps)) {
                 $Pts_exist->jetway_steps = $request->jetway_steps;
             }
@@ -3150,6 +3242,27 @@ class FlightCommController extends Controller
             $Pts = new Pts();
             if (!is_null($request->utc_or_local)) {
                 $Pts->utc_or_local = $request->utc_or_local;
+            }
+            if (!is_null($request->first_bag_baggage_belt)) {
+                $Pts->first_bag_baggage_belt = $request->first_bag_baggage_belt;
+            }
+
+            if (!is_null($request->last_bag_baggage_belt)) {
+                $Pts->last_bag_baggage_belt = $request->last_bag_baggage_belt;
+            }
+            if (!is_null($request->first_bag_offloaded)) {
+                $Pts->first_bag_offloaded = $request->first_bag_offloaded;
+            }
+            if (!is_null($request->last_bag_offloaded)) {
+                $Pts->last_bag_offloaded = $request->last_bag_offloaded;
+            }
+
+
+            if (!is_null($request->catering_start)) {
+                $Pts->catering_start = $request->catering_start;
+            }
+            if (!is_null($request->catering_end)) {
+                $Pts->catering_end = $request->catering_end;
             }
             if (!is_null($request->jetway_steps)) {
                 $Pts->jetway_steps = $request->jetway_steps;
@@ -3510,6 +3623,52 @@ class FlightCommController extends Controller
             $group_3 = trim($group_3);
         }
 
+        $group_4 ="";
+        $before_arrival = !empty($request->before_arrival)?$request->before_arrival : '';
+        $before_departure = !empty($request->before_departure)?$request->before_departure : '';
+        $after_departure = !empty($request->after_departure)?$request->after_departure : '';
+
+        $group_4 .= '<table class="table chat-table">
+                 <thead>
+                    <tr>
+                        <th colspan="8">F.O.D.</th>
+                    </tr>
+                </thead>
+                <tbody>';
+
+        if (!empty($before_arrival)) {
+            $before_arrival = !empty($before_arrival) ? $this->highlightChanges($trc_exist->before_arrival ?? '', $before_arrival) : ($trc_exist->before_arrival ?? null);
+
+            $group_4 .= '<tr>';
+            $group_4 .= '<td>Before Arrival</td>';
+            $group_4 .= '<th>' . $before_arrival . '</th>';
+            $group_4 .= '</tr>';
+        }
+
+        if (!empty($before_departure)) {
+            $before_departure = !empty($before_departure) ? $this->highlightChanges($trc_exist->before_departure ?? '', $before_departure) : ($trc_exist->before_departure ?? null);
+
+            $group_4 .= '<tr>';
+            $group_4 .= '<td>Before Departure</td>';
+            $group_4 .= '<th>' . $before_departure . '</th>';
+            $group_4 .= '</tr>';
+        }
+
+        if (!empty($after_departure)) {
+            $after_departure = !empty($after_departure) ? $this->highlightChanges($trc_exist->after_departure ?? '', $after_departure) : ($trc_exist->after_departure ?? null);
+
+            $group_4 .= '<tr>';
+            $group_4 .= '<td>After Departure</td>';
+            $group_4 .= '<th>' . $after_departure . '</th>';
+            $group_4 .= '</tr>';
+        }
+
+        $group_4 .= '</tbody></table>';
+
+        $group_4 = preg_replace('/\s+/', ' ', $group_4);
+        $group_4 = trim($group_4);
+
+
         if (!is_null($request->aircraft_type_id)) {
             $flight_update_array['aircraft_type_id']   =  $request->aircraft_type_id;
             $flight_seq_update_array['aircraft_type_id']   =  $request->aircraft_type_id;
@@ -3542,6 +3701,16 @@ class FlightCommController extends Controller
 
 
         if ($trc_exist) {
+            if (!is_null($request->before_arrival)) {
+                $trc_exist->before_arrival = $request->before_arrival;
+            }
+            if (!is_null($request->before_departure)) {
+                $trc_exist->before_departure = $request->before_departure;
+            }
+            if (!is_null($request->after_departure)) {
+                $trc_exist->after_departure = $request->after_departure;
+            }
+
             if (!is_null($request->name)) {
                 $trc_exist->name = $request->name;
             }
@@ -3649,6 +3818,15 @@ class FlightCommController extends Controller
             $trc_exist->save();
         } else {
             $trc = new TRC();
+            if (!is_null($request->before_arrival)) {
+                $trc->before_arrival = $request->before_arrival;
+            }
+            if (!is_null($request->before_departure)) {
+                $trc->before_departure = $request->before_departure;
+            }
+            if (!is_null($request->after_departure)) {
+                $trc->after_departure = $request->after_departure;
+            }
             if (!is_null($request->name)) {
                 $trc->name = $request->name;
             }
@@ -3754,11 +3932,11 @@ class FlightCommController extends Controller
             $trc->save();
         }
 
-        if (!empty($group_1) || !empty($group_2) || !empty($group_3)) {
+        if (!empty($group_1) || !empty($group_2) || !empty($group_3) || !empty($group_4)) {
             $data = [
                 'flight_id' => $request->flight_id,
                 'sender_id' => Auth::user()->id,
-                'other' => "<div class='rounded'>$group_1$group_2$group_3</div>",
+                'other' => "<div class='rounded'>$group_1$group_2$group_3$group_4</div>",
                  'message_from' =>  'TRC'
             ];
 

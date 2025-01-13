@@ -221,14 +221,14 @@
                             </div>
                         </div>
                     </div>
-                
+
                     <div class="mt-6 col-lg-6 col-sm-6 {{ $userDetail->contractor == 1 ? 'hidden' : '' }}"
                         id="companyInput">
                         <div class="row w-100">
-                            <div class="col-5">
+                            <div class="col-5 pe-0">
                                 <label class="text-nowrap text-dark" for="company">{{ __('Company') }}</label>
                             </div>
-                            <div class="col-7">
+                            <div class="col-7 px-0">
                                 <input class="input rounded h-30px" name="company" type="text" id="company"
                                     placeholder="{{ __('Enter Company') }}" value="{{ $userDetail->company }}"
                                     autocomplete="off" disabled>
@@ -238,10 +238,10 @@
                     <div class="mt-6 col-lg-6 col-sm-6 {{ $userDetail->contractor == 0 ? 'hidden' : '' }}"
                         id="companySelect">
                         <div class="row w-100">
-                            <div class="col-5 pe-0">
+                            <div class="col-4 pe-0">
                                 {{ Form::label('company_id', __('Select Company'), ['class' => 'text-nowrap text-dark']) }}
                             </div>
-                            <div class="col-6 px-0">
+                            <div class="col-8">
                                 <div class="form-icon-user">
                                     <select name="company_id" id="company_id" class="input rounded h-30px disabled"
                                         required>
@@ -258,29 +258,29 @@
                     </div>
                     <div class="col-md-6 mt-2">
                         <div class="row w-100">
-                            <div class="col-5">
+                            <div class="col-4 pe-0">
                                 {!! Form::label('contractor', __('Contractor'), ['class' => 'text-dark mt-3']) !!}
                             </div>
-                            <div class="d-flex col-7 px-0" style="gap:15px;">
+                            <div class="d-flex col-8" style="gap:15px;">
                                 <div class="d-flex justify-content-center align-items-center">
                                     {!! Form::radio('contractor', '1', $userDetail->contractor == 1, [
                                         'class' => 'h-40px',
                                         'id' => 'contractor_yes',
                                     ]) !!}
-                                    {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                                    {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-n2 fs-5']) !!}
                                 </div>
                                 <div class="d-flex justify-content-center align-items-center">
                                     {!! Form::radio('contractor', '0', $userDetail->contractor == 0, [
                                         'class' => 'h-40px',
                                         'id' => 'contractor_no',
                                     ]) !!}
-                                    {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                                    {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-n2 fs-5']) !!}
                                 </div>
                             </div>
                         </div>
                     </div>
-                  
-                  
+
+
                 </div>
 
 
