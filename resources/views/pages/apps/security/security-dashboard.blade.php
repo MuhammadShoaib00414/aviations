@@ -68,6 +68,7 @@
             border-color: #007bff !important;
             box-shadow: none;
         }
+
         .small-box {
             border-radius: .25rem;
             box-shadow: 0 0 1px rgba(0, 0, 0, .125), 0 1px 3px rgba(0, 0, 0, .2);
@@ -132,10 +133,10 @@
                 <div class="small-box bg-info">
                     <div class="inner">
                         <h3 class="text-white">2</h3>
-                        <p>SQLi Attacks</p>
+                        <p>Successful login</p>
                     </div>
                     <div class="icon">
-                        <i class="fas fa-code"></i>
+                        <i class="fas fa-regular fa-circle-check"></i>
                     </div>
                     <a href="sqli-logs.php" class="small-box-footer">View Logs <i
                             class="fas fa-arrow-circle-right text-light"></i></a>
@@ -145,10 +146,10 @@
                 <div class="small-box bg-danger">
                     <div class="inner">
                         <h3 class="text-white">0</h3>
-                        <p>Bad Bots</p>
+                        <p>Failed login</p>
                     </div>
                     <div class="icon">
-                        <i class="fas fa-robot"></i>
+                        <i class="fas fa-regular fa-circle-xmark"></i>
                     </div>
                     <a href="badbot-logs.php" class="small-box-footer">View Logs <i
                             class="fas fa-arrow-circle-right text-light"></i></a>
@@ -171,10 +172,10 @@
                 <div class="small-box bg-warning">
                     <div class="inner">
                         <h3 class="text-white">0</h3>
-                        <p>Spammers</p>
+                        <p>Blocked ips</p>
                     </div>
                     <div class="icon">
-                        <i class="fas fa-keyboard"></i>
+                        <i class="fas fa-solid fa-ban"></i>
                     </div>
                     <a href="spammer-logs.php" class="small-box-footer">View Logs <i
                             class="fas fa-arrow-circle-right text-light"></i></a>
@@ -186,343 +187,17 @@
         <h4 class="card-title">Overall Statistics</h4><br>
 
         <div class="row">
-            <div class="col-lg-7">
-                <div id="panel-network" class="card card-secondary card-outline">
-                    <div class="card-header">
-                        <h3 class="card-title"><i class="fas fa-chart-bar me-3"></i> Threat Statistics</h3>
-                    </div>
-                    <div class="card-body">
-                        <canvas id="log-stats" width="619" height="309"
-                            style="display: block; box-sizing: border-box; height: 225px; width: 619px;"></canvas>
-                    </div>
-                </div>
-
-            </div>
-            <div class="col-lg-5">
-                <div class="row">
-                    <div class="col-sm-6 col-lg-6">
-                        <div class="card card-primary card-outline">
-                            <div class="card-body text-center">
-                                <p class="text-uppercase mar-btm text-lg">SQL Injections</p>
-                                <i class="fas fa-code fs-1 text-dark"></i>
-                                <hr>
-                                <p class="h3 text-thin">61</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6 col-lg-6">
-                        <div class="card card-danger card-outline">
-                            <div class="card-body text-center">
-                                <p class="text-uppercase mar-btm text-lg">Bad Bots</p>
-                                <i class="fas fa-robot fs-1 text-dark"></i>
-                                <hr>
-                                <p class="h3 text-thin">2</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-6 col-lg-6 mt-4">
-                        <div class="card card-success card-outline">
-                            <div class="card-body text-center">
-                                <p class="text-uppercase mar-btm text-lg">Proxies</p>
-                                <i class="fas fa-globe fs-1 text-dark"></i>
-                                <hr>
-                                <p class="h3 text-thin">0</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6 col-lg-6 mt-4">
-                        <div class="card card-warning card-outline">
-                            <div class="card-body text-center">
-                                <p class="text-uppercase mar-btm text-lg">Spammers</p>
-                                <i class="fas fa-keyboard fs-1 text-dark"></i>
-                                <hr>
-                                <p class="h3 text-thin">0</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+            <div class="col-12">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28946.5773776513!2d67.07080590829028!3d24.921092384916648!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb338b808bfd6b1%3A0x997b1a02c2570822!2sGulshan-e-Iqbal%2C%20Karachi%2C%20Karachi%20City%2C%20Sindh%2C%20Pakistan!5e0!3m2!1sen!2s!4v1736762754686!5m2!1sen!2s"
+                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>
 
         <div class="card card-primary card-outline mt-5">
             <div class="card-header">
-                <h3 class="card-title"><i class="fas fa-stream me-3"></i> Modules Status</h3>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <h5><i class="fas fa-shield-alt"></i> &nbsp;Protection Modules</h5>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-code"></i> SQLi</strong><br>Protection
-                                <hr>
-
-                                <h4><span class="badge badge-success"><i class="fas fa-check"></i> ON</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-robot"></i> Bad Bots</strong><br>Protection
-                                <hr>
-
-                                <h4><span class="badge badge-success"><i class="fas fa-check"></i> ON</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-globe"></i> Proxy</strong><br>Protection<br>
-                                <hr>
-
-                                <h4><span class="badge badge-danger"><i class="fas fa-times"></i> OFF</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-keyboard"></i> Spam</strong><br>Protection<br>
-                                <hr>
-
-                                <h4><span class="badge badge-danger"><i class="fas fa-times"></i> OFF</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-4 mt-4">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <h5><i class="fas fa-list-ul"></i> &nbsp;Logging Settings</h5>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2 mt-4">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-code"></i> SQLi</strong><br>Logging
-                                <hr>
-
-                                <h4><span class="badge badge-success"><i class="fas fa-check"></i> ON</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2 mt-4">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-robot"></i> Bad Bots</strong><br>Logging
-                                <hr>
-
-                                <h4><span class="badge badge-success"><i class="fas fa-check"></i> ON</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2 mt-4">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-globe"></i> Proxy</strong><br>Logging <br>
-                                <hr>
-
-                                <h4><span class="badge badge-success"><i class="fas fa-check"></i> ON</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2 mt-4">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-keyboard"></i> Spam</strong><br>Logging<br>
-                                <hr>
-
-                                <h4><span class="badge badge-success"><i class="fas fa-check"></i> ON</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-md-6 mt-4">
-                <div class="info-box">
-                    <span class="info-box-icon bg-dark w-70px h-70px d-flex justify-content-center align-items-center"><i class="fas fs-1 text-light fa-globe"></i></span>
-                    <div class="info-box-content ms-3 mt-3">
-                        <span class="info-box-text fs-4">GeoIP API Status</span><br>
-                        <span class="info-box-number fs-4">
-                            <font color="green">Online</font>
-                        </span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 mt-4">
-                <div class="info-box">
-                    <span class="info-box-icon bg-dark w-70px h-70px d-flex justify-content-center align-items-center"><i class="fas fs-1 text-light fa-cloud"></i></span>
-                    <div class="info-box-content ms-3 mt-3">
-                        <span class="info-box-text fs-4">Proxy Detection API Status</span><br>
-                        <span class="info-box-number fs-4">
-                            <font color="red">Disabled</font>
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-md-4">
-                <div class="card card-primary card-outline">
-                    <div class="card-header with-border align-items-center">
-                        <h3 class="card-title">Recent Logs</h3>
-                        <a href="all-logs.php" class="btn btn-flat btn-primary btn-sm float-sm-right"><i
-                                class="fas fa-list"></i> View All</a>
-                    </div>
-                    <div class="card-body">
-
-                        <p class="bg-dark text-white text-center"><i class="fas fa-user pull-left"></i>
-                            46.36.112.131</p>
-
-                        <div class="media d-flex align-items-start">
-                            <div class="media-body w-100 me-2">
-
-                                <p><i class="fas fa-file-alt"></i> Threat Type:
-                                    <button class="btn btn-xs btn-primary btn-flat p-2" fdprocessedid="lgtrb9"><i
-                                            class="fas fa-code"></i> <b>SQLi</b></button>
-                                </p>
-                                <p><i class="fas fa-calendar"></i> 19 December 2024 at 04:25</p>
-
-                            </div>
-                            <p class="w-80px">
-
-                                <a href="log-details.php?id=177" class="btn btn-sm btn-flat btn-block w-80px btn-primary"><i
-                                        class="fas fa-tasks"></i> Details</a>
-
-                                <a href="all-logs.php?delete-id=177"
-                                    class="btn btn-sm btn-flat btn-block w-80px btn-danger mt-4"><i class="fas fa-trash"></i>
-                                    Delete</a>
-
-                            </p>
-                        </div>
-                        <hr>
-
-                        <p class="bg-dark text-white text-center"><i class="fas fa-user pull-left"></i>
-                            2804:29b8:504a:5a37:3907:184c</p>
-
-                        <div class="media d-flex align-items-start">
-                            <div class="media-body w-100 me-2">
-
-                                <p><i class="fas fa-file-alt"></i> Threat Type:
-                                    <button class="btn btn-xs btn-primary btn-flat p-2" fdprocessedid="gph0l"><i
-                                            class="fas fa-code"></i> <b>SQLi</b></button>
-                                </p>
-                                <p><i class="fas fa-calendar"></i> 19 December 2024 at 01:15</p>
-
-                            </div>
-                            <p class="w-80px">
-
-                                <a href="log-details.php?id=176" class="btn btn-sm btn-flat btn-block w-80px btn-primary"><i
-                                        class="fas fa-tasks"></i> Details</a>
-
-                                <a href="all-logs.php?delete-id=176"
-                                    class="btn btn-sm btn-flat btn-block w-80px btn-danger mt-4"><i class="fas fa-trash"></i>
-                                    Delete</a>
-
-                            </p>
-                        </div>
-                        <hr>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card card-primary card-outline">
-                    <div class="card-header with-border align-items-center">
-                        <h3 class="card-title">Recent IP Bans</h3>
-                        <a href="bans-ip.php" class="btn btn-flat btn-primary btn-sm float-sm-right"><i
-                                class="fas fa-list"></i> View All</a>
-                    </div>
-                    <div class="card-body">
-                        <div class="callout callout-info p-4 my-3 bg-white rounded shadow-sm">
-                            <p>There are no recent <b>IP Bans</b></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card card-primary card-outline">
-                    <div class="card-header with-border">
-                        <h3 class="card-title">Statistics</h3>
-                    </div>
-                    <div class="card-body">
-                        <table class="table table-bordered table-hover">
-                            <thead class="thead-light">
-                                <tr class="active">
-                                    <th><i class="fas fa-list"></i> Threat Logs</th>
-                                    <th>Value</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Total</td>
-                                    <td>63</td>
-                                </tr>
-                                <tr>
-                                    <td>Today</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>This month</td>
-                                    <td>63</td>
-                                </tr>
-                                <tr>
-                                    <td>This year</td>
-                                    <td>63</td>
-                                </tr>
-                            </tbody>
-                            <thead class="thead-light">
-                                <tr class="active">
-                                    <th><i class="fas fa-ban"></i> IP Bans</th>
-                                    <th>Value</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Total</td>
-                                    <td>0</td>
-                                </tr>
-                                <tr>
-                                    <td>Today</td>
-                                    <td>0</td>
-                                </tr>
-                                <tr>
-                                    <td>This month</td>
-                                    <td>0</td>
-                                </tr>
-                                <tr>
-                                    <td>This year</td>
-                                    <td>0</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="card card-primary card-outline mt-5">
-            <div class="card-header">
-                <h3 class="card-title">Threats by Country</h3>
+                <h3 class="card-title">Recent Login</h3>
             </div>
             <div class="card-body">
                 <div class="row mt-2">
@@ -532,48 +207,179 @@
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
-                            <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search" fdprocessedid="7kyne5">
+                            <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch"
+                                name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search"
+                                fdprocessedid="7kyne5">
                         </div>
                     </div>
                 </div>
-                <div class="table-responsive mt-2">
-                    <table class="table tableStandard">
+                <div class="data-table table-responsive">
+                    <table class="table dataTable no-footer mt-4 tableStandard">
                         <thead>
                             <tr>
-                                <th>
-                                    Country
-                                </th>
-                                <th>Threads</th>
+                                <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Username</th>
+                                <th class="text-center align-middle text-nowrap px-5">IP Address</th>
+                                <th class="text-center align-middle text-nowrap px-5">Date & Time</th>
+                                <th class="text-center align-middle text-nowrap px-5">Login Status</th>
+                                <th class="text-center align-middle text-nowrap px-5">Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Albania</td>
-                                <td>1</td>
+                                <td class="">1</td>
+                                <td class="">Ander Romaniaka</td>
+                                <td class="">46.36.112.131</td>
+                                <td class="">2024-11-24 10:15</td>
+                                <td class=""><span
+                                        class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal w-95px">Successful</span>
+                                </td>
+                                <td class="d-flex justify-content-center">
+                                    <a href="{{url('live-traffic')}}" target="_blank">
+                                        <button type="submit"
+                                            class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
+                                          View more
+                                        </button>
+                                    </a>
+                                </td>
                             </tr>
                             <tr>
-                                <td>Argentina</td>
-                                <td>1</td>
+                                <td class="">2</td>
+                                <td class="">Orge Mathew</td>
+                                <td class="">185.119.3.140</td>
+                                <td class="">2024-12-06 18:21</td>
+                                <td class=""><span
+                                        class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal w-95px">Successful</span>
+                                </td>
+                                <td class="d-flex justify-content-center">
+                                    <a href="{{url('live-traffic')}}" target="_blank">
+                                        <button type="submit"
+                                            class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
+                                          View more
+                                        </button>
+                                    </a>
+                                </td>
                             </tr>
                             <tr>
-                                <td>Armenia</td>
-                                <td>1</td>
+                                <td class="">3</td>
+                                <td class="">Linea Keblucia</td>
+                                <td class="">41.140.209.153</td>
+                                <td class="">2024-12-11 22:04</td>
+                                <td class=""><span
+                                        class="label-red rounded text-center p-1 text-light fw-nd-flex justify-content-centerormal">Failed</span>
+                                </td>
+                                <td class="d-flex justify-content-center">
+                                    <a href="{{url('live-traffic')}}" target="_blank">
+                                        <button type="submit"
+                                            class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
+                                          View more
+                                        </button>
+                                    </a>
+                                </td>
                             </tr>
                             <tr>
-                                <td>Austria</td>
-                                <td>1</td>
+                                <td class="">4</td>
+                                <td class="">Carmelio Foller</td>
+                                <td class="">185.191.171.19</td>
+                                <td class="">2024-12-19 07:32</td>
+                                <td class=""><span
+                                        class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal w-95px">Successful</span>
+                                </td>
+                                <td class="d-flex justify-content-center">
+                                    <a href="{{url('live-traffic')}}" target="_blank">
+                                        <button type="submit"
+                                            class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
+                                          View more
+                                        </button>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="card card-primary card-outline mt-5">
+            <div class="card-header">
+                <h3 class="card-title">Recent Logout</h3>
+            </div>
+            <div class="card-body">
+                <div class="row mt-2">
+                    <div class="col searchCol ">
+                        <div class="d-flex align-items-center position-relative">
+                            <i>
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                            <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch"
+                                name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search"
+                                fdprocessedid="7kyne5">
+                        </div>
+                    </div>
+                </div>
+                <div class="data-table table-responsive">
+                    <table class="table dataTable no-footer mt-4 tableStandard">
+                        <thead>
+                            <tr>
+                                <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Username</th>
+                                <th class="text-center align-middle text-nowrap px-5">IP Address</th>
+                                <th class="text-center align-middle text-nowrap px-5">Date & Time</th>
+                                <th class="text-center align-middle text-nowrap px-5">Login Status</th>
+                                <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="">1</td>
+                                <td class="">Ander Romaniaka</td>
+                                <td class="">46.36.112.131</td>
+                                <td class="">2024-11-24 10:15</td>
+                                <td class=""><span
+                                        class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal w-95px">Successful</span>
+                                </td>
+                                <td class="d-flex justify-content-center">
+                                    <a href="{{url('live-traffic')}}" target="_blank">
+                                        <button type="submit"
+                                            class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
+                                          View more
+                                        </button>
+                                    </a>
+                                </td>
                             </tr>
                             <tr>
-                                <td>Azerbaijan</td>
-                                <td>1</td>
+                                <td class="">2</td>
+                                <td class="">Orge Mathew</td>
+                                <td class="">185.119.3.140</td>
+                                <td class="">2024-12-06 18:21</td>
+                                <td class=""><span
+                                        class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal w-95px">Successful</span>
+                                </td>
+                                <td class="d-flex justify-content-center">
+                                    <a href="{{url('live-traffic')}}" target="_blank">
+                                        <button type="submit"
+                                            class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
+                                          View more
+                                        </button>
+                                    </a>
+                                </td>
                             </tr>
                             <tr>
-                                <td> Indonesia	</td>
-                                <td>10</td>
-                            </tr>
-                            <tr>
-                                <td> India	</td>
-                                <td>6</td>
+                                <td class="">3</td>
+                                <td class="">Carmelio Foller</td>
+                                <td class="">185.191.171.19</td>
+                                <td class="">2024-12-19 07:32</td>
+                                <td class=""><span
+                                        class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal w-95px">Successful</span>
+                                </td>
+                                <td class="d-flex justify-content-center">
+                                    <a href="{{url('live-traffic')}}" target="_blank">
+                                        <button type="submit"
+                                            class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
+                                          View more
+                                        </button>
+                                    </a>
+                                </td>
                             </tr>
                         </tbody>
                     </table>

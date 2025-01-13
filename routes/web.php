@@ -98,6 +98,31 @@ Route::get('email-test', function () {
     dd('done');
 });
 
+Route::get('/logout', function() {
+    Auth::logout();
+    session()->flush();
+    return redirect()->route('login');
+})->name('logout');
+
+Route::post('/update-activity', function () {
+    if (Auth::check()) {
+        // Check if user has been inactive for 30 minutes
+        $lastActivity = session('last_activity');
+        if ($lastActivity) {
+            $lastActivityTime = Carbon::parse($lastActivity);
+            if (Carbon::now()->diffInMinutes($lastActivityTime) >= 30) {
+                Auth::logout();
+                session()->flush();
+                return response()->json(['status' => 'logout'], 401);
+            }
+        }
+        
+        session(['last_activity' => Carbon::now()]);
+        return response()->json(['status' => 'active']);
+    }
+    return response()->json(['status' => 'unauthorized'], 401);
+})->middleware('web');
+
 //Route::get('test-email', function () {
 //    $delayCode = App\Models\Admin\DelayCode::find(51);
 //
@@ -521,6 +546,7 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
         Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
 
         Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index');
+        Route::get('/un-authorize-employees', [AirlineController::class, 'unAuthorizeEmployees'])->name('un-authorize-employees');
         Route::post('/authorize-access', [AirlineController::class, 'authorizeAccess'])->name('authorize.access');
 
         //Approved Staff
@@ -575,6 +601,8 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
         })->name('admin.airline-settings.index');*/
         Route::get('/airline_setting/{id}', [AirlineSettingController::class, 'edit'])->name('airline-settings.edit');
         Route::post('/airline-settings', [AirlineSettingController::class, 'store'])->name('airline-settings.store');
+        Route::post('/save-airport-fields', [AirlineSettingController::class, 'saveAirportFields'])->name('save-airport-fields');
+        Route::get('/get-airport-settings', [AirlineSettingController::class, 'getAirportSettings'])->name('get-airport-settings');
 
 
         Route::get('/sla_setting', function () {
@@ -981,6 +1009,7 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
             Route::get('airlines', [TelephoneDirectoryController::class, 'indexAirlines'])->name('telephone-directory-airlines');
             Route::post('/airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
             Route::get('/airlines/show', [TelephoneDirectoryController::class, 'index'])->name('telephone-directory.index');
+            Route::get('/airlines/{id}', [TelephoneDirectoryController::class, 'showAirline'])->name('telephone-directory.show');
             Route::get('/airlines/{id}/edit', [TelephoneDirectoryController::class, 'editAirline'])->name('telephone-directory.edit');
             Route::put('/airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline'])->name('telephone-directory.update');
             Route::delete('airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline'])->name('telephone-directory.delete');
