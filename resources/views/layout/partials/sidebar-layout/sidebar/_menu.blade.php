@@ -505,7 +505,7 @@
         @endphp
 
 
-        @php
+        <!-- @php
         $module = \App\Models\Module::where('name','User Admin')->with(['childModules.permission'])->first();
         $user = auth()->user();
         $hasPermission = $user->hasPermissionTo($module->name) ||
@@ -523,7 +523,7 @@
         </div>
         @php
         }
-        @endphp
+        @endphp -->
     </div>
 </div>
 @php

@@ -8,7 +8,7 @@
         <!-- Initial message rendering if available -->
     </div>
 
-    <div class="d-flex align-items-start">
+    <div class="d-flex align-items-center justify-content-between">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
@@ -16,8 +16,36 @@
                 <li><a href="#">Settings</a></li>
             </ul>
         </div>
-    </div>
+        <div class="col-lg-2 col-sm-6">
+            @php
+                $id = request('id');
+                $GLOBALS['airline'] = $airline->where('id', $id)->first();
+                $imagePath = $GLOBALS['airline']
+                    ? asset('storage/airline_img/' . $GLOBALS['airline']->picture)
+                    : null;
+            @endphp
 
+            <div class="my-3 d-flex justify-content-end align-items-center">
+                <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
+                    @if ($imagePath)
+                        <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
+                            onclick="document.getElementById('secondFileInput').click();"
+                            data-bs-toggle="tooltip" data-bs-placement="bottom"
+                            data-bs-custom-class="custom-tooltip" data-bs-title="Click here to upload image"
+                            src="{{ $imagePath }}" alt="Uploaded Image">
+                    @else
+                        <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
+                            onclick="document.getElementById('secondFileInput').click();"
+                            data-bs-toggle="tooltip" data-bs-placement="bottom"
+                            data-bs-custom-class="custom-tooltip" data-bs-title="Click here to upload image"
+                            src="/path/to/default-image.png" alt="Default Image">
+                    @endif
+
+                    <input type="file" name="profile" id="secondFileInput" style="display: none;" />
+                </div>
+            </div>
+        </div>
+    </div>
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
     <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
 
@@ -489,7 +517,7 @@
                         </tbody>
                     </table>
                 </div>
-              
+
 
 
             </div>
@@ -558,8 +586,9 @@
 
                 // Fetch the fields from the database for the selected airport and airline
                 function fetchAirportFields(airportId, airlineId) {
+                    var airlinegetrecordSettingsUrl = "{{ route('admin.get-airport-settings') }}";
                     $.ajax({
-                        url: '/get-airport-settings', // Update this URL as needed for your route
+                        url: airlinegetrecordSettingsUrl, // Update this URL as needed for your route
                         type: 'GET',
                         data: {
                             airport_id: airportId,
@@ -726,10 +755,10 @@
                     var symbolPremiumEconomy = $('input[name="symbol_premium_economy[]"]').map(function() {
                         return $(this).val();
                     }).get();
-
+                    var airlineSettingsUrl = "{{ route('admin.save-airport-fields') }}";
                     // AJAX request
                     $.ajax({
-                        url: '/save-airport-fields',
+                        url: airlineSettingsUrl,
                         type: 'POST',
                         data: {
                             _token: '{{ csrf_token() }}',

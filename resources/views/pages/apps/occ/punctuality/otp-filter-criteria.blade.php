@@ -1,161 +1,160 @@
-<div class="card my-2">
-    <div class="card-body py-3 px-5">
-
-        <div id="filterForm">
+<div id="filterForm">
 
 
-            <div class="card my-2">
-                <div class="card-body py-3 px-5">
-                    <div class="row justify-content-center">
-                        <h4 class="text-muted">Filter Criteria</h4>
-                        <hr class="m-0">
-                        <div class="col-md-3 mt-4 ">
-                            <label class="mb-0 w-60px ms-2">Airline</label>
-                            <select class="multiselect" id="airline_id" name="airline[]" multiple>
-                             
-                                @foreach ($airlines as $airline)
-                                    <option value="{{ $airline->id }}">
-                                        {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
+    <div class="card my-2">
+        <div class="card-body py-3 px-5">
+            <div class="row justify-content-center">
+                <h4 class="text-muted">Filter Criteria</h4>
+                <hr class="m-0">
+                <div class="col mt-4 ">
+                    <label class="mb-0 w-60px ms-2">Airline</label>
+                    <select class="multiselect" id="airline_id" name="airline[]" multiple>
 
-                        <div class="col-md-3 mt-4  ">
-                            <label class="mb-0 w-60px ms-2">Airport</label>
-                            <select class="multiselect" id="airport" name="airport[]" multiple>
-                                @foreach ($airports as $airport)
-                                    <option value="{{ $airport->ID }}">
-                                        {{ $airport->iata_code }} | {{ $airport->icao_code }}
-                                @endforeach
-                            </select>
+                        @foreach ($airlines as $airline)
+                            <option value="{{ $airline->id }}">
+                                {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
 
-
-                        </div>
-
-                        <div class="col-md-3 mt-4  ">
-                            <label class="mb-0 w-60px ms-2">Type</label>
-                            <select class="input rounded h-25px type" name="type" style="width:90%">
-                                <option value="All" selected>All</option>
-                                <option value="Departure">Departure</option>
-                                <option value="Arrival">Arrival</option>
-                            </select>
+                <div class="col mt-4  ">
+                    <label class="mb-0 w-60px ms-2">Airport</label>
+                    <select class="multiselect" id="airport" name="airport[]" multiple>
+                        @foreach ($airports as $airport)
+                            <option value="{{ $airport->ID }}">
+                                {{ $airport->iata_code }} | {{ $airport->icao_code }}
+                        @endforeach
+                    </select>
 
 
-                        </div>
-                        <div class="col-md-3 mt-4 ">
-                            <label class="mb-0 w-60px">Sector</label>
+                </div>
 
-                            <select class="multiselect" name="itinerary[]" multiple="multiple">
-                                @foreach ($flights->unique('itinerary') as $data)
-                                    <option value="{{ $data->itinerary }}">
-                                        {{ $data->itinerary }}
-                                    </option>
-                                @endforeach
-                            </select>
+                <div class="col mt-4  ">
+                    <label class="mb-0 w-60px ms-2">Type</label>
+                    <select class="input rounded h-25px type" name="type">
+                        <option value="All" selected>All</option>
+                        <option value="Departure">Departure</option>
+                        <option value="Arrival">Arrival</option>
+                    </select>
 
-                        </div>
+
+                </div>
+                <div class="col mt-4 ">
+                    <div>
+                        <label class=" fs-7 my-0 ms-lg-9">From</label>
                     </div>
-                    <div class="row ">
-
-                        <div class="col-md-3 mt-4 ">
-                            <div>
-                                <label class=" fs-7 my-0 ms-lg-9">From</label>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
-                                    id="fromToRadio">
-                                <input type="text" class="datepicker input rounded h-25px ms-2" name="date_from"
-                                    id="fromDate" disabled>
-                            </div>
-                        </div>
-                        <div class="col-md-3 mt-4   ">
-                            <label class="my-0 ms-2">To </label>
-                            {{-- <input class="datepicker input  rounded h-25px" id="toDate"> --}}
-                            <input type="text" class="datepicker input rounded h-25px" id="toDate" name="date_to"
-                                disabled>
-                        </div>
-                        <div class="col-md-3 mt-4  ">
-                            <div>
-                                <label class=" fs-7 my-0 ms-2">Year</label>
-                            </div>
-                            <?php
-                                $currentYear = date('Y');
-                        ?>
-                            <div class="d-flex">
-                                <select name="year" id="yearSelect" class="input rounded h-25px">
-                                    <option value="" selected disabled>Select Year</option>
-                                    @for ($year = $currentYear; $year >= 2018; $year--)
-                                        <option value="{{ $year }}">{{ $year }}</option>
-                                    @endfor
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col mx-4 mt-4  ">
-                            <div>
-                                <label class=" fs-7 my-0 ms-2">Month</label>
-                            </div>
-                            <div class="d-flex">
-                                {{-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio"> --}}
-                                <select name="month" id="monthSelect" class="input rounded h-25px ">
-                                    <option value="" selected disabled>Select Month</option>
-                                    <option value="1">Jan</option>
-                                    <option value="2">Feb</option>
-                                    <option value="3">Mar</option>
-                                    <option value="4">Apr</option>
-                                    <option value="5">May</option>
-                                    <option value="6">Jun</option>
-                                    <option value="7">Jul</option>
-                                    <option value="8">Aug</option>
-                                    <option value="9">Sep</option>
-                                    <option value="10">Oct</option>
-                                    <option value="11">Nov</option>
-                                    <option value="12">Dec</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row ">
-
-                        <div class="col-md-3 mx-4 mt-4">
-                            <div>
-                                <label class=" fs-7 my-0 ms-2">Period</label>
-                            </div>
-                            <div class="d-flex">
-
-                                <select id="periodSelect" name="period" class="input rounded h-25px">
-                                    <option value="" selected disabled>Select Period</option>
-                                </select>
-                            </div>
-                        </div>
-
+                    <div class="d-flex align-items-center">
+                        <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
+                            id="fromToRadio">
+                        <input type="text" class="datepicker input rounded h-25px ms-2" name="date_from"
+                            id="fromDate" disabled>
                     </div>
                 </div>
-                <div class="card-footer p-3">
-                    <div class="col-sm-12 mt-1 ">
-                        <div class="d-flex justify-content-end pe-6">
-                            <button type="button"
-                                class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6"
-                                id="resetBtn">
-                                Reset <i class="fa-refresh fa-solid"></i>
-                            </button>
-                            <button type="submit" id="generateBtn"
-                                class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
-                                Generate <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
-                                    viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
-                                    preserveAspectRatio="xMidYMid meet">
+                <div class="col mt-4   ">
+                    <label class="my-0 ms-2">To </label>
+                    {{-- <input class="datepicker input  rounded h-25px" id="toDate"> --}}
+                    <input type="text" class="datepicker input rounded h-25px" id="toDate" name="date_to"
+                        disabled>
+                </div>
 
-                                    <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
-                                        fill="#ffff">
-                                        <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
+            </div>
+            <div class="row ">
+                <div class="col mt-4 ">
+                    <label class="mb-0 w-60px">Sector</label>
+
+                    <select class="multiselect" name="itinerary[]" multiple="multiple">
+                        @foreach ($flights->unique('itinerary') as $data)
+                            <option value="{{ $data->itinerary }}">
+                                {{ $data->itinerary }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                </div>
+
+                <div class="col mt-4  ">
+                    <div>
+                        <label class=" fs-7 my-0 ms-2">Year</label>
+                    </div>
+                    <?php
+                    $currentYear = date('Y');
+                    ?>
+                    <div class="d-flex">
+                        <select name="year" id="yearSelect" class="input rounded h-25px">
+                            <option value="" selected disabled>Select Year</option>
+                            @for ($year = $currentYear; $year >= 2018; $year--)
+                                <option value="{{ $year }}">{{ $year }}</option>
+                            @endfor
+                        </select>
+                    </div>
+                </div>
+                <div class="col mt-4  ">
+                    <div>
+                        <label class=" fs-7 my-0 ms-2">Month</label>
+                    </div>
+                    <div class="d-flex">
+                        {{-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio"> --}}
+                        <select name="month" id="monthSelect" class="input rounded h-25px ">
+                            <option value="" selected disabled>Select Month</option>
+                            <option value="1">Jan</option>
+                            <option value="2">Feb</option>
+                            <option value="3">Mar</option>
+                            <option value="4">Apr</option>
+                            <option value="5">May</option>
+                            <option value="6">Jun</option>
+                            <option value="7">Jul</option>
+                            <option value="8">Aug</option>
+                            <option value="9">Sep</option>
+                            <option value="10">Oct</option>
+                            <option value="11">Nov</option>
+                            <option value="12">Dec</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col mt-4">
+                    <div>
+                        <label class=" fs-7 my-0 ms-lg-9">Period</label>
+                    </div>
+                    <div class="d-flex">
+                        <div class="w-25px">
+
+                        </div>
+
+                        <select id="periodSelect" name="period" class="input rounded h-25px">
+                            <option value="" selected disabled>Select Period</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col">
+
+                </div>
+            </div>
+        </div>
+        <div class="card-footer p-3">
+            <div class="col-sm-12 mt-1 ">
+                <div class="d-flex justify-content-end pe-6">
+                    <button type="button"
+                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6"
+                        id="resetBtn">
+                        Reset <i class="fa-refresh fa-solid"></i>
+                    </button>
+                    <button type="submit" id="generateBtn"
+                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                        Generate <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
+                            viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
+                            preserveAspectRatio="xMidYMid meet">
+
+                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
+                                <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
                                         40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
                                         -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
                                         20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
                                         45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
                                         -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
                                         293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z">
-                                        </path>
-                                        <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
+                                </path>
+                                <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
                                         49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
                                         -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
                                         96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
@@ -163,7 +162,7 @@
                                         24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
                                         -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
                                         115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
-                                        <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
+                                <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
                                         -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
                                         -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
                                         -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
@@ -173,19 +172,20 @@
                                         -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
                                         -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
                                         23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z"></path>
-                                    </g>
-                                </svg> </button>
-                        </div>
-                    </div>
+                            </g>
+                        </svg> </button>
                 </div>
             </div>
         </div>
-
-        <div style="display:none">
+    </div>
+</div>
+<div class="card my-2" style="display:none">
+    <div class="card-body py-3 px-5">
+        <div>
             <div class="row">
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
-                <div class="col-md-3 mt-4">
+                <div class="col mt-4">
                     <label class="mb-0 ps-6">Airline</label>
                     <div class="d-flex">
                         <div class="w-10px"></div>
@@ -193,7 +193,8 @@
                             <select class="multiselect" name="airline[]" multiple>
                                 @foreach ($airlines as $airline)
                                     <option value="{{ $airline->id }}">
-                                        <span class=" mb-0 ml-0 w-35px"> {{ $airline->iata }} | {{ $airline->icao }} |
+                                        <span class=" mb-0 ml-0 w-35px"> {{ $airline->iata }} | {{ $airline->icao }}
+                                            |
                                             {{ $airline->name }} </span>
                                     </option>
                                 @endforeach
@@ -201,7 +202,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-3 mt-4 ">
+                <div class="col mt-4 ">
                     <label class="mb-0 ps-5 w-65px">Airport</label>
                     <select class="multiselect" name="airport[]" multiple>
                         @foreach ($airports as $airport)
@@ -213,7 +214,7 @@
 
 
                 </div>
-                <div class="col-md-3 mt-4 ">
+                <div class="col mt-4 ">
                     <label class="mb-0 ps-6 w-60px">Type</label>
                     <div class="input-group justify-content-center">
                         <select class="input rounded h-25px type" name="type" style="width:90%">
@@ -225,7 +226,7 @@
                 </div>
 
 
-                <div class="col-md-3 mt-4 ">
+                <div class="col mt-4 ">
                     <label class="mb-0 ps-5 w-65px">Sector</label>
                     <select class="multiselect" name="itinerary[]" multiple>
                         @foreach ($flights->unique('itinerary') as $data)
@@ -237,7 +238,7 @@
 
 
                 </div>
-                <div class="col-md-3 mt-4 ">
+                <div class="col mt-4 ">
                     <label class="mb-0 w-100px">Flight Number</label>
                     <div class="input-group justify-content-center">
                         <select class="multiselect" name="flights[]" multiple="multiple">
@@ -252,7 +253,7 @@
 
             </div>
             <div class="row">
-                <div class="col-md-3 mt-4">
+                <div class="col mt-4">
                     <div>
                         <label class="mb-0 ps-8">From</label>
                     </div>
@@ -263,12 +264,12 @@
                             autocomplete="off">
                     </div>
                 </div>
-                <div class="col-md-3 mt-4">
+                <div class="col mt-4">
                     <label class="mb-0 ps-2 w-65px">To </label>
                     <input placeholder="" class="input rounded h-25px datepicker" name="date_to" autocomplete="off"
                         id="dateTo">
                 </div>
-                <div class="col-md-3 mt-4 from_to_show_default" style="display:none">
+                <div class="col mt-4 from_to_show_default" style="display:none">
                     <div>
                         <label class="mb-0 ps-8">Month</label>
                     </div>
@@ -294,7 +295,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-3 mt-4 from_to_show_default" style="display:none">
+                <div class="col mt-4 from_to_show_default" style="display:none">
                     <div>
                         <label class="mb-0 ps-4 w-65px">Year</label>
                     </div>
@@ -308,7 +309,7 @@
                 </div>
 
 
-                <div class="col-md-3 mt-4 from_to_show_none d-none" style="display:none">
+                <div class="col mt-4 from_to_show_none d-none" style="display:none">
                     <div>
                         <label class="mb-0 ps-8">Month</label>
                     </div>
@@ -334,7 +335,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-3 mt-4 from_to_show_none d-none" style="display:none">
+                <div class="col mt-4 from_to_show_none d-none" style="display:none">
                     <div>
                         <label class="mb-0 ps-4 w-65px">Year</label>
                     </div>
@@ -349,7 +350,7 @@
 
             </div>
             <div class="row p-5">
-                <div class="col-md-3 mt-4 " style="display:none">
+                <div class="col mt-4 " style="display:none">
                     <label class="mb-0 w-80px">Period</label>
 
                     <select class="input rounded h-25px" id="tabSelector" style="width: 90%">
@@ -362,7 +363,7 @@
                     </select>
 
                 </div>
-                <div class="col-md-3 mt-4 ">
+                <div class="col mt-4 ">
                     <label class="mb-0 w-100px">Flight Number</label>
                     <div class="input-group justify-content-center">
                         <select class="multiselect" name="flights[]" multiple="multiple">
@@ -395,7 +396,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
 
     <script>
-        $('#exportButton').on('click', function () {
+        $('#exportButton').on('click', function() {
             const airline = $('#airline_id').val();
             const airport = $('#airport').val();
             const fromDate = $('#fromDate').val();
@@ -409,7 +410,7 @@
                 `/export-billing-report?airlines_ids=${airline}&airport_iata_code[]=${airport}&fromDate=${fromDate}&toDate=${toDate}&year=${year}&month=${month}&period=${period}`;
         });
 
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             const monthSelect = document.getElementById('monthSelect');
             const yearSelect = document.getElementById('yearSelect');
             const periodSelect = document.getElementById('periodSelect');
@@ -418,13 +419,13 @@
             let selectedYear = new Date().getFullYear();
 
             // Update selectedYear if the user selects a year
-            yearSelect.addEventListener('change', function () {
+            yearSelect.addEventListener('change', function() {
                 selectedYear = parseInt(this.value) ||
                     selectedYear; // Use the selected year or default to the current year
             });
 
             // Update period options based on the selected month and year
-            monthSelect.addEventListener('change', function () {
+            monthSelect.addEventListener('change', function() {
                 const month = parseInt(this.value); // Get the selected month as a number
 
                 // Clear existing options
@@ -464,7 +465,7 @@
         });
 
 
-      
+
         // $(document).ready(function () {
         //     let dataTable;
 
@@ -473,8 +474,8 @@
 
         //         const airline = $('#airline_id').val();
         //         const airport = $('#airport').val();
-        //         const formdata = $('#fromDate').val(); 
-        //         const todate = $('#toDate').val();  
+        //         const formdata = $('#fromDate').val();
+        //         const todate = $('#toDate').val();
         //         const year =$('#yearSelect').val();
         //         const month = $('#monthSelect').val();
         //         const period = $('#periodSelect').val();
@@ -503,7 +504,7 @@
         //             exportOptions: {
         //                 columns: ':visible' // Export only visible columns
         //             }
-        //         },  
+        //         },
         //               {
         //             extend: 'csvHtml5',
         //             text: 'CSV',
@@ -527,7 +528,7 @@
         //             paddingRight: function () { return 4; }
         //         };
         //     }
-        //             } 
+        //             }
         //         ],
         //     processing: true,
         //     serverSide: false,
@@ -536,7 +537,7 @@
         //         url: '/Billing-Report-data', // API endpoint
         //         type: 'GET',
         //         data: function (d) {
-        //             d.airlines_ids = airline; 
+        //             d.airlines_ids = airline;
         //             d.airport_iata_code = airport;
         //             d.fromDate = formdata;
         //             d.toDate = todate;
@@ -565,7 +566,7 @@
         //         },
 
         //     columns: [
-        //         { data: 'flight_datetime', name: 'flight_datetime', 
+        //         { data: 'flight_datetime', name: 'flight_datetime',
 
         //     },       // Date
         //         { data: 'departure_airport_code', name: 'departure_airport_code' }, // Station
@@ -589,13 +590,13 @@
         //             }
         //                  return data; // Fallback for other types or if data is missing
         //         }
-        //         },//I/B FLT NO  
+        //         },//I/B FLT NO
         //         { data: 'arrival_airport_code', name: 'arrival_airport_code' }, // TO
         //         { data: 'statime', name: 'statime' ,
         //         render: function(data, type, row) {
         //             return new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-        //         } 
-        //         },  
+        //         }
+        //         },
 
         //     { data: 'atatime', name: 'atatime',
         //         render: function(data, type, row) {
@@ -629,21 +630,21 @@
 
         //         return ''; // Show nothing if conditions are not met
         //     }
-        // }, 
+        // },
 
         //         { data: 'arrival_airport_code', name: 'arrival_airport_code' }, // FROM
         //         // STA
-        //         { data: 'std', name: 'std',           
+        //         { data: 'std', name: 'std',
         //          render: function(data, type, row) {
         //             return new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-        //         } 
-        //     }, 
+        //         }
+        //     },
         //                       // ATA
         //         { data: 'atd', name: 'atd',
         //         render: function(data, type, row) {
         //             return data ? new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
         //         }
-        //          },    
+        //          },
         //                             // ATD
         //         { data: 'delay_type',
         //         render: function(data, type, row) {
@@ -759,8 +760,8 @@
         //     render: function(data, type, row) {
         //         return data !== null ? data : ''; // Show 'N/A' if the data is null
         //     }
-        // },        
-        //         { data: 'pax_inf_fo', name: 'pax_inf_fo'}, 
+        // },
+        //         { data: 'pax_inf_fo', name: 'pax_inf_fo'},
         //         {
         //     data: 'pax_tra',
         //     name: 'pax_tra',
@@ -853,7 +854,7 @@
 
 
 
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             const yearSelect = document.getElementById("yearSelect");
             const monthSelect = document.getElementById("monthSelect");
             const periodSelect = document.getElementById("periodSelect");
@@ -862,7 +863,7 @@
             const toDate = document.getElementById("toDate");
 
             // Disable/Enable logic for Year, Month, and Period
-            yearSelect.addEventListener("change", function () {
+            yearSelect.addEventListener("change", function() {
                 if (yearSelect.value) {
                     // Uncheck the radio button if a year is selected
                     fromToRadio.checked = false;
@@ -882,7 +883,7 @@
             });
 
             // Disable/Enable logic for From/To Date
-            fromToRadio.addEventListener("change", function () {
+            fromToRadio.addEventListener("change", function() {
                 if (fromToRadio.checked) {
                     // Reset Year dropdown and unselect value
                     yearSelect.value = "";
@@ -903,7 +904,7 @@
         });
     </script>
 
-    <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
+    <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -954,7 +955,7 @@
             // Initialize the state on page load
             toggleInputs();
         });
-        $(document).ready(function () {
+        $(document).ready(function() {
             // Initialize multiselect
             $('.multiselect').multiselect({
                 search: true,
@@ -965,7 +966,7 @@
             });
 
             // Handle Reset button click
-            $('#resetBtn').on('click', function () {
+            $('#resetBtn').on('click', function() {
                 $('select.multiselect').val(null).multiselect('refresh');
                 $('input.datepicker').val('');
                 $('select[name="type"]').val('All');
@@ -973,7 +974,7 @@
             });
         });
         // On click of the Generate button
-        $(document).ready(function () {
+        $(document).ready(function() {
             var staffList = $('#filteredResult').DataTable({
                 processing: true,
                 serverSide: false,
@@ -981,10 +982,10 @@
                 ajax: {
                     url: "{{ url('get-opt-punctuality-data') }}",
                     type: "GET",
-                    data: function (d) {
+                    data: function(d) {
                         d.airline_id = $('select[name="airline[]"]').val();
                         d.airport_id = $('select[name="airport[]"]').val();
-                        d.type = $('select[name="type"]').val();  // type is single select
+                        d.type = $('select[name="type"]').val(); // type is single select
                         d.sector = $('select[name="itinerary[]"]').val();
                         d.flight_number = $('select[name="flights[]"]').val();
                         d.from_date = $('input[name="date_from"]').val();
@@ -994,21 +995,26 @@
                         d.period = $('select[name="period"]').val();
                     }
                 },
-                columns: [
-                    {
+                columns: [{
                         data: 'color_class',
-                        render: function (data) {
+                        render: function(data) {
                             return `<div class="colorBox w-60px h-20px ${data}"></div>`;
                         },
                         orderable: false,
                         searchable: false,
                     },
-                    { data: 'time_category', className: 'align-middle' },
-                    { data: 'count', className: 'align-middle' },
+                    {
+                        data: 'time_category',
+                        className: 'align-middle'
+                    },
+                    {
+                        data: 'count',
+                        className: 'align-middle'
+                    },
                     {
                         data: 'percentage',
                         className: 'align-middle',
-                        render: function (data) {
+                        render: function(data) {
                             return data + '%';
                         },
                     },
@@ -1016,22 +1022,23 @@
             });
 
 
-            $('#search-input').on('keyup', function () {
+            $('#search-input').on('keyup', function() {
                 staffList.search($(this).val()).draw();
             });
             // $('.multiselect, .datepicker, input[name="fillter"], .fillter, year,.type').on('change', function () {
             // fetchDataAndInitChart();
             //     staffList.ajax.reload();
             // });
-            $('#generateBtn').on('click', function () {
+            $('#generateBtn').on('click', function() {
                 staffList.ajax.reload();
                 fetchDataAndInitChart();
                 fetchDataAndInitPieChart();
             });
 
-            $('#resetBtn').on('click', function () {
+            $('#resetBtn').on('click', function() {
                 // Reset all filters
-                $('select[name="airline[]"], select[name="airport[]"], select[name="itinerary[]"], select[name="flights[]"], select[name="year[]"], select[name="month[]"], select[name="period"]').val([]).trigger('change');
+                $('select[name="airline[]"], select[name="airport[]"], select[name="itinerary[]"], select[name="flights[]"], select[name="year[]"], select[name="month[]"], select[name="period"]')
+                    .val([]).trigger('change');
                 $('input[name="date_from"], input[name="date_to"]').val('');
                 staffList.ajax.reload();
             });
@@ -1049,7 +1056,7 @@
 
 
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             fetchDataAndInitPieChart();
             var staffList = $('#delayCodeTable').DataTable({
                 processing: true,
@@ -1058,11 +1065,11 @@
                 ajax: {
                     url: "{{ url('get-opt-delaycode-data') }}",
                     type: "GET",
-                    data: function (d) {
+                    data: function(d) {
                         // Dynamically pass the form field values to the request
                         d.airline_id = $('select[name="airline[]"]').val();
                         d.airport_id = $('select[name="airport[]"]').val();
-                        d.type = $('select[name="type"]').val();  // type is single select
+                        d.type = $('select[name="type"]').val(); // type is single select
                         d.sector = $('select[name="itinerary[]"]').val();
                         d.flight_number = $('select[name="flights[]"]').val();
                         d.from_date = $('input[name="date_from"]').val();
@@ -1074,35 +1081,53 @@
                 },
                 columns: [
                     // { data: 'flight_id', name: 'flight_id' },
-                    { data: 'flight_delays', name: 'flight_delays' },
-                    { data: 'delayTime', name: 'delayTime' },
-                    { data: 'flight_no', name: 'flight_no' },   // Delay count
-                    { data: 'delayTime_count', name: 'delayTime_count' },  // Delay time count
-                    { data: 'percentage', name: 'percentage' },  // Percentage
+                    {
+                        data: 'flight_delays',
+                        name: 'flight_delays'
+                    },
+                    {
+                        data: 'delayTime',
+                        name: 'delayTime'
+                    },
+                    {
+                        data: 'flight_no',
+                        name: 'flight_no'
+                    }, // Delay count
+                    {
+                        data: 'delayTime_count',
+                        name: 'delayTime_count'
+                    }, // Delay time count
+                    {
+                        data: 'percentage',
+                        name: 'percentage'
+                    }, // Percentage
                 ],
-                order: [[0, 'asc']] // Optional: Ordering the data by flight_id initially (optional)
+                order: [
+                    [0, 'asc']
+                ] // Optional: Ordering the data by flight_id initially (optional)
             });
 
-            $('#search-input').on('keyup', function () {
+            $('#search-input').on('keyup', function() {
                 staffList.search($(this).val()).draw();
             });
             // $('.multiselect, .datepicker, input[name="fillter"], .fillter, year,.type').on('change', function () {
             //     //  fetchDataAndInitChart();
             //     staffList.ajax.reload();
             // });
-            $('#generateBtn').on('click', function () {
+            $('#generateBtn').on('click', function() {
                 fetchDataAndInitPieChart(); // Reload chart data
                 staffList.ajax.reload();
             });
-            $('#resetBtn').on('click', function () {
+            $('#resetBtn').on('click', function() {
                 // Reset all filters
-                $('select[name="airline[]"], select[name="airport[]"], select[name="itinerary[]"], select[name="flights[]"], select[name="year[]"], select[name="month[]"], select[name="period"]').val([]).trigger('change');
+                $('select[name="airline[]"], select[name="airport[]"], select[name="itinerary[]"], select[name="flights[]"], select[name="year[]"], select[name="month[]"], select[name="period"]')
+                    .val([]).trigger('change');
                 $('input[name="date_from"], input[name="date_to"]').val('');
                 staffList.ajax.reload();
             });
         });
 
-        var KTChartsWidget27_5 = function () {
+        var KTChartsWidget27_5 = function() {
             var chart = {
                 self: null,
                 rendered: false
@@ -1114,7 +1139,7 @@
             const maxValue = 18;
 
             // Private method to initialize chart with dynamic data
-            var initChart = function (data) {
+            var initChart = function(data) {
                 const element = document.getElementById("kt_charts_widget_27_5");
 
                 if (!element) return;
@@ -1123,13 +1148,15 @@
                 const chartOptions = {
                     series: [{
                         name: ' ',
-                        data: data || [55, 65, 85, 14, 33]  // Default data if none is passed
+                        data: data || [55, 65, 85, 14, 33] // Default data if none is passed
                     }],
                     chart: {
                         fontFamily: 'inherit',
                         type: 'bar',
                         height: 250,
-                        toolbar: { show: false }
+                        toolbar: {
+                            show: false
+                        }
                     },
                     plotOptions: {
                         bar: {
@@ -1137,15 +1164,19 @@
                             horizontal: true,
                             distributed: true,
                             barHeight: 30,
-                            dataLabels: { position: 'bottom' }
+                            dataLabels: {
+                                position: 'bottom'
+                            }
                         }
                     },
                     dataLabels: {
                         enabled: true,
                         textAnchor: 'start',
                         offsetX: 0,
-                        formatter: function (val) {
-                            var formattedVal = wNumb({ thousand: ',' }).to(val * 1000);
+                        formatter: function(val) {
+                            var formattedVal = wNumb({
+                                thousand: ','
+                            }).to(val * 1000);
                             return formattedVal;
                         },
                         style: {
@@ -1154,10 +1185,14 @@
                             align: 'left',
                         }
                     },
-                    legend: { show: false },
+                    legend: {
+                        show: false
+                    },
                     colors: ['#50CD89', '#50cd898f', '#f1416c3d', '#f1416c94', '#f1416c'],
                     xaxis: {
-                        categories: ["On-Time", "Within 15 mins", 'Within 30 mins', 'Within 60 mins', 'Above 60 mins'],
+                        categories: ["On-Time", "Within 15 mins", 'Within 30 mins', 'Within 60 mins',
+                            'Above 60 mins'
+                        ],
                         labels: {
                             style: {
                                 colors: labelColor,
@@ -1166,11 +1201,13 @@
                                 align: 'left'
                             }
                         },
-                        axisBorder: { show: false }
+                        axisBorder: {
+                            show: false
+                        }
                     },
                     yaxis: {
                         labels: {
-                            formatter: function (val) {
+                            formatter: function(val) {
                                 if (Number.isInteger(val)) {
                                     const percentage = parseInt(val * 100 / maxValue).toString();
                                     return val + ' - ' + percentage + '%';
@@ -1188,19 +1225,33 @@
                     },
                     grid: {
                         borderColor: borderColor,
-                        xaxis: { lines: { show: true } },
-                        yaxis: { lines: { show: true } },
+                        xaxis: {
+                            lines: {
+                                show: true
+                            }
+                        },
+                        yaxis: {
+                            lines: {
+                                show: true
+                            }
+                        },
                         strokeDashArray: 4
                     },
                     tooltip: {
-                        style: { fontSize: '12px' },
-                        y: { formatter: function (val) { return val; } }
+                        style: {
+                            fontSize: '12px'
+                        },
+                        y: {
+                            formatter: function(val) {
+                                return val;
+                            }
+                        }
                     }
                 };
 
                 chart.self = new ApexCharts(element, chartOptions);
 
-                setTimeout(function () {
+                setTimeout(function() {
                     chart.self.render();
                     chart.rendered = true;
                 }, 200);
@@ -1208,16 +1259,16 @@
 
             // Public method to initialize with custom data
             return {
-                init: function (data) {
+                init: function(data) {
                     initChart(data);
 
                     // Update chart on theme mode change
-                    KTThemeMode.on("kt.thememode.change", function () {
+                    KTThemeMode.on("kt.thememode.change", function() {
                         if (chart.rendered) {
                             chart.self.destroy();
                         }
 
-                        initChart(data);  // Re-initialize chart with custom data on theme change
+                        initChart(data); // Re-initialize chart with custom data on theme change
                     });
                 }
             }
@@ -1227,7 +1278,7 @@
         if (typeof module !== 'undefined') {
             module.exports = KTChartsWidget27_5;
         }
-        var chartInstance = null;  // Global chart instance
+        var chartInstance = null; // Global chart instance
 
         function fetchDataAndInitChart() {
             var requestData = {
@@ -1246,10 +1297,10 @@
             console.log('requestData', requestData); // Debug requestData
 
             $.ajax({
-                url: "{{ url('get-opt-punctuality-data') }}",  // Adjust the API URL if needed
+                url: "{{ url('get-opt-punctuality-data') }}", // Adjust the API URL if needed
                 type: "GET",
                 data: requestData,
-                success: function (response) {
+                success: function(response) {
                     console.log('Response:', response); // Debug response
 
                     if (response && response.data) {
@@ -1263,7 +1314,7 @@
 
                         // Destroy the old chart if it exists
                         if (chartInstance) {
-                            chartInstance.destroy();  // This will remove the previous chart
+                            chartInstance.destroy(); // This will remove the previous chart
                         }
 
                         // Define chart options with consistent design
@@ -1295,7 +1346,7 @@
                                 enabled: true,
                                 textAnchor: 'start',
                                 offsetX: 0,
-                                formatter: function (val, opts) {
+                                formatter: function(val, opts) {
                                     var val = val * 1000;
                                     var Format = wNumb({
                                         thousand: ','
@@ -1329,9 +1380,10 @@
                             },
                             yaxis: {
                                 labels: {
-                                    formatter: function (val, opt) {
+                                    formatter: function(val, opt) {
                                         if (Number.isInteger(val)) {
-                                            var percentage = parseInt(val * 100 / 18).toString();  // Adjust max value as needed
+                                            var percentage = parseInt(val * 100 / 18)
+                                                .toString(); // Adjust max value as needed
                                             return val + ' - ' + percentage + '%';
                                         } else {
                                             return val;
@@ -1347,7 +1399,7 @@
                                 }
                             },
                             grid: {
-                                borderColor: '#e1e4e9',  // Grid color
+                                borderColor: '#e1e4e9', // Grid color
                                 xaxis: {
                                     lines: {
                                         show: true
@@ -1365,7 +1417,7 @@
                                     fontSize: '12px'
                                 },
                                 y: {
-                                    formatter: function (val) {
+                                    formatter: function(val) {
                                         return val;
                                     }
                                 }
@@ -1373,7 +1425,8 @@
                         };
 
                         // Initialize the new chart with the same design options
-                        chartInstance = new ApexCharts(document.getElementById("kt_charts_widget_27_5"), chartOptions);
+                        chartInstance = new ApexCharts(document.getElementById("kt_charts_widget_27_5"),
+                            chartOptions);
 
                         // Render the new chart
                         chartInstance.render();
@@ -1381,20 +1434,20 @@
                         console.error('Invalid response data:', response);
                     }
                 },
-                error: function (error) {
+                error: function(error) {
                     console.error('Error fetching data:', error);
                 }
             });
         }
 
         // On document ready, you can call this function to fetch data and initialize the chart
-        KTUtil.onDOMContentLoaded(function () {
-            fetchDataAndInitChart();  // Initialize chart with fetched data
+        KTUtil.onDOMContentLoaded(function() {
+            fetchDataAndInitChart(); // Initialize chart with fetched data
         });
 
 
 
-        var pieChartInstance = null;  // Global chart instance
+        var pieChartInstance = null; // Global chart instance
 
         function fetchDataAndInitPieChart() {
             var requestData = {
@@ -1413,15 +1466,15 @@
             console.log('requestData', requestData); // Debug requestData
 
             $.ajax({
-                url: "{{ url('get-opt-delaycode-data') }}",  // Adjust the API URL if needed
+                url: "{{ url('get-opt-delaycode-data') }}", // Adjust the API URL if needed
                 type: "GET",
                 data: requestData,
-                success: function (response) {
+                success: function(response) {
                     console.log('Response:', response); // Debug response
                     if (response && response.data) {
                         // Destroy the old chart if it exists
                         if (pieChartInstance) {
-                            pieChartInstance.destroy();  // This will remove the previous chart
+                            pieChartInstance.destroy(); // This will remove the previous chart
                         }
                         console.log('response upd', response);
                         // Define pie chart options with dynamic data
@@ -1432,9 +1485,13 @@
                                 // labels: dynamicLabels,  // Dynamically set the labels
                                 datasets: [{
                                     label: 'Reasons Of Delay',
-                                    data: [response.racountpercentage ,response.gacountpercentage, response.othercountpercentage], 
+                                    data: [response.racountpercentage, response.gacountpercentage,
+                                        response.othercountpercentage
+                                    ],
                                     // data: dynamicData,  // Dynamically set the data
-                                    backgroundColor: ['#f44336', '#4CAF50', '#E4E6EF'], // Use predefined colors, or make it dynamic
+                                    backgroundColor: ['#f44336', '#4CAF50',
+                                        '#E4E6EF'
+                                    ], // Use predefined colors, or make it dynamic
                                     borderColor: ['#f44336', '#4CAF50', '#E4E6EF'],
                                     borderWidth: 1
                                 }]
@@ -1447,8 +1504,9 @@
                                     },
                                     tooltip: {
                                         callbacks: {
-                                            label: function (tooltipItem) {
-                                                return tooltipItem.label + ': ' + tooltipItem.raw + '%'; // Add percentage to tooltip
+                                            label: function(tooltipItem) {
+                                                return tooltipItem.label + ': ' + tooltipItem.raw +
+                                                    '%'; // Add percentage to tooltip
                                             }
                                         }
                                     }
@@ -1465,7 +1523,7 @@
                         console.error('Invalid response data:', response);
                     }
                 },
-                error: function (error) {
+                error: function(error) {
                     console.error('Error fetching data:', error);
                 }
             });
@@ -1503,7 +1561,5 @@
         //         }
         //     }
         // });
-
     </script>
-
 @endpush

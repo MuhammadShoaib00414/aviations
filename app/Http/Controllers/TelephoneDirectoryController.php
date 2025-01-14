@@ -34,6 +34,12 @@ class TelephoneDirectoryController extends Controller
             return response()->json(['error' => 'Airline Number not found'], 404);
         }
     }
+    public function showAirline($id)
+{
+    $TelephoneDirectory = TelephoneDirectory::findOrFail($id); // Adjust the model name if different
+    return response()->json($TelephoneDirectory);
+}
+
     public function store(Request $request)
     {
         try {
@@ -110,7 +116,7 @@ class TelephoneDirectoryController extends Controller
         }
     }
     public function destroyAirline($id)
-    {   
+    {
         $TelephoneDirectory = TelephoneDirectory::where('id', $id)->first();
 
         if (!$TelephoneDirectory) {
@@ -140,6 +146,7 @@ class TelephoneDirectoryController extends Controller
     }
 
     public function updateAirline(Request $request, $id)
+
     {
         try {
             $request->validate([
@@ -173,7 +180,7 @@ class TelephoneDirectoryController extends Controller
                 'flasher' => Flasher::render(),
                 'errors' => $e->getMessage(),
             ], 500);
-        }
-    }
+        }}
+    
 
 }

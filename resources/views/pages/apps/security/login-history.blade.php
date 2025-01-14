@@ -117,7 +117,7 @@
                             class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal">Successful</span>
                     </td>
                     <td class="d-flex justify-content-center">
-                        <a href="{{url('ip-lookup')}}" target="_blank">
+                        <a href="{{url('live-traffic')}}" target="_blank">
                             <button type="submit"
                                 class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center w-95px me-0">
                                 IP Lookup
@@ -135,7 +135,7 @@
                             class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal">Successful</span>
                     </td>
                     <td class="d-flex justify-content-center">
-                        <a href="{{url('ip-lookup')}}" target="_blank">
+                        <a href="{{url('live-traffic')}}" target="_blank">
                             <button type="submit"
                                 class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center w-95px me-0">
                                 IP Lookup
@@ -153,7 +153,7 @@
                             class="label-red rounded text-center p-1 text-light fw-nd-flex justify-content-centerormal">Failed</span>
                     </td>
                     <td class="d-flex justify-content-center">
-                        <a href="{{url('ip-lookup')}}" target="_blank">
+                        <a href="{{url('live-traffic')}}" target="_blank">
                             <button type="submit"
                                 class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center w-95px me-0">
                                 IP Lookup
@@ -171,7 +171,7 @@
                             class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal">Successful</span>
                     </td>
                     <td class="d-flex justify-content-center">
-                        <a href="{{url('ip-lookup')}}" target="_blank">
+                        <a href="{{url('live-traffic')}}" target="_blank">
                             <button type="submit"
                                 class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center w-95px me-0">
                                 IP Lookup
