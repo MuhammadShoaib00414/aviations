@@ -51,7 +51,7 @@
                 <div class="input-group justify-content-center">
                     <select class="input rounded h-25px" name="type">
                         <option value="All" selected>All</option>
-                        <option value="Departure">Departure</option>
+                        <option value="Departure" selected>Departure</option>
                         <option value="Arrival">Arrival</option>
                     </select>
                 </div>
@@ -85,18 +85,19 @@
                     <input id="monthYearRadio" class="form-check-input me-2 w-17px h-15px mt-1-3" type="radio"
                         name="filterType" checked>
                     <select id="monthSelect" name="month[]" class="multiselect input rounded h-25px" multiple>
-                        <option value="1">Jan</option>
-                        <option value="2">Feb</option>
-                        <option value="3">Mar</option>
-                        <option value="4">Apr</option>
-                        <option value="5">May</option>
-                        <option value="6">Jun</option>
-                        <option value="7">Jul</option>
-                        <option value="8">Aug</option>
-                        <option value="9">Sep</option>
-                        <option value="10">Oct</option>
-                        <option value="11">Nov</option>
-                        <option value="12">Dec</option>
+                        <option selected value="1">January</option>
+                        <option selected value="2">February</option>
+                        <option selected value="3">March</option>
+                        <option selected value="4">April</option>
+                        <option selected value="5">May</option>
+                        <option selected value="6">June</option>
+                        <option selected value="7">July</option>
+                        <option selected value="8">August</option>
+                        <option selected value="9">September</option>
+                        <option selected value="10">October</option>
+                        <option selected value="11">November</option>
+                        <option selected value="12">December</option>
+
                         <!-- Other months -->
                     </select>
 
@@ -109,8 +110,8 @@
                 </div>
                 <div class="d-flex">
                     <select id="yearSelect" name="year[]" class="multiselect input rounded h-25px" multiple>
-                        @for ($year = 2018; $year <= 2026; $year++)
-                            <option value="{{ $year }}">{{ $year }}</option>
+                        @for ($year = 2018; $year <= date('Y'); $year++)
+                            <option value="{{ $year }}" {{ $year == date('Y') ? 'selected' : '' }}>{{ $year }}</option>
                         @endfor
                     </select>
                 </div>
@@ -125,18 +126,18 @@
                     <input id="monthYearRadio" class="form-check-input me-2 w-17px h-15px mt-1-3" type="radio"
                         name="filterType" checked>
                     <select id="monthSelect" name="month[]" class="multiselect input rounded h-25px" multiple>
-                        <option value="1">Jan</option>
-                        <option value="2">Feb</option>
-                        <option value="3">Mar</option>
-                        <option value="4">Apr</option>
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
                         <option value="5">May</option>
-                        <option value="6">Jun</option>
-                        <option value="7">Jul</option>
-                        <option value="8">Aug</option>
-                        <option value="9">Sep</option>
-                        <option value="10">Oct</option>
-                        <option value="11">Nov</option>
-                        <option value="12">Dec</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
                         <!-- Other months -->
                     </select>
 
@@ -150,7 +151,7 @@
                 <div class="d-flex">
                     <select id="yearSelect" name="year[]" class="multiselect input rounded h-25px" multiple>
                         @for ($year = 2018; $year <= date('Y'); $year++)
-                            <option value="{{ $year }}">{{ $year }}</option>
+                            <option value="{{ $year }}" {{ $year == date('Y') ? 'selected' : '' }}>{{ $year }}</option>
                         @endfor
                     </select>
                 </div>
@@ -162,9 +163,9 @@
                 <div class="d-flex">
                     <div class="input-group justify-content-center">
                         <select class="input rounded h-25px" id="tabSelector">
-                            <option value="yearly" selected>Yearly</option>
+                            <option value="yearly">Yearly</option>
                             <option value="quarterly">Quarterly</option>
-                            <option value="monthly">Monthly</option>
+                            <option selected value="monthly">Monthly</option>
                             <option value="weekly">Weekly</option>
                             <option value="weekdays">Weekdays</option>
                             <option value="daily">Daily</option>
@@ -604,8 +605,8 @@
 
 
             function loadTableData(filters = {}) {
-                const tableID = '#kt_airline_reports_yearly';
-                const sectionID = '#yearly';
+                const tableID = '#kt_airline_reports_monthly';
+                const sectionID = '#monthly';
                 // Determine if grouping by airport is enabled
                 const groupByAirport = filters.group_by_airport || false;
                 if ($.fn.DataTable.isDataTable(tableID)) {
@@ -651,7 +652,7 @@
                     headerRow.append(`<th class="text-center px-3">${col.title}</th>`);
                 });
                 thead.html(headerRow);
-                if (!$.fn.DataTable.isDataTable('#kt_airline_reports_yearly')) {
+                if (!$.fn.DataTable.isDataTable('#kt_airline_reports_monthly')) {
                     $(tableID).DataTable({
                         processing: true,
                         searching: true,
@@ -695,19 +696,24 @@
                     });
                 }
                 $('#report_tab').on('click', function () {
+
                     // $('#approvedstaff_table').hide(); // Hide the first table
                     // $('#approvedstaff_tables_edit').show(); // Show the edit table
 
                     // Ensure proper column alignment for the edit table
-                    var table = $('#kt_airline_reports_yearly').DataTable();
+                    var table = $('#kt_airline_reports_monthly').DataTable();
                     table.columns.adjust().fixedColumns().relayout();
                 });
             }
             $(document).on('click', '#report_tab', function () {
-                loadTableData();
+                // loadTableData();
+                $('#generateButton').trigger('click');
+
             });
 
+
             $('#generateButton').on('click', function () {
+
                 let data;
                 var group_by_airport = $('#flexCheckChecked').is(':checked');
                 var selectedAirlines = $('select[name="airline[]"]').val();
@@ -872,11 +878,13 @@
                     }
                 }
 
+
                 if (period === 'monthly') {
                     var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct',
                         'Nov', 'Dec'
                     ];
-
+                    console.log('selectedYears', selectedYears);
+                    console.log('selectedMonths', selectedMonths);
                     if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears
                         .length > 0) {
                         selectedYears.forEach(function (year) {
@@ -960,7 +968,7 @@
                 }
 
                 if (period === 'quarterly') {
-                    console.log('selectedYears abcd', selectedYears);
+                    console.log('Selected Years:', selectedYears);
                     if (selectedYears && selectedYears.length > 0) {
                         selectedYears.forEach(function (year) {
                             for (var quarter = 1; quarter <= 4; quarter++) {
@@ -972,10 +980,10 @@
                             }
                         });
                     } else {
-                        // alert('Please select at least one year.');
-                        // return;
+                        // Handle case where no years are selected
                     }
                 }
+
                 if (period === 'weekly' && !dateFrom && !dateTo) {
                     if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
                         const selectedYear = selectedYears;
@@ -1216,33 +1224,82 @@
                 //         });
                 //     }
                 // }
-                if (period === 'daily' && dateFrom && dateTo) {
-                    const fromDate = new Date(dateFrom);
-                    const toDate = new Date(dateTo);
+                // if (period === 'daily' && dateFrom && dateTo) {
+                //     const fromDate = new Date(dateFrom);
+                //     const toDate = new Date(dateTo);
 
-                    let currentDate = new Date(fromDate); // Start from the correct date
-                    let columnTitles = []; // Initialize columns
+                //     let currentDate = new Date(fromDate); // Start from the correct date
+                //     let columnTitles = []; // Initialize columns
 
-                    console.log('Step 1: Looping through all dates from dateFrom to dateTo');
-                    while (currentDate <= toDate) {
-                        let formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                        console.log(`Step 2: Adding column for date ${formattedDate}`);
+                //     console.log('Step 1: Looping through all dates from dateFrom to dateTo');
+                //     while (currentDate <= toDate) {
+                //         let formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                //         console.log(`Step 2: Adding column for date ${formattedDate}`);
 
-                        columnTitles.push(formattedDate); // Collect the formatted date
-                        columns.push({
-                            data: formattedDate.replace(/-/g, '_'), // Replace hyphens with underscores for data field
-                            title: formattedDate, // Use YYYY-MM-DD format for the title
-                            visible: true,
-                            class: 'text-center',
-                            searchable: false,
-                            orderable: false
-                        });
+                //         columnTitles.push(formattedDate); // Collect the formatted date
+                //         columns.push({
+                //             data: formattedDate.replace(/-/g, '_'), // Replace hyphens with underscores for data field
+                //             title: formattedDate, // Use YYYY-MM-DD format for the title
+                //             visible: true,
+                //             class: 'text-center',
+                //             searchable: false,
+                //             orderable: false
+                //         });
 
-                        currentDate.setDate(currentDate.getDate() + 1); // Increment date by one day
-                        console.log(`Step 3: Incremented date to ${currentDate.toISOString().split('T')[0]}`);
-                    }
-                } else if (period === 'daily' && !dateFrom && !dateTo) {
-                    console.log('Step 1: Iterating over selected months');
+                //         currentDate.setDate(currentDate.getDate() + 1); // Increment date by one day
+                //         console.log(`Step 3: Incremented date to ${currentDate.toISOString().split('T')[0]}`);
+                //     }
+                // } else if (period === 'daily' && !dateFrom && !dateTo) {
+                //     console.log('Step 1: Iterating over selected months');
+                //     if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
+                //         console.log('Step 2: Iterating over selected months', selectedMonths);
+                //         console.log('Step 2: Iterating over selected years', selectedYears);
+                //         let columnTitles = []; // Initialize columns
+                //         selectedYears.forEach(function (year) {
+                //             console.log('Step 4: Iterating over selected years', year);
+                //             selectedMonths.forEach(function (month) {
+                //                 console.log('Step 5: Iterating over selected months', month);
+                //                 // Validate the month parameter
+                //                 if (month < 1 || month > 12) {
+                //                     console.error('Invalid month:', month);
+                //                     return;
+                //                 }
+                //                 // Correct the days in the current month
+                //                 let daysInMonth = new Date(year, month, 0).getDate();
+                //                 console.log(`Step 6: Number of days in month ${month}, year ${year}:`, daysInMonth);
+                //                 for (let day = 1; day <= daysInMonth; day++) {
+                //                     console.log('Step 7: Iterating over days', day);
+                //                     // Correct initialization of the date
+                //                     let date = new Date(year, month - 1, day);
+                //                     let utcDate = new Date(Date.UTC(year, month - 1, day));
+
+                //                     let formattedDate = utcDate.toISOString().split('T')[0];
+                //                     let columnTitle = formattedDate; // Directly use formattedDate for consistency
+
+                //                     // Ensure no duplicates
+                //                     if (!columnTitles.includes(formattedDate)) {
+                //                         columnTitles.push(formattedDate); // Add to avoid duplicates
+                //                         columns.push({
+                //                             data: formattedDate.replace(/-/g, '_'),
+                //                             title: columnTitle,
+                //                             visible: true,
+                //                             class: 'text-center',
+                //                             searchable: false,
+                //                             orderable: false
+                //                         });
+                //                         console.log('Added column:', { data: formattedDate, title: columnTitle });
+                //                     } else {
+                //                         console.warn('Duplicate column skipped:', { data: formattedDate, title: columnTitle });
+                //                     }
+                //                 }
+                //             });
+                //         });
+                //     } else {
+                //         console.error('No selected months or years provided.');
+                //     }
+                // }
+
+                if (period === 'daily' && !dateFrom && !dateTo) {
                     if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
                         console.log('Step 2: Iterating over selected months', selectedMonths);
                         console.log('Step 2: Iterating over selected years', selectedYears);
@@ -1486,5 +1543,9 @@
     img.mh-35px.mw-80px.image_airline {
         position: relative;
         left: 700px;
+    }
+
+    td.dtfc-fixed-left {
+        text-align: center;
     }
 </style>

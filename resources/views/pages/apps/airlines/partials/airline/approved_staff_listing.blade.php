@@ -42,7 +42,8 @@
                 ],
                 dom: 'lfrtip',
                 fixedHeader: true,
-                scrollX: true
+                scrollX: true,
+                
             });
 
             $.ajax({
@@ -76,6 +77,9 @@
                         dom: 'lfrtip',
                         fixedHeader: true,
                         scrollX: true,
+                        fixedColumns: {
+                            leftColumns: 5
+                        },
                         ordering: true, // Enable ordering globally
                         order: [], // Remove default ordering
                         columnDefs: [
@@ -93,6 +97,7 @@
 	            },
 	            error: function(error) {
 	                console.error("Error fetching data", error);
+                    $('#loader').hide();
 	            },
                 complete: function() {
                     $('#loader').hide();
