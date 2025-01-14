@@ -14,6 +14,10 @@
             border: none;
             padding: 5.5px 13px !important;
         }
+
+        #ms-list-3 button {
+            height: 23.5px !important;
+        }
     </style>
 @endpush
 
@@ -677,7 +681,7 @@
                     </div>
 
                     <div class="row ps-6 mb-2">
-                        <div class="col-lg-3 px-0">
+                        <div class="col-lg-3">
                             <div class="input-group">
                                 <select name="aircraft_type_id[0][]" multiple id="aircraft_type_id"
                                     class="multiselect">
@@ -736,10 +740,10 @@
                         </div>
                     </div>
                     <div class="row ps-6">
-                        <div class="col-lg-3 px-0 d-flex">
+                        <div class="col-lg-3 px-0 d-flex align-items-center">
                             <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
                                 id="wide_body" value="Wide Body">
-                            <span class="fs-6 ms-2 mt-2 bg-transparent text-dark" for="wide_body">Wide Body</span>
+                            <span class="fs-6 ms-2 bg-transparent text-dark" for="wide_body">Wide Body</span>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
@@ -757,10 +761,10 @@
                         </div>
                     </div>
                     <div class="row mt-3 ps-6">
-                        <div class="col-lg-3 px-0 d-flex">
+                        <div class="col-lg-3 px-0 d-flex align-items-center">
                             <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
                                 id="narrow_body" value="Narrow Body">
-                            <span class="fs-6 ms-2 mt-2 bg-transparent text-dark" for="narrow_body">Narrow Body</span>
+                            <span class="fs-6 ms-2 bg-transparent text-dark" for="narrow_body">Narrow Body</span>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
@@ -832,7 +836,7 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <button type="button"
-                        class="submitButton submitButton-red d-flex justify-content-between align-items-center"
+                        class="submitButton submitButton-info d-flex justify-content-between align-items-center"
                         data-bs-dismiss="modal" aria-label="Close"><i class="fa-arrow-left fa-solid"></i>
                         Back</button>
                     <button type="submit"
@@ -863,7 +867,7 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <button type="button"
-                        class="submitButton submitButton-red d-flex justify-content-between align-items-center"
+                        class="submitButton submitButton-info d-flex justify-content-between align-items-center"
                         data-bs-dismiss="modal" aria-label="Close"><i class="fa-arrow-left fa-solid"></i>
                         Back</button>
                     <button type="submit"

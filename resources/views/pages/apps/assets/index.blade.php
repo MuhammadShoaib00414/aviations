@@ -1242,22 +1242,21 @@
                                 </div>
                             </div>
                         </div>
-
                     </div>
-                    <span id="output" class="alert alert-success p-2 rounded" style="display: none"></span>
 
-                    <div class="modal-footer pt-0">
-                        <button type="button" id="typeBackBtn"
-                                class="submitButton submitButton-red d-flex justify-content-between align-items-center"
-                                data-bs-toggle="modal" data-bs-target="#addNewEquipment"><i
-                                class="fa-arrow-left fa-solid"></i> Back
-                        </button>
-                        <button type="submit"
-                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
-                            Save
-                            <i class="fa-save fa-solid"></i></button>
-                    </div>
-                </form>
+                </div>
+                <span id="output" class="alert alert-success p-2 rounded" style="display: none"></span>
+
+                <div class="modal-footer pt-0">
+                    <button type="button" id="typeBackBtn"
+                        class="submitButton submitButton-info d-flex justify-content-between align-items-center"
+                        data-bs-toggle="modal" data-bs-target="#addNewEquipment"><i
+                            class="fa-arrow-left fa-solid"></i> Back</button>
+                    <button type="submit"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                        <i class="fa-save fa-solid"></i></button>
+                </div>
+            </form>
             </div>
 
         </div>
@@ -1405,10 +1404,9 @@
                     </div>
                     <div class="modal-footer pt-0">
                         <button type="button"
-                                class="submitButton submitButton-red d-flex justify-content-between align-items-center"
-                                data-bs-toggle="modal" data-bs-target="#addNewAsset" id="BackBtn"><i
-                                class="fa-arrow-left fa-solid"></i> Back
-                        </button>
+                            class="submitButton submitButton-info d-flex justify-content-between align-items-center"
+                            data-bs-toggle="modal" data-bs-target="#addNewAsset" id="BackBtn"><i
+                                class="fa-arrow-left fa-solid"></i> Back</button>
                         <button type="submit" id="btnsub"
                                 class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
                             Save
@@ -2158,11 +2156,20 @@
                         contentType: false,
                         success: function (data) {
 
-                            $('#flash-message-container').html(data.flasher);
+                                $('#flash-message-container').html(data.flasher);
 
-                            $("#allocateEquipmentStaff").modal('hide');
-                            $("#equipmentassign")[0].reset();
-                            $('#EquipnmentTable').DataTable().ajax.reload(null, false);
+                              $("#allocateEquipmentStaff").modal('hide');
+                              $("#equipmentassign")[0].reset();
+                              $('#EquipnmentTable').DataTable().ajax.reload(null, false);
+
+                              },
+                              error: function (xhr) {
+    let errorMessage = 'Failed to save the equipment.';
+
+    // Check for server response JSON
+    if (xhr.responseJSON) {
+        const serverMessage = xhr.responseJSON.message || '';
+        const errors = xhr.responseJSON.errors;
 
                         },
                         error: function (xhr) {
@@ -2503,14 +2510,168 @@
                 });
             });
 
-            $(document).ready(function () {
-                // Open the modal for "Add New" (Reset Fields)
-                $("#addNewTypeBtn").click(function () {
-                    $("#asset-type")[0].reset();
-                    $("#actionType").val("add"); // Set action type to "add"
-                    $("#assetTypeId").val(""); // Clear asset type ID
-                    // $("#btnSubmit").text("Add Asset Type"); // Update button text
-                    $('#addNewType').modal('show'); // Show the modal
+    // Handle form submission (Add or Edit)
+    $("#Equipment_type").on("submit", function (e) {
+        e.preventDefault();
+
+        const ActionMethod = $("#ActionMethod").val(); // Determine action
+        const id = $("#equipmentTypeId").val();
+        const formData = $(this).serialize();
+        const url = ActionMethod === "edit" ? `/equipment-types/${id}` : "/equipment-types";
+        const method = ActionMethod === "edit" ? "PUT" : "POST";
+
+        $("#btnSubmit").prop("disabled", true); // Disable the button to prevent multiple submissions
+
+        $.ajax({
+            url: url,
+            type: method,
+            data: formData,
+            success: function (response) {
+                $('#flash-message-container').html(response.flasher);
+
+                    $('#addEquipmentsNewType').modal('hide'); // Hide modal
+                    $("#Equipment_type")[0].reset(); // Reset the form
+                    $("#btnSubmit").prop("disabled", false);
+                    $('#equipmentTypeTable').DataTable().ajax.reload(null,
+                    false);
+                refreshEquipmentTypeDropdown()
+            },
+            error: function (xhr) {
+        $("#btnSubmit").prop("disabled", false);
+
+        if (xhr.status === 422) {
+            const errors = xhr.responseJSON.errors;
+
+            // Display validation errors
+            if (errors && errors.name) {
+                $('#flash-message-container').html(xhr.responseJSON.flasher); // Show flasher message
+                $("#nameError").text(errors.name[0]); // Inline error display
+            }
+        } else {
+            $('#flash-message-container').html('<div class="alert alert-danger">Something went wrong!</div>');
+        }
+    }
+        });
+    });
+});
+
+
+
+
+
+//                 $(document).ready(function () {
+//     $("#asset-type").on("submit", function (e) {
+//         e.preventDefault(); // Prevent default form submission
+
+//         let formData = $(this).serialize();
+//         $("#btnSubmit").prop("disabled", true); // Disable the button to prevent multiple submissions
+
+//         $.ajax({
+//             url: "{{ route('Assets.type') }}", // Ensure this route is correct in your Laravel routes
+//             type: "POST",
+//             data: formData,
+//             success: function (response) {
+//                 console.log(response); // Debugging: Check the server response
+//                 if (response.message) {
+//                     Swal.fire({
+//                         icon: 'success',
+//                         title: 'Added!',
+//                         text: response.message,
+//                     }).then(() => {
+//                         // Reset the form and hide the modal after confirmation
+//                         $("#asset-type")[0].reset();
+//                         $('#addNewType').modal('hide');
+//                         refreshAssetTypeDropdown(); // Refresh dropdown or table (if implemented)
+//                     });
+//                 } else {
+//                     Swal.fire({
+//                         icon: 'error',
+//                         title: 'Error!',
+//                         text: 'Unexpected response. Please try again.',
+//                     });
+//                 }
+//                 $("#btnSubmit").prop("disabled", false);
+//             },
+//             error: function (xhr) {
+//                 console.log(xhr); // Debugging: Check the error response
+//                 $("#btnSubmit").prop("disabled", false); // Re-enable the button
+
+//                 if (xhr.status === 422) {
+//                     let errors = xhr.responseJSON.errors;
+
+//                     if (errors && errors.name) {
+//                         Swal.fire({
+//                             icon: 'error',
+//                             title: 'Validation Error!',
+//                             text: errors.name[0],
+//                         });
+
+//                         $("#nameError").text(errors.name[0]); // Show error on form
+//                     }
+//                 } else {
+//                     Swal.fire({
+//                         icon: 'error',
+//                         title: 'Oops...',
+//                         text: 'Something went wrong. Please try again later.',
+//                     });
+//                 }
+//             },
+//         });
+//     });
+// });
+
+$(document).ready(function () {
+    // Reset the form and validation messages when the modal is closed
+    $('#addNewType').on('hidden.bs.modal', function () {
+        // Reset the form
+        $('#asset-type')[0].reset();
+
+        // Clear validation error messages
+        $('#nameError').text('');
+
+        // Clear hidden input values
+        $('#actionType').val('add');
+        $('#assetTypeId').val('');
+
+        // Clear output alert if present
+        $('#output').hide().text('');
+    });
+});
+
+$(document).ready(function () {
+    // Open the modal for "Add New" (Reset Fields)
+    $("#addNewTypeBtn").click(function () {
+        $("#asset-type")[0].reset();
+        $("#actionType").val("add"); // Set action type to "add"
+        $("#assetTypeId").val(""); // Clear asset type ID
+        // $("#btnSubmit").text("Add Asset Type"); // Update button text
+        $('#addNewType').modal('show'); // Show the modal
+    });
+
+    // Open the modal for "Edit"
+    $('#assetTypeTable').on('click', '.edit-btn', function () {
+        const id = $(this).data('id');
+
+        // Fetch the data for the selected asset type
+        $.ajax({
+            url: `/asset-types/${id}/edit`, // Laravel route to fetch the asset type
+            type: 'GET',
+            success: function (response) {
+                const assetType = response.assetType; // Adjust key based on response structure
+                $("#name").val(assetType.name); // Populate name field
+                $("#actionType").val("edit"); // Set action type to "edit"
+                $("#assetTypeId").val(assetType.id); // Set the ID
+                // $("#btnSubmit").text("Update Asset Type"); // Update button text
+                $('#addNewType').modal('show'); // Show the modal
+                refreshAssetTypeDropdown()
+
+            },
+            error: function (xhr) {
+                console.log(xhr);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Failed to fetch asset type data.',
                 });
 
                 // Open the modal for "Edit"
@@ -2574,73 +2735,48 @@
 
                                 refreshAssetTypeDropdown()
 
-                                // Refresh the DataTable
-                                const table = $('#assetTypeTable').DataTable();
-                                table.ajax.reload(null, false); // Reload the DataTable without resetting pagination
-                            }
-                        },
-                        error: function (xhr) {
-                            if (xhr.status === 422) {
-                                const errors = xhr.responseJSON.errors;
-
-                                // Display validation errors
-                                if (errors.name) {
-                                    $('#nameError').text(errors.name[0]);
-                                }
-
-                                // Inject the Flasher script into the DOM
-                                $('#flash-message-container').html(xhr.responseJSON.flasher);
-                            }
-                        },
-                    });
-                });
-            });
-
-            $(document).ready(function () {
-                const assetTypeTable = $('#assetTypeTable').DataTable({
-                    processing: true,
-                    serverSide: false, // Set to true if fetching large data from the server
-                    ajax: {
-                        url: '/asset-types-data', // Replace with your route
-                        type: 'GET',
-                    },
-                    columns: [
-                        {
-                            data: null, // Use null to indicate that the data is derived
-                            name: 'serial',
-                            render: function (data, type, row, meta) {
-                                return meta.row + 1; // meta.row provides the row index
-                            }
-                        }, {data: 'name', name: 'name'},
-                        {data: 'created_by', name: 'created_by'},
-                        {data: 'created_date', name: 'created_date'},
-                        {data: 'updated_by', name: 'updated_by'},
-                        {data: 'updated_date', name: 'updated_date'},
-                        {data: 'actions', name: 'actions', orderable: false, searchable: false},
-                    ],
-                });
-                var table = $('#assetTypeTable').DataTable();
-                $('#search-input-type').on('keyup', function () {
+$(document).ready(function () {
+    const assetTypeTable = $('#assetTypeTable').DataTable({
+        processing: true,
+        serverSide: false, // Set to true if fetching large data from the server
+        ajax: {
+            url: '/asset-types-data', // Replace with your route
+            type: 'GET',
+        },
+        columns: [
+            {
+            data: null, // Use null to indicate that the data is derived
+            name: 'serial',
+            render: function (data, type, row, meta) {
+                return meta.row + 1; // meta.row provides the row index
+            }
+        },            { data: 'name', name: 'name' },
+            { data: 'created_by', name: 'created_by' },
+            { data: 'created_date', name: 'created_date' },
+            { data: 'updated_by', name: 'updated_by' },
+            { data: 'updated_date', name: 'updated_date' },
+            { data: 'actions', name: 'actions', orderable: false, searchable: false },
+        ],
+    });
+    var table = $('#assetTypeTable').DataTable();
+    $('#search-input-type').on('keyup', function() {
                     table.search(this.value).draw();
                 });
-                // Handle Delete Button Click
-                $('#assetTypeTable').on('click', '.delete-btn', function () {
-                    const id = $(this).data('id');
-                    if (confirm("Are you sure you want to delete this?")) {
+    // Handle Delete Button Click
+    $('#assetTypeTable').on('click', '.delete-btn', function () {
+        const id = $(this).data('id');
+        if (confirm("Are you sure you want to delete this?")) {
 
-                        $.ajax({
-                            url: `/assets-types/${id}/delete`,
-                            type: 'DELETE',
-                            success: function (response) {
-                                $('#flash-message-container').html(response.flasher);
-                                assetTypeTable.ajax.reload(); // Refresh table
-                            },
-                            error: function (xhr) {
-                                alert('Error deleting asset type');
-                            },
-                        });
-                    }
-                });
+                          $.ajax({
+                url: `/assets-types/${id}/delete`,
+                type: 'DELETE',
+                success: function (response) {
+                    $('#flash-message-container').html(response.flasher);
+                    assetTypeTable.ajax.reload(); // Refresh table
+                },
+                error: function (xhr) {
+                    alert('Error deleting asset type');
+                },
             });
 
 

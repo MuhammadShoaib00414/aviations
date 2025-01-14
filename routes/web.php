@@ -98,7 +98,7 @@ Route::get('email-test', function () {
     dd('done');
 });
 
-Route::get('/logout', function() {
+Route::get('/logout', function () {
     Auth::logout();
     session()->flush();
     return redirect()->route('login');
@@ -264,17 +264,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/equipment-types/{id}/delete', [EquipmentsController::class, 'equipmentTypeDelete'])->name('equipment.type.delete');
     Route::get('/equipment-types/{id}/edit', [EquipmentsController::class, 'edittype']);
     Route::get('/get-positions', [EquipmentsController::class, 'getPositions']);
-Route::get('/get-employees', [EquipmentsController::class, 'getEmployees']);
+    Route::get('/get-employees', [EquipmentsController::class, 'getEmployees']);
 
     Route::get('/asset-inventory/data', [AssetInventoryController::class, 'getAssignments'])->name('asset.inventory.data');
-Route::get('/Admin-Inventory', [AssetInventoryController::class, 'index'])->name('asset.inventory');
-Route::get('/Billing-Report', [BillingReportController::class, 'index'])->name('billingreport');
-Route::get('/Billing-Report-data', [BillingReportController::class, 'getBillingReportData'])->name('billing.report.data');
-Route::get('/export-billing-report', [BillingReportController::class, 'exportBillingReport'])->name('export.flights');
+    Route::get('/Admin-Inventory', [AssetInventoryController::class, 'index'])->name('asset.inventory');
+    Route::get('/Billing-Report', [BillingReportController::class, 'index'])->name('billingreport');
+    Route::get('/Billing-Report-data', [BillingReportController::class, 'getBillingReportData'])->name('billing.report.data');
+    Route::get('/export-billing-report', [BillingReportController::class, 'exportBillingReport'])->name('export.flights');
 
-Route::get('/Billing-Report-2', [BillingReportController::class, 'index2'])->name('billingreport2');
-Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBillingReportData2'])->name('billing.report.data2');
-Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel'])->name('export.flights2');
+    Route::get('/Billing-Report-2', [BillingReportController::class, 'index2'])->name('billingreport2');
+    Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBillingReportData2'])->name('billing.report.data2');
+    Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel'])->name('export.flights2');
     Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index')->middleware('can:Device Registration');
 
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
@@ -328,9 +328,6 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
             Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List');
 
             Route::get('/hr/staff/service', [StaffController::class, 'StaffServices'])->name('staff-service.index');
-
-
-
         });
 
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
@@ -647,7 +644,7 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
         //     return view('pages.apps.airlines.partials.addService');
         // });
         // Route::resource('/admin/services', ServiceController::class);
-//        Route::view('/FHR-Report', 'pages.apps.airlines.partials.airline.fhr-detail-report');
+        //        Route::view('/FHR-Report', 'pages.apps.airlines.partials.airline.fhr-detail-report');
         Route::get('/admin/services', [ServiceController::class, 'index'])->name('services.index')->middleware('can:Services');
         Route::get('/admin/services/create', [ServiceController::class, 'create'])->name('services.create')->middleware('can:Services Create');
         Route::post('admin/airline/service/add', [ServiceController::class, 'store'])->name('services.store');
@@ -1008,19 +1005,22 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
         // Route::view('/Organisation', 'pages.apps.organisation.organisation');
         Route::prefix('telephone/directory')->middleware('auth')->group(function () {
             // Airline Routes
-            Route::get('airlines', [TelephoneDirectoryController::class, 'indexAirlines'])->name('telephone-directory-airlines');
-            Route::post('/airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
+            Route::get('', [TelephoneDirectoryController::class, 'indexMain'])->name('telephone-directory');
+            Route::post('airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
             Route::get('/airlines/show', [TelephoneDirectoryController::class, 'index'])->name('telephone-directory.index');
             Route::get('/airlines/{id}', [TelephoneDirectoryController::class, 'showAirline'])->name('telephone-directory.show');
             Route::get('/airlines/{id}/edit', [TelephoneDirectoryController::class, 'editAirline'])->name('telephone-directory.edit');
             Route::put('/airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline'])->name('telephone-directory.update');
-            Route::delete('airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline'])->name('telephone-directory.delete');
+            Route::delete('/airports/{id}', [TelephoneDirectoryController::class, 'destroyAirports'])->name('telephone-directory.delete-airport');
 
             // Airport Routes
-            Route::get('airports', [TelephoneDirectoryController::class, 'indexAirports'])->name('telephone-directory-airports');
-            Route::post('airports', [TelephoneDirectoryController::class, 'storeAirport']);
-            Route::put('airports/{id}', [TelephoneDirectoryController::class, 'updateAirport']);
-            Route::delete('airports/{id}', [TelephoneDirectoryController::class, 'destroyAirport']);
+            // Route::get('airports', [TelephoneDirectoryController::class, 'indexAirports'])->name('telephone-directory-airports');
+            Route::post('/airports/store', [TelephoneDirectoryController::class, 'storeAirports'])->name('telephone-directory.store-airport');
+            Route::get('/airports/show', [TelephoneDirectoryController::class, 'indexAirport'])->name('telephone-directory.index-airport');
+            Route::get('/airports/{id}', [TelephoneDirectoryController::class, 'showAirports'])->name('telephone-directory.show-airport');
+            Route::get('/airports/{id}/edit', [TelephoneDirectoryController::class, 'editAirports'])->name('telephone-directory.edit-airport');
+            Route::put('/airports/{id}', [TelephoneDirectoryController::class, 'updateAirports'])->name('telephone-directory.update-airport');
+            Route::delete('/airports/{id}', [TelephoneDirectoryController::class, 'destroyAirports'])->name('telephone-directory.delete-airport');
         });
 
         Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
@@ -1083,7 +1083,7 @@ Route::any('/flight-comm/occ_save', [FlightCommController::class, 'occ_save'])->
 Route::get('/flight-comms/departure', [FlightCommController::class, 'departure'])->name('flight.departure');
 Route::get('/flight-comms/arrival', [FlightCommController::class, 'arrival'])->name('flight.arrival');
 Route::get('/flight-comms/all', [FlightCommController::class, 'all'])->name('flight.all');
-Route::get('/get-flight-number-by-airline',[FlightCommController::class, 'getFlightNumbers']);
+Route::get('/get-flight-number-by-airline', [FlightCommController::class, 'getFlightNumbers']);
 
 Route::get('/update-sequence/{date}', function ($date) {
     // FlightSequence::truncate();

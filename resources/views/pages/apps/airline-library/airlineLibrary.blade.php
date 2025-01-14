@@ -171,7 +171,7 @@
                                     alt="{{ $airline->name }}">
                             </a>
                             <div id="tree-container-{{ $airline->id }}"
-                                class="tree airlineTree position-relative my-2 py-1 px-2 fs-8 fw-normal card d-none">
+                                class="tree airlineTree position-relative my-2 py-1 px-2 fs-8 fw-normal card">
 
 {{--                                <button class="submitButton submitButton-green ms-0 w-100 h-35px"--}}
 {{--                                    id="single-airline-read-sign" data-airline-id="{{ $airline->id }}">Read & Sign--}}
