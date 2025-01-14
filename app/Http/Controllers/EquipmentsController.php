@@ -178,7 +178,7 @@ class EquipmentsController extends Controller
         }
         
         // Extract the first three letters of the equipment type name, convert to lowercase
-        $prefix = strtolower(substr($equipmentType->name, 0, 3)); // "Camera" becomes "cam"
+        $prefix = ucfirst(strtolower(substr($equipmentType->name, 0, 3)));
         
         // Get the last equipment with the same prefix
         $lastEquipment = Equipment::where('equipment_id', 'like', $prefix . '-%')
@@ -207,24 +207,24 @@ class EquipmentsController extends Controller
     $request->validate([
         'equipment_type' => 'required|string',
         'Equipment_name' => 'required|string',
-        'Company_name' => 'required|string',
-        'Model' => 'required|string',
-        'Serial_number' => 'required|string',
-        'Registration_number' => 'required|string',
-        'QR_code' => 'required|string',
-        'Purchase_date' => 'required|string',
-        'Warranty_date' => 'required|string',
-        'authorised_by' => 'required|string',
-        'order_by' => 'required|string',
-        'receive_by' => 'required|string',
-        'year_of_manufacture' => 'required|string',
-        'details' => 'required|string',
-        'fuel_type' => 'required|string',
-        'operational_use' => 'required|string',
-        'purchase_cost' => 'required|string',
-        'current_value' => 'required|string',
-        'asset_life_span' => 'required|string',
-        'allocate_now2' => 'required|boolean',
+        'Company_name' => 'nullable|string',
+        'Model' => 'nullable|string',
+        'Serial_number' => 'nullable|string',
+        'Registration_number' => 'nullable|string',
+        'QR_code' => 'nullable|string',
+        'Purchase_date' => 'nullable|string',
+        'Warranty_date' => 'nullable|string',
+        'authorised_by' => 'nullable|string',
+        'order_by' => 'nullable|string',
+        'receive_by' => 'nullable|string',
+        'year_of_manufacture' => 'nullable|string',
+        'details' => 'nullable|string',
+        'fuel_type' => 'nullable|string',
+        'operational_use' => 'nullable|string',
+        'purchase_cost' => 'nullable|string',
+        'current_value' => 'nullable|string',
+        'asset_life_span' => 'nullable|string',
+        'allocate_now2' => 'nullable|boolean',
     ]);
 
     $equipmentType = EquipmentType::find($request->input('equipment_type')); // Ensure input is the equipment_type ID
@@ -234,8 +234,7 @@ class EquipmentsController extends Controller
     }
     
     // Extract the first three letters of the equipment type name, convert to lowercase
-    $prefix = strtolower(substr($equipmentType->name, 0, 3)); // "Camera" becomes "cam"
-    
+    $prefix = ucfirst(strtolower(substr($equipmentType->name, 0, 3)));
     // Get the last equipment with the same prefix
     $lastEquipment = Equipment::where('equipment_id', 'like', $prefix . '-%')
         ->orderBy('equipment_id', 'desc')
@@ -540,28 +539,28 @@ public function updateEquipment(Request $request, $id)
     }
 
     $validator = Validator::make($request->all(), [
-        'Equipment_ID' => 'nullable|integer|exists:equipments,id',
-        'equipment_type' => 'required|string|max:255',
-        'equipment' => 'required|string|max:255',
-        'Equipment_name' => 'required|string|max:255',
-        'Company_name' => 'required|string|max:255',
-        'Model' => 'nullable|string|max:255',
-        'Serial_number' => 'nullable|string|max:255',
-        'Registration_number' => 'nullable|string|max:255',
-        'QR_code' => 'nullable|string|max:255',
-        'Purchase_date' => 'nullable|date|before:tomorrow',
-        'Warranty_date' => 'nullable|date|after_or_equal:Purchase_date',
-        'authorised_by' => 'required|integer|exists:hrm_employees,id',
-        'order_by' => 'required|integer|exists:hrm_employees,id',
-        'receive_by' => 'required|integer|exists:hrm_employees,id',
-        'year_of_manufacture' => 'nullable|string',
-        'details' => 'nullable|string|max:500',
-        'fuel_type' => 'nullable|string|max:255',
-        'operational_use' => 'nullable|string|max:255',
-        'purchase_cost' => 'nullable|numeric|min:0',
-        'current_value' => 'nullable|numeric|min:0|lte:purchase_cost',
-        'asset_life_span' => 'nullable|string|max:255',
-        'allocate_now2' => 'required|boolean',
+        'Equipment_ID'       => 'nullable|integer|exists:equipments,id',
+        'equipment_type'     => 'required|string|max:255',
+        'equipment'          => 'required|string|max:255',
+        'Equipment_name'     => 'required|string|max:255',
+        'Company_name'       => 'required|string|max:255',
+        'Model'              => 'nullable|string|max:255',
+        'Serial_number'      => 'nullable|string|max:255',
+        'Registration_number'=> 'nullable|string|max:255',
+        'QR_code'            => 'nullable|string|max:255',
+        'Purchase_date'      => 'nullable|date|before:tomorrow',
+        'Warranty_date'      => 'nullable|date|after_or_equal:Purchase_date',
+        'authorised_by'      => 'nullable|integer|exists:hrm_employees,id',
+        'order_by'           => 'nullable|integer|exists:hrm_employees,id',
+        'receive_by'         => 'nullable|integer|exists:hrm_employees,id',
+        'year_of_manufacture'=> 'nullable|string',
+        'details'            => 'nullable|string|max:500',
+        'fuel_type'          => 'nullable|string|max:255',
+        'operational_use'    => 'nullable|string|max:255',
+        'purchase_cost'      => 'nullable|numeric|min:0',
+        'current_value'      => 'nullable|numeric|min:0|lte:purchase_cost',
+        'asset_life_span'    => 'nullable|string|max:255',
+        'allocate_now2'      => 'nullable|boolean',
     ]);
 
     

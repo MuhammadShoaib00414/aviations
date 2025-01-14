@@ -3,6 +3,10 @@
     <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css">
 
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/css/select2.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/js/select2.min.js"></script>
+
     @section('title')
         Finance
     @endsection
@@ -14,6 +18,26 @@
         .text-success{
             color: #25ab62 !important
         }
+    /* Align options with minimized spacing */
+    .select2-results__option {
+        display: grid;
+        grid-template-columns: 20px 5px 30px 5px 2fr; /* Narrower columns */
+        gap: 3px; /* Reduce spacing between columns */
+        text-align: left;
+        align-items: center; /* Vertically align content */
+        white-space: nowrap; /* Prevent text wrapping */
+
+    }
+
+    /* Style the selected option */
+    .select2-selection__rendered {
+        display: grid;
+        grid-template-columns: 40px 5px 40px 5px 1fr; /* Match option layout */
+        gap: 3px;
+        align-items: center;     
+        white-space: nowrap; /* Prevent text wrapping */
+
+    }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -34,15 +58,75 @@
                     <hr class="m-0">
                     <div class="col mx-4 mt-4 ">
                         <label class="mb-0 w-60px ms-2">Airline</label>
-                        <select class="input rounded h-25px" id="airline_id" name="airlines_ids">
+                        {{-- <select class="input rounded h-25px" id="airline_id" name="airlines_ids">
                             <option value="" selected disabled>Select airline</option>
                             @foreach ($airlines as $airline)
                                 <option value="{{ $airline->id }}">
                                     {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}</option>
                             @endforeach
+                        </select> --}}
+                        <select class="input rounded h-25px" id="airline_id" name="airlines_ids">
+                            <option value="" selected disabled>Select airline</option>
+                            @foreach ($airlines as $airline)
+                                <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}" data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                    {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                                </option>
+                            @endforeach
                         </select>
+                        {{-- <select autocomplete="off" class="form-select fs-8 h-25px input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id">
+                            @foreach ($airlines as $airline)
+                                <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}" {{ $airline->id == $flight_details['airline_id'] ? 'selected' : '' }}>
+                                    <span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
+                                </option>
+                            @endforeach
+                        </select> --}}
+                        {{-- <select autocomplete="off" class="form-select fs-8 h-25px input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id">
+                            @foreach ($airlines as $airline)
+                                <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                    <span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
+                                </option>
+                            @endforeach
+                        </select> --}}
                     </div>
 
+<script>
+    $(document).ready(function () {
+        $('#airline_id').select2({
+            dropdownAutoWidth: true,
+            templateResult: formatOption, // Customize option appearance
+            templateSelection: formatSelection // Customize selected item
+        });
+
+        // Format options with minimized spacing
+        function formatOption(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+
+            return $(
+                `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                    <span>|</span>
+                    <span>${name}</span>
+                </div>`
+            );
+        }
+
+        // Format the selected option
+        function formatSelection(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+
+            return `${iata} | ${icao} | ${name}`;
+        }
+    });
+
+</script>
                     <div class="col mx-4 mt-4  ">
                         <label class="mb-0 w-60px ms-2">Airport</label>
                         <select class="input  rounded h-25px multiselect" id="airport" name="airport_iata_code[]"
@@ -328,19 +412,30 @@
 </script>
 @endif
 <script>
-    $('#exportButton').on('click', function() {
-        const airline = $('#airline_id').val();
-        const airport = $('#airport').val();
-        const fromDate = $('#fromDate').val();
-        const toDate = $('#toDate').val();
-        const year = $('#yearSelect').val();
-        const month = $('#monthSelect').val();
-        const period = $('#periodSelect').val();
+$('#exportButton').on('click', function () {
+    const airline = $('#airline_id').val();
+    const airports = $('#airport').val(); // Get selected airport values (array for multiple)
+    const fromDate = $('#fromDate').val();
+    const toDate = $('#toDate').val();
+    const year = $('#yearSelect').val();
+    const month = $('#monthSelect').val();
+    const period = $('#periodSelect').val();
 
-        // Redirect to the export route with query parameters for filters
-        window.location.href =
-            `/export-billing-report?airlines_ids=${airline}&airport_iata_code[]=${airport}&fromDate=${fromDate}&toDate=${toDate}&year=${year}&month=${month}&period=${period}`;
-    });
+    const params = new URLSearchParams();
+
+    if (airline) params.append('airlines_ids', airline);
+    if (airports && airports.length) {
+        airports.forEach(airport => params.append('airport_iata_code[]', airport)); // Append each airport
+    }
+    if (fromDate) params.append('fromDate', fromDate);
+    if (toDate) params.append('toDate', toDate);
+    if (year) params.append('year', year);
+    if (month) params.append('month', month);
+    if (period) params.append('period', period);
+
+    // Redirect with dynamically generated query string
+    window.location.href = `/export-billing-report?${params.toString()}`;
+});
 
     document.addEventListener("DOMContentLoaded", function() {
         const monthSelect = document.getElementById('monthSelect');
