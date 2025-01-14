@@ -456,7 +456,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="modal-footer pt-0">
-                                                            <button type="button" class="submitButton submitButton-red d-flex justify-content-between align-items-center" data-bs-toggle="modal" data-bs-target="#subDepartment"
+                                                            <button type="button" class="submitButton submitButton-info d-flex justify-content-between align-items-center" data-bs-toggle="modal" data-bs-target="#subDepartment"
                                                             data-department-id="{{ $department->id }}"><i class="fa-arrow-left fa-solid"></i> Back</button>
                                                         <button  class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
                                                     </div>

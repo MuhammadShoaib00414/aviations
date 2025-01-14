@@ -87,22 +87,22 @@
 </div>
 
 @if ($mode === 'edit')
-    <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
+    <div class="delete-data fw-medium fs-5 dc-desk row align-items-center">
         @can('Airline Detail Delay Codes Delete')
             <div class="col-sm-7 d-flex ps-4">
-                <div class="w-100 d-flex ">
+                <div class="w-100 d-flex align-items-center">
                     <div class="col-sm-1 w-90px ps-1 d-flex">
-                        <input class="border border-1 border-black mt-6 select-all-checkbox h-15px w-15px" flight-for="Live"
+                        <input class="border border-1 border-black mt-2 select-all-checkbox h-15px w-15px" flight-for="Live"
                             type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
-                        <label class="mt-6" for="selectAllFNCheckbox">Select All</label>
+                        <label class="mt-2" for="selectAllFNCheckbox">Select All</label>
                     </div>
-                    <div class="col-sm-4 ps-1 mt-4">
+                    <div class="col-sm-4 ps-1">
                         <button type="button" class="deleteBtn rounded fs-7 py-1">Delete selected delay codes</button>
                     </div>
                 </div>
             </div>
         @endCan
-        <div class="col-lg-5 col-sm-6 mt-5">
+        <div class="col-lg-5 col-sm-6">
             <div class="d-flex justify-content-end">
                 <label class="w-150px">Notification Group</label>
                 <select name="email_notification_group" class="w-150px input rounded h-30px ms-lg-2">
@@ -629,7 +629,7 @@
             createdRow: function(row, data, dataIndex) {
                 $('td:eq(1)', row).html(dataIndex + 1);
             },
-            
+
         });
             }
 

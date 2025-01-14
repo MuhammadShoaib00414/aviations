@@ -6,7 +6,7 @@
             <div class="row justify-content-center">
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
-                <div class="col mt-4 ">
+                <div class="col-lg-2 col-sm-6 mt-4 ">
                     <label class="mb-0 w-60px ms-2">Airline</label>
                     <select class="multiselect" id="airline_id" name="airline[]" multiple>
 
@@ -18,7 +18,7 @@
                     </select>
                 </div>
 
-                <div class="col mt-4  ">
+                <div class="col-lg-2 col-sm-6 mt-4  ">
                     <label class="mb-0 w-60px ms-2">Airport</label>
                     <select class="multiselect" id="airport" name="airport[]" multiple>
                         @foreach ($airports as $airport)
@@ -30,7 +30,7 @@
 
                 </div>
 
-                <div class="col mt-4  ">
+                <div class="col-lg-2 col-sm-6 mt-4  ">
                     <label class="mb-0 w-60px ms-2">Type</label>
                     <select class="input rounded h-25px type" name="type">
                         <option value="All" selected>All</option>
@@ -40,7 +40,7 @@
 
 
                 </div>
-                <div class="col mt-4 ">
+                <div class="col-lg-2 col-sm-6 mt-4 ">
                     <div>
                         <label class=" fs-7 my-0 ms-lg-9">From</label>
                     </div>
@@ -51,16 +51,13 @@
                             id="fromDate" disabled>
                     </div>
                 </div>
-                <div class="col mt-4   ">
+                <div class="col-lg-2 col-sm-6 mt-4   ">
                     <label class="my-0 ms-2">To </label>
                     {{-- <input class="datepicker input  rounded h-25px" id="toDate"> --}}
                     <input type="text" class="datepicker input rounded h-25px" id="toDate" name="date_to"
                         disabled>
                 </div>
-
-            </div>
-            <div class="row ">
-                <div class="col mt-4 ">
+                <div class="col-lg-2 col-sm-6 mt-4 ">
                     <label class="mb-0 w-60px">Sector</label>
 
                     <select class="multiselect" name="itinerary[]" multiple="multiple">
@@ -72,8 +69,11 @@
                     </select>
 
                 </div>
+            </div>
+            <div class="row ">
 
-                <div class="col mt-4  ">
+
+                <div class="col-lg-2 col-sm-6 mt-4  ">
                     <div>
                         <label class=" fs-7 my-0 ms-2">Year</label>
                     </div>
@@ -89,7 +89,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="col mt-4  ">
+                <div class="col-lg-2 col-sm-6 mt-4  ">
                     <div>
                         <label class=" fs-7 my-0 ms-2">Month</label>
                     </div>
@@ -112,22 +112,15 @@
                         </select>
                     </div>
                 </div>
-                <div class="col mt-4">
+                <div class="col-lg-2 col-sm-6 mt-4">
                     <div>
-                        <label class=" fs-7 my-0 ms-lg-9">Period</label>
+                        <label class=" fs-7 my-0 ms-2">Period</label>
                     </div>
                     <div class="d-flex">
-                        <div class="w-25px">
-
-                        </div>
-
                         <select id="periodSelect" name="period" class="input rounded h-25px">
                             <option value="" selected disabled>Select Period</option>
                         </select>
                     </div>
-                </div>
-                <div class="col">
-
                 </div>
             </div>
         </div>
