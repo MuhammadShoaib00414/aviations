@@ -398,6 +398,7 @@ Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel']
 
         Route::get('user-profile/assets/data', [AssetsController::class, 'getUserProfileAssets'])->name('asset-profile-data');
         Route::get('staff-equipment.data', [EquipmentsController::class, 'getStaffEquipment'])->name('staff-equipment.data');
+        Route::post('/save-equipment-mark-hours', [EquipmentsController::class, 'storeEquipmentMarkHours']);
 
 
         //Conditions

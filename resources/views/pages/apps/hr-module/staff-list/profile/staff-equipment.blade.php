@@ -54,6 +54,66 @@
     </table>
 </div>
 
+<div class="modal fade" id="markHour" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+     aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+            <form id="equipment_mark_form">
+
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Mark Hours
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2">
+                    <meta name="csrf-token" content="{{ csrf_token() }}">
+                    <div class="row">
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-225px">Location</label>
+                            <div class="input-group">
+                                <input type="text" autocomplete="off" class="input rounded" id="eq_location"
+                                       value="">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-225px">Operating Hours</label>
+                            <div class="input-group">
+                                <input  type="text" autocomplete="off" class="input rounded" id="eq_operating_hours"
+                                       value="">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-225px">Mileage/Usage Count</label>
+                            <div class="input-group">
+                                <input  type="text" autocomplete="off" class="input rounded" id="eq_mileage"
+                                       value="">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-225px"> Fuel Consumption</label>
+                            <div class="input-group">
+                                <input  type="text" autocomplete="off" class="input rounded" id="eq_fuel_consumption"
+                                       value="">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer pt-0">
+                    <button type="submit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                            class="fa-save fa-solid"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <script>
     $(document).ready(function() {
         var staffEquipmenttable;
@@ -105,6 +165,53 @@
                 order: [[1, 'asc']],
             });
         }
+
+        // Set id in the form when the modal is opened
+        $(document).on('click', '.eq-model', function () {
+            const equipmentId = $(this).data('id');
+            $('#equipment_mark_form').data('id', equipmentId); // Store ID in the form
+        });
+
+        $('#equipment_mark_form').on('submit', function (e) {
+            e.preventDefault(); // Prevent the default form submission
+
+            const equipmentId = $(this).data('id');
+
+
+            let formData = {
+                equipment_id: equipmentId,
+                location: $('#eq_location').val(),
+                operating_hours: $('#eq_operating_hours').val(),
+                mileage: $('#eq_mileage').val(),
+                fuel_consumption: $('#eq_fuel_consumption').val(),
+            };
+
+            // AJAX Request
+            $.ajax({
+                url: '/save-equipment-mark-hours', // Replace with your backend route
+                method: 'POST',
+                data: formData,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // CSRF token for Laravel
+                },
+
+                success: function(response) {
+                    if (response.success) {
+                        $('#flash-message-container').html(response.flasher);
+                        $('#markHour').modal('hide');
+                        staffEquipmenttable.ajax.reload();
+
+
+                    }
+                },
+
+                error: function (xhr) {
+                    // Show error messages
+
+                        alert('An unexpected error occurred.');
+                }
+            });
+        });
 
     });
 </script>

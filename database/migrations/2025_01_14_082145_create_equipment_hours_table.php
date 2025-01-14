@@ -13,11 +13,13 @@ return new class extends Migration
     {
         Schema::create('equipment_hours', function (Blueprint $table) {
             $table->id();
-            $table->integer('equipment_id');
-            $table->string('location');
-            $table->string('operating_hours');
-            $table->string('mileage');
-            $table->string('fuel_consumption');
+            $table->integer('equipment_id')->nullable();
+            $table->string('location')->nullable();
+            $table->string('operating_hours')->nullable();
+            $table->string('mileage')->nullable();
+            $table->string('fuel_consumption')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }
