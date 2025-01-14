@@ -44,7 +44,7 @@
     </li>
     <div class="col-lg-10 col-md-9 d-flex justify-content-end align-items-end">
         <button type="button" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetFiUpdate">Reset <i class="fa-refresh  fa-solid"></i></button>
-      
+
         {{-- id="update_data_save" --}}
         <button type="button"  class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px update_flight_data">Save<i class="fa-save fa-solid"></i></button>
     </div>
@@ -62,7 +62,7 @@
             <div class="col-xl-3 col-xxl-2 w-xxl-300px col-sm-6 pe-2 mt-3">
                 <div class="table-heading-conf fw-semibold ps-2">Airline / Operator</div>
                 <div class="d-flex">
-                   
+
 
                     <div class="input-group">
                             <select autocomplete="off" class="form-select fs-8 h-25px input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id">
@@ -252,7 +252,7 @@
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
                             <button class="submitButton ">Add</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-info"
                                 data-bs-dismiss="modal" aria-label="Close">Back</button>
                         </div>
                     </div>
@@ -301,7 +301,7 @@
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
                             <button class="submitButton lh-lg text-center" id="add_aircraft_registration">Add</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-info"
                                 data-bs-dismiss="modal" aria-label="Close">Back</button>
                         </div>
                     </div>
@@ -1876,7 +1876,7 @@
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
                             <button id="div_update" class="submitButton">Update</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-info"
                                 data-bs-dismiss="modal" aria-label="Close">Back</button>
                         </div>
                     </div>
@@ -1919,7 +1919,7 @@
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
                             <button class="submitButton">Update</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-info"
                                 data-bs-dismiss="modal" aria-label="Close">Back</button>
                         </div>
                     </div>
@@ -2018,7 +2018,7 @@
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
                             <button class="submitButton">Update</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-info"
                                 data-bs-dismiss="modal" aria-label="Close">Back</button>
                         </div>
                     </div>
@@ -4123,7 +4123,7 @@
             // parentDiv.find('.utcTimeInput').val(utcTime);
         });
 
-        
+
 
         $('.removeButton').click(function() {
             $('#delayRows .row:last').remove();
@@ -4225,7 +4225,7 @@
             row.after(row_clone);
         });
 
-        
+
 
         $('#div_update').on('click', function() {
             let div_airport = $('#div_airport').val();

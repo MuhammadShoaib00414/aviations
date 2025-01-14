@@ -338,7 +338,7 @@
                             {{-- <th class="text-center align-middle text-nowrap px-5">Operating Hours</th> --}}
                             {{-- <th class="text-center align-middle text-nowrap px-5">Mileage/Usage Count</th> --}}
                             {{-- <th class="text-center align-middle text-nowrap px-5">Fuel Consumption</th> --}}
-                            
+
                         </tr>
                     </thead>
                     <tbody>
@@ -494,7 +494,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                       
+
                     </tbody>
                 </table>
             </div>
@@ -603,7 +603,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        
+
                     </tbody>
                 </table>
             </div>
@@ -1219,7 +1219,7 @@
 
                     <div class="modal-footer pt-0">
                         <button type="button" id="typeBackBtn"
-                            class="submitButton submitButton-red d-flex justify-content-between align-items-center"
+                            class="submitButton submitButton-info d-flex justify-content-between align-items-center"
                             data-bs-toggle="modal" data-bs-target="#addNewAsset"><i
                                 class="fa-arrow-left fa-solid"></i> Back</button>
                         <button type="submit" id="btnSubmit"
@@ -1260,13 +1260,13 @@
                             </div>
                         </div>
                     </div>
-                    
+
                 </div>
                 <span id="output" class="alert alert-success p-2 rounded" style="display: none"></span>
 
                 <div class="modal-footer pt-0">
                     <button type="button" id="typeBackBtn"
-                        class="submitButton submitButton-red d-flex justify-content-between align-items-center"
+                        class="submitButton submitButton-info d-flex justify-content-between align-items-center"
                         data-bs-toggle="modal" data-bs-target="#addNewEquipment"><i
                             class="fa-arrow-left fa-solid"></i> Back</button>
                     <button type="submit"
@@ -1415,7 +1415,7 @@
                     </div>
                     <div class="modal-footer pt-0">
                         <button type="button"
-                            class="submitButton submitButton-red d-flex justify-content-between align-items-center"
+                            class="submitButton submitButton-info d-flex justify-content-between align-items-center"
                             data-bs-toggle="modal" data-bs-target="#addNewAsset" id="BackBtn"><i
                                 class="fa-arrow-left fa-solid"></i> Back</button>
                         <button type="submit" id="btnsub"
@@ -1506,7 +1506,7 @@
                                         </select> --}}
                                     </div>
                                 </div>
-                                
+
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Assigned Employee</label>
                                     <div class="input-group h-25px">
@@ -1534,7 +1534,7 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <button type="button"
-                        class="submitButton submitButton-red d-flex justify-content-between align-items-center"
+                        class="submitButton submitButton-info d-flex justify-content-between align-items-center"
                         data-bs-toggle="modal" data-bs-target="#addNewEquipment" id="BackBtn"><i
                             class="fa-arrow-left fa-solid"></i> Back</button>
                     <button type="submit" id="BtnSubmit"
@@ -1903,21 +1903,21 @@ $('#position_id').on('change', function () {
 
 
            $('#EquipnmentTable').on('click', '.deleteDocumentEQ', function() {
-                const id = $(this).data('id'); 
+                const id = $(this).data('id');
 
                 if (confirm("Are you sure you want to delete this?")) {
 
                     $.ajax({
-                        url: `/equipment/${id}/delete-document`, 
+                        url: `/equipment/${id}/delete-document`,
                         type: 'DELETE',
                         headers: {
                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
                         success: function(response) {
-                            
+
                             $('#flash-message-container').html(response.flasher);
 
-                            $('#EquipnmentTable').DataTable().ajax.reload(); 
+                            $('#EquipnmentTable').DataTable().ajax.reload();
                         },
                         error: function(xhr) {
                             alert('Error: Unable to delete the asset.');
@@ -1933,7 +1933,7 @@ $('#position_id').on('change', function () {
                 const id = $(this).data('id');
                 console.log('Upload document for ID:', id);
 
-                
+
                 $('#equipmentids').val(id);
 
                 // Show the modal
@@ -2004,7 +2004,7 @@ $('#position_id').on('change', function () {
             url: "/equipment/data", // URL to fetch data
         },
         columns: [
-            { 
+            {
             data: null, // Use null to indicate that the data is derived
             name: 'serial',
             render: function (data, type, row, meta) {
@@ -2100,7 +2100,7 @@ $('#position_id').on('change', function () {
                             success: function(data){
 
                                 $('#flash-message-container').html(data.flasher);
- 
+
                               $("#allocateEquipmentStaff").modal('hide');
                               $("#equipmentassign")[0].reset();
                               $('#EquipnmentTable').DataTable().ajax.reload(null, false);
@@ -2108,7 +2108,7 @@ $('#position_id').on('change', function () {
                               },
                               error: function (xhr) {
     let errorMessage = 'Failed to save the equipment.';
-    
+
     // Check for server response JSON
     if (xhr.responseJSON) {
         const serverMessage = xhr.responseJSON.message || '';
@@ -2481,7 +2481,7 @@ $(document).ready(function () {
                     $("#Equipment_type")[0].reset(); // Reset the form
                     $("#btnSubmit").prop("disabled", false);
                     $('#equipmentTypeTable').DataTable().ajax.reload(null,
-                    false); 
+                    false);
                 refreshEquipmentTypeDropdown()
             },
             error: function (xhr) {
@@ -2543,7 +2543,7 @@ $(document).ready(function () {
 //             error: function (xhr) {
 //                 console.log(xhr); // Debugging: Check the error response
 //                 $("#btnSubmit").prop("disabled", false); // Re-enable the button
-                
+
 //                 if (xhr.status === 422) {
 //                     let errors = xhr.responseJSON.errors;
 
@@ -2688,7 +2688,7 @@ $(document).ready(function () {
             type: 'GET',
         },
         columns: [
-            { 
+            {
             data: null, // Use null to indicate that the data is derived
             name: 'serial',
             render: function (data, type, row, meta) {
@@ -2710,7 +2710,7 @@ $(document).ready(function () {
     $('#assetTypeTable').on('click', '.delete-btn', function () {
         const id = $(this).data('id');
         if (confirm("Are you sure you want to delete this?")) {
-       
+
                           $.ajax({
                 url: `/assets-types/${id}/delete`,
                 type: 'DELETE',
@@ -2736,13 +2736,13 @@ $(document).ready(function () {
             type: 'GET',
         },
         columns: [
-            { 
+            {
             data: null, // Use null to indicate that the data is derived
             name: 'serial',
             render: function (data, type, row, meta) {
                 return meta.row + 1; // meta.row provides the row index
             }
-        },            
+        },
             { data: 'name', name: 'name' },
             { data: 'created_by', name: 'created_by' },
             { data: 'created_date', name: 'created_date' },
@@ -2762,7 +2762,7 @@ $(document).ready(function () {
         console.log(id);
 
         if (confirm("Are you sure you want to delete this?")) {
-        
+
              $.ajax({
                 url: `/equipment-types/${id}/delete`,
                 type: 'DELETE',
@@ -2809,7 +2809,7 @@ $(document).ready(function () {
                         success: function(response) {
                             if (response.success) {
                             // $('#flash-message-container').html(response.flasher);
-                            
+
                             // Hide modal and reload DataTable
                             $('#addNewAsset').modal('hide');
                             $('#assetTable').DataTable().ajax.reload(null,
@@ -2936,8 +2936,8 @@ $(document).ready(function () {
                     serverSide: true,
                     ajax: "{{ route('asset.assignments.data') }}",
                     pageLength: 100, // Set default entries per page
-                    columns: [       
-                         { 
+                    columns: [
+                         {
             data: null,
             orderable: false,
             searchable: false,
@@ -3197,7 +3197,7 @@ $(document).ready(function () {
                 $('#addNewAsset').modal('show');
             });
 
-            
+
 
             // $('#addNewAsset').on('show.bs.modal', function(event) {
             //     const button = $(event.relatedTarget); // Button that triggered the modal
@@ -3275,7 +3275,7 @@ $(document).ready(function () {
 });
             });
 
-            
+
             $(document).ready(function() {
                 // Handle Unassign button click
                 $('#assetTable').on('click', '.editasset', function() {
@@ -3404,7 +3404,7 @@ $(document).ready(function () {
 
 
 
-                
+
             $(document).on('click', '.uploadDocumentE', function() {
                 const id = $(this).data('id');
                 console.log('Upload document for ID:', id);
