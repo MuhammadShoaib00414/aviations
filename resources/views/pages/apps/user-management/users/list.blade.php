@@ -193,13 +193,11 @@
 
                 <tr class="toggleRow" data-id="{{ $employee->id }}">
                     <td class="text-center align-middle text-nowrap px-5">{{ $loop->iteration }}</td>
-                    <td class="text-center align-middle text-nowrap px-5">
-                        <span class="theme-avtar">
-                            <img id="blah" width="35"
-                                src="{{ isset($employee->user) && !empty($employee->user->avatar) ? asset('uploads/avatar/' . $employee->user->avatar) : asset('uploads/avatar/avatar.png') }}" />
-
-                        </span>
-                    </td>
+                    <td class="align-middle text-nowrap px-5">
+                            <span class="theme-avtar">
+                                <img id="blah" width="35" src="{{ $employee->profileImage }}" />
+                            </span>
+                        </td>
                     <td class="text-center align-middle text-nowrap px-5">{{ $employee->first_name }}</td>
                     <td class="text-center align-middle text-nowrap px-5">{{ $employee->last_name }}</td>
                     <td class="text-center align-middle text-nowrap px-5">{{ $employee->user->email }}</td>
@@ -353,6 +351,10 @@
             var userId = $(this).data('user-id');
             var selectedAction = $(this).val();
             var selectElement = $(this);
+            if (selectedAction === 'View Logs') {
+                            window.location.href = '/user/' + userId + '/logs';
+                            return;
+                        }
             if (selectedAction !== "") {
                 Swal.fire({
                     title: 'Are you sure?',
@@ -363,11 +365,9 @@
                     cancelButtonColor: '#d33',
                     confirmButtonText: 'Yes, do it!'
                 }).then((result) => {
+
                     if (result.isConfirmed) {
-                        if (selectedAction === 'View Logs') {
-                            window.location.href = '/user/' + userId + '/logs';
-                            return;
-                        }
+
                         $.ajax({
                             url: '/handle-user-action/' + employeeId,
                             type: 'POST',
