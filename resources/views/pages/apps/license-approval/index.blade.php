@@ -1199,9 +1199,6 @@
                     location.reload();
                 });
 
-
-
-
                 $(document).on('click', '.deleteLicense', function() {
                     var id = $(this).data('id');
                     var result = confirm("Are you sure you want to delete this license approval?");
@@ -1218,10 +1215,6 @@
                     }
 
                 });
-
-
-
-
 
             });
         </script>

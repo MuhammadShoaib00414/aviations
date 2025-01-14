@@ -910,7 +910,7 @@ div.timeline-frame div.LOFO {
 }
 .SECS,
 div.timeline-frame div.SECS {
-    background: green !important;
+    background: #035503 !important;
     border-width: 0 !important;
     padding: 0 !important;
 }
@@ -946,7 +946,7 @@ div.timeline-frame div.AUX {
 }
 .SECG,
 div.timeline-frame div.SECG {
-    background: rgb(222, 6, 6);
+    background: #435b61;
     border-width: 0 !important;
     padding: 0 !important;
 }
@@ -1041,7 +1041,7 @@ div.timeline-frame div.GATE3 {
     color: #660095;
 }
 .SECS .IconCircle.bg-white {
-    color: green !important;
+    color: #035503 !important;
 }
 .DOCC .IconCircle.bg-white {
     color: #c20960;
@@ -1059,7 +1059,7 @@ div.timeline-frame div.GATE3 {
     color: #5c1da0;
 }
 .SECG .IconCircle.bg-white {
-    color: rgb(222, 6, 6);
+    color: #435b61;
 }
 .CSD .IconCircle.bg-white{
     color: #008376;

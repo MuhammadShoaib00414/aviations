@@ -37,7 +37,7 @@
                     <div class="col-sm-4 ps-1 mt-4">
                         <button type="button" class="deleteBtn rounded fs-7 py-1" id="deleteAllCheckedFN">Delete selected flight numbers</button>
                     </div>
-                    <div class="col-8 mt-1 m-t-1">
+                    <div class="col-7 mt-1 m-t-1">
                         <div class="d-flex justify-content-end exportBtns">
                             <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                                 data-kt-menu-placement="bottom-end">
@@ -94,7 +94,7 @@
                                                 </select>
                                             </div>
                                         </section>
-                
+
                                         <div class="d-flex justify-content-end">
                                             <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
                                                 data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>

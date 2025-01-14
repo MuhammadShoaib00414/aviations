@@ -771,7 +771,8 @@ class StaffWatchController extends Controller
                     'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                     "group"      => "<a data-id='{$roster_service->row}' data-uname='{$employee_name}' class='color-green' >{$employee_name}</a>",
                     'className'  => $abbr,
-                    'content'    => "<div id='{$roster_service->row}'  data-name='{$employee_name}' data-staff_sequences='{$roster_service->id}' onclick='openModal(this)' class='row fw-flight-item'>{$display}</div>"
+                    // "<div id='flight-{$flight_id}' data-airline_id='{$sla_flight->airline_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
+                    'content'    => "<div id='{$roster_service->row}'  data-name='{$employee_name}' data-staff_sequences='{$roster_service->id}' onclick='openModal(this)' class='row fw-flight-item context-menu-one'>{$display}</div>"
                 ];
             }
         }
@@ -1638,7 +1639,141 @@ class StaffWatchController extends Controller
                         ->get();
         return view('pages.staff-sequence.modals.change_line', compact('lines', 'row', 'staff_sequences_id'));
     }
+    
+    public function addRow(Request $request){
+        $request->validate([
+            'staff_sequences_id' => 'required',
+            'row' => 'required',
+            'date' => 'required',
+            'airport_id' => 'required',
+        ]);
 
+
+        $startDate              = Carbon::parse($request->get('date'));
+        $endDate                = Carbon::parse($request->get('date'));
+        $jsonData               = [];
+        $airport_id             = $request->get('airport_id');
+        $row                    = $request->get('row');
+        $staff_sequences_id                    = $request->get('staff_sequences_id');
+
+        $lines = StaffSequence::where('is_active', 1)
+                        ->where('airport_id', $airport_id)
+                        ->where('row', '!=', null)
+                        ->select('row')
+                        ->whereBetween('date', [$startDate, $endDate])
+                        ->groupBy('row')
+                        ->orderBy('row')
+                        ->get();
+        return view('pages.staff-sequence.modals.add_row', compact('lines', 'row', 'staff_sequences_id', 'airport_id'));
+    }
+    
+    public function addRowUpdate(Request $request){
+        $request->validate([
+            'after_row'    => 'required',
+            'airport_id'    => 'required',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $after_row  = $request->get('after_row');
+            $airport_id  = $request->get('airport_id');
+
+            $lines     = StaffSequence::where('row', '>', $after_row)->get();
+
+            $lines->map(function ($lines) use ($after_row) {
+                if ($lines) {
+                    $lines->row = $lines->row+1;
+                    $lines->save();
+                }
+            });
+
+
+            $jsonData = [
+                'date'        => $lines[0]->date,
+                'row'         => $after_row+1,
+                'airport_id'  => $airport_id,
+                'is_active'   => 1,
+                'created_at'  => now(),
+                'updated_at'  => now(),
+            ];
+        if($jsonData){
+            StaffSequence::insert($jsonData);
+        }
+
+            DB::commit();
+            return response()->json(['success' => true, 'message' => 'Updated successfully. ']);
+        } catch (\Exception $e) {
+            DB::rollback();
+            return response()->json(['error' => false, 'message' => 'something went wrong. ']);
+        }
+    }
+    
+    public function swapRow(Request $request){
+        $request->validate([
+            'staff_sequences_id' => 'required',
+            'row' => 'required',
+            'date' => 'required',
+            'airport_id' => 'required',
+        ]);
+
+
+        $startDate              = Carbon::parse($request->get('date'));
+        $endDate                = Carbon::parse($request->get('date'));
+        $jsonData               = [];
+        $airport_id             = $request->get('airport_id');
+        $row                    = $request->get('row');
+        $staff_sequences_id                    = $request->get('staff_sequences_id');
+
+        $lines = StaffSequence::where('is_active', 1)
+                        ->where('airport_id', $airport_id)
+                        ->where('row', '!=', null)
+                        ->select('row')
+                        ->whereBetween('date', [$startDate, $endDate])
+                        ->groupBy('row')
+                        ->orderBy('row')
+                        ->get();
+        return view('pages.staff-sequence.modals.swap_row', compact('lines', 'row', 'staff_sequences_id'));
+    }
+
+    public function swapRowUpdate(Request $request)
+    {
+        $request->validate([
+            'staff_sequences_id' => 'required',
+            'row_number_from'    => 'required',
+            'row_number_to'      => 'required',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $id        = $request->get('staff_sequences_id');
+            $row_from  = $request->get('row_number_from');
+            $row_to    = $request->get('row_number_to');
+
+            $lines_from     = StaffSequence::where('row', $row_from)->get();
+            $lines_to       = StaffSequence::where('row', $row_to)->get();
+
+
+
+            $lines_from->map(function ($lines_from) use ($row_to) {
+                if ($lines_from) {
+                    $lines_from->row = $row_to;
+                    $lines_from->save();
+                }
+            });
+
+            $lines_to->map(function ($lines_to) use ($row_from) {
+                if ($lines_to) {
+                    $lines_to->row = $row_from;
+                    $lines_to->save();
+                }
+            });
+            DB::commit();
+            return response()->json(['success' => true, 'message' => 'Updated successfully. ']);
+        } catch (\Exception $e) {
+            DB::rollback();
+            return response()->json(['error' => false, 'message' => 'something went wrong. ']);
+        }
+    }
 
     public function changeRowUpdate(Request $request)
     { 
