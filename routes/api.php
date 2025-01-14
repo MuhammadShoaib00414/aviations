@@ -37,6 +37,10 @@ Route::get('/staff-watch/ajax-sequence-flag', [FlightWatchController::class, 'aj
 // Route::get('/staff-watch/ajax-load-timelines', [FlightWatchController::class, 'ajaxSequenceFlag'])->name('ajaxSequenceFlag');
 Route::get('/staff-sequence/ajax-get-range', [StaffWatchController::class, 'getSequenceTimelineData']);
 Route::get('/staff-sequence/create-staff-sequence', [StaffWatchController::class, 'createStaffSequenceTimelineData']);
+Route::get('/staff-sequence/add-row', [StaffWatchController::class, 'addRow'])->name('addRow');
+Route::POST('/staff-sequence/add-row-update', [StaffWatchController::class, 'addRowUpdate'])->name('addRowUpdate');
+Route::get('/staff-sequence/swap-row', [StaffWatchController::class, 'swapRow'])->name('swapRow');
+Route::post('/staff-sequence/swap-row-update', [StaffWatchController::class, 'swapRowUpdate'])->name('swapRowUpdate');
 Route::get('/staff-sequence/change-row', [StaffWatchController::class, 'changeRow'])->name('changeRow');
 Route::post('/staff-sequence/change-row-update', [StaffWatchController::class, 'changeRowUpdate'])->name('changeRowUpdate');
 Route::post('/staff-sequence-draff', [StaffWatchController::class, 'staffSequenceDraff'])->name('staffSequenceDraff');
