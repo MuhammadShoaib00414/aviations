@@ -1256,13 +1256,18 @@ class StaffWatchController extends Controller
         $request->validate([
             'after_row'  => 'required',
             'airport_id' => 'required',
+            'date'       => 'required',
         ]);
 
         DB::beginTransaction();
         try {
             $after_row  = $request->get('after_row');
             $airport_id = $request->get('airport_id');
-            $lines      = StaffSequence::where('row', '>', $after_row)->get();
+            $date       = Carbon::parse($request->get('date'));
+            $lines      = StaffSequence::where('row', '>', $after_row)
+                                        ->where('airport_id', $airport_id)
+                                        ->where('date', $date)
+                                        ->get();
 
             $lines->map(function ($lines) use ($after_row) {
                 if ($lines) {
