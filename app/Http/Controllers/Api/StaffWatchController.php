@@ -1277,7 +1277,7 @@ class StaffWatchController extends Controller
             });
 
             $jsonData = [
-                'date'        => $lines[0]->date,
+                'date'        => $date,
                 'row'         => $after_row+1,
                 'airport_id'  => $airport_id,
                 'is_active'   => 1,
