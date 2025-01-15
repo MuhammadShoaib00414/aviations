@@ -761,7 +761,7 @@ class StaffWatchController extends Controller
                 $flight_info   = $roster_flight->flight_info ?? '';
                 $aircraft_type = $roster_flight->aircraftType->icao ?? '';
                 $abbr          = $service->abbr ?? '';
-                if(isset($flight_info)){
+                if(isset($flight_info) && $flight_info != ''){
 
                     $display       = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
                 }else{
