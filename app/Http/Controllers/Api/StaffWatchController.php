@@ -765,7 +765,7 @@ class StaffWatchController extends Controller
 
                     $display       = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
                 }else{
-                    $abbr= $roster_service->row;
+                    $abbr= 'sss';
                     $display       ='';
                 }
                 $jsonData[] = [
