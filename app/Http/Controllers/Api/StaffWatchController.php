@@ -761,7 +761,12 @@ class StaffWatchController extends Controller
                 $flight_info   = $roster_flight->flight_info ?? '';
                 $aircraft_type = $roster_flight->aircraftType->icao ?? '';
                 $abbr          = $service->abbr ?? '';
-                $display       = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
+                if(isset($flight_info)){
+
+                    $display       = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
+                }else{
+                    $display       ='';
+                }
                 $jsonData[] = [
                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                     'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
