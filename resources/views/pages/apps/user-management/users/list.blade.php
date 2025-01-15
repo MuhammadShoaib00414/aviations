@@ -15,11 +15,31 @@
             text-align: right;
             /* Align the Select All checkbox to the right */
         }
+
+        .toggleTable table tr,
+        .toggleTable table tr td {
+            background-color: white !important
+        }
+
+        .table-striped>tbody>tr:nth-of-type(odd)>*,
+        .table-striped>tbody>tr:nth-of-type(even)>* {
+            --bs-table-bg-type: white !important;
+        }
+
+        .tableStandard tr:nth-child(even),
+        .tableStandard tr:nth-child(odd),
+        {
+        background: #ffffff !important;
+        }
+
+        .toggleTable table {
+            background-color: white
+        }
     </style>
 
 
     @section('title')
-    User Admin
+        User Admin
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -40,20 +60,24 @@
                     <hr class="m-0">
                     <div class="col mx-4 mt-4">
                         <label class="ms-2 mb-0">First Name</label>
-                        <input class="input rounded h-25px" name="employee_first_name" id="input4" value="{{ request('employee_first_name') }}">
+                        <input class="input rounded h-25px" name="employee_first_name" id="input4"
+                            value="{{ request('employee_first_name') }}">
                     </div>
 
                     <div class="col mx-4 mt-4">
                         <label class="ms-2 mb-0">Last Name</label>
-                        <input class="input rounded h-25px" name="employee_last_name" id="input4" value="{{ request('employee_last_name') }}">
+                        <input class="input rounded h-25px" name="employee_last_name" id="input4"
+                            value="{{ request('employee_last_name') }}">
                     </div>
 
                     <div class="col mx-4 mt-4">
                         <label class="ms-2 mb-0">Department</label>
                         <select class="input rounded h-25px" name="department">
                             <option value="">All</option>
-                            @foreach($departments as $dep)
-                            <option value="{{ $dep->id }}" {{ request('department') == $dep->id ? 'selected' : '' }}>{{ $dep->name }}</option>
+                            @foreach ($departments as $dep)
+                                <option value="{{ $dep->id }}"
+                                    {{ request('department') == $dep->id ? 'selected' : '' }}>{{ $dep->name }}
+                                </option>
                             @endforeach
                         </select>
                     </div>
@@ -62,8 +86,10 @@
                         <label class="ms-2 mb-0">Privilege</label>
                         <select class="input rounded h-25px" name="employee_role">
                             <option value="" selected>All</option>
-                            @foreach($filteredRoles as $val)
-                            <option value="{{ $val->id }}" {{ request('employee_role') == $val->id ? 'selected' : '' }}>{{ $val->name }}</option>
+                            @foreach ($filteredRoles as $val)
+                                <option value="{{ $val->id }}"
+                                    {{ request('employee_role') == $val->id ? 'selected' : '' }}>{{ $val->name }}
+                                </option>
                             @endforeach
                         </select>
                     </div>
@@ -71,15 +97,18 @@
                 </div>
             </div>
             <div class="card-footer p-3">
-                <div class="row justify-content-end pe-lg-6">
-                    <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
-                        <a href="{{ route('admin-list') }}" class="submitButton mx-0 submitButton-red">
-                            Reset
+                <div class="row">
+                    <div class="col-12 mt-1 px-1 d-flex justify-content-end pe-lg-6">
+                        <a href="{{ route('admin-list') }}">
+                            <button type="button"
+                                class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5">
+                                Reset
+                                <i class="fa-refresh  fa-solid"></i></button>
                         </a>
-                    </div>
-                    <div class="col-lg-1 col-sm-6 mt-1 px-1">
-                        <button type="submit" class="submitButton mx-0">
+                        <button type="submit"
+                            class="submitButton generateBtn h-30px d-flex justify-content-between align-items-center w-95px ms-0">
                             Search
+                            <i class="fa-search  fa-solid"></i>
                         </button>
                     </div>
                 </div>
@@ -89,21 +118,8 @@
 
 
     <div class="row mt-2">
-        <div class="col searchCol ms-7">
-            <div class="d-flex align-items-center position-relative my-1">
-                <!-- <i>
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
-                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                    class="input rounded py-2 w-250px ps-4" placeholder="Search"> -->
-                <div class="mb-3">
-                    <input type="search" class="form-control w-200px" id="tableSearch" placeholder="Search...">
-                </div>
-            </div>
-        </div>
-        <div class="col-sm-5 mt-1 pe-lg-8">
-            <div class="d-flex justify-content-end exportBtns pe-4">
+        <div class="col-12 mt-1">
+            <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
@@ -189,90 +205,88 @@
             </thead>
             <tbody>
 
-                @foreach($employees as $employee)
+                @foreach ($employees as $employee)
+                    <tr class="toggleRow" data-id="{{ $employee->id }}">
+                        <td class="text-center align-middle text-nowrap px-5">{{ $loop->iteration }}</td>
+                        <td class="align-middle text-nowrap px-5">
+                            <span class="theme-avtar">
+                                <img id="blah" width="35" src="{{ $employee->profileImage }}" />
+                            </span>
+                        </td>
+                        <td class="align-middle text-nowrap px-5">{{ $employee->first_name }}</td>
+                        <td class="align-middle text-nowrap px-5">{{ $employee->last_name }}</td>
+                        <td class="align-middle text-nowrap px-5">{{ $employee->user->email }}</td>
+                        <td class="align-middle text-nowrap px-5">
+                            @php
+                                $airport_name = DB::table('airports')
+                                    ->where('id', $employee->user?->airport_id)
+                                    ->first();
+                                if ($airport_name) {
+                                    echo $airport_name->iata_code;
+                                } else {
+                                    echo 'N/A';
+                                }
+                            @endphp
+                        </td>
+                        <td class="align-middle text-nowrap px-5">
+                            {{ $employee->user->type }}
+                        </td>
+                        <td class="align-middle text-nowrap px-5">{{ $employee->department->name ?? '-' }}
+                        </td>
+                        <td class="align-middle text-nowrap px-5">{{ $employee->position->name ?? '-' }}
+                        </td>
+                        <td class="align-middle text-nowrap px-5">
+                            @if ($employee->is_active == 1)
+                                <span class="badge badge-light-success">Activated</span>
+                            @else
+                                <span class="badge badge-light-danger">Deactivated</span>
+                            @endif
+                        </td>
+                        <td class="text-start toggleRow">
+                            <div class="d-flex justify-content-center align-items-center">
+                                <select name="privilege" class="input rounded w-150px h-25px"
+                                    id="privilege_{{ $employee->id }}">
+                                    <option value="" disabled selected>Select a role</option>
+                                    @foreach ($filteredRoles as $role)
+                                        <option value="{{ $role->id }}"
+                                            {{ $employee->user->type == $role->name ? 'selected' : '' }}>
+                                            {{ $role->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
 
-                <tr class="toggleRow" data-id="{{ $employee->id }}">
-                    <td class="text-center align-middle text-nowrap px-5">{{ $loop->iteration }}</td>
-                    <td class="text-center align-middle text-nowrap px-5">
-                        <span class="theme-avtar">
-                            <img id="blah" width="35"
-                                src="{{ isset($employee->user) && !empty($employee->user->avatar) ? asset('uploads/avatar/' . $employee->user->avatar) : asset('uploads/avatar/avatar.png') }}" />
-
-                        </span>
-                    </td>
-                    <td class="text-center align-middle text-nowrap px-5">{{ $employee->first_name }}</td>
-                    <td class="text-center align-middle text-nowrap px-5">{{ $employee->last_name }}</td>
-                    <td class="text-center align-middle text-nowrap px-5">{{ $employee->user->email }}</td>
-                    <td class="text-center align-middle text-nowrap px-5">
-                        @php
-                        $airport_name = DB::table('airports')
-                        ->where('id', $employee->user?->airport_id)
-                        ->first();
-                        if ($airport_name) {
-                        echo $airport_name->iata_code;
-                        } else {
-                        echo 'N/A';
-                        }
-                        @endphp
-                    </td>
-                    <td class="text-center align-middle text-nowrap px-5">
-                        {{ $employee->user->type }}
-                    </td>
-                    <td class="text-center align-middle text-nowrap px-5">{{ $employee->department->name ?? '-' }}</td>
-                    <td class="text-center align-middle text-nowrap px-5">{{ $employee->position->name ?? '-'}}</td>
-                    <td class="text-center align-middle text-nowrap px-5">
-                        @if($employee->is_active == 1)
-                        <span class="badge badge-light-success">Activated</span>
-                        @else
-                        <span class="badge badge-light-danger">Deactivated</span>
-                        @endif
-                    </td>
-                    <td class="text-start toggleRow">
-                        <div class="d-flex justify-content-center align-items-center">
-                            <select name="privilege" class="input rounded w-200px h-25px" id="privilege_{{ $employee->id }}">
-                                <option value="" disabled selected>Select a role</option>
-                                @foreach($filteredRoles as $role)
-                                <option value="{{ $role->id }}" {{ $employee->user->type == $role->name ? 'selected' : '' }}>
-                                    {{ $role->name }}
-                                </option>
-                                @endforeach
-                            </select>
-
-                            <!-- <button type="button" class="btn btn-sm btn-success ms-2 save-btn" data-id="{{ $employee->id }}">Save</button>
+                                <!-- <button type="button" class="btn btn-sm btn-success ms-2 save-btn" data-id="{{ $employee->id }}">Save</button>
                               -->
-                            <button type="button" class="submitButton submitButton-green py-2 h-25px w-50px save-btn"
-                                data-id="{{ $employee->id }}"
-                                data-user-id="{{ $employee->user->id }}">Save</button>
+                                <button type="button"
+                                    class="submitButton submitButton-green py-2 h-25px w-50px save-btn"
+                                    data-id="{{ $employee->id }}"
+                                    data-user-id="{{ $employee->user->id }}">Save</button>
 
-                        </div>
-                    </td>
-                    <td class="text-center align-middle text-nowrap px-5">
-                        <div class="d-flex justify-content-center align-items-center">
-                            <select name="user_actions"
-                                class="input rounded w-200px h-25px user-actions-select"
-                                id="user_actions_{{ $employee->id }}"
-                                data-id="{{ $employee->id }}"
-                                data-user-id="{{ $employee->user->id }}">
-                                <option value="">Select an action</option>
-                                <option value="Delete staff">Delete staff</option>
-                                <option value="Bypass Proxy">Bypass Proxy</option>
-                                <option value="Permanent delete staff">Permanent delete staff</option>
-                                <option value="Activate staff">Activate staff</option>
-                                <option value="Reset password">Reset password</option>
-                                <option value="Forget device">Forget device</option>
-                                <option value="Delete session">Delete session</option>
-                                <option value="Block IP">Block IP</option>
-                                <option value="View Logs">View Logs</option>
-                                <option value="View Demographics">View Demographics</option>
-                            </select>
-                        </div>
-                    </td>
-
+                            </div>
+                        </td>
+                        <td class="align-middle text-nowrap px-5">
+                            <div class="d-flex justify-content-center align-items-center">
+                                <select name="user_actions" class="input rounded w-150px h-25px user-actions-select"
+                                    id="user_actions_{{ $employee->id }}" data-id="{{ $employee->id }}"
+                                    data-user-id="{{ $employee->user->id }}">
+                                    <option value="">Select an action</option>
+                                    <option value="Delete staff">Delete staff</option>
+                                    <option value="Bypass Proxy">Bypass Proxy</option>
+                                    <option value="Permanent delete staff">Permanent delete staff</option>
+                                    <option value="Activate staff">Activate staff</option>
+                                    <option value="Reset password">Reset password</option>
+                                    <option value="Forget device">Forget device</option>
+                                    <option value="Delete session">Delete session</option>
+                                    <option value="Block IP">Block IP</option>
+                                    <option value="View Logs">View Logs</option>
+                                    <option value="View Demographics">View Demographics</option>
+                                </select>
+                            </div>
+                        </td>
 
 
-                </tr>
 
-
+                    </tr>
                 @endforeach
 
             </tbody>
@@ -281,49 +295,46 @@
 
 
     @push('scripts')
-    <script>
-        $(document).ready(function() {
+        <script>
+            $(document).ready(function() {
 
-            window.userTable = $('#userTable').DataTable({
-                processing: true,
-                searching: true,
-                paging: true,
-                pageLength: 500,
-                lengthMenu: [
-                    [10, 25, 50, 100, 500, -1],
-                    [10, 25, 50, 100, 500, "All"]
-                ],
-                fixedHeader: true,
-                scrollX: true,
-                fixedColumns: {
-                    leftColumns: 3,
-                    rightColumns: 2,
-                }
-            });
-            $('#tableSearch').on('keyup', function() {
-                userTable.search(this.value).draw();
-            });
+                window.userTable = $('#userTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 3
+                    }
+                });
 
 
-            $(document).on("click", ".toggleRow", function(e) {
-                if (!$(e.target).is("select, button, input, label")) {
-                    const tr = $(this).closest('tr');
-                    const row = userTable.row(tr);
-                    const employeeId = $(this).data("id");
-                    const selectedRole = $(this).find('select[name="privilege"]').val();
+                $(document).on("click", ".toggleRow", function(e) {
+                    if (!$(e.target).is("select, button, input, label")) {
+                        const tr = $(this).closest('tr');
+                        const row = userTable.row(tr);
+                        const employeeId = $(this).data("id");
+                        const selectedRole = $(this).find('select[name="privilege"]').val();
 
-                    if (row.child.isShown()) {
-                        row.child.hide();
-                        tr.removeClass('shown');
-                    } else if (selectedRole) {
-                        userTable.rows().every(function() {
-                            if (this.child.isShown()) {
-                                this.child.hide();
-                                $(this.node()).removeClass('shown');
-                            }
-                        });
+                        if (row.child.isShown()) {
+                            row.child.hide();
+                            tr.removeClass('shown');
+                        } else if (selectedRole) {
+                            userTable.rows().every(function() {
+                                if (this.child.isShown()) {
+                                    this.child.hide();
+                                    $(this.node()).removeClass('shown');
+                                }
+                            });
 
-                        const permissionTable = `
+                            const permissionTable = `
                     <div class="data-table table-responsive align-top toggleTable">
                         <table class="table tableStandard table-striped table-sm mb-0 align-top">
                             <thead>
@@ -341,187 +352,189 @@
                     </div>
                 `;
 
-                        row.child(permissionTable).show();
-                        tr.addClass('shown');
-                        // fetchPermissions(selectedRole, employeeId, $(row.child()));
-                    }
-                }
-            });
-        });
-        $(document).on('change', '.user-actions-select', function() {
-            var employeeId = $(this).data('id');
-            var userId = $(this).data('user-id');
-            var selectedAction = $(this).val();
-            var selectElement = $(this);
-            if (selectedAction !== "") {
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "Do you want to perform the '" + selectedAction + "' action?",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, do it!'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        if (selectedAction === 'View Logs') {
-                            window.location.href = '/user/' + userId + '/logs';
-                            return;
+                            row.child(permissionTable).show();
+                            tr.addClass('shown');
+                            // fetchPermissions(selectedRole, employeeId, $(row.child()));
                         }
-                        $.ajax({
-                            url: '/handle-user-action/' + employeeId,
-                            type: 'POST',
-                            data: {
-                                _token: '{{ csrf_token() }}',
-                                employee_id: employeeId,
-                                user_id: userId,
-                                user_actions: selectedAction
-                            },
-                            success: function(response) {
-                                console.log(response);
-                                if (response.success === true) {
-                                    // Swal.fire(
-                                    //     'Success!',
-                                    //     'Action performed successfully.',
-                                    //     'success'
-                                    // ).then(() => {
-                                    location.reload();
-                                    // });
-                                } else {
+                    }
+                });
+            });
+            $(document).on('change', '.user-actions-select', function() {
+                var employeeId = $(this).data('id');
+                var userId = $(this).data('user-id');
+                var selectedAction = $(this).val();
+                var selectElement = $(this);
+                if (selectedAction === 'View Logs') {
+                    window.location.href = '/user/' + userId + '/logs';
+                    return;
+                }
+                if (selectedAction !== "") {
+                    Swal.fire({
+                        title: 'Are you sure?',
+                        text: "Do you want to perform the '" + selectedAction + "' action?",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'Yes, do it!'
+                    }).then((result) => {
+
+                        if (result.isConfirmed) {
+
+                            $.ajax({
+                                url: '/handle-user-action/' + employeeId,
+                                type: 'POST',
+                                data: {
+                                    _token: '{{ csrf_token() }}',
+                                    employee_id: employeeId,
+                                    user_id: userId,
+                                    user_actions: selectedAction
+                                },
+                                success: function(response) {
+                                    console.log(response);
+                                    if (response.success === true) {
+                                        // Swal.fire(
+                                        //     'Success!',
+                                        //     'Action performed successfully.',
+                                        //     'success'
+                                        // ).then(() => {
+                                        location.reload();
+                                        // });
+                                    } else {
+                                        Swal.fire(
+                                            'Error!',
+                                            'Something went wrong. Please try again.',
+                                            'error'
+                                        );
+                                    }
+                                },
+                                error: function(error) {
+                                    console.error(error);
                                     Swal.fire(
                                         'Error!',
-                                        'Something went wrong. Please try again.',
+                                        'An unexpected error occurred.',
                                         'error'
                                     );
                                 }
-                            },
-                            error: function(error) {
-                                console.error(error);
-                                Swal.fire(
-                                    'Error!',
-                                    'An unexpected error occurred.',
-                                    'error'
-                                );
-                            }
-                        });
-                    } else {
-                        selectElement.val(''); // Reset select value if cancelled
-                    }
-                });
-            }
-        });
-
-        $(document).ready(function() {
-
-            $('.save-btn').on('click', function() {
-                let employeeId = $(this).data('id');
-                let selectedRoleId = $('#privilege_' + employeeId).val();
-                let userId = $(this).data('user-id');
-
-                let selectedPermissions = [];
-                $(this)
-                    .closest('tr')
-                    .next()
-                    .find('input[name="permissions[]"]:checked')
-                    .each(function() {
-                        selectedPermissions.push(parseInt($(this).val()));
+                            });
+                        } else {
+                            selectElement.val(''); // Reset select value if cancelled
+                        }
                     });
-                // let selectedAction = $('#user_actions_' + employeeId).val(); // Get selected action value
-
-
-                $.ajax({
-                    url: '{{ url("/update-user-type") }}/' + employeeId,
-                    type: 'POST',
-                    data: {
-                        _token: '{{ csrf_token() }}',
-                        privilege: selectedRoleId,
-                        permissions: selectedPermissions,
-                        // user_actions: selectedAction, // Add selectedAction here
-
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            // alert('Role updated successfully!');
-                            location.reload();
-                        } else {
-                            alert('Failed to update the role.');
-                        }
-                    },
-                    error: function() {
-                        alert('An error occurred.');
-                    },
-                });
-            });
-
-
-        });
-
-
-        $(document).ready(function() {
-            $(".toggleTable").hide();
-
-            // Row click event to toggle the permissions table
-            $(".toggleRow").on("click", function(e) {
-                // Ensure the target is not a select, button, or input element
-                if (!$(e.target).is("select, button, input, label")) {
-                    // Get the next row for the current clicked row to toggle
-                    const permissionRow = $(this).closest("tr").next().find(".toggleTable");
-                    const employeeId = $(this).data("id");
-                    const selectedRole = $(this).find('select[name="privilege"]').val();
-
-                    // Close all other open permission tables
-                    $(".toggleTable").not(permissionRow).slideUp(500);
-
-                    // If the selected role exists, toggle the visibility of the permissions table
-                    if (selectedRole) {
-                        if (permissionRow.is(":visible")) {
-                            permissionRow.slideUp(500);
-                        } else {
-                            // Fetch permissions and display
-                            fetchPermissions(selectedRole, employeeId, permissionRow);
-                        }
-                    }
                 }
             });
 
-            // When a role is changed, fetch permissions dynamically (without showing the table yet)
-            $('select[name="privilege"]').change(function() {
-                const roleId = $(this).val();
-                const employeeId = $(this).closest("tr").data("id");
+            $(document).ready(function() {
 
-                if (!roleId) return;
+                $('.save-btn').on('click', function() {
+                    let employeeId = $(this).data('id');
+                    let selectedRoleId = $('#privilege_' + employeeId).val();
+                    let userId = $(this).data('user-id');
 
-                // Fetch permissions for the selected role, without showing the table immediately
-                fetchPermissions(roleId, employeeId, null);
+                    let selectedPermissions = [];
+                    $(this)
+                        .closest('tr')
+                        .next()
+                        .find('input[name="permissions[]"]:checked')
+                        .each(function() {
+                            selectedPermissions.push(parseInt($(this).val()));
+                        });
+                    // let selectedAction = $('#user_actions_' + employeeId).val(); // Get selected action value
+
+
+                    $.ajax({
+                        url: '{{ url('/update-user-type') }}/' + employeeId,
+                        type: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            privilege: selectedRoleId,
+                            permissions: selectedPermissions,
+                            // user_actions: selectedAction, // Add selectedAction here
+
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                // alert('Role updated successfully!');
+                                location.reload();
+                            } else {
+                                alert('Failed to update the role.');
+                            }
+                        },
+                        error: function() {
+                            alert('An error occurred.');
+                        },
+                    });
+                });
+
+
             });
 
 
+            $(document).ready(function() {
+                $(".toggleTable").hide();
 
-            // $('select[name="privilege"]').change(function() {
-            //     let roleId = $(this).val();
-            //     let employeeId = $(this).closest("tr").data("id");
+                // Row click event to toggle the permissions table
+                $(".toggleRow").on("click", function(e) {
+                    // Ensure the target is not a select, button, or input element
+                    if (!$(e.target).is("select, button, input, label")) {
+                        // Get the next row for the current clicked row to toggle
+                        const permissionRow = $(this).closest("tr").next().find(".toggleTable");
+                        const employeeId = $(this).data("id");
+                        const selectedRole = $(this).find('select[name="privilege"]').val();
 
-            //     if (!roleId) return;
-            function fetchPermissions(roleId, employeeId, permissionRow) {
-                $.ajax({
-                    url: "{{ route('get-role-permissions') }}",
-                    method: "POST",
-                    data: {
-                        _token: "{{ csrf_token() }}",
-                        role_id: roleId,
-                        employee_id: employeeId
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            let permissionsHtml = "";
+                        // Close all other open permission tables
+                        $(".toggleTable").not(permissionRow).slideUp(500);
 
-                            response.permissionsByModule.forEach((module) => {
-                                permissionsHtml += `
+                        // If the selected role exists, toggle the visibility of the permissions table
+                        if (selectedRole) {
+                            if (permissionRow.is(":visible")) {
+                                permissionRow.slideUp(500);
+                            } else {
+                                // Fetch permissions and display
+                                fetchPermissions(selectedRole, employeeId, permissionRow);
+                            }
+                        }
+                    }
+                });
+
+                // When a role is changed, fetch permissions dynamically (without showing the table yet)
+                $('select[name="privilege"]').change(function() {
+                    const roleId = $(this).val();
+                    const employeeId = $(this).closest("tr").data("id");
+
+                    if (!roleId) return;
+
+                    // Fetch permissions for the selected role, without showing the table immediately
+                    fetchPermissions(roleId, employeeId, null);
+                });
+
+
+
+                // $('select[name="privilege"]').change(function() {
+                //     let roleId = $(this).val();
+                //     let employeeId = $(this).closest("tr").data("id");
+
+                //     if (!roleId) return;
+                function fetchPermissions(roleId, employeeId, permissionRow) {
+                    $.ajax({
+                        url: "{{ route('get-role-permissions') }}",
+                        method: "POST",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            role_id: roleId,
+                            employee_id: employeeId
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                let permissionsHtml = "";
+
+                                response.permissionsByModule.forEach((module) => {
+                                    permissionsHtml += `
         <tr>
-            <td rowspan="${module.row_span}">
-                <input type="checkbox" value="${module.permission_id}" 
-                       name="permissions[]" 
-                       id="module-${module.permission_id}" 
+            <td rowspan="${module.row_span}" style="border-right: 1px solid lightgray !important;">
+                <input type="checkbox" value="${module.permission_id}"
+                       name="permissions[]"
+                       id="module-${module.permission_id}"
                        class="module-checkbox"
                        data-module-id="${module.permission_id}"
                        ${response.role_has_permissions.includes(module.permission_id) ? 'checked' : ''}>
@@ -529,14 +542,14 @@
             </td>
         `;
 
-                                module.children.forEach((subModule, subModuleIndex) => {
-                                    if (subModuleIndex > 0) permissionsHtml += `<tr>`;
+                                    module.children.forEach((subModule, subModuleIndex) => {
+                                        if (subModuleIndex > 0) permissionsHtml += `<tr>`;
 
-                                    permissionsHtml += `
-            <td rowspan="${subModule.row_span}">
-                <input type="checkbox" value="${subModule.permission_id}" 
-                       name="permissions[]" 
-                       id="submodule-${subModule.permission_id}" 
+                                        permissionsHtml += `
+            <td rowspan="${subModule.row_span}" style="border: 1px solid lightgray !important;">
+                <input type="checkbox" value="${subModule.permission_id}"
+                       name="permissions[]"
+                       id="submodule-${subModule.permission_id}"
                        class="submodule-checkbox"
                        data-module-parent="${module.permission_id}"
                        data-submodule-id="${subModule.permission_id}"
@@ -545,14 +558,15 @@
             </td>
             `;
 
-                                    subModule.children.forEach((link, linkIndex) => {
-                                        if (linkIndex > 0) permissionsHtml += `<tr>`;
+                                        subModule.children.forEach((link, linkIndex) => {
+                                            if (linkIndex > 0) permissionsHtml +=
+                                                `<tr>`;
 
-                                        permissionsHtml += `
-                <td rowspan="${link.row_span}">
-                    <input type="checkbox" value="${link.permission_id}" 
-                           name="permissions[]" 
-                           id="link-${link.permission_id}" 
+                                            permissionsHtml += `
+                <td rowspan="${link.row_span}" style="border: 1px solid lightgray !important;">
+                    <input type="checkbox" value="${link.permission_id}"
+                           name="permissions[]"
+                           id="link-${link.permission_id}"
                            class="link-checkbox"
                            data-module-parent="${module.permission_id}"
                            data-submodule-parent="${subModule.permission_id}"
@@ -562,14 +576,17 @@
                 </td>
                 `;
 
-                                        link.children.forEach((subLink, subLinkIndex) => {
-                                            if (subLinkIndex > 0) permissionsHtml += `<tr>`;
+                                            link.children.forEach((subLink,
+                                                subLinkIndex) => {
+                                                if (subLinkIndex > 0)
+                                                    permissionsHtml +=
+                                                    `<tr>`;
 
-                                            permissionsHtml += `
-                    <td>
-                        <input type="checkbox" value="${subLink.permission_id}" 
-                               name="permissions[]" 
-                               id="sublink-${subLink.permission_id}" 
+                                                permissionsHtml += `
+                    <td style="border: 1px solid lightgray !important;">
+                        <input type="checkbox" value="${subLink.permission_id}"
+                               name="permissions[]"
+                               id="sublink-${subLink.permission_id}"
                                class="sublink-checkbox"
                                data-module-parent="${module.permission_id}"
                                data-submodule-parent="${subModule.permission_id}"
@@ -578,14 +595,16 @@
                                ${response.role_has_permissions.includes(subLink.permission_id) ? 'checked' : ''}>
                         <label for="sublink-${subLink.permission_id}">${subLink.name}</label>
                     </td>
-                    <td>
+                    <td style="border: 1px solid lightgray !important;">
                     `;
 
-                                            subLink.children.forEach((permission) => {
-                                                permissionsHtml += `
-                        <input type="checkbox" value="${permission.permission_id}" 
-                               name="permissions[]" 
-                               id="permission-${permission.permission_id}" 
+                                                subLink.children.forEach((
+                                                    permission) => {
+                                                    permissionsHtml
+                                                        += `
+                        <input type="checkbox" value="${permission.permission_id}"
+                               name="permissions[]"
+                               id="permission-${permission.permission_id}"
                                class="permission-checkbox"
                                data-module-parent="${module.permission_id}"
                                data-submodule-parent="${subModule.permission_id}"
@@ -594,169 +613,172 @@
                                ${response.role_has_permissions.includes(permission.permission_id) ? 'checked' : ''}>
                         <label for="permission-${permission.permission_id}">${permission.name}</label>
                         `;
+                                                });
+
+                                                permissionsHtml += `</td>`;
+                                                if (subLinkIndex > 0)
+                                                    permissionsHtml +=
+                                                    `</tr>`;
                                             });
 
-                                            permissionsHtml += `</td>`;
-                                            if (subLinkIndex > 0) permissionsHtml += `</tr>`;
+                                            if (linkIndex > 0) permissionsHtml +=
+                                                `</tr>`;
                                         });
 
-                                        if (linkIndex > 0) permissionsHtml += `</tr>`;
+                                        if (subModuleIndex > 0) permissionsHtml += `</tr>`;
                                     });
 
-                                    if (subModuleIndex > 0) permissionsHtml += `</tr>`;
+                                    permissionsHtml += `</tr>`;
                                 });
 
-                                permissionsHtml += `</tr>`;
-                            });
+                                // Insert the permissions HTML into the table
+                                $(`#userTable tr[data-id="${employeeId}"]`)
+                                    .next()
+                                    .find("tbody")
+                                    .html(permissionsHtml);
 
-                            // Insert the permissions HTML into the table
-                            $(`#userTable tr[data-id="${employeeId}"]`)
-                                .next()
-                                .find("tbody")
-                                .html(permissionsHtml);
+                                addCheckboxHandlers();
 
-                            addCheckboxHandlers();
+                                // Remove empty checkboxes
+                                removeEmptyCheckboxes();
+                                if (permissionRow) {
+                                    permissionRow.slideDown(500);
+                                }
 
-                            // Remove empty checkboxes
-                            removeEmptyCheckboxes();
-                            if (permissionRow) {
-                                permissionRow.slideDown(500);
+                                // $(`#userTable tr[data-id="${employeeId}"]`)
+                                //     .next()
+                                //     .find(".toggleTable")
+                                //     .hide();
+                            } else {
+                                alert("Failed to fetch permissions.");
                             }
+                        },
+                        error: function() {
+                            alert("An error occurred while fetching permissions.");
+                        },
+                    });
+                }
 
-                            // $(`#userTable tr[data-id="${employeeId}"]`)
-                            //     .next()
-                            //     .find(".toggleTable")
-                            //     .hide();
-                        } else {
-                            alert("Failed to fetch permissions.");
+
+                function addCheckboxHandlers() {
+                    $('.module-checkbox').on('change', function() {
+                        const moduleId = $(this).data('module-id');
+                        const isChecked = $(this).prop('checked');
+
+                        $(`input[data-module-parent="${moduleId}"]`).prop('checked', isChecked);
+                    });
+
+                    $('.submodule-checkbox').on('change', function() {
+                        const submoduleId = $(this).data('submodule-id');
+                        const moduleId = $(this).data('module-parent');
+                        const isChecked = $(this).prop('checked');
+
+                        $(`input[data-submodule-parent="${submoduleId}"]`).prop('checked', isChecked);
+
+                        updateParentModuleCheckbox(moduleId);
+                    });
+
+                    $('.link-checkbox').on('change', function() {
+                        const linkId = $(this).data('link-id');
+                        const moduleId = $(this).data('module-parent');
+                        const submoduleId = $(this).data('submodule-parent');
+                        const isChecked = $(this).prop('checked');
+
+                        $(`input[data-link-parent="${linkId}"]`).prop('checked', isChecked);
+
+                        updateParentSubmoduleCheckbox(submoduleId);
+                        updateParentModuleCheckbox(moduleId);
+                    });
+
+                    $('.sublink-checkbox').on('change', function() {
+                        const sublinkId = $(this).data('sublink-id');
+                        const moduleId = $(this).data('module-parent');
+                        const submoduleId = $(this).data('submodule-parent');
+                        const linkId = $(this).data('link-parent');
+                        const isChecked = $(this).prop('checked');
+
+                        $(`input[data-sublink-parent="${sublinkId}"]`).prop('checked', isChecked);
+
+                        updateParentLinkCheckbox(linkId);
+                        updateParentSubmoduleCheckbox(submoduleId);
+                        updateParentModuleCheckbox(moduleId);
+                    });
+
+                    $('.permission-checkbox').on('change', function() {
+                        const moduleId = $(this).data('module-parent');
+                        const submoduleId = $(this).data('submodule-parent');
+                        const linkId = $(this).data('link-parent');
+                        const sublinkId = $(this).data('sublink-parent');
+
+                        updateParentSublinkCheckbox(sublinkId);
+                        updateParentLinkCheckbox(linkId);
+                        updateParentSubmoduleCheckbox(submoduleId);
+                        updateParentModuleCheckbox(moduleId);
+                    });
+                }
+
+                function removeEmptyCheckboxes() {
+                    $('input[type="checkbox"]').each(function() {
+                        if (!$(this).val()) {
+                            $(this).closest('td').css('visibility',
+                                'hidden'
+                                ); // Hide the entire <td> containing the checkbox without removing space
                         }
-                    },
-                    error: function() {
-                        alert("An error occurred while fetching permissions.");
-                    },
-                });
-            }
+                    });
+                }
 
+                function updateParentModuleCheckbox(moduleId) {
+                    const $moduleCheckbox = $(`input[data-module-id="${moduleId}"]`);
 
-            function addCheckboxHandlers() {
-                $('.module-checkbox').on('change', function() {
-                    const moduleId = $(this).data('module-id');
-                    const isChecked = $(this).prop('checked');
+                    const $submodules = $(`input.submodule-checkbox[data-module-parent="${moduleId}"]`);
 
-                    $(`input[data-module-parent="${moduleId}"]`).prop('checked', isChecked);
-                });
+                    const anyChecked = $submodules.filter(':checked').length > 0;
 
-                $('.submodule-checkbox').on('change', function() {
-                    const submoduleId = $(this).data('submodule-id');
-                    const moduleId = $(this).data('module-parent');
-                    const isChecked = $(this).prop('checked');
+                    $moduleCheckbox.prop('checked', anyChecked);
+                }
 
-                    $(`input[data-submodule-parent="${submoduleId}"]`).prop('checked', isChecked);
+                function updateParentSubmoduleCheckbox(submoduleId) {
+                    const $children = $(`input[data-submodule-parent="${submoduleId}"]`);
+                    const $submoduleCheckbox = $(`input[data-submodule-id="${submoduleId}"]`);
 
-                    updateParentModuleCheckbox(moduleId);
-                });
+                    const anyChecked = $children.filter(':checked').length > 0;
 
-                $('.link-checkbox').on('change', function() {
-                    const linkId = $(this).data('link-id');
-                    const moduleId = $(this).data('module-parent');
-                    const submoduleId = $(this).data('submodule-parent');
-                    const isChecked = $(this).prop('checked');
+                    $submoduleCheckbox.prop('checked', anyChecked);
 
-                    $(`input[data-link-parent="${linkId}"]`).prop('checked', isChecked);
-
-                    updateParentSubmoduleCheckbox(submoduleId);
-                    updateParentModuleCheckbox(moduleId);
-                });
-
-                $('.sublink-checkbox').on('change', function() {
-                    const sublinkId = $(this).data('sublink-id');
-                    const moduleId = $(this).data('module-parent');
-                    const submoduleId = $(this).data('submodule-parent');
-                    const linkId = $(this).data('link-parent');
-                    const isChecked = $(this).prop('checked');
-
-                    $(`input[data-sublink-parent="${sublinkId}"]`).prop('checked', isChecked);
-
-                    updateParentLinkCheckbox(linkId);
-                    updateParentSubmoduleCheckbox(submoduleId);
-                    updateParentModuleCheckbox(moduleId);
-                });
-
-                $('.permission-checkbox').on('change', function() {
-                    const moduleId = $(this).data('module-parent');
-                    const submoduleId = $(this).data('submodule-parent');
-                    const linkId = $(this).data('link-parent');
-                    const sublinkId = $(this).data('sublink-parent');
-
-                    updateParentSublinkCheckbox(sublinkId);
-                    updateParentLinkCheckbox(linkId);
-                    updateParentSubmoduleCheckbox(submoduleId);
-                    updateParentModuleCheckbox(moduleId);
-                });
-            }
-
-            function removeEmptyCheckboxes() {
-                $('input[type="checkbox"]').each(function() {
-                    if (!$(this).val()) {
-                        $(this).closest('td').css('visibility', 'hidden'); // Hide the entire <td> containing the checkbox without removing space
+                    const moduleId = $submoduleCheckbox.data('module-parent');
+                    if (moduleId) {
+                        updateParentModuleCheckbox(moduleId);
                     }
-                });
-            }
-
-            function updateParentModuleCheckbox(moduleId) {
-                const $moduleCheckbox = $(`input[data-module-id="${moduleId}"]`);
-
-                const $submodules = $(`input.submodule-checkbox[data-module-parent="${moduleId}"]`);
-
-                const anyChecked = $submodules.filter(':checked').length > 0;
-
-                $moduleCheckbox.prop('checked', anyChecked);
-            }
-
-            function updateParentSubmoduleCheckbox(submoduleId) {
-                const $children = $(`input[data-submodule-parent="${submoduleId}"]`);
-                const $submoduleCheckbox = $(`input[data-submodule-id="${submoduleId}"]`);
-
-                const anyChecked = $children.filter(':checked').length > 0;
-
-                $submoduleCheckbox.prop('checked', anyChecked);
-
-                const moduleId = $submoduleCheckbox.data('module-parent');
-                if (moduleId) {
-                    updateParentModuleCheckbox(moduleId);
                 }
-            }
 
-            function updateParentLinkCheckbox(linkId) {
-                const $children = $(`input[data-link-parent="${linkId}"]`);
-                const $linkCheckbox = $(`input[data-link-id="${linkId}"]`);
+                function updateParentLinkCheckbox(linkId) {
+                    const $children = $(`input[data-link-parent="${linkId}"]`);
+                    const $linkCheckbox = $(`input[data-link-id="${linkId}"]`);
 
-                const anyChecked = $children.filter(':checked').length > 0;
+                    const anyChecked = $children.filter(':checked').length > 0;
 
-                $linkCheckbox.prop('checked', anyChecked);
+                    $linkCheckbox.prop('checked', anyChecked);
 
-                const submoduleId = $linkCheckbox.data('submodule-parent');
-                if (submoduleId) {
-                    updateParentSubmoduleCheckbox(submoduleId);
+                    const submoduleId = $linkCheckbox.data('submodule-parent');
+                    if (submoduleId) {
+                        updateParentSubmoduleCheckbox(submoduleId);
+                    }
                 }
-            }
 
-            function updateParentSublinkCheckbox(sublinkId) {
-                const $children = $(`input[data-sublink-parent="${sublinkId}"]`);
-                const $sublinkCheckbox = $(`input[data-sublink-id="${sublinkId}"]`);
+                function updateParentSublinkCheckbox(sublinkId) {
+                    const $children = $(`input[data-sublink-parent="${sublinkId}"]`);
+                    const $sublinkCheckbox = $(`input[data-sublink-id="${sublinkId}"]`);
 
-                const anyChecked = $children.filter(':checked').length > 0;
+                    const anyChecked = $children.filter(':checked').length > 0;
 
-                $sublinkCheckbox.prop('checked', anyChecked);
+                    $sublinkCheckbox.prop('checked', anyChecked);
 
-                const linkId = $sublinkCheckbox.data('link-parent');
-                if (linkId) {
-                    updateParentLinkCheckbox(linkId);
+                    const linkId = $sublinkCheckbox.data('link-parent');
+                    if (linkId) {
+                        updateParentLinkCheckbox(linkId);
+                    }
                 }
-            }
-        });
-    </script>
-
-
+            });
+        </script>
     @endpush
 </x-default-layout>
