@@ -440,6 +440,10 @@
             .blueShade4{
                 background-color: #02435f
             }
+            .bg-none{
+                background: none !important;
+                border: none !important;
+            }
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
