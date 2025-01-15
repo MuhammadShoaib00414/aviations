@@ -25,8 +25,8 @@ class LogSuccessfulLogin
     public function handle(Login $event)
     {
         // Use a real IP for testing
-        $ip = '8.8.8.8'; // Google's DNS IP for testing
-        // $ip = request()->ip();
+        // $ip = '8.8.8.8'; // Google's DNS IP for testing
+        $ip = request()->ip();
         // $ip = '72.229.28.185';
         $location = Location::get($ip);
         // dd($location);
@@ -46,8 +46,8 @@ class LogSuccessfulLogin
     public function destroy(Request $request)
     {
         $user = Auth::user();
-        // $ip = request()->ip();
-        $ip = '8.8.8.8';
+        $ip = request()->ip();
+        // $ip = '8.8.8.8';
         $location = Location::get($ip);
 
         // Log logout event

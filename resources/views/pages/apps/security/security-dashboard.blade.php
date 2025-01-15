@@ -1,7 +1,10 @@
 <x-default-layout>
     @section('title')
-        Security Dashboard
+    Security Dashboard
     @endsection
+    <?php
+    // dd($loginLocations);
+    ?>
     <style>
         .card-primary.card-outline {
             border-top: 3px solid #007bff;
@@ -116,6 +119,25 @@
             text-decoration: none;
             z-index: 10;
         }
+
+        #map {
+            height: 500px;
+        }
+
+        .legend {
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .legend i {
+            width: 18px;
+            height: 18px;
+            float: left;
+            margin-right: 8px;
+            opacity: 0.7;
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -188,10 +210,7 @@
 
         <div class="row">
             <div class="col-12">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28946.5773776513!2d67.07080590829028!3d24.921092384916648!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb338b808bfd6b1%3A0x997b1a02c2570822!2sGulshan-e-Iqbal%2C%20Karachi%2C%20Karachi%20City%2C%20Sindh%2C%20Pakistan!5e0!3m2!1sen!2s!4v1736762754686!5m2!1sen!2s"
-                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <div id="map"></div>
             </div>
         </div>
 
@@ -200,21 +219,8 @@
                 <h3 class="card-title">Recent Login</h3>
             </div>
             <div class="card-body">
-                <div class="row mt-2">
-                    <div class="col searchCol ">
-                        <div class="d-flex align-items-center position-relative">
-                            <i>
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch"
-                                name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search"
-                                fdprocessedid="7kyne5">
-                        </div>
-                    </div>
-                </div>
                 <div class="data-table table-responsive">
-                    <table class="table dataTable no-footer mt-4 tableStandard">
+                    <table class="table dataTable no-footer mt-4 tableStandard" id="login-table">
                         <thead>
                             <tr>
                                 <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
@@ -225,170 +231,196 @@
                                 <th class="text-center align-middle text-nowrap px-5">Action</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td class="">1</td>
-                                <td class="">Ander Romaniaka</td>
-                                <td class="">46.36.112.131</td>
-                                <td class="">2024-11-24 10:15</td>
-                                <td class=""><span
-                                        class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal w-95px">Successful</span>
-                                </td>
-                                <td class="d-flex justify-content-center">
-                                    <a href="{{url('live-traffic')}}" target="_blank">
-                                        <button type="submit"
-                                            class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
-                                          View more
-                                        </button>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="">2</td>
-                                <td class="">Orge Mathew</td>
-                                <td class="">185.119.3.140</td>
-                                <td class="">2024-12-06 18:21</td>
-                                <td class=""><span
-                                        class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal w-95px">Successful</span>
-                                </td>
-                                <td class="d-flex justify-content-center">
-                                    <a href="{{url('live-traffic')}}" target="_blank">
-                                        <button type="submit"
-                                            class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
-                                          View more
-                                        </button>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="">3</td>
-                                <td class="">Linea Keblucia</td>
-                                <td class="">41.140.209.153</td>
-                                <td class="">2024-12-11 22:04</td>
-                                <td class=""><span
-                                        class="label-red rounded text-center p-1 text-light fw-nd-flex justify-content-centerormal">Failed</span>
-                                </td>
-                                <td class="d-flex justify-content-center">
-                                    <a href="{{url('live-traffic')}}" target="_blank">
-                                        <button type="submit"
-                                            class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
-                                          View more
-                                        </button>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="">4</td>
-                                <td class="">Carmelio Foller</td>
-                                <td class="">185.191.171.19</td>
-                                <td class="">2024-12-19 07:32</td>
-                                <td class=""><span
-                                        class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal w-95px">Successful</span>
-                                </td>
-                                <td class="d-flex justify-content-center">
-                                    <a href="{{url('live-traffic')}}" target="_blank">
-                                        <button type="submit"
-                                            class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
-                                          View more
-                                        </button>
-                                    </a>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-        <div class="card card-primary card-outline mt-5">
-            <div class="card-header">
-                <h3 class="card-title">Recent Logout</h3>
-            </div>
-            <div class="card-body">
-                <div class="row mt-2">
-                    <div class="col searchCol ">
-                        <div class="d-flex align-items-center position-relative">
-                            <i>
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch"
-                                name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search"
-                                fdprocessedid="7kyne5">
-                        </div>
-                    </div>
-                </div>
-                <div class="data-table table-responsive">
-                    <table class="table dataTable no-footer mt-4 tableStandard">
-                        <thead>
-                            <tr>
-                                <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                                <th class="text-center align-middle text-nowrap px-5">Username</th>
-                                <th class="text-center align-middle text-nowrap px-5">IP Address</th>
-                                <th class="text-center align-middle text-nowrap px-5">Date & Time</th>
-                                <th class="text-center align-middle text-nowrap px-5">Login Status</th>
-                                <th class="text-center align-middle text-nowrap px-5">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="">1</td>
-                                <td class="">Ander Romaniaka</td>
-                                <td class="">46.36.112.131</td>
-                                <td class="">2024-11-24 10:15</td>
-                                <td class=""><span
-                                        class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal w-95px">Successful</span>
-                                </td>
-                                <td class="d-flex justify-content-center">
-                                    <a href="{{url('live-traffic')}}" target="_blank">
-                                        <button type="submit"
-                                            class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
-                                          View more
-                                        </button>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="">2</td>
-                                <td class="">Orge Mathew</td>
-                                <td class="">185.119.3.140</td>
-                                <td class="">2024-12-06 18:21</td>
-                                <td class=""><span
-                                        class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal w-95px">Successful</span>
-                                </td>
-                                <td class="d-flex justify-content-center">
-                                    <a href="{{url('live-traffic')}}" target="_blank">
-                                        <button type="submit"
-                                            class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
-                                          View more
-                                        </button>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="">3</td>
-                                <td class="">Carmelio Foller</td>
-                                <td class="">185.191.171.19</td>
-                                <td class="">2024-12-19 07:32</td>
-                                <td class=""><span
-                                        class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal w-95px">Successful</span>
-                                </td>
-                                <td class="d-flex justify-content-center">
-                                    <a href="{{url('live-traffic')}}" target="_blank">
-                                        <button type="submit"
-                                            class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
-                                          View more
-                                        </button>
-                                    </a>
-                                </td>
-                            </tr>
-                        </tbody>
                     </table>
                 </div>
             </div>
         </div>
 
+        <div class="card card-primary card-outline mt-5">
+            <div class="card-header">
+                <h3 class="card-title">Recent Logout</h3>
+            </div>
+            <div class="card-body">
+                <div class="data-table table-responsive">
+                    <table class="table dataTable no-footer mt-4 tableStandard" id="logout-table">
+                        <thead>
+                            <tr>
+                                <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Username</th>
+                                <th class="text-center align-middle text-nowrap px-5">IP Address</th>
+                                <th class="text-center align-middle text-nowrap px-5">Date & Time</th>
+                                <th class="text-center align-middle text-nowrap px-5">Logout Status</th>
+                                <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
     </div>
     @push('scripts')
-        <script></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+        $('#login-table').DataTable({
+            processing: true,
+            serverSide: true,
+            ajax: "{{ route('admin.security.login-data') }}",
+            columns: [{
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex',
+                    orderable: false,
+                    searchable: false
+                },
+                {
+                    data: 'user_name',
+                    name: 'user_name'
+                },
+                {
+                    data: 'ip_address',
+                    name: 'ip_address'
+                },
+                {
+                    data: 'created_at',
+                    name: 'created_at'
+                },
+                {
+                    data: 'login_status',
+                    name: 'login_status'
+                },
+                {
+                    data: 'action',
+                    name: 'action',
+                    orderable: false,
+                    searchable: false
+                }
+            ]
+        });
+
+        $('#logout-table').DataTable({
+            processing: true,
+            serverSide: true,
+            ajax: "{{ route('admin.security.logout-data') }}",
+            columns: [{
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex',
+                    orderable: false,
+                    searchable: false
+                },
+                {
+                    data: 'user_name',
+                    name: 'user_name'
+                },
+                {
+                    data: 'ip_address',
+                    name: 'ip_address'
+                },
+                {
+                    data: 'created_at',
+                    name: 'created_at'
+                },
+                {
+                    data: 'logout_status',
+                    name: 'logout_status'
+                },
+                {
+                    data: 'action',
+                    name: 'action',
+                    orderable: false,
+                    searchable: false
+                }
+            ]
+        });
+        var loginLocations = @json($loginLocations);
+        var map = L.map('map').setView([0, 0], 2);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+        var greenIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+
+        var redIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+
+        // Group locations by user and get only the latest entry
+        var userLatestLocations = {};
+        var markers = {};
+
+        loginLocations.forEach(function(location) {
+            var locationDate = new Date(location.created_at);
+
+            if (!userLatestLocations[location.user_name] ||
+                locationDate > new Date(userLatestLocations[location.user_name].created_at)) {
+                userLatestLocations[location.user_name] = location;
+            }
+        });
+
+        // Add markers for latest location of each user
+        Object.values(userLatestLocations).forEach(function(location) {
+            var isLoggedIn = location.last_event === 'login';
+
+            var marker = L.marker([location.latitude, location.longitude], {
+                    icon: isLoggedIn ? greenIcon : redIcon
+                })
+                .bindPopup(
+                    '<b>User:</b> ' + location.user_name +
+                    '<br><b>Status:</b> ' + (isLoggedIn ? 'Online' : 'Offline') +
+                    '<br><b>Last Activity:</b> ' + new Date(location.created_at).toLocaleString() +
+                    '<br><b>Last Event:</b> ' + location.last_event
+                )
+                .addTo(map);
+
+            markers[location.user_name] = {
+                marker: marker,
+                timestamp: new Date(location.created_at),
+                status: location.last_event
+            };
+        });
+
+        // Add legend
+        var legend = L.control({
+            position: 'bottomright'
+        });
+        legend.onAdd = function(map) {
+            var div = L.DomUtil.create('div', 'legend');
+            div.innerHTML =
+                '<i style="background: #72b026"></i> Online Users<br>' +
+                '<i style="background: #d43e2a"></i> Offline Users (Last 30 min)';
+            return div;
+        };
+        legend.addTo(map);
+
+        // Auto-center map
+        if (Object.keys(userLatestLocations).length > 0) {
+            var bounds = L.latLngBounds(Object.values(userLatestLocations).map(loc => [loc.latitude, loc.longitude]));
+            map.fitBounds(bounds);
+        }
+
+        // Remove offline markers after 30 minutes
+        setInterval(function() {
+            var now = new Date();
+            var thirtyMinutesAgo = new Date(now.getTime() - (30 * 60 * 1000));
+
+            Object.entries(markers).forEach(function([username, data]) {
+                if (data.status === 'logout' && data.timestamp < thirtyMinutesAgo) {
+                    map.removeLayer(data.marker);
+                    delete markers[username];
+                }
+            });
+        }, 60000); // Check every minute
+    </script>
     @endpush
 </x-default-layout>
