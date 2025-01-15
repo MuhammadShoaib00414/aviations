@@ -75,6 +75,7 @@ use App\Http\Controllers\FhrController;
 use Flasher\Laravel\Facade\Flasher;
 use GuzzleHttp\Middleware;
 use App\Http\Controllers\OTPNetworkController;
+use App\Http\Controllers\SystemSecurityController;
 use Illuminate\Support\Facades\Auth;
 
 use App\Mail\DelayNotificationMail;
@@ -976,7 +977,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/live-traffic', 'pages.apps.security.live-traffic');
         Route::view('/login-history', 'pages.apps.security.login-history');
         Route::view('/ip-lookup', 'pages.apps.security.ip-lookup');
-        Route::view('/security-dashboard', 'pages.apps.security.security-dashboard');
+        // Route::view('/security-dashboard', 'pages.apps.security.security-dashboard');
+        Route::get('security-dashboard', [SystemSecurityController::class, 'index'])->name('security-dashboard.index');
+        Route::get('login-data', [SystemSecurityController::class, 'getLoginData'])->name('security.login-data');
+        Route::get('logout-data', [SystemSecurityController::class, 'getLogoutData'])->name('security.logout-data');
+
         // Route::get('modulespermissions',function(){
 
         //     $userDetail =  \App\Models\HRM\Employee::with('user', 'user.airport', 'user.staffAirlineServices')->find(20);
