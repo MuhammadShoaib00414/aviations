@@ -1316,7 +1316,7 @@ class StaffWatchController extends Controller
                         ->groupBy('row')
                         ->orderBy('row')
                         ->get();
-        return view('pages.staff-sequence.modals.swap_row', compact('lines', 'row', 'staff_sequences_id'));
+        return view('pages.staff-sequence.modals.swap_row', compact('lines', 'row', 'staff_sequences_id', 'airport_id'));
     }
 
     public function swapRowUpdate(Request $request)
@@ -1325,16 +1325,19 @@ class StaffWatchController extends Controller
             'staff_sequences_id' => 'required',
             'row_number_from'    => 'required',
             'row_number_to'      => 'required',
+            'airport_id'      => 'required',
+            'date'      => 'required',
         ]);
-
         DB::beginTransaction();
         try {
             $id        = $request->get('staff_sequences_id');
             $row_from  = $request->get('row_number_from');
             $row_to    = $request->get('row_number_to');
+            $airport_id = $request->get('airport_id');
+            $date       = Carbon::parse($request->get('date'));
 
-            $lines_from     = StaffSequence::where('row', $row_from)->get();
-            $lines_to       = StaffSequence::where('row', $row_to)->get();
+            $lines_from     = StaffSequence::where('row', $row_from)->where('airport_id', $airport_id)->where('date', $date)->get();
+            $lines_to       = StaffSequence::where('row', $row_to)->where('airport_id', $airport_id)->where('date', $date )->get();
 
             $lines_from->map(function ($lines_from) use ($row_to) {
                 if ($lines_from) {
