@@ -104,7 +104,7 @@ class TelephoneDirectoryController extends Controller
                     ->addColumn('actions', function ($row) {
                         $actions = '<div class="btn-group btn-group-sm" role="group">
                                         <button type="button" data-id="' . $row->id . '" href="' . route('admin.telephone-directory.edit', $row->id) . '" class="rounded-start editBtn text-nowrap w-45px editAirlineTelephone">Edit</button>
-                                        <button type="button" class="deleteBtn deleteAirlineTelephone btn-disable text-nowrap rounded-end w-45px" data-url="' . route('admin.telephone-directory.delete', $row->id) . '" data-id="' . $row->id . '">Delete</button>
+                                        <button type="button" class="deleteBtn deleteAirlineTelephone btn-disable text-nowrap rounded-end w-45px" data-url="' . route('admin.telephone-directory.delete-airline', $row->id) . '" data-id="' . $row->id . '">Delete</button>
                                     </div>';
 
                         return $actions;
@@ -241,10 +241,10 @@ class TelephoneDirectoryController extends Controller
                     })
                     ->addColumn('actions', function ($row) {
                         return '<div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" data-id="' . $row->id . '" href="telephone/directory/airports/${row.id}/edit" class="editBtn">Edit</button>
+                                    <button type="button" data-id="' . $row->id . '" href="' . route('admin.telephone-directory.edit-airport', $row->id) . '" class="editBtn editAirportTelephone rounded-start">Edit</button>
 <button type="button"
             class="deleteBtn deleteAirportTelephone"
-            data-url="' . route('telephone-directory.delete-airport', $row->id) . '"
+            data-url="' . route('admin.telephone-directory.delete-airport', $row->id) . '"
             data-id="' . $row->id . '">
             Delete
         </button>                             </div>';

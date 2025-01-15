@@ -205,7 +205,7 @@
                     <div class="modal-body py-2">
                         <div class="row">
                             <input type="hidden" name="AirlineNum_Id" id="AirlineNumId">
-                            {{-- <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px" for="airline_id">Airline</label>
                                 <div class="input-group">
                                     <select autocomplete="off" class="input rounded h-25px"
@@ -223,8 +223,8 @@
                                         @endforeach
                                     </select>
                                 </div>
-                            </div> --}}
-                            <div class="col-sm-12 d-flex mt-4">
+                            </div>
+                            {{-- <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Airport</label>
                                 <select name="airport_id" class="input rounded" id="airport_id">
                                     <option value="">Select an airport</option>
@@ -234,7 +234,7 @@
                                         </option>
                                     @endforeach
                                 </select>
-                            </div>
+                            </div> --}}
 
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Location</label>
@@ -480,7 +480,7 @@
                     $("#btnSubmit").prop("disabled", true);
 
                     const AirlineNumId = $('#AirlineNumId').val();
-                    const url = AirlineNumId ? `airlines/${AirlineNumId}` :
+                    const url = AirlineNumId ? `directory/airlines/${AirlineNumId}` :
                         'airlines/store';
                     const method = AirlineNumId ? 'PUT' : 'POST';
 
@@ -578,7 +578,7 @@
                 $('#airlineTelephoneTable').on('click', '.editAirlineTelephone', function() {
                     var AirlineNumId = $(this).data('id'); // Fetch ID from button's data attribute
                     $.ajax({
-                        url: `airlines/${AirlineNumId}`, // Replace with your actual route
+                        url: `directory/airlines/${AirlineNumId}`, // Replace with your actual route
                         type: 'GET',
                         success: function(response) {
                             $("#btnSubmit").prop("disabled", false);
@@ -643,7 +643,7 @@
 
                     const AirportNumId = $('#AirportNumId').val();
                     const url = AirportNumId ?
-                        `telephone/directory/airports/${AirportNumId}` :
+                        `airports/${AirportNumId}` :
                         'directory/airports/store';
                     const method = AirportNumId ? 'PUT' : 'POST';
 
@@ -731,7 +731,7 @@
                 $('#airportTelephoneTable').on('click', '.editAirportTelephone', function() {
                     var AirportNumId = $(this).data('id'); // Fetch ID from button's data attribute
                     $.ajax({
-                        url: `airports/${AirportNumId}`, // Replace with your actual route
+                        url: `directory/airports/${AirportNumId}`, // Replace with your actual route
                         type: 'GET',
                         success: function(response) {
                             $("#btnSubmit").prop("disabled", false);
