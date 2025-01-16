@@ -6,15 +6,9 @@
 
     <div class="tab-content">
         <div class="row mt-2">
-            <div class="col ms-0 searchCol">
-                <div class="d-flex align-items-center position-relative my-1">
-
-                    <input type="text" id="search-input"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                </div>
-            </div>
-            <div class="col-sm-5 mt-1 ">
+            <div class="col-12 mt-1 ">
                 <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-exit-up fs-2">
                             <span class="path1"></span>
@@ -58,8 +52,8 @@
                                 <section class="mb-10">
                                     <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                     <div class="d-flex flex-column flex-wrap fw-semibold">
-                                        <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                            id="filter_status">
+                                        <select class="form-select form-select-sm form-select-solid"
+                                            name="filter_status" id="filter_status">
 
                                             <option selected="" value="Y">Online</option>
                                             <option value="N">Offline</option>&gt;
@@ -80,7 +74,7 @@
             </div>
         </div>
         <div class="data-table table-responsive  ">
-            <table class="table dataTable no-footer mt-4 tableStandard">
+            <table class="table dataTable no-footer mt-4 tableStandard" id="leaveHeirarchy">
                 <thead>
                     <tr>
                         <th class="text-center align-middle text-nowrap px-5">No</th>
@@ -101,16 +95,14 @@
 
                             // Retrieve employee names
                             $leaveApprovedByName =
-                                $leave && $leave->leave_approved_by
-                                    ? $leave->leave_approved_by
-                                    : 'N/A';
+                                $leave && $leave->leave_approved_by ? $leave->leave_approved_by : 'N/A';
                             $finalApproverName =
                                 $leave && $leave->final_approver
                                     ? $leave->final_approver //$position->employees->find($leave->final_approver)->name
                                     : 'N/A';
                             $leaveOverrideName =
                                 $leave && $leave->leave_override
-                                    ? $leave->leave_override//$position->employees->find($leave->leave_override)->name
+                                    ? $leave->leave_override //$position->employees->find($leave->leave_override)->name
                                     : 'N/A';
                         @endphp
                         <tr>
@@ -126,12 +118,12 @@
                                     <option value="">N/A
                                     </option>
                                     @foreach ($positions as $pos)
-                                    <option value="{{ $pos->name }}"
-                                        {{ $pos->id == $position->leave_approved_by ? 'selected' : '' }}>
-                                        {{ $pos->name }}
-                                    </option>
-                                @endforeach
-                                 <option value="" {{ !isset($leave->leave_approved_by) ? 'selected' : '' }}>N/A
+                                        <option value="{{ $pos->name }}"
+                                            {{ $pos->id == $position->leave_approved_by ? 'selected' : '' }}>
+                                            {{ $pos->name }}
+                                        </option>
+                                    @endforeach
+                                    <option value="" {{ !isset($leave->leave_approved_by) ? 'selected' : '' }}>N/A
                                     </option>
                                 </select>
                             </td>
@@ -143,11 +135,11 @@
                                     data-position-id="{{ $position->id }}">
                                     <option value=""> N/A </option>
                                     @foreach ($positions as $pos)
-                                    <option value="{{ $pos->name }}"
-                                        {{ $pos->id == $position->final_approver ? 'selected' : '' }}>
-                                        {{ $pos->name }}
-                                    </option>
-                                @endforeach
+                                        <option value="{{ $pos->name }}"
+                                            {{ $pos->id == $position->final_approver ? 'selected' : '' }}>
+                                            {{ $pos->name }}
+                                        </option>
+                                    @endforeach
                                     <option value="" {{ !isset($leave->final_approver) ? 'selected' : '' }}>N/A
                                     </option>
                                 </select>
@@ -160,11 +152,11 @@
                                     data-position-id="{{ $position->id }}">
                                     <option value="">N/A</option>
                                     @foreach ($positions as $pos)
-                                    <option value="{{ $pos->name }}"
-                                        {{ $pos->id == $position->leave_override ? 'selected' : '' }}>
-                                        {{ $pos->name }}
-                                    </option>
-                                @endforeach
+                                        <option value="{{ $pos->name }}"
+                                            {{ $pos->id == $position->leave_override ? 'selected' : '' }}>
+                                            {{ $pos->name }}
+                                        </option>
+                                    @endforeach
                                     <option value="" {{ !isset($leave->leave_override) ? 'selected' : '' }}>N/A
                                     </option>
                                 </select>
@@ -173,12 +165,12 @@
                             <td class="text-center align-middle">{{ $position->updated_at->format('Y-m-d H:i') }}</td>
 
                             <td class="text-center align-middle">
-                            @can('Leave Hierarchy Edit')
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded w-45px" data-bs-toggle="modal"
-                                        data-bs-target="#editPositionModal"
-                                        data-id="{{ $position->id }}">Edit</button>
-                                </div>
+                                @can('Leave Hierarchy Edit')
+                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                        <button type="button" class="editBtn rounded w-45px" data-bs-toggle="modal"
+                                            data-bs-target="#editPositionModal"
+                                            data-id="{{ $position->id }}">Edit</button>
+                                    </div>
                                 @endcan
                             </td>
                         </tr>
@@ -235,6 +227,24 @@
 </x-default-layout>
 <script>
     $(document).ready(function() {
+        var leaveHeirarchy = $('#leaveHeirarchy').DataTable({
+            serverSide: false,
+            processing: true,
+            searching: true,
+            enableExport: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [
+                [10, 25, 50, 100, 500, -1],
+                [10, 25, 50, 100, 500, "All"]
+            ],
+            dom: 'lfrtip',
+            fixedHeader: true,
+            scrollX: true,
+            fixedColumns: {
+                leftColumns: 3
+            }
+        });
         var now = new Date();
         var month = (now.getMonth() + 1).toString().padStart(2, '0');
         var day = now.getDate().toString().padStart(2, '0');
