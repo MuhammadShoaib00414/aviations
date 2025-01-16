@@ -108,15 +108,15 @@
                                 <td>{{ $leavetype->days }}</td>
                                 <td class="Action">
                                     <span>
-                                        @can('Edit Leave Type')
+{{--                                        @can('Edit Leave Type')--}}
                                             <button type="button" class="editBtn" data-bs-toggle="modal"
                                                 data-bs-target="#editLeaveType{{ $leavetype->id }}">Edit</button>
-                                        @endcan
+{{--                                        @endcan--}}
 
-                                        @can('Delete Leave Type')
+{{--                                        @can('Delete Leave Type')--}}
                                             <button type="button" class="deleteBtn rounded-end" data-bs-toggle="modal"
                                                 data-bs-target="#confirmDelete{{ $leavetype->id }}">Delete</button>
-                                        @endcan
+{{--                                        @endcan--}}
                                     </span>
                                 </td>
                             </tr>

@@ -103,18 +103,18 @@
                             @if($leave->status == 'Pending' || $leave->status =='review-required')
                                 <span class="d-flex px-4">
                                         @if ($leave->status != 'Approved')
-                                        @can('Edit Leave')
+{{--                                        @can('Edit Leave')--}}
                                             <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal" data-bs-target="#editPositionModal" data-id="{{ $leave->id }}">Edit</button>
                                                 </div>
-                                        @endcan
+{{--                                        @endcan--}}
                                     @endif
 
-                                    @can('Delete Leave')
+{{--                                    @can('Delete Leave')--}}
                                         @if ($leave->status != 'Approved')
                                             <button type="button" class="action-btn bg-danger align-items-center bs-pass-para deleteBtn leaveDelBtn text-white rounded-end ps-1 pe-2" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-form-id="{{ $leave->id }}" data-bs-original-title="Delete" aria-label="Delete">Cancel</button>
                                         @endif
-                                    @endcan
+{{--                                    @endcan--}}
                                     </span>
                             @endif
 
