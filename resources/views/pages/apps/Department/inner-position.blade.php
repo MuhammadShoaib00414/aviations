@@ -3,25 +3,21 @@
         Department Positions
     @endsection
     @include('pages.apps.inner-navbar')
-    @can('Department Position Create')
-    <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-            data-bs-target="#addNewPosition">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add Position
-        </button>
 
-    </div>
-    @endcan
     <div class="row mt-2">
-        <div class="col ms-0 searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
-                <input type="text" id="search-input"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
+        @can('Department Position Create')
+            <div class="add-button col-sm-6 col-lg-3 mt-1 text-md-start">
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                    data-bs-target="#addNewPosition">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add Position
+                </button>
+
             </div>
-        </div>
-        <div class="col-sm-5 mt-1 ">
-            <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+        @endcan
+        <div class="col-sm-6 col-lg-9 mt-1 ">
+            <div class="d-flex justify-content-end exportBtns mt-1">
+                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -112,7 +108,7 @@
                             style="cursor:pointer;">
                             <span class="report-to-text">{{ $position->report_to ?? 'N/A' }}</span>
                             <select class="form-control report-to-dropdown d-none">
-                                <option value="" >N/A
+                                <option value="">N/A
                                 </option>
                                 @foreach ($positions as $pos)
                                     <option value="{{ $pos->name }}"
@@ -129,7 +125,7 @@
                                 id="alternate_report">
                             <span class="alternate-report-to-text">{{ $position->alternate_report_to ?? 'N/A' }}</span>
                             <select class="form-control alternate-report-to-dropdown d-none">
-                                <option value="" >N/A
+                                <option value="">N/A
                                 </option>
                                 @foreach ($positions as $pos)
                                     <option value="{{ $pos->name }}"
@@ -162,13 +158,13 @@
                         <td class="text-center align-middle">
                             <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                 @can('Department Position Edit')
-                                <button type="button" class="editBtn rounded-start w-45px" data-bs-toggle="modal"
-                                    data-bs-target="#editPositionModal" data-id="{{ $position->id }}">Edit</button>
-                                    @endcan
-                                    @can('Department Position Delete')
-                                <button type="button" class="deleteBtn deleteBtns rounded-end w-45px"
-                                    data-id="{{ $position->id }}">Delete</button>
-                                    @endcan
+                                    <button type="button" class="editBtn rounded-start w-45px" data-bs-toggle="modal"
+                                        data-bs-target="#editPositionModal" data-id="{{ $position->id }}">Edit</button>
+                                @endcan
+                                @can('Department Position Delete')
+                                    <button type="button" class="deleteBtn deleteBtns rounded-end w-45px"
+                                        data-id="{{ $position->id }}">Delete</button>
+                                @endcan
                             </div>
                         </td>
                     </tr>
@@ -236,7 +232,9 @@
                                 </div>
                             </div>
                             <div class="modal-footer pt-0 pe-0">
-                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                                <button type="submit"
+                                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                                    Changes<i class="fa-save fa-solid"></i></button>
                             </div>
                         </form>
                     </div>
@@ -302,7 +300,9 @@
                                 </div>
                             </div>
                             <div class="modal-footer py-2 pe-0">
-                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
+                                <button type="submit"
+                                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                                    <i class="fa-save fa-solid"></i></button>
                             </div>
                         </form>
                     </div>
@@ -342,6 +342,24 @@
 </x-default-layout>
 <script>
     $(document).ready(function() {
+        var example = $('#example').DataTable({
+            serverSide: false,
+            processing: true,
+            searching: true,
+            enableExport: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [
+                [10, 25, 50, 100, 500, -1],
+                [10, 25, 50, 100, 500, "All"]
+            ],
+            dom: 'lfrtip',
+            fixedHeader: true,
+            scrollX: true,
+            fixedColumns: {
+                leftColumns: 3
+            }
+        });
         // Handle click on the "Reports To" cell to show the dropdown
         $(document).on('click', '.report-to-cell', function() {
             var $cell = $(this);
@@ -427,14 +445,6 @@
                     }
                 });
             }
-        });
-    });
-
-
-    $('#search-input').on('keyup', function() {
-        var value = $(this).val().toLowerCase();
-        $('#example tbody tr').filter(function() {
-            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
         });
     });
 
