@@ -762,16 +762,15 @@ class StaffWatchController extends Controller
                 $aircraft_type = $roster_flight->aircraftType->icao ?? '';
                 $abbr          = $service->abbr ?? '';
                 if(isset($flight_info) && $flight_info != ''){
-
-                    $display       = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
+                    $display  = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
                 }else{
-                    $abbr= 'bg-none';
-                    $display       ='';
+                    $abbr    = 'bg-none';
+                    $display = '';
                 }
                 $jsonData[] = [
                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                     'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
-                    "group"      => "<a data-id='{$roster_service->row}' data-uname='{$employee_name}' class='color-green' >{$employee_name}</a>",
+                    "group"      => "<a data-id='{$roster_service->row}' data-uname='{$employee_name}' class='color-green context-menu-two' >{$employee_name}</a>",
                     'className'  => $abbr,
                     'content'    => "<div id='{$roster_service->row}'  data-name='{$employee_name}' data-staff_sequences='{$roster_service->id}' onclick='openModal(this)' class='row fw-flight-item context-menu-one'>{$display}</div>"
                 ];
@@ -1420,6 +1419,32 @@ class StaffWatchController extends Controller
         StaffSequencesDraff::insert($data);
         return response()->json(['success' => true, 'message' => 'Updated successfully.']);
     }
+
+    public function deleteRow(Request $request){
+        $request->validate([
+            'row'        => 'required',
+            'date'       => 'required',
+            'airport_id' => 'required',
+        ]);
+        $date        = Carbon::parse($request->get('date'));
+        $airport_id  = $request->get('airport_id');
+        $row         = $request->get('row');
+
+        $lines = StaffSequence::where('airport_id', $airport_id)
+                                ->where('row', $row)
+                                ->where('date', $date)
+                                ->get();
+        if(count($lines)==1){
+            foreach ($lines as $line) {
+                if($line->sla_id == null && $line->flight_id == null){
+                    StaffSequence::where('id', $line->id)->delete();
+                    return response()->json(['success' => true, 'message' => 'Deleted successfully.']);
+                }
+            }
+        }
+        return response()->json(['success' => false, 'message' => 'Not Allowed To Delete. ']);
+    }
+    
 
     // public function createStaffSequence($airport_id, $startDate, $endDate, $group_id)
     // {

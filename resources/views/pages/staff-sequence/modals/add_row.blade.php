@@ -39,7 +39,7 @@
                             var airlines    = '';
                             var airport     = jQuery('#airport').val();
                             customMethod(inputDate, airlines, airport);
-                            toastr.success("Success", "Roster created successfully.", 'Success');
+                            toastr.success("Success", " created successfully.", 'Success');
                     },
                     error: function (xhr) {
                         $('#loader').hide();
