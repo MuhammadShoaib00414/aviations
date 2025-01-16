@@ -117,7 +117,17 @@
 
                         $rosterService = $rosEmployee->rosterService;
 
-                        $slaService = $rosterService->slaService;
+                        if ($rosterService) {
+                            $slaService = $rosterService->slaService;
+
+                            if ($slaService) {
+                                $turnaround_service = $slaService->turnaround_service ?? null;
+                                $departure_service = $slaService->departure_service ?? null;
+                                $arrival_service = $slaService->arrival_service ?? null;
+                            }
+                        }
+
+
 
                         $flight = $rosterService->flight;
 
@@ -169,19 +179,19 @@
                             <td>{{ $flight_info }} {{ $departureAirport->iata_code }} -
                                 {{ $arrivalAirport->iata_code }}<br>
                                 <div class="d-flex">
-                                    @if ($slaService->turnaround_service == 1)
+                                    @if ($slaService && $slaService->turnaround_service == 1)
                                         <div
                                             class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
                                             TURNAROUND
                                         </div>
                                         {{ date('d-M-Y h:i', strtotime($flight->scheduled_departure_time)) }}
-                                    @elseif($slaService->departure_service == 1)
+                                    @elseif($slaService && $slaService->departure_service == 1)
                                         <div
                                             class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
                                             DEPARTURE
                                         </div>
                                         {{ date('d-M-Y h:i', strtotime($flight->scheduled_departure_time)) }}
-                                    @elseif ($slaService->arrival_service == 1)
+                                    @elseif ($slaService && $slaService->arrival_service == 1)
                                         <div
                                             class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
                                             ARRIVAL
@@ -201,7 +211,7 @@
                             <td>{{ $offAirline_icao_codes_str }}</td>
                         @endif
                         @if ($roster->type == 1)
-                            <td>{{ $slaService->abbr }}</td>
+                            <td>{{$slaService && $slaService->abbr }}</td>
                         @elseif($roster->type == 2)
                             <td>{{ $service_abbr }}</td>
                         @endif
@@ -239,7 +249,7 @@
                             <div class="btn-group btn-group-sm" role="group">
                                 <button class="editBtn inputBtn rounded" data-bs-toggle="modal"
                                     data-bs-target="#inputTime" data-roster-id="{{ $rosEmployee->id }}"
-                                    @if ($roster->type == 1) data-service-name="{{ $slaService->abbr }}"
+                                    @if ($roster->type == 1) data-service-name="{{$slaService && $slaService->abbr }}"
                                     data-flight-info="{{ $flight->flight_info }}"
                                     data-departure-airport="{{ $departureAirport->iata_code }}"
                                     data-arrival-airport="{{ $arrivalAirport->iata_code }}"
