@@ -146,7 +146,7 @@ class StaffController extends Controller
 
                 // Check permissions for Edit
                 if (auth()->user()->can('Staff List')) {
-                    $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded w-50px h-25px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
+                    $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded-start w-50px h-25px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
                 }
 
                 // Check permissions for Delete
@@ -1350,7 +1350,7 @@ class StaffController extends Controller
     // }
     public function storeStaffAllServices(Request $request)
     {
-    
+
         foreach ($request->allCheckboxes as $data) {
             $isChecked = $data['isChecked'];
 
@@ -1366,19 +1366,19 @@ class StaffController extends Controller
 
             if ($isChecked) {
                 $employeeId = Employee::select('id')->where('user_id', $data['userId'])->first();
-            
+
                 $recordDataStaff = [
                     'employee_id' => $employeeId->id,
                     'airline_id' => $data['airlineId'],
                     'airport_id' => $data['airportId'], // Include airport_id
                 ];
-                
+
                 $exists = StaffAirport::where([
                     'employee_id' => $recordDataStaff['employee_id'],
                     'airline_id' => $recordDataStaff['airline_id'],
                     'airport_id' => $recordDataStaff['airport_id']
                 ])->exists();
-                
+
 
                 // Insert into staff_airline_slas table
                 StaffAirlineSla::updateOrCreate($recordData);

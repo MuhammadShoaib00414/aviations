@@ -1,1305 +1,259 @@
-<div class="tab-pane fade bg-color-white editable_div" id="staff" role="tabpanel">
-                        <div class="row mt-2">
-                            <div class="col-md-12 flight-container border-bottom no-padding" data-num="1">
-                                <div class="form-group m-0 col-sm-12 assigned-container no-padding gray-border-bottom no-margin"
-                                    data-num="1">
-                                    <div class="col-sm-12 no-padding sla-info">
-                                        <div class="row justify-content-evenly">
-                                            <div class="col-lg-3 col-sm-6 p-0">
-                                                <div class="row">
-                                                    <div class="col-3 px-0 py-2">
-                                                        <span
-                                                            class="label font-md assigned-service label-warning-ActStaff default-label-staff">B-COOR</span>
-                                                        <span class="assigned-service-num"></span>
-                                                    </div>
+    <div class="row px-0">
+    <div class="col-lg-4 col-sm-6 justify-content-center d-flex">
+        <label class="px-1"><b>{{ $flight->flight_info }} {{ $flight->itinerary??'' }}</b></label>
+    </div>
 
-                                                    <p class="col-9 my-2 fw-bold d-flex justify-content-between">
-                                                        <span
-                                                            class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff h-15px mt-1">DEPARTURE</span>
-                                                        <span class="sla-staff-required">Required: 3</span>
-                                                        <input class="assigned-sla-type" name="t_8"
-                                                            type="hidden" value="a" />
-                                                    </p>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-8 p-0">
-                                                        <div class="input-group">
-                                                            <select type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="h-25px assigned-staff input rounded"
-                                                                name="s_8[]">
-                                                                <option>Select Staff</option>
-                                                                <option value="1571">
-                                                                    HAM - Banu Kurul
-                                                                </option>
-                                                                <option value="1764">
-                                                                    HAM - Christopher Dulanto
-                                                                    Gamarra
-                                                                </option>
-                                                                <option value="1560">
-                                                                    HAM - Dajana Milosevic
-                                                                </option>
-                                                                <option value="1747">
-                                                                    HAM - Daniela Sierak
-                                                                </option>
-                                                                <option value="1390">
-                                                                    HAM - Diana Yanbei Mi
-                                                                </option>
-                                                                <option value="1787">
-                                                                    HAM - Goldy Shikarpuri
-                                                                </option>
-                                                                <option value="1153">
-                                                                    HAM - Homayon Behn
-                                                                </option>
-                                                                <option value="1521">
-                                                                    HAM - Lucia B Koch
-                                                                </option>
-                                                                <option value="1519">
-                                                                    HAM - Marc Schomaker Cabrera
-                                                                </option>
-                                                                <option value="578">
-                                                                    HAM - Massiel Katinska Dulanto
-                                                                    Gamarra
-                                                                </option>
-                                                                <option value="1653">
-                                                                    HAM - Matty Barrow
-                                                                </option>
-                                                                <option value="1678">
-                                                                    HAM - Milani Pawar
-                                                                </option>
-                                                                <option value="1497">
-                                                                    HAM - Monica Di Francesco
-                                                                </option>
-                                                                <option value="1608">
-                                                                    HAM - Monika Birnbacher
-                                                                </option>
-                                                                <option value="1558">
-                                                                    HAM - Müslüm Calar
-                                                                </option>
-                                                                <option value="1645">
-                                                                    HAM - Paulina Alejandra Urra
-                                                                    Leyton
-                                                                </option>
-                                                                <option value="891">
-                                                                    HAM - Ronni Alexis Montero
-                                                                    Escalante
-                                                                </option>
-                                                                <option value="1529">
-                                                                    HAM - Suzan Adrian
-                                                                </option>
-                                                                <option value="1707">
-                                                                    HAM - Thu Huong Do
-                                                                </option>
-                                                                <option value="1761">
-                                                                    HAM - Vania Assuncao Barreira
-                                                                </option>
-                                                            </select>
+        @if(isset($rosterServiceClients[0]) &&  $rosterServiceClients[0]->dep_service==1)
+            <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+                <label class="px-1" >STD:<b>{{dateTimeFormate($flight->std,'H:i')}}</b></label>
+            </div>
+            <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+                <label class="px-1" >ETD:<b>{{dateTimeFormate($flight->etd,'H:i')}}</b></label>
+            </div>
+            <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+                <label class="px-1" >ATD:<b>{{dateTimeFormate($flight->atd,'H:i')}}</b></label>
+            </div>
+            <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+                <label class="px-1" ><b>DEP </b></label>
+            </div>
+        @elseif(isset($rosterServiceClients[0]) && $rosterServiceClients[0]->arr_service==1)
+            <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+                <label class="px-1" >STA:<b>{{dateTimeFormate($flight->sta,'H:i')}}</b></label>
+            </div>
+            <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+                <label class="px-1" >ETA:<b>{{dateTimeFormate($flight->eta,'H:i')}}</b></label>
+            </div>
+            <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+                <label class="px-1" >ATA:<b>{{dateTimeFormate($flight->ata,'H:i')}}</b></label>
+            </div>
+            <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+                <label class="px-1" ><b>ARR </b></label>
+            </div>
+        @endif
 
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-4 ps-0">
-                                                        <div class="staffBtns d-flex text-end">
-                                                            <button class="button ms-1 border-0 bg-transparent">
-                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                    viewBox="0 0 24 24" class="icon">
-                                                                    <path
-                                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                                        stroke-width="1.5"></path>
-                                                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                                                </svg>
-                                                            </button>
-                                                            <button class="button border-0 bg-transparent">
-                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                    viewBox="0 0 24 24" class="iconMinus">
-                                                                    <path stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                                                </svg>
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-7"></div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-4 col-sm-6 p-0">
-                                                <div class="row">
-                                                    <div class="col pe-0 ps-5">
-                                                        <p class="no-padding staffTime mt-2 h-6px">
-                                                            Start Time
-                                                            <span
-                                                                class="label label-warning-slaStaff default-label-staff">SLA</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex mb-2">
-                                                        <div class="input rounded h-25px">2024-03-31</div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col pe-0 ps-5">
-                                                        <p class="no-padding staffTime mt-1 h-6px">
-                                                            Start Time
-                                                            <span
-                                                                class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col pe-0 ps-5">
-                                                        <p class="no-padding staffTime mt-3">
-                                                            Start Time
-                                                            <span
-                                                                class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 mt-2 d-flex">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
+</div>
+    <hr class="my-3">
+    <div class="row">
+        @if($rosterservices->isNotEmpty())
+            @foreach($rosterservices  as $rosterService)
+            @php
+                $airline_sla = \App\Models\Admin\AirlineSlaService::where('id', $rosterService->service_id)->first();
 
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-4 col-sm-6 p-0">
-                                                <div class="row">
-                                                    <div class="col px-0">
-                                                        <p class="no-padding staffTime mt-1 mb-2 h-6px">
-                                                            Release Time
-                                                            <span
-                                                                class="label label-warning-slaStaff default-label-staff">SLA</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex mb-2">
-                                                        <div class="input rounded h-25px">2024-03-31</div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col px-0">
-                                                        <p class="no-padding staffTime mt-1 h-6px">
-                                                            Release Time
-                                                            <span
-                                                                class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col px-0">
-                                                        <p class="no-padding staffTime mt-3">
-                                                            Release Time
-                                                            <span
-                                                                class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex mt-2">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-12 flight-container border-bottom no-padding" data-num="1">
-                                <div class="form-group m-0 col-sm-12 assigned-container no-padding gray-border-bottom no-margin"
-                                    data-num="1">
-                                    <div class="col-sm-12 no-padding sla-info">
-                                        <div class="row justify-content-evenly">
-                                            <div class="col-lg-3 col-sm-6 p-0">
-                                                <div class="row">
-                                                    <div class="col-3 px-0 py-2">
-                                                        <span
-                                                            class="label font-md assigned-service label-warning-ActStaff default-label-staff">C-COOR</span>
-                                                        <span class="assigned-service-num"></span>
-                                                    </div>
+                if($airline_sla){
+                    if($airline_sla->turnaround_service == 1){
+                        $total_staff_reqs =$airline_sla->turn_staff_req;
+                    }elseif($airline_sla->departure_service == 1){
+                        $total_staff_reqs =$airline_sla->dep_staff_req;
+                    }elseif($airline_sla->arrival_service == 1){
+                        $total_staff_reqs =$airline_sla->arr_staff_req;
+                    }
 
-                                                    <p class="col-9 my-2 fw-bold d-flex justify-content-between">
-                                                        <span
-                                                            class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff h-15px mt-1">DEPARTURE</span>
-                                                        <span class="sla-staff-required">Required: 3</span>
-                                                        <input class="assigned-sla-type" name="t_8"
-                                                            type="hidden" value="a" />
-                                                    </p>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-8 p-0">
-                                                        <div class="input-group">
-                                                            <select type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="h-25px assigned-staff input rounded"
-                                                                name="s_8[]">
-                                                                <option>Select Staff</option>
-                                                                <option value="1571">
-                                                                    HAM - Banu Kurul
-                                                                </option>
-                                                                <option value="1764">
-                                                                    HAM - Christopher Dulanto
-                                                                    Gamarra
-                                                                </option>
-                                                                <option value="1560">
-                                                                    HAM - Dajana Milosevic
-                                                                </option>
-                                                                <option value="1747">
-                                                                    HAM - Daniela Sierak
-                                                                </option>
-                                                                <option value="1390">
-                                                                    HAM - Diana Yanbei Mi
-                                                                </option>
-                                                                <option value="1787">
-                                                                    HAM - Goldy Shikarpuri
-                                                                </option>
-                                                                <option value="1153">
-                                                                    HAM - Homayon Behn
-                                                                </option>
-                                                                <option value="1521">
-                                                                    HAM - Lucia B Koch
-                                                                </option>
-                                                                <option value="1519">
-                                                                    HAM - Marc Schomaker Cabrera
-                                                                </option>
-                                                                <option value="578">
-                                                                    HAM - Massiel Katinska Dulanto
-                                                                    Gamarra
-                                                                </option>
-                                                                <option value="1653">
-                                                                    HAM - Matty Barrow
-                                                                </option>
-                                                                <option value="1678">
-                                                                    HAM - Milani Pawar
-                                                                </option>
-                                                                <option value="1497">
-                                                                    HAM - Monica Di Francesco
-                                                                </option>
-                                                                <option value="1608">
-                                                                    HAM - Monika Birnbacher
-                                                                </option>
-                                                                <option value="1558">
-                                                                    HAM - Müslüm Calar
-                                                                </option>
-                                                                <option value="1645">
-                                                                    HAM - Paulina Alejandra Urra
-                                                                    Leyton
-                                                                </option>
-                                                                <option value="891">
-                                                                    HAM - Ronni Alexis Montero
-                                                                    Escalante
-                                                                </option>
-                                                                <option value="1529">
-                                                                    HAM - Suzan Adrian
-                                                                </option>
-                                                                <option value="1707">
-                                                                    HAM - Thu Huong Do
-                                                                </option>
-                                                                <option value="1761">
-                                                                    HAM - Vania Assuncao Barreira
-                                                                </option>
-                                                            </select>
+                }
 
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-4 ps-0">
-                                                        <div class="staffBtns d-flex text-end">
-                                                            <button class="button ms-1 border-0 bg-transparent">
-                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                    viewBox="0 0 24 24" class="icon">
-                                                                    <path
-                                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                                        stroke-width="1.5"></path>
-                                                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                                                </svg>
-                                                            </button>
-                                                            <button class="button border-0 bg-transparent">
-                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                    viewBox="0 0 24 24" class="iconMinus">
-                                                                    <path stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                                                </svg>
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-7"></div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-4 col-sm-6 p-0">
-                                                <div class="row">
-                                                    <div class="col pe-0 ps-5">
-                                                        <p class="no-padding staffTime mt-2 h-6px">
-                                                            Start Time
-                                                            <span
-                                                                class="label label-warning-slaStaff default-label-staff">SLA</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex mb-2">
-                                                        <div class="input rounded h-25px">2024-03-31</div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col pe-0 ps-5">
-                                                        <p class="no-padding staffTime mt-1 h-6px">
-                                                            Start Time
-                                                            <span
-                                                                class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col pe-0 ps-5">
-                                                        <p class="no-padding staffTime mt-3">
-                                                            Start Time
-                                                            <span
-                                                                class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 mt-2 d-flex">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-4 col-sm-6 p-0">
-                                                <div class="row">
-                                                    <div class="col px-0">
-                                                        <p class="no-padding staffTime mt-1 mb-2 h-6px">
-                                                            Release Time
-                                                            <span
-                                                                class="label label-warning-slaStaff default-label-staff">SLA</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex mb-2">
-                                                        <div class="input rounded h-25px">2024-03-31</div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col px-0">
-                                                        <p class="no-padding staffTime mt-1 h-6px">
-                                                            Release Time
-                                                            <span
-                                                                class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col px-0">
-                                                        <p class="no-padding staffTime mt-3">
-                                                            Release Time
-                                                            <span
-                                                                class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex mt-2">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-12 flight-container border-bottom no-padding" data-num="1">
-                                <div class="form-group m-0 col-sm-12 assigned-container no-padding gray-border-bottom no-margin"
-                                    data-num="1">
-                                    <div class="col-sm-12 no-padding sla-info">
-                                        <div class="row justify-content-evenly">
-                                            <div class="col-lg-3 col-sm-6 p-0">
-                                                <div class="row">
-                                                    <div class="col-3 px-0 py-2">
-                                                        <span
-                                                            class="label font-md assigned-service label-warning-ActStaff default-label-staff">CKIN</span>
-                                                        <span class="assigned-service-num"></span>
-                                                    </div>
+                $slaTime = \App\Models\HRM\RosterServiceClient::where('roster_service_id', $rosterService->id)->first();
 
-                                                    <p class="col-9 my-2 fw-bold d-flex justify-content-between">
-                                                        <span
-                                                            class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff h-15px mt-1">DEPARTURE</span>
-                                                        <span class="sla-staff-required">Required: 3</span>
-                                                        <input class="assigned-sla-type" name="t_8"
-                                                            type="hidden" value="a" />
-                                                    </p>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-8 p-0">
-                                                        <div class="input-group">
-                                                            <select type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="h-25px assigned-staff input rounded"
-                                                                name="s_8[]">
-                                                                <option>Select Staff</option>
-                                                                <option value="1571">
-                                                                    HAM - Banu Kurul
-                                                                </option>
-                                                                <option value="1764">
-                                                                    HAM - Christopher Dulanto
-                                                                    Gamarra
-                                                                </option>
-                                                                <option value="1560">
-                                                                    HAM - Dajana Milosevic
-                                                                </option>
-                                                                <option value="1747">
-                                                                    HAM - Daniela Sierak
-                                                                </option>
-                                                                <option value="1390">
-                                                                    HAM - Diana Yanbei Mi
-                                                                </option>
-                                                                <option value="1787">
-                                                                    HAM - Goldy Shikarpuri
-                                                                </option>
-                                                                <option value="1153">
-                                                                    HAM - Homayon Behn
-                                                                </option>
-                                                                <option value="1521">
-                                                                    HAM - Lucia B Koch
-                                                                </option>
-                                                                <option value="1519">
-                                                                    HAM - Marc Schomaker Cabrera
-                                                                </option>
-                                                                <option value="578">
-                                                                    HAM - Massiel Katinska Dulanto
-                                                                    Gamarra
-                                                                </option>
-                                                                <option value="1653">
-                                                                    HAM - Matty Barrow
-                                                                </option>
-                                                                <option value="1678">
-                                                                    HAM - Milani Pawar
-                                                                </option>
-                                                                <option value="1497">
-                                                                    HAM - Monica Di Francesco
-                                                                </option>
-                                                                <option value="1608">
-                                                                    HAM - Monika Birnbacher
-                                                                </option>
-                                                                <option value="1558">
-                                                                    HAM - Müslüm Calar
-                                                                </option>
-                                                                <option value="1645">
-                                                                    HAM - Paulina Alejandra Urra
-                                                                    Leyton
-                                                                </option>
-                                                                <option value="891">
-                                                                    HAM - Ronni Alexis Montero
-                                                                    Escalante
-                                                                </option>
-                                                                <option value="1529">
-                                                                    HAM - Suzan Adrian
-                                                                </option>
-                                                                <option value="1707">
-                                                                    HAM - Thu Huong Do
-                                                                </option>
-                                                                <option value="1761">
-                                                                    HAM - Vania Assuncao Barreira
-                                                                </option>
-                                                            </select>
 
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-4 ps-0">
-                                                        <div class="staffBtns d-flex text-end">
-                                                            <button class="button ms-1 border-0 bg-transparent">
-                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                    viewBox="0 0 24 24" class="icon">
-                                                                    <path
-                                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                                        stroke-width="1.5"></path>
-                                                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                                                </svg>
-                                                            </button>
-                                                            <button class="button border-0 bg-transparent">
-                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                    viewBox="0 0 24 24" class="iconMinus">
-                                                                    <path stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                                                </svg>
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-7"></div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-4 col-sm-6 p-0">
-                                                <div class="row">
-                                                    <div class="col pe-0 ps-5">
-                                                        <p class="no-padding staffTime mt-2 h-6px">
-                                                            Start Time
-                                                            <span
-                                                                class="label label-warning-slaStaff default-label-staff">SLA</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex mb-2">
-                                                        <div class="input rounded h-25px">2024-03-31</div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col pe-0 ps-5">
-                                                        <p class="no-padding staffTime mt-1 h-6px">
-                                                            Start Time
-                                                            <span
-                                                                class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col pe-0 ps-5">
-                                                        <p class="no-padding staffTime mt-3">
-                                                            Start Time
-                                                            <span
-                                                                class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 mt-2 d-flex">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-4 col-sm-6 p-0">
-                                                <div class="row">
-                                                    <div class="col px-0">
-                                                        <p class="no-padding staffTime mt-1 mb-2 h-6px">
-                                                            Release Time
-                                                            <span
-                                                                class="label label-warning-slaStaff default-label-staff">SLA</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex mb-2">
-                                                        <div class="input rounded h-25px">2024-03-31</div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col px-0">
-                                                        <p class="no-padding staffTime mt-1 h-6px">
-                                                            Release Time
-                                                            <span
-                                                                class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col px-0">
-                                                        <p class="no-padding staffTime mt-3">
-                                                            Release Time
-                                                            <span
-                                                                class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex mt-2">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-12 flight-container border-bottom no-padding" data-num="1">
-                                <div class="form-group m-0 col-sm-12 assigned-container no-padding gray-border-bottom no-margin"
-                                    data-num="1">
-                                    <div class="col-sm-12 no-padding sla-info">
-                                        <div class="row justify-content-evenly">
-                                            <div class="col-lg-3 col-sm-6 p-0">
-                                                <div class="row">
-                                                    <div class="col-3 px-0 py-2">
-                                                        <span
-                                                            class="label font-md assigned-service label-warning-ActStaff default-label-staff">GATE</span>
-                                                        <span class="assigned-service-num"></span>
-                                                    </div>
+                $rosterServiceEmployees = \App\Models\HRM\RosterServiceClient::where('roster_service_id', $rosterService->id)->get();
 
-                                                    <p class="col-9 my-2 fw-bold d-flex justify-content-between">
-                                                        <span
-                                                            class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff h-15px mt-1">DEPARTURE</span>
-                                                        <span class="sla-staff-required">Required: 3</span>
-                                                        <input class="assigned-sla-type" name="t_8"
-                                                            type="hidden" value="a" />
-                                                    </p>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-8 p-0">
-                                                        <div class="input-group">
-                                                            <select type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="h-25px assigned-staff input rounded"
-                                                                name="s_8[]">
-                                                                <option>Select Staff</option>
-                                                                <option value="1571">
-                                                                    HAM - Banu Kurul
-                                                                </option>
-                                                                <option value="1764">
-                                                                    HAM - Christopher Dulanto
-                                                                    Gamarra
-                                                                </option>
-                                                                <option value="1560">
-                                                                    HAM - Dajana Milosevic
-                                                                </option>
-                                                                <option value="1747">
-                                                                    HAM - Daniela Sierak
-                                                                </option>
-                                                                <option value="1390">
-                                                                    HAM - Diana Yanbei Mi
-                                                                </option>
-                                                                <option value="1787">
-                                                                    HAM - Goldy Shikarpuri
-                                                                </option>
-                                                                <option value="1153">
-                                                                    HAM - Homayon Behn
-                                                                </option>
-                                                                <option value="1521">
-                                                                    HAM - Lucia B Koch
-                                                                </option>
-                                                                <option value="1519">
-                                                                    HAM - Marc Schomaker Cabrera
-                                                                </option>
-                                                                <option value="578">
-                                                                    HAM - Massiel Katinska Dulanto
-                                                                    Gamarra
-                                                                </option>
-                                                                <option value="1653">
-                                                                    HAM - Matty Barrow
-                                                                </option>
-                                                                <option value="1678">
-                                                                    HAM - Milani Pawar
-                                                                </option>
-                                                                <option value="1497">
-                                                                    HAM - Monica Di Francesco
-                                                                </option>
-                                                                <option value="1608">
-                                                                    HAM - Monika Birnbacher
-                                                                </option>
-                                                                <option value="1558">
-                                                                    HAM - Müslüm Calar
-                                                                </option>
-                                                                <option value="1645">
-                                                                    HAM - Paulina Alejandra Urra
-                                                                    Leyton
-                                                                </option>
-                                                                <option value="891">
-                                                                    HAM - Ronni Alexis Montero
-                                                                    Escalante
-                                                                </option>
-                                                                <option value="1529">
-                                                                    HAM - Suzan Adrian
-                                                                </option>
-                                                                <option value="1707">
-                                                                    HAM - Thu Huong Do
-                                                                </option>
-                                                                <option value="1761">
-                                                                    HAM - Vania Assuncao Barreira
-                                                                </option>
-                                                            </select>
 
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-4 ps-0">
-                                                        <div class="staffBtns d-flex text-end">
-                                                            <button class="button ms-1 border-0 bg-transparent">
-                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                    viewBox="0 0 24 24" class="icon">
-                                                                    <path
-                                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                                        stroke-width="1.5"></path>
-                                                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                                                </svg>
-                                                            </button>
-                                                            <button class="button border-0 bg-transparent">
-                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                    viewBox="0 0 24 24" class="iconMinus">
-                                                                    <path stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                                                </svg>
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-7"></div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-4 col-sm-6 p-0">
-                                                <div class="row">
-                                                    <div class="col pe-0 ps-5">
-                                                        <p class="no-padding staffTime mt-2 h-6px">
-                                                            Start Time
-                                                            <span
-                                                                class="label label-warning-slaStaff default-label-staff">SLA</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex mb-2">
-                                                        <div class="input rounded h-25px">2024-03-31</div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col pe-0 ps-5">
-                                                        <p class="no-padding staffTime mt-1 h-6px">
-                                                            Start Time
-                                                            <span
-                                                                class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col pe-0 ps-5">
-                                                        <p class="no-padding staffTime mt-3">
-                                                            Start Time
-                                                            <span
-                                                                class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 mt-2 d-flex">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-4 col-sm-6 p-0">
-                                                <div class="row">
-                                                    <div class="col px-0">
-                                                        <p class="no-padding staffTime mt-1 mb-2 h-6px">
-                                                            Release Time
-                                                            <span
-                                                                class="label label-warning-slaStaff default-label-staff">SLA</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex mb-2">
-                                                        <div class="input rounded h-25px">2024-03-31</div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col px-0">
-                                                        <p class="no-padding staffTime mt-1 h-6px">
-                                                            Release Time
-                                                            <span
-                                                                class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col px-0">
-                                                        <p class="no-padding staffTime mt-3">
-                                                            Release Time
-                                                            <span
-                                                                class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex mt-2">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-12 flight-container border-bottom no-padding" data-num="1">
-                                <div class="form-group m-0 col-sm-12 assigned-container no-padding gray-border-bottom no-margin"
-                                    data-num="1">
-                                    <div class="col-sm-12 no-padding sla-info">
-                                        <div class="row justify-content-evenly">
-                                            <div class="col-lg-3 col-sm-6 p-0">
-                                                <div class="row">
-                                                    <div class="col-3 px-0 py-2">
-                                                        <span
-                                                            class="label font-md assigned-service label-warning-ActStaff default-label-staff">TRC</span>
-                                                        <span class="assigned-service-num"></span>
-                                                    </div>
+            @endphp
 
-                                                    <p class="col-9 my-2 fw-bold d-flex justify-content-between">
-                                                        <span
-                                                            class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff h-15px mt-1">DEPARTURE</span>
-                                                        <span class="sla-staff-required">Required: 3</span>
-                                                        <input class="assigned-sla-type" name="t_8"
-                                                            type="hidden" value="a" />
-                                                    </p>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-8 p-0">
-                                                        <div class="input-group">
-                                                            <select type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="h-25px assigned-staff input rounded"
-                                                                name="s_8[]">
-                                                                <option>Select Staff</option>
-                                                                <option value="1571">
-                                                                    HAM - Banu Kurul
-                                                                </option>
-                                                                <option value="1764">
-                                                                    HAM - Christopher Dulanto
-                                                                    Gamarra
-                                                                </option>
-                                                                <option value="1560">
-                                                                    HAM - Dajana Milosevic
-                                                                </option>
-                                                                <option value="1747">
-                                                                    HAM - Daniela Sierak
-                                                                </option>
-                                                                <option value="1390">
-                                                                    HAM - Diana Yanbei Mi
-                                                                </option>
-                                                                <option value="1787">
-                                                                    HAM - Goldy Shikarpuri
-                                                                </option>
-                                                                <option value="1153">
-                                                                    HAM - Homayon Behn
-                                                                </option>
-                                                                <option value="1521">
-                                                                    HAM - Lucia B Koch
-                                                                </option>
-                                                                <option value="1519">
-                                                                    HAM - Marc Schomaker Cabrera
-                                                                </option>
-                                                                <option value="578">
-                                                                    HAM - Massiel Katinska Dulanto
-                                                                    Gamarra
-                                                                </option>
-                                                                <option value="1653">
-                                                                    HAM - Matty Barrow
-                                                                </option>
-                                                                <option value="1678">
-                                                                    HAM - Milani Pawar
-                                                                </option>
-                                                                <option value="1497">
-                                                                    HAM - Monica Di Francesco
-                                                                </option>
-                                                                <option value="1608">
-                                                                    HAM - Monika Birnbacher
-                                                                </option>
-                                                                <option value="1558">
-                                                                    HAM - Müslüm Calar
-                                                                </option>
-                                                                <option value="1645">
-                                                                    HAM - Paulina Alejandra Urra
-                                                                    Leyton
-                                                                </option>
-                                                                <option value="891">
-                                                                    HAM - Ronni Alexis Montero
-                                                                    Escalante
-                                                                </option>
-                                                                <option value="1529">
-                                                                    HAM - Suzan Adrian
-                                                                </option>
-                                                                <option value="1707">
-                                                                    HAM - Thu Huong Do
-                                                                </option>
-                                                                <option value="1761">
-                                                                    HAM - Vania Assuncao Barreira
-                                                                </option>
-                                                            </select>
 
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-4 ps-0">
-                                                        <div class="staffBtns d-flex text-end">
-                                                            <button class="button ms-1 border-0 bg-transparent">
-                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                    viewBox="0 0 24 24" class="icon">
-                                                                    <path
-                                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                                        stroke-width="1.5"></path>
-                                                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                                                </svg>
-                                                            </button>
-                                                            <button class="button border-0 bg-transparent">
-                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                    viewBox="0 0 24 24" class="iconMinus">
-                                                                    <path stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                                                </svg>
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-7"></div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-4 col-sm-6 p-0">
-                                                <div class="row">
-                                                    <div class="col pe-0 ps-5">
-                                                        <p class="no-padding staffTime mt-2 h-6px">
-                                                            Start Time
-                                                            <span
-                                                                class="label label-warning-slaStaff default-label-staff">SLA</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex mb-2">
-                                                        <div class="input rounded h-25px">2024-03-31</div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col pe-0 ps-5">
-                                                        <p class="no-padding staffTime mt-1 h-6px">
-                                                            Start Time
-                                                            <span
-                                                                class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col pe-0 ps-5">
-                                                        <p class="no-padding staffTime mt-3">
-                                                            Start Time
-                                                            <span
-                                                                class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 mt-2 d-flex">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-4 col-sm-6 p-0">
-                                                <div class="row">
-                                                    <div class="col px-0">
-                                                        <p class="no-padding staffTime mt-1 mb-2 h-6px">
-                                                            Release Time
-                                                            <span
-                                                                class="label label-warning-slaStaff default-label-staff">SLA</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex mb-2">
-                                                        <div class="input rounded h-25px">2024-03-31</div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col px-0">
-                                                        <p class="no-padding staffTime mt-1 h-6px">
-                                                            Release Time
-                                                            <span
-                                                                class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col px-0">
-                                                        <p class="no-padding staffTime mt-3">
-                                                            Release Time
-                                                            <span
-                                                                class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-6 d-flex mt-2">
-                                                        <div class="no-padding">
-                                                            <input type="text" name="text"
-                                                                autocomplete="off"
-                                                                class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
-                                                        </div>
-                                                        <a
-                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-7 px-5 getTimeButton">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+            <div class="col-sm-3">
+                <div class="row text-center">
+                    <div class="col-12 fs-6">{{ dateTimeFormate($slaTime->sla_time_in, 'H:i') }} - {{ dateTimeFormate($slaTime->sla_time_out, 'H:i') }}</div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-sm-12 col-12 d-flex">
+                        <div
+                            class="oceanBg text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center w-100">
+                            {{$airline_sla->abbr}} - {{$total_staff_reqs}}
+
                         </div>
                     </div>
+                    <div class="col-sm-12 ps-5">
+                        @foreach ($rosterServiceEmployees as $rosterServiceEmp)
+                            @php
+                               $emp = \App\Models\HRM\Employee::where('id', $rosterServiceEmp->employee_id)->select('first_name','last_name')->first();
+
+                            @endphp
+                        <span class="fs-8">{{ $emp->first_name }} {{$emp->last_name}}</span>
+                            <button onclick="staff_remove(this)"  class="rounded deleteBtn  h-25px fs-7"  data-id="{{ $rosterServiceEmp->id }}">X </button>
+                          <br>
+                        @endforeach
+
+                    </div>
+                </div>
+            </div>
+        @endforeach
+        @endif
+    </div>
+
+    <hr class="my-3">
+    <div class="col-lg-2">
+        <select class="input rounded h-25px" id="staff_employees" name="staff_employees[]"
+                multiple>
+
+            @foreach($employees as $employee)
+                <option value="{{ $employee->id }}">{{ $employee->first_name }} {{ $employee->last_name }}</option>
+            @endforeach
+        </select>
+    </div>
+
+    @if($rosterservices->isNotEmpty())
+         @foreach($rosterservices  as $rosterService)
+        @php
+
+            $airline_sla = \App\Models\Admin\AirlineSlaService::where('id', $rosterService->service_id)->first();
+            if($airline_sla){
+                if($airline_sla->turnaround_service == 1){
+                    $total_staff_reqs =$airline_sla->turn_staff_req;
+                }elseif($airline_sla->departure_service == 1){
+                    $total_staff_reqs =$airline_sla->dep_staff_req;
+                }elseif($airline_sla->arrival_service == 1){
+                    $total_staff_reqs =$airline_sla->arr_staff_req;
+                }
+
+            }
+
+            $roster = \App\Models\HRM\RosterServiceClient::where('roster_service_id', $rosterService->id)->first();
+
+            // Get Data from Roster
+             $ros = \App\Models\HRM\Roster::where('id', $roster->roster_id)->first();
+             $roster_id = $ros->id;
+
+            //
+        @endphp
+
+            <div class="row sla-info">
+                <div class="col-sm-4 mt-2 col-12  d-flex align-items-center text-center ps-0">
+                    <div class="oceanBg text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3" style="width: 70%">{{ $airline_sla->abbr }}</div>
+                    <input type="checkbox" name="service_id[]" style="margin-top:0px; margin-left:9px; transform: scale(1.7);"  data-roster_id="{{ $roster_id}}"  data-flight_id="{{ $roster->flight_id }}" data-airline_id="{{ $roster->airline_id }}" data-service_id="{{ $rosterService->service_id }}" >
+                </div>
+
+                <div class="col-sm-4 mt-2 ">
+                    <div class="row mb-1 justify-content-end display-n">
+{{--                        <div class="col-3">--}}
+{{--                            <span class="label label-warning-slaStaff default-label-staff">SLA</span>--}}
+{{--                        </div>--}}
+                        <div class=" col-8 p-0">
+                            <input type="hidden" id="start_time_sla" readonly disabled name="start_time_sla[]" value="{{ dateTimeFormate($roster->sla_time_in) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50"  />
+                        </div>
+                    </div>
+
+                    <div class="row mb-1 justify-content-center">
+                        <div class="col-3">
+                            <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
+                        </div>
+                        <div class=" col-8 p-0 d-flex">
+                            <div class="no-padding" style="width: 100%">
+                                <input type="text" id="start_time_pln" name="start_time_pln[]" value="{{ dateTimeFormate($roster->sla_time_in) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                            </div>
+                            <a id="" class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_sla_start_time">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     fill="none"
+                                     viewBox="0 0 24 24"
+                                     stroke-width="1.5"
+                                     stroke="currentColor"
+                                     class="w-6 h-6 h-20px copy_sla_start_time">
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-3">
+                            <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
+                        </div>
+                        <div class=" col-8 p-0 d-flex">
+                            <div class="no-padding" style="width: 100%">
+                                <input type="text" id="start_time_act" name="start_time_act[]" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                            </div>
+                            <a id="" class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_act_start_time">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     fill="none" viewBox="0 0 24 24"
+                                     stroke-width="1.5"
+                                     stroke="currentColor"
+                                     class="w-6 h-6 h-20px copy_act_start_time">
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 mt-2">
+                    <div class="row mb-1 justify-content-end display-n">
+{{--                        <div class="col-3">--}}
+{{--                            <span class="label label-warning-slaStaff default-label-staff">SLA</span>--}}
+{{--                        </div>--}}
+                        <div class=" col-8 p-0">
+                            <input type="hidden" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ dateTimeFormate($roster->sla_time_out) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                        </div>
+                    </div>
+                    <div class="row mb-1 justify-content-end">
+                        <div class="col-3">
+                            <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
+                        </div>
+                        <div class=" col-8 p-0 d-flex">
+                            <div class="no-padding" style="width: 100%">
+                                <input type="text" id="release_time_pln" name="release_time_pln[]" value="{{ dateTimeFormate($roster->sla_time_out) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
+                            </div>
+                            <a id=""
+                               class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_sla_release_time">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     fill="none"
+                                     viewBox="0 0 24 24"
+                                     stroke-width="1.5"
+                                     stroke="currentColor"
+                                     class="w-6 h-6 h-20px copy_sla_release_time">
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="row justify-content-end">
+                        <div class="col-3">
+                            <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
+                        </div>
+                        <div class=" col-8 p-0 d-flex">
+                            <div class="no-padding" style="width: 100%">
+                                <input type="text" id="release_time_act" name="release_time_act[]" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
+                            </div>
+                            <a id="" class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_act_release_time">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     fill="none"
+                                     viewBox="0 0 24 24"
+                                     stroke-width="1.5"
+                                     stroke="currentColor"
+                                     class="w-6 h-6 h-20px copy_act_release_time">
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+    @endforeach
+    @endif
+
+
+<hr class="my-3">
+
+    <button id="saveStaffButton"  onclick="staff_save()" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center saveChangesBtn  float-end me-0">Save <i class="fa-save fa-solid"></i>
+    </button>
+
+
+

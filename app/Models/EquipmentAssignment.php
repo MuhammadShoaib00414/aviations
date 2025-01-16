@@ -16,6 +16,12 @@ class EquipmentAssignment extends Model
      * @var array
      */
     protected $fillable = [
+        'accountability',
+        'acc_attachment',
+        'acc_department',
+        'acc_position',
+        'acc_staff',
+        'assign_staff',
         'equipment_id',
         'asset_location',
         'attachment',
@@ -37,15 +43,15 @@ class EquipmentAssignment extends Model
     {
         return $this->belongsTo(Employee::class, 'employee_id'); // Links to hrm_employees as employee
     }
-    
+
     public function department()
     {
         return $this->belongsTo(Department::class, 'department_id'); // Links to departments table
     }
-    
+
     public function position()
     {
         return $this->belongsTo(Position::class, 'position_id'); // Links to positions table
     }
-    
+
 }

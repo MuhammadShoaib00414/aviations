@@ -395,6 +395,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/get-total-roster-hours', [StaffController::class, 'getTotalRosterHours']);
 
         Route::get('user-profile/assets/data', [AssetsController::class, 'getUserProfileAssets'])->name('asset-profile-data');
+        Route::get('staff-equipment.data', [EquipmentsController::class, 'getStaffEquipment'])->name('staff-equipment.data');
+        Route::post('/save-equipment-mark-hours', [EquipmentsController::class, 'storeEquipmentMarkHours']);
 
 
         //Conditions
@@ -1014,7 +1016,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('/airlines/{id}', [TelephoneDirectoryController::class, 'showAirline'])->name('telephone-directory.show');
             Route::get('/airlines/{id}/edit', [TelephoneDirectoryController::class, 'editAirline'])->name('telephone-directory.edit');
             Route::put('/airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline'])->name('telephone-directory.update');
-            Route::delete('/airports/{id}', [TelephoneDirectoryController::class, 'destroyAirports'])->name('telephone-directory.delete-airport');
+            Route::delete('/airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline'])->name('telephone-directory.delete-airline');
 
             // Airport Routes
             // Route::get('airports', [TelephoneDirectoryController::class, 'indexAirports'])->name('telephone-directory-airports');
@@ -1087,6 +1089,12 @@ Route::get('/flight-comms/departure', [FlightCommController::class, 'departure']
 Route::get('/flight-comms/arrival', [FlightCommController::class, 'arrival'])->name('flight.arrival');
 Route::get('/flight-comms/all', [FlightCommController::class, 'all'])->name('flight.all');
 Route::get('/get-flight-number-by-airline', [FlightCommController::class, 'getFlightNumbers']);
+Route::any('/flight-comm/addStaffData', [FlightCommController::class, 'addNewStaffData']);
+Route::any('/flight-comm/staff_save', [FlightCommController::class, 'staff_save'])->name('staff_save');
+Route::any('/flight-comm/staff_remove', [FlightCommController::class, 'staff_remove']);
+
+
+
 
 Route::get('/update-sequence/{date}', function ($date) {
     // FlightSequence::truncate();

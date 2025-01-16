@@ -38,257 +38,437 @@
     </div>
     <div class="navigation mt-1">
         <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
-        @can('Department View')
-            <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0
+            @can('Department View')
+                <li class="nav-item-inner px-0" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0
                 {{ Request::is('departments') ? 'active' : '' }}"
-                   href="{{ url('departments') }}">
-                    Department
-                </a>
-            </li>
-        @endcan
-        @can('Organization View')
-            <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                   href="{{ url('department-organisation') }}">
-                    Organization
-                </a>
-            </li>
-        @endcan
-        @can('Positions View')
-            <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                   href="{{ url('department-positions') }}">
-                    Positions
-                </a>
-            </li>
-        @endcan
-        @can('Leave Hierarchy View')
-            <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                   href="{{ url('leave-hierarchy') }}">
-                    Leave Hierarchy
-                </a>
-            </li>
-        @endcan
-        @can('Leave Type View')
-            <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                   href="{{ url('leave-type') }}">
-                    Leave Type
-                </a>
-            </li>
-        @endcan
-        @can('Departments Public Holiday View')
-            <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                   href="{{ url('public-holiday') }}">
-                    Public Holiday
-                </a>
-            </li>
-        @endcan
-        @can('Departments Shifts View')
-            <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                   href="{{ url('Shifts') }}">
-                    Shifts
-                </a>
-            </li>
-        @endcan
+                        href="{{ url('departments') }}">
+                        Department
+                    </a>
+                </li>
+            @endcan
+            @can('Organization View')
+                <li class="nav-item-inner px-0" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                        href="{{ url('department-organisation') }}">
+                        Organization
+                    </a>
+                </li>
+            @endcan
+            @can('Positions View')
+                <li class="nav-item-inner px-0" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                        href="{{ url('department-positions') }}">
+                        Positions
+                    </a>
+                </li>
+            @endcan
+            @can('Leave Hierarchy View')
+                <li class="nav-item-inner px-0" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                        href="{{ url('leave-hierarchy') }}">
+                        Leave Hierarchy
+                    </a>
+                </li>
+            @endcan
+            @can('Leave Type View')
+                <li class="nav-item-inner px-0" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                        href="{{ url('leave-type') }}">
+                        Leave Type
+                    </a>
+                </li>
+            @endcan
+            @can('Departments Public Holiday View')
+                <li class="nav-item-inner px-0" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                        href="{{ url('public-holiday') }}">
+                        Public Holiday
+                    </a>
+                </li>
+            @endcan
+            @can('Departments Shifts View')
+                <li class="nav-item-inner px-0" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                        href="{{ url('Shifts') }}">
+                        Shifts
+                    </a>
+                </li>
+            @endcan
             @can('Device Registration')
-            <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                   href="{{ url('Device-registration') }}">
-                    Device Registration
-                </a>
-            </li>
+                <li class="nav-item-inner px-0" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                        href="{{ url('Device-registration') }}">
+                        Device Registration
+                    </a>
+                </li>
             @endcan
         </ul>
     </div>
 
     <div class="tab-content">
-    @can('Department View')
-        <div class="tab-pane fade show active tableStandard" id="Department" role="tabpanel"
-            aria-labelledby="flightsTab-tab">
-            <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                @can('Department Create')
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addNewDepartment">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Department
-                </button>
-                @endcan
-            </div>
-            <div class="row mt-2">
+        @can('Department View')
+            <div class="tab-pane fade show active tableStandard" id="Department" role="tabpanel"
+                aria-labelledby="flightsTab-tab">
 
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <input type="text" id="search-input"  class="input rounded py-2 w-250px ps-4"
-                            placeholder="Search">
+                <div class="row mt-2">
+                    <div class="add-button col-sm-6 col-lg-3 mt-1 text-md-start">
+                        @can('Department Create')
+                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                                data-bs-target="#addNewDepartment">
+                                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                                Add New Department
+                            </button>
+                        @endcan
                     </div>
-                </div>
-                <div class="col-sm-5 mt-1 ">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                            </div>
-                        </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                    <div class="col-sm-6 col-lg-9 mt-1 ">
+                        <div class="d-flex justify-content-end exportBtns mt-1">
+                            <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                                 data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
+                                <i class="ki-duotone ki-exit-up fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                Filters
+                                Export
                             </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                            <div id="kt_datatable_export_menu"
+                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                data-kt-menu="true">
+                                <div class="menu-item px-3">
+                                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
                                 </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
+                                <div class="menu-item px-3">
+                                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                </div>
+                            </div>
+                            <div id="kt_datatable_export_buttons" class="d-none"></div>
+                            <div data-kt-docs-table-toolbar="base">
+                                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                    data-kt-menu-placement="bottom-end">
+                                    <i class="ki-duotone ki-filter fs-2">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                    Filters
+                                </button>
+                                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                    id="kt-toolbar-filter">
+                                    <div class="px-7 py-5">
+                                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                                    </div>
+                                    <div class="separator border-gray-200"></div>
+                                    <div class="px-7 py-5">
+                                        <section class="mb-10">
+                                            <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                            <div class="d-flex flex-column flex-wrap fw-semibold">
+                                                <select class="form-select form-select-sm form-select-solid"
+                                                    name="filter_status" id="filter_status">
 
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
+                                                    <option selected="" value="Y">Online</option>
+                                                    <option value="N">Offline</option>&gt;
+                                                </select>
+                                            </div>
+                                        </section>
+
+                                        <div class="d-flex justify-content-end">
+                                            <button
+                                                class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                                data-kt-menu-dismiss="true"
+                                                data-kt-docs-table-filter="reset">Reset</button>
+                                            <button class="btn-filter-apply btn btn-sm btn-primary"
+                                                data-kt-menu-dismiss="true"
+                                                data-kt-docs-table-filter="filter">Apply</button>
                                         </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="filter">Apply</button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="data-table table-responsive  ">
-                <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="example">
-                    <thead>
-                        <tr>
-                            <th class="text-center align-middle text-nowrap px-5">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Staff Count</th>
-                            <th class="text-center align-middle text-nowrap px-5">Sub Department</th>
-                            <th class="text-center align-middle text-nowrap px-5">Library</th>
-                            <th class="text-center align-middle text-nowrap px-5">Last Updated</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
-                        </tr>
-                    </thead>
+                <div class="data-table table-responsive  ">
+                    <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="example">
+                        <thead>
+                            <tr>
+                                <th class="text-center align-middle text-nowrap px-5">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Name</th>
+                                <th class="text-center align-middle text-nowrap px-5">Staff Count</th>
+                                <th class="text-center align-middle text-nowrap px-5">Sub Department</th>
+                                <th class="text-center align-middle text-nowrap px-5">Library</th>
+                                <th class="text-center align-middle text-nowrap px-5">Last Updated</th>
+                                <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            </tr>
+                        </thead>
 
-                    <tbody>
-                        @if (isset($departments) && count($departments) > 0)
-                            @foreach ($departments as $department)
-                                <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td class="text-nowrap text-start">{{ $department->name }}</td>
-                                    <td>{{ $department->employees->count() }}</td>
-                                    <td>
+                        <tbody>
+                            @if (isset($departments) && count($departments) > 0)
+                                @foreach ($departments as $department)
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td class="text-nowrap text-start">{{ $department->name }}</td>
+                                        <td>{{ $department->employees->count() }}</td>
+                                        <td>
 
-                                        @if ($department->sub_department)
-                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                                                class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
-                                                <path
-                                                    d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                                </path>
-                                            </svg>
-                                        @else
-                                            <i style="color: #ff0000;">
-                                                <span class="">x</span>
-                                            </i>
-                                        @endif
-                                    </td>
-                                    <td>
-                                        @if ($department->library)
-                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                                                class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
-                                                <path
-                                                    d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                                </path>
-                                            </svg>
-                                        @else
-                                            <i style="color: #ff0000;">
-                                                <span class="">x</span>
-                                            </i>
-                                        @endif
-
-                                    </td>
-                                    <td class="text-start">{{ $department->updated_at->format('Y-m-d H:i') }}</td>
-                                    <td class="text-center">
-                                        <div class="btn-group btn-group-sx" role="group"
-                                            aria-label="Basic example">
-
-                                            @can('Department Organization View')
-                                            <a href="{{ url('organisation-department/' . $department->id) }}">
-                                                <button type="button"
-                                                    class="blueBtn rounded-start">Organisation</button>
-                                            </a>
-                                            @endcan
-                                            @can('Department Edit')
-                                            <button type="button" class="editBtn w-65px" data-bs-toggle="modal"
-                                                data-bs-target="#editDepartment{{ $department->id }}">Edit</button>
-                                            @endcan
                                             @if ($department->sub_department)
-                                                <button type="button" class="bg-primary-active text-white border-0"
-                                                    data-bs-toggle="modal" data-bs-target="#subDepartment"
-                                                    data-department-id="{{ $department->id }}">Sub-Department</button>
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                                    class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                                    <path
+                                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                                    </path>
+                                                </svg>
+                                            @else
+                                                <i style="color: #ff0000;">
+                                                    <span class="">x</span>
+                                                </i>
                                             @endif
-                                            @can('Department Position View')
-                                            <a href="{{ url('positions-department/' . $department->id) }}">
-                                                <button type="button" class="greenBtn w-65px">Positions</button>
-                                            </a>
-                                            @endcan
+                                        </td>
+                                        <td>
+                                            @if ($department->library)
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                                    class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                                    <path
+                                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                                    </path>
+                                                </svg>
+                                            @else
+                                                <i style="color: #ff0000;">
+                                                    <span class="">x</span>
+                                                </i>
+                                            @endif
 
-                                            @can('Department Delete')
-                                            <button type="button" class="deleteBtn rounded-end w-65px"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#confirmDelete{{ $department->id }}">Delete</button>
-                                            @endcan
+                                        </td>
+                                        <td class="text-start">{{ $department->updated_at->format('Y-m-d H:i') }}</td>
+                                        <td class="text-center">
+                                            <div class="btn-group btn-group-sx" role="group"
+                                                aria-label="Basic example">
 
+                                                @can('Department Organization View')
+                                                    <a href="{{ url('organisation-department/' . $department->id) }}">
+                                                        <button type="button"
+                                                            class="blueBtn h-25px rounded-start">Organisation</button>
+                                                    </a>
+                                                @endcan
+                                                @can('Department Edit')
+                                                    <button type="button" class="editBtn h-25px w-65px"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#editDepartment{{ $department->id }}">Edit</button>
+                                                @endcan
+                                                @if ($department->sub_department)
+                                                    <button type="button" class="bg-primary-active text-white border-0"
+                                                        data-bs-toggle="modal" data-bs-target="#subDepartment"
+                                                        data-department-id="{{ $department->id }}">Sub-Department</button>
+                                                @endif
+                                                @can('Department Position View')
+                                                    <a href="{{ url('positions-department/' . $department->id) }}">
+                                                        <button type="button"
+                                                            class="greenBtn h-25px w-65px">Positions</button>
+                                                    </a>
+                                                @endcan
+
+                                                @can('Department Delete')
+                                                    <button type="button" class="deleteBtn h-25px rounded-end w-65px"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#confirmDelete{{ $department->id }}">Delete</button>
+                                                @endcan
+
+                                            </div>
+                                        </td>
+                                        <form action="{{ route('admin.departments.update', $department->id) }}"
+                                            method="POST">
+                                            @csrf
+                                            @method('PUT')
+                                            <div class="modal fade" id="editDepartment{{ $department->id }}"
+                                                tabindex="-1" role="dialog"
+                                                aria-labelledby="editDepartmentLabel{{ $department->id }}"
+                                                aria-hidden="true">
+                                                <div class="modal-dialog" role="document">
+                                                    <div class="modal-content bg-light">
+                                                        <div class="modal-header darkbluebg text-white px-2 py-0">
+                                                            <h5 class="modal-title fs-6 text-white fw-light">
+                                                                <img class="py-2 px-1"
+                                                                    src="{{ asset('assets/media/modal-icon.png') }}"
+                                                                    height="35px">
+                                                                Edit Department
+                                                            </h5>
+                                                            <button type="button"
+                                                                class="close w-30px rounded-circle deleteBtn"
+                                                                data-bs-dismiss="modal" aria-label="Close">
+                                                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                                            </button>
+                                                        </div>
+                                                        <div class="modal-body py-2">
+                                                            <div class="row">
+                                                                <div class="col-sm-12 d-flex mt-4">
+                                                                    <label class="w-175px">Name</label>
+                                                                    <div class="input-group w-75">
+
+                                                                        <input type="text" class="input rounded"
+                                                                            id="name" name="name"
+                                                                            value="{{ $department->name }}">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-12 d-flex mt-4">
+                                                                    <label class="w-150px">Library</label>
+                                                                    <div class="input-group w-25px ps-2">
+                                                                        <input class="input rounded h-20px w-20px"
+                                                                            type="checkbox" id="library" name="library"
+                                                                            {{ $department->library ? 'checked' : '' }}
+                                                                            value="1">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-12 d-flex mt-4">
+
+                                                                    <label class="w-150px" for="sub_department">Sub
+                                                                        Department</label>
+                                                                    <div class="input-group w-25px ps-2">
+
+                                                                        <input class="input rounded h-20px w-20px"
+                                                                            type="checkbox" id="toggleInputButton"
+                                                                            name="sub_department"
+                                                                            {{ $department->sub_department ? 'checked' : '' }}
+                                                                            value="1">
+                                                                    </div>
+                                                                </div>
+                                                                <div id="toggleInput">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-12 d-flex mt-4">
+                                                                            <label class="w-175px"
+                                                                                for="sub_department_name">Sub Department
+                                                                                Name</label>
+                                                                            <div class="input-group w-75">
+                                                                                <input type="text"
+                                                                                    class="input rounded"
+                                                                                    id="sub_department_name"
+                                                                                    name="sub_department_name"
+                                                                                    value="{{ $department->subDepartments->first()->name ?? '' }}">
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="modal-footer pt-0">
+                                                            <button type="submit"
+                                                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                                                                Changes<i class="fa-save fa-solid"></i></button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                        <!-- Delete confirmation modal -->
+
+                                        <div class="modal fade" id="confirmDelete{{ $department->id }}" tabindex="-1"
+                                            role="dialog" aria-labelledby="confirmDeleteLabel{{ $department->id }}"
+                                            aria-hidden="true">
+                                            <div class="modal-dialog" role="document">
+                                                <div class="modal-content bg-light">
+                                                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                                                        <h5 class="modal-title fs-6 text-white fw-light"
+                                                            id="confirmDeleteLabel{{ $department->id }}">
+                                                            <img class="py-2 px-1"
+                                                                src="{{ asset('assets/media/modal-icon.png') }}"
+                                                                height="35px">
+                                                            Confirm Delete
+                                                        </h5>
+                                                        <button type="button"
+                                                            class="close w-30px rounded-circle deleteBtn"
+                                                            data-bs-dismiss="modal" aria-label="Close">
+                                                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="modal-body py-2 p-10"
+                                                        style="font-size: 18px;font-weight: 500;margin-bottom: 40px;margin-top: 16px;">
+
+                                                        Are you sure you want to delete department
+                                                        "{{ $department->name }}"?
+
+                                                    </div>
+
+                                                    <div class="modal-footer pt-0">
+                                                        <!-- Delete button -->
+                                                        <form
+                                                            action="{{ route('admin.departments.destroy', $department->id) }}"
+                                                            method="POST">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit"
+                                                                class="btn btn-danger  btn-sm">Delete</button>
+                                                        </form>
+                                                        <!-- Cancel button -->
+                                                        <button type="button" class="btn btn-secondary  btn-sm"
+                                                            data-dismiss="modal" data-bs-dismiss="modal"
+                                                            aria-label="Close">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </td>
-                                    <form action="{{ route('admin.departments.update', $department->id) }}"
-                                        method="POST">
-                                        @csrf
-                                        @method('PUT')
-                                        <div class="modal fade" id="editDepartment{{ $department->id }}"
-                                            tabindex="-1" role="dialog"
-                                            aria-labelledby="editDepartmentLabel{{ $department->id }}"
+
+                                        {{-- sub department add --}}
+                                        <form
+                                            action="{{ route('admin.departments.sub_departments-store', ['departmentId' => $department->id]) }}"
+                                            method="POST">
+                                            @csrf
+                                            <div class="modal fade" id="addSubdepartment" tabindex="-1" role="dialog"
+                                                aria-hidden="true">
+                                                <div class="modal-dialog" role="document">
+                                                    <div class="modal-content bg-light">
+                                                        <div class="modal-header darkbluebg text-white px-2 py-0">
+                                                            <h5 class="modal-title fs-6 text-white fw-ligh">
+                                                                <img class="py-2 px-1"
+                                                                    src="{{ asset('assets/media/modal-icon.png') }}"
+                                                                    height="35px">
+                                                                Add New Sub Department
+                                                            </h5>
+                                                            <button type="button"
+                                                                class="close w-30px rounded-circle deleteBtn"
+                                                                data-bs-dismiss="modal" aria-label="Close">
+                                                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                                            </button>
+                                                        </div>
+                                                        <div class="modal-body py-2">
+                                                            <div class="row">
+                                                                <div class="col-sm-12 d-flex mt-4">
+                                                                    <label class="w-175px">Name</label>
+                                                                    <div class="input-group w-75">
+                                                                        <input required="" type="text"
+                                                                            name="name" autocomplete="off"
+                                                                            class="input rounded " value=""
+                                                                            required>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-12 d-flex mt-4">
+                                                                    <label class="w-175px">Position</label>
+                                                                    <div class="input-group w-75">
+                                                                        <input required="" type="text"
+                                                                            name="position" autocomplete="off"
+                                                                            class="input rounded " value="">
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="modal-footer pt-0">
+                                                            <button type="button"
+                                                                class="submitButton submitButton-info d-flex justify-content-between align-items-center"
+                                                                data-bs-toggle="modal" data-bs-target="#subDepartment"
+                                                                data-department-id="{{ $department->id }}"><i
+                                                                    class="fa-arrow-left fa-solid"></i> Back</button>
+                                                            <button
+                                                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                                                                <i class="fa-save fa-solid"></i></button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                        {{-- edit sub department --}}
+                                        <div class="modal fade" id="editSubdepartment" tabindex="-1" role="dialog"
                                             aria-hidden="true">
                                             <div class="modal-dialog" role="document">
                                                 <div class="modal-content bg-light">
@@ -297,7 +477,7 @@
                                                             <img class="py-2 px-1"
                                                                 src="{{ asset('assets/media/modal-icon.png') }}"
                                                                 height="35px">
-                                                            Edit Department
+                                                            Edit Sub Department
                                                         </h5>
                                                         <button type="button"
                                                             class="close w-30px rounded-circle deleteBtn"
@@ -306,1218 +486,1042 @@
                                                         </button>
                                                     </div>
                                                     <div class="modal-body py-2">
-                                                        <div class="row">
-                                                            <div class="col-sm-12 d-flex mt-4">
-                                                                <label class="w-175px">Name</label>
-                                                                <div class="input-group w-75">
-
-                                                                    <input type="text" class="input rounded"
-                                                                        id="name" name="name"
-                                                                        value="{{ $department->name }}">
+                                                        <form id="editSubdepartmentForm" method="POST">
+                                                            @csrf
+                                                            @method('PUT')
+                                                            <input type="hidden" name="subdepartment_id" value="">
+                                                            <div class="row">
+                                                                <div class="col-sm-12 d-flex mt-4">
+                                                                    <label class="w-175px">Name</label>
+                                                                    <div class="input-group w-75">
+                                                                        <input required="" type="text"
+                                                                            name="name" autocomplete="off"
+                                                                            class="input rounded " value="">
+                                                                    </div>
                                                                 </div>
-                                                            </div>
-                                                            <div class="col-sm-12 d-flex mt-4">
-                                                                <label class="w-150px">Library</label>
-                                                                <div class="input-group w-25px ps-2">
-                                                                    <input class="input rounded h-20px w-20px"
-                                                                        type="checkbox" id="library" name="library"
-                                                                        {{ $department->library ? 'checked' : '' }}
-                                                                        value="1">
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-sm-12 d-flex mt-4">
-
-                                                                <label class="w-150px" for="sub_department">Sub
-                                                                    Department</label>
-                                                                <div class="input-group w-25px ps-2">
-
-                                                                    <input class="input rounded h-20px w-20px"
-                                                                        type="checkbox" id="toggleInputButton"
-                                                                        name="sub_department"
-                                                                        {{ $department->sub_department ? 'checked' : '' }}
-                                                                        value="1">
-                                                                </div>
-                                                            </div>
-                                                            <div id="toggleInput">
-                                                                <div class="row">
-                                                                    <div class="col-sm-12 d-flex mt-4">
-                                                                        <label class="w-175px"
-                                                                            for="sub_department_name">Sub Department
-                                                                            Name</label>
-                                                                        <div class="input-group w-75">
-                                                                            <input type="text"
-                                                                                class="input rounded"
-                                                                                id="sub_department_name"
-                                                                                name="sub_department_name"
-                                                                                value="{{ $department->subDepartments->first()->name ?? '' }}">
-                                                                        </div>
+                                                                <div class="col-sm-12 d-flex mt-4">
+                                                                    <label class="w-175px">Position</label>
+                                                                    <div class="input-group w-75">
+                                                                        <input required="" type="text"
+                                                                            name="position" autocomplete="off"
+                                                                            class="input rounded" value="">
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="modal-footer pt-0">
-                                                        <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                                                            <div class="modal-footer pt-0">
+                                                                <button type="button"
+                                                                    class="submitButton submitButton-red"
+                                                                    data-bs-dismiss="modal">Back</button>
+                                                                <button type="submit"
+                                                                    class="submitButton submitButton-green">Save</button>
+                                                            </div>
+                                                        </form>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </form>
-                                    <!-- Delete confirmation modal -->
 
-                                    <div class="modal fade" id="confirmDelete{{ $department->id }}" tabindex="-1"
-                                        role="dialog" aria-labelledby="confirmDeleteLabel{{ $department->id }}"
-                                        aria-hidden="true">
-                                        <div class="modal-dialog" role="document">
-                                            <div class="modal-content bg-light">
-                                                <div class="modal-header darkbluebg text-white px-2 py-0">
-                                                    <h5 class="modal-title fs-6 text-white fw-light"
-                                                        id="confirmDeleteLabel{{ $department->id }}">
-                                                        <img class="py-2 px-1"
-                                                            src="{{ asset('assets/media/modal-icon.png') }}"
-                                                            height="35px">
-                                                        Confirm Delete
-                                                    </h5>
-                                                    <button type="button"
-                                                        class="close w-30px rounded-circle deleteBtn"
-                                                        data-bs-dismiss="modal" aria-label="Close">
-                                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                                    </button>
-                                                </div>
-                                                <div class="modal-body py-2 p-10"
-                                                    style="font-size: 18px;font-weight: 500;margin-bottom: 40px;margin-top: 16px;">
-
-                                                    Are you sure you want to delete department
-                                                    "{{ $department->name }}"?
-
-                                                </div>
-
-                                                <div class="modal-footer pt-0">
-                                                    <!-- Delete button -->
-                                                    <form
-                                                        action="{{ route('admin.departments.destroy', $department->id) }}"
-                                                        method="POST">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit"
-                                                            class="btn btn-danger  btn-sm">Delete</button>
-                                                    </form>
-                                                    <!-- Cancel button -->
-                                                    <button type="button" class="btn btn-secondary  btn-sm"
-                                                        data-dismiss="modal" data-bs-dismiss="modal"
-                                                        aria-label="Close">Cancel</button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {{-- sub department add --}}
-                                    <form
-                                        action="{{ route('admin.departments.sub_departments-store', ['departmentId' => $department->id]) }}"
-                                        method="POST">
-                                        @csrf
-                                        <div class="modal fade" id="addSubdepartment" tabindex="-1" role="dialog"
-                                            aria-hidden="true">
-                                            <div class="modal-dialog" role="document">
-                                                <div class="modal-content bg-light">
-                                                    <div class="modal-header darkbluebg text-white px-2 py-0">
-                                                        <h5 class="modal-title fs-6 text-white fw-ligh">
-                                                            <img class="py-2 px-1"
-                                                                src="{{ asset('assets/media/modal-icon.png') }}"
-                                                                height="35px">
-                                                            Add New Sub Department
-                                                        </h5>
-                                                        <button type="button"
-                                                            class="close w-30px rounded-circle deleteBtn"
-                                                            data-bs-dismiss="modal" aria-label="Close">
-                                                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                                        </button>
-                                                    </div>
-                                                    <div class="modal-body py-2">
-                                                        <div class="row">
-                                                            <div class="col-sm-12 d-flex mt-4">
-                                                                <label class="w-175px">Name</label>
-                                                                <div class="input-group w-75">
-                                                                    <input required="" type="text"
-                                                                        name="name" autocomplete="off"
-                                                                        class="input rounded " value=""
-                                                                        required>
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-sm-12 d-flex mt-4">
-                                                                <label class="w-175px">Position</label>
-                                                                <div class="input-group w-75">
-                                                                    <input required="" type="text"
-                                                                        name="position" autocomplete="off"
-                                                                        class="input rounded " value="">
-                                                                </div>
-                                                            </div>
-
-                                                        </div>
-                                                    </div>
-                                                    <div class="modal-footer pt-0">
-                                                            <button type="button" class="submitButton submitButton-info d-flex justify-content-between align-items-center" data-bs-toggle="modal" data-bs-target="#subDepartment"
-                                                            data-department-id="{{ $department->id }}"><i class="fa-arrow-left fa-solid"></i> Back</button>
-                                                        <button  class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </form>
-                                    {{-- edit sub department --}}
-                                    <div class="modal fade" id="editSubdepartment" tabindex="-1" role="dialog"
-                                        aria-hidden="true">
-                                        <div class="modal-dialog" role="document">
-                                            <div class="modal-content bg-light">
-                                                <div class="modal-header darkbluebg text-white px-2 py-0">
-                                                    <h5 class="modal-title fs-6 text-white fw-light">
-                                                        <img class="py-2 px-1"
-                                                            src="{{ asset('assets/media/modal-icon.png') }}"
-                                                            height="35px">
-                                                        Edit Sub Department
-                                                    </h5>
-                                                    <button type="button"
-                                                        class="close w-30px rounded-circle deleteBtn"
-                                                        data-bs-dismiss="modal" aria-label="Close">
-                                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                                    </button>
-                                                </div>
-                                                <div class="modal-body py-2">
-                                                    <form id="editSubdepartmentForm" method="POST">
-                                                        @csrf
-                                                        @method('PUT')
-                                                        <input type="hidden" name="subdepartment_id" value="">
-                                                        <div class="row">
-                                                            <div class="col-sm-12 d-flex mt-4">
-                                                                <label class="w-175px">Name</label>
-                                                                <div class="input-group w-75">
-                                                                    <input required="" type="text"
-                                                                        name="name" autocomplete="off"
-                                                                        class="input rounded " value="">
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-sm-12 d-flex mt-4">
-                                                                <label class="w-175px">Position</label>
-                                                                <div class="input-group w-75">
-                                                                    <input required="" type="text"
-                                                                        name="position" autocomplete="off"
-                                                                        class="input rounded" value="">
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="modal-footer pt-0">
-                                                            <button type="button"
-                                                                class="submitButton submitButton-red"
-                                                                data-bs-dismiss="modal">Back</button>
-                                                            <button type="submit" class="submitButton submitButton-green">Save</button>
-                                                        </div>
-                                                    </form>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                </tr>
-                            @endforeach
-                        @endif
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    @endcan
-    @can('Organization View')
-        <div class="tab-pane fade tableStandard" id="Organisation" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="row">
-                <div class="col-lg-2 col-sm-6 mt-4 pe-lg-0 d-flex">
-                    <label class="w-125px">Department</label>
-                    <select class="input rounded h-25px w-75 " fdprocessedid="wfg5hl">
-                        <option value="" disabled="" selected="">Select</option>
-                        <option>Finance</option>
-                        <option>HR</option>
-                        <option>Management</option>
-                        <option>Operations</option>
-                    </select>
-                </div>
-                <div class="col-lg-2 col-sm-6 mt-1  d-flex">
-                    <button class="submitButton ">
-                        Submit
-                    </button>
+                                    </tr>
+                                @endforeach
+                            @endif
+                        </tbody>
+                    </table>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-lg-3 col-sm-12 mt-5">
-                    <div class="border scroll-y h-lg-auto mh-650px p-3">
-                        <h3>
-                            Auto Layout Options
-                        </h3>
-                        <div class="detailBox">
-                            <h5 class="mt-4">Page Fit Mode</h5>
-                            <div class="form-check">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
-                                    id="flexRadioDefault1">
-                                <span class="form-check-label text-dark" for="flexRadioDefault1">
-                                    None
-                                </span>
-                            </div>
-                            <div class="form-check mt-3">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
-                                    id="flexRadioDefault2" checked>
-                                <span class="form-check-label text-dark" for="flexRadioDefault2">
-                                    Page Width
-                                </span>
-                            </div>
-                            <div class="form-check mt-3">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
-                                    id="flexRadioDefault2" checked>
-                                <span class="form-check-label text-dark" for="flexRadioDefault2">
-                                    Page Height
-                                </span>
-                            </div>
-                            <div class="form-check mt-3">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
-                                    id="flexRadioDefault2" checked>
-                                <span class="form-check-label text-dark" for="flexRadioDefault2">
-                                    Fit to Page
-                                </span>
-                            </div>
-                            <div class="form-check mt-3">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
-                                    id="flexRadioDefault2" checked>
-                                <span class="form-check-label text-dark" for="flexRadioDefault2">
-                                    Print Preview
-                                </span>
-                            </div>
-                        </div>
-                        <div class="detailBox">
-                            <h5 class="mt-4">Orientation</h5>
-                            <div class="form-check">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
-                                    id="flexRadioDefault1">
-                                <span class="form-check-label text-dark" for="flexRadioDefault1">
-                                    Top
-                                </span>
-                            </div>
-                            <div class="form-check mt-3">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
-                                    id="flexRadioDefault2" checked>
-                                <span class="form-check-label text-dark" for="flexRadioDefault2">
-                                    Bottom
-                                </span>
-                            </div>
-                            <div class="form-check mt-3">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
-                                    id="flexRadioDefault2" checked>
-                                <span class="form-check-label text-dark" for="flexRadioDefault2">
-                                    Left
-                                </span>
-                            </div>
-                            <div class="form-check mt-3">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
-                                    id="flexRadioDefault2" checked>
-                                <span class="form-check-label text-dark" for="flexRadioDefault2">
-                                    Right
-                                </span>
-                            </div>
-                        </div>
-                        <div class="detailBox">
-                            <h5 class="mt-4">Items Vertical Alignment</h5>
-                            <div class="form-check">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault4"
-                                    id="flexRadioDefault1">
-                                <span class="form-check-label text-dark" for="flexRadioDefault1">
-                                    Top
-                                </span>
-                            </div>
-                            <div class="form-check mt-3">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault4"
-                                    id="flexRadioDefault1">
-                                <span class="form-check-label text-dark" for="flexRadioDefault1">
-                                    Middle
-                                </span>
-                            </div>
-                            <div class="form-check mt-3">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault4"
-                                    id="flexRadioDefault2" checked>
-                                <span class="form-check-label text-dark" for="flexRadioDefault2">
-                                    Bottom
-                                </span>
-                            </div>
-                        </div>
-                        <div class="detailBox">
-                            <h5 class="mt-4">tems Horizontal Alignment</h5>
-                            <div class="form-check">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault5"
-                                    id="flexRadioDefault1">
-                                <span class="form-check-label text-dark" for="flexRadioDefault1">
-                                    Auto
-                                </span>
-                            </div>
-                            <div class="form-check mt-3">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault5"
-                                    id="flexRadioDefault2" checked>
-                                <span class="form-check-label text-dark" for="flexRadioDefault2">
-                                    Vertical
-                                </span>
-                            </div>
-                            <div class="form-check mt-3">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault5"
-                                    id="flexRadioDefault2" checked>
-                                <span class="form-check-label text-dark" for="flexRadioDefault2">
-                                    Horizontal
-                                </span>
-                            </div>
-                        </div>
-                        <div class="detailBox">
-                            <h5 class="mt-4">Leaves Placement</h5>
-                            <div class="form-check">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
-                                    id="flexRadioDefault1">
-                                <span class="form-check-label text-dark" for="flexRadioDefault1">
-                                    Auto
-                                </span>
-                            </div>
-                            <div class="form-check mt-3">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
-                                    id="flexRadioDefault2" checked>
-                                <span class="form-check-label text-dark" for="flexRadioDefault2">
-                                    Normal
-                                </span>
-                            </div>
-                            <div class="form-check mt-3">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
-                                    id="flexRadioDefault2" checked>
-                                <span class="form-check-label text-dark" for="flexRadioDefault2">
-                                    Dot
-                                </span>
-                            </div>
-                            <div class="form-check mt-3">
-                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
-                                    id="flexRadioDefault2" checked>
-                                <span class="form-check-label text-dark" for="flexRadioDefault2">
-                                    Line
-                                </span>
-                            </div>
-                        </div>
+        @endcan
+        @can('Organization View')
+            <div class="tab-pane fade tableStandard" id="Organisation" role="tabpanel" aria-labelledby="flightsTab-tab">
+                <div class="row">
+                    <div class="col-lg-2 col-sm-6 mt-4 pe-lg-0 d-flex">
+                        <label class="w-125px">Department</label>
+                        <select class="input rounded h-25px w-75 " fdprocessedid="wfg5hl">
+                            <option value="" disabled="" selected="">Select</option>
+                            <option>Finance</option>
+                            <option>HR</option>
+                            <option>Management</option>
+                            <option>Operations</option>
+                        </select>
                     </div>
-
-                </div>
-                <div class="col-lg-9 col-sm-12 ">
-                    <ol class="level-3-wrapper list-style-none position-relative d-grid my-0 mx-auto ps-0 w-100">
-                        <li class="mt-5">
-                            <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
-                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, John Albert
-                                </div>
-                                <div class="d-flex ">
-                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                                    <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
-                                </div>
-                            </div>
-                            <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                            </ol>
-                        </li>
-                        <li class="mt-5">
-                            <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
-                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, John Albert
-                                </div>
-                                <div class="d-flex ">
-                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                                    <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
-                                </div>
-                            </div>
-                            <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                            </ol>
-                        </li>
-                        <li class="mt-5">
-                            <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
-                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, John Albert
-                                </div>
-                                <div class="d-flex ">
-                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                                    <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
-                                </div>
-                            </div>
-                            <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                            </ol>
-                        </li>
-                        <li class="mt-5">
-                            <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
-                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, John Albert
-                                </div>
-                                <div class="d-flex ">
-                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                                    <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
-                                </div>
-                            </div>
-                            <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            FRA, Henry William
-                                        </div>
-                                        <div class="d-flex ">
-                                            <img src="assets/media/avatars/300-15.jpg" height="35px"
-                                                class="rounded">
-                                            <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                            </ol>
-                        </li>
-                    </ol>
-                </div>
-            </div>
-        </div>
-    @endcan
-    @can('Positions View')
-        <div class="tab-pane fade tableStandard" id="Position" role="tabpanel" aria-labelledby="flightsTab-tab">
-            @can('Positions Create')
-            <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addNewPosition">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add Position
-                </button>
-            </div>
-            @endcan
-            <div class="row mt-2">
-                <div class="col searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <i  >
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
+                    <div class="col-lg-2 col-sm-6 mt-1  d-flex">
+                        <button class="submitButton ">
+                            Submit
+                        </button>
                     </div>
                 </div>
-                <div class="col-sm-5 mt-1 ">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
+                <div class="row">
+                    <div class="col-lg-3 col-sm-12 mt-5">
+                        <div class="border scroll-y h-lg-auto mh-650px p-3">
+                            <h3>
+                                Auto Layout Options
+                            </h3>
+                            <div class="detailBox">
+                                <h5 class="mt-4">Page Fit Mode</h5>
+                                <div class="form-check">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
+                                        id="flexRadioDefault1">
+                                    <span class="form-check-label text-dark" for="flexRadioDefault1">
+                                        None
+                                    </span>
+                                </div>
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
+                                        id="flexRadioDefault2" checked>
+                                    <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                        Page Width
+                                    </span>
+                                </div>
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
+                                        id="flexRadioDefault2" checked>
+                                    <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                        Page Height
+                                    </span>
+                                </div>
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
+                                        id="flexRadioDefault2" checked>
+                                    <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                        Fit to Page
+                                    </span>
+                                </div>
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
+                                        id="flexRadioDefault2" checked>
+                                    <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                        Print Preview
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="detailBox">
+                                <h5 class="mt-4">Orientation</h5>
+                                <div class="form-check">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
+                                        id="flexRadioDefault1">
+                                    <span class="form-check-label text-dark" for="flexRadioDefault1">
+                                        Top
+                                    </span>
+                                </div>
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
+                                        id="flexRadioDefault2" checked>
+                                    <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                        Bottom
+                                    </span>
+                                </div>
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
+                                        id="flexRadioDefault2" checked>
+                                    <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                        Left
+                                    </span>
+                                </div>
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
+                                        id="flexRadioDefault2" checked>
+                                    <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                        Right
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="detailBox">
+                                <h5 class="mt-4">Items Vertical Alignment</h5>
+                                <div class="form-check">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault4"
+                                        id="flexRadioDefault1">
+                                    <span class="form-check-label text-dark" for="flexRadioDefault1">
+                                        Top
+                                    </span>
+                                </div>
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault4"
+                                        id="flexRadioDefault1">
+                                    <span class="form-check-label text-dark" for="flexRadioDefault1">
+                                        Middle
+                                    </span>
+                                </div>
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault4"
+                                        id="flexRadioDefault2" checked>
+                                    <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                        Bottom
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="detailBox">
+                                <h5 class="mt-4">tems Horizontal Alignment</h5>
+                                <div class="form-check">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault5"
+                                        id="flexRadioDefault1">
+                                    <span class="form-check-label text-dark" for="flexRadioDefault1">
+                                        Auto
+                                    </span>
+                                </div>
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault5"
+                                        id="flexRadioDefault2" checked>
+                                    <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                        Vertical
+                                    </span>
+                                </div>
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault5"
+                                        id="flexRadioDefault2" checked>
+                                    <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                        Horizontal
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="detailBox">
+                                <h5 class="mt-4">Leaves Placement</h5>
+                                <div class="form-check">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
+                                        id="flexRadioDefault1">
+                                    <span class="form-check-label text-dark" for="flexRadioDefault1">
+                                        Auto
+                                    </span>
+                                </div>
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
+                                        id="flexRadioDefault2" checked>
+                                    <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                        Normal
+                                    </span>
+                                </div>
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
+                                        id="flexRadioDefault2" checked>
+                                    <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                        Dot
+                                    </span>
+                                </div>
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
+                                        id="flexRadioDefault2" checked>
+                                    <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                        Line
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-9 col-sm-12 ">
+                        <ol class="level-3-wrapper list-style-none position-relative d-grid my-0 mx-auto ps-0 w-100">
+                            <li class="mt-5">
+                                <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
+                                    <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                        FRA, John Albert
+                                    </div>
+                                    <div class="d-flex ">
+                                        <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                        <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                    </div>
+                                </div>
+                                <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                </ol>
+                            </li>
+                            <li class="mt-5">
+                                <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
+                                    <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                        FRA, John Albert
+                                    </div>
+                                    <div class="d-flex ">
+                                        <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                        <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                    </div>
+                                </div>
+                                <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                </ol>
+                            </li>
+                            <li class="mt-5">
+                                <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
+                                    <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                        FRA, John Albert
+                                    </div>
+                                    <div class="d-flex ">
+                                        <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                        <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                    </div>
+                                </div>
+                                <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                </ol>
+                            </li>
+                            <li class="mt-5">
+                                <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
+                                    <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                        FRA, John Albert
+                                    </div>
+                                    <div class="d-flex ">
+                                        <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                        <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                    </div>
+                                </div>
+                                <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                FRA, Henry William
+                                            </div>
+                                            <div class="d-flex ">
+                                                <img src="assets/media/avatars/300-15.jpg" height="35px"
+                                                    class="rounded">
+                                                <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                </ol>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        @endcan
+        @can('Positions View')
+            <div class="tab-pane fade tableStandard" id="Position" role="tabpanel" aria-labelledby="flightsTab-tab">
+                @can('Positions Create')
+                    <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                            data-bs-target="#addNewPosition">
+                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                            Add Position
+                        </button>
+                    </div>
+                @endcan
+                <div class="row mt-2">
+                    <div class="col searchCol">
+                        <div class="d-flex align-items-center position-relative my-1">
+                            <i>
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                            </div>
+                            <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                class="input rounded py-2 w-250px ps-4" placeholder="Search">
                         </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
+                    </div>
+                    <div class="col-sm-5 mt-1 ">
+                        <div class="d-flex justify-content-end exportBtns">
+                            <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
+                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-exit-up fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                Filters
+                                Export
                             </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                            <div id="kt_datatable_export_menu"
+                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                data-kt-menu="true">
+                                <div class="menu-item px-3">
+                                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
                                 </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
+                                <div class="menu-item px-3">
+                                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                </div>
+                            </div>
+                            <div id="kt_datatable_export_buttons" class="d-none"></div>
+                            <div data-kt-docs-table-toolbar="base">
+                                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                    data-kt-menu-placement="bottom-end">
+                                    <i class="ki-duotone ki-filter fs-2">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                    Filters
+                                </button>
+                                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                    id="kt-toolbar-filter">
+                                    <div class="px-7 py-5">
+                                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                                    </div>
+                                    <div class="separator border-gray-200"></div>
+                                    <div class="px-7 py-5">
+                                        <section class="mb-10">
+                                            <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                            <div class="d-flex flex-column flex-wrap fw-semibold">
+                                                <select class="form-select form-select-sm form-select-solid"
+                                                    name="filter_status" id="filter_status">
 
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
+                                                    <option selected="" value="Y">Online</option>
+                                                    <option value="N">Offline</option>&gt;
+                                                </select>
+                                            </div>
+                                        </section>
+
+                                        <div class="d-flex justify-content-end">
+                                            <button
+                                                class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                                data-kt-menu-dismiss="true"
+                                                data-kt-docs-table-filter="reset">Reset</button>
+                                            <button class="btn-filter-apply btn btn-sm btn-primary"
+                                                data-kt-menu-dismiss="true"
+                                                data-kt-docs-table-filter="filter">Apply</button>
                                         </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="filter">Apply</button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+                <div class="data-table table-responsive  ">
+                    <table class="table  dataTable no-footer mt-4 tableStandard">
+                        <thead>
+                            <tr>
+                                <th class="text-center align-middle text-nowrap px-5">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Name</th>
+                                <th class="text-center align-middle text-nowrap px-5">Reports To</th>
+                                <th class="text-center align-middle text-nowrap px-5">Head</th>
+                                <th class="text-center align-middle text-nowrap px-5">Type</th>
+                                <th class="text-center align-middle text-nowrap px-5">Show All Leave Requests</th>
+                                <th class="text-center align-middle text-nowrap px-5">Last Updated</th>
+                                <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    1
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Head of Finance
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    CEO
+                                </td>
+                                <td>
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
+                                        viewBox="0 0 16 16">
+                                        <path
+                                            d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                        </path>
+                                    </svg>
+                                </td>
+                                <td>
+                                    STAFF
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    2024-04-29 14:11
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                        <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
+                                            data-bs-target="#">Edit</button>
+                                        <button type="button" class="deleteBtn rounded-end">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    2
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Head of HR
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    CEO
+                                </td>
+                                <td>
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
+                                        viewBox="0 0 16 16">
+                                        <path
+                                            d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                        </path>
+                                    </svg>
+                                </td>
+                                <td>
+                                    STAFF
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    2024-04-28 05:41
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                        <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
+                                            data-bs-target="#">Edit</button>
+                                        <button type="button" class="deleteBtn rounded-end">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    3
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Quality and Compliance
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    CEO
+                                </td>
+                                <td>
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
+                                        viewBox="0 0 16 16">
+                                        <path
+                                            d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                        </path>
+                                    </svg>
+                                </td>
+                                <td>
+                                    STAFF
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    2024-04-29 14:11
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                        <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
+                                            data-bs-target="#">Edit</button>
+                                        <button type="button" class="deleteBtn rounded-end">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    4
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Manager Operation
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Quality and Compliance
+                                </td>
+                                <td>
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
+                                        viewBox="0 0 16 16">
+                                        <path
+                                            d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                        </path>
+                                    </svg>
+                                </td>
+                                <td>
+                                    STAFF
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    2024-04-29 14:11
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                        <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
+                                            data-bs-target="#">Edit</button>
+                                        <button type="button" class="deleteBtn rounded-end">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    5
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Station Manager
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Quality and Compliance
+                                </td>
+                                <td>
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
+                                        viewBox="0 0 16 16">
+                                        <path
+                                            d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                        </path>
+                                    </svg>
+                                </td>
+                                <td>
+                                    STAFF
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    2024-04-29 14:11
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                        <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
+                                            data-bs-target="#">Edit</button>
+                                        <button type="button" class="deleteBtn rounded-end">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    6
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    CEO
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    EMPTY
+                                </td>
+                                <td>
+                                </td>
+                                <td>
+                                    STAFF
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    2024-04-29 14:11
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                        <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
+                                            data-bs-target="#">Edit</button>
+                                        <button type="button" class="deleteBtn rounded-end">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    7
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Finance Assistant
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    CEO
+                                </td>
+                                <td>
+                                </td>
+                                <td>
+                                    STAFF
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    2024-04-29 14:11
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                        <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
+                                            data-bs-target="#">Edit</button>
+                                        <button type="button" class="deleteBtn rounded-end">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    8
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    HR Assistant
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    CEO
+                                </td>
+                                <td>
+                                </td>
+                                <td>
+                                    STAFF
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    2024-04-29 14:11
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                        <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
+                                            data-bs-target="#">Edit</button>
+                                        <button type="button" class="deleteBtn rounded-end">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    9
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Customer Service Agent
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Station Manager
+                                </td>
+                                <td>
+                                </td>
+                                <td>
+                                    STAFF
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    2024-04-29 14:11
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                        <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
+                                            data-bs-target="#">Edit</button>
+                                        <button type="button" class="deleteBtn rounded-end">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    10
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Customer Service Supervisor
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Station Manager
+                                </td>
+                                <td>
+                                </td>
+                                <td>
+                                    STAFF
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    2024-04-29 14:11
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                        <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
+                                            data-bs-target="#">Edit</button>
+                                        <button type="button" class="deleteBtn rounded-end">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    11
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Lead Agent
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Station Manager
+                                </td>
+                                <td>
+                                </td>
+                                <td>
+                                    STAFF
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    2024-04-29 14:11
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                        <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
+                                            data-bs-target="#">Edit</button>
+                                        <button type="button" class="deleteBtn rounded-end">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    12
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Load Control Agent
+                                </td>
+                                <td class="text-start text-nowrap">
+                                    Station Manager
+                                </td>
+                                <td>
+                                </td>
+                                <td>
+                                    STAFF
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    2024-04-29 14:11
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                        <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
+                                            data-bs-target="#">Edit</button>
+                                        <button type="button" class="deleteBtn rounded-end">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    13
+                                </td>
+                                <td class="text-start">
+                                    Lost & Found
+                                </td>
+                                <td class="text-start">
+                                    Station Manager
+                                </td>
+                                <td>
+                                </td>
+                                <td>
+                                    STAFF
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    2024-04-29 14:11
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                        <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
+                                            data-bs-target="#">Edit</button>
+                                        <button type="button" class="deleteBtn rounded-end">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-            <div class="data-table table-responsive  ">
-                <table class="table  dataTable no-footer mt-4 tableStandard">
-                    <thead>
-                        <tr>
-                            <th class="text-center align-middle text-nowrap px-5">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Reports To</th>
-                            <th class="text-center align-middle text-nowrap px-5">Head</th>
-                            <th class="text-center align-middle text-nowrap px-5">Type</th>
-                            <th class="text-center align-middle text-nowrap px-5">Show All Leave Requests</th>
-                            <th class="text-center align-middle text-nowrap px-5">Last Updated</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>
-                                1
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Head of Finance
-                            </td>
-                            <td class="text-start text-nowrap">
-                                CEO
-                            </td>
-                            <td>
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg>
-                            </td>
-                            <td>
-                                STAFF
-                            </td>
-                            <td>
-
-                            </td>
-                            <td>
-                                2024-04-29 14:11
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                2
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Head of HR
-                            </td>
-                            <td class="text-start text-nowrap">
-                                CEO
-                            </td>
-                            <td>
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg>
-                            </td>
-                            <td>
-                                STAFF
-                            </td>
-                            <td>
-
-                            </td>
-                            <td>
-                                2024-04-28 05:41
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                3
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Quality and Compliance
-                            </td>
-                            <td class="text-start text-nowrap">
-                                CEO
-                            </td>
-                            <td>
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg>
-                            </td>
-                            <td>
-                                STAFF
-                            </td>
-                            <td>
-
-                            </td>
-                            <td>
-                                2024-04-29 14:11
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                4
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Manager Operation
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Quality and Compliance
-                            </td>
-                            <td>
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg>
-                            </td>
-                            <td>
-                                STAFF
-                            </td>
-                            <td>
-
-                            </td>
-                            <td>
-                                2024-04-29 14:11
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                5
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Station Manager
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Quality and Compliance
-                            </td>
-                            <td>
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg>
-                            </td>
-                            <td>
-                                STAFF
-                            </td>
-                            <td>
-
-                            </td>
-                            <td>
-                                2024-04-29 14:11
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                6
-                            </td>
-                            <td class="text-start text-nowrap">
-                                CEO
-                            </td>
-                            <td class="text-start text-nowrap">
-                                EMPTY
-                            </td>
-                            <td>
-                            </td>
-                            <td>
-                                STAFF
-                            </td>
-                            <td>
-
-                            </td>
-                            <td>
-                                2024-04-29 14:11
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                7
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Finance Assistant
-                            </td>
-                            <td class="text-start text-nowrap">
-                                CEO
-                            </td>
-                            <td>
-                            </td>
-                            <td>
-                                STAFF
-                            </td>
-                            <td>
-
-                            </td>
-                            <td>
-                                2024-04-29 14:11
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                8
-                            </td>
-                            <td class="text-start text-nowrap">
-                                HR Assistant
-                            </td>
-                            <td class="text-start text-nowrap">
-                                CEO
-                            </td>
-                            <td>
-                            </td>
-                            <td>
-                                STAFF
-                            </td>
-                            <td>
-
-                            </td>
-                            <td>
-                                2024-04-29 14:11
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                9
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Customer Service Agent
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Station Manager
-                            </td>
-                            <td>
-                            </td>
-                            <td>
-                                STAFF
-                            </td>
-                            <td>
-
-                            </td>
-                            <td>
-                                2024-04-29 14:11
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                10
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Customer Service Supervisor
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Station Manager
-                            </td>
-                            <td>
-                            </td>
-                            <td>
-                                STAFF
-                            </td>
-                            <td>
-
-                            </td>
-                            <td>
-                                2024-04-29 14:11
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                11
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Lead Agent
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Station Manager
-                            </td>
-                            <td>
-                            </td>
-                            <td>
-                                STAFF
-                            </td>
-                            <td>
-
-                            </td>
-                            <td>
-                                2024-04-29 14:11
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                12
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Load Control Agent
-                            </td>
-                            <td class="text-start text-nowrap">
-                                Station Manager
-                            </td>
-                            <td>
-                            </td>
-                            <td>
-                                STAFF
-                            </td>
-                            <td>
-
-                            </td>
-                            <td>
-                                2024-04-29 14:11
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                13
-                            </td>
-                            <td class="text-start">
-                                Lost & Found
-                            </td>
-                            <td class="text-start">
-                                Station Manager
-                            </td>
-                            <td>
-                            </td>
-                            <td>
-                                STAFF
-                            </td>
-                            <td>
-
-                            </td>
-                            <td>
-                                2024-04-29 14:11
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    @endcan
+        @endcan
     </div>
 
     <div class="modal fade" id="subDepartment" tabindex="-1" role="dialog" aria-hidden="true">
@@ -1667,7 +1671,9 @@
                         </div>
                     </div>
                     <div class="modal-footer pt-0">
-                        <button type="submit"  class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
+                        <button type="submit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                            <i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
             </div>
@@ -1675,6 +1681,20 @@
     </form>
     @push('scripts')
         <script type="text/javascript">
+            var example = $('#example').DataTable({
+                serverSide: false,
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true
+            });
             document.addEventListener('DOMContentLoaded', function() {
                 const buttons = document.querySelectorAll('.nav-link');
 
@@ -1812,15 +1832,15 @@
             });
         </script>
 
-{{--            <script>--}}
-{{--                $(document).ready(function() {--}}
-{{--                    var currentUrl = window.location.href;--}}
-{{--                    $('.nav-link').each(function() {--}}
-{{--                        if (this.href === currentUrl) {--}}
-{{--                            $(this).addClass('active');--}}
-{{--                        }--}}
-{{--                    });--}}
-{{--                });--}}
-{{--            </script>--}}
+        {{--            <script> --}}
+        {{--                $(document).ready(function() { --}}
+        {{--                    var currentUrl = window.location.href; --}}
+        {{--                    $('.nav-link').each(function() { --}}
+        {{--                        if (this.href === currentUrl) { --}}
+        {{--                            $(this).addClass('active'); --}}
+        {{--                        } --}}
+        {{--                    }); --}}
+        {{--                }); --}}
+        {{--            </script> --}}
     @endpush
 </x-default-layout>

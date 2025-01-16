@@ -39,6 +39,7 @@ Route::get('/staff-sequence/ajax-get-range', [StaffWatchController::class, 'getS
 Route::get('/staff-sequence/create-staff-sequence', [StaffWatchController::class, 'createStaffSequenceTimelineData']);
 Route::get('/staff-sequence/add-row', [StaffWatchController::class, 'addRow'])->name('addRow');
 Route::POST('/staff-sequence/add-row-update', [StaffWatchController::class, 'addRowUpdate'])->name('addRowUpdate');
+Route::get('/staff-sequence/delete-row', [StaffWatchController::class, 'deleteRow'])->name('deleteRow');
 Route::get('/staff-sequence/swap-row', [StaffWatchController::class, 'swapRow'])->name('swapRow');
 Route::post('/staff-sequence/swap-row-update', [StaffWatchController::class, 'swapRowUpdate'])->name('swapRowUpdate');
 Route::get('/staff-sequence/change-row', [StaffWatchController::class, 'changeRow'])->name('changeRow');
