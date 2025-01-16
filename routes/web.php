@@ -395,6 +395,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/get-total-roster-hours', [StaffController::class, 'getTotalRosterHours']);
 
         Route::get('user-profile/assets/data', [AssetsController::class, 'getUserProfileAssets'])->name('asset-profile-data');
+        Route::get('staff-equipment.data', [EquipmentsController::class, 'getStaffEquipment'])->name('staff-equipment.data');
+        Route::post('/save-equipment-mark-hours', [EquipmentsController::class, 'storeEquipmentMarkHours']);
 
 
         //Conditions
@@ -1087,6 +1089,9 @@ Route::get('/flight-comms/departure', [FlightCommController::class, 'departure']
 Route::get('/flight-comms/arrival', [FlightCommController::class, 'arrival'])->name('flight.arrival');
 Route::get('/flight-comms/all', [FlightCommController::class, 'all'])->name('flight.all');
 Route::get('/get-flight-number-by-airline', [FlightCommController::class, 'getFlightNumbers']);
+Route::any('/flight-comm/addStaffData', [FlightCommController::class, 'addNewStaffData']);
+
+
 
 Route::get('/update-sequence/{date}', function ($date) {
     // FlightSequence::truncate();
