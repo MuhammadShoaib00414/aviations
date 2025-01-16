@@ -437,13 +437,15 @@ class UserManagementController extends Controller
 
     public function showLoginMap()
     {
+        $thirtyMinutesAgo = now()->subMinutes(30);
+    
         $loginLocations = DB::table('user_logs as l1')
             ->join('users', 'l1.user_id', '=', 'users.id')
             ->select(
                 'l1.latitude',
                 'l1.longitude',
                 'l1.created_at',
-                'l1.event',  // Add this
+                'l1.event',
                 'users.name as user_name',
                 DB::raw('(
                     SELECT event 
@@ -455,11 +457,14 @@ class UserManagementController extends Controller
             )
             ->whereNotNull('l1.latitude')
             ->whereNotNull('l1.longitude')
-            ->whereIn('l1.event', ['login', 'logout'])  // Add this line
+            ->where(function($query) use ($thirtyMinutesAgo) {
+                $query->where('l1.event', '=', 'login')
+                      ->orWhere(function($q) use ($thirtyMinutesAgo) {
+                          $q->where('l1.event', '=', 'logout')
+                            ->where('l1.created_at', '>=', $thirtyMinutesAgo);
+                      });
+            })
             ->get();
-        
-        // Debug output
-        \Log::info('Map data:', $loginLocations->toArray());
                 
         return view('login-map', compact('loginLocations'));
     }
@@ -499,10 +504,15 @@ class UserManagementController extends Controller
 
     public function showUserLogs($id)
     {
-        $logs = DB::table('user_logs')
-            ->where('user_id', $id)
-            ->orderBy('created_at', 'desc')
-            ->get();
+        $logs = DB::table('user_logs as l')
+        ->join('users as u', 'l.user_id', '=', 'u.id') 
+        ->select(
+            'l.*', 
+            'u.name as user_name' 
+        )
+        ->where('l.user_id', $id)
+        ->orderBy('l.created_at', 'desc')
+        ->get();
     
         return view('pages.user-logs', compact('logs'));
     }

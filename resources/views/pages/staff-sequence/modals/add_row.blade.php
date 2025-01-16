@@ -27,6 +27,7 @@
                         staff_sequences_id : @json($staff_sequences_id),
                         airport_id : @json($airport_id),
                         after_row          : $('.after_row').val(),
+                        date          : $('.dateFilter').val(),
                     },
                     success: function (response) {
 

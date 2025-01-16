@@ -36,6 +36,8 @@
                         staff_sequences_id              : @json($staff_sequences_id),
                         row_number_from                 : $('.row_number_from').val(),
                         row_number_to                   : $('.row_number_to').val(),
+                        airport_id                      : @json($airport_id),
+                        date                            : $('.dateFilter').val(),
                     },
                     success: function (response) {
 
