@@ -2415,14 +2415,14 @@ class AirlineController extends Controller
                     $dateFrom = Carbon::parse($request->get('date_from'));
                     $dateTo = Carbon::parse($request->get('date_to'));
 
-                    $selectedMonths = range($dateFrom->month, $dateTo->month);
-                    $selectedYears = range($dateFrom->year, $dateTo->year);
+                    // $selectedMonths = range($dateFrom->month, $dateTo->month);
+                    // $selectedYears = range($dateFrom->year, $dateTo->year);
 
                     $airlines = Airline::withCount('flights')->get();
                     $airlines = $query->get();
                     $columns = [];
 
-                    $weeklyData = $airlines->map(function ($airline) use ($selectedMonths, $selectedYears, &$columns, $request, $h_airports, $dateFrom, $dateTo): array {
+                    $weeklyData = $airlines->map(function ($airline) use (&$columns, $request, $h_airports, $dateFrom, $dateTo): array {
 
                         $airline_name = $airline->name;
                         $icao = $airline->icao;
@@ -2438,7 +2438,56 @@ class AirlineController extends Controller
                             'flights_count' => 0,
                         ];
 
-                        foreach ($selectedYears as $year) {
+                        $startOfWeek = $dateFrom->copy()->startOfWeek(Carbon::SUNDAY);
+                        $weekNumber = 1;
+
+                        while ($startOfWeek <= $dateTo) {
+                            // Calculate the week's end (Saturday)
+                            $endOfWeek = $startOfWeek->copy()->endOfWeek(Carbon::SATURDAY);
+
+                            // Ensure the week's end doesn't exceed $dateTo
+                            $adjustedEndOfWeek = $endOfWeek > $dateTo ? $dateTo : $endOfWeek;
+
+                            // Adjust actual start and end dates for the first and last week
+                            $actualStart = $startOfWeek < $dateFrom ? $dateFrom : $startOfWeek;
+                            $actualEnd = $endOfWeek > $dateTo ? $dateTo : $endOfWeek;
+
+                            $key = "week_{$startOfWeek->format('M')}_{$weekNumber}_{$startOfWeek->format('y')}";
+                            $columns[] = $key;
+
+                            $weeklyCount = \DB::table('flights')
+                                ->where(function ($query) use ($actualStart, $actualEnd) {
+                                    $query->where('scheduled_arrival_time', '>=', $actualStart)
+                                        ->where('scheduled_departure_time', '<=', $actualEnd);
+                                })
+                                // ->whereBetween('scheduled_arrival_time', [$startOfWeek, $endOfWeek])
+                                ->where('airline_id', $airline->id)
+                                ->where('status', 'Active')
+                                ->whereNotNull('airline_id')
+                                ->whereNull('deleted_at')
+                                ->where(function ($query) use ($h_airports, $request) {
+                                    if ($request->get('type') === 'Departure') {
+                                        $query->whereIn('departure_airport_id', $h_airports);
+                                    } elseif ($request->get('type') === 'Arrival') {
+                                        $query->whereIn('arrival_airport_id', $h_airports);
+                                    } else {
+                                        $query->where(function ($q) use ($h_airports) {
+                                            $q->whereIn('arrival_airport_id', $h_airports)
+                                                ->orWhereIn('departure_airport_id', $h_airports);
+                                        });
+                                    }
+                                })
+                                ->count();
+
+                            $data[$key] = $weeklyCount;
+                            $data['flights_count'] += $weeklyCount;
+
+                            // Move to the next Sunday
+                            $startOfWeek->addWeek(); // Increment by 7 days
+                            $weekNumber++;
+                        }
+
+                        /*foreach ($selectedYears as $year) {
                             foreach ($selectedMonths as $month) {
                                 $daysInMonth = cal_days_in_month(CAL_GREGORIAN, $month, $year);
                                 $firstDayOfMonth = Carbon::create($year, $month, 1);
@@ -2480,7 +2529,7 @@ class AirlineController extends Controller
                                     $data['flights_count'] += $weeklyCount;
                                 }
                             }
-                        }
+                        }*/
 
                         return $data;
                     });
@@ -2498,27 +2547,33 @@ class AirlineController extends Controller
                 if ($groupByAirport && $request->get('period') === 'weekly' && $request->has('date_from') && $request->has('date_to')) {
                     $dateFrom = Carbon::parse($request->get('date_from'));
                     $dateTo = Carbon::parse($request->get('date_to'));
-
-                    $selectedMonths = range($dateFrom->month, $dateTo->month);
-                    $selectedYears = range($dateFrom->year, $dateTo->year);
-
+                    
                     $airlines = $query->get();
                     $weeklyData = [];
                     $columns = [];
                     $grandTotal = [];
 
-                    foreach ($selectedYears as $year) {
-                        foreach ($selectedMonths as $month) {
-                            $daysInMonth = cal_days_in_month(CAL_GREGORIAN, $month, $year);
-                            $firstDayOfMonth = Carbon::create($year, $month, 1);
-                            $weeksInMonth = ceil(($daysInMonth + $firstDayOfMonth->dayOfWeek) / 7);
+                    $startOfWeek = $dateFrom->copy()->startOfWeek(Carbon::SUNDAY);
+                    $weekNumber = 1;
 
-                            for ($week = 1; $week <= $weeksInMonth; $week++) {
-                                $key = "week_{$month}_{$week}_{$year}";
-                                $columns[] = $key;
-                                $grandTotal[$key] = 0; // Initialize grand total for each week
-                            }
-                        }
+                    while ($startOfWeek <= $dateTo) {
+                        // Calculate the week's end (Saturday)
+                        $endOfWeek = $startOfWeek->copy()->endOfWeek(Carbon::SATURDAY);
+
+                        // Ensure the week's end doesn't exceed $dateTo
+                        $adjustedEndOfWeek = $endOfWeek > $dateTo ? $dateTo : $endOfWeek;
+
+                        // Adjust actual start and end dates for the first and last week
+                        $actualStart = $startOfWeek < $dateFrom ? $dateFrom : $startOfWeek;
+                        $actualEnd = $endOfWeek > $dateTo ? $dateTo : $endOfWeek;
+
+                        $key = "week_{$startOfWeek->format('M')}_{$weekNumber}_{$startOfWeek->format('y')}";
+                        $columns[] = $key;
+                        $grandTotal[$key] = 0;
+
+                        // Move to the next Sunday
+                        $startOfWeek->addWeek(); // Increment by 7 days
+                        $weekNumber++;
                     }
 
                     foreach ($airlines as $airline) {
@@ -2535,14 +2590,62 @@ class AirlineController extends Controller
                             $airportRow = [
                                 'id' => $airport->id,
                                 'name' => $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
-                                'airport_name' => $airport->name,
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>',
+                                'airport_name' => $isFirstAirport?$airport->name:'',
+                                'iata' => $isFirstAirport?'<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>':'',
+                                'icao' => $isFirstAirport?'<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>':'',
                                 'airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                 'flights_count' => 0,
                             ];
 
-                            foreach ($selectedYears as $year) {
+                            $startOfWeek = $dateFrom->copy()->startOfWeek(Carbon::SUNDAY);
+                            $weekNumber = 1;
+                            while ($startOfWeek <= $dateTo) {
+                                // Calculate the week's end (Saturday)
+                                $endOfWeek = $startOfWeek->copy()->endOfWeek(Carbon::SATURDAY);
+
+                                // Ensure the week's end doesn't exceed $dateTo
+                                $adjustedEndOfWeek = $endOfWeek > $dateTo ? $dateTo : $endOfWeek;
+
+                                // Adjust actual start and end dates for the first and last week
+                                $actualStart = $startOfWeek < $dateFrom ? $dateFrom : $startOfWeek;
+                                $actualEnd = $endOfWeek > $dateTo ? $dateTo : $endOfWeek;
+
+                                $key = "week_{$startOfWeek->format('M')}_{$weekNumber}_{$startOfWeek->format('y')}";
+
+                                $count = $airline->flights()
+                                    ->where(function ($query) use ($airport, $request) {
+                                        if ($request->get('type') === 'Departure') {
+                                            $query->where('departure_airport_id', $airport->id);
+                                        } elseif ($request->get('type') === 'Arrival') {
+                                            $query->where('arrival_airport_id', $airport->id);
+                                        } else {
+                                            $query->where(function ($q) use ($airport) {
+                                                $q->where('departure_airport_id', $airport->id)
+                                                    ->orWhere('arrival_airport_id', $airport->id);
+                                            });
+                                        }
+                                    })
+                                    ->where(function ($query) use ($actualStart, $actualEnd) {
+                                        $query->where('scheduled_arrival_time', '>=', $actualStart)
+                                            ->where('scheduled_departure_time', '<=', $actualEnd);
+                                    })
+                                    // ->whereBetween('scheduled_arrival_time', [$startOfWeek, $endOfWeek])
+                                    ->where('status', 'Active')
+                                    ->whereNotNull('airline_id')
+                                    ->whereNull('deleted_at')
+                                    ->count();
+
+                                $airportRow[$key] = $count;
+                                $airportRow['flights_count'] += $count;
+                                $totalFlightCount[$key] = ($totalFlightCount[$key] ?? 0) + $count;
+                                $grandTotal[$key] += $count;
+
+                                // Move to the next Sunday
+                                $startOfWeek->addWeek(); // Increment by 7 days
+                                $weekNumber++;
+                            }
+
+                            /*foreach ($selectedYears as $year) {
                                 foreach ($selectedMonths as $month) {
                                     $daysInMonth = cal_days_in_month(CAL_GREGORIAN, $month, $year);
                                     $firstDayOfMonth = Carbon::create($year, $month, 1);
@@ -2582,7 +2685,7 @@ class AirlineController extends Controller
                                         $grandTotal[$key] += $count;
                                     }
                                 }
-                            }
+                            }*/
 
                             if ($airportRow['flights_count'] > 0) {
                                 $weeklyData[] = $airportRow;
@@ -2598,8 +2701,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                'iata' => '',
+                                'icao' => '',
                                 'flights_count' => '<strong>' . array_sum($totalFlightCount) . '</strong>',
                             ];
 
