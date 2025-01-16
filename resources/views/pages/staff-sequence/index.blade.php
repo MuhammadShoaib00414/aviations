@@ -440,6 +440,10 @@
             .blueShade4{
                 background-color: #02435f
             }
+            .bg-none{
+                background: none !important;
+                border: none !important;
+            }
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -681,6 +685,53 @@
                 $('.context-menu-one').on('click', function (e) {
                     console.log('clicked', this);
                 })
+
+                $.contextMenu({
+                    selector: '.context-menu-two',
+                    callback: function (key, opt, e) {
+                        if (key === "delete") {
+                            let row = $(this).attr('data-id');
+                            let date = $('.dateFilter').val();
+                            let airport_id = $('#airport').find(":selected").val();
+                            $.ajax({
+                                url: "{{url('api/staff-sequence/delete-row')}}",
+                                method: 'GET',
+                                data: {
+                                    'row': row,
+                                    'date': date,
+                                    'airport_id': airport_id,
+                                },
+                                success: function (data) {
+                                    if(data.success){
+                                        var inputDate = $(".dateFilter").val();
+                                        var airlines    = '';
+                                        var airport     = jQuery('#airport').val();
+                                        customMethod(inputDate, airlines, airport);
+                                        $('#loader').hide();
+                                        toastr.success("Success", "Row Delete successfully.", 'Success');
+                                    }else{
+                                        toastr.error("Error", "Not Allowed To Delete.", 'Error');
+
+                                    }
+                                },
+                                error: function (xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
+                    },
+                    items: {
+                        "delete": {name: "Delete Row", icon: "add"}
+                    }
+                });
+
+                $('.context-menu-two').on('click', function (e) {
+                    console.log('clicked', this);
+                })
+
+                
 
             $(window).on('load', function () {
                 setTimeout(function () {

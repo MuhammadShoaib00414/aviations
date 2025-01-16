@@ -6,6 +6,8 @@ use App\Models\Admin\AirlinePtsField;
 use App\Models\CKIN;
 use App\Models\Admin\FlightSequences;
 use App\Models\HRM\Employee;
+use App\Models\HRM\RosterService;
+use App\Models\HRM\RosterServiceClient;
 use App\Models\ZoneSeating;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
@@ -3079,12 +3081,6 @@ class FlightCommController extends Controller
         $group_1 = trim($group_1);
 
 
-
-
-
-
-
-
         if ($Pts_exist) {
             if (!is_null($request->utc_or_local)) {
                 $Pts_exist->utc_or_local = $request->utc_or_local;
@@ -4057,5 +4053,19 @@ class FlightCommController extends Controller
 
         return view('pages.apps.flight-comms.partials.pts_bottom',compact('airline_pts_fields','lastpts'));
     }
+
+    public function addNewStaffData(Request $request)
+    {
+        $flight_id = $request->flight_id;
+        $flight    =   Flight::where('id',$flight_id)->first();
+
+       $rosterservices = RosterService::where('flight_id', $flight_id)->get();
+
+       $rosterServiceClients = RosterServiceClient::where('flight_id', $flight_id)->where('airline_id',$flight->airline_id)->get();
+
+        return view('pages.apps.flight-comms.partials.staff_bottom', compact('rosterservices',
+            'flight','rosterServiceClients'));
+    }
+
 
 }

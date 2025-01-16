@@ -330,6 +330,7 @@
         </div>
 
     </div>
+
     <div class="content-section" id="monthly" style="display: none;">
         <div class="table-responsive">
             <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="kt_airline_reports_monthly">
@@ -362,6 +363,7 @@
             </table>
         </div>
     </div>
+
     <div class="content-section" id="weekdays" style="display: none;">
         <div class="table-responsive">
             <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="kt_airline_reports_weekdays">
@@ -380,6 +382,7 @@
             </table>
         </div>
     </div>
+
     <div class="content-section" id="daily" style="display: none;">
         <div class="table-responsive">
             <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="kt_airline_reports_daily">
@@ -608,7 +611,7 @@
                 const tableID = '#kt_airline_reports_monthly';
                 const sectionID = '#monthly';
                 // Determine if grouping by airport is enabled
-                const groupByAirport = filters.group_by_airport || false;
+                const groupByAirport = filters?.group_by_airport || false;
                 if ($.fn.DataTable.isDataTable(tableID)) {
                     $(tableID).DataTable().clear().destroy();
                 }
@@ -705,10 +708,9 @@
                     table.columns.adjust().fixedColumns().relayout();
                 });
             }
+            
             $(document).on('click', '#report_tab', function () {
-                // loadTableData();
                 $('#generateButton').trigger('click');
-
             });
 
 
@@ -877,8 +879,6 @@
                         }
                     }
                 }
-
-
                 if (period === 'monthly') {
                     var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct',
                         'Nov', 'Dec'
@@ -907,38 +907,6 @@
                 }
 
 
-                // if (period === 'yearly') {
-                //     if (selectedYears && selectedYears.length > 0) {
-                //         selectedYears.forEach(function(year) {
-                //             columns.push({
-                //                 data: 'flights_' + year,
-                //                 title: year
-                //             });
-                //         });
-                //     } else {
-                //         alert('Please select at least one year.');
-                //         return;
-                //     }
-                // }
-
-                // console.log('period', period,'group_by_airport',dateFrom,'to_Date',dateTo);
-
-                // if (period === 'quarterly') {
-                //     if (selectedYears && selectedYears.length > 0) {
-                //         selectedYears.forEach(function (year) {
-                //             for (var quarter = 1; quarter <= 4; quarter++) {
-                //                 columns.push({
-                //                     data: 'flights_Q' + quarter + '_' + year,
-                //                     title: 'Q' + quarter + ', ' + year
-                //                 });
-                //             }
-                //         });
-                //     } else {
-                //         // alert('Please select at least one year.');
-                //         // return;
-                //     }
-                // }
-
                 if (period === 'quarterly' && dateFrom && dateTo) {
                     // Calculate selectedYears from dateFrom and dateTo
                     const fromYear = new Date(dateFrom).getFullYear();
@@ -966,7 +934,6 @@
                         // return;
                     }
                 }
-
                 if (period === 'quarterly') {
                     console.log('Selected Years:', selectedYears);
                     if (selectedYears && selectedYears.length > 0) {
@@ -1029,7 +996,6 @@
                         return;
                     }
                 }
-
                 // Function to calculate ISO week number
                 function getISOWeekNumber(date) {
                     const tempDate = new Date(date.getTime());
@@ -1099,38 +1065,6 @@
                 }
 
 
-
-
-                // if (period === 'weekdays') {
-                //     if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
-                //         const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-                //         const weekdayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
-
-                //         selectedYears.forEach(year => {
-                //             selectedMonths.forEach(month => {
-                //                 const daysInMonth = new Date(year, month, 0).getDate();
-
-                //                 for (let day = 1; day <= daysInMonth; day++) {
-                //                     const date = new Date(year, month - 1, day);
-                //                     const dayOfWeek = date.toLocaleDateString('en-US', { weekday: 'long' });
-
-                //                     if (weekdayNames.includes(dayOfWeek)) {
-                //                         const formattedDate = date.toISOString().split('T')[0].replace(/-/g, '_');
-                //                         const columnTitle = `${String(day).padStart(2, '0')} ${monthNames[month - 1]} ${dayOfWeek}, ${year}`;
-
-                //                         columns.push({
-                //                             data: formattedDate,
-                //                             title: columnTitle,
-                //                         });
-                //                     }
-                //                 }
-                //             });
-                //         });
-                //     } else {
-                //         alert('Please select at least one month and one year.');
-                //         return;
-                //     }
-                // }
                 if (period === 'weekdays' && !dateFrom && !dateTo) {
                     if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears
                         .length > 0) {
@@ -1185,120 +1119,6 @@
                     }
                 }
 
-                // if (period === 'daily' && !dateFrom && !dateTo) {
-                //     if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears
-                //         .length > 0) {
-                //             console.log('Step 2: Iterating over selected months', selectedMonths);
-                //             console.log('Step 2: Iterating over selected months', selectedYears);
-                //         console.log('Step 3: Initializing columns');
-                //         let columnTitles = []; // Initialize columns
-                //         selectedYears.forEach(function (year) {
-                //             console.log('Step 4: Iterating over selected years', year);
-                //             selectedMonths.forEach(function (month) {
-                //                 console.log('Step 5: Iterating over selected months',
-                //                     month);
-                //                 let daysInMonth = new Date(year, month, 0).getDate();
-                //                 console.log('Step 6: Number of days in month', daysInMonth);
-                //                 for (let day = 1; day <= Math.min(30, daysInMonth); day++) {
-                //                     console.log('Step 7: Iterating over days', day);
-                //                     let date = new Date(year, month - 1, day);
-                //                     let formattedDate = date.toISOString().split('T')[0]
-                //                         .replace(/-/g, '_');
-                //                     let columnTitle = date.toLocaleDateString('en-US', {
-                //                         day: '2-digit',
-                //                         month: 'short',
-                //                         year: 'numeric',
-                //                     });
-                //                     console.log('before columnTitle',columnTitle);
-                //                     if (!columnTitles.includes(columnTitle) && day <= daysInMonth) {
-                //                     console.log('before columnTitle',columnTitle);
-                //                         columns.push({
-                //                             data: formattedDate,
-                //                             title: columnTitle,
-                //                             visible: true,
-                //                             class: 'text-center'
-                //                         });
-                //                     }
-                //                 }
-                //             });
-                //         });
-                //     }
-                // }
-                // if (period === 'daily' && dateFrom && dateTo) {
-                //     const fromDate = new Date(dateFrom);
-                //     const toDate = new Date(dateTo);
-
-                //     let currentDate = new Date(fromDate); // Start from the correct date
-                //     let columnTitles = []; // Initialize columns
-
-                //     console.log('Step 1: Looping through all dates from dateFrom to dateTo');
-                //     while (currentDate <= toDate) {
-                //         let formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                //         console.log(`Step 2: Adding column for date ${formattedDate}`);
-
-                //         columnTitles.push(formattedDate); // Collect the formatted date
-                //         columns.push({
-                //             data: formattedDate.replace(/-/g, '_'), // Replace hyphens with underscores for data field
-                //             title: formattedDate, // Use YYYY-MM-DD format for the title
-                //             visible: true,
-                //             class: 'text-center',
-                //             searchable: false,
-                //             orderable: false
-                //         });
-
-                //         currentDate.setDate(currentDate.getDate() + 1); // Increment date by one day
-                //         console.log(`Step 3: Incremented date to ${currentDate.toISOString().split('T')[0]}`);
-                //     }
-                // } else if (period === 'daily' && !dateFrom && !dateTo) {
-                //     console.log('Step 1: Iterating over selected months');
-                //     if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
-                //         console.log('Step 2: Iterating over selected months', selectedMonths);
-                //         console.log('Step 2: Iterating over selected years', selectedYears);
-                //         let columnTitles = []; // Initialize columns
-                //         selectedYears.forEach(function (year) {
-                //             console.log('Step 4: Iterating over selected years', year);
-                //             selectedMonths.forEach(function (month) {
-                //                 console.log('Step 5: Iterating over selected months', month);
-                //                 // Validate the month parameter
-                //                 if (month < 1 || month > 12) {
-                //                     console.error('Invalid month:', month);
-                //                     return;
-                //                 }
-                //                 // Correct the days in the current month
-                //                 let daysInMonth = new Date(year, month, 0).getDate();
-                //                 console.log(`Step 6: Number of days in month ${month}, year ${year}:`, daysInMonth);
-                //                 for (let day = 1; day <= daysInMonth; day++) {
-                //                     console.log('Step 7: Iterating over days', day);
-                //                     // Correct initialization of the date
-                //                     let date = new Date(year, month - 1, day);
-                //                     let utcDate = new Date(Date.UTC(year, month - 1, day));
-
-                //                     let formattedDate = utcDate.toISOString().split('T')[0];
-                //                     let columnTitle = formattedDate; // Directly use formattedDate for consistency
-
-                //                     // Ensure no duplicates
-                //                     if (!columnTitles.includes(formattedDate)) {
-                //                         columnTitles.push(formattedDate); // Add to avoid duplicates
-                //                         columns.push({
-                //                             data: formattedDate.replace(/-/g, '_'),
-                //                             title: columnTitle,
-                //                             visible: true,
-                //                             class: 'text-center',
-                //                             searchable: false,
-                //                             orderable: false
-                //                         });
-                //                         console.log('Added column:', { data: formattedDate, title: columnTitle });
-                //                     } else {
-                //                         console.warn('Duplicate column skipped:', { data: formattedDate, title: columnTitle });
-                //                     }
-                //                 }
-                //             });
-                //         });
-                //     } else {
-                //         console.error('No selected months or years provided.');
-                //     }
-                // }
-
                 if (period === 'daily' && !dateFrom && !dateTo) {
                     if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
                         console.log('Step 2: Iterating over selected months', selectedMonths);
@@ -1347,8 +1167,6 @@
                         console.error('No selected months or years provided.');
                     }
                 }
-
-
                 if (period === 'daily' && dateFrom && dateTo) {
                     const fromDate = new Date(dateFrom);
                     const toDate = new Date(dateTo);
@@ -1372,50 +1190,7 @@
                         console.log(`Step 3: Incremented date to ${currentDate.toISOString().split('T')[0]}`);
                     }
                 }
-                // if (period === 'daily' && dateFrom && dateTo) {
-                //     const fromDate = new Date(dateFrom);
-                //     const toDate = new Date(dateTo);
-                //     const totalDays = Math.ceil(Math.abs(toDate - fromDate) / (1000 * 60 * 60 * 24));
-
-                //     console.log('Total days:', totalDays);
-
-                //     // Initialize an array to hold the column configurations
-                //     let columnTitles = [];
-
-                //     // Loop through each day in the specified date range
-                //     for (let date = new Date(fromDate); date <= toDate; date.setDate(date.getDate() + 1)) {
-                //         const utcDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-                //         const formattedDate = utcDate.toISOString().split('T')[0].replace(/-/g, '_'); // Format as Y_m_d
-                //         const columnTitle = utcDate.toLocaleDateString('en-US', {
-                //             day: '2-digit',
-                //             month: 'short',
-                //             year: 'numeric',
-                //         });
-
-                //         // Avoid duplicates in column titles
-                //         if (!columnTitles.some(column => column.data === formattedDate)) {
-                //             columnTitles.push({
-                //                 data: formattedDate,
-                //                 title: columnTitle,
-                //                 visible: true,
-                //                 class: 'text-center',
-                //                 searchable: false,
-                //                 orderable: false
-                //             });
-                //             console.log('Added column:', { data: formattedDate, title: columnTitle });
-                //         } else {
-                //             console.warn('Duplicate column skipped:', { data: formattedDate, title: columnTitle });
-                //         }
-                //     }
-
-                //     // Log final column configuration for debugging
-                //     console.log('Final columns:', columnTitles);
-
-                //     // Further code to apply the columns in your table configuration...
-                // } else {
-                //     console.error('Invalid period or date range.');
-                // }
-
+                
                 if (period === 'yearly') {
                     // if (group_by_airport) {
                     //     columns.push({
@@ -1514,7 +1289,7 @@
                     // ]
                 });
 
-                loadTableData(filters);
+                // loadTableData(filters);
             });
 
 

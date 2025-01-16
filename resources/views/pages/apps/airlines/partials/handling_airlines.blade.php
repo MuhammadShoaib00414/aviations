@@ -21,8 +21,7 @@
     @can('Airline Info')
     <li class="nav-item-inner ms-3" role="presentation">
         <a role="tab" aria-selected="false" href="#tabsubfleet" data-bs-toggle="tab" id="airline_info"
-            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-            Airline Info
+            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">Airline Info
             <span class="underline"></span>
         </a>
     </li>

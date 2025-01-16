@@ -27,6 +27,7 @@
                         staff_sequences_id : @json($staff_sequences_id),
                         airport_id : @json($airport_id),
                         after_row          : $('.after_row').val(),
+                        date          : $('.dateFilter').val(),
                     },
                     success: function (response) {
 
@@ -38,7 +39,7 @@
                             var airlines    = '';
                             var airport     = jQuery('#airport').val();
                             customMethod(inputDate, airlines, airport);
-                            toastr.success("Success", "Roster created successfully.", 'Success');
+                            toastr.success("Success", " created successfully.", 'Success');
                     },
                     error: function (xhr) {
                         $('#loader').hide();
