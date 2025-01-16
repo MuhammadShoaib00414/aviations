@@ -1089,6 +1089,9 @@ Route::get('/flight-comms/departure', [FlightCommController::class, 'departure']
 Route::get('/flight-comms/arrival', [FlightCommController::class, 'arrival'])->name('flight.arrival');
 Route::get('/flight-comms/all', [FlightCommController::class, 'all'])->name('flight.all');
 Route::get('/get-flight-number-by-airline', [FlightCommController::class, 'getFlightNumbers']);
+Route::any('/flight-comm/addStaffData', [FlightCommController::class, 'addNewStaffData']);
+
+
 
 Route::get('/update-sequence/{date}', function ($date) {
     // FlightSequence::truncate();

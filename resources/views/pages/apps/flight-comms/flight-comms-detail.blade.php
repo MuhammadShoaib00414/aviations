@@ -351,7 +351,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#staff" data-bs-toggle="tab"
                                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">STAFF</a>
+                                        tabindex="-1" id="staffTab">STAFF</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#occ" data-bs-toggle="tab"
@@ -453,7 +453,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     {{-- FHR End --}}
 
                     {{-- STAFF Begin --}}
-                    @include('pages.apps.flight-comms.partials.staff_bottom')
+{{--                    @include('pages.apps.flight-comms.partials.staff_bottom')--}}
                     {{-- STAFF End --}}
 
                     {{-- OCC Begin --}}
@@ -2487,6 +2487,35 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         </div>
     </div>
 
+    {{--Show Staff Pop up model--}}
+
+    <div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog"
+         aria-labelledby="toddlersLabel" aria-modal="true" >
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light modal-dialog-centered">
+                <div class="modal-header width-i darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <span id="heading">Assign/edit Staff</span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <div class="modal-body py-4 addNewStaffFormBody" id="addNewStaffFormBody" style="width: 100%">
+
+                </div>
+                <div class="modal-footer pt-0">
+                    <button class="submitButton  w-80px submitButton-green " onclick="staff_save()">Save</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
 </div>
 <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
@@ -3345,7 +3374,65 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 },
             });
         });
+
+        $(document).on('click', '#staffTab', function () {
+            var flightId = getQueryParam('flight_id');
+
+            $.ajax({
+                type: 'GET',
+                url: '/flight-comm/addStaffData', // Adjust the URL as necessary
+                data: {
+                    flight_id: flightId,
+
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+
+                success: function (response) {
+                    $("#addNewStaffFormBody").html(response); // Populate the modal body
+                    $("#addNewStaffModalMain").modal('show'); // Show the modal
+
+                    initDateTimePicker();
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error fetching staff data:", error);
+                    alert("Failed to fetch staff data. Please try again.");
+                }
+            });
+
+
+        });
+
+
+        function initDateTimePicker() {
+            $(".datetimepicker-input").datetimepicker({
+                format: 'Y-m-d H:i',
+                step: 5,
+                closeOnDateSelect: true,
+                onChangeDateTime: function (ct, $i) {
+                    var formattedDate = moment(ct).format("DD H:mm");
+                    if (formattedDate !== "Invalid date") {
+                        $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
+                    }
+                    $(this).parent().find('.datetimepicker-view.active').css({
+                        'display': 'flex',
+                        'align-items': 'center'
+                    });
+                    $(this).parent().find('.datetimepicker-view.active').removeClass('active');
+                    $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
+                }
+            });
+        }
+
+
+
+
     });
+
+
+
+
 </script>
 
 <style>
