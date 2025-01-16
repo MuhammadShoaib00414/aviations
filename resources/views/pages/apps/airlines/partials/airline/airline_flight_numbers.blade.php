@@ -6,7 +6,6 @@
     }
     .select2-container .select2-selection--single .select2-selection__rendered {
     padding-left: 5px !important;
-    padding-top: 5px !important;
 }
 </style>
 @endpush

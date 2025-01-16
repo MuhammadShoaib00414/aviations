@@ -761,7 +761,13 @@ class StaffWatchController extends Controller
                 $flight_info   = $roster_flight->flight_info ?? '';
                 $aircraft_type = $roster_flight->aircraftType->icao ?? '';
                 $abbr          = $service->abbr ?? '';
-                $display       = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
+                if(isset($flight_info) && $flight_info != ''){
+
+                    $display       = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
+                }else{
+                    $abbr= 'bg-none';
+                    $display       ='';
+                }
                 $jsonData[] = [
                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                     'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
@@ -848,14 +854,16 @@ class StaffWatchController extends Controller
         if($jsonData){
             StaffSequence::insert($jsonData);
         }
-
+        $dateDate   = Carbon::parse($startDate);
+        $dayOfWeek  = $dateDate->format('l');
+        $dayOfWeek  = $dateDate->dayName;
         $servicesDraffs = StaffSequence::with('slaService.airlineSla')
                                     ->where('row', null)
                                     ->where('date', $date)
                                     ->where('airport_id', $airport_id)
                                     ->get();
 
-        $servicesDraffs->map(function ($servicesDraff) {
+        $servicesDraffs->map(function ($servicesDraff) use($dayOfWeek) {
             $updateFromDraff = StaffSequencesDraff::where('airport_id', $servicesDraff->airport_id)
                                                 ->where('flight_no', $servicesDraff->flight_no)
                                                 ->where('sla_id', $servicesDraff->sla_id)
@@ -864,6 +872,7 @@ class StaffWatchController extends Controller
                                                 ->where('arr_service', $servicesDraff->arr_service)
                                                 ->where('turn_around_service', $servicesDraff->turn_around_service)
                                                 ->where('loop_count', $servicesDraff->loop_count)
+                                                ->where('day', $dayOfWeek)
                                                 ->first();
 
             if ($updateFromDraff) {
@@ -1256,13 +1265,18 @@ class StaffWatchController extends Controller
         $request->validate([
             'after_row'  => 'required',
             'airport_id' => 'required',
+            'date'       => 'required',
         ]);
 
         DB::beginTransaction();
         try {
             $after_row  = $request->get('after_row');
             $airport_id = $request->get('airport_id');
-            $lines      = StaffSequence::where('row', '>', $after_row)->get();
+            $date       = Carbon::parse($request->get('date'));
+            $lines      = StaffSequence::where('row', '>', $after_row)
+                                        ->where('airport_id', $airport_id)
+                                        ->where('date', $date)
+                                        ->get();
 
             $lines->map(function ($lines) use ($after_row) {
                 if ($lines) {
@@ -1272,9 +1286,12 @@ class StaffWatchController extends Controller
             });
 
             $jsonData = [
-                'date'        => $lines[0]->date,
+                'date'        => $date,
                 'row'         => $after_row+1,
                 'airport_id'  => $airport_id,
+                'dep_service'         =>  0,
+                'arr_service'         =>  0,
+                'turn_around_service' => 0,
                 'is_active'   => 1,
                 'created_at'  => now(),
                 'updated_at'  => now(),
@@ -1311,7 +1328,7 @@ class StaffWatchController extends Controller
                         ->groupBy('row')
                         ->orderBy('row')
                         ->get();
-        return view('pages.staff-sequence.modals.swap_row', compact('lines', 'row', 'staff_sequences_id'));
+        return view('pages.staff-sequence.modals.swap_row', compact('lines', 'row', 'staff_sequences_id', 'airport_id'));
     }
 
     public function swapRowUpdate(Request $request)
@@ -1320,16 +1337,19 @@ class StaffWatchController extends Controller
             'staff_sequences_id' => 'required',
             'row_number_from'    => 'required',
             'row_number_to'      => 'required',
+            'airport_id'      => 'required',
+            'date'      => 'required',
         ]);
-
         DB::beginTransaction();
         try {
             $id        = $request->get('staff_sequences_id');
             $row_from  = $request->get('row_number_from');
             $row_to    = $request->get('row_number_to');
+            $airport_id = $request->get('airport_id');
+            $date       = Carbon::parse($request->get('date'));
 
-            $lines_from     = StaffSequence::where('row', $row_from)->get();
-            $lines_to       = StaffSequence::where('row', $row_to)->get();
+            $lines_from     = StaffSequence::where('row', $row_from)->where('airport_id', $airport_id)->where('date', $date)->get();
+            $lines_to       = StaffSequence::where('row', $row_to)->where('airport_id', $airport_id)->where('date', $date )->get();
 
             $lines_from->map(function ($lines_from) use ($row_to) {
                 if ($lines_from) {
@@ -1372,15 +1392,18 @@ class StaffWatchController extends Controller
         ]);
         $airport_id = $request->get('airport_id');
         $date       = Carbon::parse($request->get('date'));
+        $dayOfWeek  = $date->format('l');
+        $dayOfWeek  = $date->dayName;
         
         $staffSequences = StaffSequence::where('airport_id', $airport_id)
                                 ->where('date', $date)
                                 ->where('row', '!=',null)
                                 ->get();
 
-        $data = $staffSequences->map(function ($sequence) {
+        $data = $staffSequences->map(function ($sequence) use($dayOfWeek) {
             return [
                 'row'                 => $sequence->row,
+                'day'                 => $dayOfWeek,
                 'flight_no'           => $sequence->flight_no,
                 'loop_count'          => $sequence->loop_count,
                 'sla_time_in'         => $sequence->sla_time_in,
@@ -1393,7 +1416,7 @@ class StaffWatchController extends Controller
                 'turn_around_service' => $sequence->turn_around_service,
             ];
         })->toArray();
-        StaffSequencesDraff::where('airport_id', $airport_id)->delete();
+        StaffSequencesDraff::where('airport_id', $airport_id)->where('day', $dayOfWeek)->delete();
         StaffSequencesDraff::insert($data);
         return response()->json(['success' => true, 'message' => 'Updated successfully.']);
     }

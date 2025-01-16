@@ -96,7 +96,7 @@
         
         Airline_Info_tables = $('#kt_table_handling_airline_info').DataTable({
             reportName: "Export Handli ng Airlines Infos",
-            serverSide: true,
+            serverSide: false,
             processing: true,
             searching: true,
             enableExport: true,
@@ -113,7 +113,7 @@
             //     leftColumns: 3,
             //     rightColumns: 1
             // },
-            order: [[2, 'asc']], // Order by the 'name' column (index 2)
+            // order: [[2, 'asc']], // Order by the 'name' column (index 2)
 
             ajax: {
                 url: "{{ route('admin.airline-info.index') }}",
@@ -123,8 +123,8 @@
                 type: "GET",
             },
             columns: [
-                { data: 'DT_RowIndex', searchable: false, orderable: false, class: 'fw-bold p-0' }, // Not sortable
-                { data: 'picture', class: 'p-0', orderable: false }, // Not sortable
+                { data: 'DT_RowIndex', searchable: false, orderable: true, class: 'fw-bold p-0' }, // Not sortable
+                { data: 'picture', class: 'p-0' }, // Not sortable
                 // { data: 'name', class: 'w-150px text-start py-3 h-35px' }, // Sortable
                 { data: 'iata' }, // Sortable
                 { data: 'icao' }, // Sortable
