@@ -20,6 +20,7 @@ class TelephoneDirectory extends Model
         'phone_number',
         'email',
         'location',
+        'type',
     ];
 
     public function airline()

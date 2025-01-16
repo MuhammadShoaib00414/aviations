@@ -56,7 +56,8 @@ class TelephoneDirectoryController extends Controller
                 'department_id' => $request->input('department_id'),
                 'phone_number' => $request->input('phone_number'),
                 'email' => $request->input('email'),
-                'location' => $request->input('location')
+                'location' => $request->input('location'),
+                'type' => 'Airline'
 
             ]);
             Flasher::addSuccess('Airline Number successfully added!');
@@ -80,6 +81,7 @@ class TelephoneDirectoryController extends Controller
             try {
                 $instance = TelephoneDirectory::query()
                     ->with(['airline', 'department'])
+                    ->where('type', 'Airline')
                     ->orderBy('id', 'desc');
                 return DataTables::of($instance)
                     ->addIndexColumn()
@@ -104,7 +106,7 @@ class TelephoneDirectoryController extends Controller
                     ->addColumn('actions', function ($row) {
                         $actions = '<div class="btn-group btn-group-sm" role="group">
                                         <button type="button" data-id="' . $row->id . '" href="' . route('admin.telephone-directory.edit', $row->id) . '" class="rounded-start editBtn text-nowrap w-45px editAirlineTelephone">Edit</button>
-                                        <button type="button" class="deleteBtn deleteAirlineTelephone btn-disable text-nowrap rounded-end w-45px" data-url="' . route('admin.telephone-directory.delete', $row->id) . '" data-id="' . $row->id . '">Delete</button>
+                                        <button type="button" class="deleteBtn deleteAirlineTelephone btn-disable text-nowrap rounded-end w-45px" data-url="' . route('admin.telephone-directory.delete-airline', $row->id) . '" data-id="' . $row->id . '">Delete</button>
                                     </div>';
 
                         return $actions;
@@ -198,26 +200,45 @@ class TelephoneDirectoryController extends Controller
     }
     public function storeAirports(Request $request)
     {
-        $request->validate([
-            'airport_id' => 'required|exists:airports,id',
-            'department_id' => 'required|string',
-            'phone_number' => 'required|string',
-            'email' => 'required|email',
-            'location' => 'required|string',
-        ]);
+        try {
+            $request->validate([
+                'airport_id' => 'required|string',
+                'department_id' => 'required|string',
+                'phone_number' => 'required|string',
+                'email' => 'required|string',
+                'location' => 'required|string'
+            ]);
+            $TelephoneDirectory = TelephoneDirectory::create([
+                'airport_id' => $request->input('airport_id'),
+                'department_id' => $request->input('department_id'),
+                'phone_number' => $request->input('phone_number'),
+                'email' => $request->input('email'),
+                'location' => $request->input('location'),
+                'type' => 'Airport'
 
-        $TelephoneDirectory = TelephoneDirectory::create($request->all());
+            ]);
+            Flasher::addSuccess('Airport Number successfully added!');
+            return response()->json([
+                'success' => true,
+                'flasher' => Flasher::render(),
+            ], 201);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            Flasher::addError('Validation error occurred.');
 
-        Flasher::addSuccess('Airport Number successfully added!');
-        return response()->json(['success' => true, 'flasher' => Flasher::render()], 201);
+            return response()->json([
+                'success' => false,
+                'flasher' => Flasher::render(),
+                'errors' => $e->errors(),
+            ], 422);
+        }
     }
-
     public function indexAirport(Request $request)
     {
         if ($request->ajax()) {
             try {
                 $instance = TelephoneDirectory::query()
                     ->with(['airport', 'department'])
+                    ->where('type', 'Airport') // Added this condition
                     ->orderBy('id', 'desc');
                 return DataTables::of($instance)
                     ->addIndexColumn()
@@ -241,10 +262,10 @@ class TelephoneDirectoryController extends Controller
                     })
                     ->addColumn('actions', function ($row) {
                         return '<div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" data-id="' . $row->id . '" href="telephone/directory/airports/${row.id}/edit" class="editBtn">Edit</button>
+                                    <button type="button" data-id="' . $row->id . '" href="' . route('admin.telephone-directory.edit-airport', $row->id) . '" class="editBtn editAirportTelephone rounded-start">Edit</button>
 <button type="button"
             class="deleteBtn deleteAirportTelephone"
-            data-url="' . route('telephone-directory.delete-airport', $row->id) . '"
+            data-url="' . route('admin.telephone-directory.delete-airport', $row->id) . '"
             data-id="' . $row->id . '">
             Delete
         </button>                             </div>';
@@ -256,7 +277,6 @@ class TelephoneDirectoryController extends Controller
             }
         }
     }
-
     public function destroyAirports($id)
     {
         $TelephoneDirectory = TelephoneDirectory::where('id', $id)->first();
@@ -287,9 +307,9 @@ class TelephoneDirectoryController extends Controller
         return response()->json($TelephoneDirectory);
     }
     public function updateAirports(Request $request, $id)
-
     {
         try {
+            // Validate incoming request data
             $request->validate([
                 'airport_id' => 'required|string',
                 'department_id' => 'required|string',
@@ -298,7 +318,10 @@ class TelephoneDirectoryController extends Controller
                 'location' => 'required|string'
             ]);
 
+            // Find the airport record by ID
             $TelephoneDirectory = TelephoneDirectory::findOrFail($id);
+
+            // Update the record with new data
             $TelephoneDirectory->update([
                 'airport_id' => $request->airport_id,
                 'department_id' => $request->department_id,
@@ -307,6 +330,7 @@ class TelephoneDirectoryController extends Controller
                 'location' => $request->location,
             ]);
 
+            // Success message
             Flasher::addSuccess('Airport Number successfully updated!');
 
             return response()->json([
@@ -314,6 +338,7 @@ class TelephoneDirectoryController extends Controller
                 'flasher' => Flasher::render(),
             ]);
         } catch (\Exception $e) {
+            // Error handling
             Flasher::addError('Error updating Airport Number.');
 
             return response()->json([
@@ -323,4 +348,5 @@ class TelephoneDirectoryController extends Controller
             ], 500);
         }
     }
+
 }

@@ -153,11 +153,11 @@
                                 <th class="align-middle px-5" nowrap="nowrap" rowspan="2">Department</th>
                                 <th class="align-middle px-5" nowrap="nowrap" rowspan="2">Position</th>
                                 <th class="align-middle px-5" nowrap="nowrap" rowspan="2">Work Type</th>
-                                <th class="px-5" nowrap="nowrap">Entitlement (days)</th>
-                                <th class="px-5" nowrap="nowrap">Leave Type</th>
-                                <th class="px-5" nowrap="nowrap">Used (days)</th>
-                                <th class="px-5" nowrap="nowrap">Pending (days)</th>
-                                <th class="px-5" nowrap="nowrap">Balance (days)</th>
+                                <th class="align-middle px-5" nowrap="nowrap">Entitlement (days)</th>
+                                <th class="align-middle px-5" nowrap="nowrap">Leave Type</th>
+                                <th class="align-middle px-5" nowrap="nowrap">Used (days)</th>
+                                <th class="align-middle px-5" nowrap="nowrap">Pending (days)</th>
+                                <th class="align-middle px-5" nowrap="nowrap">Balance (days)</th>
                                 <th class="align-middle px-5" nowrap="nowrap" rowspan="2">Actions</th>
                             </tr>
                             </thead>
