@@ -1145,37 +1145,30 @@
                 if (period === 'weekdays' && dateFrom && dateTo) {
                     const fromDate = new Date(dateFrom);
                     const toDate = new Date(dateTo);
-                    const selectedMonths = [];
-                    const selectedYears = [];
+                    
                     const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-                    for (let date = fromDate; date <= toDate; date.setDate(date.getDate() + 1)) {
-                        const month = date.getMonth() + 1;
-                        const year = date.getFullYear();
-                        const dayOfWeek = date.getDay(); // 0 is Sunday, 1 is Monday, etc.
+                    for (let date = new Date(fromDate); date <= toDate; date.setDate(date.getDate() + 1)) {
+                        const dayOfWeek = date.getDay(); // 0 = Sunday, 1 = Monday, etc.
+                        const weekdayName = weekdayNames[dayOfWeek];
 
-                        // Add unique months and years
-                        if (!selectedMonths.includes(month)) {
-                            selectedMonths.push(month);
-                        }
-                        if (!selectedYears.includes(year)) {
-                            selectedYears.push(year);
-                        }
-
-                        // Check if it's a weekday (Monday to Friday)
-                        if (dayOfWeek > 0 && dayOfWeek < 6) {
-                            const weekdayName = weekdayNames[dayOfWeek];
-
-                            // Check if the column for the weekday already exists
-                            if (!columns.some(column => column.title === weekdayName)) {
-                                columns.push({
-                                    data: weekdayName,
-                                    title: weekdayName,
-                                    class: 'text-center'
-                                });
-                            }
+                        // Check if the column for the weekday already exists
+                        if (!columns.some(column => column.title === weekdayName)) {
+                            columns.push({
+                                data: weekdayName,
+                                title: weekdayName,
+                                class: 'text-center'
+                            });
                         }
                     }
+
+                    // Ensure the columns are ordered Sunday to Saturday
+                    columns.sort((a, b) => {
+                        const indexA = weekdayNames.indexOf(a.title);
+                        const indexB = weekdayNames.indexOf(b.title);
+                        return indexA - indexB;
+                    });
+
                 }
 
                 if (period === 'daily' && !dateFrom && !dateTo) {
