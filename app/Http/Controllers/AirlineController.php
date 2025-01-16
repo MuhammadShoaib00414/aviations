@@ -2746,7 +2746,7 @@ class AirlineController extends Controller
                 
                     $airlines = $query->get();
                 
-                    $weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+                    $weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];;
                 
                     // Initialize grand total array
                     $grandTotal = [
