@@ -1090,6 +1090,9 @@ Route::get('/flight-comms/arrival', [FlightCommController::class, 'arrival'])->n
 Route::get('/flight-comms/all', [FlightCommController::class, 'all'])->name('flight.all');
 Route::get('/get-flight-number-by-airline', [FlightCommController::class, 'getFlightNumbers']);
 Route::any('/flight-comm/addStaffData', [FlightCommController::class, 'addNewStaffData']);
+Route::any('/flight-comm/staff_save', [FlightCommController::class, 'staff_save'])->name('staff_save');
+Route::any('/flight-comm/staff_remove', [FlightCommController::class, 'staff_remove']);
+
 
 
 

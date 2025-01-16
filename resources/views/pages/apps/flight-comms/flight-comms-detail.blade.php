@@ -2508,9 +2508,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 <div class="modal-body py-4 addNewStaffFormBody" id="addNewStaffFormBody" style="width: 100%">
 
                 </div>
-                <div class="modal-footer pt-0">
-                    <button class="submitButton  w-80px submitButton-green " onclick="staff_save()">Save</button>
-                </div>
+
 
             </div>
         </div>
@@ -2555,6 +2553,9 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 $('#popupImage').attr('src', images[currentIndex]); // Update the image
             }
         });
+
+
+
     });
 
 
@@ -3216,6 +3217,122 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         });
     }
 
+    // Staff Save Button
+    function staff_save(){
+        var employeeSelect = document.getElementById('staff_employees');
+        var selectedEmployees = Array.from(employeeSelect.selectedOptions).map(option => option.value);
+
+        var services = $('input[name="service_id[]"]').map(function() {
+            if ($(this).is(':checked')) {
+                var ischecked= 1;
+            } else {
+                var ischecked= 0;
+            }
+            return {
+                roster_id                : $(this).data('roster_id'),
+                service_id               : $(this).data('service_id'),
+                airline_id               : $(this).data('airline_id'),
+                flight_id                : $(this).data('flight_id'),
+                ischecked                : ischecked,
+            };
+        }).get();
+
+        var serviceTimes = [];
+        var totalElements = $('input[name="start_time_sla[]"]').length;
+        for (var i = 0; i < totalElements; i++) {
+            var startTimeSla   = $('input[name="start_time_sla[]"]').eq(i).val();
+            var startTimeAct   = $('input[name="start_time_act[]"]').eq(i).val();
+            var startTimePln   = $('input[name="start_time_pln[]"]').eq(i).val();
+            var releaseTimeSla = $('input[name="release_time_sla[]"]').eq(i).val();
+            var releaseTimePln = $('input[name="release_time_pln[]"]').eq(i).val();
+            var releaseTimeAct = $('input[name="release_time_act[]"]').eq(i).val();
+
+            serviceTimes.push({
+                startTimeSla   : startTimeSla,
+                startTimeAct   : startTimeAct,
+                startTimePln   : startTimePln,
+                releaseTimeSla : releaseTimeSla,
+                releaseTimePln : releaseTimePln,
+                releaseTimeAct : releaseTimeAct,
+            });
+        }
+
+        if(services !=''){
+            $.ajax({
+                type: 'POST',
+                url: 'flight-comm/staff_save',
+                data: {
+                    flight_id: flight_id,
+                    employees: selectedEmployees,
+                    services: services,
+                    serviceTimes: serviceTimes,
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                beforeSend: function() {
+                    $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+                },
+                success: function(response) {
+                    $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+                    $("#addNewStaffModalMain").modal('hide');
+                    if (loadChatsInterval) {
+                        clearInterval(loadChatsInterval);
+                    }
+                    firstLoad = 0;
+                    get_chat(flight_id);
+                    toggleTabButton();
+                    seenMessage(flight_id);
+                    loadChatsInterval = setInterval(function() {
+                        get_chat(flight_id);
+                    }, 5000);
+                },
+                error: function() {
+                    alert('Error occurred.');
+                },
+            });
+
+        }
+
+
+    }
+
+    // Remove Staff
+    function staff_remove(button) {
+        const employeeId = $(button).data('id');
+
+        // Confirm before removal
+        if (!confirm("Are you sure you want to remove this employee from the roster?")) {
+            return;
+        }
+
+        $.ajax({
+            url: 'flight-comm/staff_remove',
+            type: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                id: employeeId
+            },
+            success: function (response) {
+                $("#addNewStaffModalMain").modal('hide');
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
+                get_chat(flight_id);
+                toggleTabButton();
+                seenMessage(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
+            },
+            error: function (xhr) {
+                alert('An error occurred. Please try again.');
+
+            }
+        });
+
+    }
     /*
     FOR TRC
     */
@@ -3375,6 +3492,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             });
         });
 
+        // Click On Staff Tab
         $(document).on('click', '#staffTab', function () {
             var flightId = getQueryParam('flight_id');
 
@@ -3394,15 +3512,29 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     $("#addNewStaffModalMain").modal('show'); // Show the modal
 
                     initDateTimePicker();
+
+                    $('#staff_employees').multiselect({
+                        columns: 1,
+                        texts: {
+                            placeholder: 'Select',
+                            search: 'Search'
+                        },
+                        width: '100%',
+                        search: true, // Enable search
+                        selectAll: true // Enable "Select All" option
+                    });
                 },
                 error: function (xhr, status, error) {
-                    console.error("Error fetching staff data:", error);
                     alert("Failed to fetch staff data. Please try again.");
                 }
             });
 
 
         });
+
+        // Remove Employee From Tab
+
+
 
 
         function initDateTimePicker() {

@@ -3,7 +3,7 @@
         <label class="px-1"><b>{{ $flight->flight_info }} {{ $flight->itinerary??'' }}</b></label>
     </div>
 
-        @if($rosterServiceClients[0]->dep_service==1)
+        @if(isset($rosterServiceClients[0]) &&  $rosterServiceClients[0]->dep_service==1)
             <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
                 <label class="px-1" >STD:<b>{{dateTimeFormate($flight->std,'H:i')}}</b></label>
             </div>
@@ -16,7 +16,7 @@
             <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
                 <label class="px-1" ><b>DEP </b></label>
             </div>
-        @elseif($rosterServiceClients[0]->arr_service==1)
+        @elseif(isset($rosterServiceClients[0]) && $rosterServiceClients[0]->arr_service==1)
             <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
                 <label class="px-1" >STA:<b>{{dateTimeFormate($flight->sta,'H:i')}}</b></label>
             </div>
@@ -34,7 +34,8 @@
 </div>
     <hr class="my-3">
     <div class="row">
-        @foreach($rosterservices  as $rosterService)
+        @if($rosterservices->isNotEmpty())
+            @foreach($rosterservices  as $rosterService)
             @php
                 $airline_sla = \App\Models\Admin\AirlineSlaService::where('id', $rosterService->service_id)->first();
 
@@ -77,7 +78,7 @@
 
                             @endphp
                         <span class="fs-8">{{ $emp->first_name }} {{$emp->last_name}}</span>
-                            <button class="rounded deleteBtn removeEmployee h-25px fs-7" data-id="{{ $rosterServiceEmp->id }}">X </button>
+                            <button onclick="staff_remove(this)"  class="rounded deleteBtn  h-25px fs-7"  data-id="{{ $rosterServiceEmp->id }}">X </button>
                           <br>
                         @endforeach
 
@@ -85,10 +86,22 @@
                 </div>
             </div>
         @endforeach
+        @endif
     </div>
 
     <hr class="my-3">
-    @foreach($rosterservices  as $rosterService)
+    <div class="col-lg-2">
+        <select class="input rounded h-25px" id="staff_employees" name="staff_employees[]"
+                multiple>
+
+            @foreach($employees as $employee)
+                <option value="{{ $employee->id }}">{{ $employee->first_name }} {{ $employee->last_name }}</option>
+            @endforeach
+        </select>
+    </div>
+
+    @if($rosterservices->isNotEmpty())
+         @foreach($rosterservices  as $rosterService)
         @php
 
             $airline_sla = \App\Models\Admin\AirlineSlaService::where('id', $rosterService->service_id)->first();
@@ -104,21 +117,27 @@
             }
 
             $roster = \App\Models\HRM\RosterServiceClient::where('roster_service_id', $rosterService->id)->first();
+
+            // Get Data from Roster
+             $ros = \App\Models\HRM\Roster::where('id', $roster->roster_id)->first();
+             $roster_id = $ros->id;
+
+            //
         @endphp
 
             <div class="row sla-info">
                 <div class="col-sm-4 mt-2 col-12  d-flex align-items-center text-center ps-0">
                     <div class="oceanBg text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3" style="width: 70%">{{ $airline_sla->abbr }}</div>
-                    <input type="checkbox" name="service_id[]" style="margin-top:0px; margin-left:9px; transform: scale(1.7);" data-department_id="{{ $roster->department_id??0 }}" data-employee_id="{{$roster->employee_id }}"  data-flight_id="{{ $roster->flight_id }}" data-airline_id="{{ $roster->airline_id }}" data-service_id="{{ $rosterService->service_id }}" >
+                    <input type="checkbox" name="service_id[]" style="margin-top:0px; margin-left:9px; transform: scale(1.7);"  data-roster_id="{{ $roster_id}}"  data-flight_id="{{ $roster->flight_id }}" data-airline_id="{{ $roster->airline_id }}" data-service_id="{{ $rosterService->service_id }}" >
                 </div>
 
                 <div class="col-sm-4 mt-2 ">
                     <div class="row mb-1 justify-content-end display-n">
-                        <div class="col-3">
-                            <span class="label label-warning-slaStaff default-label-staff">SLA</span>
-                        </div>
+{{--                        <div class="col-3">--}}
+{{--                            <span class="label label-warning-slaStaff default-label-staff">SLA</span>--}}
+{{--                        </div>--}}
                         <div class=" col-8 p-0">
-                            <input type="text" id="start_time_sla" readonly disabled name="start_time_sla[]" value="{{ dateTimeFormate($roster->sla_time_in) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
+                            <input type="hidden" id="start_time_sla" readonly disabled name="start_time_sla[]" value="{{ dateTimeFormate($roster->sla_time_in) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50"  />
                         </div>
                     </div>
 
@@ -170,11 +189,11 @@
                 </div>
                 <div class="col-sm-4 mt-2">
                     <div class="row mb-1 justify-content-end display-n">
-                        <div class="col-3">
-                            <span class="label label-warning-slaStaff default-label-staff">SLA</span>
-                        </div>
+{{--                        <div class="col-3">--}}
+{{--                            <span class="label label-warning-slaStaff default-label-staff">SLA</span>--}}
+{{--                        </div>--}}
                         <div class=" col-8 p-0">
-                            <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ dateTimeFormate($roster->sla_time_out) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                            <input type="hidden" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ dateTimeFormate($roster->sla_time_out) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
                         </div>
                     </div>
                     <div class="row mb-1 justify-content-end">
@@ -228,9 +247,13 @@
             </div>
 
     @endforeach
+    @endif
 
 
 <hr class="my-3">
+
+    <button id="saveStaffButton"  onclick="staff_save()" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center saveChangesBtn  float-end me-0">Save <i class="fa-save fa-solid"></i>
+    </button>
 
 
 
