@@ -269,7 +269,7 @@
                 max-height: 73vh !important;
             }
             .scroll-y.chat_body.h-480px {
-                height:480px!important;
+                height:64vh !important;
             }
 
             /**************ADD FORM ***************/
