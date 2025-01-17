@@ -203,7 +203,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/sinlgeFlightDetails', 'pages.apps.flight-schedule.sinlgeFlightDetails');
     Route::view('/Flights', 'pages.apps.flights-admin.index');
     Route::view('/Edit-flight', 'pages.apps.flights-admin.Edit-flight');
-    Route::get('/Admin-Assets', [AssetsController::class, 'index'])->name('assets');
+    Route::get('/admin-assets', [AssetsController::class, 'index'])->name('assets');
     Route::post('/Assetstype', [AssetsController::class, 'AssetType'])->name('Assets.type');
     Route::POST('/NewAssets', [AssetsController::class, 'NewAsset'])->name('new.assets');
 

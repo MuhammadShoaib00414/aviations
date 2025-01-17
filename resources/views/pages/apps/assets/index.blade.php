@@ -1,4 +1,7 @@
 <x-default-layout>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/css/select2.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/js/select2.min.js"></script>
 
     @section('title')
         Assets
@@ -609,7 +612,7 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="addNewAsset" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    <div class="modal fade" id="addNewAsset" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
@@ -730,7 +733,7 @@
                                 <label class="w-250px">Current Location</label>
                                 <div class="input-group">
 
-                                    <select autocomplete="off" class="input rounded h-25px" name="current_location">
+                                    <select autocomplete="off" class="input rounded h-25px location" name="current_location">
                                         <option value="" selected disabled>Select Location</option>
                                         @foreach ($handling as $item)
                                             <option value="{{ $item->iata_code }}">{{ $item->iata_code }}</option>
@@ -742,7 +745,7 @@
                                 <label class="w-250px">Authorised By</label>
                                 <div class="input-group">
 
-                                    <select autocomplete="off" class="input rounded h-25px" name="authorised_by">
+                                    <select autocomplete="off" class="input rounded h-25px auth" name="authorised_by">
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employee as $item)
                                             <option value="{{ $item->name }}">{{ $item->name }}</option>
@@ -754,7 +757,7 @@
                                 <label class="w-250px">Order By</label>
                                 <div class="input-group">
 
-                                    <select autocomplete="off" class="input rounded h-25px" name="order_by">
+                                    <select autocomplete="off" class="input rounded h-25px order" name="order_by">
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employee as $item)
                                             <option value="{{ $item->name }}">{{ $item->name }}</option>
@@ -767,7 +770,7 @@
                                 <label class="w-250px">Receive By</label>
                                 <div class="input-group">
 
-                                    <select autocomplete="off" class="input rounded h-25px" name="receive_by">
+                                    <select autocomplete="off" class="input rounded h-25px recive" name="receive_by">
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employee as $item)
                                             <option value="{{ $item->name }}">{{ $item->name }}</option>
@@ -1086,7 +1089,7 @@
         </form>
         </div>
     </div>
-    <div class="modal fade" id="UnassignStaff" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    <div class="modal fade" id="UnassignStaff"  role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
@@ -1130,7 +1133,7 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Department Returned to</label>
                                 <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px" name="department_id" id="d_id">
+                                    <select autocomplete="off" class="input rounded h-25px dep" name="department_id" id="d_id">
                                         <option value="" selected disabled>Select Department</option>
                                         @foreach ($department as $item)
                                             <option value="{{ $item->id }}" >{{ $item->name }}</option>
@@ -1141,7 +1144,7 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Position Returned To</label>
                                 <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px" name="position_id" id="p_id">
+                                    <select autocomplete="off" class="input rounded h-25px pos" name="position_id" id="p_id">
                                         <option value="" selected disabled>Select Postion</option>
                                         @foreach ($position as $item)
                                             <option value="{{ $item->id }}" data-department="{{ $item->department_id }}">{{ $item->name }}</option>
@@ -1416,7 +1419,7 @@
                     <div class="modal-footer pt-0">
                         <button type="button"
                             class="submitButton submitButton-info d-flex justify-content-between align-items-center"
-                            data-bs-toggle="modal" data-bs-target="#addNewAsset" id="BackBtn"><i
+                            data-bs-toggle="modal" data-bs-target="#addNewAsset" id="BackBtnassign"><i
                                 class="fa-arrow-left fa-solid"></i> Back</button>
                         <button type="submit" id="btnsub"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
@@ -1460,7 +1463,7 @@
                                     <div class="input-group h-25px">
                                         {{-- <input required="" type="text" autocomplete="off"
                                             class="input rounded h-25px" value="" name="asset_location"> --}}
-                                            <select autocomplete="off" class="input rounded h-25px" name="asset_location" id="asset_location">
+                                            <select autocomplete="off" class="input rounded h-25px" name="asset_location" id="asset_location" tabindex="1">
                                                 <option value="" selected disabled>Select Location</option>
                                                 @foreach ($handling as $item)
                                                     <option value="{{ $item->iata_code }}">{{ $item->iata_code }}</option>
@@ -1718,7 +1721,37 @@
     @push('scripts')
         <script>
 
+$(document).ready(function() {
+$(".location").select2({
+dropdownParent: $("#addNewAsset")
+});
+$(".auth").select2({
+dropdownParent: $("#addNewAsset")
+});
+$(".order").select2({
+dropdownParent: $("#addNewAsset")
+});
+$(".recive").select2({
+dropdownParent: $("#addNewAsset")
+});
+});
+
+
 $(document).ready(function () {
+    // Initialize Select2
+    $('#departmentid').select2({
+        placeholder: "Select Department",
+        allowClear: true,
+    });
+    $('#positionid').select2({
+        placeholder: "Select Position",
+        allowClear: true,
+    });
+    $('#employeeid').select2({
+        placeholder: "Select Employee",
+        allowClear: true,
+    });
+
     // Trigger when the Department is selected
     $('#departmentid').on('change', function () {
         const departmentId = $(this).val(); // Get the selected department ID
@@ -1729,9 +1762,11 @@ $(document).ready(function () {
             $(this).toggle(isMatching || $(this).val() === ""); // Show/hide options
         });
 
-        // Reset the position and employee dropdowns
-        $('#positionid').val("").prop('disabled', false); // Enable position dropdown
-        $('#employeeid').val("").prop('disabled', true); // Disable employee dropdown
+        // Reset and reinitialize the position dropdown
+        $('#positionid').val("").prop('disabled', false).trigger('change.select2'); // Reset and refresh Select2
+
+        // Clear and disable the employee dropdown
+        $('#employeeid').val("").prop('disabled', true).trigger('change.select2'); // Reset and refresh Select2
     });
 
     // Trigger when the Position is selected
@@ -1744,41 +1779,134 @@ $(document).ready(function () {
             $(this).toggle(isMatching || $(this).val() === ""); // Show/hide options
         });
 
-        // Enable the employee dropdown
-        $('#employeeid').prop('disabled', false);
+        // Reset and reinitialize the employee dropdown
+        $('#employeeid').prop('disabled', false).trigger('change.select2'); // Refresh Select2
+    });
+});
+
+// $(document).ready(function () {
+//     // Trigger when the Department is selected
+//     $('#departmentid').on('change', function () {
+//         const departmentId = $(this).val(); // Get the selected department ID
+
+//         // Filter positions
+//         $('#positionid option').each(function () {
+//             const isMatching = $(this).data('department') == departmentId; // Check if position belongs to the selected department
+//             $(this).toggle(isMatching || $(this).val() === ""); // Show/hide options
+//         });
+
+//         // Reset the position and employee dropdowns
+//         $('#positionid').val("").prop('disabled', false); // Enable position dropdown
+//         $('#employeeid').val("").prop('disabled', true); // Disable employee dropdown
+//     });
+
+//     // Trigger when the Position is selected
+//     $('#positionid').on('change', function () {
+//         const positionId = $(this).val(); // Get the selected position ID
+
+//         // Filter employees
+//         $('#employeeid option').each(function () {
+//             const isMatching = $(this).data('position') == positionId; // Check if employee belongs to the selected position
+//             $(this).toggle(isMatching || $(this).val() === ""); // Show/hide options
+//         });
+
+//         // Enable the employee dropdown
+//         $('#employeeid').prop('disabled', false);
+//     });
+// });
+
+$(document).ready(function () {
+    // Initialize Select2
+    $('#d_id').select2({
+        dropdownParent: $("#UnassignStaff"),
+        placeholder: "Select Department",
+        allowClear: true,
+    });
+    $('#p_id').select2({
+        dropdownParent: $("#UnassignStaff"),
+        placeholder: "Select Position",
+        allowClear: true,
+    });
+    $('#e_id').select2({
+        dropdownParent: $("#UnassignStaff"),
+        placeholder: "Select Employee",
+        allowClear: true,
+    });
+
+    // Cache the original dropdown options
+    const allPositions = $('#p_id option').clone(); // Cache all position options
+    const allEmployees = $('#e_id option').clone(); // Cache all employee options
+
+    // Trigger when the Department is selected
+    $('#d_id').on('change', function () {
+        const departmentId = $(this).val(); // Get the selected department ID
+
+        // Filter positions based on the selected department
+        const filteredPositions = allPositions.filter(function () {
+            return $(this).data('department') == departmentId || $(this).val() === "";
+        });
+
+        // Clear and repopulate the position dropdown
+        $('#p_id')
+            .html(filteredPositions) // Replace options with the filtered list
+            .val("")
+            .trigger('change'); // Update Select2
+
+        // Clear and disable the employee dropdown
+        $('#e_id')
+            .html('<option value="" selected disabled>Select Employee</option>')
+            .val("")
+            .trigger('change')
+            .prop('disabled', true);
+    });
+
+    // Trigger when the Position is selected
+    $('#p_id').on('change', function () {
+        const positionId = $(this).val(); // Get the selected position ID
+
+        // Filter employees based on the selected position
+        const filteredEmployees = allEmployees.filter(function () {
+            return $(this).data('position') == positionId || $(this).val() === "";
+        });
+
+        // Clear and repopulate the employee dropdown
+        $('#e_id')
+            .html(filteredEmployees) // Replace options with the filtered list
+            .val("")
+            .trigger('change') // Update Select2
+            .prop('disabled', false);
     });
 });
 
 
+//             // Trigger when the Department is selected
+//             $('#d_id').on('change', function () {
+//     const departmentId = $(this).val(); // Get the selected department ID
 
-            // Trigger when the Department is selected
-            $('#d_id').on('change', function () {
-    const departmentId = $(this).val(); // Get the selected department ID
+//     // Filter positions
+//     $('#p_id option').each(function () {
+//         const isMatching = $(this).data('department') == departmentId; // Check if position belongs to the selected department
+//         $(this).toggle(isMatching || $(this).val() === ""); // Show/hide options
+//     });
 
-    // Filter positions
-    $('#p_id option').each(function () {
-        const isMatching = $(this).data('department') == departmentId; // Check if position belongs to the selected department
-        $(this).toggle(isMatching || $(this).val() === ""); // Show/hide options
-    });
+//     // Reset the position and employee dropdowns
+//     $('#p_id').val("").prop('disabled', false); // Enable position dropdown
+//     $('#e_id').val("").prop('disabled', true); // Disable employee dropdown
+// });
 
-    // Reset the position and employee dropdowns
-    $('#p_id').val("").prop('disabled', false); // Enable position dropdown
-    $('#e_id').val("").prop('disabled', true); // Disable employee dropdown
-});
+// // Trigger when the Position is selected
+// $('#p_id').on('change', function () {
+//     const positionId = $(this).val(); // Get the selected position ID
 
-// Trigger when the Position is selected
-$('#p_id').on('change', function () {
-    const positionId = $(this).val(); // Get the selected position ID
+//     // Filter employees
+//     $('#e_id option').each(function () {
+//         const isMatching = $(this).data('position') == positionId; // Check if employee belongs to the selected position
+//         $(this).toggle(isMatching || $(this).val() === ""); // Show/hide options
+//     });
 
-    // Filter employees
-    $('#e_id option').each(function () {
-        const isMatching = $(this).data('position') == positionId; // Check if employee belongs to the selected position
-        $(this).toggle(isMatching || $(this).val() === ""); // Show/hide options
-    });
-
-    // Enable the employee dropdown
-    $('#e_id').prop('disabled', false);
-});
+//     // Enable the employee dropdown
+//     $('#e_id').prop('disabled', false);
+// });
 
 
 $('#department_id').on('change', function () {
@@ -1832,7 +1960,7 @@ $('#position_id').on('change', function () {
                     }
                 });
                 $('#assignToStaff').on('click', function() {
-                    $('#BackBtn').addClass('d-none');
+                    $('#BackBtnassign').addClass('d-none');
                 });
                 $('#addAssetType').on('click', function() {
                     $('#typeBackBtn').addClass('d-none');
@@ -1843,40 +1971,6 @@ $('#position_id').on('change', function () {
                 });
             });
 
-
-
-//             $(document).on('click', '#nextAssetButton', function () {
-//     const assetId = $('#assetId').val(); // Ensure you have asset ID in a hidden input field.
-
-//     // Fetch and populate data for the #allocateStaff modal
-//     $.ajax({
-//         url: `/assets/${assetId}`, // Your route for fetching asset data
-//         type: 'GET',
-//         success: function (response) {
-//             // Populate fields in #allocateStaff modal
-//             $('#asset_id').val(response.id);
-//             $('select[name="department_id"]').val(response.department_id).trigger('change');
-//             $('select[name="position_id"]').val(response.position_id).trigger('change');
-//             $('select[name="staff_id"]').val(response.staff_id).trigger('change');
-//             $('input[name="assigning_date"]').val(response.assigning_date);
-//             $('input[name="review_date"]').val(response.review_date);
-//             $('input[name="usage_purpose"]').val(response.usage_purpose);
-
-//             // Check if department is not null and update the checkbox
-//             if (response.department_id) {
-//                 $('#flexCheckDefault').prop('checked', true);
-//             } else {
-//                 $('#flexCheckDefault').prop('checked', false);
-//             }
-//         },
-//         error: function (xhr) {
-//             console.error('Error fetching asset details:', xhr);
-//         },
-//     });
-
-//     // Open the next modal
-//     $('#allocateStaff').modal('show');
-// });
 
 
 
@@ -2871,8 +2965,10 @@ $(document).ready(function () {
         $('#asset_id').val(''); // Clear the comment ID field
         $('.text-danger').text(''); // Clear validation error messages
         $("#btnSubmit").prop("disabled", false); // Re-enable submit button
+        $("#nextAssetButton").prop("disabled", true); // Re-enable submit button
     });
     $('#allocateStaff').on('hidden.bs.modal', function () {
+        $('#BackBtnassign').removeClass('d-none');
         $('#assignAssetForm')[0].reset(); // Reset form fields
         $('#asset_id').val(''); // Clear the comment ID field
         $('.text-danger').text(''); // Clear validation error messages
@@ -3247,6 +3343,7 @@ $(document).ready(function () {
     // Get the row data from DataTable
     const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
     console.log('Row Data:', rowData); // Debugging: Log the row data
+    $('#BackBtnassign').addClass('d-none');
 
     if (rowData) {
 
@@ -3269,6 +3366,7 @@ $(document).ready(function () {
         $('#allocateStaff').find('input[name="review_date"]').val(rowData.review_date || '');
         $('#allocateStaff').find('input[name="usage_purpose"]').val(rowData.usage_purpose || '');
         $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id || '');
+
     } else {
         console.error('Failed to fetch row data.');
     }
@@ -3310,7 +3408,9 @@ $(document).ready(function () {
     $('#UnassignStaff').on('hidden.bs.modal', function () {
         // Reset the form
         $('#returnForm')[0].reset();
-
+        $('#p_id').empty();
+        $('#d_id').empty();
+        $('#e_id').empty();
         // Clear specific fields if needed
         $('#returnForm input[type="hidden"]').val('');
         $('#returnForm select').prop('selectedIndex', 0);
