@@ -11,7 +11,6 @@
                                 <th class="px-4 py-1">{{ __('Panding (Days)') }}</th>
                                 <th class="px-4 py-1">{{ __('Used (Days)') }}</th>
                                 <th class="px-4 py-1">{{ __('Balance (Days)') }}</th>
-                                <th class="px-4 py-1">{{ __('Leave Reason') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -43,7 +42,7 @@
                                                 {{ $leave->leaveType->days }}
                                             @endif
                                         </td>
-                                        <td>{{ $leave->leave_reason }}</td>
+
                                     </tr>
                                 @endforeach
                             </tbody>
