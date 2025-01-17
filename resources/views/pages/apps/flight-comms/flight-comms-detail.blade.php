@@ -2149,7 +2149,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     <input id="file" name="file" type="file" class="input rounded mt-4" />
                     <div class="input-group mt-4">
                         <textarea class="input rounded " id="message_attach"> </textarea>
-                        <label class="user-label">message</label>
+                        <label class="user-label">Message</label>
                     </div>
                 </div>
                 <div class="modal-footer pt-0">

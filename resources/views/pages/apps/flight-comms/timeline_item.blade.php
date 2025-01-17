@@ -267,11 +267,11 @@
                 <div class="w-70px">
                     <img src="{{ asset('storage/airline_img/' . $item->airline?->picture) }}" class="w-65px mh-21px">
                 </div>
-                <div class="two fs-7 text-dark fw-bold ps-1 w-72px inline-flex">{{ $item->flight_info }}</div>
-                <div class="two fs-7 text-dark fw-bold ps-1 w-90px inline-flex" >| {{ $item->departureAirport->iata_code ?? '' }}-{{ $item->arrivalAirport->iata_code ?? '' }} </div>
-                <div class="one fs-8 text-dark ps-1 inline-flex">{{ $aircraft_aircraft_gate }}</div>
+                <div class="two fs-8 text-dark fw-bold ps-1 w-65px inline-flex">{{ $item->flight_info }}</div>
+                <div class="two fs-8 text-dark fw-bold ps-1 w-80px inline-flex" >| {{ $item->departureAirport->iata_code ?? '' }}-{{ $item->arrivalAirport->iata_code ?? '' }} </div>
+                <div class="one fs-9 text-dark ps-1 inline-flex">{{ $aircraft_aircraft_gate }}</div>
 
-                <div class="one fs-8 text-dark ms-2 inline-flex" id="msg-count-{{$item->id}}" style="height:20px;position:absolute;right: 9px;">
+                <div class="one fs-9 text-dark ms-2 inline-flex" id="msg-count-{{$item->id}}" style="height:20px;position:absolute;right: 20px;">
                     @if($item->unseen_chats_count > 0)
                     <div class="badge badge-success " style="font-size: 0.75rem;padding: 3px 6px;border-radius: 12px;">{{ $item->unseen_chats_count }}</div>
                     @endif
