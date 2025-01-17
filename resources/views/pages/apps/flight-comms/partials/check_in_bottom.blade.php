@@ -359,7 +359,7 @@
                     </div>
                 </div>
                 <div class="row w-100">
-                    <div class="col-lg-4 col-sm-6 mt-3 pe-0 ps-1">
+                    <div class="col-lg-4 col-sm-6 mt-4 pe-0 ps-1">
                         <table class="w-100">
                             <tbody>
                                 <tr>
@@ -387,7 +387,7 @@
                         </table>
 
                     </div>
-                    <div class="col-lg-4 col-sm-6 mt-3 pe-0 ps-1">
+                    <div class="col-lg-4 col-sm-6 mt-4 pe-0 ps-1">
                         <table class="w-100">
                             <tbody>
                                 <tr>
@@ -414,7 +414,7 @@
                             </tbody>
                         </table>
                     </div>
-                    <div class="col-lg-4 col-sm-6 mt-3 pe-0 ps-1">
+                    <div class="col-lg-4 col-sm-6 mt-4 pe-0 ps-1">
                         <table class="w-100">
                             <tbody>
                                 <tr>
@@ -446,12 +446,12 @@
             <div class="col-lg-3 col-sm-6 px-0">
                 <div class="mt-3 d-flex" style="font-size:0.6rem">
                     <p class="mb-0">ALL MATERIAL SECURED AT CKIN</p>
-                    <input class="h-15px w-15px ms-2" type="checkbox" name="ckin_secured"
+                    <input class="h-15px w-15px ms-2 mt-n1" type="checkbox" name="ckin_secured"
                     id="ckin_secured" {{ isset($lastCkin) && $lastCkin->secured_at_ckin == 'yes' ? 'checked' : '' }}>
                 </div>
                 <div class="mt-7 d-flex" style="font-size:0.6rem">
                     <p class="mb-0">ALL MATERIAL SECURED AT GATE</p>
-                     <input class="h-15px w-15px ms-2" type="checkbox" name="secured_gate"
+                     <input class="h-15px w-15px ms-2 mt-n1" type="checkbox" name="secured_gate"
                         id="secured_gate" {{ isset($lastCkin) && $lastCkin->secured_at_gate == 'yes' ? 'checked' : '' }}>
                 </div>
             </div>
