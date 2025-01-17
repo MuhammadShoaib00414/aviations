@@ -1004,7 +1004,7 @@
                     const firstThursday = new Date(tempDate.getFullYear(), 0, 1);
                     return Math.ceil((((tempDate - firstThursday) / 86400000) + 1) / 7);
                 }
-                if (period === 'weekly' && dateFrom && dateTo) {
+                /*if (period === 'weekly' && dateFrom && dateTo) {
                     const fromYear = new Date(dateFrom).getFullYear();
                     const fromMonth = new Date(dateFrom).getMonth() + 1;
                     const toYear = new Date(dateTo).getFullYear();
@@ -1062,7 +1062,66 @@
                             }
                         });
                     });
+                }*/
+
+                if (period === 'weekly' && dateFrom && dateTo) {
+                    const fromDate = new Date(dateFrom);
+                    const toDate = new Date(dateTo);
+
+                    // Adjust `dateFrom` to the previous Sunday if it's not a Sunday
+                    let startOfWeek = new Date(fromDate);
+                    if (startOfWeek.getDay() !== 0) {
+                      startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
+                    }
+
+                    // Adjust `dateTo` to the next Saturday if it's not a Saturday
+                    let adjustedToDate = new Date(toDate);
+                    if (adjustedToDate.getDay() !== 6) {
+                      adjustedToDate.setDate(adjustedToDate.getDate() + (6 - adjustedToDate.getDay()));
+                    }
+
+                    // Week counter
+                    let weekNumber = 1;
+
+                    // Month names
+                    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+                    // Array to store results
+                    const weekArray = [];
+
+                    // Iterate through each week
+                    while (startOfWeek <= adjustedToDate) {
+                      // Calculate the end of the week (Saturday)
+                      const endOfWeek = new Date(startOfWeek);
+                      endOfWeek.setDate(endOfWeek.getDate() + 6);
+
+                      // Ensure the week's end doesn't exceed the original `toDate`
+                      const currentEndOfWeek = endOfWeek > toDate ? toDate : endOfWeek;
+
+                      // Format the week start and end
+                      const startDay = String(startOfWeek.getDate()).padStart(2, "0");
+                      const endDay = String(currentEndOfWeek.getDate()).padStart(2, "0");
+                      const startMonth = monthNames[startOfWeek.getMonth()];
+                      const endMonth = monthNames[currentEndOfWeek.getMonth()];
+                      const year = startOfWeek.getFullYear().toString().slice(2); // Last 2 digits of the year
+
+                      // Generate the week title
+                      const weekTitle = `WK ${String(weekNumber).padStart(2, "0")} / ${startDay}${startMonth} - ${endDay}${endMonth}${year}`;
+                      
+                      const weekKey = `week_${startMonth}_${weekNumber}_${year}`;
+                      console.log(weekKey);
+                        columns.push({
+                            data: weekKey,
+                            title: weekTitle,
+                            class: 'text-center'
+                        });
+
+                      // Increment to the next week
+                      startOfWeek.setDate(startOfWeek.getDate() + 7);
+                      weekNumber++;
+                    }
                 }
+
 
 
                 if (period === 'weekdays' && !dateFrom && !dateTo) {
@@ -1086,37 +1145,30 @@
                 if (period === 'weekdays' && dateFrom && dateTo) {
                     const fromDate = new Date(dateFrom);
                     const toDate = new Date(dateTo);
-                    const selectedMonths = [];
-                    const selectedYears = [];
+                    
                     const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-                    for (let date = fromDate; date <= toDate; date.setDate(date.getDate() + 1)) {
-                        const month = date.getMonth() + 1;
-                        const year = date.getFullYear();
-                        const dayOfWeek = date.getDay(); // 0 is Sunday, 1 is Monday, etc.
+                    for (let date = new Date(fromDate); date <= toDate; date.setDate(date.getDate() + 1)) {
+                        const dayOfWeek = date.getDay(); // 0 = Sunday, 1 = Monday, etc.
+                        const weekdayName = weekdayNames[dayOfWeek];
 
-                        // Add unique months and years
-                        if (!selectedMonths.includes(month)) {
-                            selectedMonths.push(month);
-                        }
-                        if (!selectedYears.includes(year)) {
-                            selectedYears.push(year);
-                        }
-
-                        // Check if it's a weekday (Monday to Friday)
-                        if (dayOfWeek > 0 && dayOfWeek < 6) {
-                            const weekdayName = weekdayNames[dayOfWeek];
-
-                            // Check if the column for the weekday already exists
-                            if (!columns.some(column => column.title === weekdayName)) {
-                                columns.push({
-                                    data: weekdayName,
-                                    title: weekdayName,
-                                    class: 'text-center'
-                                });
-                            }
+                        // Check if the column for the weekday already exists
+                        if (!columns.some(column => column.title === weekdayName)) {
+                            columns.push({
+                                data: weekdayName,
+                                title: weekdayName,
+                                class: 'text-center'
+                            });
                         }
                     }
+
+                    // Ensure the columns are ordered Sunday to Saturday
+                    columns.sort((a, b) => {
+                        const indexA = weekdayNames.indexOf(a.title);
+                        const indexB = weekdayNames.indexOf(b.title);
+                        return indexA - indexB;
+                    });
+
                 }
 
                 if (period === 'daily' && !dateFrom && !dateTo) {
