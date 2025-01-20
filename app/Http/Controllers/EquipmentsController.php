@@ -421,21 +421,28 @@ class EquipmentsController extends Controller
     {
         $equipments = Equipment::with(['authorisedBy','orderBy','receiveBy','EquipmentsAssign.department', 'EquipmentsAssign.position', 'EquipmentsAssign.employee' ,'equipmentType'])
             ->get()
+
             ->map(function ($equipment) {
                 $EquipmentsAssign = $equipment->EquipmentsAssign; // Assuming this is a relationship returning one or many assignments
+// Check if $EquipmentsAssign exists
+if ($EquipmentsAssign) {
+    // Show department name
+    $dep = Department::where('id', $EquipmentsAssign->acc_department)->select('name')->first();
+    $acc_department = $dep ? $dep->name : 'N/A';
 
-                // show department name
-                $dep = Department::where('id', $EquipmentsAssign->acc_department)->select('name')->first();
-                $acc_department = $dep ? $dep->name : 'N/A';
+    // Show position name
+    $pos = Position::where('id', $EquipmentsAssign->acc_position)->select('name')->first();
+    $acc_position = $pos ? $pos->name : 'N/A';
 
-                // show position name
-                $pos = Position::where('id', $EquipmentsAssign->acc_position)->select('name')->first();
-                $acc_position = $pos ? $pos->name : 'N/A';
-
-                //show employee name
-                $emp = Employee::where('id', $EquipmentsAssign->employee_id)->select('name')->first();
-                $acc_staff = $emp ? $emp->name : 'N/A';
-
+    // Show employee name
+    $emp = Employee::where('id', $EquipmentsAssign->employee_id)->select('name')->first();
+    $acc_staff = $emp ? $emp->name : 'N/A';
+} else {
+    // Handle case where $EquipmentsAssign is null
+    $acc_department = 'N/A';
+    $acc_position = 'N/A';
+    $acc_staff = 'N/A';
+}
                 return [
                     'id' => $equipment->id,
                     'equipment_id' => $equipment->equipment_id,
