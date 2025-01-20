@@ -64,10 +64,13 @@ if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
     ], 400); // HTTP 400 Bad Request
 }
 
+// if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
+//     $flights->where('airline_id', $request->airlines_ids);
+// }
 if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
-    $flights->where('airline_id', $request->airlines_ids);
+    $airlinesIds = is_array($request->airlines_ids) ? $request->airlines_ids : [$request->airlines_ids];
+    $flights->whereIn('airline_id', $airlinesIds);
 }
-
 if ($request->has('airport_iata_code') && !empty($request->airport_iata_code)) {
     $flights->whereHas('departureAirport', function ($query) use ($request) {
         $query->whereIn('iata_code', $request->airport_iata_code);
@@ -272,69 +275,10 @@ if ($request->has('period') && !empty($request->period)) {
                 'hrm_emp',
                 'flightSequence:id,paired_id,flight_id',
                 'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
-                ])->limit(1500);
+                ]);
 
                 $flights->whereIn('departure_airport_id', $handlingAirportIds);
-// Apply filters conditionally
-// if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
-//     return response()->json([
-//         'error' => true,
-//         'message' => 'Airline selection is mandatory. Please select an airline.'
-//     ], 400); // HTTP 400 Bad Request
-// }
 
-if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
-    $flights->where('airline_id', $request->airlines_ids);
-}
-
-if ($request->has('airport_iata_code') && !empty($request->airport_iata_code)) {
-    $flights->whereHas('departureAirport', function ($query) use ($request) {
-        $query->whereIn('iata_code', $request->airport_iata_code);
-    });
-}
-
-if ($request->has('fromDate') && !empty($request->fromDate)) {
-    $flights->where('flight_datetime', '>=', $request->fromDate);
-}
-
-if ($request->has('toDate') && !empty($request->toDate)) {
-    $flights->where('flight_datetime', '<=', $request->toDate);
-}
-
-if ($request->has('year') && !empty($request->year)) {
-    $flights->whereYear('flight_datetime', $request->year);
-}
-
-if ($request->has('month') && !empty($request->month)) {
-    $flights->whereMonth('flight_datetime', $request->month);
-}
-
-if ($request->has('period') && !empty($request->period)) {
-    $period = $request->period;
-
-    // Handle Monthly
-    if (str_contains($period, 'monthly')) {
-        $flights->whereYear('flight_datetime', $request->year)
-            ->whereMonth('flight_datetime', $request->month);
-    }
-
-    // Handle Bi-Monthly 1-15
-    if (str_contains($period, 'bi-monthly-1-15')) {
-        $flights->whereBetween('flight_datetime', [
-            "{$request->year}-{$request->month}-01",
-            "{$request->year}-{$request->month}-15"
-        ]);
-    }
-
-    // Handle Bi-Monthly 16-End of Month
-    if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
-        $endOfMonth = $matches[1];
-        $flights->whereBetween('flight_datetime', [
-            "{$request->year}-{$request->month}-16",
-            "{$request->year}-{$request->month}-{$endOfMonth}"
-        ]);
-    }
-}
         // Now map over the results
         $flightsData = $flights->get()->map(function ($flight) {
             $convertToMinutes = function ($delay_time) {
@@ -428,18 +372,13 @@ if ($request->has('period') && !empty($request->period)) {
                                          : '',
                 'late_arrival_minutes'   => $lateArrivalHours ?? '', // Late arrival formatted as "hours.minutes"
                 'arrival_airport_code'   => $flight->arrivalAirport->iata_code ?? '',
-
                 'std'                    => $flight->std 
-                                         ? (\Carbon\Carbon::parse($flight->std)->isSameDay(\Carbon\Carbon::parse($flight->flight_datetime)) 
-                                         ? \Carbon\Carbon::parse($flight->std)->format('H:i') 
-                                         : \Carbon\Carbon::parse($flight->std)->format('d H:i')) 
+                                         ? \Carbon\Carbon::parse($flight->std)->format('d H:i') 
                                          : '',
 
                 'atd'                    => $flight->atd 
-                                         ? (\Carbon\Carbon::parse($flight->atd)->isSameDay(\Carbon\Carbon::parse($flight->flight_datetime)) 
-                                         ? \Carbon\Carbon::parse($flight->atd)->format('H:i') 
-                                         : \Carbon\Carbon::parse($flight->atd)->format('d H:i')) 
-                                         : '',
+                                         ? \Carbon\Carbon::parse($flight->atd)->format('d H:i') 
+                                         : '',                   
 
                 'delay_code'             => $flight->flightDelays->pluck('delay_code')->implode('/'),
                 'delay_type'             => $flight->flightDelays->pluck('delay_type')->unique()->implode('/'),
@@ -531,13 +470,13 @@ $flights = Flight::query()
         ]);
 
         $flights->whereIn('departure_airport_id', $handlingAirportIds);
-// // Apply filters conditionally
-// if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
-// return response()->json([
-// 'error' => true,
-// 'message' => 'Airline selection is mandatory. Please select an airline.'
-// ], 400); // HTTP 400 Bad Request
-// }
+// Apply filters conditionally
+if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
+return response()->json([
+'error' => true,
+'message' => 'Airline selection is mandatory. Please select an airline.'
+], 400); // HTTP 400 Bad Request
+}
 // Apply filters conditionally
 if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
     return redirect()->back()->with('alert', 'Airline selection is mandatory. Please select an airline.');
@@ -1071,10 +1010,7 @@ if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
 // $flights->where('airline_id', $request->airlines_ids);
 // }
 if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
-    // Ensure the data is treated as an array
     $airlinesIds = is_array($request->airlines_ids) ? $request->airlines_ids : [$request->airlines_ids];
-    
-    // Apply the filter using whereIn
     $flights->whereIn('airline_id', $airlinesIds);
 }
 
