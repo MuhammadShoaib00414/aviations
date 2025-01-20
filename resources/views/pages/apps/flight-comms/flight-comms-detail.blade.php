@@ -2149,7 +2149,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     <input id="file" name="file" type="file" class="input rounded mt-4" />
                     <div class="input-group mt-4">
                         <textarea class="input rounded " id="message_attach"> </textarea>
-                        <label class="user-label">message</label>
+                        <label class="user-label">Message</label>
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
@@ -3238,24 +3238,20 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         }).get();
 
         var serviceTimes = [];
-        var totalElements = $('input[name="start_time_sla[]"]').length;
-        for (var i = 0; i < totalElements; i++) {
-            var startTimeSla   = $('input[name="start_time_sla[]"]').eq(i).val();
-            var startTimeAct   = $('input[name="start_time_act[]"]').eq(i).val();
-            var startTimePln   = $('input[name="start_time_pln[]"]').eq(i).val();
-            var releaseTimeSla = $('input[name="release_time_sla[]"]').eq(i).val();
-            var releaseTimePln = $('input[name="release_time_pln[]"]').eq(i).val();
-            var releaseTimeAct = $('input[name="release_time_act[]"]').eq(i).val();
+        $('input[name="start_time_sla[]"]').each(function (index) {
+            var employeeId = $(this).data('emp-id');
 
+            // Push the data for this specific employee and their times
             serviceTimes.push({
-                startTimeSla   : startTimeSla,
-                startTimeAct   : startTimeAct,
-                startTimePln   : startTimePln,
-                releaseTimeSla : releaseTimeSla,
-                releaseTimePln : releaseTimePln,
-                releaseTimeAct : releaseTimeAct,
+                employee_id: employeeId,
+                startTimeSla: $(this).val(),
+                startTimePln: $('input[name="start_time_pln[]"]').eq(index).val(),
+                startTimeAct: $('input[name="start_time_act[]"]').eq(index).val(),
+                releaseTimeSla: $('input[name="release_time_sla[]"]').eq(index).val(),
+                releaseTimePln: $('input[name="release_time_pln[]"]').eq(index).val(),
+                releaseTimeAct: $('input[name="release_time_act[]"]').eq(index).val(),
             });
-        }
+        });
 
         if(services !=''){
             $.ajax({
@@ -3276,16 +3272,21 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 success: function(response) {
                     $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                     $("#addNewStaffModalMain").modal('hide');
+
+
                     if (loadChatsInterval) {
                         clearInterval(loadChatsInterval);
                     }
                     firstLoad = 0;
                     get_chat(flight_id);
+                    playSendMessageBeep();
                     toggleTabButton();
                     seenMessage(flight_id);
                     loadChatsInterval = setInterval(function() {
                         get_chat(flight_id);
                     }, 5000);
+
+
                 },
                 error: function() {
                     alert('Error occurred.');
@@ -3320,8 +3321,10 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 }
                 firstLoad = 0;
                 get_chat(flight_id);
+                playSendMessageBeep();
                 toggleTabButton();
                 seenMessage(flight_id);
+                // get_attach(flight_id);
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
                 }, 5000);
@@ -3527,12 +3530,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 error: function (xhr, status, error) {
                     alert("Failed to fetch staff data. Please try again.");
                 }
-            });
 
+            });
 
         });
 
-        // Remove Employee From Tab
+        // Append Employee
+
 
 
 

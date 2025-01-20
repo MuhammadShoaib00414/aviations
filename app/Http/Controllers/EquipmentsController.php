@@ -375,7 +375,7 @@ class EquipmentsController extends Controller
                 [
                     'accountability' => $validated['accountability'],
                     'acc_attachment' => $validated['acc_attachment'],
-                    'acc_department' => $validated['acc_department'] ?? null,
+                    'acc_department' => $validated['acc_department'],
                     'acc_position' => $validated['acc_position'],
                     'acc_staff' => $validated['acc_staff'],
                     'assign_staff' => $validated['assign_staff'],
@@ -424,36 +424,18 @@ class EquipmentsController extends Controller
             ->map(function ($equipment) {
                 $EquipmentsAssign = $equipment->EquipmentsAssign; // Assuming this is a relationship returning one or many assignments
 
-                // // show department name
-                // $dep = Department::where('id', $EquipmentsAssign->acc_department)->select('name')->first();
-                // $acc_department = $dep ? $dep->name : 'N/A';
+                // show department name
+                $dep = Department::where('id', $EquipmentsAssign->acc_department)->select('name')->first();
+                $acc_department = $dep ? $dep->name : 'N/A';
 
-                // // show position name
-                // $pos = Position::where('id', $EquipmentsAssign->acc_position)->select('name')->first();
-                // $acc_position = $pos ? $pos->name : 'N/A';
+                // show position name
+                $pos = Position::where('id', $EquipmentsAssign->acc_position)->select('name')->first();
+                $acc_position = $pos ? $pos->name : 'N/A';
 
-                // //show employee name
-                // $emp = Employee::where('id', $EquipmentsAssign->employee_id)->select('name')->first();
-                // $acc_staff = $emp ? $emp->name : 'N/A';
-// Check if $EquipmentsAssign exists
-if ($EquipmentsAssign) {
-    // Show department name
-    $dep = Department::where('id', $EquipmentsAssign->acc_department)->select('name')->first();
-    $acc_department = $dep ? $dep->name : 'N/A';
+                //show employee name
+                $emp = Employee::where('id', $EquipmentsAssign->employee_id)->select('name')->first();
+                $acc_staff = $emp ? $emp->name : 'N/A';
 
-    // Show position name
-    $pos = Position::where('id', $EquipmentsAssign->acc_position)->select('name')->first();
-    $acc_position = $pos ? $pos->name : 'N/A';
-
-    // Show employee name
-    $emp = Employee::where('id', $EquipmentsAssign->employee_id)->select('name')->first();
-    $acc_staff = $emp ? $emp->name : 'N/A';
-} else {
-    // Handle case where $EquipmentsAssign is null
-    $acc_department = 'N/A';
-    $acc_position = 'N/A';
-    $acc_staff = 'N/A';
-}
                 return [
                     'id' => $equipment->id,
                     'equipment_id' => $equipment->equipment_id,
@@ -470,7 +452,7 @@ if ($EquipmentsAssign) {
                     'order_by' => $equipment->orderBy->name ?? 'N/A',
                     'receive_by' => $equipment->receiveBy->name ?? 'N/A',
                     'acc_attachment' => $EquipmentsAssign->acc_attachment ?? 'N/A',
-                    'acc_department' =>$acc_department ?? null,
+                    'acc_department' =>$acc_department,
                     'acc_position' => $acc_position,
                     'acc_staff' =>$acc_staff,
                     'asset_location' => $EquipmentsAssign->asset_location ?? 'N/A',
