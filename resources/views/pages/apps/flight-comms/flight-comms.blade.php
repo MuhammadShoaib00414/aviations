@@ -269,7 +269,7 @@
                 max-height: 73vh !important;
             }
             .scroll-y.chat_body.h-480px {
-                height:480px!important;
+                height:64vh !important;
             }
 
             /**************ADD FORM ***************/
@@ -1097,6 +1097,10 @@
             .timeline-items td {
                 padding: 0px !important;
             }
+
+            .img-thumbnail {
+                cursor: pointer; /* Changes the cursor to a hand icon on hover */
+            }
         </style>
     @endpush
     <audio id="sendMessageBeepSound" src="{{asset('assets//media/send_message.mp3')}}"></audio>
@@ -1594,7 +1598,6 @@
 
                 $(document).on('click','.flightwatchTab',function(){
                     var clickTab = $(this).attr('href');
-                    console.log(clickTab);
                     switch (clickTab) {
                         case '#chkin':
                             $('#chatSaveChangesTop').attr('onclick', 'check_in_save()');
@@ -1804,6 +1807,8 @@
                     },
                 });
             }
+
+            
         </script>
     @endpush
 </x-fullscreen-layout>

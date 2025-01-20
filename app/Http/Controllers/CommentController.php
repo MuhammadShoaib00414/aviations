@@ -16,9 +16,9 @@ class CommentController extends Controller
 
     public function create(Request $request, $id = null){
         $validated = $request->validate([
-            'comment' => 'required|string|max:255', 
-            'resource' => 'nullable|string',        
-            'date' => 'required|date',            
+            'comment' => 'required|string|max:255',
+            'resource' => 'nullable|string',
+            'date' => 'required|date',
             'document' => 'nullable|file|mimes:jpg,png,pdf|max:3048',
     ]);
 
@@ -231,14 +231,6 @@ public function update(Request $request, $id)
         $file->move(public_path('attachments'), $filename);
         $comment->document = 'attachments/' . $filename;
     }
-
-    // if ($request->hasFile('document')) {
-    //     $file = $request->file('document');
-    //     $filename = time() . '_' . $file->getClientOriginalName();
-    //     $file->move(public_path('comments'), $filename);
-    //     // Save the file path in the database
-    //     $comment->document = 'comments/' . $filename;
-    // }
     $comment->save();
 
     return response()->json(['message' => 'Comment updated successfully!']);

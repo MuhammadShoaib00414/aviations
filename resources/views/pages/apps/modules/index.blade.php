@@ -846,7 +846,7 @@
                 <!-- Hidden input to store the moduleId -->
                 <input type="hidden" id="moduleIdforupdate" name="moduleId" value="">
                 <div class="modal-footer pt-0">
-                    <button type="button" class="submitButton submitButton-red d-flex justify-content-between align-items-center" data-bs-target="#editPermissions" data-bs-toggle="modal"><i class="fa-arrow-left fa-solid"></i> Back</button>
+                    <button type="button" class="submitButton submitButton-info d-flex justify-content-between align-items-center" data-bs-target="#editPermissions" data-bs-toggle="modal"><i class="fa-arrow-left fa-solid"></i> Back</button>
                     <button id="UpdatePermission" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>

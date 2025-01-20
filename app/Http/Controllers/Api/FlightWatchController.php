@@ -148,7 +148,7 @@ class FlightWatchController extends Controller
     {
         $flag = true;
         while ($flag) {
-            sleep(1); 
+            sleep(1);
             $sf = SequenceFlag::select('sequence_flag')->first();
             if (!empty($sf) && $sf->sequence_flag == 1) {
                 $flag = false;
@@ -287,7 +287,7 @@ class FlightWatchController extends Controller
             if ($status === 'Cancelled' && $cancellationReason === 'By Crawler') {
                 $className .= ' cross-background';
             }
-            
+
             $sort_order             = $HAFirstLetter . $schedule->row;
 
             $delayTime              =   "";
@@ -325,7 +325,7 @@ class FlightWatchController extends Controller
                 } elseif(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
                     $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span>';
                 }
-                
+
 
                 //Delay Code Begin
                 $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
@@ -1180,7 +1180,7 @@ class FlightWatchController extends Controller
                     'notes'             => '',
                     'logo'              => $airline_picture,
                     'ac_registration'   => $aircraft_regisration . ' ' . $aircraft_type_icao,
-                    'fltflt_no'         => $flight_info,
+                    'fltflt_no'         => '<a href="/flight-tracker-history/' . $schedule->id . '" target="_blank">' . $flight_info . '</a>',
                     'adep'              => $departureAirport,
                     'ades'              => $arrivalAirport,
                     'departure_date'    => formatTimestamps($departureTime),
@@ -1800,7 +1800,7 @@ class FlightWatchController extends Controller
                     'notes'             => '',
                     'logo'              => $airline_picture,
                     'ac_registration'   => $aircraft_regisration . ' ' . $aircraft_type_icao,
-                    'fltflt_no'         => $flight_info,
+                    'fltflt_no'         => '<a href="/flight-tracker-history/' . $schedule->id . '" target="_blank">' . $flight_info . '</a>',
                     'adep'              => $departureAirport,
                     'ades'              => $arrivalAirport,
                     'departure_date'    => formatTimestamps($departureTime),
@@ -2401,7 +2401,7 @@ class FlightWatchController extends Controller
                     'notes'             => '',
                     'logo'              => $airline_picture,
                     'ac_registration'   => $aircraft_regisration . ' ' . $aircraft_type_icao,
-                    'fltflt_no'         => $flight_info,
+                    'fltflt_no'         => '<a href="/flight-tracker-history/' . $schedule->id . '" target="_blank">' . $flight_info . '</a>',
                     'adep'              => $departureAirport,
                     'ades'              => $arrivalAirport,
                     'departure_date'    => formatTimestamps($departureTime),

@@ -12,20 +12,36 @@
         }
 
         .sub-module-bg {
-            background-color: #d1ecf1; /* Light blue for sub-modules */
+            background-color: #d1ecf1;
         }
 
         .permission-bg {
-            background-color: #cfe2f3; /* Slightly different light blue for permissions */
+            background-color: #cfe2f3;
         }
 
         .select-all-container {
-            text-align: right; /* Align the Select All checkbox to the right */
+            text-align: right;
+        }
+
+        .toggleTable table tr,
+        .toggleTable table tr td {
+            background-color: white !important
+        }
+
+        .table-striped>tbody>tr:nth-of-type(odd)>*,
+        .table-striped>tbody>tr:nth-of-type(even)>* {
+            --bs-table-bg-type: white !important;
+        }
+
+        .tableStandard tr:nth-child(even),
+        .tableStandard tr:nth-child(odd),
+        {
+        background: #ffffff !important;
         }
     </style>
 
     @section('title')
-    Roles & Permissions
+        Roles & Permissions
     @endsection
 
     <div class=" d-flex align-items-start">
@@ -37,17 +53,24 @@
             </ul>
         </div>
     </div>
-    
-    <h2 class="mt-3">
-        Roles
-    </h2>
-    
     <form method="POST" action="{{ route('admin.roles.update', $role->id) }}">
         @csrf
         @method('PUT')
         <div class="row">
-            <div class="col-1">Name:</div>
-            <div class="col-3"><input  type="text" name="name" class="input rounded" value="{{ $role->name ?? old('name') }}"></div>
+            <div class="col-1 mt-4">Role Name:</div>
+            <div class="col-3 mt-4"><input type="text" name="name" class="input rounded"
+                    value="{{ $role->name ?? old('name') }}"></div>
+
+            <div class="col-8 d-flex justify-content-end mt-2">
+                <button type="reset"
+                    class="submitButton h-30px submitButton-orange d-flex justify-content-between mt-0 align-items-center w-95px me-5">
+                    Reset <i class="fa-refresh  fa-solid"></i>
+                </button>
+                <button type="submit"
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between mt-0 ms-0 align-items-center w-95px me-0">Save
+                    <i class="fa-save fa-solid"></i>
+                </button>
+            </div>
             <x-input-error-field class="" :messages="$errors->get('name')" />
         </div>
 
@@ -56,157 +79,223 @@
         <h2 class="mt-3">
             Permissions
         </h2>
-
         <div class="data-table table-responsive">
             <table class="table tableStandard table-striped table-sm mb-0">
-                <thead>
+                <thead style="background: #2e4362 !important">
                     <tr>
-                        <th>Module</th>
-                        <th>Sub Modules</th>
-                        <th>Links</th>
-                        <th>Sub Links</th>
-                        <th colspan="4">Permission</th>
+                        <th style="background: #2e4362 !important;color:white !important">Module</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach($permissionsByModule as $module)
+                    @foreach ($permissionsByModule as $module)
                         {{-- Module Row --}}
-                        <tr>
-                            <td rowspan="{{ $module['row_span'] }}">
-                                <input type="checkbox" value="{{$module['permission_id']}}" name="permissions[]" class="module-checkbox" data-id="{{ $module['permission_id'] }}" id="module-{{ $module['permission_id'] }}" @if(in_array($module['permission_id'], $role_has_permissions)) checked @endif>
+                        <tr data-bs-toggle="collapse" data-bs-target="#collapse{{ $module['permission_id'] }}"
+                            aria-expanded="false" aria-controls="collapse{{ $module['permission_id'] }}">
+                            <td>
+                                <input type="checkbox" value="{{ $module['permission_id'] }}" name="permissions[]"
+                                    class="module-checkbox" data-id="{{ $module['permission_id'] }}"
+                                    id="module-{{ $module['permission_id'] }}"
+                                    @if (in_array($module['permission_id'], $role_has_permissions)) checked @endif>
                                 <label for="module-{{ $module['permission_id'] }}">{{ $module['name'] }}</label>
                             </td>
-                            
-                            {{-- Loop through Sub-modules --}}
-                            @foreach ($module['children'] as $subModuleIndex => $subModule)
-                                @if ($subModuleIndex > 0) <tr> @endif 
-                                
-                                {{-- Sub Module Name --}}
-                                <td rowspan="{{ $subModule['row_span'] }}">
-                                    <input type="checkbox" value="{{$subModule['permission_id']}}" name="permissions[]" class="module-{{ $module['permission_id'] }} submodule-checkbox" data-id="{{ $module['permission_id'] }}" id="submodule-{{ $subModule['permission_id'] }}" @if(in_array($subModule['permission_id'], $role_has_permissions)) checked @endif>
-                                    <label for="submodule-{{ $subModule['permission_id'] }}">{{ $subModule['name'] }}</label>
-                                </td>
-                                
-                                {{--Links and Permissions --}}
-                                @foreach ($subModule['children'] as $subLinkIndex => $subLink)
-                                    @if ($subLinkIndex > 0) <tr> @endif
-                                    
-                                    {{-- Link Name --}}
-                                    <td rowspan="{{ $subLink['row_span'] }}">
-                                    @if ($subLink['name'] != '')
-                                        <input type="checkbox" value="{{$subLink['permission_id']}}" name="permissions[]" class="module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }}" id="link-{{ $subLink['permission_id'] }}" @if(in_array($subLink['permission_id'], $role_has_permissions)) checked @endif>
-                                        <label for="link-{{ $subLink['permission_id'] }}">{{ $subLink['name'] }}</label>
-                                        @endif
-                                    </td>
-
-                                    @foreach ($subLink['children'] as $subLinkIndex1 => $subLink1)
-                                        @if ($subLinkIndex1 > 0) <tr> @endif
-                                        
-                                        {{-- Sub-Link Name --}}
-                                        <td>
-                                            @if ($subLink1['name'] != '')
-                                                <input type="checkbox" value="{{$subLink1['permission_id']}}" name="permissions[]" class="module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }} link-{{ $subLink['permission_id'] }}" id="sublink-{{ $subLink1['permission_id'] }}" @if(in_array($subLink1['permission_id'], $role_has_permissions)) checked @endif>
-                                                <label for="sublink-{{ $subLink1['permission_id'] }}">{{ $subLink1['name'] }}</label>
-                                            @endif
-                                        </td>
-
-                                        {{-- Permissions --}}
-                                            <td>
-                                                @if(isset($subLink1['children']))
-                                                    @foreach($subLink1['children'] as $permission)
-                                                        @if($permission['name'] == "Create")
-                                                            <input class="form-check-input1 module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }} link-{{ $subLink['permission_id'] }} sublink-{{ $subLink1['permission_id'] }}" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="c-permission-{{$permission['permission_id']}}" @if(in_array($permission['permission_id'], $role_has_permissions)) checked @endif>
-                                                            <label class="form-check-label" for="c-permission-{{$permission['permission_id']}}">Create</label>
-                                                        @endif
-                                                    @endforeach
-                                                @endif
-                                            </td>
-                                            
-                                            <td>
-                                                @if(isset($subLink1['children']))
-                                                    @foreach($subLink1['children'] as $permission)
-                                                        @if($permission['name'] == "View")
-                                                            <input class="form-check-input1 module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }} link-{{ $subLink['permission_id'] }} sublink-{{ $subLink1['permission_id'] }}" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="v-permission-{{$permission['permission_id']}}" @if(in_array($permission['permission_id'], $role_has_permissions)) checked @endif>
-                                                            <label class="form-check-label" for="v-permission-{{$permission['permission_id']}}">View</label>
-                                                        @endif
-                                                    @endforeach
-                                                @endif
-                                            </td>
-                                            
-                                            <td>
-                                                @if(isset($subLink1['children']))
-                                                    @foreach($subLink1['children'] as $permission)
-                                                        @if($permission['name'] == "Edit")
-                                                            <input class="form-check-input1 module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }} link-{{ $subLink['permission_id'] }} sublink-{{ $subLink1['permission_id'] }}" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="e-permission-{{$permission['permission_id']}}" @if(in_array($permission['permission_id'], $role_has_permissions)) checked @endif>
-                                                            <label class="form-check-label" for="e-permission-{{$permission['permission_id']}}">Edit</label>
-                                                        @endif
-                                                    @endforeach
-                                                @endif
-                                            </td>
-
-                                            <td>
-                                                @if(isset($subLink1['children']))
-                                                    @foreach($subLink1['children'] as $permission)
-                                                        @if($permission['name'] == "Delete")
-                                                            <input class="form-check-input1 module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }} link-{{ $subLink['permission_id'] }} sublink-{{ $subLink1['permission_id'] }}" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="d-permission-{{$permission['permission_id']}}" @if(in_array($permission['permission_id'], $role_has_permissions)) checked @endif>
-                                                            <label class="form-check-label" for="d-permission-{{$permission['permission_id']}}">Delete</label>
-                                                        @endif
-                                                    @endforeach
-                                                @endif
-                                            </td>
-                                        {{-- Permissions --}}
-
-
-                                        @if ($subLinkIndex1 > 0) </tr> @endif
-                                    @endforeach
-                                    
-
-                                    @if ($subLinkIndex > 0) </tr> @endif
-                                @endforeach
-
-                                @if ($subModuleIndex > 0) </tr> @endif
-                            @endforeach
                         </tr>
-                    @endforeach 
+                        <tr class="collapse" id="collapse{{ $module['permission_id'] }}">
+                            <td style="padding:3px !important">
+                                <div class="data-table table-responsive">
+                                    <table class="table tableStandard table-striped table-sm mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Sub Modules</th>
+                                                <th>Links</th>
+                                                <th>Sub Links</th>
+                                                <th colspan="4">Permission</th>
+                                            </tr>
+                                        </thead>
+                                        {{-- Loop through Sub-modules --}}
+                                        <tbody>
+                                            @foreach ($module['children'] as $subModuleIndex => $subModule)
+                                                @if ($subModuleIndex > 0)
+                                                    <tr>
+                                                @endif
 
+                                                {{-- Sub Module Name --}}
+                                                <td rowspan="{{ $subModule['row_span'] }}"
+                                                    style="border-right: 1px solid lightgray !important;width:20%">
+                                                    <input type="checkbox" value="{{ $subModule['permission_id'] }}"
+                                                        name="permissions[]"
+                                                        class="module-{{ $module['permission_id'] }} submodule-checkbox"
+                                                        data-id="{{ $module['permission_id'] }}"
+                                                        id="submodule-{{ $subModule['permission_id'] }}"
+                                                        @if (in_array($subModule['permission_id'], $role_has_permissions)) checked @endif>
+                                                    <label
+                                                        for="submodule-{{ $subModule['permission_id'] }}">{{ $subModule['name'] }}</label>
+                                                </td>
+
+                                                {{-- Links and Permissions --}}
+                                                @foreach ($subModule['children'] as $subLinkIndex => $subLink)
+                                                    @if ($subLinkIndex > 0)
+                                                        <tr>
+                                                    @endif
+
+                                                    {{-- Link Name --}}
+                                                    <td rowspan="{{ $subLink['row_span'] }}"
+                                                        style="border: 1px solid lightgray !important;width:20%">
+                                                        @if ($subLink['name'] != '')
+                                                            <input type="checkbox"
+                                                                value="{{ $subLink['permission_id'] }}"
+                                                                name="permissions[]"
+                                                                class="module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }}"
+                                                                id="link-{{ $subLink['permission_id'] }}"
+                                                                @if (in_array($subLink['permission_id'], $role_has_permissions)) checked @endif>
+                                                            <label
+                                                                for="link-{{ $subLink['permission_id'] }}">{{ $subLink['name'] }}</label>
+                                                        @endif
+                                                    </td>
+
+                                                    @foreach ($subLink['children'] as $subLinkIndex1 => $subLink1)
+                                                        @if ($subLinkIndex1 > 0)
+                                                            <tr>
+                                                        @endif
+                                                        {{-- Sub-Link Name --}}
+                                                        <td style="border: 1px solid lightgray !important;width:20%">
+                                                            @if ($subLink1['name'] != '')
+                                                                <input type="checkbox"
+                                                                    value="{{ $subLink1['permission_id'] }}"
+                                                                    name="permissions[]"
+                                                                    class="module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }} link-{{ $subLink['permission_id'] }}"
+                                                                    id="sublink-{{ $subLink1['permission_id'] }}"
+                                                                    @if (in_array($subLink1['permission_id'], $role_has_permissions)) checked @endif>
+                                                                <label
+                                                                    for="sublink-{{ $subLink1['permission_id'] }}">{{ $subLink1['name'] }}</label>
+                                                            @endif
+                                                        </td>
+                                                        {{-- Permissions --}}
+                                                        <td style="border: 1px solid lightgray !important;width:10%">
+                                                            @if (isset($subLink1['children']))
+                                                                @foreach ($subLink1['children'] as $permission)
+                                                                    @if ($permission['name'] == 'Create')
+                                                                        <input
+                                                                            class="form-check-input1 module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }} link-{{ $subLink['permission_id'] }} sublink-{{ $subLink1['permission_id'] }}"
+                                                                            name="permissions[]" type="checkbox"
+                                                                            value="{{ $permission['permission_id'] }}"
+                                                                            id="c-permission-{{ $permission['permission_id'] }}"
+                                                                            @if (in_array($permission['permission_id'], $role_has_permissions)) checked @endif>
+                                                                        <label class="form-check-label"
+                                                                            for="c-permission-{{ $permission['permission_id'] }}">Create</label>
+                                                                    @endif
+                                                                @endforeach
+                                                            @endif
+                                                        </td>
+
+                                                        <td style="border: 1px solid lightgray !important;width:10%">
+                                                            @if (isset($subLink1['children']))
+                                                                @foreach ($subLink1['children'] as $permission)
+                                                                    @if ($permission['name'] == 'View')
+                                                                        <input
+                                                                            class="form-check-input1 module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }} link-{{ $subLink['permission_id'] }} sublink-{{ $subLink1['permission_id'] }}"
+                                                                            name="permissions[]" type="checkbox"
+                                                                            value="{{ $permission['permission_id'] }}"
+                                                                            id="v-permission-{{ $permission['permission_id'] }}"
+                                                                            @if (in_array($permission['permission_id'], $role_has_permissions)) checked @endif>
+                                                                        <label class="form-check-label"
+                                                                            for="v-permission-{{ $permission['permission_id'] }}">View</label>
+                                                                    @endif
+                                                                @endforeach
+                                                            @endif
+                                                        </td>
+
+                                                        <td style="border: 1px solid lightgray !important;width:10%">
+                                                            @if (isset($subLink1['children']))
+                                                                @foreach ($subLink1['children'] as $permission)
+                                                                    @if ($permission['name'] == 'Edit')
+                                                                        <input
+                                                                            class="form-check-input1 module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }} link-{{ $subLink['permission_id'] }} sublink-{{ $subLink1['permission_id'] }}"
+                                                                            name="permissions[]" type="checkbox"
+                                                                            value="{{ $permission['permission_id'] }}"
+                                                                            id="e-permission-{{ $permission['permission_id'] }}"
+                                                                            @if (in_array($permission['permission_id'], $role_has_permissions)) checked @endif>
+                                                                        <label class="form-check-label"
+                                                                            for="e-permission-{{ $permission['permission_id'] }}">Edit</label>
+                                                                    @endif
+                                                                @endforeach
+                                                            @endif
+                                                        </td>
+
+                                                        <td style="border: 1px solid lightgray !important;width:10%">
+                                                            @if (isset($subLink1['children']))
+                                                                @foreach ($subLink1['children'] as $permission)
+                                                                    @if ($permission['name'] == 'Delete')
+                                                                        <input
+                                                                            class="form-check-input1 module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }} link-{{ $subLink['permission_id'] }} sublink-{{ $subLink1['permission_id'] }}"
+                                                                            name="permissions[]" type="checkbox"
+                                                                            value="{{ $permission['permission_id'] }}"
+                                                                            id="d-permission-{{ $permission['permission_id'] }}"
+                                                                            @if (in_array($permission['permission_id'], $role_has_permissions)) checked @endif>
+                                                                        <label class="form-check-label"
+                                                                            for="d-permission-{{ $permission['permission_id'] }}">Delete</label>
+                                                                    @endif
+                                                                @endforeach
+                                                            @endif
+                                                        </td>
+                                                        {{-- Permissions --}}
+                                                        @if ($subLinkIndex1 > 0)
+                        </tr>
+                    @endif
+                    @endforeach
+                    @if ($subLinkIndex > 0)
+                        </tr>
+                    @endif
+                    @endforeach
+
+                    @if ($subModuleIndex > 0)
+                        </tr>
+                    @endif
+                    @endforeach
                 </tbody>
             </table>
         </div>
+        </td>
+        </tr>
+        @endforeach
+
+        </tbody>
+        </table>
+        </div>
+
         <div class="row">
-            <div class="col-12 mt-5">
-                <button type="submit" class="submitButton mx-0 submitButton-orange me-6">
-                    <i class="fa fa-check-circle opacity-50 me-1"></i> Update
+            <div class="col-12 mt-5 d-flex justify-content-end">
+                <button type="reset"
+                    class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5">
+                    Reset <i class="fa-refresh  fa-solid"></i>
                 </button>
-                <button type="reset" class="submitButton mx-0 submitButton-orange me-6"><i class="fa fa-undo opacity-50 me-1"></i>Reset</button>
+                <button type="submit"
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center w-95px me-0">Save
+                    <i class="fa-save fa-solid"></i>
+                </button>
             </div>
         </div>
     </form>
 
-@push('scripts')
-    <script>
-        $(document).ready(function () {
-            $('.select-all').change(function () {
-                const target = $(this).data('target');
-                $(target).prop('checked', this.checked);
+    @push('scripts')
+        <script>
+            $(document).ready(function() {
+                $('.select-all').change(function() {
+                    const target = $(this).data('target');
+                    $(target).prop('checked', this.checked);
+                });
             });
-        });
-        $(document).ready(function () {
-            // When checkbox is checked/unchecked
-            $($("input[type='checkbox']")).change(function () {
-                var moduleId = $(this).attr('id');
-                var isChecked = $(this).is(':checked');
-                if(isChecked){
-                    $("."+moduleId).prop('checked',true);
-                } else {
-                    $("."+moduleId).prop('checked',false);
-                }
+            $(document).ready(function() {
+                // When checkbox is checked/unchecked
+                $($("input[type='checkbox']")).change(function() {
+                    var moduleId = $(this).attr('id');
+                    var isChecked = $(this).is(':checked');
+                    if (isChecked) {
+                        $("." + moduleId).prop('checked', true);
+                    } else {
+                        $("." + moduleId).prop('checked', false);
+                    }
+                });
             });
-        });
-
-        
-    </script>
-
-    
-@endpush
+        </script>
+    @endpush
 </x-default-layout>
-

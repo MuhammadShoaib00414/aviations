@@ -89,13 +89,13 @@
                     <table class="table tableStandard" id="pc-dt-simple6">
                         <thead>
                             <tr>
-                                <th class="px-4 py-1">{{ __('Year') }}</th>
-                                <th class="px-4 py-1">{{ __('Entitlement (Days)') }}</th>
-                                <th class="px-4 py-1">{{ __('Leave Type') }}</th>
-                                <th class="px-4 py-1">{{ __('Pending (Days)') }}</th>
-                                <th class="px-4 py-1">{{ __('Used (Days)') }}</th>
-                                <th class="px-4 py-1">{{ __('Balance (Days)') }}</th>
-                                <th class="px-4 py-1">{{ __('Leave Reason)') }}</th>
+                                <th class="px-4 py-1 align-middle">{{ __('Year') }}</th>
+                                <th class="px-4 py-1 align-middle">{{ __('Entitlement (Days)') }}</th>
+                                <th class="px-4 py-1 align-middle">{{ __('Leave Type') }}</th>
+                                <th class="px-4 py-1 align-middle">{{ __('Pending (Days)') }}</th>
+                                <th class="px-4 py-1 align-middle">{{ __('Used (Days)') }}</th>
+                                <th class="px-4 py-1 align-middle">{{ __('Balance (Days)') }}</th>
+                                <th class="px-4 py-1 align-middle">{{ __('Leave Reason)') }}</th>
                             </tr>
                         </thead>
                         <tbody>

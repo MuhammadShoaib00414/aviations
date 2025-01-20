@@ -15,8 +15,57 @@
             .steps [aria-current] {
                 display: flex;
             }
+
+            .oceanBg {
+                background: #016064d6 !important
+            }
+
+            #loader {
+                text-align: center;
+                background: rgb(0 0 0 / 31%);
+                position: fixed;
+                z-index: 100000;
+                height: 100vh;
+                width: 100%;
+                top: 0px;
+                backdrop-filter: blur(3px);
+                left: 0;
+                display: none;
+            }
+            .w-190{
+                width: 190px;
+            }
+            .stLoader {
+                width: 85px;
+                padding: 17px;
+                aspect-ratio: 1;
+                border-radius: 50%;
+                background: #3378b9;
+                --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
+                -webkit-mask: var(--_m);
+                mask: var(--_m);
+                -webkit-mask-composite: source-out;
+                mask-composite: subtract;
+                animation: l3 1s infinite linear;
+                margin: auto;
+                position: relative;
+                top: 50%;
+            }
+
+            @keyframes l3 {
+                to {
+                    transform: rotate(1turn)
+                }
+            }
+            .oceanText{
+                color: #016064d6 !important
+            }
         </style>
     @endpush
+
+    <div id="loader">
+        <div class="stLoader"></div>
+    </div>
 
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -53,9 +102,6 @@
                                 : null;
                         @endphp
 
-                        <!-- @if ($imagePath)
-                            <img class="logo-img w-125px" src="{{ $imagePath }}" alt="">
-                        @endif -->
                         <div class="my-3 d-flex justify-content-center align-items-center">
                             <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                                 @if ($imagePath)
@@ -76,70 +122,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <div id="imageEditorModal" class="modal fade" tabindex="-1" role="dialog"
-                        aria-labelledby="imageEditorModalLabel" aria-hidden="true">
-                        <div class="modal-dialog modal-lg">
-                            <div class="modal-content">
-                                <div class="modal-header darkbluebg text-white py-0 px-2">
-                                    <h5 class="modal-title fs-6 text-white fw-light" id="imageEditorModalLabel">
-                                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                                            height="35px">
-                                        Edit Image
-                                    </h5>
-                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
-                                        data-bs-dismiss="modal" aria-label="Close">
-                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                    </button>
-                                </div>
-                                <div class="modal-body"
-                                    style="display: flex; justify-content: space-between; align-items: center;">
-                                    <div id="editor-container" style="flex: 2;">
-                                        <img id="image-to-edit" src="" alt="Image to Edit" style="max-width: 100%;">
-                                    </div>
-                                    <div id="editor-preview" style="flex: 1; text-align: center; margin-left: 20px;">
-                                        <img id="cropped-preview" src="" alt="Cropped Image Preview"
-                                            style="max-width: 100%; border: 1px solid #ccc;">
-                                    </div>
-                                </div>
-                                <div class="modal-footer py-3">
-                                    <div class="button-container">
-                                        <div class="row">
-                                            <div class="col-9">
-                                                <button class="submitButton w-95px" type="button" id="zoom-in">Zoom
-                                                    In</button>
-                                                <button class="submitButton w-95px" type="button" id="move-up">Move
-                                                    Up</button>
-                                                <button class="submitButton w-95px" type="button" id="move-right">Move
-                                                    Right</button>
-                                                <button class="submitButton w-95px" type="button"
-                                                    id="rotate-right">Rotate Right</button>
-                                                <button class="submitButton w-95px text-nowrap" type="button"
-                                                    id="scale-x">Flip Horizontal</button>
-                                                <button class="submitButton w-95px" type="button" id="zoom-out">Zoom
-                                                    Out</button>
-                                                <button class="submitButton w-95px" type="button" id="move-down">Move
-                                                    Down</button>
-                                                <button class="submitButton w-95px" type="button" id="move-left">Move
-                                                    Left</button>
-                                                <button class="submitButton w-95px" type="button"
-                                                    id="rotate-left">Rotate Left</button>
-                                                <button class="submitButton w-95px" type="button" id="scale-y">Flip
-                                                    Vertical</button>
-                                            </div>
-                                            <div class="col-3 d-flex">
-                                                <button class="submitButton submitButton-red ms-0" type="button"
-                                                    id="reset">Reset</button>
-                                                <button class="submitButton submitButton-green w-90px me-0"
-                                                    type="button" id="save-button">Save Image</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
 
                     <div class="col-lg-6 col-sm-12">
                         <div class="row">
@@ -194,148 +176,217 @@
                         @endCan
                     </div>
                 </div>
-                <div class="navigation mt-5 border-bottom-0">
 
+                <div class="navigation mt-5 border-bottom-0">
                     <ul class="nav nav-tabs nav-line-tabs hidden-md-u justify-content-between" role="tablist">
                         <div class="mx-0 d-flex">
                             @can('Airline Detail General')
-                            <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
-                                    data-bs-toggle="tab" href="#tabgeneral" aria-selected="false" role="tab"
-                                    tabindex="-1">General</a>
-                            </li>
+                                <li class="nav-item-inner" role="presentation">
+                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
+                                        data-bs-toggle="tab" href="#tabgeneral" aria-selected="false" role="tab"
+                                        tabindex="-1">General</a>
+                                </li>
                             @endCan
                             @can('Airline Detail Sla')
-                            <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                                    data-bs-toggle="tab" id="sla" href="#tabsla" aria-selected="true" role="tab">SLA</a>
-                            </li>
+                                <li class="nav-item-inner" role="presentation">
+                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="sla" href="#tabsla" aria-selected="true" role="tab">SLA</a>
+                                </li>
                             @endCan
+                            
                             @can('Airline Detail Fhr')
-                            <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                    data-bs-toggle="tab" href="#tabfhr" aria-selected="false" role="tab"
-                                    tabindex="-1">FHR</a>
-                            </li>
+                                <li class="nav-item-inner" role="presentation">
+                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="clickFhr" href="#tabfhr" aria-selected="false" role="tab"
+                                        tabindex="-1">FHR</a>
+                                </li>
                             @endCan
                             @can('License Approval')
-                            <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                    data-bs-toggle="tab" id="licenseApprovalTab" href="#tablicapproval"
-                                    aria-selected="false" role="tab" tabindex="-1">
-                                    Licenses Approvals
-                                </a>
-                            </li>
+                                <li class="nav-item-inner" role="presentation">
+                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="licenseApprovalTab" href="#tablicapproval" aria-selected="false" role="tab" tabindex="-1">
+                                        Licenses Approvals
+                                    </a>
+                                </li>
                             @endCan
+                            
                             @can('Airline Detail Approved Staff')
-                            <!-- <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                    data-bs-toggle="tab" href="#appstaff" aria-selected="false" role="tab"
-                                    tabindex="-1" onclick="window.location.href += '#appstaff'">Approved Staff</a>
-                            </li> -->
-                            <li class="nav-item-inner" role="presentation">
-                                <a id="approvedStaffTab"
-                                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                    data-bs-toggle="tab" href="#appstaff" role="tab" tabindex="-1">Approved Staff</a>
-                            </li>
-
+                                <li class="nav-item-inner" role="presentation">
+                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="approvedStaffTab" href="#appstaff" role="tab" tabindex="-1">Approved Staff</a>
+                                </li>
                             @endCan
+
                             @can('Aircraft')
-                            <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                    data-bs-toggle="tab" id="aircraft" href="#tabaircraft" aria-selected="false"
-                                    role="tab">Aircraft</a>
-                            </li>
+                                <li class="nav-item-inner" role="presentation">
+                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="aircraft" href="#tabaircraft" aria-selected="false" role="tab">Aircraft</a>
+                                </li>
                             @endCan
                             @can('Delay Codes')
-                            <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                    data-bs-toggle="tab" id="delcode" href="#tabdc" aria-selected="false" tabindex="-1"
-                                    role="tab">Delay Codes</a>
-                            </li>
-                            @endCan
-                            @can('Airline Detail Flight Numbers')
-                            <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                    data-bs-toggle="tab" id="flnum" href="#tabflightno" aria-selected="false"
-                                    tabindex="-1" role="tab">Flight Numbers</a>
-                            </li>
-                            @endCan
-                            @can('Airline Detail Flight Schedule')
-                            <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                    data-bs-toggle="tab" href="#tabschedule" aria-selected="false" tabindex="-1"
-                                    role="tab">Schedule</a>
-                            </li>
-                            @endCan
-                            @can('Airline Detail Library')
-                            <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 libraryTab"
-                                    href="{{url('/airline-library/' . $airlineId)}}" aria-selected="false"
-                                    tabindex="-1">Library</a>
-                            </li>
-                            @endCan
-                            @can('Airline Detail Contact')
-                            <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                    data-bs-toggle="tab" href="#tabContact" aria-selected="false" tabindex="-1"
-                                    role="tab">Contact</a>
-                            </li>
+                                <li class="nav-item-inner" role="presentation">
+                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="delcode" href="#tabdc" aria-selected="false" tabindex="-1" role="tab">Delay Codes</a>
+                                </li>
                             @endCan
 
+                            @can('Airline Detail Flight Numbers')
+                                <li class="nav-item-inner" role="presentation">
+                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="flnum" href="#tabflightno" aria-selected="false"
+                                        tabindex="-1" role="tab">Flight Numbers</a>
+                                </li>
+                            @endCan
+
+                            @can('Airline Detail Flight Schedule')
+                                <li class="nav-item-inner" role="presentation">
+                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#tabschedule" aria-selected="false" tabindex="-1" role="tab">Schedule</a>
+                                </li>
+                            @endCan
+
+                            @can('Airline Detail Library')
+                                <li class="nav-item-inner" role="presentation">
+                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 libraryTab"
+                                        href="{{url('/airline-library/' . $airlineId)}}" aria-selected="false"
+                                        tabindex="-1">Library</a>
+                                </li>
+                            @endCan
+                            
+                            @can('Airline Detail Contact')
+                                <li class="nav-item-inner" role="presentation">
+                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                        data-bs-toggle="tab" href="#tabContact" aria-selected="false" tabindex="-1"
+                                        role="tab">Contact</a>
+                                </li>
+                            @endCan
+                            
                         </div>
                     </ul>
 
                 </div>
                 <div class="row px-2 align-items-center mt-md-1">
                     <div class="tab-content pe-0" id="">
-                        <div class="tab-pane fade active show" id="tabgeneral" role="tabpanel"
-                            aria-labelledby="flightsTab-tab">
-                            @include('pages.apps.airlines.partials.airline.airline_general')
-                        </div>
-                        <div class="tab-pane fade airlineDetailsTable" id="tabsla" role="tabpanel"
-                            aria-labelledby="flightsTab-tab">
-                            @include('pages.apps.airlines.partials.airline.airline_sla')
-                        </div>
-                        <div class="tab-pane fade airlineDetailsTable" id="tabfhr" role="tabpanel"
-                            aria-labelledby="flightsTab-tab">
-                            @include('pages.apps.airlines.partials.airline.airline_fhr')
-                        </div>
-                        <div class="tab-pane fade airlineDetailsTable" id="tablicapproval" role="tabpanel"
-                            aria-labelledby="flightsTab-tab">
-                            @include('pages.apps.airlines.partials.airline.airline_approval')
-                        </div>
-                        <!-- <div class="tab-pane fade airlineDetailsTable active show" id="appstaff" role="tabpanel"
-                            aria-labelledby="flightsTab-tab">
-                            @include('pages.apps.airlines.partials.airline.airline_approved_staff')
-                        </div> -->
-                        <div class="tab-pane fade airlineDetailsTable" id="appstaff" role="tabpanel"
-                            aria-labelledby="approvedStaffTab">
-                            @include('pages.apps.airlines.partials.airline.airline_approved_staff')
-                        </div>
-                        <div class="tab-pane fade airlineDetailsTable" id="tabflightno" role="tabpanel"
-                            aria-labelledby="flightsTab-tab">
-                            @include('pages.apps.airlines.partials.airline.airline_flight_numbers')
-                        </div>
-                        <div class="tab-pane fade airlineDetailsTable" id="tabaircraft" role="tabpanel"
-                            aria-labelledby="flightsTab-tab">
-                            @include('pages.apps.airlines.partials.airline.airline_aircraft')
-                        </div>
-                        <div class="tab-pane fade airlineDetailsTable" id="tabdc" role="tabpanel"
-                            aria-labelledby="flightsTab-tab">
-                            @include('pages.apps.airlines.partials.airline.airline_delaycodes')
-                        </div>
-                        <div class="tab-pane fade airlineDetailsTable" id="tabschedule" role="tabpanel"
-                            aria-labelledby="flightsTab-tab">
-                            @include('pages.apps.airlines.partials.airline.airline_schedule')
-                        </div>
-                        <div class="tab-pane fade airlineDetailsTable" id="tablibrary" role="tabpanel"
-                            aria-labelledby="flightsTab-tab">
+                        @can('Airline Detail General')
+                            <div class="tab-pane fade active show" id="tabgeneral" role="tabpanel"
+                                aria-labelledby="flightsTab-tab">
+                                @include('pages.apps.airlines.partials.airline.airline_general')
+                            </div>
+                        @endcan
 
-                        </div>
+                        @can('Airline Detail Sla')
+                            <div class="tab-pane fade airlineDetailsTable" id="tabsla" role="tabpanel"
+                                aria-labelledby="flightsTab-tab">
+                                @include('pages.apps.airlines.partials.airline.airline_sla')
+                            </div>
+                        @endcan
+                        
+                        @can('Airline Detail Fhr')
+                            <div class="tab-pane fade airlineDetailsTable" id="tabfhr" role="tabpanel"
+                                aria-labelledby="flightsTab-tab">
+                                @include('pages.apps.airlines.partials.airline.airline_fhr')
+                            </div>
+                        @endcan
+                        
+                        @can('License Approval')
+                            <div class="tab-pane fade airlineDetailsTable" id="tablicapproval" role="tabpanel"
+                                aria-labelledby="flightsTab-tab">
+                                @include('pages.apps.airlines.partials.airline.airline_approval')
+                            </div>
+                        @endcan
+                        
+                        @can('Airline Detail Approved Staff')
+                            <div class="tab-pane fade airlineDetailsTable" id="appstaff" role="tabpanel"
+                                aria-labelledby="approvedStaffTab">
+                                @include('pages.apps.airlines.partials.airline.airline_approved_staff')
+                            </div>
+                        @endcan
+                        
+                        @can('Aircraft')
+                            <div class="tab-pane fade airlineDetailsTable" id="tabaircraft" role="tabpanel"
+                                aria-labelledby="flightsTab-tab">
+                                @include('pages.apps.airlines.partials.airline.airline_aircraft')
+                            </div>
+                        @endcan
+                        
+                        @can('Delay Codes')
+                            <div class="tab-pane fade airlineDetailsTable" id="tabdc" role="tabpanel"
+                                aria-labelledby="flightsTab-tab">
+                                @include('pages.apps.airlines.partials.airline.airline_delaycodes')
+                            </div>
+                        @endcan
+                        
+                        @can('Airline Detail Flight Numbers')
+                            <div class="tab-pane fade airlineDetailsTable" id="tabflightno" role="tabpanel"
+                                aria-labelledby="flightsTab-tab">
+                                @include('pages.apps.airlines.partials.airline.airline_flight_numbers')
+                            </div>
+                        @endcan
+
+                        @can('Airline Detail Flight Schedule')
+                            <div class="tab-pane fade airlineDetailsTable" id="tabschedule" role="tabpanel"
+                                aria-labelledby="flightsTab-tab">
+                                @include('pages.apps.airlines.partials.airline.airline_schedule')
+                            </div>
+                        @endcan
+
                         <div class="tab-pane fade airlineDetailsTable" id="tabContact" role="tabpanel"
                             aria-labelledby="flightsTab-tab">
                             @include('pages.apps.airlines.partials.airline.airline_contact')
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="imageEditorModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="imageEditorModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="imageEditorModalLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                            height="35px">
+                        Edit Image
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body"
+                    style="display: flex; justify-content: space-between; align-items: center;">
+                    <div id="editor-container" style="flex: 2;">
+                        <img id="image-to-edit" src="" alt="Image to Edit" style="max-width: 100%;">
+                    </div>
+                    <div id="editor-preview" style="flex: 1; text-align: center; margin-left: 20px;">
+                        <img id="cropped-preview" src="" alt="Cropped Image Preview"
+                            style="max-width: 100%; border: 1px solid #ccc;">
+                    </div>
+                </div>
+                <div class="modal-footer py-3">
+                    <div class="button-container">
+                        <div class="row">
+                            <div class="col-9">
+                                <button class="submitButton w-95px" type="button" id="zoom-in">Zoom
+                                    In</button>
+                                <button class="submitButton w-95px" type="button" id="move-up">Move
+                                    Up</button>
+                                <button class="submitButton w-95px" type="button" id="move-right">Move
+                                    Right</button>
+                                <button class="submitButton w-95px" type="button"
+                                    id="rotate-right">Rotate Right</button>
+                                <button class="submitButton w-95px text-nowrap" type="button"
+                                    id="scale-x">Flip Horizontal</button>
+                                <button class="submitButton w-95px" type="button" id="zoom-out">Zoom
+                                    Out</button>
+                                <button class="submitButton w-95px" type="button" id="move-down">Move
+                                    Down</button>
+                                <button class="submitButton w-95px" type="button" id="move-left">Move
+                                    Left</button>
+                                <button class="submitButton w-95px" type="button"
+                                    id="rotate-left">Rotate Left</button>
+                                <button class="submitButton w-95px" type="button" id="scale-y">Flip
+                                    Vertical</button>
+                            </div>
+                            <div class="col-3 d-flex">
+                                <button class="submitButton submitButton-red ms-0" type="button"
+                                    id="reset">Reset</button>
+                                <button class="submitButton submitButton-green w-90px me-0"
+                                    type="button" id="save-button">Save Image</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -351,10 +402,7 @@
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.js"></script>
 
-        {{--
-        <script type="text/javascript"
-            src="https://cdn.datatables.net/fixedheader/3.3.2/js/dataTables.fixedHeader.min.js"></script> --}}
-
+   
         <script>
             // Function to activate the tab if #libraryTab is present in the URL
             function activateTabBasedOnURL() {
@@ -365,6 +413,7 @@
 
             // Call the function on page load
             $(document).ready(function () {
+                
                 $('.multiselect').multiselect({
                     columns: 1,
                     texts: {
@@ -555,7 +604,8 @@
                     }
                 });
             });
-            document.addEventListener('DOMContentLoaded', () => {
+
+            /*document.addEventListener('DOMContentLoaded', () => {
                 const tabElement = document.getElementById('approvedStaffTab');
                 const tabPane = document.getElementById('appstaff');
                 const currentUrl = window.location.href;
@@ -574,7 +624,7 @@
                     }
                     activateTab(tabElement, tabPane); // Activate the tab and pane
                 });
-            });
+            });*/
 
             // Function to activate the tab and its pane
             function activateTab(tabElement, tabPane) {

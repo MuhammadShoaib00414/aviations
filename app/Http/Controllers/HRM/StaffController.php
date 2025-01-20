@@ -146,7 +146,7 @@ class StaffController extends Controller
 
                 // Check permissions for Edit
                 if (auth()->user()->can('Staff List')) {
-                    $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded w-45px h-25px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
+                    $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded-start w-50px h-25px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
                 }
 
                 // Check permissions for Delete
@@ -154,7 +154,7 @@ class StaffController extends Controller
                     $actionButtons .= "
                     <form method='POST' action='{$deleteUrl}' id='delete-form-{$employee->id}' style='display: inline;'>
                         " . csrf_field() . method_field('DELETE') . "
-                        <button type='button' class='align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2'
+                        <button type='button' class='align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2 w-50px h-25px text-center' style='line-height:2.2'
                                 data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
                                 data-form-id='{$employee->id}' data-bs-original-title='Delete'>
                             Delete
@@ -606,6 +606,7 @@ class StaffController extends Controller
             $query->where('handling_airport', 1);
         })->with('airports')->get();
         $allAirports = Airport::where('handling_airport', 1)->get();
+
         $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
         $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
 
@@ -817,6 +818,7 @@ class StaffController extends Controller
         $employees_airport = Employee::whereHas('airports', function ($query) {
             $query->where('handling_airport', 1);
         })->with('airports')->get();
+
         $allAirports = Airport::where('handling_airport', 1)
         ->orwhere('handling_airport', 2)->get();
         $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
@@ -1351,51 +1353,36 @@ class StaffController extends Controller
     // }
     public function storeStaffAllServices(Request $request)
     {
-        // Dump and inspect the incoming data
-        // dd($request->all());
-
-        // foreach ($request->allCheckboxes as $data) {
-        //     $employeeId = Employee::where('user_id',$data['userId'])->first();
-        //     $isChecked = $data['isChecked'];
-        //     $recordData = [
-        //         'staff_id' => $data['userId'],
-        //         'service_id' => $data['serviceId'],
-        //         'airline_id' => $data['airlineId'],
-        //         'airport_id' => $data['airportId'], // Include airport_id
-        //     ];
-        //     if ($isChecked) {
-        //         // Create the record if the checkbox is checked
-        //         StaffAirlineSla::updateOrCreate($recordData);
-        //     } else {
-        //         // Delete the record if the checkbox is unchecked
-        //         StaffAirlineSla::where($recordData)->delete();
-        //     }
-        // }
 
         foreach ($request->allCheckboxes as $data) {
-            $employeeId = Employee::where('user_id', $data['userId'])->first();
             $isChecked = $data['isChecked'];
-            $recordDataStaff = [
-                'employee_id' => $employeeId->id,
-                'airline_id' => $data['airlineId'],
-                'airport_id' => $data['airportId'], // Include airport_id
-            ];
+
 
             $recordData = [
-                'staff_id' => $data['userId'],
-                'service_id' => $data['serviceId'],
-                'airline_id' => $data['airlineId'],
-                'airport_id' => $data['airportId'], // Include airport_id
+                'staff_id'      =>  $data['userId'],
+                'service_id'    =>  $data['serviceId'],
+                'airline_id'    =>  $data['airlineId'],
+                'airport_id'    =>  $data['airportId'], // Include airport_id
             ];
 
             // Check if the record exists in the staff_airport table
-            $exists = StaffAirport::where([
-                'employee_id' => $recordDataStaff['employee_id'],
-                'airline_id' => $recordDataStaff['airline_id'],
-                'airport_id' => $recordDataStaff['airport_id']
-            ])->exists();
 
             if ($isChecked) {
+                $employeeId = Employee::select('id')->where('user_id', $data['userId'])->first();
+
+                $recordDataStaff = [
+                    'employee_id' => $employeeId->id,
+                    'airline_id' => $data['airlineId'],
+                    'airport_id' => $data['airportId'], // Include airport_id
+                ];
+
+                $exists = StaffAirport::where([
+                    'employee_id' => $recordDataStaff['employee_id'],
+                    'airline_id' => $recordDataStaff['airline_id'],
+                    'airport_id' => $recordDataStaff['airport_id']
+                ])->exists();
+
+
                 // Insert into staff_airline_slas table
                 StaffAirlineSla::updateOrCreate($recordData);
                 if (!$exists) {
@@ -1405,13 +1392,6 @@ class StaffController extends Controller
             } else {
                 // Delete the record if the checkbox is unchecked
                 StaffAirlineSla::where($recordData)->delete();
-                // if ($exists) {
-                //     StaffAirport::where([
-                //         'employee_id' => $recordDataStaff['employee_id'],
-                //         'airline_id' => $recordDataStaff['airline_id'],
-                //         'airport_id' => $recordDataStaff['airport_id']
-                //     ])->delete();
-                // }
             }
         }
 
@@ -3202,6 +3182,28 @@ class StaffController extends Controller
             'data' => $data,
             'staffairports' => $staffairports // Pass staffairports here
         ]);
+    }
+
+    public function deleteEmployeeAirline(Request $request)
+    {
+        // dd('sa');
+        $employeeId = $request->input('employee_id');
+        $airlineId = $request->input('airline_id');
+        // dd($request->all());
+        $user = Employee::where('id', $employeeId)->first();
+        // dd($user->user_id);
+        // Perform the deletion logic here. For example:
+        DB::table('staff_airport')
+            ->where('employee_id', $employeeId)
+            ->where('airline_id', $airlineId)
+            ->delete();
+        DB::table('staff_airline_slas')
+            ->where('staff_id', $user->user_id)
+            ->delete();
+
+        Flasher::addSuccess('Employee Airline deleted successfully.');
+        // , 'data' => $newData
+        return response()->json(['success' => 'Employee Airline deleted successfully'], 200);
     }
 
 }

@@ -1,7 +1,10 @@
 <x-default-layout>
     @section('title')
-        Security Dashboard
+    Security Dashboard
     @endsection
+    <?php
+    // dd($loginLocations);
+    ?>
     <style>
         .card-primary.card-outline {
             border-top: 3px solid #007bff;
@@ -68,6 +71,7 @@
             border-color: #007bff !important;
             box-shadow: none;
         }
+
         .small-box {
             border-radius: .25rem;
             box-shadow: 0 0 1px rgba(0, 0, 0, .125), 0 1px 3px rgba(0, 0, 0, .2);
@@ -115,6 +119,25 @@
             text-decoration: none;
             z-index: 10;
         }
+
+        #map {
+            height: 500px;
+        }
+
+        .legend {
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .legend i {
+            width: 18px;
+            height: 18px;
+            float: left;
+            margin-right: 8px;
+            opacity: 0.7;
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -132,10 +155,10 @@
                 <div class="small-box bg-info">
                     <div class="inner">
                         <h3 class="text-white">2</h3>
-                        <p>SQLi Attacks</p>
+                        <p>Successful login</p>
                     </div>
                     <div class="icon">
-                        <i class="fas fa-code"></i>
+                        <i class="fas fa-regular fa-circle-check"></i>
                     </div>
                     <a href="sqli-logs.php" class="small-box-footer">View Logs <i
                             class="fas fa-arrow-circle-right text-light"></i></a>
@@ -145,10 +168,10 @@
                 <div class="small-box bg-danger">
                     <div class="inner">
                         <h3 class="text-white">0</h3>
-                        <p>Bad Bots</p>
+                        <p>Failed login</p>
                     </div>
                     <div class="icon">
-                        <i class="fas fa-robot"></i>
+                        <i class="fas fa-regular fa-circle-xmark"></i>
                     </div>
                     <a href="badbot-logs.php" class="small-box-footer">View Logs <i
                             class="fas fa-arrow-circle-right text-light"></i></a>
@@ -171,10 +194,10 @@
                 <div class="small-box bg-warning">
                     <div class="inner">
                         <h3 class="text-white">0</h3>
-                        <p>Spammers</p>
+                        <p>Blocked ips</p>
                     </div>
                     <div class="icon">
-                        <i class="fas fa-keyboard"></i>
+                        <i class="fas fa-solid fa-ban"></i>
                     </div>
                     <a href="spammer-logs.php" class="small-box-footer">View Logs <i
                             class="fas fa-arrow-circle-right text-light"></i></a>
@@ -186,403 +209,218 @@
         <h4 class="card-title">Overall Statistics</h4><br>
 
         <div class="row">
-            <div class="col-lg-7">
-                <div id="panel-network" class="card card-secondary card-outline">
-                    <div class="card-header">
-                        <h3 class="card-title"><i class="fas fa-chart-bar me-3"></i> Threat Statistics</h3>
-                    </div>
-                    <div class="card-body">
-                        <canvas id="log-stats" width="619" height="309"
-                            style="display: block; box-sizing: border-box; height: 225px; width: 619px;"></canvas>
-                    </div>
-                </div>
-
-            </div>
-            <div class="col-lg-5">
-                <div class="row">
-                    <div class="col-sm-6 col-lg-6">
-                        <div class="card card-primary card-outline">
-                            <div class="card-body text-center">
-                                <p class="text-uppercase mar-btm text-lg">SQL Injections</p>
-                                <i class="fas fa-code fs-1 text-dark"></i>
-                                <hr>
-                                <p class="h3 text-thin">61</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6 col-lg-6">
-                        <div class="card card-danger card-outline">
-                            <div class="card-body text-center">
-                                <p class="text-uppercase mar-btm text-lg">Bad Bots</p>
-                                <i class="fas fa-robot fs-1 text-dark"></i>
-                                <hr>
-                                <p class="h3 text-thin">2</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-6 col-lg-6 mt-4">
-                        <div class="card card-success card-outline">
-                            <div class="card-body text-center">
-                                <p class="text-uppercase mar-btm text-lg">Proxies</p>
-                                <i class="fas fa-globe fs-1 text-dark"></i>
-                                <hr>
-                                <p class="h3 text-thin">0</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6 col-lg-6 mt-4">
-                        <div class="card card-warning card-outline">
-                            <div class="card-body text-center">
-                                <p class="text-uppercase mar-btm text-lg">Spammers</p>
-                                <i class="fas fa-keyboard fs-1 text-dark"></i>
-                                <hr>
-                                <p class="h3 text-thin">0</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+            <div class="col-12">
+                <div id="map"></div>
             </div>
         </div>
 
         <div class="card card-primary card-outline mt-5">
             <div class="card-header">
-                <h3 class="card-title"><i class="fas fa-stream me-3"></i> Modules Status</h3>
+                <h3 class="card-title">Recent Login</h3>
             </div>
             <div class="card-body">
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <h5><i class="fas fa-shield-alt"></i> &nbsp;Protection Modules</h5>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-code"></i> SQLi</strong><br>Protection
-                                <hr>
-
-                                <h4><span class="badge badge-success"><i class="fas fa-check"></i> ON</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-robot"></i> Bad Bots</strong><br>Protection
-                                <hr>
-
-                                <h4><span class="badge badge-success"><i class="fas fa-check"></i> ON</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-globe"></i> Proxy</strong><br>Protection<br>
-                                <hr>
-
-                                <h4><span class="badge badge-danger"><i class="fas fa-times"></i> OFF</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-keyboard"></i> Spam</strong><br>Protection<br>
-                                <hr>
-
-                                <h4><span class="badge badge-danger"><i class="fas fa-times"></i> OFF</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-4 mt-4">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <h5><i class="fas fa-list-ul"></i> &nbsp;Logging Settings</h5>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2 mt-4">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-code"></i> SQLi</strong><br>Logging
-                                <hr>
-
-                                <h4><span class="badge badge-success"><i class="fas fa-check"></i> ON</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2 mt-4">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-robot"></i> Bad Bots</strong><br>Logging
-                                <hr>
-
-                                <h4><span class="badge badge-success"><i class="fas fa-check"></i> ON</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2 mt-4">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-globe"></i> Proxy</strong><br>Logging <br>
-                                <hr>
-
-                                <h4><span class="badge badge-success"><i class="fas fa-check"></i> ON</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                    <div class="col-md-2 mt-4">
-                        <div class="card card-body bg-light">
-                            <center>
-                                <strong><i class="fas fa-keyboard"></i> Spam</strong><br>Logging<br>
-                                <hr>
-
-                                <h4><span class="badge badge-success"><i class="fas fa-check"></i> ON</span></h4>
-                            </center>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-md-6 mt-4">
-                <div class="info-box">
-                    <span class="info-box-icon bg-dark w-70px h-70px d-flex justify-content-center align-items-center"><i class="fas fs-1 text-light fa-globe"></i></span>
-                    <div class="info-box-content ms-3 mt-3">
-                        <span class="info-box-text fs-4">GeoIP API Status</span><br>
-                        <span class="info-box-number fs-4">
-                            <font color="green">Online</font>
-                        </span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 mt-4">
-                <div class="info-box">
-                    <span class="info-box-icon bg-dark w-70px h-70px d-flex justify-content-center align-items-center"><i class="fas fs-1 text-light fa-cloud"></i></span>
-                    <div class="info-box-content ms-3 mt-3">
-                        <span class="info-box-text fs-4">Proxy Detection API Status</span><br>
-                        <span class="info-box-number fs-4">
-                            <font color="red">Disabled</font>
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-md-4">
-                <div class="card card-primary card-outline">
-                    <div class="card-header with-border align-items-center">
-                        <h3 class="card-title">Recent Logs</h3>
-                        <a href="all-logs.php" class="btn btn-flat btn-primary btn-sm float-sm-right"><i
-                                class="fas fa-list"></i> View All</a>
-                    </div>
-                    <div class="card-body">
-
-                        <p class="bg-dark text-white text-center"><i class="fas fa-user pull-left"></i>
-                            46.36.112.131</p>
-
-                        <div class="media d-flex align-items-start">
-                            <div class="media-body w-100 me-2">
-
-                                <p><i class="fas fa-file-alt"></i> Threat Type:
-                                    <button class="btn btn-xs btn-primary btn-flat p-2" fdprocessedid="lgtrb9"><i
-                                            class="fas fa-code"></i> <b>SQLi</b></button>
-                                </p>
-                                <p><i class="fas fa-calendar"></i> 19 December 2024 at 04:25</p>
-
-                            </div>
-                            <p class="w-80px">
-
-                                <a href="log-details.php?id=177" class="btn btn-sm btn-flat btn-block w-80px btn-primary"><i
-                                        class="fas fa-tasks"></i> Details</a>
-
-                                <a href="all-logs.php?delete-id=177"
-                                    class="btn btn-sm btn-flat btn-block w-80px btn-danger mt-4"><i class="fas fa-trash"></i>
-                                    Delete</a>
-
-                            </p>
-                        </div>
-                        <hr>
-
-                        <p class="bg-dark text-white text-center"><i class="fas fa-user pull-left"></i>
-                            2804:29b8:504a:5a37:3907:184c</p>
-
-                        <div class="media d-flex align-items-start">
-                            <div class="media-body w-100 me-2">
-
-                                <p><i class="fas fa-file-alt"></i> Threat Type:
-                                    <button class="btn btn-xs btn-primary btn-flat p-2" fdprocessedid="gph0l"><i
-                                            class="fas fa-code"></i> <b>SQLi</b></button>
-                                </p>
-                                <p><i class="fas fa-calendar"></i> 19 December 2024 at 01:15</p>
-
-                            </div>
-                            <p class="w-80px">
-
-                                <a href="log-details.php?id=176" class="btn btn-sm btn-flat btn-block w-80px btn-primary"><i
-                                        class="fas fa-tasks"></i> Details</a>
-
-                                <a href="all-logs.php?delete-id=176"
-                                    class="btn btn-sm btn-flat btn-block w-80px btn-danger mt-4"><i class="fas fa-trash"></i>
-                                    Delete</a>
-
-                            </p>
-                        </div>
-                        <hr>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card card-primary card-outline">
-                    <div class="card-header with-border align-items-center">
-                        <h3 class="card-title">Recent IP Bans</h3>
-                        <a href="bans-ip.php" class="btn btn-flat btn-primary btn-sm float-sm-right"><i
-                                class="fas fa-list"></i> View All</a>
-                    </div>
-                    <div class="card-body">
-                        <div class="callout callout-info p-4 my-3 bg-white rounded shadow-sm">
-                            <p>There are no recent <b>IP Bans</b></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card card-primary card-outline">
-                    <div class="card-header with-border">
-                        <h3 class="card-title">Statistics</h3>
-                    </div>
-                    <div class="card-body">
-                        <table class="table table-bordered table-hover">
-                            <thead class="thead-light">
-                                <tr class="active">
-                                    <th><i class="fas fa-list"></i> Threat Logs</th>
-                                    <th>Value</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Total</td>
-                                    <td>63</td>
-                                </tr>
-                                <tr>
-                                    <td>Today</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>This month</td>
-                                    <td>63</td>
-                                </tr>
-                                <tr>
-                                    <td>This year</td>
-                                    <td>63</td>
-                                </tr>
-                            </tbody>
-                            <thead class="thead-light">
-                                <tr class="active">
-                                    <th><i class="fas fa-ban"></i> IP Bans</th>
-                                    <th>Value</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Total</td>
-                                    <td>0</td>
-                                </tr>
-                                <tr>
-                                    <td>Today</td>
-                                    <td>0</td>
-                                </tr>
-                                <tr>
-                                    <td>This month</td>
-                                    <td>0</td>
-                                </tr>
-                                <tr>
-                                    <td>This year</td>
-                                    <td>0</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="card card-primary card-outline mt-5">
-            <div class="card-header">
-                <h3 class="card-title">Threats by Country</h3>
-            </div>
-            <div class="card-body">
-                <div class="row mt-2">
-                    <div class="col searchCol ">
-                        <div class="d-flex align-items-center position-relative">
-                            <i>
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search" fdprocessedid="7kyne5">
-                        </div>
-                    </div>
-                </div>
-                <div class="table-responsive mt-2">
-                    <table class="table tableStandard">
+                <div class="data-table table-responsive">
+                    <table class="table dataTable no-footer mt-4 tableStandard" id="login-table">
                         <thead>
                             <tr>
-                                <th>
-                                    Country
-                                </th>
-                                <th>Threads</th>
+                                <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Username</th>
+                                <th class="text-center align-middle text-nowrap px-5">IP Address</th>
+                                <th class="text-center align-middle text-nowrap px-5">Date & Time</th>
+                                <th class="text-center align-middle text-nowrap px-5">Login Status</th>
+                                <th class="text-center align-middle text-nowrap px-5">Action</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td>Albania</td>
-                                <td>1</td>
-                            </tr>
-                            <tr>
-                                <td>Argentina</td>
-                                <td>1</td>
-                            </tr>
-                            <tr>
-                                <td>Armenia</td>
-                                <td>1</td>
-                            </tr>
-                            <tr>
-                                <td>Austria</td>
-                                <td>1</td>
-                            </tr>
-                            <tr>
-                                <td>Azerbaijan</td>
-                                <td>1</td>
-                            </tr>
-                            <tr>
-                                <td> Indonesia	</td>
-                                <td>10</td>
-                            </tr>
-                            <tr>
-                                <td> India	</td>
-                                <td>6</td>
-                            </tr>
-                        </tbody>
                     </table>
                 </div>
             </div>
         </div>
 
+        <div class="card card-primary card-outline mt-5">
+            <div class="card-header">
+                <h3 class="card-title">Recent Logout</h3>
+            </div>
+            <div class="card-body">
+                <div class="data-table table-responsive">
+                    <table class="table dataTable no-footer mt-4 tableStandard" id="logout-table">
+                        <thead>
+                            <tr>
+                                <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Username</th>
+                                <th class="text-center align-middle text-nowrap px-5">IP Address</th>
+                                <th class="text-center align-middle text-nowrap px-5">Date & Time</th>
+                                <th class="text-center align-middle text-nowrap px-5">Logout Status</th>
+                                <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
     </div>
     @push('scripts')
-        <script></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+        $('#login-table').DataTable({
+            processing: true,
+            serverSide: true,
+            ajax: "{{ route('admin.security.login-data') }}",
+            columns: [{
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex',
+                    orderable: false,
+                    searchable: false
+                },
+                {
+                    data: 'user_name',
+                    name: 'user_name'
+                },
+                {
+                    data: 'ip_address',
+                    name: 'ip_address'
+                },
+                {
+                    data: 'created_at',
+                    name: 'created_at'
+                },
+                {
+                    data: 'login_status',
+                    name: 'login_status'
+                },
+                {
+                    data: 'action',
+                    name: 'action',
+                    orderable: false,
+                    searchable: false
+                }
+            ]
+        });
+
+        $('#logout-table').DataTable({
+            processing: true,
+            serverSide: true,
+            ajax: "{{ route('admin.security.logout-data') }}",
+            columns: [{
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex',
+                    orderable: false,
+                    searchable: false
+                },
+                {
+                    data: 'user_name',
+                    name: 'user_name'
+                },
+                {
+                    data: 'ip_address',
+                    name: 'ip_address'
+                },
+                {
+                    data: 'created_at',
+                    name: 'created_at'
+                },
+                {
+                    data: 'logout_status',
+                    name: 'logout_status'
+                },
+                {
+                    data: 'action',
+                    name: 'action',
+                    orderable: false,
+                    searchable: false
+                }
+            ]
+        });
+        var loginLocations = @json($loginLocations);
+        var map = L.map('map').setView([0, 0], 2);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+        var greenIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+
+        var redIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+
+        // Group locations by user and get only the latest entry
+        var userLatestLocations = {};
+        var markers = {};
+
+        loginLocations.forEach(function(location) {
+            var locationDate = new Date(location.created_at);
+
+            if (!userLatestLocations[location.user_name] ||
+                locationDate > new Date(userLatestLocations[location.user_name].created_at)) {
+                userLatestLocations[location.user_name] = location;
+            }
+        });
+
+        // Add markers for latest location of each user
+        Object.values(userLatestLocations).forEach(function(location) {
+            var isLoggedIn = location.last_event === 'login';
+
+            var marker = L.marker([location.latitude, location.longitude], {
+                    icon: isLoggedIn ? greenIcon : redIcon
+                })
+                .bindPopup(
+                    '<b>User:</b> ' + location.user_name +
+                    '<br><b>Status:</b> ' + (isLoggedIn ? 'Online' : 'Offline') +
+                    '<br><b>Last Activity:</b> ' + new Date(location.created_at).toLocaleString() +
+                    '<br><b>Last Event:</b> ' + location.last_event
+                )
+                .addTo(map);
+
+            markers[location.user_name] = {
+                marker: marker,
+                timestamp: new Date(location.created_at),
+                status: location.last_event
+            };
+        });
+
+        // Add legend
+        var legend = L.control({
+            position: 'bottomright'
+        });
+        legend.onAdd = function(map) {
+            var div = L.DomUtil.create('div', 'legend');
+            div.innerHTML =
+                '<i style="background: #72b026"></i> Online Users<br>' +
+                '<i style="background: #d43e2a"></i> Offline Users (Last 30 min)';
+            return div;
+        };
+        legend.addTo(map);
+
+        // Auto-center map
+        if (Object.keys(userLatestLocations).length > 0) {
+            var bounds = L.latLngBounds(Object.values(userLatestLocations).map(loc => [loc.latitude, loc.longitude]));
+            map.fitBounds(bounds);
+        }
+
+        // Remove offline markers after 30 minutes
+        setInterval(function() {
+            var now = new Date();
+            var thirtyMinutesAgo = new Date(now.getTime() - (30 * 60 * 1000));
+
+            Object.entries(markers).forEach(function([username, data]) {
+                if (data.status === 'logout' && data.timestamp < thirtyMinutesAgo) {
+                    map.removeLayer(data.marker);
+                    delete markers[username];
+                }
+            });
+        }, 60000); // Check every minute
+    </script>
     @endpush
 </x-default-layout>

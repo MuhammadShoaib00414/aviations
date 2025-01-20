@@ -14,17 +14,30 @@
 
         .sub-module-bg {
             background-color: #d1ecf1;
-            /* Light blue for sub-modules */
         }
 
         .permission-bg {
             background-color: #cfe2f3;
-            /* Slightly different light blue for permissions */
         }
 
         .select-all-container {
             text-align: right;
-            /* Align the Select All checkbox to the right */
+        }
+
+        .toggleTable table tr,
+        .toggleTable table tr td {
+            background-color: white !important
+        }
+
+        .table-striped>tbody>tr:nth-of-type(odd)>*,
+        .table-striped>tbody>tr:nth-of-type(even)>* {
+            --bs-table-bg-type: white !important;
+        }
+
+        .tableStandard tr:nth-child(even),
+        .tableStandard tr:nth-child(odd),
+        {
+        background: #ffffff !important;
         }
     </style>
 
@@ -44,28 +57,23 @@
         </div>
     </div>
 
-    <h2 class="mt-3">
-        Roles
-    </h2>
-
     <form method="POST" action="{{ route('admin.roles.store') }}">
         @csrf
         <div class="row">
-            <div class="col-1">Name:</div>
-            <div class="col-3">
+            <div class="col-1 mt-4">Role Name:</div>
+            <div class="col-3 mt-4">
                 <input type="text" name="name" class="input rounded" required>
             </div>
             <x-input-error-field class="" :messages="$errors->get('name')" />
             {{-- <button class="submitButton" id="actionBtn">Add Role</button> --}}
 
-            <div class="col-8 d-flex justify-content-end">
+            <div class="col-8 d-flex justify-content-end mt-2">
                 <button type="reset"
                     class="submitButton h-30px submitButton-orange d-flex justify-content-between mt-0 align-items-center w-95px me-5">
                     Reset <i class="fa-refresh  fa-solid"></i>
                 </button>
                 <button type="submit"
-                    class="submitButton h-30px submitButton-green d-flex justify-content-between mt-0 ms-0 align-items-center w-95px me-0"
-                    fdprocessedid="lavvme">Save <i class="fa-save fa-solid"></i>
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between mt-0 ms-0 align-items-center w-95px me-0">Save <i class="fa-save fa-solid"></i>
                 </button>
             </div>
         </div>
@@ -77,7 +85,7 @@
             <table class="table tableStandard table-striped table-sm mb-0">
                 <thead style="background: #2e4362 !important">
                     <tr>
-                        <th style="background: #2e4362 !important;color:white !important">Module</th>
+                        <th style="background: #2e4362 !important;color:white !important;">Module</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -113,7 +121,7 @@
                                                 @endif
 
                                                 {{-- Sub Module Name --}}
-                                                <td rowspan="{{ $subModule['row_span'] }}" style="border-right: 1px solid lightgray !important">
+                                                <td rowspan="{{ $subModule['row_span'] }}" style="border-right: 1px solid lightgray !important;width:20%">
                                                     <input type="checkbox" value="{{ $subModule['permission_id'] }}"
                                                         name="permissions[]"
                                                         class="module-{{ $module['permission_id'] }} submodule-checkbox"
@@ -130,7 +138,7 @@
                                                     @endif
 
                                                     {{-- Link Name --}}
-                                                    <td rowspan="{{ $subLink['row_span'] }}">
+                                                    <td rowspan="{{ $subLink['row_span'] }}" style="border: 1px solid lightgray !important;width:20%">
                                                         @if ($subLink['name'] != '')
                                                             <input type="checkbox"
                                                                 value="{{ $subLink['permission_id'] }}"
@@ -147,7 +155,7 @@
                                                             <tr>
                                                         @endif
                                                             {{-- Sub-Link Name --}}
-                                                            <td>
+                                                            <td style="border: 1px solid lightgray !important;width:20%">
                                                                 @if ($subLink1['name'] != '')
                                                                     <input type="checkbox"
                                                                         value="{{ $subLink1['permission_id'] }}"
@@ -159,7 +167,7 @@
                                                                 @endif
                                                             </td>
                                                             {{-- Permissions --}}
-                                                            <td>
+                                                            <td style="border: 1px solid lightgray !important;width:10%">
                                                                 @if (isset($subLink1['children']))
                                                                     @foreach ($subLink1['children'] as $permission)
                                                                         @if ($permission['name'] == 'Create')
@@ -174,7 +182,7 @@
                                                                     @endforeach
                                                                 @endif
                                                             </td>
-                                                            <td>
+                                                            <td style="border: 1px solid lightgray !important;width:10%">
                                                                 @if (isset($subLink1['children']))
                                                                     @foreach ($subLink1['children'] as $permission)
                                                                         @if ($permission['name'] == 'View')
@@ -189,7 +197,7 @@
                                                                     @endforeach
                                                                 @endif
                                                             </td>
-                                                            <td>
+                                                            <td style="border: 1px solid lightgray !important;width:10%">
                                                                 @if (isset($subLink1['children']))
                                                                     @foreach ($subLink1['children'] as $permission)
                                                                         @if ($permission['name'] == 'Edit')
@@ -204,7 +212,7 @@
                                                                     @endforeach
                                                                 @endif
                                                             </td>
-                                                            <td>
+                                                            <td style="border: 1px solid lightgray !important;width:10%">
                                                                 @if (isset($subLink1['children']))
                                                                     @foreach ($subLink1['children'] as $permission)
                                                                         @if ($permission['name'] == 'Delete')
@@ -251,8 +259,7 @@
                     Reset <i class="fa-refresh  fa-solid"></i>
                 </button>
                 <button type="submit"
-                    class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center w-95px me-0"
-                    fdprocessedid="lavvme">Save <i class="fa-save fa-solid"></i>
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center w-95px me-0">Save <i class="fa-save fa-solid"></i>
                 </button>
             </div>
         </div>

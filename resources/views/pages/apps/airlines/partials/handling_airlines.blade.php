@@ -21,8 +21,7 @@
     @can('Airline Info')
     <li class="nav-item-inner ms-3" role="presentation">
         <a role="tab" aria-selected="false" href="#tabsubfleet" data-bs-toggle="tab" id="airline_info"
-            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-            Airline Info
+            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">Airline Info
             <span class="underline"></span>
         </a>
     </li>
@@ -30,8 +29,7 @@
     @can('Airline Service')
     <li class="nav-item-inner ms-3" role="presentation">
         <a role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" id="airline_service"
-            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-            Airline Services
+            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"> Airline Services
             <span class="underline"></span>
         </a>
     </li>
@@ -39,8 +37,7 @@
     @can('Airline Handling Airport')
     <li class="nav-item-inner ms-3" role="presentation">
         <a role="tab" aria-selected="false" href="#airline_handling_airports_tab" data-bs-toggle="tab"
-            id="airline_handling_airports"
-            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
+            id="airline_handling_airports" class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
             Airline Handling Airports
             <span class="underline"></span>
         </a>
@@ -81,6 +78,7 @@
             @include('pages.apps.airlines.partials.airline.edit_airline_handling_airports')
         </div>
     </div>
+    
 </div>
 <div class="modal fade" id="addairline" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">

@@ -100,7 +100,7 @@
     </div>
 </div>
 
-<div class=" table-responsive">
+<div class="table-responsive">
     <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_airline_listing">
         <thead>
             <tr>
@@ -140,9 +140,7 @@
                 fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
-                    leftColumns: 3,
-                    rightColumns: 1
-                },
+                    leftColumns:2},
                 ajax: {
                     url: "{{ route('admin.airport.handling_airline') }}",
                     type: "GET",

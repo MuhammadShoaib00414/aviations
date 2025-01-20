@@ -12,13 +12,15 @@ class TelephoneDirectory extends Model
     protected $table = 'telephone_directory';
 
     protected $fillable = [
+        'airline_id',
+        'department_id',
+        'airport_id',
+        // 'employee_id',
+        // 'supplier',
         'phone_number',
         'email',
-        'department_id',
         'location',
         'type',
-        'airline_id',
-        'airport_id',
     ];
 
     public function airline()
@@ -28,9 +30,8 @@ class TelephoneDirectory extends Model
     public function department(){
         return $this->belongsTo(Department::class);
     }
-
     public function airport()
     {
-        return $this->belongsTo(Airport::class); // Added relationship for airport
+        return $this->belongsTo(Airport::class);
     }
 }

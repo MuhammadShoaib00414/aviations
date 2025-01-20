@@ -1610,7 +1610,7 @@
                 ],
                 dom: 'lfrtip',
                 fixedHeader: true,
-                // scrollX: true,
+                scrollX: true,
                 fixedColumns: {
                     leftColumns: 3
                 },
@@ -1676,7 +1676,7 @@
                 ],
                 dom: 'lfrtip',
                 fixedHeader: true,
-                // scrollX: true,
+                scrollX: true,
                 fixedColumns: {
                     leftColumns: 3
                 },

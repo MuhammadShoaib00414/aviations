@@ -163,8 +163,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     tabindex="-1">ARR</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_4" aria-selected="false" role="tab"
-                    tabindex="-1">PIC</a>
+                <a class="nav-link" data-bs-toggle="tab" id="loadFlightCommsPic" href="#kt_tab_pane_4" aria-selected="false" role="tab" tabindex="-1">PIC</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'MVT') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_5" aria-selected="false" role="tab"
@@ -336,7 +335,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                         tabindex="-1">ARR</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
-                                    <a role="tab" aria-selected="false" href="#pts" data-bs-toggle="tab"
+                                    <a role="tab" aria-selected="false" href="#pts" data-bs-toggle="tab" id="ptsTab"
                                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                                         tabindex="-1">PTS</a>
                                 </li>
@@ -347,13 +346,12 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#fhr" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">FHR</a>
+                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" id="fhrTab" tabindex="-1">FHR</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#staff" data-bs-toggle="tab"
                                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">STAFF</a>
+                                        tabindex="-1" id="staffTab">STAFF</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#occ" data-bs-toggle="tab"
@@ -435,7 +433,10 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     {{-- End Begin --}}
 
                     {{-- PTS Start --}}
-                    @include('pages.apps.flight-comms.partials.pts_bottom')
+                    <div class="tab-pane fade bg-color-white editable_div" id="pts" role="tabpanel">
+                        <div id="ptsForm"></div>
+                    </div>
+{{--                    @include('pages.apps.flight-comms.partials.pts_bottom')--}}
                     {{-- PTS End --}}
 
                     {{-- DSR Begin --}}
@@ -443,11 +444,16 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     {{-- DSR Eend --}}
 
                     {{-- FHR Begin --}}
+                    <div class="tab-pane fade bg-color-white editable_div" id="fhr" role="tabpanel">
+                        <div id="fhrForm"></div>
+                    </div>
+                    {{--
                     @include('pages.apps.flight-comms.partials.fhr_bottom')
+                    --}}
                     {{-- FHR End --}}
 
                     {{-- STAFF Begin --}}
-                    @include('pages.apps.flight-comms.partials.staff_bottom')
+{{--                    @include('pages.apps.flight-comms.partials.staff_bottom')--}}
                     {{-- STAFF End --}}
 
                     {{-- OCC Begin --}}
@@ -1580,12 +1586,14 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 </div>
             </div>
         </div>
+
         <div class="upperLdm tab-pane" id="kt_tab_pane_4">
             <div class="container">
                 <div class="row" id="append_here_attach">
                 </div>
             </div>
         </div>
+
         <div class="upperMvt tab-pane m-3 scroller" id="kt_tab_pane_5">
             <div class="row w-100 mt-3">
                 <div class="col ">
@@ -2141,12 +2149,11 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     <input id="file" name="file" type="file" class="input rounded mt-4" />
                     <div class="input-group mt-4">
                         <textarea class="input rounded " id="message_attach"> </textarea>
-                        <label class="user-label">message</label>
+                        <label class="user-label">Message</label>
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="submitButton  w-80px" data-bs-dismiss="modal" data-kt-element="send"
-                        onclick="attach_send()">Attach</button>
+                    <button class="submitButton  w-80px submitButton-green attachSendBtn" onclick="attach_send()">Attach</button>
                 </div>
             </div>
         </div>
@@ -2431,7 +2438,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         </div>
     </div>
 
-    <div class="modal fade" id="viewAttachmentModal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal fade" id="viewAttachmentModal">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -2445,24 +2452,173 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     </button>
                 </div>
 
-                <div class="modal-body py-4">
-                    <object class="attachmentObject" data="" type="application/pdf" style="width: 100%; height: 550px;"></object>
+                <div class="modal-body py-4 viewAttachmentBody">
+                    {{-- <object class="attachmentObject" data="" type="application/pdf" style="width: 100%; height: 550px;"></object> --}}
                 </div>
             </div>
         </div>
     </div>
 
+    {{-- Show image pop up     --}}
+    <div class="modal fade" id="viewImageModal">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Attachment
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <div class="modal-body py-4">
+                    <div class="popup-img-container">
+                        <button id="prevImage" class="nav-btn">&#10094;</button>
+
+                        <img id="popupImage" src="" alt="Popup Image" class="img-fluid">
+
+                        <button id="nextImage" class="nav-btn">&#10095;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{--Show Staff Pop up model--}}
+
+    <div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog"
+         aria-labelledby="toddlersLabel" aria-modal="true" >
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light modal-dialog-centered">
+                <div class="modal-header width-i darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <span id="heading">Assign/edit Staff</span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <div class="modal-body py-4 addNewStaffFormBody" id="addNewStaffFormBody" style="width: 100%">
+
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
 </div>
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
+
 <script>
     var flight_id;
     $(document).ready(function(){
         flight_id = document.getElementById('c_flight_id').value;
+
+        let currentIndex = -1;
+        let images = [];
+
+        // Open popup when an image is clicked
+        $(document).on('click','.img-thumbnail',function() {
+            $('.img-thumbnail').each(function() {
+                if ($(this).is('img')) {
+                    images.push($(this).attr('src'));
+                }
+            });
+            currentIndex = $('.img-thumbnail').index(this);; // Get the index of the clicked image
+            $('#popupImage').attr('src', images[currentIndex]); // Set the image source in the popup
+            $('#viewImageModal').modal('show'); // Show the modal
+        });
+
+        // Navigate to the previous image
+        $('#prevImage').click(function() {
+            if (currentIndex > 0) {
+                currentIndex--; // Decrease index
+                $('#popupImage').attr('src', images[currentIndex]); // Update the image
+            }
+        });
+
+        // Navigate to the next image
+        $('#nextImage').click(function() {
+            if (currentIndex < images.length - 1) {
+                currentIndex++; // Increase index
+                $('#popupImage').attr('src', images[currentIndex]); // Update the image
+            }
+        });
+
+
+
     });
 
 
     $(document).on('click','.viewAttachmentBtn',function(){
-        $(".attachmentObject").attr('data','');
-        $(".attachmentObject").attr('data',$(this).attr('file-path'));
+        const filePath = $(this).attr('file-path');
+        const uniqueKey = new Date().getTime(); // Generate a unique timestamp
+
+        const fileExtension = filePath.split('.').pop().toLowerCase();
+
+        let content = '';
+
+        if (['xls', 'xlsx'].includes(fileExtension)) {
+
+            fetch(filePath)
+            .then((response) => response.arrayBuffer())
+            .then((arrayBuffer) => {
+                const workbook = XLSX.read(arrayBuffer, { type: "array" });
+                const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                const html = XLSX.utils.sheet_to_html(firstSheet);
+                $(".viewAttachmentBody").html(html);
+                $("#viewAttachmentModal").modal("show");
+            })
+            .catch(() => {
+                $(".viewAttachmentBody").html('<p>Error loading Excel file.</p>');
+            });
+
+            // googleViewerUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(filePath)}&embedded=true`;
+            // content = `<iframe src="${googleViewerUrl}" style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
+        } if (['doc', 'docx'].includes(fileExtension)) {
+            if (fileExtension === 'docx') {
+                fetch(filePath)
+                    .then((response) => {
+                        if (!response.ok) {
+                            throw new Error("Failed to fetch document.");
+                        }
+                        return response.arrayBuffer();
+                    })
+                    .then((arrayBuffer) => {
+                        mammoth.convertToHtml({ arrayBuffer: arrayBuffer })
+                            .then((result) => {
+                                $(".viewAttachmentBody").html(`<div style="padding: 15px;">${result.value}</div>`);
+                                $("#viewAttachmentModal").modal("show");
+                            })
+                            .catch(() => {
+                                $(".viewAttachmentBody").html('<p>Error displaying the document.</p>');
+                            });
+                    })
+                    .catch(() => {
+                        $(".viewAttachmentBody").html('<p>Error loading the document.</p>');
+                    });
+            } else {
+                const downloadLink = `<a href="${filePath}" download class="btn btn-success ">Download File</a>`;
+                content = `<p>Preview not available. Click below to download:</p>${downloadLink}`;
+            }
+        } else if(['jpg', 'jpeg', 'png', 'pdf','txt'].includes(fileExtension)) {
+            content = `<object class="attachmentObject" data="${filePath}?v=${uniqueKey}" style="width: 100%; height: 550px;"></object>`;
+        } else {
+            const downloadLink = `<a href="${filePath}" download class="btn btn-success btn-sm">Download File</a>`;
+            content = `<p>Preview not available. Click below to download:</p>${downloadLink}`;
+        }
+
+        $(".viewAttachmentBody").html(content);
+
         $("#viewAttachmentModal").modal("show");
     });
 
@@ -2521,6 +2677,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         form_data.append('type', type);
         form_data.append('message_attach', message_attach);
         form_data.append('flight_id', flight_id);
+
         $.ajax({
             type: 'POST',
             url: 'flight-comm/attach_send',
@@ -2532,9 +2689,24 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.attachSendBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
                 $('#attchmentModal').modal('hide');
-                get_attach(flight_id);
+
+                $('.attachSendBtn').prop('disabled', false).text('Attach');
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
+                get_chat(flight_id);
+                playSendMessageBeep();
+                // toggleTabButton();
+                seenMessage(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
             error: function() {
                 alert('An error occurred while sending chat.');
@@ -2542,26 +2714,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         });
     }
 
-    function get_attach(flight_id) {
-        var flight_id = document.getElementById('flight_id').value;
-        $.ajax({
-            type: 'GET',
-            url: 'flight-comm/get_attach',
-            data: {
-                flight_id: flight_id
-            },
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            success: function(response) {
-                jQuery('#append_here_attach').html(response);
-            },
-            error: function() {
-                console.log("error in getting attach");
-            },
-        });
 
-    }
 
     function get_chat(flight_id = "") {
         if (flight_id == "") {
@@ -2875,28 +3028,29 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     }
 
     function fhr_save() {
-        var flight_id = document.getElementById('c_flight_id').value;
-        var missed_artsg = document.getElementById('missed_artsg').value;
-        var delay_explanation = document.getElementById('delay_explanation').value;
-        var checkin_issue = document.getElementById('checkin_issue').value;
-        var ramp = document.getElementById('ramp').value;
-        var safety = document.getElementById('safety').value;
-        var other = document.getElementById('other').value;
-        var invol_denied_boarding = document.getElementById('invol_denied_boarding').value;
+        var fhrFieldArray = [];
+        var fhrFormFieldArray = [];
+
+        // fhrFieldArray.push({ name: 'flight_id', value: flight_id });
+
+        var fhrFormFieldArray = [];
+        $('.fhr_fields').each(function() {
+            var fieldName = $(this).attr('name');
+            var fieldValue = $(this).val()??'';
+            if(fieldValue != ''){
+                fhrFormFieldArray.push({ name: fieldName, value: fieldValue });
+            }
+        });
+        fhrFieldArray = {
+            'flight_id':flight_id,
+            'records':fhrFormFieldArray
+        }
+
 
         $.ajax({
             type: 'POST',
             url: 'flight-comm/fhr_save',
-            data: {
-                flight_id: flight_id,
-                missed_artsg: missed_artsg,
-                delay_explanation: delay_explanation,
-                checkin_issue: checkin_issue,
-                ramp: ramp,
-                safety: safety,
-                other: other,
-                invol_denied_boarding: invol_denied_boarding
-            },
+            data: fhrFieldArray,
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
@@ -2904,14 +3058,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 $('.saveChangesBtn').prop('disabled', true).text('Wait...');
             },
             success: function(response) {
-                document.getElementById('missed_artsg').value = '';
-                document.getElementById('delay_explanation').value ='';
-                document.getElementById('checkin_issue').value ='';
-                document.getElementById('ramp').value = '';
-                document.getElementById('safety').value ='';
-                document.getElementById('other').value='';
-                document.getElementById('invol_denied_boarding').value='';
-               
+
                 $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
                     clearInterval(loadChatsInterval);
@@ -3002,7 +3149,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
     var ptsFieldsArray  =   [];
     $(document).ready(function(){
-        $(document).on("change","#jetway_steps, #jetway_on, #back_steps_used, #first_pax_off,#final_walk_around, #last_pax_off, #clearners_off_board, #fueling_start, #fueling_completed, #gate_open, #crew_at_gate, #first_pax_on_board, #last_pax_on_board, #first_bag_loaded, #last_bag_loaded, #bag_search_started, #bag_search_finished, #loadsheet_on_board,#all_doors_closed,#jetway_steps_off, #tug_connected, #pilot_headset, #ready_to_go, #pushback, #cabin_bags_at_checkin, #cabin_bags_at_gate, #all_doors_and_panels_are_closed, #ckin_open, #ckin_closed, #accepted_pax, #boarding_start_time, #pre_boarding_started, #first_pax_boarding_at_gate, #last_pax_boarding_at_gate, #gate_bags_collects_by_loading_team, #mhb_ahl, #mhb_ohd, #mhb_dhr,#clearners_on_board",function(){
+        $(document).on("change","#jetway_steps, #first_bag_baggage_belt, #last_bag_baggage_belt, #catering_start, #catering_end, #first_bag_offloaded, #last_bag_offloaded, #jetway_on, #back_steps_used, #first_pax_off,#final_walk_around, #last_pax_off, #clearners_off_board, #fueling_start, #fueling_completed, #gate_open, #crew_at_gate, #first_pax_on_board, #last_pax_on_board, #first_bag_loaded, #last_bag_loaded, #bag_search_started, #bag_search_finished, #loadsheet_on_board,#all_doors_closed,#jetway_steps_off, #tug_connected, #pilot_headset, #ready_to_go, #pushback, #cabin_bags_at_checkin, #cabin_bags_at_gate, #all_doors_and_panels_are_closed, #ckin_open, #ckin_closed, #accepted_pax, #boarding_start_time, #pre_boarding_started, #first_pax_boarding_at_gate, #last_pax_boarding_at_gate, #gate_bags_collects_by_loading_team, #mhb_ahl, #mhb_ohd, #mhb_dhr,#clearners_on_board",function(){
 
             const fieldName = $(this).attr('name');
 
@@ -3070,12 +3217,132 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         });
     }
 
+    // Staff Save Button
+    function staff_save(){
+        var employeeSelect = document.getElementById('staff_employees');
+        var selectedEmployees = Array.from(employeeSelect.selectedOptions).map(option => option.value);
+
+        var services = $('input[name="service_id[]"]').map(function() {
+            if ($(this).is(':checked')) {
+                var ischecked= 1;
+            } else {
+                var ischecked= 0;
+            }
+            return {
+                roster_id                : $(this).data('roster_id'),
+                service_id               : $(this).data('service_id'),
+                airline_id               : $(this).data('airline_id'),
+                flight_id                : $(this).data('flight_id'),
+                ischecked                : ischecked,
+            };
+        }).get();
+
+        var serviceTimes = [];
+        $('input[name="start_time_sla[]"]').each(function (index) {
+            var employeeId = $(this).data('emp-id');
+
+            // Push the data for this specific employee and their times
+            serviceTimes.push({
+                employee_id: employeeId,
+                startTimeSla: $(this).val(),
+                startTimePln: $('input[name="start_time_pln[]"]').eq(index).val(),
+                startTimeAct: $('input[name="start_time_act[]"]').eq(index).val(),
+                releaseTimeSla: $('input[name="release_time_sla[]"]').eq(index).val(),
+                releaseTimePln: $('input[name="release_time_pln[]"]').eq(index).val(),
+                releaseTimeAct: $('input[name="release_time_act[]"]').eq(index).val(),
+            });
+        });
+
+        if(services !=''){
+            $.ajax({
+                type: 'POST',
+                url: 'flight-comm/staff_save',
+                data: {
+                    flight_id: flight_id,
+                    employees: selectedEmployees,
+                    services: services,
+                    serviceTimes: serviceTimes,
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                beforeSend: function() {
+                    $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+                },
+                success: function(response) {
+                    $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+                    $("#addNewStaffModalMain").modal('hide');
+
+
+                    if (loadChatsInterval) {
+                        clearInterval(loadChatsInterval);
+                    }
+                    firstLoad = 0;
+                    get_chat(flight_id);
+                    playSendMessageBeep();
+                    toggleTabButton();
+                    seenMessage(flight_id);
+                    loadChatsInterval = setInterval(function() {
+                        get_chat(flight_id);
+                    }, 5000);
+
+
+                },
+                error: function() {
+                    alert('Error occurred.');
+                },
+            });
+
+        }
+
+
+    }
+
+    // Remove Staff
+    function staff_remove(button) {
+        const employeeId = $(button).data('id');
+
+        // Confirm before removal
+        if (!confirm("Are you sure you want to remove this employee from the roster?")) {
+            return;
+        }
+
+        $.ajax({
+            url: 'flight-comm/staff_remove',
+            type: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                id: employeeId
+            },
+            success: function (response) {
+                $("#addNewStaffModalMain").modal('hide');
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
+                get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
+                seenMessage(flight_id);
+                // get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
+            },
+            error: function (xhr) {
+                alert('An error occurred. Please try again.');
+
+            }
+        });
+
+    }
     /*
     FOR TRC
     */
         var trcFieldsArray  =   [];
         $(document).ready(function(){
-            $(document).on("change","#aircraft_type_id_trc, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",function(){
+
+            $(document).on("change","#aircraft_type_id_trc, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",function(){
                 const fieldName = $(this).attr('name');
                 const fieldValue = $(this).val();
 
@@ -3135,6 +3402,25 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         time_24hr: true,
     });
 
+    function get_attach(flight_id) {
+        $.ajax({
+            type: 'GET',
+            url: 'flight-comm/get_attach',
+            data: {
+                flight_id: flight_id
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                jQuery('#append_here_attach').html(response);
+            },
+            error: function() {
+                console.log("error in getting attach");
+            },
+        });
+    }
+
     $(document).ready(function() {
         $("#toggleTab").hide();
 
@@ -3147,13 +3433,176 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             return `${formattedHours}:${formattedMinutes}`;
             return now.toUTCString();
         }
-        $('.getTimeButton').click(function() {
+
+        $(document).on('click','.getTimeButton',function(){
             const utcTime = getCurrentUTCTime();
             let parentDiv = $(this).parent();
             parentDiv.find('.utcTimeInput').val(utcTime).change();
         });
 
+        $(document).on('click','#loadFlightCommsPic',function(){
+            var flight_id = getQueryParam('flight_id');
+            get_attach(flight_id);
+        });
 
-        
+        $(document).on('click','#fhrTab',function(){
+            var flight_id = getQueryParam('flight_id');
+
+            $.ajax({
+                type: 'GET',
+                url: 'flight-comm/get_fhr_form',
+                data: {
+                    flight_id: flight_id
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    jQuery('#fhrForm').html(response);
+                },
+                error: function() {
+                    console.log("error in getting attach");
+                },
+            });
+        });
+
+        $(document).on('click','#ptsTab',function(){
+            var flight_id = getQueryParam('flight_id');
+
+            $.ajax({
+                type: 'GET',
+                url: 'flight-comm/get_pts_form',
+                data: {
+                    flight_id: flight_id
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    jQuery('#ptsForm').html(response);
+                    $(".kt_datepicker_8").flatpickr({
+                        enableTime: true,
+                        noCalendar: true,
+                        dateFormat: "H:i",
+                        time_24hr: true,
+                    });
+
+
+                },
+                error: function() {
+                    console.log("error in getting attach");
+                },
+            });
+        });
+
+        // Click On Staff Tab
+        $(document).on('click', '#staffTab', function () {
+            var flightId = getQueryParam('flight_id');
+
+            $.ajax({
+                type: 'GET',
+                url: '/flight-comm/addStaffData', // Adjust the URL as necessary
+                data: {
+                    flight_id: flightId,
+
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+
+                success: function (response) {
+                    $("#addNewStaffFormBody").html(response); // Populate the modal body
+                    $("#addNewStaffModalMain").modal('show'); // Show the modal
+
+                    initDateTimePicker();
+
+                    $('#staff_employees').multiselect({
+                        columns: 1,
+                        texts: {
+                            placeholder: 'Select',
+                            search: 'Search'
+                        },
+                        width: '100%',
+                        search: true, // Enable search
+                        selectAll: true // Enable "Select All" option
+                    });
+                },
+                error: function (xhr, status, error) {
+                    alert("Failed to fetch staff data. Please try again.");
+                }
+
+            });
+
+        });
+
+        // Append Employee
+
+
+
+
+
+        function initDateTimePicker() {
+            $(".datetimepicker-input").datetimepicker({
+                format: 'Y-m-d H:i',
+                step: 5,
+                closeOnDateSelect: true,
+                onChangeDateTime: function (ct, $i) {
+                    var formattedDate = moment(ct).format("DD H:mm");
+                    if (formattedDate !== "Invalid date") {
+                        $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
+                    }
+                    $(this).parent().find('.datetimepicker-view.active').css({
+                        'display': 'flex',
+                        'align-items': 'center'
+                    });
+                    $(this).parent().find('.datetimepicker-view.active').removeClass('active');
+                    $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
+                }
+            });
+        }
+
+
+
+
     });
+
+
+
+
 </script>
+
+<style>
+    /* Popup Image Container */
+    .popup-img-container {
+        position: relative;
+        text-align: center;
+    }
+
+    .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(0, 0, 0, 0.5);
+        color: white;
+        font-size: 2rem;
+        border: none;
+        cursor: pointer;
+        padding: 10px;
+        z-index: 1;
+    }
+
+    #prevImage {
+        left: 10px;  /* Position the "Previous" button to the left */
+    }
+
+    #nextImage {
+        right: 10px;  /* Position the "Next" button to the right */
+    }
+
+    #popupImage {
+        max-width: 100%;
+        max-height: 70vh;
+        object-fit: contain;
+    }
+
+</style>

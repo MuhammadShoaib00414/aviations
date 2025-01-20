@@ -35,7 +35,7 @@ class LeaveTypeController extends Controller
     public function store(Request $request)
     {
 
-        if (\Auth::user()->can('Create Leave Type')) {
+//        if (\Auth::user()->can('Create Leave Type')) {
 
             $validator = \Validator::make(
                 $request->all(),
@@ -57,9 +57,9 @@ class LeaveTypeController extends Controller
             $leaveType->created_by = \Auth::id();
             $leaveType->save();
             return redirect()->back()->with('success', 'LeaveType  successfully created.');
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+//        } else {
+//            return redirect()->back()->with('error', __('Permission denied.'));
+//        }
     }
 
 

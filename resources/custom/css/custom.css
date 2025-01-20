@@ -1142,3 +1142,20 @@ div.dataTables_wrapper div.dataTables_filter {
     padding: 0.5rem 0 0 0 !important;
     text-align: left !important;
 }
+.ms-options-wrap > .ms-options .ms-selectall {
+    text-transform: capitalize !important;
+}
+div.dataTables_wrapper div.dataTables_filter label {
+    padding-left: 0.25rem !important;
+}
+.dataTables_length {
+    padding-right: 0.25rem !important;
+}
+.tableExportBtns {
+    border: 0 !important;
+    background-color: white !important;
+    color: black !important;
+}
+.tableExportBtns:hover {
+    background-color: #f1faff !important;
+}

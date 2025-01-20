@@ -772,74 +772,74 @@ KTUtil.onDOMContentLoaded(function () {
 "use strict";
 
 // Class definition
-var KTCardsWidget4 = function () {
-    // Private methods
-    var initChart = function() {
-        var el = document.getElementById('kt_card_widget_4_chart');
+// var KTCardsWidget4 = function () {
+//     // Private methods
+//     var initChart = function() {
+//         var el = document.getElementById('kt_card_widget_4_chart');
 
-        if (!el) {
-            return;
-        }
+//         if (!el) {
+//             return;
+//         }
 
-        var options = {
-            // size: el.getAttribute('data-kt-size') ? parseInt(el.getAttribute('data-kt-size')) : 200,
-            lineWidth: el.getAttribute('data-kt-line') ? parseInt(el.getAttribute('data-kt-line')) : 11,
-            rotate: el.getAttribute('data-kt-rotate') ? parseInt(el.getAttribute('data-kt-rotate')) : 145,
-            //percent:  el.getAttribute('data-kt-percent') ,
-        }
+//         var options = {
+//             // size: el.getAttribute('data-kt-size') ? parseInt(el.getAttribute('data-kt-size')) : 200,
+//             lineWidth: el.getAttribute('data-kt-line') ? parseInt(el.getAttribute('data-kt-line')) : 11,
+//             rotate: el.getAttribute('data-kt-rotate') ? parseInt(el.getAttribute('data-kt-rotate')) : 145,
+//             //percent:  el.getAttribute('data-kt-percent') ,
+//         }
 
-        var canvas = document.createElement('canvas');
-        var span = document.createElement('span');
+//         var canvas = document.createElement('canvas');
+//         var span = document.createElement('span');
 
-        if (typeof(G_vmlCanvasManager) !== 'undefined') {
-            G_vmlCanvasManager.initElement(canvas);
-        }
+//         if (typeof(G_vmlCanvasManager) !== 'undefined') {
+//             G_vmlCanvasManager.initElement(canvas);
+//         }
 
-        var ctx = canvas.getContext('2d');
-        canvas.width = canvas.height = options.size;
+//         var ctx = canvas.getContext('2d');
+//         canvas.width = canvas.height = options.size;
 
-        el.appendChild(span);
-        el.appendChild(canvas);
+//         el.appendChild(span);
+//         el.appendChild(canvas);
 
-        ctx.translate(options.size / 2, options.size / 2); // change center
-        ctx.rotate((-1 / 2 + options.rotate / 180) * Math.PI); // rotate -90 deg
+//         ctx.translate(options.size / 2, options.size / 2); // change center
+//         ctx.rotate((-1 / 2 + options.rotate / 180) * Math.PI); // rotate -90 deg
 
-        //imd = ctx.getImageData(0, 0, 240, 240);
-        var radius = (options.size - options.lineWidth) / 2;
+//         //imd = ctx.getImageData(0, 0, 240, 240);
+//         var radius = (options.size - options.lineWidth) / 2;
 
-        var drawCircle = function(color, lineWidth, percent) {
-            percent = Math.min(Math.max(0, percent || 1), 1);
-            ctx.beginPath();
-            ctx.arc(0, 0, radius, 0, Math.PI * 2 * percent, false);
-            ctx.strokeStyle = color;
-            ctx.lineCap = 'butt'; // butt, round or square
-            ctx.lineWidth = lineWidth
-            ctx.stroke();
-        };
+//         var drawCircle = function(color, lineWidth, percent) {
+//             percent = Math.min(Math.max(0, percent || 1), 1);
+//             ctx.beginPath();
+//             ctx.arc(0, 0, radius, 0, Math.PI * 2 * percent, false);
+//             ctx.strokeStyle = color;
+//             ctx.lineCap = 'butt'; // butt, round or square
+//             ctx.lineWidth = lineWidth
+//             ctx.stroke();
+//         };
 
-        // Init
-        drawCircle('#E4E6EF', options.lineWidth, 100 / 100);
-        drawCircle(KTUtil.getCssVariableValue('--bs-danger'), options.lineWidth, 100 / 150);
-        drawCircle(KTUtil.getCssVariableValue('--bs-success'), options.lineWidth, 100 / 250);
-    }
+//         // Init
+//         drawCircle('#E4E6EF', options.lineWidth, 100 / 100);
+//         drawCircle(KTUtil.getCssVariableValue('--bs-danger'), options.lineWidth, 100 / 150);
+//         drawCircle(KTUtil.getCssVariableValue('--bs-success'), options.lineWidth, 100 / 250);
+//     }
 
-    // Public methods
-    return {
-        init: function () {
-            initChart();
-        }
-    }
-}();
+//     // Public methods
+//     return {
+//         init: function () {
+//             initChart();
+//         }
+//     }
+// }();
 
-// Webpack support
-if (typeof module !== 'undefined') {
-    module.exports = KTCardsWidget4;
-}
+// // Webpack support
+// if (typeof module !== 'undefined') {
+//     module.exports = KTCardsWidget4;
+// }
 
-// On document ready
-KTUtil.onDOMContentLoaded(function() {
-    KTCardsWidget4.init();
-});
+// // On document ready
+// KTUtil.onDOMContentLoaded(function() {
+//     KTCardsWidget4.init();
+// });
 
 "use strict";
 
@@ -16441,8 +16441,8 @@ var KTChartsWidget6 = function () {
         
         var options = {
             series: [{
-                name: 'Sales',
-                data: [15, 12, 10, 8, 7]                                                                                                             
+                name: 'Time',
+                data: [1.07, 0.30, 0.57, 1.09, 0.39,0.44,0.26]                                                                                                             
             }],           
             chart: {
                 fontFamily: 'inherit',
@@ -16455,7 +16455,7 @@ var KTChartsWidget6 = function () {
             plotOptions: {
                 bar: {
                     borderRadius: 8,
-                    horizontal: true,
+                    vertical: true,
                     distributed: true,
                     barHeight: 50,
                     dataLabels: {
@@ -16463,36 +16463,21 @@ var KTChartsWidget6 = function () {
 			        }                                                       
                 }
             },
-            dataLabels: {  // Docs: https://apexcharts.com/docs/options/datalabels/
-                enabled: true,              
-                textAnchor: 'start',  
-                offsetX: 0,                 
-                formatter: function (val, opts) {
-                    var val = val * 1000;
-                    var Format = wNumb({
-                        //prefix: '$',
-                        //suffix: ',-',
-                        thousand: ','
-                    });
-
-                    return Format.to(val);
-                },
-                style: {
-                    fontSize: '14px',
-                    fontWeight: '600',
-                    align: 'left',                                                            
-                }                                       
-            },             
+            // dataLabels: {  // Docs: https://apexcharts.com/docs/options/datalabels/
+            //     enabled: true,              
+            //     textAnchor: 'start',  
+            //     offsetX: -25,                 
+			// 	formatter: function (val) {
+			// 		return val + ' mins';
+			// 	}                                      
+            // },             
             legend: {
                 show: false
             },                               
             colors: ['#3E97FF', '#F1416C', '#50CD89', '#FFC700', '#7239EA'],                                                                      
             xaxis: {
-                categories: ["ECR - 90%", "FGI - 82%", 'EOQ - 75%', 'FMG - 60%', 'PLG - 50%'],
+                categories: ["Ground Time", "Cleaning", 'Loading', 'Unloading', 'Boarding','Catering','Fueling'],
                 labels: {
-                    formatter: function (val) {
-                        return val + "K"
-                    },
                     style: {
                         colors: [labelColor],
                         fontSize: '14px',
@@ -16505,15 +16490,7 @@ var KTChartsWidget6 = function () {
 				}                         
             },
             yaxis: {
-                labels: {       
-                    formatter: function (val, opt) {
-                        if (Number.isInteger(val)) {
-                            var percentage = parseInt(val * 100 / maxValue) . toString(); 
-                            return val + ' - ' + percentage + '%';
-                        } else {
-                            return val;
-                        }
-                    },            
+                labels: {                  
                     style: {
                         colors: labelColor,
                         fontSize: '14px',
@@ -16543,7 +16520,7 @@ var KTChartsWidget6 = function () {
                 },
                 y: {
                     formatter: function (val) {
-                        return val + 'K';
+                        return val + ' mins';
                     }
                 }
             }                                 
@@ -16574,6 +16551,7 @@ var KTChartsWidget6 = function () {
         }   
     }
 }();
+
 
 // Webpack support
 if (typeof module !== 'undefined') {

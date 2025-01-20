@@ -2,9 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\AirlinePtsField;
+use App\Models\Admin\AirlineSlaService;
 use App\Models\CKIN;
 use App\Models\Admin\FlightSequences;
 use App\Models\HRM\Employee;
+use App\Models\HRM\Roster;
+use App\Models\HRM\RosterService;
+use App\Models\HRM\RosterServiceClient;
 use App\Models\ZoneSeating;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
@@ -845,14 +850,6 @@ class FlightCommController extends Controller
         //Show Last ARR Data
         $lastArr = ARR::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
 
-        // Show Last PTS Data
-        $lastpts = Pts::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
-
-
-
-
-
-
         $handling_airport= "";
         $inbound_pairing_flight = "";
         $outbound_pairing_flight = "";
@@ -913,7 +910,7 @@ class FlightCommController extends Controller
             compact('flight_details', 'flight_messages', 'chat_flight',
                 'aircraftTypes', 'aircrafts', 'flight_numbers', 'h_airports', 'inbound_pairing_flight',
                 'outbound_pairing_flight','lastCkin','staffs','lastTrc','lastSsr','lastArr',
-                'flightNbr','airlines','airports','lastpts'));
+                'flightNbr','airlines','airports'));
     }
 
     public function check_in_save(Request $request)
@@ -2052,6 +2049,7 @@ class FlightCommController extends Controller
     public function get_attach(Request $request)
     {
         $flight_id = $request->flight_id;
+        // $attachments = Chat::where('flight_id', $flight_id)->orderBy('created_at')->pluck('attachment');
         $chat_flight = Chat::with('user')->where('flight_id', $flight_id)->orderBy('created_at')->get();
         return view('pages.apps.flight-comms.pic', compact('chat_flight'));
     }
@@ -2350,7 +2348,8 @@ class FlightCommController extends Controller
                 $dsr_exits->service_type = $request->service_type;
             }
             $dsr_exits->save();
-        } else {
+        }
+        else {
             $dsr = new Dsr;
             if(!is_null($request->flight_no)){
                 $dsr->flt_no = $request->flight_no;
@@ -2410,109 +2409,54 @@ class FlightCommController extends Controller
 
     public function fhr_save(Request $request)
     {
-        $flight_id = $request->flight_id;
-        $fhr_exist = Fhr::where('flight_id', $flight_id)->first();
 
         $group   =   "";
-        $invol_denied_boarding = isset($request->invol_denied_boarding) ?$request->invol_denied_boarding : '';
-        $other = isset($request->other) ?$request->other : '';
-        $ramp = isset($request->ramp) ? $request->ramp : '';
-        $checkin_issue = isset($request->checkin_issue) ?$request->checkin_issue : '';
-        $safety = isset($request->safety) ?$request->safety : '';
-        $delay_explanation = isset($request->delay_explanation) ?$request->delay_explanation : '';
-        $missed_artsg = isset($request->missed_artsg) ?$request->missed_artsg : '';
+        if (isset($request->records) && count($request->records) > 0) {
 
-        if (!empty($invol_denied_boarding) || !empty($other) || !empty($ramp) || !empty($checkin_issue)
-            || !empty($safety) || !empty($delay_explanation) || !empty($missed_artsg) ) {
-
-//            $invol_denied_boarding    =   !empty($invol_denied_boarding)?$invol_denied_boarding:$fhr_exist->invol_denied_boarding;
-//            $other                    =   !empty($other)?$other:$fhr_exist->other;
-//            $ramp                     =   !empty($ramp)?$ramp:$fhr_exist->ramp;
-//            $checkin_issue            =   !empty($checkin_issue)?$checkin_issue:$fhr_exist->checkin_issue;
-//            $safety                   =   !empty($safety)?$safety:$fhr_exist->safety;
-//            $delay_explanation        =   !empty($delay_explanation)?$delay_explanation:$fhr_exist->delay_explanation;
-//            $missed_artsg             =   !empty($missed_artsg)?$missed_artsg:$fhr_exist->missed_artsg;
 
             $group   .=  '<table class="table chat-table">
-                        <thead>
-                            <tr>
-                                <th>MISSED ARTSG 5 EXPLANATION</th>
-                                <th>DELAY EXPLANATION</th>
-                                <th>CHECK-IN/TKTG ISSUES</th>
-                                <th>RAMP/CREWDISRUPTIVE PAX ETC</th>
-                                <th>SAFETY/SECURITY/SYSTEM</th>
-                                <th>OTHER</th>
-                                <th>INVOL DENIED BOARDING</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        <tr>
-                          <td>'.$missed_artsg.'</td>
-                          <td>'.$delay_explanation.'</td>
-                          <td>'.$checkin_issue.'</td>
-                          <td>'.$ramp.'</td>
-                          <td>'.$safety.'</td>
-                          <td>'.$other.'</td>
-                          <td>'.$invol_denied_boarding.'</td>
-                        </tr>
-                        </tbody>
-                    </table>';
+                           <tbody>';
+            foreach ($request->records as $key => $record) {
+                $normalizedName = str_replace('_', ' ', $record['name']);
+                $record['name'] = $normalizedName;
+                $group .= '
+                    <tr>
+                        <td>'.$normalizedName.':</td>
+                    </tr>
+                    <tr>
+                        <td><div class="border">'.$record['value'].'</div></td>
+                    </tr>';
+            }
+            $group   .= '</tbody>
+                        </table>';
+        } else {
+            return;
+        }
 
             $group = preg_replace('/\s+/', ' ', $group);
             $group = trim($group);
-        }
 
-        if ($fhr_exist) {
-            if (!is_null($request->invol_denied_boarding)) {
-                $fhr_exist->invol_denied_boarding = $request->invol_denied_boarding;
-            }
-            if (!is_null($request->other)) {
-                $fhr_exist->other = $request->other;
-            }
-            if (!is_null($request->ramp)) {
-                $fhr_exist->ramp = $request->ramp;
-            }
-            if (!is_null($request->checkin_issue)) {
-                $fhr_exist->checkin_issue = $request->checkin_issue;
-            }
-            if (!is_null($request->safety)) {
-                $fhr_exist->safety = $request->safety;
-            }
-            if (!is_null($request->delay_explanation)) {
-                $fhr_exist->delay_explanation = $request->delay_explanation;
-            }
-            if (!is_null($request->missed_artsg)) {
-                $fhr_exist->missed_artsg = $request->missed_artsg;
-            }
+         $flight_id = $request->flight_id;
+         $records = $request->records;
 
-            $fhr_exist->save();
-        } else {
-            $fhr = new Fhr;
-            if (!is_null($request->invol_denied_boarding)) {
-                $fhr->invol_denied_boarding = $request->invol_denied_boarding;
-            }
-            if (!is_null($request->other)) {
-                $fhr->other = $request->other;
-            }
-            if (!is_null($request->ramp)) {
-                $fhr->ramp = $request->ramp;
-            }
-            if (!is_null($request->checkin_issue)) {
-                $fhr->checkin_issue = $request->checkin_issue;
-            }
-            if (!is_null($request->safety)) {
-                $fhr->safety = $request->safety;
-            }
-            if (!is_null($request->delay_explanation)) {
-                $fhr->delay_explanation = $request->delay_explanation;
-            }
-            if (!is_null($request->missed_artsg)) {
-                $fhr->missed_artsg = $request->missed_artsg;
-            }
-            $fhr->flight_id = $request->flight_id;
+         foreach ($records as $record){
+             $normalizedName = str_replace('_', ' ', $record['name']);
+             $record['name'] = $normalizedName;
 
-            $fhr->save();
-        }
+            $exist = Fhr::where(['flight_id'=>$flight_id,'name'=>$record['name']])->first();
+            if (!empty($exist)) {
+                $exist->update([
+                    'name' => $normalizedName,
+                    'value' => $record['value'],
+                ]);
+            } else {
+                Fhr::create([
+                    'flight_id' => $flight_id,
+                    'name' =>$normalizedName,
+                     'value' => $record['value'],
+                ]);
+            }
+         }
 
         $data = [
             'flight_id' => $request->flight_id,
@@ -2728,6 +2672,12 @@ class FlightCommController extends Controller
         $last_pax_boarding_at_gate   = !empty($request->last_pax_boarding_at_gate)?$request->last_pax_boarding_at_gate : '';
         $gate_bags_collects_by_loading_team = !empty($request->gate_bags_collects_by_loading_team)?$request->gate_bags_collects_by_loading_team : '';
 
+        $catering_start              = !empty($request->catering_start)?$request->catering_start : '';
+        $catering_end                = !empty($request->catering_end)?$request->catering_end : '';
+        $first_bag_offloaded         = !empty($request->first_bag_offloaded)?$request->first_bag_offloaded : '';
+        $last_bag_offloaded          = !empty($request->last_bag_offloaded)?$request->last_bag_offloaded : '';
+        $first_bag_baggage_belt      = !empty($request->first_bag_baggage_belt)?$request->first_bag_baggage_belt : '';
+        $last_bag_baggage_belt       = !empty($request->last_bag_baggage_belt)?$request->last_bag_baggage_belt : '';
 
         $mhb_ahl = !empty($request->mhb_ahl)?$request->mhb_ahl : '';
         $mhb_ohd = !empty($request->mhb_ohd)?$request->mhb_ohd : '';
@@ -2863,6 +2813,30 @@ class FlightCommController extends Controller
             $group_1 .= '</tr>';
         }
 
+        if (!empty($first_bag_offloaded)) {
+            $first_bag_offloaded = $this->highlightChanges(
+                $Pts_exist->first_bag_offloaded ?? '',
+                $first_bag_offloaded
+            ) ?: ($Pts_exist->first_bag_offloaded ?? null);
+
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>1ST BAG OFFLOADED</td>';
+            $group_1 .= '<th>' . $first_bag_offloaded . '</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if (!empty($last_bag_offloaded)) {
+            $last_bag_offloaded = $this->highlightChanges(
+                $Pts_exist->last_bag_offloaded ?? '',
+                $last_bag_offloaded
+            ) ?: ($Pts_exist->last_bag_offloaded ?? null);
+
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>LAST BAG OFFLOADED</td>';
+            $group_1 .= '<th>' . $last_bag_offloaded . '</th>';
+            $group_1 .= '</tr>';
+        }
+
 
         if(!empty($bag_search_started)){
             $bag_search_started = !empty($bag_search_started) ? $this->highlightChanges( $Pts_exist->bag_search_started??'', $bag_search_started):$Pts_exist->bag_search_started??null;
@@ -2971,7 +2945,7 @@ class FlightCommController extends Controller
 
             // Add row to group
             $group_1 .= '<tr>';
-            $group_1 .= '<td>ALL DOORS AND PANEL ARE</td>';
+            $group_1 .= '<td>ALL DOORS AND PANEL ARE CLOSED</td>';
             $group_1 .= '<th>' . $all_doors_and_panels_are_closed . '</th>';
             $group_1 .= '</tr>';
         }
@@ -2989,6 +2963,22 @@ class FlightCommController extends Controller
             $group_1 .= '<tr>';
             $group_1 .= '<td>CKIN CLOSED</td>';
             $group_1 .= '<th>'.$ckin_closed.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($catering_start)){
+            $catering_start  = !empty($catering_start) ? $this->highlightChanges($Pts_exist->catering_start??'', $catering_start):$Pts_exist->catering_start??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>CATERING LOADING STARTED</td>';
+            $group_1 .= '<th>'.$catering_start.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($catering_end)){
+            $catering_end  = !empty($catering_end) ? $this->highlightChanges($Pts_exist->catering_end??'', $catering_end):$Pts_exist->catering_end??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>CATERING LOADING COMPLETED</td>';
+            $group_1 .= '<th>'.$catering_end.'</th>';
             $group_1 .= '</tr>';
         }
 
@@ -3044,6 +3034,24 @@ class FlightCommController extends Controller
             $group_1 .= '</tr>';
         }
 
+        if(!empty($first_bag_baggage_belt)){
+            $first_bag_baggage_belt = !empty($first_bag_baggage_belt) ? $this->highlightChanges($Pts_exist->first_bag_baggage_belt??'', $first_bag_baggage_belt):$Pts_exist->first_bag_baggage_belt??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>1ST BAG ON BAGGAGE BELT</td>';
+            $group_1 .= '<th>'.$first_bag_baggage_belt.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($last_bag_baggage_belt)){
+            $last_bag_baggage_belt = !empty($last_bag_baggage_belt) ? $this->highlightChanges($Pts_exist->last_bag_baggage_belt??'', $last_bag_baggage_belt):$Pts_exist->last_bag_baggage_belt??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>LAST BAG ON BAGGAGE BELT</td>';
+            $group_1 .= '<th>'.$last_bag_baggage_belt.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+
+
         if(!empty($mhb_ahl)){
             $mhb_ahl    = !empty($mhb_ahl) ? $this->highlightChanges($Pts_exist->mhb_ahl??'', $mhb_ahl):$Pts_exist->mhb_ahl??null;
             $group_1 .= '<tr>';
@@ -3075,16 +3083,33 @@ class FlightCommController extends Controller
         $group_1 = trim($group_1);
 
 
-
-
-
-
-
-
         if ($Pts_exist) {
             if (!is_null($request->utc_or_local)) {
                 $Pts_exist->utc_or_local = $request->utc_or_local;
             }
+            if (!is_null($request->first_bag_baggage_belt)) {
+                $Pts_exist->first_bag_baggage_belt = $request->first_bag_baggage_belt;
+            }
+
+            if (!is_null($request->last_bag_baggage_belt)) {
+                $Pts_exist->last_bag_baggage_belt = $request->last_bag_baggage_belt;
+            }
+            if (!is_null($request->first_bag_offloaded)) {
+                $Pts_exist->first_bag_offloaded = $request->first_bag_offloaded;
+            }
+            if (!is_null($request->last_bag_offloaded)) {
+                $Pts_exist->last_bag_offloaded = $request->last_bag_offloaded;
+            }
+
+
+            if (!is_null($request->catering_start)) {
+                $Pts_exist->catering_start = $request->catering_start;
+            }
+            if (!is_null($request->catering_end)) {
+                $Pts_exist->catering_end = $request->catering_end;
+            }
+
+
             if (!is_null($request->jetway_steps)) {
                 $Pts_exist->jetway_steps = $request->jetway_steps;
             }
@@ -3215,6 +3240,27 @@ class FlightCommController extends Controller
             $Pts = new Pts();
             if (!is_null($request->utc_or_local)) {
                 $Pts->utc_or_local = $request->utc_or_local;
+            }
+            if (!is_null($request->first_bag_baggage_belt)) {
+                $Pts->first_bag_baggage_belt = $request->first_bag_baggage_belt;
+            }
+
+            if (!is_null($request->last_bag_baggage_belt)) {
+                $Pts->last_bag_baggage_belt = $request->last_bag_baggage_belt;
+            }
+            if (!is_null($request->first_bag_offloaded)) {
+                $Pts->first_bag_offloaded = $request->first_bag_offloaded;
+            }
+            if (!is_null($request->last_bag_offloaded)) {
+                $Pts->last_bag_offloaded = $request->last_bag_offloaded;
+            }
+
+
+            if (!is_null($request->catering_start)) {
+                $Pts->catering_start = $request->catering_start;
+            }
+            if (!is_null($request->catering_end)) {
+                $Pts->catering_end = $request->catering_end;
             }
             if (!is_null($request->jetway_steps)) {
                 $Pts->jetway_steps = $request->jetway_steps;
@@ -3575,6 +3621,52 @@ class FlightCommController extends Controller
             $group_3 = trim($group_3);
         }
 
+        $group_4 ="";
+        $before_arrival = !empty($request->before_arrival)?$request->before_arrival : '';
+        $before_departure = !empty($request->before_departure)?$request->before_departure : '';
+        $after_departure = !empty($request->after_departure)?$request->after_departure : '';
+
+        $group_4 .= '<table class="table chat-table">
+                 <thead>
+                    <tr>
+                        <th colspan="8">F.O.D.</th>
+                    </tr>
+                </thead>
+                <tbody>';
+
+        if (!empty($before_arrival)) {
+            $before_arrival = !empty($before_arrival) ? $this->highlightChanges($trc_exist->before_arrival ?? '', $before_arrival) : ($trc_exist->before_arrival ?? null);
+
+            $group_4 .= '<tr>';
+            $group_4 .= '<td>Before Arrival</td>';
+            $group_4 .= '<th>' . $before_arrival . '</th>';
+            $group_4 .= '</tr>';
+        }
+
+        if (!empty($before_departure)) {
+            $before_departure = !empty($before_departure) ? $this->highlightChanges($trc_exist->before_departure ?? '', $before_departure) : ($trc_exist->before_departure ?? null);
+
+            $group_4 .= '<tr>';
+            $group_4 .= '<td>Before Departure</td>';
+            $group_4 .= '<th>' . $before_departure . '</th>';
+            $group_4 .= '</tr>';
+        }
+
+        if (!empty($after_departure)) {
+            $after_departure = !empty($after_departure) ? $this->highlightChanges($trc_exist->after_departure ?? '', $after_departure) : ($trc_exist->after_departure ?? null);
+
+            $group_4 .= '<tr>';
+            $group_4 .= '<td>After Departure</td>';
+            $group_4 .= '<th>' . $after_departure . '</th>';
+            $group_4 .= '</tr>';
+        }
+
+        $group_4 .= '</tbody></table>';
+
+        $group_4 = preg_replace('/\s+/', ' ', $group_4);
+        $group_4 = trim($group_4);
+
+
         if (!is_null($request->aircraft_type_id)) {
             $flight_update_array['aircraft_type_id']   =  $request->aircraft_type_id;
             $flight_seq_update_array['aircraft_type_id']   =  $request->aircraft_type_id;
@@ -3607,6 +3699,16 @@ class FlightCommController extends Controller
 
 
         if ($trc_exist) {
+            if (!is_null($request->before_arrival)) {
+                $trc_exist->before_arrival = $request->before_arrival;
+            }
+            if (!is_null($request->before_departure)) {
+                $trc_exist->before_departure = $request->before_departure;
+            }
+            if (!is_null($request->after_departure)) {
+                $trc_exist->after_departure = $request->after_departure;
+            }
+
             if (!is_null($request->name)) {
                 $trc_exist->name = $request->name;
             }
@@ -3714,6 +3816,15 @@ class FlightCommController extends Controller
             $trc_exist->save();
         } else {
             $trc = new TRC();
+            if (!is_null($request->before_arrival)) {
+                $trc->before_arrival = $request->before_arrival;
+            }
+            if (!is_null($request->before_departure)) {
+                $trc->before_departure = $request->before_departure;
+            }
+            if (!is_null($request->after_departure)) {
+                $trc->after_departure = $request->after_departure;
+            }
             if (!is_null($request->name)) {
                 $trc->name = $request->name;
             }
@@ -3819,11 +3930,11 @@ class FlightCommController extends Controller
             $trc->save();
         }
 
-        if (!empty($group_1) || !empty($group_2) || !empty($group_3)) {
+        if (!empty($group_1) || !empty($group_2) || !empty($group_3) || !empty($group_4)) {
             $data = [
                 'flight_id' => $request->flight_id,
                 'sender_id' => Auth::user()->id,
-                'other' => "<div class='rounded'>$group_1$group_2$group_3</div>",
+                'other' => "<div class='rounded'>$group_1$group_2$group_3$group_4</div>",
                  'message_from' =>  'TRC'
             ];
 
@@ -3922,6 +4033,324 @@ class FlightCommController extends Controller
         $flightNumbers = FlightNumber::where('airline_id', $request->airline_id)->select('id', 'flight_info')->get();
         return response()->json($flightNumbers);
     }
+
+    public function get_fhr_form(Request $request)
+    {
+        $flight_id  =   $request->flight_id;
+        $flight     =   Flight::select('airline_id')->where('id',$flight_id)->first();
+        $lastfhr    =   Fhr::where('flight_id',$flight_id)->pluck('value', 'name');
+
+
+        $airline_fhr_fields = \App\Models\Admin\AirlineFhrField::where('airline_id',$flight->airline_id)->get();
+
+        return view('pages.apps.flight-comms.partials.fhr_bottom',compact('airline_fhr_fields','lastfhr'));
+    }
+
+    public function get_pts_form(Request $request)
+    {
+        $flight_id  =   $request->flight_id;
+        $flight     =   Flight::select('airline_id')->where('id',$flight_id)->first();
+        $airline_pts_fields = AirlinePtsField::where('airline_id',$flight->airline_id)->pluck('field_name')->toArray();
+        $lastpts = Pts::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
+
+        return view('pages.apps.flight-comms.partials.pts_bottom',compact('airline_pts_fields','lastpts'));
+    }
+
+    public function addNewStaffData(Request $request)
+    {
+        $flight_id = $request->flight_id;
+        $flight    =   Flight::where('id',$flight_id)->first();
+
+        $airline_id = $flight->airline_id;
+
+       $rosterservices = RosterService::where('flight_id', $flight_id)->get();
+
+        if ($rosterservices->isNotEmpty()) {
+
+            $rosterServiceClients = RosterServiceClient::where('flight_id', $flight_id)
+                ->where('airline_id', $airline_id)
+                ->get();
+
+           $roster = Roster::where('id', $rosterservices[0]->roster_id)->first();
+           $airport_id =  $roster ? $roster->airport_id : 0;
+        }else{
+
+           $airport_id = 0;
+            $rosterServiceClients = collect();
+       }
+
+
+
+        $emp = Employee::with('user.staffAirlineServices')
+            ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+                $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
+            })
+            ->orderBy('first_name')
+            ->get();
+
+        $employees = $emp->isNotEmpty() ? $emp : collect();
+
+
+
+        return view('pages.apps.flight-comms.partials.staff_bottom', compact('rosterservices',
+            'flight','rosterServiceClients','employees'));
+    }
+
+    public function staff_remove(Request $request)
+    {
+        $rosterServiceEmp = RosterServiceClient::findOrFail($request->id);
+
+
+
+        $employee = Employee::find($rosterServiceEmp->employee_id);
+        $service = AirlineSlaService::find($rosterServiceEmp->sla_id);
+
+        // Record the removal action in the chat
+        $group = '<table class="table chat-table">
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Removed Employee</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+
+                        <td>' . $service->abbr . '</td>
+                        <td>' . $employee->first_name . ' ' . $employee->last_name . '</td>
+                    </tr>
+                </tbody>
+            </table>';
+
+        // Prepare data for the chat
+        $data = [
+            'flight_id'    => $rosterServiceEmp->flight_id,
+            'sender_id'    => Auth::user()->id,
+            'other'        => "<div class='rounded'>$group</div>",
+            'message_from' => 'STAFF',
+        ];
+
+        // Save the chat record
+        $chat = Chat::create($data);
+
+        if (!empty($chat)) {
+            // Fetch all users except the sender
+            $users = User::where('id', '!=', Auth::user()->id)->pluck('id');
+
+            // Create chat recipients for each user
+            $recipients = $users->map(function ($user_id) use ($chat) {
+                return [
+                    'chat_id'      => $chat->id,
+                    'recipient_id' => $user_id,
+                    'created_at'   => now(),
+                    'updated_at'   => now(),
+                ];
+            });
+
+            // Insert all recipients in a single query
+            ChatRecipient::insert($recipients->toArray());
+        }
+
+        // Delete the roster service employee record
+         $rosterServiceEmp->delete();
+
+        return response()->json(['status'=>'success']);
+    }
+
+
+
+    public function staff_save(Request $request)
+    {
+
+        $roster_services = $request->services;
+        $serviceTimes = $request->serviceTimes;
+        $employees = $request->employees;
+
+        foreach ($roster_services as $service) {
+
+            if ($service['ischecked'] != 1) {
+                continue; // Skip unselected services
+            }
+
+            $roster_id = $service['roster_id'];
+            $service_id = $service['service_id'];
+            $airline_id = $service['airline_id'];
+            $flight_id = $service['flight_id'];
+
+            // Find the matching service time for the current service
+            $serviceTime = collect($serviceTimes)->firstWhere('employee_id', $employees[0] ?? null);
+
+            if (!$serviceTime) {
+                continue;
+            }
+
+            $employee_id = $serviceTime['employee_id'];
+
+            // Extract SLA, planned, and actual times
+            $startTimeSla = $serviceTime['startTimeSla'];
+            $releaseTimeSla = $serviceTime['releaseTimeSla'];
+            $startTimePln = $serviceTime['startTimePln'];
+            $releaseTimePln = $serviceTime['releaseTimePln'];
+            $startTimeAct = $serviceTime['startTimeAct'];
+            $releaseTimeAct = $serviceTime['releaseTimeAct'];
+
+            // Get the roster
+            $roster = Roster::where('id', $roster_id)->first();
+            if (!$roster) {
+                continue; // Skip if roster not found
+            }
+
+            // Update or create the roster service
+            $rosterService = RosterService::updateOrCreate(
+                [
+                    'roster_id' => $roster_id,
+                    'flight_id' => $flight_id,
+                    'service_id' => $service_id,
+                ],
+                [
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]
+            );
+
+            // Convert times to the desired format
+            $formattedDate = Carbon::parse($startTimeSla)->format('Y-m-d');
+            $sla_time_in = Carbon::parse($startTimeSla)->format('Y-m-d H:i');
+            $sla_time_out = Carbon::parse($releaseTimeSla)->format('Y-m-d H:i');
+            $start_time_act = $startTimeAct ? Carbon::parse($startTimeAct)->format('Y-m-d H:i') : null;
+            $release_time_act = $releaseTimeAct ? Carbon::parse($releaseTimeAct)->format('Y-m-d H:i') : null;
+            $start_time_pln = $startTimePln ? Carbon::parse($startTimePln)->format('Y-m-d H:i') : null;
+            $release_time_pln = $releaseTimePln ? Carbon::parse($releaseTimePln)->format('Y-m-d H:i') : null;
+
+            // Get department ID from Employee
+            $employee = Employee::where('id', $employee_id)->select('department_id')->first();
+            if (!$employee) {
+                continue; // Skip if employee not found
+            }
+
+            // Get dep, arr, and turnaround services
+            $rosterDate = RosterServiceClient::where('roster_id', $roster_id)
+                ->select('dep_service', 'arr_service', 'turn_around_service')
+                ->first();
+
+            // Ensure rosterDate is valid
+            if (!$rosterDate) {
+                continue;
+            }
+
+            // Create a new roster service client
+            RosterServiceClient::create([
+                'roster_id' => $roster->id,
+                'roster_service_id' => $rosterService->id,
+                'employee_id' => $employee_id,
+                'department_id' => $employee->department_id,
+                'airline_id' => $airline_id,
+                'flight_id' => $flight_id,
+                'airport_id' => $roster->airport_id,
+                'roster_type_id' => 1,
+                'sla_id' => $service_id,
+                'is_active' => 1,
+                'date' => $formattedDate,
+                'time_in' => $start_time_pln,
+                'time_out' => $release_time_pln,
+                'actual_time_in' => $start_time_act,
+                'actual_time_out' => $release_time_act,
+                'dep_service' => $rosterDate->dep_service,
+                'arr_service' => $rosterDate->arr_service,
+                'turn_around_service' => $rosterDate->turn_around_service,
+                'sla_time_in' => $sla_time_in,
+                'sla_time_out' => $sla_time_out,
+                'created_at' => now(),
+                'updated_at' => now(),
+                'user_id' => Auth::user()->id,
+                'last_modified_by_id' => Auth::user()->id,
+                'user_ip' => $request->ip(),
+            ]);
+        }
+
+        $group = '';
+        $group .= '<table class="table chat-table">
+             <thead>
+                <tr>
+                    <th>Service Name</th>
+                    <th>Employee Names</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($roster_services as $service) {
+            $service_id = $service['service_id'];
+
+
+            $airlineSla = AirlineSlaService::find($service_id);
+            if (!$airlineSla || $service['ischecked'] != 1) {
+                continue; // Skip if service is not selected or not found
+            }
+
+
+            $employeeNames = [];
+
+            foreach ($employees as $employee_id) {
+                // Fetch employee details
+                $emp = Employee::select('first_name', 'last_name')->find($employee_id);
+                if (!$emp) {
+                    continue; // Skip if employee not found
+                }
+
+                $employeeNames[] = $emp->first_name . ' ' . $emp->last_name;
+            }
+
+            // Join the employee names with commas
+            $employeeNamesString = implode(', ', $employeeNames);
+
+            $group .= '
+            <tr>
+                <td>' . $airlineSla->abbr . '</td>
+                <td>' . $employeeNamesString . '</td>
+            </tr>';
+        }
+
+        $group .= '</tbody></table>';
+
+// Clean up the HTML string
+        $group = trim(preg_replace('/\s+/', ' ', $group));
+
+// Prepare data for the chat
+        $data = [
+            'flight_id'    => $request->flight_id,
+            'sender_id'    => Auth::user()->id,
+            'other'        => "<div class='rounded'>$group</div>",
+            'message_from' => 'STAFF',
+        ];
+
+        // Save the chat record
+        $chat = Chat::create($data);
+
+        if (!empty($chat)) {
+            // Fetch all users except the sender
+            $users = User::where('id', '!=', Auth::user()->id)->pluck('id');
+
+            // Create chat recipients for each user
+            $recipients = $users->map(function ($user_id) use ($chat) {
+                return [
+                    'chat_id'      => $chat->id,
+                    'recipient_id' => $user_id,
+                    'created_at'   => now(),
+                    'updated_at'   => now(),
+                ];
+            });
+
+            // Insert all recipients in a single query
+            ChatRecipient::insert($recipients->toArray());
+        }
+
+
+
+
+
+        return response()->json(['status' => 'success']);
+    }
+
 
 
 }
