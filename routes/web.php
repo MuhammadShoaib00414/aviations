@@ -99,30 +99,7 @@ Route::get('email-test', function () {
     dd('done');
 });
 
-Route::get('/logout', function () {
-    Auth::logout();
-    session()->flush();
-    return redirect()->route('login');
-})->name('logout');
 
-Route::post('/update-activity', function () {
-    if (Auth::check()) {
-        // Check if user has been inactive for 30 minutes
-        $lastActivity = session('last_activity');
-        if ($lastActivity) {
-            $lastActivityTime = Carbon::parse($lastActivity);
-            if (Carbon::now()->diffInMinutes($lastActivityTime) >= 30) {
-                Auth::logout();
-                session()->flush();
-                return response()->json(['status' => 'logout'], 401);
-            }
-        }
-
-        session(['last_activity' => Carbon::now()]);
-        return response()->json(['status' => 'active']);
-    }
-    return response()->json(['status' => 'unauthorized'], 401);
-})->middleware('web');
 
 //Route::get('test-email', function () {
 //    $delayCode = App\Models\Admin\DelayCode::find(51);
