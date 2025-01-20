@@ -231,7 +231,8 @@ class StaffController extends Controller
         $maxHour = Setting::where('name', 'max_hour')->value('value');
         $minHours = Setting::where('name', 'min_hours')->value('value');
         $leaveType = LeaveType::get()->toArray();
-        $airports = DB::table('airports')->where('handling_airport', 1)->get();
+        $airports = DB::table('airports')->where('handling_airport', 1)->
+        orwhere('handling_airport', 2)->get();
         $companies = Company::where('status', 1)->get();
 
         return view('pages.apps.hr-module.staff-list.create', compact('companies', 'leaveType', 'maxHour', 'minHours', 'users', 'airports', 'employees', 'employeesId', 'departments', 'designations', 'documents', 'branches', 'company_settings'));
@@ -817,8 +818,9 @@ class StaffController extends Controller
         $employees_airport = Employee::whereHas('airports', function ($query) {
             $query->where('handling_airport', 1);
         })->with('airports')->get();
-        $allAirports = Airport::where('handling_airport', '>=', 1)->get();
 
+        $allAirports = Airport::where('handling_airport', 1)
+        ->orwhere('handling_airport', 2)->get();
         $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
         $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
 
@@ -832,6 +834,7 @@ class StaffController extends Controller
         $day_off = EmployeeOffDay::where('employee_id', $id)->first();
         $user = \Auth::user();
 
+        
         if ($user->type === 'user') {
             return view('pages.apps.hr-module.staff-list.user-profile.user-view-profile', compact(
                 'positionName',
