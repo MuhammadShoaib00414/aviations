@@ -45,7 +45,7 @@
                     <hr class="m-0">
                     <div class="col-lg-2 col-sm-6 mt-4 ">
                         <label class="mb-0 w-60px ms-2">Airline</label>
-                        <select class="input rounded h-25px" id="airline_id" name="airlines_ids">
+                        <select class="input rounded " id="airline_id" name="airlines_ids[]" multiple>
                             <option value="" selected disabled>Select airline</option>
                             @foreach ($airlines as $airline)
                                 <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
@@ -92,7 +92,7 @@
                             <select name="year" id="yearSelect" class="input rounded h-25px">
                                 <option value="" selected disabled>Select Year</option>
                                 @for ($year = $currentYear; $year >= 2018; $year--)
-                                    <option value="{{ $year }}">{{ $year }}</option>
+                                <option value="{{ $year }}" {{ $year == $currentYear ? 'selected' : '' }}>{{ $year }}</option>
                                 @endfor
                             </select>
                         </div>
@@ -101,22 +101,25 @@
                         <div>
                             <label class=" fs-7 my-0 ms-2">Month</label>
                         </div>
+                        <?php
+                        $currentMonth = date('n'); // Get the current month as a number (1-12)
+                        ?>
                         <div class="d-flex">
                             {{-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio"> --}}
                             <select name="month" id="monthSelect" class="input rounded h-25px ">
-                                <option value="" selected disabled>Select Month</option>
-                                <option value="1">Jan</option>
-                                <option value="2">Feb</option>
-                                <option value="3">Mar</option>
-                                <option value="4">Apr</option>
-                                <option value="5">May</option>
-                                <option value="6">Jun</option>
-                                <option value="7">Jul</option>
-                                <option value="8">Aug</option>
-                                <option value="9">Sep</option>
-                                <option value="10">Oct</option>
-                                <option value="11">Nov</option>
-                                <option value="12">Dec</option>
+                                <option value="" disabled>Select Month</option>
+                                <option value="1" {{ $currentMonth == 1 ? 'selected' : '' }}>Jan</option>
+                                <option value="2" {{ $currentMonth == 2 ? 'selected' : '' }}>Feb</option>
+                                <option value="3" {{ $currentMonth == 3 ? 'selected' : '' }}>Mar</option>
+                                <option value="4" {{ $currentMonth == 4 ? 'selected' : '' }}>Apr</option>
+                                <option value="5" {{ $currentMonth == 5 ? 'selected' : '' }}>May</option>
+                                <option value="6" {{ $currentMonth == 6 ? 'selected' : '' }}>Jun</option>
+                                <option value="7" {{ $currentMonth == 7 ? 'selected' : '' }}>Jul</option>
+                                <option value="8" {{ $currentMonth == 8 ? 'selected' : '' }}>Aug</option>
+                                <option value="9" {{ $currentMonth == 9 ? 'selected' : '' }}>Sep</option>
+                                <option value="10" {{ $currentMonth == 10 ? 'selected' : '' }}>Oct</option>
+                                <option value="11" {{ $currentMonth == 11 ? 'selected' : '' }}>Nov</option>
+                                <option value="12" {{ $currentMonth == 12 ? 'selected' : '' }}>Dec</option>
                             </select>
                         </div>
                     </div>
@@ -143,7 +146,14 @@
                             <span class="path2"></span>
                         </i>
                     </button>
-
+                    <button id="exportButton2" type="button"
+                        class="submitButton submitButton-info h-36px d-flex justify-content-center align-items-center w-auto px-3 me-3">
+                        <span class="me-5">Direct airline Export</span>
+                        <i class="ki-duotone ki-exit-up fs-2 text-light">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                    </button>
                     <button id="resetButton" type="button"
                         class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
                         fdprocessedid="nkv37y">
@@ -369,7 +379,10 @@
 
         const params = new URLSearchParams();
 
-        if (airline) params.append('airlines_ids', airline);
+        // if (airline) params.append('airlines_ids', airline);
+        if (airline && airline.length) {
+            airline.forEach(airline => params.append('airlines_ids[]', airline)); // Append each airport
+        }
         if (airports && airports.length) {
             airports.forEach(airport => params.append('airport_iata_code[]', airport)); // Append each airport
         }
@@ -381,6 +394,36 @@
 
         // Redirect with dynamically generated query string
         window.location.href = `/export-to-excel?${params.toString()}`;
+    });
+
+
+    $('#exportButton2').on('click', function() {
+        const airline = $('#airline_id').val();
+        const airports = $('#airport').val(); 
+        const fromDate = $('#fromDate').val();
+        const toDate = $('#toDate').val();
+        const year = $('#yearSelect').val();
+        const month = $('#monthSelect').val();
+        const period = $('#periodSelect').val();
+
+        const params = new URLSearchParams();
+
+        // if (airline) params.append('airlines_ids', airline);
+        if (airline && airline.length) {
+            airline.forEach(airline => params.append('airlines_ids[]', airline)); // Append each airport
+            console.log(airline);
+        }
+        if (airports && airports.length) {
+            airports.forEach(airport => params.append('airport_iata_code[]', airport)); // Append each airport
+        }
+        if (fromDate) params.append('fromDate', fromDate);
+        if (toDate) params.append('toDate', toDate);
+        if (year) params.append('year', year);
+        if (month) params.append('month', month);
+        if (period) params.append('period', period);
+
+        // Redirect with dynamically generated query string
+        window.location.href = `/export-to-excel-Airline?${params.toString()}`;
     });
 
     document.addEventListener("DOMContentLoaded", function() {

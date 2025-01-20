@@ -3526,7 +3526,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         search: true, // Enable search
                         selectAll: true // Enable "Select All" option
                     });
-
                 },
                 error: function (xhr, status, error) {
                     alert("Failed to fetch staff data. Please try again.");
