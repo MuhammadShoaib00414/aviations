@@ -71,6 +71,7 @@ use App\Http\Controllers\AssetInventoryController;
 use Flasher\Laravel\Facade\Flasher;
 use GuzzleHttp\Middleware;
 use App\Http\Controllers\OTPNetworkController;
+use App\Http\Controllers\PDFController;
 use Illuminate\Support\Facades\Auth;
 
 use App\Mail\DelayNotificationMail;
@@ -105,6 +106,10 @@ Route::get('email-test', function () {
 //        return 'No DelayCode found!';
 //    }
 //});
+
+Route::get('/read-pdf', [PDFController::class, 'processPDF']);
+Route::get('/test-read-pdf', [PDFController::class, 'testReadPdf']);
+
 
 Route::post('/detect-delay-code', [DelayCodeController::class, 'detectAndNotifyDelayCode']);
 Route::get('/user/{id}/logs', [UserManagementController::class, 'showUserLogs'])->name('usercheck.logs');
