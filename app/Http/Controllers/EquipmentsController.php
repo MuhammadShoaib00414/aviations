@@ -373,12 +373,12 @@ class EquipmentsController extends Controller
             EquipmentAssignment::updateOrCreate(
                 ['equipment_id' => $validated['equipment_id']], // Search criteria
                 [
-                    'accountability' => $validated['accountability'],
+                    'accountability' => $validated['accountability'] ?? 'no',
                     'acc_attachment' => $validated['acc_attachment'],
                     'acc_department' => $validated['acc_department'],
                     'acc_position' => $validated['acc_position'],
                     'acc_staff' => $validated['acc_staff'],
-                    'assign_staff' => $validated['assign_staff'],
+                    'assign_staff' => $validated['assign_staff'] ?? 'no',
                     'asset_location' => $validated['asset_location'],
                     'attachment' => $validated['attachment'],
                     'department_id' => $validated['department_id'],
@@ -548,18 +548,18 @@ if ($EquipmentsAssign) {
 
     public function deleteDocument($id)
     {
-        // Fetch the asset assignment by ID
+   
         $equipment = EquipmentAssignment::where('equipment_id', $id)->firstOrFail();
         // dd($Comment);
         if ($equipment->attachment) {
-            // Construct the full file path
+            
             $filePath = public_path($equipment->attachment);
 
             // Check if the file exists
             if (file_exists($filePath)) {
-                // Delete the file from the server
+               
                 unlink($filePath);
-                $equipment->attachment = null; // Remove the file reference in the database
+                $equipment->attachment = null; 
                 $equipment->save();
 
                 Flasher::addSuccess('Document deleted successfully!');
@@ -592,7 +592,7 @@ if ($EquipmentsAssign) {
 
     public function updateEquipment(Request $request, $id)
     {
-        // Find the asset by ID or fail
+        
         $equipments = Equipment::find($id);
         if (!$equipments) {
             return response()->json([
@@ -695,11 +695,11 @@ if ($EquipmentsAssign) {
 
     public function destroy($id)
     {
-        // Find and delete the asset
+       
         $equipemts = Equipment::findOrFail($id);
         $equipemts->delete();
 
-        // Find and delete the related AssetAssignment, if it exists
+        
         $equipemtsassign = EquipmentAssignment::where('equipment_id', $id)->first();
         if ($equipemtsassign) {
             $equipemtsassign->delete();
