@@ -148,8 +148,8 @@
                     pageLength: 500,
                     buttons: [{
                             extend: 'excelHtml5',
-                            title: () => "Airline Information",
-                            filename: 'Airline_Info_' + new Date().toISOString().slice(0, 10),
+                            title: () => "Airline Services",
+                            filename: 'Airline_Services_' + new Date().toISOString().slice(0, 10),
                             exportOptions: {
                                 columns: ':visible' // Export only visible columns
                             }
@@ -160,7 +160,7 @@
                         },
                         {
                             extend: 'pdfHtml5',
-                            title: () => "Airline Information",
+                            title: () => "Airline Services",
                             orientation: 'landscape',
                             pageSize: 'A2',
                             customize: (doc) => {
@@ -396,24 +396,24 @@
                     }
                     TblCrudAirlineService.refreshTable();
                 });
-            });
-            $('.exportCsv').on('click', function() {
-                Servicetables.button('.buttons-csv').trigger(); // Trigger CSV export
-            });
+                $('.exportCsv').on('click', function() {
+                    Servicetables.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
-            // Export to Excel
-            $('.exportExcel').on('click', function() {
-                Servicetables.button('.buttons-excel').trigger(); // Trigger Excel export
-            });
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    Servicetables.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
 
-            // Export to PDF
-            $('.exportPdf').on('click', function() {
-                Servicetables.button('.buttons-pdf').trigger(); // Trigger PDF export
-            });
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    Servicetables.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
 
-            // Trigger Copy to Clipboard
-            $('.copyToClipboard').on('click', function() {
-                Servicetables.button('.buttons-copy').trigger();
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    Servicetables.button('.buttons-copy').trigger();
+                });
             });
             $(document).on('click', '[id^="editBtn_"]', function() {
                 var rowId = $(this).data('service-id');

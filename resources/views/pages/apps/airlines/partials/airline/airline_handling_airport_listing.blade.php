@@ -195,29 +195,25 @@
                 ],
             });
 
-            $('#airlineHandlingAirportSearch').on('keyup', function() {
-                AirlineHandlingAiport.search($('#airlineHandlingAirportSearch').val()).draw();
+            $('.exportCsv').on('click', function() {
+                AirlineHandlingAiport.button('.buttons-csv').trigger(); // Trigger CSV export
             });
 
+            // Export to Excel
+            $('.exportExcel').on('click', function() {
+                AirlineHandlingAiport.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdf').on('click', function() {
+                AirlineHandlingAiport.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard').on('click', function() {
+                AirlineHandlingAiport.button('.buttons-copy').trigger();
+            });
         };
-        $('.exportCsv').on('click', function() {
-            AirlineHandlingAiport.button('.buttons-csv').trigger(); // Trigger CSV export
-        });
-
-        // Export to Excel
-        $('.exportExcel').on('click', function() {
-            AirlineHandlingAiport.button('.buttons-excel').trigger(); // Trigger Excel export
-        });
-
-        // Export to PDF
-        $('.exportPdf').on('click', function() {
-            AirlineHandlingAiport.button('.buttons-pdf').trigger(); // Trigger PDF export
-        });
-
-        // Trigger Copy to Clipboard
-        $('.copyToClipboard').on('click', function() {
-            AirlineHandlingAiport.button('.buttons-copy').trigger();
-        });
         $('#airline_handling_airports').on('click', function() {
             airline_handling_airports();
         });
