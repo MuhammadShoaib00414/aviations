@@ -14,12 +14,15 @@
         #tableContainer {
             display: none;
         }
+
         .text-success {
             color: #25ab62 !important
         }
+
         .select2-results__option {
             font-size: 12px
         }
+
         .select2-container .select2-selection--single .select2-selection__rendered {
             margin-top: 2px !important;
             padding-left: 3px !important;
@@ -132,7 +135,7 @@
             </div>
             <div class="card-footer p-3">
                 <div class="d-flex justify-content-end">
-                    <button id="exportButton" type="button"
+                    <button {{-- id="exportButton" --}} type="button" data-bs-toggle="modal" data-bs-target="#directExport"
                         class="submitButton submitButton-info h-36px d-flex justify-content-center align-items-center w-auto px-3 me-3">
                         <span class="me-5">Direct Export</span>
                         <i class="ki-duotone ki-exit-up fs-2 text-light">
@@ -308,6 +311,133 @@
             <tbody>
             </tbody>
         </table>
+    </div>
+    <div class="modal fade" id="directExport" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Direct Export
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2">
+                    <div class="row">
+                        <div class="col-lg-3 col-sm-6 mt-4 ">
+                            <label class="mb-0 w-60px ms-2">Airline</label>
+                            <select class="input rounded h-25px" id="airline_id" name="airlines_ids">
+                                <option value="" selected disabled>Select airline</option>
+                                @foreach ($airlines as $airline)
+                                    <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                        data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                        {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 mt-4  ">
+                            <label class="mb-0 w-60px ms-2">Airport</label>
+                            <select class="input  rounded h-25px multiselect" id="airport"
+                                name="airport_iata_code[]" multiple>
+                                @foreach ($handling as $codes)
+                                    <option value="{{ $codes->iata_code }}">
+                                        {{ $codes->icao_code }} | {{ $codes->iata_code }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 mt-4 ">
+                            <div>
+                                <label class=" fs-7 my-0 ms-lg-9">From</label>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
+                                    id="fromToRadio">
+                                <input type="text" class="datepicker input rounded h-25px ms-2" id="fromDate"
+                                    disabled>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 mt-4   ">
+                            <label class="my-0 ms-2">To </label>
+                            <input type="text" class="datepicker input rounded h-25px" id="toDate" disabled>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 mt-4  ">
+                            <div>
+                                <label class=" fs-7 my-0 ms-2">Year</label>
+                            </div>
+                            <?php
+                            $currentYear = date('Y');
+                            ?>
+                            <div class="d-flex">
+                                <select name="year" id="yearSelect" class="input rounded h-25px">
+                                    <option value="" selected disabled>Select Year</option>
+                                    @for ($year = $currentYear; $year >= 2018; $year--)
+                                        <option value="{{ $year }}">{{ $year }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 mt-4  ">
+                            <div>
+                                <label class=" fs-7 my-0 ms-2">Month</label>
+                            </div>
+                            <div class="d-flex">
+                                {{-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio"> --}}
+                                <select name="month" id="monthSelect" class="input rounded h-25px ">
+                                    <option value="" selected disabled>Select Month</option>
+                                    <option value="1">Jan</option>
+                                    <option value="2">Feb</option>
+                                    <option value="3">Mar</option>
+                                    <option value="4">Apr</option>
+                                    <option value="5">May</option>
+                                    <option value="6">Jun</option>
+                                    <option value="7">Jul</option>
+                                    <option value="8">Aug</option>
+                                    <option value="9">Sep</option>
+                                    <option value="10">Oct</option>
+                                    <option value="11">Nov</option>
+                                    <option value="12">Dec</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 mt-4   ">
+                            <div>
+                                <label class=" fs-7 my-0 ms-2 ms-lg-9">Period</label>
+                            </div>
+                            <div class="d-flex">
+                                <div class="w-25px">
+                                </div> <select id="periodSelect" class="input rounded h-25px">
+                                    <option value="" selected disabled>Select Period</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button {{-- id="exportButton" --}} type="button"
+                    class="submitButton submitButton-info h-36px d-flex justify-content-center align-items-center w-auto px-3 me-3">
+                    <span class="me-5">Export By Airline</span>
+                    <i class="ki-duotone ki-exit-up fs-2 text-light">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                </button>
+                <button {{-- id="exportButton" --}} type="button"
+                class="submitButton submitButton-yellow h-36px d-flex justify-content-center align-items-center w-auto px-3 me-3">
+                <span class="me-5">Export By Month</span>
+                <i class="ki-duotone ki-exit-up fs-2 text-light">
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                </i>
+            </button>
+
+                </div>
+            </div>
+        </div>
     </div>
 </x-default-layout>
 <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>

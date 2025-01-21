@@ -425,50 +425,116 @@
         // Redirect with dynamically generated query string
         window.location.href = `/export-to-excel-Airline?${params.toString()}`;
     });
+    document.addEventListener("DOMContentLoaded", function () {
+    const monthSelect = document.getElementById('monthSelect');
+    const yearSelect = document.getElementById('yearSelect');
+    const periodSelect = document.getElementById('periodSelect');
 
-    document.addEventListener("DOMContentLoaded", function() {
-        const monthSelect = document.getElementById('monthSelect');
-        const yearSelect = document.getElementById('yearSelect');
-        const periodSelect = document.getElementById('periodSelect');
+    // Default to the current year and month
+    const currentDate = new Date();
+    const currentYear = currentDate.getFullYear();
+    const currentMonth = currentDate.getMonth() + 1; // Months are zero-indexed
+    const currentDay = currentDate.getDate();
 
-        // Default to the current year
-        let selectedYear = new Date().getFullYear();
+    // Preselect the current year and month in the dropdowns
+    yearSelect.value = currentYear;
+    monthSelect.value = currentMonth;
 
-        // Update selectedYear if the user selects a year
-        yearSelect.addEventListener('change', function() {
-            selectedYear = parseInt(this.value) ||
-                selectedYear; // Use the selected year or default to the current year
-        });
+    // Function to update period options
+    function updatePeriodOptions(selectedYear, selectedMonth) {
+        // Clear existing options
+        periodSelect.innerHTML = '<option value="" selected disabled>Select Period</option>';
 
-        // Update period options based on the selected month and year
-        monthSelect.addEventListener('change', function() {
-            const month = parseInt(this.value); // Get the selected month as a number
+        // Determine the number of days in the selected month
+        const daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
 
-            // Clear existing options
-            periodSelect.innerHTML = '<option value="" selected disabled>Select Period</option>';
+        // Add monthly option
+        const monthlyOption = document.createElement('option');
+        monthlyOption.value = `monthly-${selectedYear}-${selectedMonth}`;
+        monthlyOption.textContent = 'Monthly';
+        periodSelect.appendChild(monthlyOption);
 
-            // Determine the number of days in the selected month
-            const daysInMonth = new Date(selectedYear, month, 0)
-                .getDate(); // Adjust for leap years if needed
+        // Add bi-monthly options
+        const biMonthly1Option = document.createElement('option');
+        biMonthly1Option.value = `bi-monthly-1-15-${selectedYear}-${selectedMonth}`;
+        biMonthly1Option.textContent = 'Bi-Monthly 1-15';
+        periodSelect.appendChild(biMonthly1Option);
 
-            // Add monthly option
-            const monthlyOption = document.createElement('option');
-            monthlyOption.value = `monthly-${selectedYear}-${month}`;
-            monthlyOption.textContent = 'Monthly';
-            periodSelect.appendChild(monthlyOption);
+        const biMonthly2Option = document.createElement('option');
+        biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${selectedYear}-${selectedMonth}`;
+        biMonthly2Option.textContent = `Bi-Monthly 16-${daysInMonth}`;
+        periodSelect.appendChild(biMonthly2Option);
 
-            // Add bi-monthly options
-            const biMonthly1Option = document.createElement('option');
-            biMonthly1Option.value = `bi-monthly-1-15-${selectedYear}-${month}`;
-            biMonthly1Option.textContent = 'Bi-Monthly 1-15';
-            periodSelect.appendChild(biMonthly1Option);
+        // Auto-select the appropriate period if it's the current year and month
+        if (selectedYear === currentYear && selectedMonth === currentMonth) {
+            if (currentDay <= 15) {
+                biMonthly1Option.selected = true;
+            } else {
+                biMonthly2Option.selected = true;
+            }
+        }
+    }
 
-            const biMonthly2Option = document.createElement('option');
-            biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${selectedYear}-${month}`;
-            biMonthly2Option.textContent = `Bi-Monthly 16-${daysInMonth}`;
-            periodSelect.appendChild(biMonthly2Option);
-        });
+    // Event listeners for user changes
+    yearSelect.addEventListener('change', function () {
+        const selectedYear = parseInt(this.value) || currentYear;
+        const selectedMonth = parseInt(monthSelect.value) || currentMonth;
+        updatePeriodOptions(selectedYear, selectedMonth);
     });
+
+    monthSelect.addEventListener('change', function () {
+        const selectedMonth = parseInt(this.value) || currentMonth;
+        const selectedYear = parseInt(yearSelect.value) || currentYear;
+        updatePeriodOptions(selectedYear, selectedMonth);
+    });
+
+    // **Initialize on Page Load**
+    updatePeriodOptions(currentYear, currentMonth); // Populate on default
+});
+
+    // document.addEventListener("DOMContentLoaded", function() {
+    //     const monthSelect = document.getElementById('monthSelect');
+    //     const yearSelect = document.getElementById('yearSelect');
+    //     const periodSelect = document.getElementById('periodSelect');
+
+    //     // Default to the current year
+    //     let selectedYear = new Date().getFullYear();
+
+    //     // Update selectedYear if the user selects a year
+    //     yearSelect.addEventListener('change', function() {
+    //         selectedYear = parseInt(this.value) ||
+    //             selectedYear; // Use the selected year or default to the current year
+    //     });
+
+    //     // Update period options based on the selected month and year
+    //     monthSelect.addEventListener('change', function() {
+    //         const month = parseInt(this.value); // Get the selected month as a number
+
+    //         // Clear existing options
+    //         periodSelect.innerHTML = '<option value="" selected disabled>Select Period</option>';
+
+    //         // Determine the number of days in the selected month
+    //         const daysInMonth = new Date(selectedYear, month, 0)
+    //             .getDate(); // Adjust for leap years if needed
+
+    //         // Add monthly option
+    //         const monthlyOption = document.createElement('option');
+    //         monthlyOption.value = `monthly-${selectedYear}-${month}`;
+    //         monthlyOption.textContent = 'Monthly';
+    //         periodSelect.appendChild(monthlyOption);
+
+    //         // Add bi-monthly options
+    //         const biMonthly1Option = document.createElement('option');
+    //         biMonthly1Option.value = `bi-monthly-1-15-${selectedYear}-${month}`;
+    //         biMonthly1Option.textContent = 'Bi-Monthly 1-15';
+    //         periodSelect.appendChild(biMonthly1Option);
+
+    //         const biMonthly2Option = document.createElement('option');
+    //         biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${selectedYear}-${month}`;
+    //         biMonthly2Option.textContent = `Bi-Monthly 16-${daysInMonth}`;
+    //         periodSelect.appendChild(biMonthly2Option);
+    //     });
+    // });
 
     $('.multiselect').multiselect({
         columns: 1,
@@ -699,11 +765,9 @@
             });
         }
 
-        // Filter Form Submit Handler
         $('#filterForm').on('submit', function(e) {
             e.preventDefault();
 
-            // Destroy DataTable if it already exists
             if ($.fn.DataTable.isDataTable('#BillingReportTable')) {
                 dataTable.destroy();
             }
