@@ -285,49 +285,7 @@
 <script>
     $(document).ready(function() {
 
-
-        // $('.staff_employees').on('change', function () {
-        //
-        //
-        //     const selectedEmployees = $(this).find('option:selected'); // Get selected employees
-        //     const slaTimeIn = $('.service-checkbox:checked').data('sla-time-in'); // SLA Time In
-        //     const slaTimeOut = $('.service-checkbox:checked').data('sla-time-out'); // SLA Time Out
-        //     var serviceId = $('.service-checkbox:checked').data('service_id'); // Get service ID
-        //
-        //     alert(serviceId);
-        //     const container = $(`#service-employee-container-${serviceId}`); // Container for appending employees
-        //
-        //     // Clear container to avoid duplicate entries
-        //     container.empty();
-        //
-        //     // Iterate through selected employees and append them
-        //     selectedEmployees.each(function () {
-        //         const employeeId = $(this).val();
-        //         const employeeName = $(this).text();
-        //
-        //         // Create the HTML block for the employee
-        //         const employeeRow = `
-        //         <div class="row" data-employee-id="${employeeId}">
-        //             <div class="col-sm-4">
-        //                 <strong>${employeeName}</strong>
-        //             </div>
-        //             <div class="col-sm-4">
-        //                 <label>SLA Time In:</label>
-        //                 <span>${slaTimeIn}</span>
-        //             </div>
-        //             <div class="col-sm-4">
-        //                 <label>SLA Time Out:</label>
-        //                 <span>${slaTimeOut}</span>
-        //             </div>
-        //         </div>
-        //     `;
-        //
-        //         // Append the row to the container
-        //         container.append(employeeRow);
-        //     });
-        // });
-
-
+        
         $('.service-checkbox').on('change', function () {
             // Get the latest checked service_id and SLA times
             var serviceId = $(this).data('service_id');
@@ -478,242 +436,33 @@
                 // Append the row to the container
                 container.append(employeeRow);
             });
+
+            initDateTimePicker();
         });
 
 
 
 
-
-
-
-
-
-
-
-        // $('.service-checkbox').on('change', function () {
-        //     const isChecked = $(this).is(':checked');
-        //     const serviceId = $(this).data('service_id'); // Get service ID
-        //     const container = $(`#service-employee-container-${serviceId}`); // Container for appending employees
-        //     const staffDropdown = $('#staff_employees'); // Employee dropdown
-        //
-        //     if (isChecked) {
-        //         // Clear the dropdown and container
-        //         staffDropdown.empty();
-        //         container.empty();
-        //
-        //         // Fetch employees based on service ID via AJAX
-        //         $.ajax({
-        //             url: `/getEmployeesByService/${serviceId}`, // API endpoint
-        //             method: 'GET',
-        //             success: function (response) {
-        //                 if (response && response.employees) {
-        //                     // Populate dropdown with employees
-        //                     staffDropdown.empty();
-        //                     response.employees.forEach(employee => {
-        //                         staffDropdown.append(
-        //                             `<option value="${employee.id}">${employee.first_name} ${employee.last_name}</option>`
-        //                         );
-        //                     });
-        //
-        //                     staffDropdown.multiselect({
-        //                         columns: 1,
-        //                         texts: {
-        //                             placeholder: 'Select',
-        //                             search: 'Search'
-        //                         },
-        //                         width: '100%',
-        //                         search: true, // Enable search
-        //                         selectAll: true // Enable "Select All" option
-        //                     });
-        //
-        //                     staffDropdown.multiselect('rebuild');
-        //                 } else {
-        //                     staffDropdown.append(
-        //                         '<option value="">No employees available</option>'
-        //                     );
-        //                 }
-        //             },
-        //             error: function () {
-        //                 alert('Failed to load employees for the selected SLA.');
-        //             },
-        //         });
-        //     } else {
-        //
-        //         // Clear dropdown and container if unchecked
-        //         staffDropdown.empty(); // Clear the dropdown
-        //         staffDropdown.multiselect('destroy').multiselect({ // Reinitialize empty multi-select
-        //             nonSelectedText: 'Select Staff',
-        //             buttonWidth: '100%',
-        //         });
-        //         container.empty(); // Clear the container
-        //     }
-        // });
-
-
-
-
-
-
-        // $('.service-checkbox').on('change', function() {
-        //     const isChecked = $(this).is(':checked');
-        //     const serviceId = $(this).data('service_id'); // Get service ID
-        //     const slaTimeIn = $(this).data('sla-time-in'); // SLA Time In
-        //     const slaTimeOut = $(this).data('sla-time-out'); // SLA Time Out
-        //     const employeeSelect = $('#staff_employees'); // Employee dropdown
-        //     const container = $(
-        //         `#service-employee-container-${serviceId}`); // Service-specific container
-        //
-        //     if (isChecked) {
-        //         // Clear the container to avoid duplicates
-        //         container.empty();
-        //
-        //         // Iterate over selected employees
-        //         employeeSelect.find('option:selected').each(function() {
-        //             const employeeName = $(this).text(); // Get employee name
-        //             const employeeId = $(this).val(); // Get employee ID
-        //
-        //             // Create a row for the selected employee
-        //             const employeeRow = `
-        //             <div class="row">
-        //                 <div class="col-sm-4 ps-5">
-        //                     <div class="row mt-2" data-employee-id="${employeeId}">
-        //                         <strong>${employeeName}</strong>
-        //                     </div>
-        //                 </div>
-        //
-        //                 <div class="col-sm-4 mt-2">
-        //                     <!-- SLA Time In Section -->
-        //                     <div class="row mb-1 justify-content-end display-n">
-        //                         <div class="col-8 p-0">
-        //                             <input type="hidden" id="start_time_sla" readonly disabled name="start_time_sla[]"
-        //                                    value="${slaTimeIn}" autocomplete="off" data-emp-id="${employeeId}"
-        //                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
-        //                         </div>
-        //                     </div>
-        //                     <div class="row mb-1 justify-content-center">
-        //                         <div class="col-3">
-        //                             <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
-        //                         </div>
-        //                         <div class="col-8 p-0 d-flex">
-        //                             <div class="no-padding" style="width: 100%;">
-        //                                 <input type="text" id="start_time_pln" name="start_time_pln[]"
-        //                                        value="${slaTimeIn}" autocomplete="off"
-        //                                        class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
-        //                             </div>
-        //                             <a class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_sla_start_time">
-        //                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-        //                                      stroke="currentColor" class="w-6 h-6 h-20px copy_sla_start_time">
-        //                                     <path stroke-linecap="round" stroke-linejoin="round"
-        //                                           d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-        //                                 </svg>
-        //                             </a>
-        //                         </div>
-        //                     </div>
-        //                     <div class="row justify-content-center">
-        //                         <div class="col-3">
-        //                             <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-        //                         </div>
-        //                         <div class="col-8 p-0 d-flex">
-        //                             <div class="no-padding" style="width: 100%;">
-        //                                 <input type="text" id="start_time_act" name="start_time_act[]"
-        //                                        autocomplete="off"
-        //                                        class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
-        //                             </div>
-        //                             <a class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_act_start_time">
-        //                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-        //                                      stroke="currentColor" class="w-6 h-6 h-20px copy_act_start_time">
-        //                                     <path stroke-linecap="round" stroke-linejoin="round"
-        //                                           d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-        //                                 </svg>
-        //                             </a>
-        //                         </div>
-        //                     </div>
-        //                 </div>
-        //
-        //                 <div class="col-sm-4 mt-2">
-        //                     <!-- SLA Time Out Section -->
-        //                     <div class="row mb-1 justify-content-end display-n">
-        //                         <div class="col-8 p-0">
-        //                             <input type="hidden" id="release_time_sla" readonly disabled name="release_time_sla[]"
-        //                                    value="${slaTimeOut}" autocomplete="off"
-        //                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
-        //                         </div>
-        //                     </div>
-        //                     <div class="row mb-1 justify-content-end">
-        //                         <div class="col-3">
-        //                             <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
-        //                         </div>
-        //                         <div class="col-8 p-0 d-flex">
-        //                             <div class="no-padding" style="width: 100%;">
-        //                                 <input type="text" id="release_time_pln" name="release_time_pln[]"
-        //                                        value="${slaTimeOut}" autocomplete="off"
-        //                                        class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
-        //                             </div>
-        //                             <a class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_sla_release_time">
-        //                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-        //                                      stroke="currentColor" class="w-6 h-6 h-20px copy_sla_release_time">
-        //                                     <path stroke-linecap="round" stroke-linejoin="round"
-        //                                           d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-        //                                 </svg>
-        //                             </a>
-        //                         </div>
-        //                     </div>
-        //                     <div class="row justify-content-end">
-        //                         <div class="col-3">
-        //                             <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-        //                         </div>
-        //                         <div class="col-8 p-0 d-flex">
-        //                             <div class="no-padding" style="width: 100%;">
-        //                                 <input type="text" id="release_time_act" name="release_time_act[]"
-        //                                        autocomplete="off"
-        //                                        class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
-        //                             </div>
-        //                             <a class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_act_release_time">
-        //                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-        //                                      stroke="currentColor" class="w-6 h-6 h-20px copy_act_release_time">
-        //                                     <path stroke-linecap="round" stroke-linejoin="round"
-        //                                           d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-        //                                 </svg>
-        //                             </a>
-        //                         </div>
-        //                     </div>
-        //                 </div>
-        //             </div>
-        //             `;
-        //
-        //
-        //             // Append employee row to the service-specific container
-        //             container.append(employeeRow);
-        //         });
-        //     } else {
-        //         // If unchecked, clear all employees under this service
-        //         container.empty();
-        //     }
-        //
-        //     initDateTimePicker();
-        //
-        // });
-
-        // function initDateTimePicker() {
-        //     $(".datetimepicker-input").datetimepicker({
-        //         format: 'Y-m-d H:i',
-        //         step: 5,
-        //         closeOnDateSelect: true,
-        //         onChangeDateTime: function(ct, $i) {
-        //             var formattedDate = moment(ct).format("DD H:mm");
-        //             if (formattedDate !== "Invalid date") {
-        //                 $(this).parent().find('.datetimepicker-view.active').focus().html(
-        //                     formattedDate).blur();
-        //             }
-        //             $(this).parent().find('.datetimepicker-view.active').css({
-        //                 'display': 'flex',
-        //                 'align-items': 'center'
-        //             });
-        //             $(this).parent().find('.datetimepicker-view.active').removeClass('active');
-        //             $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
-        //         }
-        //     });
-        // }
+        function initDateTimePicker() {
+            $(".datetimepicker-input").datetimepicker({
+                format: 'Y-m-d H:i',
+                step: 5,
+                closeOnDateSelect: true,
+                onChangeDateTime: function(ct, $i) {
+                    var formattedDate = moment(ct).format("DD H:mm");
+                    if (formattedDate !== "Invalid date") {
+                        $(this).parent().find('.datetimepicker-view.active').focus().html(
+                            formattedDate).blur();
+                    }
+                    $(this).parent().find('.datetimepicker-view.active').css({
+                        'display': 'flex',
+                        'align-items': 'center'
+                    });
+                    $(this).parent().find('.datetimepicker-view.active').removeClass('active');
+                    $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
+                }
+            });
+        }
 
 
 
