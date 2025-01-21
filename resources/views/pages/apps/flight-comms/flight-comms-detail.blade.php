@@ -3218,9 +3218,11 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     }
 
     // Staff Save Button
+
+
     function staff_save(){
-        var employeeSelect = document.getElementById('staff_employees');
-        var selectedEmployees = Array.from(employeeSelect.selectedOptions).map(option => option.value);
+        // var employeeSelect = document.getElementById('staff_employees');
+        // var selectedEmployees = Array.from(employeeSelect.selectedOptions).map(option => option.value);
 
         var services = $('input[name="service_id[]"]').map(function() {
             if ($(this).is(':checked')) {
@@ -3236,6 +3238,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 ischecked                : ischecked,
             };
         }).get();
+
+        var serviceEmployees = {};
+        $('input[name="service_id[]"]:checked').each(function () {
+            var serviceId = $(this).data('service_id');
+            var selectedEmployees = $(`.staff_${serviceId}`).val();
+            serviceEmployees[serviceId] = selectedEmployees || [];
+        });
+
+        console.log(serviceEmployees);
+
+
 
         var serviceTimes = [];
         $('input[name="start_time_sla[]"]').each(function (index) {
@@ -3259,7 +3272,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 url: 'flight-comm/staff_save',
                 data: {
                     flight_id: flight_id,
-                    employees: selectedEmployees,
+                    serviceEmployees: serviceEmployees,
                     services: services,
                     serviceTimes: serviceTimes,
                 },
@@ -3516,7 +3529,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
                     initDateTimePicker();
 
-                    $('#staff_employees').multiselect({
+                    $('.staff_employees').multiselect({
                         columns: 1,
                         texts: {
                             placeholder: 'Select',
