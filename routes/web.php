@@ -1077,7 +1077,9 @@ Route::get('/get-flight-number-by-airline', [FlightCommController::class, 'getFl
 Route::any('/flight-comm/addStaffData', [FlightCommController::class, 'addNewStaffData']);
 Route::any('/flight-comm/staff_save', [FlightCommController::class, 'staff_save'])->name('staff_save');
 Route::any('/flight-comm/staff_remove', [FlightCommController::class, 'staff_remove']);
-
+Route::any('/flight-comm/get_trc_form', [FlightCommController::class, 'get_upperTrc_form']);
+Route::any('/flight-comm/get_ckin_form', [FlightCommController::class, 'get_upperCKIN_form']);
+Route::any('/flight-comm/get_sod_form', [FlightCommController::class, 'get_sod_form']);
 Route::get('/getEmployeesByService/{id}', [FlightCommController::class, 'getEmployeesByService']);
 
 
