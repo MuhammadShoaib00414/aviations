@@ -2493,7 +2493,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
          aria-labelledby="toddlersLabel" aria-modal="true" >
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light modal-dialog-centered">
-                <div class="modal-header width-i darkbluebg text-white py-0 px-2">
+                <div class="modal-header w-100 darkbluebg text-white py-0 px-2">
                     <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         <span id="heading">Assign/edit Staff</span>
@@ -3218,9 +3218,11 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     }
 
     // Staff Save Button
+
+
     function staff_save(){
-        var employeeSelect = document.getElementById('staff_employees');
-        var selectedEmployees = Array.from(employeeSelect.selectedOptions).map(option => option.value);
+        // var employeeSelect = document.getElementById('staff_employees');
+        // var selectedEmployees = Array.from(employeeSelect.selectedOptions).map(option => option.value);
 
         var services = $('input[name="service_id[]"]').map(function() {
             if ($(this).is(':checked')) {
@@ -3236,6 +3238,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 ischecked                : ischecked,
             };
         }).get();
+
+        var serviceEmployees = {};
+        $('input[name="service_id[]"]:checked').each(function () {
+            var serviceId = $(this).data('service_id');
+            var selectedEmployees = $(`.staff_${serviceId}`).val();
+            serviceEmployees[serviceId] = selectedEmployees || [];
+        });
+
+        console.log(serviceEmployees);
+
+
 
         var serviceTimes = [];
         $('input[name="start_time_sla[]"]').each(function (index) {
@@ -3259,7 +3272,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 url: 'flight-comm/staff_save',
                 data: {
                     flight_id: flight_id,
-                    employees: selectedEmployees,
+                    serviceEmployees: serviceEmployees,
                     services: services,
                     serviceTimes: serviceTimes,
                 },
@@ -3516,7 +3529,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
                     initDateTimePicker();
 
-                    $('#staff_employees').multiselect({
+                    $('.staff_employees').multiselect({
                         columns: 1,
                         texts: {
                             placeholder: 'Select',
@@ -3526,7 +3539,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         search: true, // Enable search
                         selectAll: true // Enable "Select All" option
                     });
-
                 },
                 error: function (xhr, status, error) {
                     alert("Failed to fetch staff data. Please try again.");

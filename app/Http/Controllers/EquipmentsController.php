@@ -373,12 +373,12 @@ class EquipmentsController extends Controller
             EquipmentAssignment::updateOrCreate(
                 ['equipment_id' => $validated['equipment_id']], // Search criteria
                 [
-                    'accountability' => $validated['accountability'],
+                    'accountability' => $validated['accountability'] ?? 'no',
                     'acc_attachment' => $validated['acc_attachment'],
                     'acc_department' => $validated['acc_department'],
                     'acc_position' => $validated['acc_position'],
                     'acc_staff' => $validated['acc_staff'],
-                    'assign_staff' => $validated['assign_staff'],
+                    'assign_staff' => $validated['assign_staff'] ?? 'no',
                     'asset_location' => $validated['asset_location'],
                     'attachment' => $validated['attachment'],
                     'department_id' => $validated['department_id'],
@@ -421,21 +421,28 @@ class EquipmentsController extends Controller
     {
         $equipments = Equipment::with(['authorisedBy','orderBy','receiveBy','EquipmentsAssign.department', 'EquipmentsAssign.position', 'EquipmentsAssign.employee' ,'equipmentType'])
             ->get()
+
             ->map(function ($equipment) {
                 $EquipmentsAssign = $equipment->EquipmentsAssign; // Assuming this is a relationship returning one or many assignments
+// Check if $EquipmentsAssign exists
+if ($EquipmentsAssign) {
+    // Show department name
+    $dep = Department::where('id', $EquipmentsAssign->acc_department)->select('name')->first();
+    $acc_department = $dep ? $dep->name : 'N/A';
 
-                // show department name
-                $dep = Department::where('id', $EquipmentsAssign->acc_department)->select('name')->first();
-                $acc_department = $dep ? $dep->name : 'N/A';
+    // Show position name
+    $pos = Position::where('id', $EquipmentsAssign->acc_position)->select('name')->first();
+    $acc_position = $pos ? $pos->name : 'N/A';
 
-                // show position name
-                $pos = Position::where('id', $EquipmentsAssign->acc_position)->select('name')->first();
-                $acc_position = $pos ? $pos->name : 'N/A';
-
-                //show employee name
-                $emp = Employee::where('id', $EquipmentsAssign->employee_id)->select('name')->first();
-                $acc_staff = $emp ? $emp->name : 'N/A';
-
+    // Show employee name
+    $emp = Employee::where('id', $EquipmentsAssign->employee_id)->select('name')->first();
+    $acc_staff = $emp ? $emp->name : 'N/A';
+} else {
+    // Handle case where $EquipmentsAssign is null
+    $acc_department = 'N/A';
+    $acc_position = 'N/A';
+    $acc_staff = 'N/A';
+}
                 return [
                     'id' => $equipment->id,
                     'equipment_id' => $equipment->equipment_id,
@@ -541,18 +548,18 @@ class EquipmentsController extends Controller
 
     public function deleteDocument($id)
     {
-        // Fetch the asset assignment by ID
+   
         $equipment = EquipmentAssignment::where('equipment_id', $id)->firstOrFail();
         // dd($Comment);
         if ($equipment->attachment) {
-            // Construct the full file path
+            
             $filePath = public_path($equipment->attachment);
 
             // Check if the file exists
             if (file_exists($filePath)) {
-                // Delete the file from the server
+               
                 unlink($filePath);
-                $equipment->attachment = null; // Remove the file reference in the database
+                $equipment->attachment = null; 
                 $equipment->save();
 
                 Flasher::addSuccess('Document deleted successfully!');
@@ -585,7 +592,7 @@ class EquipmentsController extends Controller
 
     public function updateEquipment(Request $request, $id)
     {
-        // Find the asset by ID or fail
+        
         $equipments = Equipment::find($id);
         if (!$equipments) {
             return response()->json([
@@ -688,11 +695,11 @@ class EquipmentsController extends Controller
 
     public function destroy($id)
     {
-        // Find and delete the asset
+       
         $equipemts = Equipment::findOrFail($id);
         $equipemts->delete();
 
-        // Find and delete the related AssetAssignment, if it exists
+        
         $equipemtsassign = EquipmentAssignment::where('equipment_id', $id)->first();
         if ($equipemtsassign) {
             $equipemtsassign->delete();

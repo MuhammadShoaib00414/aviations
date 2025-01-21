@@ -75,6 +75,7 @@ use App\Http\Controllers\FhrController;
 use Flasher\Laravel\Facade\Flasher;
 use GuzzleHttp\Middleware;
 use App\Http\Controllers\OTPNetworkController;
+use App\Http\Controllers\PDFController;
 use App\Http\Controllers\SystemSecurityController;
 use Illuminate\Support\Facades\Auth;
 
@@ -112,6 +113,10 @@ Route::get('email-test', function () {
 //        return 'No DelayCode found!';
 //    }
 //});
+
+Route::get('/read-pdf', [PDFController::class, 'processPDF']);
+Route::get('/test-read-pdf', [PDFController::class, 'testReadPdf']);
+
 
 Route::post('/detect-delay-code', [DelayCodeController::class, 'detectAndNotifyDelayCode']);
 Route::get('/user/{id}/logs', [UserManagementController::class, 'showUserLogs'])->name('usercheck.logs');
@@ -180,7 +185,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/sinlgeFlightDetails', 'pages.apps.flight-schedule.sinlgeFlightDetails');
     Route::view('/Flights', 'pages.apps.flights-admin.index');
     Route::view('/Edit-flight', 'pages.apps.flights-admin.Edit-flight');
-    Route::get('/Admin-Assets', [AssetsController::class, 'index'])->name('assets');
+    Route::get('/admin-assets', [AssetsController::class, 'index'])->name('assets');
     Route::post('/Assetstype', [AssetsController::class, 'AssetType'])->name('Assets.type');
     Route::POST('/NewAssets', [AssetsController::class, 'NewAsset'])->name('new.assets');
 
@@ -253,8 +258,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/Billing-Report-2', [BillingReportController::class, 'index2'])->name('billingreport2');
     Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBillingReportData2'])->name('billing.report.data2');
     Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel'])->name('export.flights2');
-    Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index')->middleware('can:Device Registration');
+    Route::get('/export-to-excel-Airline', [BillingReportController::class, 'exportToExcelAirline'])->name('exportAirline.flights2');
 
+
+    Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index')->middleware('can:Device Registration');
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
     Route::get('/', [DashboardController::class, 'index']);
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -1070,7 +1077,7 @@ Route::any('/flight-comm/addStaffData', [FlightCommController::class, 'addNewSta
 Route::any('/flight-comm/staff_save', [FlightCommController::class, 'staff_save'])->name('staff_save');
 Route::any('/flight-comm/staff_remove', [FlightCommController::class, 'staff_remove']);
 
-
+Route::get('/getEmployeesByService/{id}', [FlightCommController::class, 'getEmployeesByService']);
 
 
 Route::get('/update-sequence/{date}', function ($date) {
