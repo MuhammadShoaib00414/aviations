@@ -39,16 +39,15 @@
 </div>
 <hr class="my-3">
 
-<div class="row">
-    <div class="col-lg-4 mb-3 ps-lg-1 dropDown">
-        <select class="input rounded h-25px w-75" id="staff_employees" name="staff_employees[]" multiple>
+{{--<div class="row">--}}
+{{--    <div class="col-lg-4 mb-3 ps-lg-1 dropDown">--}}
+{{--        <select class="input rounded h-25px w-75" id="staff_employees" name="staff_employees[]" multiple>--}}
 
-            @foreach ($employees as $employee)
-                <option value="{{ $employee->id }}">{{ $employee->first_name }} {{ $employee->last_name }}</option>
-            @endforeach
-        </select>
-    </div>
-</div>
+
+{{--        </select>--}}
+{{--    </div>--}}
+{{--</div>--}}
+
 
 @if ($rosterservices->isNotEmpty())
     @foreach ($rosterservices as $rosterService)
@@ -86,7 +85,7 @@
                 <div class="col-sm-4 fs-6">
                     <div class="w-75">
                         {{ dateTimeFormate($slaTime->sla_time_in, 'H:i') }}
-                        - {{ dateTimeFormate($slaTime->sla_time_out, 'H:i') }}F
+                        - {{ dateTimeFormate($slaTime->sla_time_out, 'H:i') }}
                     </div>
                 </div>
             </div>
@@ -100,6 +99,36 @@
                     data-sla-time-in="{{ dateTimeFormate($slaTime->sla_time_in) }}"
                     data-sla-time-out="{{ dateTimeFormate($slaTime->sla_time_out) }}" />
 
+            </div>
+        </div>
+
+
+        <div class="row">
+            @php
+                $airlinesla = \App\Models\Admin\AirlineSlaService::where('id', $rosterService->service_id)
+                 ->select('airline_sla_id')
+                 ->first();
+
+                $sla = \App\Models\Admin\Sla::find($airlinesla->airline_sla_id);
+
+                $user_id = Illuminate\Support\Facades\DB::table('staff_airline_slas')
+                        ->where('service_id', $sla->service_id)
+                        ->where('airline_id', $sla->airline_id)
+                        ->where('airport_id', $sla->airport_id)
+                        ->pluck('staff_id');
+
+                 $employes =\App\Models\HRM\Employee::whereIn('user_id', $user_id)
+                            ->select('id', 'first_name', 'last_name')
+                            ->get();
+
+            @endphp
+            <div class="col-lg-4 mb-3 ps-lg-1 dropDown">
+                <select class="input rounded h-25px w-75 staff_employees staff_{{ $rosterService->service_id }}" id="staff_employees" name="staff_employees[]" multiple>
+                        @foreach($employes as $employee)
+                            <option value="{{ $employee->id }}">{{ $employee->first_name }} {{ $employee->last_name }}</option>
+                        @endforeach
+
+                </select>
             </div>
         </div>
 
@@ -255,27 +284,48 @@
 
 <script>
     $(document).ready(function() {
-        // When a service checkbox is toggled
-        $('.service-checkbox').on('change', function() {
-            const isChecked = $(this).is(':checked');
-            const serviceId = $(this).data('service_id'); // Get service ID
+
+        
+        $('.service-checkbox').on('change', function () {
+            // Get the latest checked service_id and SLA times
+            var serviceId = $(this).data('service_id');
             const slaTimeIn = $(this).data('sla-time-in'); // SLA Time In
             const slaTimeOut = $(this).data('sla-time-out'); // SLA Time Out
-            const employeeSelect = $('#staff_employees'); // Employee dropdown
-            const container = $(
-                `#service-employee-container-${serviceId}`); // Service-specific container
 
-            if (isChecked) {
-                // Clear the container to avoid duplicates
-                container.empty();
+            // Reset and update the latest selected service ID
+            $('.staff_employees').data('selected-service-id', serviceId);
+            $('.staff_employees').data('sla-time-in', slaTimeIn);
+            $('.staff_employees').data('sla-time-out', slaTimeOut);
 
-                // Iterate over selected employees
-                employeeSelect.find('option:selected').each(function() {
-                    const employeeName = $(this).text(); // Get employee name
-                    const employeeId = $(this).val(); // Get employee ID
+            // alert('Latest selected service ID: ' + serviceId); // Alert for testing
+        });
 
-                    // Create a row for the selected employee
-                    const employeeRow = `
+        $('.staff_employees').on('change', function () {
+            // Get the service_id from the latest checked checkbox
+            const selectedServiceId = $('.staff_employees').data('selected-service-id');
+            const slaTimeIn = $('.staff_employees').data('sla-time-in'); // SLA Time In
+            const slaTimeOut = $('.staff_employees').data('sla-time-out'); // SLA Time Out
+
+            // If no service is selected, alert the user and exit
+            if (!selectedServiceId) {
+                alert('Please select a service first.');
+                return;
+            }
+
+            // Get the selected employees
+            const selectedEmployees = $(this).find('option:selected');
+            const container = $(`#service-employee-container-${selectedServiceId}`); // Get the container for the selected service
+
+            // Clear the container before appending new data
+            container.empty();
+
+            // Iterate through selected employees and append them
+            selectedEmployees.each(function () {
+                const employeeId = $(this).val();
+                const employeeName = $(this).text();
+
+                // Create the HTML block for the employee
+                const employeeRow = `
                     <div class="row">
                         <div class="col-sm-4 ps-5">
                             <div class="row mt-2" data-employee-id="${employeeId}">
@@ -383,18 +433,15 @@
                     </div>
                     `;
 
-
-                    // Append employee row to the service-specific container
-                    container.append(employeeRow);
-                });
-            } else {
-                // If unchecked, clear all employees under this service
-                container.empty();
-            }
+                // Append the row to the container
+                container.append(employeeRow);
+            });
 
             initDateTimePicker();
-
         });
+
+
+
 
         function initDateTimePicker() {
             $(".datetimepicker-input").datetimepicker({
