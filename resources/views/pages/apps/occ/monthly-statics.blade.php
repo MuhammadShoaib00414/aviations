@@ -41,6 +41,7 @@
         </div>
     </div>
 
+    <form id="filterForm">
 
     <div class="card my-2">
         <div class="card-body py-3 px-5">
@@ -110,6 +111,8 @@
         </div>
 
     </div>
+</form>
+
     <div class="row mt-2">
         <div class="col-12 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
@@ -180,7 +183,7 @@
             </div>
         </div>
     </div>
-    <div class="data-table table-responsive  ">
+    <div class="data-table table-responsive" id="tableContainer" style="display: none;">
         <table id="monthlyStaticsTable" class="table  dataTable mt-4 tableStandard">
             <thead>
             <tr>
@@ -243,15 +246,21 @@
             placeholder: 'Select',
             search: 'Search'
         },
-        search: true,       // Enable search
-        selectAll: true     // Enable "Select All" option
+        search: true,       
+        selectAll: true     
     });
+    // $(document).ready(function() {
+    //     let dataTable;
 
-    $(document).ready(function () {
 
+    //     function initializeDataTable() {
+
+            $(document).ready(function () {
+    let dataTable;
         var includeSSR = $('#includeSSR').is(':checked');
 
-        $('#monthlyStaticsTable').DataTable({
+    function initializeDataTable() {
+        dataTable = $('#monthlyStaticsTable').DataTable({
             serverSide: false,
             ajax: {
                 url: '/Monthly-Statics-data', // API endpoint
@@ -286,37 +295,23 @@
                 {data: 'arrival_airport_code', name: 'arrival_airport_code'}, // TO
                 {
                     data: 'std', name: 'std',
-                    render: function (data, type, row) {
-                        return new Date(data).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'});
-                    }
+
                 },                               // STD
                 {data: 'fo', name: 'fo'},                                 // ARR FLT No
                 {data: 'arrival_airport_code', name: 'arrival_airport_code'}, // FROM
                 {
                     data: 'statime', name: 'statime',
-                    render: function (data, type, row) {
-                        return new Date(data).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'});
-                    }
+
                 },                       // STA
                 {data: 'ACR', name: 'ACR'},                               // A/C Reg
                 {data: 'aircraft_type', name: 'aircraft_type'},           // A/C Type
                 {
                     data: 'atatime', name: 'atatime',
-                    render: function (data, type, row) {
-                        return data ? new Date(data).toLocaleTimeString('en-GB', {
-                            hour: '2-digit',
-                            minute: '2-digit'
-                        }) : '';
-                    }
+
                 },                       // ATA
                 {
                     data: 'atd', name: 'atd',
-                    render: function (data, type, row) {
-                        return data ? new Date(data).toLocaleTimeString('en-GB', {
-                            hour: '2-digit',
-                            minute: '2-digit'
-                        }) : '';
-                    }
+
                 },                               // ATD
                 {
                     data: 'delay_type',
@@ -324,75 +319,139 @@
                         if (data) {
                             return `${row.delay_type} ${row.delay_code}`;
                         }
-                        return data || 'N/A';
+                        return data || '';
                     }, name: 'delay_type'
                 },                 // DL Code - Code
                 {
-                    data: 'delay_time', name: 'delay_time',
+                    data: 'delay_time_combined', name: 'delay_time',
                     render: function (data, type, row) {
                         if (data && data.length === 4) {
                             return `${data.substring(0, 2)}:${data.substring(2, 4)}`; // Format to 00:28
                         }
-                        return data || 'N/A'; // Return original value or fallback
+                        return data || ''; // Return original value or fallback
                     },
                 },                 // DL Code - Time
-                {data: 'pax_y_actual', name: 'pax_y_actual'},             // PAX - IN
-                {data: 'pax_inf_actual', name: 'pax_inf_actual'},         // PAX - INF
-                {data: 'pax_mvt_total', name: 'pax_mvt_total'},           // PAX - OUT
-                {data: 'pax_mvt_inf', name: 'pax_mvt_inf'},               // PAX - INF
-                {data: 'baggage_pcs', name: 'baggage_pcs'},                // Baggage IN - PCs
-                {data: 'baggage', name: 'baggage'}, // Baggage IN - Wt
+                {data: 'total_pax_In', name: 'pax_y_actual'},             // PAX - IN
+                {data: 'pax_inf_fo', name: 'pax_inf_actual'},         // PAX - INF
+                {data: 'total_pax_out', name: 'pax_mvt_total'},           // PAX - OUT
+                {data: 'pax_inf_actual', name: 'pax_mvt_inf'},               // PAX - INF
+                {data: 'baggage_pcs_in', name: 'baggage_pcs'},                // Baggage IN - PCs
+                {data: 'baggage_in', name: 'baggage'}, // Baggage IN - Wt
                 {data: 'baggage_pcs', name: 'baggage_pcs'}, // Baggage OUT - PCs
                 {data: 'baggage', name: 'baggage'},
-                {data: 'cargo_pcs', name: 'cargo_pcs'},             // Cargo IN - PCs
-                {data: 'cargo', name: 'cargo'},                     // Cargo IN - Wt
+                {data: 'cargo_pcs_in', name: 'cargo_pcs'},             // Cargo IN - PCs
+                {data: 'cargo_in', name: 'cargo'},                     // Cargo IN - Wt
                 {data: 'cargo_pcs', name: 'cargo_pcs'},
                 {data: 'cargo', name: 'cargo'},
-                {data: 'ckin_desk_no', name: 'ckin_desk_no', visible: false},
+                {data: 'No_Of_Ckin', name: 'ckin_desk_no', visible: false},
 
                 // No. of CKIN Counters
 
-            ],
-
-            order: [[0, 'desc']] // Default sorting by the first column (flight_datetime) in ascending order
-
+                ],
+            order: [[0, 'desc']],
         });
-        // Add click listener for the Generate button
-        $('#generate').on('click', function () {
-            // Check the state of the SSR checkbox
-            var isSSRChecked = $('#includeSSR').is(':checked');
-
-            // Update the visibility of the SSR-related columns dynamically
-
-            table.column('ckin_desk_no:name').visible(isSSRChecked);
-            // // Update the visibility of the CKIN Counters column
-            // var ckinColumnIndex = table.column(':contains("No. of CKIN Counters")').index();
-            // if (ckinColumnIndex !== undefined) {
-            //     table.column(ckinColumnIndex).visible(isSSRChecked);
-            // }
-
-            // Reload the table data while respecting all filters
-            table.ajax.reload();
-        });
-        // Reload DataTables on #generate button click
-        $('#generate').on('click', function () {
-            table.ajax.reload();
-        });
-        var table = $('#monthlyStaticsTable').DataTable();
-
-        // // Custom search
-        $('#search').on('keyup', function () {
-            table.search(this.value).draw();
-        });
-
-        // Reset filter button functionality
-        $('#reset').on('click', function () {
-            // Reload the page, which resets all filters and the table
-            location.reload();
-        });
-
-
+    }
+    $('#includeSSR').on('change', function () {
+        const isSSRChecked = $(this).is(':checked');
+        if ($.fn.DataTable.isDataTable('#monthlyStaticsTable')) {
+            dataTable.column('ckin_desk_no:name').visible(isSSRChecked);
+        }
     });
+    $('#filterForm').on('submit', function (e) {
+        e.preventDefault();
+
+
+        
+        if ($.fn.DataTable.isDataTable('#monthlyStaticsTable')) {
+            dataTable.destroy();
+        }
+
+        
+        initializeDataTable();
+
+        
+        $('#tableContainer').show();
+        
+    const isSSRChecked = $('#includeSSR').is(':checked');
+    if ($.fn.DataTable.isDataTable('#monthlyStaticsTable')) {
+        dataTable.column('ckin_desk_no:name').visible(isSSRChecked);
+    }
+    });
+
+    $('#reset').on('click', function () {
+        
+        $('.multiselect').multiselect('deselectAll', false);
+        $('#airport').multiselect('reset');
+        $('#airline_id').multiselect('reset');
+        $('#includeSSR').prop('checked', false);
+        $('#fromDate').val('');
+        $('#toDate').val('');
+        $('#search').val('');
+        $('#tableContainer').hide(); // Hide the table container
+        if ($.fn.DataTable.isDataTable('#monthlyStaticsTable')) {
+            dataTable.destroy();
+        }
+    });
+});
+
+    // $('#filterForm').on('submit', function(e) {
+    //         e.preventDefault();
+
+    //         if ($.fn.DataTable.isDataTable('#monthlyStaticsTable')) {
+    //             dataTable.destroy();
+    //         }
+
+    //         initializeDataTable();
+    //         $('#tableContainer').show();
+    //     });
+    //     // Reset Filters and Reload DataTable
+    //     $('#reset').on('click', function() {
+    //         $('.multiselect').multiselect('deselectAll', false); // Deselect all options
+    //         $('#airport').val([]); // Clear selected values
+    //         $('#airport').multiselect('refresh'); // Refresh the multiselect UI
+    //         $('#airline_id').val('');
+    //         $('#includeSSR').prop('checked', false);
+    //         $('#fromDate').val('');
+    //         $('#toDate').val('');
+    //         $('#search').val('');
+    //         $('#tableContainer').hide();
+
+    //         if ($.fn.DataTable.isDataTable('#monthlyStaticsTable')) {
+    //             dataTable.destroy();
+    //         }
+    //     });
+    //     $('#generate').on('click', function () {
+    //         var isSSRChecked = $('#includeSSR').is(':checked');
+
+
+    //         table.column('ckin_desk_no:name').visible(isSSRChecked);
+    //         // // Update the visibility of the CKIN Counters column
+    //         // var ckinColumnIndex = table.column(':contains("No. of CKIN Counters")').index();
+    //         // if (ckinColumnIndex !== undefined) {
+    //         //     table.column(ckinColumnIndex).visible(isSSRChecked);
+    //         // }
+
+    //         // Reload the table data while respecting all filters
+    //         table.ajax.reload();
+    //     });
+    //     // Reload DataTables on #generate button click
+    //     $('#generate').on('click', function () {
+    //         table.ajax.reload();
+    //     });
+    //     var table = $('#monthlyStaticsTable').DataTable();
+
+    //     // // Custom search
+    //     $('#search').on('keyup', function () {
+    //         table.search(this.value).draw();
+    //     });
+
+    //     // Reset filter button functionality
+    //     // $('#reset').on('click', function () {
+    //     //     // Reload the page, which resets all filters and the table
+    //     //     location.reload();
+    //     // });
+
+    // });
 
 
 </script>

@@ -472,7 +472,6 @@
                                         </div>
                                     </div>
 
-
                                     <div class="col-md-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
