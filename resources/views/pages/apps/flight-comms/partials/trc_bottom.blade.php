@@ -214,6 +214,11 @@
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
                                 value="{{!empty( $lastTrc ) ? $lastTrc->eet : ''}}" id="eet">
                         </td>
+                        <td class="fs-9 text-dark">ALTN</td>
+                        <td class="border-0 text-center">
+                            <input type="text" name="eet" autocomplete="off"
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8">
+                        </td>
                     </tr>
                     <tr>
                         <td class="fs-9 text-dark text-nowrap">BLOCK FUEL</td>
@@ -253,14 +258,13 @@
                     </tr>
                     <tr>
                         <td class="fs-9 text-dark">CAPTAIN</td>
-                        <td class="border-0 text-center px-1" colspan="7">
-                            <input type="input" value="{{!empty( $lastTrc ) ? $lastTrc->captain : ''}}" name="captain" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1  fs-8" id="captain">
+                        <td class="border-0  px-1" colspan="7">
+                            <input type="input" value="{{!empty( $lastTrc ) ? $lastTrc->captain : ''}}" name="captain" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded  mb-1  fs-8" id="captain">
                         </td>
                     </tr>
                 </tbody>
             </table>
         </div>
-
         <div class="col-lg-3 col-sm-12">
             <table class="inline-table ms-lg-1 w-100">
                 <thead>

@@ -254,6 +254,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/Billing-Report', [BillingReportController::class, 'index'])->name('billingreport');
     Route::get('/Billing-Report-data', [BillingReportController::class, 'getBillingReportData'])->name('billing.report.data');
     Route::get('/export-billing-report', [BillingReportController::class, 'exportBillingReport'])->name('export.flights');
+    Route::get('/export-to-excel-Airline-1', [BillingReportController::class, 'exportToExcelAirline1'])->name('exportAirline1.flights1');
 
     Route::get('/Billing-Report-2', [BillingReportController::class, 'index2'])->name('billingreport2');
     Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBillingReportData2'])->name('billing.report.data2');

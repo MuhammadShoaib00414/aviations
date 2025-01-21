@@ -1,60 +1,30 @@
 <div class="add-search row align-items-center mt-md-1">
     <div class="row mt-2 pe-0">
-      
+
         <div class="col-12 mt-1 pe-0">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
                     Export
                 </button>
-                <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboardApproval">Copy to Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcelApproval">Export to Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsvApproval">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                    </div>
-                </div>
-                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="6e9sr">
-                        <i class="ki-duotone ki-filter fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Filters
-                    </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
-                        <div class="px-7 py-5">
-                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                        </div>
-                        <div class="separator border-gray-200"></div>
-                        <div class="px-7 py-5">
-                            <section class="mb-10">
-                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
-
-                                        <option selected="" value="Y">Online</option>
-                                        <option value="N">Offline</option>&gt;
-                                    </select>
-                                </div>
-                            </section>
-
-                            <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
-                            </div>
-                        </div>
+                        <button class="menu-link px-3 tableExportBtns exportPdfApproval">Export to PDF</button>
                     </div>
                 </div>
             </div>
@@ -63,13 +33,13 @@
     <div class="data-table table-responsive align-middle w-100">
         <table class="table mt-4 align-middle tableStandard w-100" id="licenseApprovalTable">
             <thead class="text-center w-100">
-            <tr class="align-middle w-100">
-                <th class="align-middle text-center px-2" scope="col">No.</th>
-                <th scope="col" class="px-5">Decode</th>
-                <th scope="col" class="px-5">Name</th>
-                <th scope="col" class="px-5">Attached Licenses/Approvals</th>
-                <th scope="col" class="px-5">Actions</th>
-            </tr>
+                <tr class="align-middle w-100">
+                    <th class="align-middle text-center px-2" scope="col">No.</th>
+                    <th scope="col" class="px-5">Decode</th>
+                    <th scope="col" class="px-5">Name</th>
+                    <th scope="col" class="px-5">Attached Licenses/Approvals</th>
+                    <th scope="col" class="px-5">Actions</th>
+                </tr>
             </thead>
             <tbody>
 
@@ -79,7 +49,7 @@
 </div>
 
 <div class="modal fade" id="editlicensemodal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-     aria-hidden="true">
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content  bg-light">
             <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -89,7 +59,7 @@
                 </h5>
 
                 <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -102,7 +72,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class=" w-175px">Service</label>
                             <div class="input-group">
-                                <select class="input rounded" id="serviceList" >
+                                <select class="input rounded" id="serviceList">
 
                                 </select>
                             </div>
@@ -110,7 +80,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class=" w-175px">Licenses</label>
                             <div class="input-group">
-                                <select class="input rounded"  id="licenseName" name="licenseName[]" multiple="multiple">
+                                <select class="input rounded" id="licenseName" name="licenseName[]" multiple="multiple">
 
                                 </select>
                             </div>
@@ -122,7 +92,9 @@
             </div>
             <div class="modal-footer pt-0">
 
-                <button type="button"class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center" id="attachlicenseBtn">Save <i class="fa-save fa-solid"></i></button>
+                <button
+                    type="button"class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center"
+                    id="attachlicenseBtn">Save <i class="fa-save fa-solid"></i></button>
 
             </div>
         </div>
@@ -132,54 +104,125 @@
 
 @push('scripts')
     <script>
-
-        $(document).ready(function () {
+        $(document).ready(function() {
             var licenceapprovaltable;
-            function initializeLicenseApprovalTable(){
+
+            function initializeLicenseApprovalTable() {
                 if ($.fn.DataTable.isDataTable('#licenseApprovalTable')) {
                     $('#licenseApprovalTable').DataTable().destroy();
                 }
-                licenceapprovaltable= $('#licenseApprovalTable').DataTable({
+                licenceapprovaltable = $('#licenseApprovalTable').DataTable({
                     processing: true,
-                        serverSide: true,
-                        searching: true,
-                        enableExport: true,
-                        paging: true,
-                        pageLength: 500,
-                        lengthMenu: [
-                            [10, 25, 50, 100, 500, -1],
-                            [10, 25, 50, 100, 500, "All"]
-                        ],
-                        dom: 'lfrtip',
-                        scrollX: true,
+                    serverSide: true,
+                    searching: true,
+                    enableExport: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Airline License Approval",
+                            filename: 'Airline_License_Approval_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Airline License Approval",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
+                    scrollX: true,
                     ajax: {
-                        url: "{{ route('admin.airline-approved.index', ['id' => $id,'mode' => $mode]) }}",
+                        url: "{{ route('admin.airline-approved.index', ['id' => $id, 'mode' => $mode]) }}",
 
                         type: "GET",
                     },
-                    "columns": [
-                        {data: null, className: "text-center", orderable: false,
-                            searchable: true},
-                        { "data": "name", "class": "text-nowrap" },
-                        { "data": "abbr", "class": "text-nowrap" },
-                        { "data": "licence_name", "class": "text-nowrap" },
+                    "columns": [{
+                            data: null,
+                            className: "text-center",
+                            orderable: false,
+                            searchable: true
+                        },
+                        {
+                            "data": "name",
+                            "class": "text-nowrap"
+                        },
+                        {
+                            "data": "abbr",
+                            "class": "text-nowrap"
+                        },
+                        {
+                            "data": "licence_name",
+                            "class": "text-nowrap"
+                        },
 
-                        { "data": "action", "class": "text-nowrap align-middle text-center", "orderable": false, "searchable": false }
+                        {
+                            "data": "action",
+                            "class": "text-nowrap align-middle text-center",
+                            "orderable": false,
+                            "searchable": false
+                        }
 
                     ],
-                    order: [[1, 'asc']],
+                    order: [
+                        [1, 'asc']
+                    ],
                     rowCallback: function(row, data, index) {
                         $('td:eq(0)', row).html(index + 1);
                     }
                 });
             }
-
-            $('#licenseApprovalTab').on('click', function () {
+            $('#licenseApprovalTab').on('click', function() {
                 initializeLicenseApprovalTable();
+            });
+            $('.exportCsvApproval').on('click', function() {
+                licenceapprovaltable.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
+
+            // Export to Excel
+            $('.exportExcelApproval').on('click', function() {
+                licenceapprovaltable.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdfApproval').on('click', function() {
+                licenceapprovaltable.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboardApproval').on('click', function() {
+                licenceapprovaltable.button('.buttons-copy').trigger();
             });
 
             // Ensure the modal closes properly and Select2 is destroyed to avoid memory leaks
-            $('#editlicensemodal').on('hide.bs.modal', function () {
+            $('#editlicensemodal').on('hide.bs.modal', function() {
                 // Reset all modal fields
                 $('#serviceList').empty();
                 $('#licenseName').empty().select2('destroy'); // Properly destroy select2 instance
@@ -188,22 +231,24 @@
 
 
             // Handle the edit button click and fetch license data through AJAX
-            $(document).on('click', '.editLicenseBtn', function () {
+            $(document).on('click', '.editLicenseBtn', function() {
                 var service_id = $(this).data('id');
                 $.ajax({
                     url: '/fetch-license/' + service_id,
                     type: 'GET',
-                    beforeSend: function () {
+                    beforeSend: function() {
                         // Disable the button to prevent multiple requests
                         $('.editLicenseBtn').prop('disabled', true);
                     },
-                    success: function (response) {
+                    success: function(response) {
                         // Populate service and license data
-                        $('#serviceList').empty().append('<option value="' + response.service.id + '">' + response.service.abbr + '</option>');
+                        $('#serviceList').empty().append('<option value="' + response.service
+                            .id + '">' + response.service.abbr + '</option>');
                         var licenseList = $('#licenseName');
                         licenseList.empty();
-                        $.each(response.licenses, function (index, license) {
-                            licenseList.append('<option value="' + license.id + '">' + license.name + '</option>');
+                        $.each(response.licenses, function(index, license) {
+                            licenseList.append('<option value="' + license.id + '">' +
+                                license.name + '</option>');
                         });
 
                         $('#attachlicense_id').val(service_id);
@@ -217,18 +262,18 @@
                         // Show the modal
                         $('#editlicensemodal').modal('show');
                     },
-                    complete: function () {
+                    complete: function() {
                         // Re-enable the edit button after the request completes
                         $('.editLicenseBtn').prop('disabled', false);
                     },
-                    error: function (error) {
+                    error: function(error) {
                         console.log('Error fetching license details:', error);
                     }
                 });
             });
 
             // Handle the save button click event in the modal
-            $(document).on('click', '#attachlicenseBtn', function (e) {
+            $(document).on('click', '#attachlicenseBtn', function(e) {
                 e.preventDefault();
 
                 // Disable the save button to prevent multiple submissions
@@ -250,18 +295,18 @@
                         service_id: serviceId
                     },
 
-                    success: function (response) {
+                    success: function(response) {
                         if (response.success) {
                             $('#editlicensemodal').modal('hide');
                             $('#licenseApprovalTable').DataTable().ajax.reload();
                             $('#flash-message-container').html(response.flasher);
                         }
                     },
-                    complete: function () {
+                    complete: function() {
                         // Re-enable the save button after the request completes
                         $('#attachlicenseBtn').prop('disabled', false);
                     },
-                    error: function (error) {
+                    error: function(error) {
                         console.log('Error updating license:', error);
                         toastr.error('Failed to update license. Please try again.');
                     }
@@ -269,12 +314,12 @@
             });
 
             // Handle the delete button click event
-            $(document).on('click', '.deleteLicenseBtn', function (e) {
+            $(document).on('click', '.deleteLicenseBtn', function(e) {
                 e.preventDefault();
 
                 var id = $(this).data('id');
 
-                var result = confirm ('Are you sure you want to detach all licenses from this approval?');
+                var result = confirm('Are you sure you want to detach all licenses from this approval?');
 
 
                 if (result) {
@@ -284,14 +329,14 @@
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        success: function (response) {
+                        success: function(response) {
                             if (response.success) {
                                 $('#flash-message-container').html(response.flasher);
                                 $('#licenseApprovalTable').DataTable().ajax.reload();
 
                             }
                         },
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
 
                         }
                     });
@@ -299,6 +344,5 @@
 
             });
         });
-
     </script>
 @endpush
