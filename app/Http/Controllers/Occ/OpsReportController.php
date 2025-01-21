@@ -32,6 +32,8 @@ class OpsReportController extends Controller
     public function OpsReportData(Request $request)
     {
 
+        // dd($request->all());
+
         $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
 
