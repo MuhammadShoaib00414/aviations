@@ -285,7 +285,8 @@
 <script>
     $(document).ready(function() {
 
-        
+
+
         $('.service-checkbox').on('change', function () {
             // Get the latest checked service_id and SLA times
             var serviceId = $(this).data('service_id');

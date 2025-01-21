@@ -202,7 +202,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     tabindex="-1" role="tab">PTM</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'SOD') !!}>
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_14" aria-selected="false"
+                <a class="nav-link" data-bs-toggle="tab" id="loadFlightCommsSOD" href="#kt_tab_pane_14" aria-selected="false"
                     tabindex="-1" role="tab">SOD</a>
             </li>
 
@@ -1825,293 +1825,14 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 [number_of_passengers] => 171 --}}
             </div>
         </div>
+
+
         <div class="upperLdm tab-pane" id="kt_tab_pane_14">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12 staff-container p-0 mh-500px min-h-175px" data-type="">
-                        <table class="table-responsive border-bottom" style="width: 10%;">
-                            <tbody>
-                                <tr>
-                                    <th class="fw-bold text-center fs-6 text-dark p-2 bg-gray-200">SLA
-                                    </th>
-
-                                </tr>
-                                <tr>
-                                    <td class=" border-bottom even-row"><span
-                                            class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">B-COOR</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class=" border-bottom even-row"><span
-                                            class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">C-COOR</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class=" border-bottom odd-row">1</td>
-                                </tr>
-                                <tr>
-                                    <td class=" border-bottom odd-row">2</td>
-                                </tr>
-                                <tr>
-                                    <td class=" border-bottom even-row"><span
-                                            class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">GATE</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class=" border-bottom odd-row">1</td>
-                                </tr>
-                                <tr>
-                                    <td class=" border-bottom even-row"><span
-                                            class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">TRC</span>
-                                    </td>
-                                </tr>
-
-                            </tbody>
-                        </table>
-                        <table class="table-responsive border-bottom" style="width: 29%;margin-left: -5px">
-                            <tbody>
-                                <tr>
-                                    <th class="fw-bold text-center fs-6 text-dark p-2 bg-gray-200">
-                                        Staff</th>
-
-                                </tr>
-                                <tr>
-                                    <td class=" border-bottom even-row">
-                                        <span
-                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Required :
-                                            1</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom even-row">
-                                        <span
-                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Required :
-                                            1</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class=" border-bottom odd-row">FRA - Jasmina Nikoloska</td>
-                                </tr>
-                                <tr>
-                                    <td class=" border-bottom odd-row">FRA - Jasmina Nikoloska</td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom even-row">
-                                        <span
-                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Required :
-                                            1</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class=" border-bottom odd-row">FRA - Jasmina Nikoloska</td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom even-row">
-                                        <span
-                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Required :
-                                            1</span>
-                                    </td>
-                                </tr>
-
-                            </tbody>
-                        </table>
-                        <table class="table-responsive border-bottom" style="width: 22%;margin-left: -5px">
-                            <tbody>
-                                <tr>
-                                    <th class="fw-bold text-center fs-6 text-dark p-2 bg-gray-200">
-                                        Start Time</th>
-
-                                </tr>
-                                <tr>
-                                    <td class=" border-bottom even-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                            06:30</span><span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom even-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                            06:30</span><span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom odd-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                            06:30</span><span
-                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10 ">PLN</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom odd-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                            06:30</span><span
-                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom even-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                            06:30</span><span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom odd-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                            06:30</span><span
-                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom even-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                            06:30</span><span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <table class="table-responsive border-bottom" style="width: 22%;margin-left: -5px">
-                            <tbody>
-                                <tr>
-                                    <th class="fw-bold text-center fs-6 text-dark p-2 bg-gray-200 ">
-                                        Release Time</th>
-
-                                </tr>
-                                <tr>
-                                    <td class=" border-bottom even-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                            06:30</span><span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom even-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                            06:30</span><span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom odd-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                            06:30</span><span
-                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom odd-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                            06:30</span><span
-                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom even-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                            06:30</span><span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom odd-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                            06:30</span><span
-                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom even-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                            06:30</span><span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <table class="table-responsive border-bottom" style="width: 15.9%;margin-left: -5px">
-                            <tbody>
-                                <tr>
-                                    <th class="fw-bold text-center fs-6 text-dark p-2 bg-gray-200">
-                                        Duration</th>
-
-                                </tr>
-                                <tr>
-                                    <td class=" border-bottom even-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom even-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom odd-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
-                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                    </td>
-                                </tr>
-
-                                <tr>
-
-                                    <td class=" border-bottom odd-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
-                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom even-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom odd-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
-                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                    </td>
-                                </tr>
-                                <tr>
-
-                                    <td class=" border-bottom even-row">
-                                        <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
+            <div id="sodForm"></div>
         </div>
+{{--        <div class="upperLdm tab-pane" id="kt_tab_pane_14">--}}
+{{--                @include('pages/apps/flight-comms/sod')--}}
+{{--        </div>--}}
 
     </div>
 
@@ -2557,6 +2278,8 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
 
     });
+
+
 
 
     $(document).on('click','.viewAttachmentBtn',function(){
@@ -3456,6 +3179,30 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         $(document).on('click','#loadFlightCommsPic',function(){
             var flight_id = getQueryParam('flight_id');
             get_attach(flight_id);
+        });
+
+        // SOD TAB DATA
+        $(document).on('click', '#loadFlightCommsSOD', function (e) {
+            e.preventDefault();
+            var flight_id = getQueryParam('flight_id');
+
+            let url = 'flight-comm/get_sod_form'; // Update this to your correct route.
+            $.ajax({
+                url: url,
+                type: 'GET',
+                data: {
+                    flight_id: flight_id
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function (response) {
+                    jQuery('#sodForm').html(response);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching SOD data:', error);
+                }
+            });
         });
 
         $(document).on('click','#fhrTab',function(){
