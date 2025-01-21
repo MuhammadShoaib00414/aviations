@@ -30,42 +30,96 @@ return new class extends Migration {
             $table->integer('female')->nullable();
             $table->integer('total_passengers')->nullable();
             $table->integer('extra')->nullable();
+            $table->integer('total_traffic_load')->nullable();
+            $table->integer('dry_operating_weight')->nullable();
+            $table->integer('take_off_fuel')->nullable();
+            $table->integer('trip_fuel')->nullable();
+            $table->float('bi')->nullable();
+            $table->float('doi')->nullable();
+            $table->float('dli')->nullable();
+            $table->float('lizfw')->nullable();
+            $table->float('macdlw')->nullable();
+            $table->float('maczfw')->nullable();
+            $table->float('litow')->nullable();
+            $table->float('mactow')->nullable();
+            $table->float('lilaw')->nullable();
+            $table->float('maclaw')->nullable();
+            $table->float('zfmac_1')->nullable();
+            $table->float('zfmac_2')->nullable();
+            $table->float('zfmac_3')->nullable();
+            $table->float('tomac_1')->nullable();
+            $table->float('tomac_2')->nullable();
+            $table->float('tomac_3')->nullable();
+            $table->integer('smlaa_underload_before_lmc')->nullable();
+            $table->integer('smlaa_taxi_fuel')->nullable();
+            $table->integer('smlaa_taxi_wgt')->nullable();
+            $table->integer('smlaa_max')->nullable();
+            $table->integer('smlaa_pax')->nullable();
+            $table->integer('smlaa_jmp')->nullable();
+            $table->integer('smlaa_crw')->nullable();
+            $table->integer('smlaa_pad')->nullable();
+            $table->integer('smlaa_si_dow')->nullable();
+            $table->float('smlaa_doi')->nullable();
+            $table->integer('smlaa_dlw')->nullable();
+            $table->float('smlaa_dli')->nullable();
+            $table->float('smlaa_macdl')->nullable();
+            $table->integer('smlaa_ath_potable_water')->nullable();
+            $table->string('smlaa_pantry_code')->nullable();
+            $table->integer('smlaa_pantry_effect_1')->nullable();
+            $table->float('smlaa_pantry_effect_2')->nullable();
+            $table->string('smlaa_crew_code')->nullable();
+            $table->integer('smlaa_ath_c')->nullable();
+            $table->integer('smlaa_m')->nullable();
+            $table->integer('smlaa_b')->nullable();
+            $table->integer('smlaa_o')->nullable();
+            $table->integer('smlaa_t')->nullable();
+            $table->integer('smlaa_pax_weights_used_m')->nullable();
+            $table->integer('smlaa_pax_weights_used_f')->nullable();
+            $table->integer('smlaa_pax_weights_used_c')->nullable();
+            $table->integer('smlaa_pax_weights_used')->nullable();
+            $table->float('smlaa_average_bags_weights_used')->nullable();
+            $table->integer('smlaa_ioannis_1')->nullable();
+            $table->integer('smlaa_ioannis_2')->nullable();
+            $table->integer('smlaa_ioannis_3')->nullable();
+            $table->string('smlaa_notoc')->nullable();
+            $table->integer('smlaa_saleable_configuration_1')->nullable();
+            $table->integer('smlaa_saleable_configuration_2')->nullable();
+            $table->float('smlaa_fuel_density')->nullable();
             $table->string('from')->nullable();
             $table->string('to')->nullable();
             $table->string('flight')->nullable();
-            $table->string('flight_day')->nullable();
+            $table->integer('flight_day')->nullable();
             $table->string('a_c_reg')->nullable();
             $table->string('version')->nullable();
             $table->string('crew')->nullable();
             $table->string('flight_date')->nullable();
-            $table->string('time')->nullable();
-            $table->integer('total_traffic_load')->nullable();
-            $table->integer('dry_operating_weight')->nullable();
-            $table->integer('zero_fuel_weight_actual_max')->nullable();
-            $table->integer('zero_fuel_weight_actual_adj')->nullable();
-            $table->integer('take_off_fuel')->nullable();
-            $table->integer('take_off_weight_actual_max')->nullable();
-            $table->integer('take_off_weight_actual_adj')->nullable();
-            $table->integer('trip_fuel')->nullable();
-            $table->integer('landing_weight_actual_max')->nullable();
-            $table->integer('landing_weight_actual_adj')->nullable();
             $table->string('captains_name')->nullable();
             $table->string('captain')->nullable();
-            $table->string('dow')->nullable();
-            $table->string('doi')->nullable();
-            $table->string('mtow')->nullable();
-            $table->string('mlw')->nullable();
-            $table->string('to_fuel')->nullable();
-            $table->string('taxi_fuel')->nullable();
-            $table->string('eet')->nullable();
+            $table->string('time')->nullable();
+            $table->integer('zero_fuel_weight_actual_max')->nullable();
+            $table->integer('zero_fuel_weight_actual_adj')->nullable();
+            $table->integer('zero_fuel_weight_actual')->nullable();
+            $table->integer('zero_fuel_weight_max')->nullable();
+            $table->integer('take_off_weight_actual_max')->nullable();
+            $table->integer('take_off_weight_actual_adj')->nullable();
+            $table->integer('landing_weight_actual_max')->nullable();
+            $table->integer('landing_weight_actual_adj')->nullable();
+            $table->integer('landing_weight_actual')->nullable();
+            $table->integer('landing_weight_max')->nullable();
+
+            $table->string('ac_type')->nullable();
+            $table->string('landing_togw')->nullable();
+
+            
+
             $table->timestamps();
         });
 
     }
 
 
- 
-    
+
+
 
     /**
      * Reverse the migrations.

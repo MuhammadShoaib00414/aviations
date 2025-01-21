@@ -135,7 +135,7 @@ class FlightDataService
                     'a_c_reg' => $matches['a_c_reg'],
                     'version' => $matches['version'],
                     'crew' => $matches['crew'],
-                    'date' => $matches['date'],
+                    'flight_date' => $matches['date'],
                     'time' => $matches['time']
                 ];
             }
@@ -150,7 +150,7 @@ class FlightDataService
                         $data['a_c_reg'] = $matches[4];
                         $data['version'] = $matches[5];
                         $data['crew'] = $matches[6];
-                        $data['date'] = $matches[7];
+                        $data['flight_date'] = $matches[7];
                         $data['time'] = $matches[8];
                     }
                 }
@@ -188,24 +188,31 @@ class FlightDataService
             $data['landing_weight_max'] = (int) $matches[2];
         }
 
-        $reorderedData = $this->reorderData($data);
+        // $reorderedData = $this->reorderData($data);
 
+        header('Content-Type: application/json');
+        return json_encode($data, JSON_PRETTY_PRINT);
         // return response()->json($reorderedData);
         // return $reorderedData;
-        echo "<pre>";
-        print_r(($data));
-        echo "</pre>";
+        // echo "<pre>";
+        // print_r(($data));
+        // echo "</pre>";
+
 
     }
 
     function parseFlightData($pdfText)
     {
+
         $data = [];
         $lines = explode("\n", $pdfText);
-       
+
         foreach ($lines as $line) {
+           
             $line = trim($line);
+            echo $line .'<br>';
             if (preg_match('/ALL WEIGHTS IN KILOGRAM(S?)\s+(.*?)\s+(\d+)/', $line, $matches)) {
+              
                 $data['checked_by'] = trim($matches[2]);
                 $data['approved_by'] = '';
                 $data['edno'] = (int) $matches[3];
@@ -214,15 +221,28 @@ class FlightDataService
                 $data['approved_by'] = '';
                 $data['edno'] = (int) $matches[1];
             } elseif (preg_match('/ALL WEIGHTS IN KG(S?)\s+(.*?)\s+(\d+)/', $line, $matches)) {
-                $data['checked_by'] = trim($matches[2]);
-                $data['approved_by'] = '';
+                $data_fillter = explode(' ', $matches[2]);
+                $final_data = array_filter($data_fillter);
+                if($final_data && $final_data[9]){
+                    $data['checked_by'] = trim($final_data[9]. ' '. $final_data[1]);
+                }else{
+                    $data['checked_by'] = trim($matches[2]);
+                }
+                
+                if($final_data && $final_data[15]){
+                    $data['approved_by'] = $final_data[15];
+                }else{
+                    $data['approved_by'] = '';
+                }
+               
                 $data['edno'] = (int) $matches[3];
+
             } elseif (strpos($line, 'LOAD IN COMPARTMENTS') !== false) {
                 $this->parseLoadInCompartments($line, $data);
             } elseif (preg_match('/PASSENGER\/CABIN BAG|PASSENGER \/ CABIN BAG/', $line)) {
                 $this->parsePassengerCabinBag($line, $data);
-            } elseif (preg_match('/PASSENGER\s*\/\s*CABIN\s*BAG/', $line)){
-                $this->parsePassengerCabinBag($line, $data);    
+            } elseif (preg_match('/PASSENGER\s*\/\s*CABIN\s*BAG/', $line)) {
+                $this->parsePassengerCabinBag($line, $data);
             } elseif (preg_match('/CAPTAINS NAME\s+([A-Za-z\s]+)/', $line, $matches)) {
                 $data['captains_name'] = trim($matches[1]);
             } elseif (preg_match('/TRIP FUEL\s+(\d+)/', $line, $matches)) {
@@ -234,12 +254,144 @@ class FlightDataService
             } elseif (preg_match('/DRY OPERATING WEIGHT\s+(\d+)/', $line, $matches)) {
                 $data['dry_operating_weight'] = (int) $matches[1];
             }
+            $patterns_data = [
+                'bi' => '/\bBI\s+([\d.]+)/',
+                'doi' => '/\bDOI\s+([\d.]+)/',
+                'dli' => '/\bDLI\s+([\d.]+)/',
+                'lizfw' => '/\bLIZFW\s+([\d.]+)/',
+                'macdlw' => '/\bMACDLW\s+([\d.]+)/',
+                'maczfw' => '/\bMACZFW\s+([\d.]+)/',
+                'litow' => '/\bLITOW\s+([\d.]+)/',
+                'mactow' => '/\bMACTOW\s+([\d.]+)/',
+                'lilaw' => '/\bLILAW\s+([\d.]+)/',
+                'maclaw' => '/\bMACLAW\s+([\d.]+)/',
+                'zfmac' => '/\bZFMAC\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/',
+                'tomac' => '/\bTOMAC\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/',
+            ];
+
+            foreach ($patterns_data as $key => $pattern) {
+                if (preg_match($pattern, $line, $matches)) {
+                    if ($key === 'zfmac') {
+                        // Store all matched values as individual keys
+                        $data['zfmac_1'] = (float) $matches[1];
+                        $data['zfmac_2'] = (float) $matches[2];
+                        $data['zfmac_3'] = (float) $matches[3];
+                    } elseif ($key === 'tomac') {
+                        $data['tomac_1'] = (float) $matches[1];
+                        $data['tomac_2'] = (float) $matches[2];
+                        $data['tomac_3'] = (float) $matches[3];
+                        // Store all matched values as an array
+                    } else {
+                        $data[$key] = (float) $matches[1];
+                    }
+                }
+            }
+
+            $patterns_smlaa = [
+                '/UNDERLOAD BEFORE LMC\s+(\d+)/' => 'smlaa_underload_before_lmc',
+                '/TAXI FUEL\s+(\d+)\s+TAXI WGT\s+(\d+)\s+MAX\s+(\d+)/' => ['smlaa_taxi_fuel', 'smlaa_taxi_wgt', 'smlaa_max'],
+                '/PAX\/(\d+)\/(\d+)\.JMP\/(\d+)\.CRW\/(\d+)\.PAD\/(\d+)\/(\d+)/' => ['smlaa_pax', 'smlaa_jmp', 'smlaa_crw', 'smlaa_pad'],
+                '/SI DOW (\d+)/' => 'smlaa_si_dow',
+                '/DOI (\d+\.\d+)/' => 'smlaa_doi',
+                '/DLW (\d+)\s+DLI (\d+\.\d+)\s+MACDL (\d+\.\d+)/' => ['smlaa_dlw', 'smlaa_dli', 'smlaa_macdl'],
+                '/ATH POTABLE WATER\s+(\d+)\s+([\d\.]+-)/' => 'smlaa_ath_potable_water',
+                '/PANTRY CODE\s+(\S+)/' => 'smlaa_pantry_code',
+                '/PANTRY EFFECT\s+(\d+)\s*\/\s*([\d\.]+)/' => ['smlaa_pantry_effect_1', 'smlaa_pantry_effect_2'],
+                '/CREW CODE\s+(\S+)/' => 'smlaa_crew_code',
+                '/ATH C\s+(\d+)\s+M\s+(\d+)\s+B\s+(\d+)\/\s+(\d+)\s+O\s+(\d+)\s+T\s+(\d+)/' => ['smlaa_ath_c', 'smlaa_m', 'smlaa_b', 'smlaa_o', 'smlaa_t'],
+                '/PAX WEIGHTS USED M(\d+) F(\d+) C(\d+) I(\d+)/' => ['smlaa_pax_weights_used_m', 'smlaa_pax_weights_used_f', 'smlaa_pax_weights_used_c', 'smlaa_pax_weights_used'],
+                '/PAX WEIGHTS USED: A([\d\.]+) C([\d\.]+) I([\d\.]+)/' => ['smlaa_pax_weights_used_m', 'smlaa_pax_weights_used_f', 'smlaa_pax_weights_used_c'],
+                '/AVERAGE BAGS WEIGHTS USED: ACTUAL (\d+\.\d+)/' => 'smlaa_average_bags_weights_used',
+                '/PREPARED BY \S+ (\d+)\s+(\d+)\s+(\d+)/' => ['smlaa_ioannis_1', 'smlaa_ioannis_2', 'smlaa_ioannis_3'],
+                '/NOTOC:\s+(\S+)/' => 'smlaa_notoc',
+                '/SALEABLE CONFIGURATION (\d+)C\/(\d+)Y/' => ['smlaa_saleable_configuration_1', 'smlaa_saleable_configuration_2'],
+                '/FUEL DENSITY\s+([\d\.]+)\s+KG\/L/' => 'smlaa_fuel_density',
+                '/FUEL DENSITY\s+([\d\.]+)/' => 'smlaa_fuel_density',
+                '/LANDING LIMITED TOGW\s+(\d+)/' => 'landing_togw',
+                '/A28\.B42\.C43\.D48\.JMP(\d+)/' => 'jmp',
+                '/PANTRY\s+(\S+)/' => 'smlaa_pantry_code',
+                '/A\/C TYPE:\s+(\S+)/' => 'ac_type',
+                '/FWD\/AFT ZFW LIMITS: INDEX ([\d\.]+) \/ ([\d\.]+)/' => ['zfw_limit_index', 'zfw_limit_value'],
+                '/FWD\/AFT TOW LIMITS: INDEX ([\d\.]+) \/ ([\d\.]+)/' => ['tow_limit_index', 'tow_limit_value'],
+                '/NOTOC - (\S+)/' => 'notoc',
+
+            ];
+
+            foreach ($patterns_smlaa as $pattern => $keys) {
+                if (preg_match($pattern, $line, $matches)) {
+                    if (is_array($keys)) {
+                        foreach ($keys as $index => $key) {
+                            $data[$key] = floatval($matches[$index + 1]);
+                        }
+                    } else {
+                        $data[$keys] = floatval($matches[1]);
+                    }
+                }
+            }
+
+            // pdf no 5
+            $patterns_pdf_5 = [
+                '/FROM\s+(\w+)\s+TO\s+(\w+)\s+FLIGHT\s+(\w+)\s+A\/C REG\s+(\w+)\s+A\/C Type\s+(\w+)\s+VERSION\s+(\w+)\s+CREW\s+(\d+\/\d+)\s+DATE\s+([\d\/]+)\s+TIME\s+([\d:]+)/' => [
+                    'from',
+                    'to',
+                    'flight',
+                    'a_c_reg',
+                    'ac_type',
+                    'version',
+                    'crew',
+                    'flight_date',
+                    'time'
+                ],
+                '/LOAD IN COMPARTMENTS\s+(\d+)\s+H1\/(\d+)\s+H2\/(\d+)\s+H3\/(\d+)\s+H4\/(\d+)\s+H5\/(\d+)/' => [
+                    'load_in_compartments',
+                    'compartment_1',
+                    'compartment_2',
+                    'compartment_3',
+                    'compartment_4',
+                    'compartment_5'
+                ],
+                '/PASSENGER\/CABIN BAG\s+(\d+)\s+(\d+)\/(\d+)\/(\d+)\/(\d+)\s+(\d+)\+(\d+)/' => [
+                    'passenger_cabin_bag',
+                    'male',
+                    'female',
+                    'male_cabin_bag',
+                    'total_passengers',
+                    'extra'
+                ],
+                '/TAXI FUEL\s+(\d+)/' => 'taxi_fuel',
+                '/PAX WEIGHT USED\s+M(\d+)\s+F(\d+)\s+C(\d+)\s+I(\d+)/' => [
+                    'smlaa_pax_weights_used_m',
+                    'smlaa_pax_weights_used_f',
+                    'smlaa_pax_weights_used_c',
+                    'smlaa_pax_weights_used'
+                ],
+                '/UNDERLOAD\s+(\d+)/' => 'smlaa_underload_before_lmc'
+            ];
+
+           
+                foreach ($patterns_pdf_5 as $pattern => $keys) {
+                    if (preg_match($pattern, $line, $matches)) {
+                        if (is_array($keys)) {
+                            foreach ($keys as $index => $key) {
+                                $data[$key] = floatval(trim($matches[$index + 1]));
+                            }
+                        } else {
+                            $data[$keys] = floatval(trim($matches[1]));
+                        }
+                    }
+                
+            }
+
+
         }
-        $this-> parseFlightDetails($lines, $data);
-        $this-> parseWeights($pdfText, $data);
-        echo "<pre>";
-        print_r($data);
-        echo "</pre>";
+        $this->parseFlightDetails($lines, $data);
+        $this->parseWeights($pdfText, $data);
+        // echo "<pre>";
+        // print_r($data);
+        // print_r(count($data));
+        // echo "</pre>";
+        // header('Content-Type: application/json');
+        return ($data);
     }
 
     function parseLoadInCompartments($line, &$data)
@@ -270,7 +422,7 @@ class FlightDataService
             '/PASSENGER\/CABIN BAG\s+(\d+)\s+(\d+)\/\s*(\d+)\/\s*(\d+)\/\s*(\d+)\s+TTL\s+(\d+)\s+CAB\s+(\d+)/',
             '/PASSENGER \/ CABIN BAG\s+(\d+)\s+(\d+)\/(\d+)\/(\d+)\s+TTL\s+(\d+)\+(\d+)/',
         ];
-       
+
         foreach ($patterns as $pattern) {
             if (preg_match($pattern, $line, $matches)) {
                 $data['passenger_cabin_bag'] = (int) $matches[1];
@@ -291,23 +443,42 @@ class FlightDataService
             $data['total_passengers'] = (int) $matches[6];     // Total passengers
         }
     }
-   
-    
-    
-    
 
     function parseFlightDetails($lines, &$data)
     {
+        for ($i = 0, $lineCount = count($lines); $i < $lineCount; $i++) {
+            // Check for the header line
+            if (preg_match('/FROM\s+TO\s+FLIGHT\s+A\/C REG\s+A\/C Type\s+VERSION\s+CREW\s+DATE\s+TIME/', $lines[$i])) {
+                // Check the next line for the actual data
+                if ($i + 1 < $lineCount) {
+                    $nextLine = $lines[$i + 1];
+                    // Match the next line with the expected data pattern
+                    if (preg_match('/(\w+)\s+(\w+)\s+(\w+)\s+(\S+)\s+([\w-]+)\s+(\S+)\s+(\d+\/\d+)\s+([\d\/]+)\s+([\d:]+)/', trim($nextLine), $matches)) {
+                        $data['from'] = $matches[1];
+                        $data['to'] = $matches[2];
+                        $data['flight'] = $matches[3];
+                        $data['a_c_reg'] = $matches[4];
+                        $data['ac_type'] = $matches[5];
+                        $data['version'] = $matches[6];
+                        $data['crew'] = $matches[7];
+                        $data['flight_date'] = $matches[8];
+                        $data['time'] = $matches[9];
+                    }
+                }
+            }
+        }
         $pattern = '/(?P<from>\w{3})\s(?P<to>\w{3})\s(?P<flight>[A-Z0-9]+)\s(?P<a_c_reg>[A-Z0-9]+)\s(?P<version>[A-Z0-9\/]+)\s(?P<crew>\d{1,2}\/\d{1,2})\s(?P<date>\d{2}[A-Za-z]{3}\d{2})\s(?P<time>\d{4})/';
         foreach ($lines as $line) {
+          
             if (preg_match($pattern, $line, $matches)) {
+                // dd($line);
                 $data['from'] = $matches['from'];
                 $data['to'] = $matches['to'];
                 $data['flight'] = $matches['flight'];
                 $data['a_c_reg'] = $matches['a_c_reg'];
                 $data['version'] = $matches['version'];
                 $data['crew'] = $matches['crew'];
-                $data['date'] = $matches['date'];
+                $data['flight_date'] = $matches['date'];
                 $data['time'] = $matches['time'];
                 return;
             }
@@ -323,7 +494,7 @@ class FlightDataService
                         $data['a_c_reg'] = $matches[4];
                         $data['version'] = $matches[5];
                         $data['crew'] = $matches[6];
-                        $data['date'] = $matches[7];
+                        $data['flight_date'] = $matches[7];
                         $data['time'] = $matches[8];
                     }
                 }
@@ -345,7 +516,7 @@ class FlightDataService
             $data['zero_fuel_weight_max'] = (int) $matches[2];    // Maximum zero fuel weight
         }
         preg_match('/TAKE OFF FUEL\s+(\d+)\s+TAKE OFF WEIGHT\s+ACTUAL\s+(\d+)\s+MAX\s+(\d+)\s+ADJ/', $pdfText, $matches);
-    
+
         if (!empty($matches)) {
             $data['take_off_fuel'] = (int) $matches[1];
             $data['take_off_weight_actual_max'] = (int) $matches[2];
@@ -356,19 +527,21 @@ class FlightDataService
             $data['landing_weight_actual_max'] = (int) $matches[1];
             $data['landing_weight_actual_adj'] = (int) $matches[2];
         }
-        if (preg_match('/LANDING WEIGHT\s+ACTUAL\s+(\d+)\s+MAX\s+(\d+)\s+ADJ/', $pdfText, $matches) ||
-            preg_match('/LANDING\s+WEIGHT\s+ACTUAL\s+(\d+)\s+MAX\s+(\d+)(?:\s+ADJ\s+(\d+))?/', $pdfText, $matches)) {
+        if (
+            preg_match('/LANDING WEIGHT\s+ACTUAL\s+(\d+)\s+MAX\s+(\d+)\s+ADJ/', $pdfText, $matches) ||
+            preg_match('/LANDING\s+WEIGHT\s+ACTUAL\s+(\d+)\s+MAX\s+(\d+)(?:\s+ADJ\s+(\d+))?/', $pdfText, $matches)
+        ) {
             $data['landing_weight_actual'] = (int) $matches[1];
             $data['landing_weight_max'] = (int) $matches[2];
         }
 
         // $pattern = '/LANDING\s+WEIGHT\s+ACTUAL\s+(\d+)\s+MAX\s+(\d+)(?:\s+ADJ\s+(\d+))?/';
 
-    // if (preg_match($pattern, $pdfText, $matches)) {
-    //     $data['landing_weight_actual'] = (int) $matches[1];  // Actual landing weight
-    //     $data['landing_weight_max'] = (int) $matches[2];     // Maximum landing weight
-    //     $data['landing_weight_adj'] = isset($matches[3]) ? (int) $matches[3] : 0; // Adjustment if present
-    // }
+        // if (preg_match($pattern, $pdfText, $matches)) {
+        //     $data['landing_weight_actual'] = (int) $matches[1];  // Actual landing weight
+        //     $data['landing_weight_max'] = (int) $matches[2];     // Maximum landing weight
+        //     $data['landing_weight_adj'] = isset($matches[3]) ? (int) $matches[3] : 0; // Adjustment if present
+        // }
     }
 
 
@@ -384,7 +557,7 @@ class FlightDataService
                 $data['from'] = $matches[2];
                 $data['to'] = $matches[1];
             } elseif (preg_match('/DATE (\d{4}-\d{2}-\d{2})/', $line, $matches)) {
-                $data['date'] = $matches[1];
+                $data['flight_date'] = $matches[1];
             } elseif (preg_match('/A\/C REG\. (\w+)/', $line, $matches)) {
                 $data['a_c_reg'] = $matches[1];
             } elseif (preg_match('/CAPTAIN (.+)/', $line, $matches)) {
@@ -414,7 +587,7 @@ class FlightDataService
         $reorderedData = $this->reorderData($data);
 
         header('Content-Type: application/json');
-        echo json_encode($reorderedData, JSON_PRETTY_PRINT);
+        echo json_encode($data, JSON_PRETTY_PRINT);
     }
     function reorderData(array $data)
     {
@@ -599,5 +772,22 @@ class FlightDataService
             // Return the result as a JSON response
             return response()->json(array_merge($result, $data), 200, ['Content-Type' => 'application/json; charset=UTF-8'], JSON_PRETTY_PRINT);
         }
+    }
+}
+
+function checkMissingKeys(array $requiredKeys, array $dataArray)
+{
+    $missingKeys = [];
+
+    foreach ($requiredKeys as $key) {
+        if (!array_key_exists($key, $dataArray)) {
+            $missingKeys[] = $key;
+        }
+    }
+
+    if (!empty($missingKeys)) {
+        return $missingKeys;
+    } else {
+        return "All keys are present.";
     }
 }
