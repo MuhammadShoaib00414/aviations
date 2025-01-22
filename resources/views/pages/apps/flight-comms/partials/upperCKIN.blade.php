@@ -9,7 +9,9 @@
             </div>
             <div class="col">
                 <label class="ps-2 fs-8">Callsign</label>
-                <div class="greysmallFeild fs-8 text-start border-0 ps-2 w-100 h-20px"></div>
+                <div class="greysmallFeild fs-8 text-start border-0 ps-2 w-100 h-20px">
+                    {{ $flight_details['flight']['call_sign'] }}
+                </div>
             </div>
             <div class="col">
                 <label class="ps-2 fs-8">Date</label>
@@ -32,7 +34,7 @@
             <div class="col">
                 <label class="ps-2 fs-8">Gate</label>
                 <div class="greysmallFeild fs-8 text-start border-0 ps-2">
-                    {{ $flight_details['flight']['trcs']['gate_trc'] }}</div>
+                    {{ $flight_details['flight']['gate'] }}</div>
             </div>
             <div class="col">
                 <label class="ps-2 fs-8">Stand</label>
@@ -41,7 +43,9 @@
             </div>
             <div class="col">
                 <label class="ps-2 fs-8">Baggage Belt</label>
-                <div class="greysmallFeild fs-8 text-start border-0 ps-2"></div>
+                <div class="greysmallFeild fs-8 text-start border-0 ps-2">
+                    {{ $flight_details['flight']['baggage'] }}
+                </div>
             </div>
         </div>
     </div>
@@ -170,7 +174,14 @@
                     <div class="col d-flex p-0">
                         <label class="fs-9 w-100px fw-bold">GATE STAFF</label>
                         <div class="input-field width88 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                            {{ !empty($lastCkin) ? $lastCkin->gate_staff : '' }}
+                            @php
+                                $selectedStaffIds = $lastCkin ? json_decode($lastCkin->gate_staff, true) ?? [] : [];
+                                $selectedStaffNames = $staffs
+                                    ->whereIn('id', $selectedStaffIds)
+                                    ->pluck('name')
+                                    ->toArray();
+                            @endphp
+                            {{ implode(', ', $selectedStaffNames) }}
                         </div>
                     </div>
                 </div>
@@ -178,7 +189,14 @@
                     <div class="col d-flex p-0">
                         <label class="fs-9 w-100px fw-bold w-75px">SPVR</label>
                         <div class="input-field width88 me-1 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                            {{ !empty($lastCkin) ? $lastCkin->spvr : '' }}
+                            @php
+                                $selectedStaffIds = $lastCkin ? json_decode($lastCkin->spvr, true) ?? [] : [];
+                                $selectedStaffNames = $staffs
+                                    ->whereIn('id', $selectedStaffIds)
+                                    ->pluck('name')
+                                    ->toArray();
+                            @endphp
+                            {{ implode(', ', $selectedStaffNames) }}
                         </div>
                     </div>
                     <div class="col d-flex p-0">
@@ -413,12 +431,12 @@
                         <tbody>
                         <td class="ps-3">
                             <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                45
+                                {{ $flight_details['flight']['cargo_pcs'] }}
                             </div>
                         </td>
                         <td>
                             <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                236
+                                {{ $flight_details['flight']['cargo'] }}
                             </div>
                         </td>
                         </tbody>
@@ -431,12 +449,12 @@
                         <tbody>
                         <td>
                             <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                78
+                                {{ $flight_details['flight']['baggage_pcs'] }}
                             </div>
                         </td>
                         <td>
                             <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                786
+                                {{ $flight_details['flight']['baggage'] }}
                             </div>
                         </td>
                         </tbody>
@@ -455,29 +473,30 @@
                     <tbody>
                     <tr>
                         <td class="p-2 border border-0">SPECIALS: &nbsp;&nbsp;&nbsp;
-                            {{ $flight_details['flight']['flight_special'] }} </td>
+                            {{ Str::limit($flight_details['flight']['flight_special'], 20, '...') }}
+                        </td>
                     </tr>
                     <tr class="border border-0">
                         <td class="p-2 border border-0">BOOKING STATUS: &nbsp;&nbsp;&nbsp;
-                            {{ $flight_details['flight']['flight_booking_status'] }}
+                            {{ Str::limit($flight_details['flight']['flight_booking_status'], 20, '...') }}
                         </td>
                     </tr>
                     <tr class="border border-0">
                         <td class="p-2 border border-0">SCHEDULE INFO: &nbsp;&nbsp;&nbsp;
-                            {{ $flight_details['flight']['flight_schedule_info'] }} </td>
+                            {{ Str::limit($flight_details['flight']['flight_schedule_info'], 20, '...') }}
                     </tr>
                     <tr class="border border-0">
                         <td class="p-2 border border-0">DOCS CHECK: &nbsp;&nbsp;&nbsp;
-                            {{ $flight_details['flight']['flight_docs_check'] }} </td>
+                            {{ Str::limit($flight_details['flight']['flight_docs_check'], 20, '...') }}
                     </tr>
                     <tr class="border border-0">
                         <td class="p-2 border border-0">RAMP (SPECIAL): &nbsp;&nbsp;&nbsp;
-                            {{ $flight_details['flight']['flight_ramp'] }}
+                            {{ Str::limit($flight_details['flight']['flight_ramp'], 20, '...') }}
                         </td>
                     </tr>
                     <tr class="border border-0">
                         <td class="p-2 border border-0">OTHERS: &nbsp;&nbsp;&nbsp;
-                            {{ $flight_details['flight']['flight_other'] }} </td>
+                            {{ Str::limit($flight_details['flight']['flight_other'], 20, '...') }}
                     </tr>
                     <tr class="border border-0">
                         <td class="b-row pb-3 pt-0 border border-0">
@@ -500,175 +519,19 @@
 
                                         <div class="modal-body m-3 min-h-700px">
                                             <h6>SPECIALS:</h6>
-                                            <p class="text-wrap fs-7"> ipsum dolor,
-                                                sit amet consectetur adipisicing elit.
-                                                Ea dolorem accusamus ad excepturi
-                                                explicabo voluptatum optio similique,
-                                                dolorum quos repudiandae? Ipsum maxime
-                                                provident nihil ipsa exercitationem
-                                                aspernatur quae, laborum culpa
-                                                recusandae maiores suscipit incidunt in
-                                                sit ex voluptatem enim, earum aperiam
-                                                reiciendis at. Assumenda iure modi quia
-                                                voluptatum voluptatem dolores unde
-                                                blanditiis perferendis cum atque nulla
-                                                eum mollitia, dolore vero, rem maxime,
-                                                numquam hic magnam? Debitis non fugit
-                                                eveniet excepturi culpa molestias
-                                                dolorem ipsum cum dolore rem minus
-                                                necessitatibus, distinctio maxime sed
-                                                est autem ea perspiciatis aliquam
-                                                numquam, voluptas aliquid rerum ex
-                                                corporis enim? Ipsa facere quia tempore,
-                                                mollitia libero harum sapiente odio
-                                                architecto repellendus incidunt,
-                                                perferendis sint, suscipit est
-                                                voluptates consectetur soluta aliquam
-                                                minus molestias magni temporibus
-                                                blanditiis vel. Maxime adipisci
-                                                repellendus vero fuga ipsa aliquam porro
-                                                cumque suscipit, nihil ducimus
-                                                consectetur aperiam optio officia sequi
-                                                animi et tempora unde perspiciatis
-                                                architecto hic alias at beatae ab cum.
-                                                Eaque consequuntur officiis quos id quo
-                                                tempora magni aliquid iure amet fuga
-                                                quod enim dolorum tempore, nihil, illo
-                                                fugit alias assumenda velit earum! At
-                                                quos eius dignissimos fuga, alias
-                                                blanditiis odio! Quibusdam magni sint
-                                                eos consequuntur minima ex illo pariatur
-                                                architecto odio veniam numquam facilis
-                                                mollitia, vitae illum. Vitae, maxime.
-                                                Quibusdam nesciunt modi hic similique
-                                                quaerat molestias libero magni, pariatur
-                                                consectetur nisi eos asperiores
-                                                accusamus iusto dolores assumenda.<br>
+                                            <p class="text-wrap fs-7">
+                                               {{$flight_details['flight']['flight_special']}}<br>
                                             </p>
                                             <h6>BOOKING STATUS:</h6>
-                                            <p class="text-wrap fs-7"> Velit, tempore
-                                                consequatur perferendis voluptates
-                                                tempora eveniet! Beatae, expedita facere
-                                                iure quo possimus fugiat doloremque et
-                                                ratione modi nihil sed reiciendis
-                                                sapiente labore itaque velit dolore
-                                                officiis ipsam optio commodi distinctio
-                                                necessitatibus magni? Nobis consectetur
-                                                facilis iusto aliquam qui explicabo
-                                                deleniti delectus expedita asperiores
-                                                vero? Pariatur itaque suscipit fuga
-                                                saepe quis incidunt quidem
-                                                reprehenderit. Repellendus debitis
-                                                ducimus accusamus ratione libero quas
-                                                impedit! Vero deleniti soluta, inventore
-                                                culpa omnis beatae libero dolorum veniam
-                                                adipisci voluptatum fugiat esse id
-                                                voluptates quaerat? Corrupti quos amet
-                                                corporis suscipit aut? Repellendus nam
-                                                animi, itaque quibusdam error
-                                                accusantium voluptate omnis ratione
-                                                magnam dolorum nemo maxime officiis
-                                                veniam temporibus provident! Officia
-                                                voluptate odio alias sapiente explicabo
-                                                expedita excepturi in, dolores aliquid
-                                                esse porro, provident culpa, sequi
-                                                eligendi. Laborum molestias sed omnis
-                                                id, atque molestiae in. Fuga, alias?
-                                                Perspiciatis animi saepe laborum harum
-                                                a, dolorem iste!<br></p>
+                                            <p class="text-wrap fs-7">
+                                                {{$flight_details['flight']['flight_booking_status']}}<br></p>
                                             <h6>SCHEDULE INFO:</h6>
-                                            <p class="text-wrap fs-7"> Nihil delectus
-                                                minima perspiciatis, debitis nostrum
-                                                aliquid. Ab libero est, porro excepturi
-                                                maiores voluptate aperiam similique
-                                                quibusdam molestiae, incidunt
-                                                perferendis veritatis nisi dignissimos
-                                                aliquam voluptatem. Facere corrupti
-                                                incidunt necessitatibus laborum quis
-                                                quidem numquam aliquid fuga optio!
-                                                Ducimus, adipisci eveniet? Eligendi
-                                                necessitatibus reprehenderit aliquid
-                                                beatae hic, officia eum tempore
-                                                veritatis. Esse, facilis soluta fugiat
-                                                voluptate libero totam architecto
-                                                pariatur illo dolorum ipsum nesciunt
-                                                recusandae doloremque rem necessitatibus
-                                                voluptatem nulla. Nulla commodi, eveniet
-                                                magnam expedita neque voluptate
-                                                recusandae id veritatis odio illum eius
-                                                corrupti tenetur veniam ratione non
-                                                error hic minima repellat doloremque
-                                                modi autem optio pariatur? Quos
-                                                consequuntur unde aut veniam consequatur
-                                                in hic optio? Similique, quod dolores
-                                                temporibus animi repudiandae accusamus
-                                                exercitationem expedita deserunt dolorem
-                                                beatae, est facilis facere consectetur
-                                                illo nostrum blanditiis! Maxime pariatur
-                                                sint id molestias aspernatur eos magnam
-                                                expedita fugiat quam placeat alias
-                                                consequuntur voluptas, unde excepturi
-                                                incidunt officia assumenda libero
-                                                quisquam impedit nemo quis facilis
-                                                molestiae! Dolorum, dicta non quasi
-                                                maiores laudantium magnam? Beatae
-                                                deserunt blanditiis corporis impedit?
-                                                Nobis excepturi eos autem, quaerat
-                                                beatae cum iure accusamus optio
-                                                perspiciatis, tenetur blanditiis
-                                                repudiandae earum suscipit maiores ut
-                                                magnam laboriosam at omnis distinctio.
-                                                Sapiente optio, et, iste consequatur
-                                                dolores necessitatibus aperiam facilis,
-                                                veritatis minima deleniti sunt beatae
-                                                tempore libero magni distinctio. Itaque
-                                                error molestiae natus minus eum
-                                                explicabo doloribus dicta quam magnam
-                                                quaerat, maxime ipsa dignissimos rem
-                                                odio, tempora eaque assumenda nihil?
+                                            <p class="text-wrap fs-7">
+                                                {{$flight_details['flight']['flight_booking_status']}}
                                                 <br>
                                             </p>
                                             <h6>DOCS CHECK:</h6>
-                                            <p class="text-wrap fs-7"> Id magnam, quia
-                                                doloribus in, deserunt dolor dolore
-                                                omnis cumque porro corporis optio,
-                                                quisquam perferendis. Quidem nobis
-                                                voluptates reprehenderit! Iusto vero
-                                                quibusdam natus! Dolorem voluptatibus,
-                                                optio voluptate maiores mollitia id non
-                                                impedit placeat velit quisquam
-                                                repellendus, rerum assumenda
-                                                perspiciatis. Minus tempora, in
-                                                reiciendis asperiores quasi consectetur
-                                                debitis assumenda at a provident
-                                                necessitatibus consequatur, nesciunt
-                                                accusamus. Natus voluptates nisi
-                                                deserunt architecto veniam enim
-                                                perferendis quae reiciendis doloremque
-                                                laborum, aut tempore aliquid rem autem
-                                                culpa maxime expedita cum aperiam ut
-                                                quam voluptatibus quidem. Fuga deserunt
-                                                iure eveniet, ipsam sit aut vitae
-                                                pariatur ducimus sint optio autem, omnis
-                                                corrupti ab! Dignissimos accusamus
-                                                animi, sit minus cumque iusto placeat
-                                                voluptatem, qui quidem optio excepturi
-                                                commodi ipsum at eum numquam suscipit
-                                                temporibus earum maxime libero, ex
-                                                architecto cum pariatur! Ratione nam
-                                                officia temporibus dolor, dicta
-                                                laboriosam. Reiciendis aliquid ipsum
-                                                aut, vitae quas voluptas similique
-                                                consequuntur incidunt beatae quae,
-                                                perspiciatis sequi porro, perferendis
-                                                eaque. In, exercitationem perferendis
-                                                dolor praesentium itaque asperiores
-                                                dicta illum libero sit, aperiam fugiat
-                                                officiis nostrum. Totam inventore omnis
-                                                quae! Eligendi, cupiditate repudiandae,
-                                                ratione atque unde libero ex adipisci
-                                                doloribus tenetur voluptatum, placeat
-                                                alias at temporibus!<br></p>
+                                            <p class="text-wrap fs-7">   {{$flight_details['flight']['flight_booking_status']}}<br></p>
                                             <h6>RAMP (SPECIAL):</h6>
                                             <p class="text-wrap fs-7"> Totam alias
                                                 accusamus voluptatibus dolore facere
@@ -739,9 +602,56 @@
                 </div>
                 <table class="w-100 border-0">
                     <tbody>
+                    @php
+                        $total_value = 0;
+                        $total_bags = 0;
+                        if (!empty($flight_details['flight']['sector_ldm']) && $flight_details['flight']['sector_ldm'] != '-') {
+                            foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                $total_value += is_numeric($item['pax_a_actual']) ? $item['pax_a_actual'] : 0;
+                                $total_value += is_numeric($item['pax_c_actual']) ? $item['pax_c_actual'] : 0;
+                                $total_value += is_numeric($item['pax_w_actual']) ? $item['pax_w_actual'] : 0;
+                                $total_value += is_numeric($item['pax_y_actual']) ? $item['pax_y_actual'] : 0;
+                                $total_bags += is_numeric($item['baggage_pcs']) ? $item['baggage_pcs'] : 0;
+                            }
+                        }
+                        $total_value += is_numeric($flight_details['flight']['pax_a_actual']) ? $flight_details['flight']['pax_a_actual'] : 0;
+                        $total_value += is_numeric($flight_details['flight']['pax_c_actual']) ? $flight_details['flight']['pax_c_actual'] : 0;
+                        $total_value += is_numeric($flight_details['flight']['pax_w_actual']) ? $flight_details['flight']['pax_w_actual'] : 0;
+                        $total_value += is_numeric($flight_details['flight']['pax_y_actual']) ? $flight_details['flight']['pax_y_actual'] : 0;
+                        $total_bags += is_numeric($flight_details['flight']['baggage_pcs']) ? $flight_details['flight']['baggage_pcs'] : 0;
+
+                        $total_value_inf = 0;
+                        if (!empty($flight_details['flight']['sector_ldm']) && $flight_details['flight']['sector_ldm'] != '-') {
+                            foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                $total_value_inf += is_numeric($item['pax_inf_actual']) ? $item['pax_inf_actual'] : 0;
+                            }
+                        }
+                        $total_value_inf += is_numeric($flight_details['flight']['pax_inf_actual']) ? $flight_details['flight']['pax_inf_actual'] : 0;
+                    @endphp
                     <tr>
-                        <td class="text-danger ps-5 fw-bold py-19 fs-2 border-0 w-100">
-                            123+4 INF + 1 J/S</td>
+                        <td class="d-flex pt-6 fs-2 fw-bolder text-danger ps-5">
+                            @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                PAX &nbsp; &nbsp;:
+                                {{ $flight_details['flight']['pax_mvt_total'] }} +
+                                {{ $total_value_inf }} INF
+                            @else
+                                @if ($total_value == 0 and $total_value_inf == 0)
+                                @else
+                                    PAX &nbsp; &nbsp;:
+                                    {{ $total_value }}
+                                    @if ($total_value_inf > 0)
+                                        + {{ $total_value_inf }} INF
+                                    @else
+                                        + 0 INF
+                                    @endif
+                                @endif
+                            @endif
+                        </td>
+                        <td class="d-flex pt-2 fs-2 fw-bolder text-danger ps-5">
+                            @if ($total_bags != 0)
+                                BAGS : {{ $total_bags }} PCs
+                            @endif
+                        </td>
                     </tr>
                     </tbody>
                 </table>

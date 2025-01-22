@@ -4091,8 +4091,7 @@ class FlightCommController extends Controller
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
         $handling_airport= "";
-        $inbound_pairing_flight = "";
-        $outbound_pairing_flight = "";
+
         $sequence_flight = \App\Models\Admin\FlightSequences::where('flight_id', $flight_id)->first();
         if (!empty($sequence_flight)) {
             $airline_id = $sequence_flight->airline_id;
@@ -4101,43 +4100,8 @@ class FlightCommController extends Controller
 
             if (in_array($departure_airport_id, $h_airports)) {
                 $handling_airport = $departure_airport_id;
-                $endDateTime = Carbon::create($sequence_flight->scheduled_departure_time);
-                $startDateTime = $endDateTime->copy()->subHours(24);
-
-                $inbound_pairing_flight = \App\Models\Admin\FlightSequences::where('arrival_airport_id', $departure_airport_id)
-                    ->where('airline_id', $airline_id)
-                    ->where(function ($query) use ($startDateTime, $endDateTime) {
-                        $query->where('scheduled_arrival_time', '>=', $startDateTime)
-                            ->where('scheduled_departure_time', '<=', $endDateTime);
-                    })
-                    ->where(function ($query) use ($sequence_flight) {
-                        $query->where('paired_id', $sequence_flight->flight_id)
-                            ->orWhere('flight_id', $sequence_flight->paired_id);
-                    })
-                    ->whereNotNull('airline_id')
-                    ->orderBy('scheduled_arrival_time', 'DESC')
-                    ->first();
-
-
-
             } elseif (in_array($arrival_airport_id, $h_airports)) {
-                $startDateTime = Carbon::create($sequence_flight->scheduled_arrival_time);
-                $endDateTime = $startDateTime->copy()->addHours(24);
                 $handling_airport = $arrival_airport_id;
-
-                $outbound_pairing_flight = \App\Models\Admin\FlightSequences::where('arrival_airport_id', $departure_airport_id)
-                    ->where('airline_id', $airline_id)
-                    ->where(function ($query) use ($startDateTime, $endDateTime) {
-                        $query->where('scheduled_arrival_time', '>=', $startDateTime)
-                            ->where('scheduled_departure_time', '<=', $endDateTime);
-                    })
-                    ->where(function ($query) use ($sequence_flight) {
-                        $query->where('paired_id', $sequence_flight->flight_id)
-                            ->orWhere('flight_id', $sequence_flight->paired_id);
-                    })
-                    ->whereNotNull('airline_id')
-                    ->orderBy('scheduled_departure_time', 'DESC')
-                    ->first();
             }
 
         }
