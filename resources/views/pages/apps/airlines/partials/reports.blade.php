@@ -6,14 +6,6 @@
 </style>
 
 <div class="card my-2">
-    <!-- <div class="card-body py-3 px-5">
-        <div class="row justify-content-center">
-
-            <h4 class="text-muted">Filter Criteria</h4>
-            <hr class="m-0">
-
-        </div>
-    </div> -->
 
     <div class="card-body py-3 px-5">
         <div class="row">
@@ -61,8 +53,7 @@
                     <label class="mb-0 ps-8">From</label>
                 </div>
                 <div class="d-flex">
-                    <input id="fromToRadio" class="form-check-input w-17px h-15px mt-1-3" type="radio"
-                        name="filterType">
+                    <input id="fromToRadio" class="form-check-input radioFilter w-17px h-15px mt-1-3" type="radio" name="filterType" value="fromTo">
                     <input id="dateFrom" class="input rounded h-25px datepicker ms-2" name="date_from"
                         autocomplete="off">
                 </div>
@@ -74,16 +65,13 @@
             </div>
         </div>
 
-
-
         <div class="row">
             <div class="col mt-4 from_to_show_default">
                 <div>
                     <label class="mb-0 ps-8">Month</label>
                 </div>
                 <div class="d-flex">
-                    <input id="monthYearRadio" class="form-check-input me-2 w-17px h-15px mt-1-3" type="radio"
-                        name="filterType" checked>
+                    <input id="monthYearRadio" class="form-check-input me-2 radioFilter w-17px h-15px mt-1-3" type="radio" name="filterType" value="monhtYear" checked>
                     <select id="monthSelect" name="month[]" class="multiselect input rounded h-25px" multiple>
                         <option selected value="1">January</option>
                         <option selected value="2">February</option>
@@ -97,10 +85,7 @@
                         <option selected value="10">October</option>
                         <option selected value="11">November</option>
                         <option selected value="12">December</option>
-
-                        <!-- Other months -->
                     </select>
-
                 </div>
             </div>
 
@@ -117,7 +102,7 @@
                 </div>
             </div>
 
-
+            {{--
             <div class="col mt-4 from_to_show_none d-none">
                 <div>
                     <label class="mb-0 ps-8">Month</label>
@@ -138,7 +123,6 @@
                         <option value="10">October</option>
                         <option value="11">November</option>
                         <option value="12">December</option>
-                        <!-- Other months -->
                     </select>
 
                 </div>
@@ -156,6 +140,8 @@
                     </select>
                 </div>
             </div>
+            --}}
+
             <div class="col mt-4">
                 <div>
                     <label class="mb-0 ps-2">Period</label>
@@ -205,6 +191,7 @@
         </div>
     </div>
 </div>
+
 <div class="row">
     <div class="col searchCol ps-14">
         <div class="d-flex align-items-center position-relative my-1">
@@ -286,245 +273,22 @@
 </div>
 
 <div id="content-sections">
-    <div class="content-section" id="yearly">
-        <div class="table-responsive">
-            <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="kt_airline_reports_yearly">
+    <div class="table-responsive">
+        <div id="report-table-container">
+            <table class="table mt-4 align-middle tableStandard" id="report_table">
                 <thead>
                     <tr>
                         <th class="text-center align-middle text-nowrap px-5">No</th>
                         <th class="text-center align-middle text-nowrap px-5">Airline</th>
                         <th class="text-center align-middle text-nowrap px-5">ICAO</th>
                         <th class="text-center align-middle text-nowrap px-5">IATA</th>
-                        <th class="text-center align-middle text-nowrap px-5">Total Flights</th>
-                        @foreach ($years as $year)
-                            <th class="text-center align-middle text-nowrap px-5">{{ $year }}</th>
-                        @endforeach
                     </tr>
                 </thead>
-                <tbody>
-                    <!-- Data will be loaded via AJAX, so no static rows needed here -->
-                </tbody>
             </table>
         </div>
     </div>
-
-    <div class="content-section" id="quarterly" style="display: none;">
-        <div class="table-responsive">
-            <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="kt_airline_reports_quarterly">
-                <thead>
-                    <tr>
-                        <th class="text-center align-middle text-nowrap px-5">No</th>
-                        <th class="text-center align-middle text-nowrap px-5">Airline</th>
-                        <th class="text-center align-middle text-nowrap px-5">ICAO</th>
-                        <th class="text-center align-middle text-nowrap px-5">IATA</th>
-                        <th class="text-center align-middle text-nowrap px-5">Total Flights</th>
-                        @foreach ($years as $year)
-                            <th class="text-center align-middle text-nowrap px-5">{{ $year }}</th>
-                        @endforeach
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Data will be loaded via AJAX -->
-                </tbody>
-            </table>
-        </div>
-
-    </div>
-
-    <div class="content-section" id="monthly" style="display: none;">
-        <div class="table-responsive">
-            <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="kt_airline_reports_monthly">
-                <thead>
-                    <tr>
-                        <!-- Dynamic columns will be added here by DataTable -->
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Data will be dynamically loaded here -->
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="content-section" id="weekly" style="display: none;">
-        <div class="table-responsive">
-            <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="kt_airline_reports_weekly">
-                <thead>
-                    <tr>
-                        <th class="text-center align-middle text-nowrap px-5">No</th>
-                        <th class="text-center align-middle text-nowrap px-5">Airline</th>
-                        <th class="text-center align-middle text-nowrap px-5">ICAO</th>
-                        <th class="text-center align-middle text-nowrap px-5">IATA</th>
-                        <th class="text-center align-middle text-nowrap px-5">Total Flights</th>
-                    </tr>
-                </thead>
-                <tbody>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="content-section" id="weekdays" style="display: none;">
-        <div class="table-responsive">
-            <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="kt_airline_reports_weekdays">
-                <thead>
-                    <tr>
-                        <th class="text-center align-middle text-nowrap px-5">No</th>
-                        <th class="text-center align-middle text-nowrap px-5">Airline</th>
-                        <th class="text-center align-middle text-nowrap px-5">ICAO</th>
-                        <th class="text-center align-middle text-nowrap px-5">IATA</th>
-                        <th class="text-center align-middle text-nowrap px-5">Total Flights</th>
-                    </tr>
-                </thead>
-                <tbody>
-
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="content-section" id="daily" style="display: none;">
-        <div class="table-responsive">
-            <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="kt_airline_reports_daily">
-                <thead>
-                    <tr>
-                        <th class="text-center align-middle text-nowrap px-5">No</th>
-                        <th class="text-center align-middle text-nowrap px-5">Airline</th>
-                        <th class="text-center align-middle text-nowrap px-5">ICAO</th>
-                        <th class="text-center align-middle text-nowrap px-5">IATA</th>
-                        <th class="text-center align-middle text-nowrap px-5">Total Flights</th>
-                    </tr>
-                </thead>
-                <tbody>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="content-section" id="groupAirport">
-        <div class="table-responsive">
-            <table class="table  dataTable no-footer mt-4 align-middle tableStandard"
-                id="kt_airline_reports_groupAirport">
-                <thead>
-                    <tr>
-                        <th class="text-center align-middle text-nowrap px-5">No</th>
-                        <th class="text-center align-middle text-nowrap px-5">Airline</th>
-                        <th class="text-center align-middle text-nowrap px-5">ICAO</th>
-                        <th class="text-center align-middle text-nowrap px-5">IATA</th>
-                        <th class="text-center align-middle text-nowrap px-5">Total Flights</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                </tbody>
-
-                <tbody style="display: none;">
-                    <tr>
-                        <td rowspan="5">1</td>
-                        <td rowspan="4" class="text-center">
-                            <img src="{{ asset('storage/airline_img/A3.png') }}" class="mh-35px mw-80px">
-                        </td>
-                        <td rowspan="4" class="text-center">
-                            AEE
-                        </td>
-                        <td rowspan="4" class=" text-center">
-                            A3
-                        </td>
-                        <td class="bgLightYellow text-center">FRA</td>
-                        <td class="bgLightYellow text-end pe-3">885</td>
-                        <td class="bgLightYellow text-end pe-3">88</td>
-                        <td class="bgLightYellow text-end pe-3">84</td>
-                        <td class="bgLightYellow text-end pe-3">86</td>
-                        <td class="bgLightYellow text-end pe-3">90</td>
-                    </tr>
-                    <tr>
-                        <td class="bgLightYellow text-center">MUC</td>
-                        <td class="bgLightYellow text-end pe-3">2,054</td>
-                        <td class="bgLightYellow text-end pe-3">116</td>
-                        <td class="bgLightYellow text-end pe-3">131</td>
-                        <td class="bgLightYellow text-end pe-3">175</td>
-                        <td class="bgLightYellow text-end pe-3">283</td>
-                    </tr>
-                    <tr>
-                        <td class="bgLightYellow text-center">HAM</td>
-                        <td class="bgLightYellow text-end pe-3">591</td>
-                        <td class="bgLightYellow text-end pe-3">60</td>
-                        <td class="bgLightYellow text-end pe-3">52</td>
-                        <td class="bgLightYellow text-end pe-3">61</td>
-                        <td class="bgLightYellow text-end pe-3">60</td>
-                    </tr>
-                    <tr>
-                        <td class="bgLightYellow text-center">DUS</td>
-                        <td class="bgLightYellow text-end pe-3">686</td>
-                        <td class="bgLightYellow text-end pe-3">51</td>
-                        <td class="bgLightYellow text-end pe-3">67</td>
-                        <td class="bgLightYellow text-end pe-3">71</td>
-                        <td class="bgLightYellow text-end pe-3">57</td>
-                    </tr>
-                    <tr>
-                        <td>Total</td>
-                        <td></td>
-                        <td></td>
-                        <td class="bgLightBlue text-end pe-3"></td>
-                        <td class="bgLightBlue  text-end pe-3">5,568</td>
-                        <td class="bgLightBlue text-end pe-3"></td>
-                        <td class="bgLightBlue text-end pe-3"></td>
-                        <td class="bgLightBlue text-end pe-3"></td>
-                        <td class="bgLightBlue text-end pe-3"></td>
-                    </tr>
-                    <tr>
-                        <td rowspan="4">2</td>
-                        <td rowspan="3" class=" text-center">
-                            <img src="{{ asset('storage/airline_img/BA.png') }}" class="mh-35px mw-80px">
-                        </td>
-                        <td rowspan="3" class=" text-center">
-
-                            BAW </td>
-                        <td rowspan="3" class=" text-center">
-
-                            BA </td>
-                        <td class="bgLightYellow text-center">FRA</td>
-                        <td class="bgLightYellow text-end pe-3">116</td>
-                        <td class="bgLightYellow text-end pe-3">131</td>
-                        <td class="bgLightYellow text-end pe-3">175</td>
-                        <td class="bgLightYellow text-end pe-3">283</td>
-                        <td class="bgLightYellow text-end pe-3">45</td>
-                    </tr>
-                    <tr>
-                        <td class="bgLightYellow text-center">STR</td>
-                        <td class="bgLightYellow text-end pe-3">591</td>
-                        <td class="bgLightYellow text-end pe-3">60</td>
-                        <td class="bgLightYellow text-end pe-3">52</td>
-                        <td class="bgLightYellow text-end pe-3">61</td>
-                        <td class="bgLightYellow text-end pe-3">60</td>
-                    </tr>
-                    <tr>
-                        <td class="bgLightYellow text-center">DUS</td>
-                        <td class="bgLightYellow text-end pe-3">456</td>
-                        <td class="bgLightYellow text-end pe-3">51</td>
-                        <td class="bgLightYellow text-end pe-3">67</td>
-                        <td class="bgLightYellow text-end pe-3">71</td>
-                        <td class="bgLightYellow text-end pe-3">57</td>
-                    </tr>
-                    <tr>
-                        <td>Total</td>
-                        <td></td>
-                        <td></td>
-                        <td class="bgLightBlue text-end pe-3"></td>
-                        <td class="bgLightBlue  text-end pe-3">1,150</td>
-                        <td class="bgLightBlue text-end pe-3"></td>
-                        <td class="bgLightBlue text-end pe-3"></td>
-                        <td class="bgLightBlue text-end pe-3"></td>
-                        <td class="bgLightBlue text-end pe-3"></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
 </div>
-</div>
+
 @push('scripts')
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
@@ -542,8 +306,8 @@
             function toggleInputs() {
                 if (fromToRadio.checked) {
 
-                    $('.from_to_show_default').addClass('d-none');
-                    $('.from_to_show_none').removeClass('d-none');
+                    // $('.from_to_show_default').addClass('d-none');
+                    // $('.from_to_show_none').removeClass('d-none');
 
                     // Enable "From and To" inputs, disable "Month and Year" selects
                     dateFrom.prop('disabled', false);
@@ -554,29 +318,59 @@
                     yearSelect.prop('disabled', true);
 
 
-                    // Clear Select2 dropdowns (deselect all options)
-                    monthSelect.val([]).trigger('change'); // Clear Select2 and reset
-                    yearSelect.val([]).trigger('change'); // Clear Select2 and reset
+                    // monthSelect.val([]).trigger('change');
+                    // yearSelect.val([]).trigger('change');
+
+
+                    var month_options = [];
+                    $('#monthSelect option').each(function () {
+                      let value = $(this).val();
+                      let text = $(this).text();
+                      month_options.push({ name: text,value: value,checked:false });
+                    });
+                    monthSelect.multiselect('loadOptions', month_options);
+
+                    var year_options = [];
+                    $('#yearSelect option').each(function () {
+                      let value = $(this).val();
+                      let text = $(this).text();
+                      year_options.push({ name: text,value: value,checked:false });
+                    });
+                    yearSelect.multiselect('loadOptions', year_options);
+
                 } else if (monthYearRadio.checked) {
-                    $('.from_to_show_default').removeClass('d-none');
-                    $('.from_to_show_none').addClass('d-none');
-                    // Enable "Month and Year" multiselects, disable "From and To" inputs
+                    // $('.from_to_show_default').removeClass('d-none');
+                    // $('.from_to_show_none').addClass('d-none');
                     monthSelect.prop('disabled', false);
                     yearSelect.prop('disabled', false);
 
                     dateFrom.prop('disabled', true);
                     dateTo.prop('disabled', true);
 
-                    // Reset the values in the "From and To" date inputs
                     dateFrom.val('');
                     dateTo.val('');
+
+                    var month_options = [];
+                    $('#monthSelect option').each(function () {
+                      let value = $(this).val();
+                      let text = $(this).text();
+                      month_options.push({ name: text,value: value,checked:true });
+                    });
+                    monthSelect.multiselect('loadOptions', month_options);
+
+                    var year_options = [];
+                    const currentYear = new Date().getFullYear();
+                    $('#yearSelect option').each(function () {
+                      let value = $(this).val();
+                      let text = $(this).text();
+                      let chkBox =  (currentYear == value)?true:false;
+                      year_options.push({ name: text,value: value,checked:chkBox });
+                    });
+                    yearSelect.multiselect('loadOptions', year_options);
                 }
             }
 
-            // Attach event listeners to radio buttons
             $('#fromToRadio, #monthYearRadio').on('change', toggleInputs);
-
-            // Initialize the state on page load
             toggleInputs();
         });
 
@@ -589,22 +383,9 @@
             maxHeight: 200,
             buttonWidth: '100%'
         });
-        // document.getElementById('flexCheckChecked').addEventListener('change', function () {
-        //     const groupAirportSection = document.getElementById('groupAirport');
-        //     if (this.checked) {
-        //         groupAirportSection.style.display = 'block'; // Show the section
-        //     } else {
-        //         groupAirportSection.style.display = 'none'; // Hide the section
-        //     }
-        // });
-
-        // // Ensure the section is initially hidden
-        // document.addEventListener('DOMContentLoaded', function () {
-        //     document.getElementById('groupAirport').style.display = 'none';
-        // });
-        // return;
 
         $(document).ready(function () {
+
 
 
             function loadTableData(filters = {}) {
@@ -698,7 +479,7 @@
 
                     });
                 }
-                $('#report_tab').on('click', function () {
+                /*$('#report_tab').on('click', function () {
 
                     // $('#approvedstaff_table').hide(); // Hide the first table
                     // $('#approvedstaff_tables_edit').show(); // Show the edit table
@@ -706,7 +487,7 @@
                     // Ensure proper column alignment for the edit table
                     var table = $('#kt_airline_reports_monthly').DataTable();
                     table.columns.adjust().fixedColumns().relayout();
-                });
+                });*/
             }
             
             $(document).on('click', '#report_tab', function () {
@@ -715,6 +496,27 @@
 
 
             $('#generateButton').on('click', function () {
+
+                if ($.fn.DataTable.isDataTable('#report_table')) {
+                    $('#report_table').DataTable().clear().destroy(); // Clear data and destroy
+                }
+
+                $('#report_table').DataTable({
+                    reportName: "Export Airline Handling Airports",
+                    serverSide: false,
+                    processing: true,
+                    searching: true,
+                    enableExport: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true,
+                });
 
                 let data;
                 var group_by_airport = $('#flexCheckChecked').is(':checked');
@@ -726,622 +528,122 @@
                 var selectedYears = $('select[name="year[]"]').val();
                 var period = $('#tabSelector').val();
                 var type = $('select[name="type"]').val();
-                let tableID, sectionID;
-                if (period === 'monthly') {
-                    tableID = '#kt_airline_reports_monthly';
-                    sectionID = '#monthly';
-                } else if (period === 'yearly') {
-                    tableID = '#kt_airline_reports_yearly';
-                    sectionID = '#yearly';
-                } else if (period === 'quarterly') {
-                    tableID = '#kt_airline_reports_quarterly';
-                    sectionID = '#quarterly';
-                } else if (period === 'weekly') {
-                    tableID = '#kt_airline_reports_weekly';
-                    sectionID = '#weekly';
-                } else if (period === 'weekdays') {
-                    tableID = '#kt_airline_reports_weekdays';
-                    sectionID = '#weekdays';
-                } else if (period === 'daily') {
-                    tableID = '#kt_airline_reports_daily';
-                    sectionID = '#daily';
-                } else if (period === 'yearly' && group_by_airport === true) {
-                    console.log('group by airport');
-                    tableID = '#kt_airline_reports_groupAirport';
-                    sectionID = '#groupAirport';
-                }
-
-                if (!tableID || !sectionID) {
-                    console.error("Invalid period or table configuration.");
-                    return;
-                }
-
-                if ($.fn.DataTable.isDataTable(tableID)) {
-                    $(tableID).DataTable().clear().destroy();
-                }
-
-                $('.content-section').hide();
-                $(sectionID).show();
-
-                $(`${tableID} thead`).empty();
-
-                var columns = [{
-                    title: 'No',
-                    data: null,
-                    render: (data, type, row, meta) => meta.row + 1,
-                    class: 'text-center'
-                }];
-
-
-
-                if (group_by_airport === true) {
-                    columns.push({
-                        title: 'Airline',
-                        data: 'name'
-                    });
-
-                    columns.push({
-                        title: 'IATA',
-                        data: 'iata'
-                    });
-                    columns.push({
-                        title: 'ICAO',
-                        data: 'icao'
-                    });
-                    columns.push({
-                        title: 'Airports',
-                        data: 'airports'
-                    });
-                } else {
-
-                    columns.push({
-                        title: 'Airline',
-                        data: 'name'
-                    });
-
-                    columns.push({
-                        title: 'IATA',
-                        data: 'iata'
-                    });
-                    columns.push({
-                        title: 'ICAO',
-                        data: 'icao'
-                    });
-                }
-
-
-                columns.push({
-                    title: 'Total Flights',
-                    data: 'flights_count',
-                    class: 'text-center'
-                });
-
-
-
-                if (period === 'monthly' && dateFrom && dateTo) {
-                    var fromMonth = moment(dateFrom).month() + 1;
-                    var fromYear = moment(dateFrom).year();
-                    var toMonth = moment(dateTo).month() + 1;
-                    var toYear = moment(dateTo).year();
-
-                    console.log('fromMonth', fromMonth);
-                    console.log('fromYear', fromYear);
-                    console.log('toMonth', toMonth);
-                    console.log('toYear', toYear);
-
-                    if (fromYear === toYear) {
-                        for (var i = fromMonth; i <= toMonth; i++) {
-                            var monthYear = moment([fromYear, i - 1]).format('MMM, YYYY');
-                            var columnKey = 'flights_' + i + '_' + fromYear;
-
-                            columns.push({
-                                data: columnKey,
-                                title: monthYear,
-                                class: 'text-center'
-                            });
-                        }
-                    } else {
-                        for (var i = fromYear; i <= toYear; i++) {
-                            if (i === fromYear) {
-                                for (var j = fromMonth; j <= 12; j++) {
-                                    var monthYear = moment([i, j - 1]).format('MMM, YYYY');
-                                    var columnKey = 'flights_' + j + '_' + i;
-
-                                    columns.push({
-                                        data: columnKey,
-                                        title: monthYear,
-                                        class: 'text-center'
-                                    });
-                                }
-                            } else if (i === toYear) {
-                                for (var j = 1; j <= toMonth; j++) {
-                                    var monthYear = moment([i, j - 1]).format('MMM, YYYY');
-                                    var columnKey = 'flights_' + j + '_' + i;
-
-                                    columns.push({
-                                        data: columnKey,
-                                        title: monthYear,
-                                        class: 'text-center'
-                                    });
-                                }
-                            } else {
-                                for (var j = 1; j <= 12; j++) {
-                                    var monthYear = moment([i, j - 1]).format('MMM, YYYY');
-                                    var columnKey = 'flights_' + j + '_' + i;
-
-                                    columns.push({
-                                        data: columnKey,
-                                        title: monthYear,
-                                        class: 'text-center'
-                                    });
-                                }
-                            }
-                        }
-                    }
-                }
-                if (period === 'monthly') {
-                    var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct',
-                        'Nov', 'Dec'
-                    ];
-                    console.log('selectedYears', selectedYears);
-                    console.log('selectedMonths', selectedMonths);
-                    if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears
-                        .length > 0) {
-                        selectedYears.forEach(function (year) {
-                            selectedMonths.forEach(function (month) {
-                                var monthIndex = parseInt(month) - 1;
-                                var monthYear = monthNames[monthIndex] + ', ' + year;
-                                var columnKey = 'flights_' + month + '_' + year;
-
-                                columns.push({
-                                    data: columnKey,
-                                    title: monthYear,
-                                    class: 'text-center'
-                                });
-                            });
-                        });
-                    } else {
-                        // alert('Please select at least one month and one year.');
-                        // return;
-                    }
-                }
-
-
-                if (period === 'quarterly' && dateFrom && dateTo) {
-                    // Calculate selectedYears from dateFrom and dateTo
-                    const fromYear = new Date(dateFrom).getFullYear();
-                    const toYear = new Date(dateTo).getFullYear();
-                    const selectedYears = [];
-
-                    for (let year = fromYear; year <= toYear; year++) {
-                        selectedYears.push(year);
-                    }
-
-                    console.log('selectedYears:', selectedYears);
-
-                    if (selectedYears && selectedYears.length > 0) {
-                        selectedYears.forEach(year => {
-                            for (let quarter = 1; quarter <= 4; quarter++) {
-                                columns.push({
-                                    data: `flights_Q${quarter}_${year}`,
-                                    title: `Q${quarter}, ${year}`,
-                                    class: 'text-center'
-                                });
-                            }
-                        });
-                    } else {
-                        // alert('Please select a valid date range.');
-                        // return;
-                    }
-                }
-                if (period === 'quarterly') {
-                    console.log('Selected Years:', selectedYears);
-                    if (selectedYears && selectedYears.length > 0) {
-                        selectedYears.forEach(function (year) {
-                            for (var quarter = 1; quarter <= 4; quarter++) {
-                                columns.push({
-                                    data: 'flights_Q' + quarter + '_' + year,
-                                    title: 'Q' + quarter + ', ' + year,
-                                    class: 'text-center'
-                                });
-                            }
-                        });
-                    } else {
-                        // Handle case where no years are selected
-                    }
-                }
-
-                if (period === 'weekly' && !dateFrom && !dateTo) {
-                    if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
-                        const selectedYear = selectedYears;
-                        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-                        let globalWeekNumber = 1; // Week counter across all selected months
-
-                        selectedYear.forEach(year => {
-                            selectedMonths.forEach(month => {
-                                const daysInMonth = new Date(year, month, 0).getDate();
-                                const firstDay = new Date(year, month - 1, 1);
-                                const weeksInMonth = Math.ceil((daysInMonth + firstDay.getDay()) / 7);
-
-                                for (let week = 1; week <= weeksInMonth; week++) {
-                                    // Calculate start day and end day of the week
-                                    const startDay = 1 + (week - 1) * 7; // Start day for the week
-                                    const endDay = Math.min(startDay + 6, daysInMonth); // End day for the week
-
-                                    // Format dates for the week range
-                                    const startFormatted = `${String(startDay).padStart(2, '0')} ${monthNames[month - 1]}`;
-                                    const endFormatted = `${String(endDay).padStart(2, '0')} ${monthNames[month - 1]} ${year}`;
-
-                                    // Calculate the ISO week number for the start date
-                                    const weekNumber = getISOWeekNumber(new Date(year, month - 1, startDay));
-
-                                    // Generate the title in required format (e.g., WK 49 (01 Dec - 07 Dec 2024))
-                                    const title = `WK ${String(weekNumber).padStart(2, '0')} (${startFormatted} - ${endFormatted})`;
-
-                                    // Match with server keys (logic unchanged)
-                                    const weekKey = `week_${month}_${week}_${year}`;
-                                    columns.push({
-                                        data: weekKey,
-                                        title: title,
-                                        class: 'text-center'
-                                    });
-
-                                    globalWeekNumber++; // Increment global week counter
-                                }
-                            });
-                        });
-                    } else {
-                        alert('Please select at least one month and one year.');
-                        return;
-                    }
-                }
-                // Function to calculate ISO week number
-                function getISOWeekNumber(date) {
-                    const tempDate = new Date(date.getTime());
-                    tempDate.setHours(0, 0, 0, 0);
-                    tempDate.setDate(tempDate.getDate() + 3 - (tempDate.getDay() + 6) % 7); // Set to nearest Thursday
-                    const firstThursday = new Date(tempDate.getFullYear(), 0, 1);
-                    return Math.ceil((((tempDate - firstThursday) / 86400000) + 1) / 7);
-                }
-                /*if (period === 'weekly' && dateFrom && dateTo) {
-                    const fromYear = new Date(dateFrom).getFullYear();
-                    const fromMonth = new Date(dateFrom).getMonth() + 1;
-                    const toYear = new Date(dateTo).getFullYear();
-                    const toMonth = new Date(dateTo).getMonth() + 1;
-
-                    const selectedYears = [];
-                    for (let year = fromYear; year <= toYear; year++) {
-                        selectedYears.push(year);
-                    }
-
-                    const selectedMonths = [];
-                    for (let month = fromMonth; month <= toMonth; month++) {
-                        selectedMonths.push(month);
-                    }
-
-                    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
-                        'Oct', 'Nov', 'Dec'
-                    ];
-
-                    let globalWeekNumber = 1; // Week counter across all selected months
-
-                    selectedYears.forEach(year => {
-                        selectedMonths.forEach(month => {
-                            const daysInMonth = new Date(year, month, 0).getDate();
-                            const firstDay = new Date(year, month - 1, 1);
-                            const weeksInMonth = Math.ceil((daysInMonth + firstDay
-                                .getDay()) / 7);
-
-                            for (let week = 1; week <= weeksInMonth; week++) {
-                                // Calculate start day and end day of the week
-                                const startDay = 1 + (week - 1) *
-                                    7; // Start day for the week
-                                const endDay = Math.min(startDay + 6,
-                                    daysInMonth); // End day for the week
-
-                                // Format dates for title
-                                const startFormatted =
-                                    `${String(startDay).padStart(2, '0')}${monthNames[month - 1]}`;
-                                const endFormatted =
-                                    `${String(endDay).padStart(2, '0')}${monthNames[month - 1]}${year.toString().slice(2)}`;
-
-                                // Generate the title in required format
-                                const title =
-                                    `WK ${String(globalWeekNumber).padStart(2, '0')} / ${startFormatted} - ${endFormatted}`;
-
-                                // Match with server keys (logic unchanged)
-                                const weekKey = `week_${month}_${week}_${year}`;
-                                columns.push({
-                                    data: weekKey,
-                                    title: title,
-                                    class: 'text-center'
-                                });
-
-                                globalWeekNumber++; // Increment global week counter
-                            }
-                        });
-                    });
-                }*/
-
-                if (period === 'weekly' && dateFrom && dateTo) {
-                    const fromDate = new Date(dateFrom);
-                    const toDate = new Date(dateTo);
-
-                    // Adjust `dateFrom` to the previous Sunday if it's not a Sunday
-                    let startOfWeek = new Date(fromDate);
-                    if (startOfWeek.getDay() !== 0) {
-                      startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
-                    }
-
-                    // Adjust `dateTo` to the next Saturday if it's not a Saturday
-                    let adjustedToDate = new Date(toDate);
-                    if (adjustedToDate.getDay() !== 6) {
-                      adjustedToDate.setDate(adjustedToDate.getDate() + (6 - adjustedToDate.getDay()));
-                    }
-
-                    // Week counter
-                    let weekNumber = 1;
-
-                    // Month names
-                    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-                    // Array to store results
-                    const weekArray = [];
-
-                    // Iterate through each week
-                    while (startOfWeek <= adjustedToDate) {
-                      // Calculate the end of the week (Saturday)
-                      const endOfWeek = new Date(startOfWeek);
-                      endOfWeek.setDate(endOfWeek.getDate() + 6);
-
-                      // Ensure the week's end doesn't exceed the original `toDate`
-                      const currentEndOfWeek = endOfWeek > toDate ? toDate : endOfWeek;
-
-                      // Format the week start and end
-                      const startDay = String(startOfWeek.getDate()).padStart(2, "0");
-                      const endDay = String(currentEndOfWeek.getDate()).padStart(2, "0");
-                      const startMonth = monthNames[startOfWeek.getMonth()];
-                      const endMonth = monthNames[currentEndOfWeek.getMonth()];
-                      const year = startOfWeek.getFullYear().toString().slice(2); // Last 2 digits of the year
-
-                      // Generate the week title
-                      const weekTitle = `WK ${String(weekNumber).padStart(2, "0")} / ${startDay}${startMonth} - ${endDay}${endMonth}${year}`;
-                      
-                      const weekKey = `week_${startMonth}_${weekNumber}_${year}`;
-                      console.log(weekKey);
-                        columns.push({
-                            data: weekKey,
-                            title: weekTitle,
-                            class: 'text-center'
-                        });
-
-                      // Increment to the next week
-                      startOfWeek.setDate(startOfWeek.getDate() + 7);
-                      weekNumber++;
-                    }
-                }
-
-
-
-                if (period === 'weekdays' && !dateFrom && !dateTo) {
-                    if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears
-                        .length > 0) {
-                        const weekdayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday',
-                            'Saturday', 'Sunday'
-                        ];
-
-                        // Add columns for weekdays
-                        weekdayNames.forEach(weekday => {
-                            columns.push({
-                                data: weekday,
-                                title: weekday,
-                                class: 'text-center'
-                            });
-                        });
-
-                    }
-                }
-                if (period === 'weekdays' && dateFrom && dateTo) {
-                    const fromDate = new Date(dateFrom);
-                    const toDate = new Date(dateTo);
-                    
-                    const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-
-                    for (let date = new Date(fromDate); date <= toDate; date.setDate(date.getDate() + 1)) {
-                        const dayOfWeek = date.getDay(); // 0 = Sunday, 1 = Monday, etc.
-                        const weekdayName = weekdayNames[dayOfWeek];
-
-                        // Check if the column for the weekday already exists
-                        if (!columns.some(column => column.title === weekdayName)) {
-                            columns.push({
-                                data: weekdayName,
-                                title: weekdayName,
-                                class: 'text-center'
-                            });
-                        }
-                    }
-
-                    // Ensure the columns are ordered Sunday to Saturday
-                    columns.sort((a, b) => {
-                        const indexA = weekdayNames.indexOf(a.title);
-                        const indexB = weekdayNames.indexOf(b.title);
-                        return indexA - indexB;
-                    });
-
-                }
-
-                if (period === 'daily' && !dateFrom && !dateTo) {
-                    if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
-                        console.log('Step 2: Iterating over selected months', selectedMonths);
-                        console.log('Step 2: Iterating over selected years', selectedYears);
-                        let columnTitles = []; // Initialize columns
-                        selectedYears.forEach(function (year) {
-                            console.log('Step 4: Iterating over selected years', year);
-                            selectedMonths.forEach(function (month) {
-                                console.log('Step 5: Iterating over selected months', month);
-                                // Validate the month parameter
-                                if (month < 1 || month > 12) {
-                                    console.error('Invalid month:', month);
-                                    return;
-                                }
-                                // Correct the days in the current month
-                                let daysInMonth = new Date(year, month, 0).getDate();
-                                console.log(`Step 6: Number of days in month ${month}, year ${year}:`, daysInMonth);
-                                for (let day = 1; day <= daysInMonth; day++) {
-                                    console.log('Step 7: Iterating over days', day);
-                                    // Correct initialization of the date
-                                    let date = new Date(year, month - 1, day);
-                                    let utcDate = new Date(Date.UTC(year, month - 1, day));
-
-                                    let formattedDate = utcDate.toISOString().split('T')[0];
-                                    let columnTitle = formattedDate; // Directly use formattedDate for consistency
-
-                                    // Ensure no duplicates
-                                    if (!columnTitles.includes(formattedDate)) {
-                                        columnTitles.push(formattedDate); // Add to avoid duplicates
-                                        columns.push({
-                                            data: formattedDate.replace(/-/g, '_'),
-                                            title: columnTitle,
-                                            visible: true,
-                                            class: 'text-center',
-                                            searchable: false,
-                                            orderable: false
-                                        });
-                                        console.log('Added column:', { data: formattedDate, title: columnTitle });
-                                    } else {
-                                        console.warn('Duplicate column skipped:', { data: formattedDate, title: columnTitle });
-                                    }
-                                }
-                            });
-                        });
-                    } else {
-                        console.error('No selected months or years provided.');
-                    }
-                }
-                if (period === 'daily' && dateFrom && dateTo) {
-                    const fromDate = new Date(dateFrom);
-                    const toDate = new Date(dateTo);
-
-                    let currentDate = new Date(fromDate); // Start from the correct date
-                    let columnTitles = []; // Initialize columns
-
-                    console.log('Step 1: Looping through all dates from dateFrom to dateTo');
-                    while (currentDate <= toDate) {
-                        let formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                        console.log(`Step 2: Adding column for date ${formattedDate}`);
-
-                        columnTitles.push(formattedDate); // Collect the formatted date
-                        columns.push({
-                            data: formattedDate.replace(/-/g, '_'), // Replace hyphens with underscores for data field
-                            title: formattedDate, // Use YYYY-MM-DD format for the title
-                            visible: true,
-                        });
-
-                        currentDate.setDate(currentDate.getDate() + 1); // Increment date by one day
-                        console.log(`Step 3: Incremented date to ${currentDate.toISOString().split('T')[0]}`);
-                    }
-                }
-                
-                if (period === 'yearly') {
-                    // if (group_by_airport) {
-                    //     columns.push({
-                    //         data: 'airports',
-                    //         title: 'Airports',
-                    //     });
-                    // }
-                    console.log('yearly', selectedYears);
-                    if (dateFrom && dateTo) {
-                        const fromYear = new Date(dateFrom).getFullYear();
-                        const toYear = new Date(dateTo).getFullYear();
-
-                        for (let year = fromYear; year <= toYear; year++) {
-                            columns.push({
-                                data: 'flights_' + year,
-                                title: year.toString(),
-                                class: 'text-center'
-                            });
-                        }
-                    } else if (selectedYears && selectedYears.length > 0) {
-                        selectedYears.forEach(function (year) {
-                            columns.push({
-                                data: 'flights_' + year,
-                                title: year.toString(),
-                                class: 'text-center'
-                            });
-                        });
-                    } else {
-                        // alert('Please select at least one year or provide From and To dates.');
-                        // return;
-                    }
-
-
-                }
-
-                var thead = $(`${tableID} thead`);
-                var headerRow = $('<tr></tr>');
-                columns.forEach(col => {
-                    headerRow.append(`<th class="text-center px-3 text-nowrap">${col.title}</th>`);
-                });
-                thead.append(headerRow);
-
-
-
-                $(tableID).DataTable({
-                    processing: true,
-                    searching: true,
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                    dom: 'lfrtip',
-                    fixedHeader: true,
-                    scrollX: true, // Enable horizontal scrolling
-                    fixedColumns: {
-                        leftColumns: 5 // Freeze the first three columns
+                var filterCriteria = $("input[name='filterType']:checked").val()??'monhtYear';
+
+                // $(tableID).DataTable({
+                //     processing: true,
+                //     searching: true,
+                //     paging: true,
+                //     pageLength: 500,
+                //     lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                //     dom: 'lfrtip',
+                //     fixedHeader: true,
+                //     scrollX: true,
+                //     fixedColumns: {
+                //         leftColumns: 5
+                //     },
+                //     language: {
+                //         info: "_TOTAL_ entries"
+                //     },
+                //     ajax: {
+                //         url: '/admin/airlines',
+                //         type: 'GET',
+                //         data: {
+                //             tab: 'reports',
+                //             airline: selectedAirlines,
+                //             airport: selectedAirports,
+                //             date_from: dateFrom,
+                //             date_to: dateTo,
+                //             month: selectedMonths,
+                //             year: selectedYears,
+                //             period: period,
+                //             type: type,
+                //             filterCriteria:filterCriteria,
+                //             group_by_airport: $('#flexCheckChecked').is(':checked')
+                //         },
+                //         dataSrc: function (json) {
+                //             const dynamicColumns = json.all_columns || [];
+                //             json.data.forEach(row => {
+                //                 dynamicColumns.forEach(column => {
+                //                     if (!row.hasOwnProperty(column)) {
+                //                         row[column] = 0;
+                //                     }
+                //                 });
+                //             });
+                //             return json.data;
+                //         }
+                //     },
+                //     columns: columns,
+                //     pageLength: 500,
+                // });
+
+                $.ajax({
+                    url: '/admin/airlines',
+                    method: 'GET',
+                    data: {
+                        tab: 'reports',
+                        airline: selectedAirlines,
+                        airport: selectedAirports,
+                        date_from: dateFrom,
+                        date_to: dateTo,
+                        month: selectedMonths,
+                        year: selectedYears,
+                        period: period,
+                        type: type,
+                        filterCriteria:filterCriteria,
+                        group_by_airport: $('#flexCheckChecked').is(':checked')
                     },
-                    language: {
-                        info: "_TOTAL_ entries"
+                    beforeSend: function() {
+                        $('#loader').show();
                     },
-                    ajax: {
-                        url: '/admin/airlines',
-                        type: 'GET',
-                        data: {
-                            tab: 'reports',
-                            airline: selectedAirlines,
-                            airport: selectedAirports,
-                            date_from: dateFrom,
-                            date_to: dateTo,
-                            month: selectedMonths,
-                            year: selectedYears,
-                            period: period,
-                            type: type,
-                            group_by_airport: $('#flexCheckChecked').is(':checked')
-                        },
-                        dataSrc: function (json) {
-                            const dynamicColumns = json.all_columns || [];
-                            json.data.forEach(row => {
-                                dynamicColumns.forEach(column => {
-                                    if (!row.hasOwnProperty(column)) {
-                                        row[column] = 0;
-                                    }
-                                });
-                            });
-
-                            console.log('Airports Data:', json.data);
-                            return json.data;
+                    success: function(response) {
+                        $('#report-table-container').html(response.html);
+                        
+                        if ($.fn.DataTable.isDataTable('#report_table')) {
+                            $('#report_table').DataTable().destroy();
                         }
 
-
+                        $('#report_table').DataTable({
+                            reportName: "Export Airline Handling Airports",
+                            serverSide: false,
+                            processing: true,
+                            searching: true,
+                            enableExport: true,
+                            paging: true,
+                            pageLength: 500,
+                            lengthMenu: [
+                                [10, 25, 50, 100, 500, -1],
+                                [10, 25, 50, 100, 500, "All"]
+                            ],
+                            dom: 'lfrtip',
+                            fixedHeader: true,
+                            scrollX: true,
+                            fixedColumns: {
+                                leftColumns: 5
+                            },
+                            ordering: true, // Enable ordering globally
+                            order: [], // Remove default ordering
+                            columnDefs: [
+                                { 
+                                    targets: 0, // First column (No.)
+                                    orderable: false // Disable ordering for first column
+                                },
+                                {
+                                    targets: '_all', // All other columns
+                                    orderable: true
+                                }
+                            ],
+                            
+                        });
                     },
-                    columns: columns,
-                    pageLength: 500,
-                    // lengthMenu: [
-                    //     [10, 25, 50, 100, 500],
-                    //     [10, 25, 50, 100, 500]
-                    // ]
+                    error: function(error) {
+                        console.error("Error fetching data", error);
+                        $('#loader').hide();
+                    },
+                    complete: function() {
+                        $('#loader').hide();
+                    }
                 });
-
-                // loadTableData(filters);
             });
 
 
