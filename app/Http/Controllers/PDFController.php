@@ -48,35 +48,41 @@ class PDFController extends Controller
     // }
 
 
+
     public function processPDF()
     {
-        //  $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/1.pdf'); 
-        //  $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/2.pdf'); 
-        // $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/3.pdf');
-        // $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/4.pdf'); 
-       // $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/5.pdf');  //  (inprogress) 
-        // $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/6.pdf'); // (inprogress) 
-        // $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/7.pdf'); 
-        $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/8.pdf');
-        //$pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/9.pdf'); // (inprogress) 
+       
 
+
+
+        // $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/1.pdf'); 
+        //  $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/2.pdf'); 
+         $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/3.pdf');
+        //$pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/4.pdf'); 
+         // $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/5.pdf');  //  (inprogress) 
+        //$pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/6.pdf'); // (inprogress) 
+        // $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/7.pdf'); 
+        //$pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/8.pdf');
+       // $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/9.pdf'); // (inprogress) 
         $parser = new Parser();
         $pdf = $parser->parseFile($pdfFilePath);
         $pdfText = $pdf->getText();
-
         if ($this->containsLoadsheetHeader($pdfText)) {
-
             $parsedData = $this->flightDataService->parseFlightData($pdfText);
+            
+            // dd($parsedData, count($parsedData));
             return response()->json($parsedData);
         }
 
         if ($this->containsLoadsheetInfo($pdfText)) {
+    
             $parsedData = $this->flightDataService->parseLoadSheetInfo($pdfText);
             return response()->json($parsedData);
         }
 
         return response()->json(['error' => 'L O A D S H E E T not found'], 404);
     }
+
 
     private function containsLoadsheetHeader($text)
     {
