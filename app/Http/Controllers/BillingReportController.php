@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use App\Models\Admin\Flight;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airport;
@@ -78,48 +79,51 @@ if ($request->has('airport_iata_code') && !empty($request->airport_iata_code)) {
     });
 }
 
-if ($request->has('fromDate') && !empty($request->fromDate)) {
+$currentYear = Carbon::now()->year;
+
+if ($request->has('fromDate') && !empty($request->fromDate) && $request->has('toDate') && !empty($request->toDate)) {
+    // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
     $flights->where('flight_datetime', '>=', $request->fromDate);
-}
-
-if ($request->has('toDate') && !empty($request->toDate)) {
-    $flights->where('flight_datetime', '<=', $request->toDate);
-}
-
-if ($request->has('year') && !empty($request->year)) {
-    $flights->whereYear('flight_datetime', $request->year);
-}
-
-if ($request->has('month') && !empty($request->month)) {
-    $flights->whereMonth('flight_datetime', $request->month);
-}
-
-if ($request->has('period') && !empty($request->period)) {
-    $period = $request->period;
-
-    // Handle Monthly
-    if (str_contains($period, 'monthly')) {
-        $flights->whereYear('flight_datetime', $request->year)
-            ->whereMonth('flight_datetime', $request->month);
+    $toDate = Carbon::parse($request->toDate)->endOfDay()->toDateTimeString();
+    $flights->where('flight_datetime', '<=', $toDate);
+} else {
+    
+    if ($request->has('year') && !empty($request->year)) {
+        $flights->whereYear('flight_datetime', $request->year);
+    } else {
+        $flights->whereYear('flight_datetime', $currentYear);
     }
 
-    // Handle Bi-Monthly 1-15
-    if (str_contains($period, 'bi-monthly-1-15')) {
-        $flights->whereBetween('flight_datetime', [
-            "{$request->year}-{$request->month}-01",
-            "{$request->year}-{$request->month}-15"
-        ]);
+    
+    if ($request->has('month') && !empty($request->month)) {
+        $flights->whereMonth('flight_datetime', $request->month);
     }
 
-    // Handle Bi-Monthly 16-End of Month
-    if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
-        $endOfMonth = $matches[1];
-        $flights->whereBetween('flight_datetime', [
-            "{$request->year}-{$request->month}-16",
-            "{$request->year}-{$request->month}-{$endOfMonth}"
-        ]);
+   
+    if ($request->has('period') && !empty($request->period)) {
+        $period = $request->period;
+
+        if (str_contains($period, 'monthly')) {
+            $flights->whereYear('flight_datetime', $request->year ?? $currentYear)
+                    ->whereMonth('flight_datetime', $request->month);
+        }
+
+        if (str_contains($period, 'bi-monthly-1-15')) {
+            $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-01 00:00:00';
+            $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-15 23:59:59';
+            $flights->whereBetween('flight_datetime', [$startDate, $endDate]);
+        }
+
+        if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
+            $endOfMonth = $matches[1];
+            $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-16 00:00:00';
+            $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-' . $endOfMonth . ' 23:59:59';
+            $flights->whereBetween('flight_datetime', [$startDate, $endDate]);
+        }
     }
 }
+
+
         // Now map over the results
         $flightsData = $flights->get()->map(function ($flight) {
             $convertToMinutes = function ($delay_time) {
@@ -253,7 +257,7 @@ if ($request->has('period') && !empty($request->period)) {
         return view('pages.apps.Finance.billingreport', [
             'handling' => $handling,
             'airlines' => $airlines,
-        ]); // Render the Blade page
+        ]);
     }
 
     public function getBillingReportData(Request $request)
@@ -262,7 +266,7 @@ if ($request->has('period') && !empty($request->period)) {
 
         $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
-        // Initialize $flights with a default query
+        
         $flights = Flight::query()
             ->with([
                 'flightNumber:id,flight_number',
@@ -280,7 +284,9 @@ if ($request->has('period') && !empty($request->period)) {
                 ]);
 
                 $flights->whereIn('departure_airport_id', $handlingAirportIds);
-// Apply filters conditionally
+
+
+
 if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
     return response()->json([
     'error' => true,
@@ -293,8 +299,7 @@ if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
     }
     
     if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
-        $airlinesIds = is_array($request->airlines_ids) ? $request->airlines_ids : [$request->airlines_ids];
-        $flights->whereIn('airline_id', $airlinesIds);
+        $flights->where('airline_id', $request->airlines_ids);
     }
     
     if ($request->has('airport_iata_code') && !empty($request->airport_iata_code)) {
@@ -303,68 +308,70 @@ if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
         });
     }
     
-    if ($request->has('fromDate') && !empty($request->fromDate)) {
-    $flights->where('flight_datetime', '>=', $request->fromDate);
-    }
+    $currentYear = Carbon::now()->year;
+
+    if ($request->has('fromDate') && !empty($request->fromDate) && $request->has('toDate') && !empty($request->toDate)) {
+        // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+        $flights->where('flight_datetime', '>=', $request->fromDate);
+        $toDate = Carbon::parse($request->toDate)->endOfDay()->toDateTimeString();
+        $flights->where('flight_datetime', '<=', $toDate);
+    } else {
+        
+        if ($request->has('year') && !empty($request->year)) {
+            $flights->whereYear('flight_datetime', $request->year);
+        } else {
+            $flights->whereYear('flight_datetime', $currentYear);
+        }
     
-    if ($request->has('toDate') && !empty($request->toDate)) {
-    $flights->where('flight_datetime', '<=', $request->toDate);
-    }
+        
+        if ($request->has('month') && !empty($request->month)) {
+            $flights->whereMonth('flight_datetime', $request->month);
+        }
     
-    if ($request->has('year') && !empty($request->year)) {
-    $flights->whereYear('flight_datetime', $request->year);
-    }
+       
+        if ($request->has('period') && !empty($request->period)) {
+            $period = $request->period;
     
-    if ($request->has('month') && !empty($request->month)) {
-    $flights->whereMonth('flight_datetime', $request->month);
-    }
+            if (str_contains($period, 'monthly')) {
+                $flights->whereYear('flight_datetime', $request->year ?? $currentYear)
+                        ->whereMonth('flight_datetime', $request->month);
+            }
     
-    if ($request->has('period') && !empty($request->period)) {
-    $period = $request->period;
+            if (str_contains($period, 'bi-monthly-1-15')) {
+                $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-01 00:00:00';
+                $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-15 23:59:59';
+                $flights->whereBetween('flight_datetime', [$startDate, $endDate]);
+            }
     
-    // Handle Monthly
-    if (str_contains($period, 'monthly')) {
-    $flights->whereYear('flight_datetime', $request->year)
-        ->whereMonth('flight_datetime', $request->month);
+            if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
+                $endOfMonth = $matches[1];
+                $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-16 00:00:00';
+                $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-' . $endOfMonth . ' 23:59:59';
+                $flights->whereBetween('flight_datetime', [$startDate, $endDate]);
+            }
+        }
     }
-    
-    // Handle Bi-Monthly 1-15
-    if (str_contains($period, 'bi-monthly-1-15')) {
-    $flights->whereBetween('flight_datetime', [
-        "{$request->year}-{$request->month}-01",
-        "{$request->year}-{$request->month}-15"
-    ]);
-    }
-    
-    // Handle Bi-Monthly 16-End of Month
-    if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
-    $endOfMonth = $matches[1];
-    $flights->whereBetween('flight_datetime', [
-        "{$request->year}-{$request->month}-16",
-        "{$request->year}-{$request->month}-{$endOfMonth}"
-    ]);
-    }
-    }
-        // Now map over the results
+       
+
+
         $flightsData = $flights->get()->map(function ($flight) {
             $convertToMinutes = function ($delay_time) {
                 if (preg_match('/^\d{4}$/', $delay_time)) {
                     $hours = (int)substr($delay_time, 0, 2);
                     $minutes = (int)substr($delay_time, 2, 2);
-                    return ($hours * 60) + $minutes; // Convert to total minutes
+                    return ($hours * 60) + $minutes; 
                 }
-                return 0; // Default to 0 if delay time is invalid
+                return 0; 
             };
         
-            // Calculate the total delay by summing up all delays
+           
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
             });
         
-            // Convert total delay minutes to hours (rounded to 2 decimal places)
+           
             $totalDelayHours = $totalDelayMinutes / 60;
         
-            // If there is no delay, return an empty string
             if ($totalDelayHours === 0) {
                 $totalDelayHours = '';
             } else {
@@ -486,10 +493,10 @@ if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
     : '',
                 'umnr_out_value'         => $flight->chat_ssr?->ssr_name === 'UMNR'
                                          ? $flight->chat_ssr->ssr_value
-                                         : null, // Check for UMNR and get the ssr_value
+                                         : null, 
                 'umnr_value'             => $flight->umnr?->ssr_name === 'UMNR'
                                          ? $flight->umnr->ssr_value
-                                         : null, // Check for UMNR and get the ssr_value
+                                         : null, 
                 'No_Of_Ckin'             => $flight->flight_comm_ckin?->desk_no,
                 'cancel_by_name'         => $flight->hrm_emp?->name ?? '',
                 'cancellation_received_at'=> $flight->cancellation_received_at,
@@ -844,13 +851,13 @@ $flights->whereMonth('flight_datetime', $request->month);
 if ($request->has('period') && !empty($request->period)) {
 $period = $request->period;
 
-// Handle Monthly
+
 if (str_contains($period, 'monthly')) {
 $flights->whereYear('flight_datetime', $request->year)
     ->whereMonth('flight_datetime', $request->month);
 }
 
-// Handle Bi-Monthly 1-15
+
 if (str_contains($period, 'bi-monthly-1-15')) {
 $flights->whereBetween('flight_datetime', [
     "{$request->year}-{$request->month}-01",
@@ -1070,7 +1077,7 @@ $flights = Flight::query()
         'hrm_emp',
         'flightSequence:id,paired_id,flight_id',
         'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
-        ])->limit(100);
+        ]);
 
         $flights->whereIn('departure_airport_id', $handlingAirportIds);
 // Apply filters conditionally
@@ -1198,7 +1205,6 @@ $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) {
     return 0; // Skip invalid formats
 });
 
-// Convert total minutes to HH:mm format
 $totalDelayTime = $totalDelayMinutes > 0
     ? sprintf(
         '%02d:%02d',
@@ -1239,15 +1245,15 @@ $totalDelayTime = $totalDelayMinutes > 0
 
         'delay_time_combined' => $flight->flightDelays->pluck('delay_date')
         ->map(function ($delay_time) {
-            // Check if the delay time is in the format of 'HHMM' (4 digits)
+            
             if (preg_match('/^\d{4}$/', $delay_time)) {
-                // Format each delay_time as HH:mm (e.g., '0008' => '00:08')
+                
                 return \Carbon\Carbon::createFromFormat('Hi', $delay_time)->format('H:i');
             }
-            // If it's not in the 'HHMM' format, return the raw value (e.g., 'CTOT 1005')
+            
             return $delay_time;
         })
-        ->implode('/'),  // Concatenate formatted delay times with '/'
+        ->implode('/'),  
 
 
         'total_delay_time' => $totalDelayTime, // Total delay time in HH:mm
@@ -1272,10 +1278,10 @@ $totalDelayTime = $totalDelayMinutes > 0
         
         'umnr_out_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
         ? $flight->chat_ssr->ssr_value
-        : null, // Check for UMNR and get the ssr_value
+        : null, 
         'umnr_value' => $flight->umnr?->ssr_name === 'MAAS'
         ? $flight->umnr->ssr_value
-        : null, // Check for UMNR and get the ssr_value
+        : null, 
         'No_Of_Ckin' => $flight->flight_comm_ckin?->desk_no,
         'No_Of_Ckin_Staff' => $flight->flight_comm_ckin?->staff_no,
         'cancel_by_name' => $flight->hrm_emp?->name ?? '',
