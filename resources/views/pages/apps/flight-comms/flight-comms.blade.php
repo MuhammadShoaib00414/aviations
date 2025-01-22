@@ -610,18 +610,9 @@
             }
 
             .greysmallFeild {
-                background: #edeff5;
+                background: #edeff5 !important;
                 height: 20px;
             }
-
-            .checkinUpperField {
-                width: 55.5%;
-            }
-
-            .checkinUpperFieldsmall {
-                width: 40% !important;
-            }
-
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important
@@ -1630,7 +1621,7 @@
                 });
 
             });
-            
+
             function playSendMessageBeep() {
                 var beep = $('#sendMessageBeepSound')[0]; // Get the audio element
                 beep.currentTime = 0; // Reset the sound to the beginning
@@ -1808,7 +1799,7 @@
                 });
             }
 
-            
+
         </script>
     @endpush
 </x-fullscreen-layout>

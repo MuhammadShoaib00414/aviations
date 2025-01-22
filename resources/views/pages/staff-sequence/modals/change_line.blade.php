@@ -1,17 +1,17 @@
 
-    <select name="row_number" required class="form-control row_number">
+    <select name="row_number" required class="form-control row_number" data-control="select2" data-close-on-select="true" >
         <option value="" selected disabled>Select line</option>
+        @foreach ($employees as $employee)
+            <option value="emp-{{ $employee->id }}" @if($employee_id == $employee->id) selected @endif>{{  $employee->first_name . ' ' . $employee->last_name;}}</option>
+        @endforeach
+        
         @foreach ($lines as $line)
-            <option @if($row == $line->row) selected @endif>{{ $line->row}}</option>
+            <option value="line-{{ $line->row }}" @if($row == $line->row && $line->row!=0) selected @endif>{{$line->row}}</option>
         @endforeach
     </select>
-       
 
     <hr>
-        <button id="saveChanges" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn  float-end me-0">Save <i class="fa-save fa-solid"></i>
-        </button>
-
-
+    <button id="saveChanges" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn  float-end me-0">Save <i class="fa-save fa-solid"></i></button>
 
         <script>
         $(document).ready(function () {

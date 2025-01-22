@@ -254,12 +254,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/Billing-Report', [BillingReportController::class, 'index'])->name('billingreport');
     Route::get('/Billing-Report-data', [BillingReportController::class, 'getBillingReportData'])->name('billing.report.data');
     Route::get('/export-billing-report', [BillingReportController::class, 'exportBillingReport'])->name('export.flights');
+    Route::get('/export-to-excel-Airline-1', [BillingReportController::class, 'exportToExcelAirline1'])->name('exportAirline1.flights1');
 
     Route::get('/Billing-Report-2', [BillingReportController::class, 'index2'])->name('billingreport2');
     Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBillingReportData2'])->name('billing.report.data2');
     Route::get('/export-to-excel', [BillingReportController::class, 'exportToExcel'])->name('export.flights2');
     Route::get('/export-to-excel-Airline', [BillingReportController::class, 'exportToExcelAirline'])->name('exportAirline.flights2');
-    
+
 
     Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index')->middleware('can:Device Registration');
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
@@ -1076,8 +1077,10 @@ Route::get('/get-flight-number-by-airline', [FlightCommController::class, 'getFl
 Route::any('/flight-comm/addStaffData', [FlightCommController::class, 'addNewStaffData']);
 Route::any('/flight-comm/staff_save', [FlightCommController::class, 'staff_save'])->name('staff_save');
 Route::any('/flight-comm/staff_remove', [FlightCommController::class, 'staff_remove']);
-
-
+Route::any('/flight-comm/get_trc_form', [FlightCommController::class, 'get_upperTrc_form']);
+Route::any('/flight-comm/get_ckin_form', [FlightCommController::class, 'get_upperCKIN_form']);
+Route::any('/flight-comm/get_sod_form', [FlightCommController::class, 'get_sod_form']);
+Route::get('/getEmployeesByService/{id}', [FlightCommController::class, 'getEmployeesByService']);
 
 
 Route::get('/update-sequence/{date}', function ($date) {
