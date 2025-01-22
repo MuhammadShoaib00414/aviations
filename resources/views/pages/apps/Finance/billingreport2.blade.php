@@ -88,7 +88,9 @@
                         <?php
                         $currentYear = date('Y');
                         ?>
-                        <div class="d-flex">
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
+                            id="fromToRadioyear" checked>
                             <select name="year" id="yearSelect" class="input rounded h-25px">
                                 <option value="" selected disabled>Select Year</option>
                                 @for ($year = $currentYear; $year >= 2018; $year--)
@@ -108,18 +110,18 @@
                             {{-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio"> --}}
                             <select name="month" id="monthSelect" class="input rounded h-25px ">
                                 <option value="" disabled>Select Month</option>
-                                <option value="1" {{ $currentMonth == 1 ? 'selected' : '' }}>Jan</option>
-                                <option value="2" {{ $currentMonth == 2 ? 'selected' : '' }}>Feb</option>
-                                <option value="3" {{ $currentMonth == 3 ? 'selected' : '' }}>Mar</option>
-                                <option value="4" {{ $currentMonth == 4 ? 'selected' : '' }}>Apr</option>
+                                <option value="1" {{ $currentMonth == 1 ? 'selected' : '' }}>January</option>
+                                <option value="2" {{ $currentMonth == 2 ? 'selected' : '' }}>February</option>
+                                <option value="3" {{ $currentMonth == 3 ? 'selected' : '' }}>March</option>
+                                <option value="4" {{ $currentMonth == 4 ? 'selected' : '' }}>April</option>
                                 <option value="5" {{ $currentMonth == 5 ? 'selected' : '' }}>May</option>
-                                <option value="6" {{ $currentMonth == 6 ? 'selected' : '' }}>Jun</option>
-                                <option value="7" {{ $currentMonth == 7 ? 'selected' : '' }}>Jul</option>
-                                <option value="8" {{ $currentMonth == 8 ? 'selected' : '' }}>Aug</option>
-                                <option value="9" {{ $currentMonth == 9 ? 'selected' : '' }}>Sep</option>
-                                <option value="10" {{ $currentMonth == 10 ? 'selected' : '' }}>Oct</option>
-                                <option value="11" {{ $currentMonth == 11 ? 'selected' : '' }}>Nov</option>
-                                <option value="12" {{ $currentMonth == 12 ? 'selected' : '' }}>Dec</option>
+                                <option value="6" {{ $currentMonth == 6 ? 'selected' : '' }}>June</option>
+                                <option value="7" {{ $currentMonth == 7 ? 'selected' : '' }}>July</option>
+                                <option value="8" {{ $currentMonth == 8 ? 'selected' : '' }}>August</option>
+                                <option value="9" {{ $currentMonth == 9 ? 'selected' : '' }}>September</option>
+                                <option value="10" {{ $currentMonth == 10 ? 'selected' : '' }}>October</option>
+                                <option value="11" {{ $currentMonth == 11 ? 'selected' : '' }}>November</option>
+                                <option value="12" {{ $currentMonth == 12 ? 'selected' : '' }}>December</option>
                             </select>
                         </div>
                     </div>
@@ -393,18 +395,18 @@
                             {{-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio"> --}}
                             <select name="month" id="monthSelectexport" class="input rounded h-25px ">
                                 <option value="" selected disabled>Select Month</option>
-                                <option value="1">Jan</option>
-                                <option value="2">Feb</option>
-                                <option value="3">Mar</option>
-                                <option value="4">Apr</option>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
                                 <option value="5">May</option>
-                                <option value="6">Jun</option>
-                                <option value="7">Jul</option>
-                                <option value="8">Aug</option>
-                                <option value="9">Sep</option>
-                                <option value="10">Oct</option>
-                                <option value="11">Nov</option>
-                                <option value="12">Dec</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
                             </select>
                         </div>
                     </div>
@@ -942,41 +944,45 @@
         const toDate = document.getElementById("toDate");
 
         
-        yearSelect.addEventListener("change", function() {
-            if (yearSelect.value) {
-                // Uncheck the radio button if a year is selected
+        fromToRadioyear.addEventListener("change", function() {
+            if (fromToRadioyear.checked) {
+               
                 fromToRadio.checked = false;
+                yearSelect.disabled = false;
 
-                // Disable From/To fields
+                
                 fromDate.disabled = true;
                 toDate.disabled = true;
-
-                // Enable Month and Period
+                $('#fromDate').val('');
+                $('#toDate').val('');
+              
                 monthSelect.disabled = false;
                 periodSelect.disabled = false;
             } else {
-                // Re-enable From/To fields if "Select Year" is chosen
+               
                 fromDate.disabled = false;
                 toDate.disabled = false;
             }
         });
 
-        // Disable/Enable logic for From/To Date
+      
         fromToRadio.addEventListener("change", function() {
             if (fromToRadio.checked) {
-                // Reset Year dropdown and unselect value
+              
                 yearSelect.value = "";
+                yearSelect.disabled = true;
 
-                // Disable Month and Period
+                
                 monthSelect.disabled = true;
                 periodSelect.disabled = true;
                 $('#monthSelect').val('');
                 $('#periodSelect').val('');
-                // Enable From/To fields
+                
                 fromDate.disabled = false;
                 toDate.disabled = false;
             } else {
-                // Enable Year, Month, and Period
+                $('#fromDate').val('');
+                $('#toDate').val('');
                 monthSelect.disabled = false;
                 periodSelect.disabled = false;
             }
