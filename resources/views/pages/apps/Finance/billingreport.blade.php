@@ -88,7 +88,9 @@
                         <?php
                         $currentYear = date('Y');
                         ?>
-                        <div class="d-flex">
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
+                            id="fromToRadioyear" checked>
                             <select name="year" id="yearSelect" class="input rounded h-25px">
                                 <option value="" selected disabled>Select Year</option>
                                 @for ($year = $currentYear; $year >= 2018; $year--)
@@ -921,9 +923,9 @@
 
         // Reset Filters and Reload DataTable
         $('#resetButton').on('click', function() {
-            $('.multiselect').multiselect('deselectAll', false); // Deselect all options
-            $('#airport').val([]); // Clear selected values
-            $('#airport').multiselect('refresh'); // Refresh the multiselect UI
+            $('.multiselect').multiselect('deselectAll', false); 
+            $('#airport').val([]); 
+            $('#airport').multiselect('refresh'); 
             $('#airline_id').val('').trigger('change');
             $('#airport').val('');
             $('#fromDate').val('');
@@ -977,18 +979,20 @@
         const fromToRadio = document.getElementById("fromToRadio");
         const fromDate = document.getElementById("fromDate");
         const toDate = document.getElementById("toDate");
+        const fromToRadioyear = document.getElementById("fromToRadioyear");
 
         // Disable/Enable logic for Year, Month, and Period
-        yearSelect.addEventListener("change", function() {
-            if (yearSelect.value) {
+        fromToRadioyear.addEventListener("change", function() {
+            if (fromToRadioyear.checked) {
                 // Uncheck the radio button if a year is selected
                 fromToRadio.checked = false;
 
                 // Disable From/To fields
                 fromDate.disabled = true;
                 toDate.disabled = true;
-
-                // Enable Month and Period
+                $('#fromDate').val('');
+                $('#toDate').val('');
+                
                 monthSelect.disabled = false;
                 periodSelect.disabled = false;
             } else {
@@ -1003,16 +1007,20 @@
             if (fromToRadio.checked) {
                 // Reset Year dropdown and unselect value
                 yearSelect.value = "";
+                yearSelect.disabled = true;
 
                 // Disable Month and Period
                 monthSelect.disabled = true;
                 periodSelect.disabled = true;
-
+                $('#monthSelect').val('');
+                $('#periodSelect').val('');
                 // Enable From/To fields
                 fromDate.disabled = false;
                 toDate.disabled = false;
             } else {
                 // Enable Year, Month, and Period
+                $('#fromDate').val('');
+                $('#toDate').val('');
                 monthSelect.disabled = false;
                 periodSelect.disabled = false;
             }
@@ -1039,8 +1047,8 @@
                 // Disable From/To fields
                 fromDate.disabled = true;
                 toDate.disabled = true;
-                $('#monthSelect').val('');
-                $('#periodSelect').val('');
+                $('#fromDateexport').val('');
+                $('#toDateexport').val('');
                 // Enable Month and Period
                 monthSelect.disabled = false;
                 periodSelect.disabled = false;

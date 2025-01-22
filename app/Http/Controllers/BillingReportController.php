@@ -1300,20 +1300,20 @@ if ($data->isEmpty()) {
 
 public function exportToExcelAirline1(Request $request)
 {
-$requestData = $request->all();
+// $requestData = $request->all();
 
-// Normalize "null" strings to actual null values
-foreach ($requestData as $key => $value) {
-    if ($value === "null") {
-        $requestData[$key] = null;
-    }
-}
+// // Normalize "null" strings to actual null values
+// foreach ($requestData as $key => $value) {
+//     if ($value === "null") {
+//         $requestData[$key] = null;
+//     }
+// }
 // dd([
 //     'original' => $request->all(),
 //     'normalized' => $requestData,
 // ]);
-// Use the normalized data
-$request->merge($requestData);
+// // Use the normalized data
+// $request->merge($requestData);
 
 
 $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
@@ -1333,7 +1333,7 @@ $flights = Flight::query()
         'hrm_emp',
         'flightSequence:id,paired_id,flight_id',
         'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
-        ])->limit(100);
+        ]);
 
         $flights->whereIn('departure_airport_id', $handlingAirportIds);
 // Apply filters conditionally
@@ -1548,7 +1548,7 @@ $totalDelayTime = $totalDelayMinutes > 0
     ];
 });
 
-
+// dd($data);
 
 if ($data->isEmpty()) {
     return redirect()->back()->with('alert', 'No data available for export.');
