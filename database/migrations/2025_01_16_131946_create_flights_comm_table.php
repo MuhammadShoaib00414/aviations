@@ -50,6 +50,8 @@ return new class extends Migration {
             $table->float('tomac_1')->nullable();
             $table->float('tomac_2')->nullable();
             $table->float('tomac_3')->nullable();
+            $table->float('ldmac_1')->nullable();
+            $table->float('ldmac_2')->nullable();
             $table->integer('smlaa_underload_before_lmc')->nullable();
             $table->integer('smlaa_taxi_fuel')->nullable();
             $table->integer('smlaa_taxi_wgt')->nullable();

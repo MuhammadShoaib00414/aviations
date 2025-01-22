@@ -207,12 +207,12 @@ class FlightDataService
         $data = [];
         $lines = explode("\n", $pdfText);
 
-        foreach ($lines as $line) {
-           
+        foreach ($lines as $index => $line) {
+
             $line = trim($line);
-            echo $line .'<br>';
+            // echo $line .'<br>';
             if (preg_match('/ALL WEIGHTS IN KILOGRAM(S?)\s+(.*?)\s+(\d+)/', $line, $matches)) {
-              
+
                 $data['checked_by'] = trim($matches[2]);
                 $data['approved_by'] = '';
                 $data['edno'] = (int) $matches[3];
@@ -223,18 +223,18 @@ class FlightDataService
             } elseif (preg_match('/ALL WEIGHTS IN KG(S?)\s+(.*?)\s+(\d+)/', $line, $matches)) {
                 $data_fillter = explode(' ', $matches[2]);
                 $final_data = array_filter($data_fillter);
-                if($final_data && $final_data[9]){
-                    $data['checked_by'] = trim($final_data[9]. ' '. $final_data[1]);
-                }else{
+                if ($final_data && $final_data[9]) {
+                    $data['checked_by'] = trim($final_data[9] . ' ' . $final_data[1]);
+                } else {
                     $data['checked_by'] = trim($matches[2]);
                 }
-                
-                if($final_data && $final_data[15]){
+
+                if ($final_data && $final_data[15]) {
                     $data['approved_by'] = $final_data[15];
-                }else{
+                } else {
                     $data['approved_by'] = '';
                 }
-               
+
                 $data['edno'] = (int) $matches[3];
 
             } elseif (strpos($line, 'LOAD IN COMPARTMENTS') !== false) {
@@ -251,9 +251,15 @@ class FlightDataService
                 $data['take_off_fuel'] = (int) $matches[1];
             } elseif (preg_match('/TOTAL TRAFFIC LOAD\s+(\d+)/', $line, $matches)) {
                 $data['total_traffic_load'] = (int) $matches[1];
+            } elseif (preg_match('/TOTAL\s+TRAFFIC\s+LOAD\s+(\d+)/', $line, $matches)) {
+                $data['total_traffic_load'] = (int) $matches[1];
             } elseif (preg_match('/DRY OPERATING WEIGHT\s+(\d+)/', $line, $matches)) {
                 $data['dry_operating_weight'] = (int) $matches[1];
+            } elseif (preg_match('/DRY\s+OPERATING\s+WEIGHT\s+(\d+)/', $line, $matches)) {
+                $data['dry_operating_weight'] = (int) $matches[1];
             }
+
+
             $patterns_data = [
                 'bi' => '/\bBI\s+([\d.]+)/',
                 'doi' => '/\bDOI\s+([\d.]+)/',
@@ -287,6 +293,34 @@ class FlightDataService
                 }
             }
 
+            $patterns_zm = [
+                'zfmac_1' => '/ZF:(\d+\.\d+)/',
+                'zfmac_2' => '/ZF:.*?\n.*?\n(\d+\.\d+)\s*\*/',
+                'tomac_1' => '/TO:(\d+\.\d+)/',
+                'tomac_2' => '/TO:.*?\n.*?\n(\d+\.\d+)\s*\*/',
+                'ldmac_1' => '/LD:(\d+\.\d+)/',
+                'ldmac_2' => '/LD:.*?\n.*?\n(\d+\.\d+)\s*\*/',
+                // 'smlaa_underload_before_lmc' => '/UNDERLOAD.*?LMC\s+(\d+)/',
+            ];
+            foreach ($patterns_zm as $key => $pattern) {
+                if (preg_match($pattern, $line, $matches)) {
+                    $data[$key] = is_numeric($matches[1]) ? (float) $matches[1] : $matches[1];
+                }
+            }
+            // Check for second values (tomac_2, ldmac_2) more robustly
+            if (preg_match('/ZF:(\d+\.\d+)/', $line, $matches)) {
+                if (isset($lines[$index + 2]) && preg_match('/(\d+\.\d+)\s*\*/', $lines[$index + 2], $matches)) {
+                    $data['zfmac_2'] = (float) $matches[1];
+                }
+            } elseif (preg_match('/TO:(\d+\.\d+)/', $line, $matches)) {
+                if (preg_match('/I.*?(\d+\.\d+)\s*\*/', $line, $matches)) {
+                    $data['tomac_2'] = (float) $matches[1];
+                }
+            } elseif (preg_match('/LD:(\d+\.\d+)/', $line, $matches)) {
+                if (preg_match('/I.*?(\d+\.\d+)\s*\*/', $line, $matches)) {
+                    $data['ldmac_2'] = (float) $matches[1];
+                }
+            }
             $patterns_smlaa = [
                 '/UNDERLOAD BEFORE LMC\s+(\d+)/' => 'smlaa_underload_before_lmc',
                 '/TAXI FUEL\s+(\d+)\s+TAXI WGT\s+(\d+)\s+MAX\s+(\d+)/' => ['smlaa_taxi_fuel', 'smlaa_taxi_wgt', 'smlaa_max'],
@@ -368,18 +402,18 @@ class FlightDataService
                 '/UNDERLOAD\s+(\d+)/' => 'smlaa_underload_before_lmc'
             ];
 
-           
-                foreach ($patterns_pdf_5 as $pattern => $keys) {
-                    if (preg_match($pattern, $line, $matches)) {
-                        if (is_array($keys)) {
-                            foreach ($keys as $index => $key) {
-                                $data[$key] = floatval(trim($matches[$index + 1]));
-                            }
-                        } else {
-                            $data[$keys] = floatval(trim($matches[1]));
+
+            foreach ($patterns_pdf_5 as $pattern => $keys) {
+                if (preg_match($pattern, $line, $matches)) {
+                    if (is_array($keys)) {
+                        foreach ($keys as $index => $key) {
+                            $data[$key] = floatval(trim($matches[$index + 1]));
                         }
+                    } else {
+                        $data[$keys] = floatval(trim($matches[1]));
                     }
-                
+                }
+
             }
 
 
@@ -469,7 +503,7 @@ class FlightDataService
         }
         $pattern = '/(?P<from>\w{3})\s(?P<to>\w{3})\s(?P<flight>[A-Z0-9]+)\s(?P<a_c_reg>[A-Z0-9]+)\s(?P<version>[A-Z0-9\/]+)\s(?P<crew>\d{1,2}\/\d{1,2})\s(?P<date>\d{2}[A-Za-z]{3}\d{2})\s(?P<time>\d{4})/';
         foreach ($lines as $line) {
-          
+
             if (preg_match($pattern, $line, $matches)) {
                 // dd($line);
                 $data['from'] = $matches['from'];
