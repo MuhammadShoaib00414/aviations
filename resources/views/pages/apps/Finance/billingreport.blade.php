@@ -88,7 +88,9 @@
                         <?php
                         $currentYear = date('Y');
                         ?>
-                        <div class="d-flex">
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
+                            id="fromToRadioyear" checked>
                             <select name="year" id="yearSelect" class="input rounded h-25px">
                                 <option value="" selected disabled>Select Year</option>
                                 @for ($year = $currentYear; $year >= 2018; $year--)
@@ -105,18 +107,18 @@
                             {{-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio"> --}}
                             <select name="month" id="monthSelect" class="input rounded h-25px ">
                                 <option value="" selected disabled>Select Month</option>
-                                <option value="1">Jan</option>
-                                <option value="2">Feb</option>
-                                <option value="3">Mar</option>
-                                <option value="4">Apr</option>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
                                 <option value="5">May</option>
-                                <option value="6">Jun</option>
-                                <option value="7">Jul</option>
-                                <option value="8">Aug</option>
-                                <option value="9">Sep</option>
-                                <option value="10">Oct</option>
-                                <option value="11">Nov</option>
-                                <option value="12">Dec</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
                             </select>
                         </div>
                     </div>
@@ -265,6 +267,8 @@
             </div>
         </div>
     </div>
+    <div id="errorMessage" style="display: none; color: red; margin-bottom: 10px;"></div>
+
     <div class="data-table table-responsive" id="tableContainer" style="display: none;">
         <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="BillingReportTable"
             aria-describedby="tableFltDepartures_info">
@@ -330,8 +334,7 @@
                     <div class="row">
                         <div class="col-lg-3 col-sm-6 mt-4 ">
                             <label class="mb-0 w-60px ms-2">Airline</label>
-                            <select class="input rounded h-25px" id="airline_id" name="airlines_ids">
-                                <option value="" selected disabled>Select airline</option>
+                            <select class="input rounded h-25px multiselect" id="airline_idexport" name="airlines_ids" multiple>
                                 @foreach ($airlines as $airline)
                                     <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
                                         data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
@@ -342,7 +345,7 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-4  ">
                             <label class="mb-0 w-60px ms-2">Airport</label>
-                            <select class="input  rounded h-25px multiselect" id="airport"
+                            <select class="input  rounded h-25px multiselect" id="airportexport"
                                 name="airport_iata_code[]" multiple>
                                 @foreach ($handling as $codes)
                                     <option value="{{ $codes->iata_code }}">
@@ -356,14 +359,14 @@
                             </div>
                             <div class="d-flex align-items-center">
                                 <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
-                                    id="fromToRadio">
-                                <input type="text" class="datepicker input rounded h-25px ms-2" id="fromDate"
-                                    disabled>
+                                    id="fromToRadioexport">
+                                <input type="text" class="datepicker input rounded h-25px ms-2" id="fromDateexport"
+                                disabled >
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-4   ">
                             <label class="my-0 ms-2">To </label>
-                            <input type="text" class="datepicker input rounded h-25px" id="toDate" disabled>
+                            <input type="text" class="datepicker input rounded h-25px" id="toDateexport" disabled>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-4  ">
                             <div>
@@ -373,7 +376,7 @@
                             $currentYear = date('Y');
                             ?>
                             <div class="d-flex">
-                                <select name="year" id="yearSelect" class="input rounded h-25px">
+                                <select name="year" id="yearSelectexport" class="input rounded h-25px">
                                     <option value="" selected disabled>Select Year</option>
                                     @for ($year = $currentYear; $year >= 2018; $year--)
                                         <option value="{{ $year }}">{{ $year }}</option>
@@ -387,20 +390,20 @@
                             </div>
                             <div class="d-flex">
                                 {{-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio"> --}}
-                                <select name="month" id="monthSelect" class="input rounded h-25px ">
+                                <select name="month" id="monthSelectexport" class="input rounded h-25px ">
                                     <option value="" selected disabled>Select Month</option>
-                                    <option value="1">Jan</option>
-                                    <option value="2">Feb</option>
-                                    <option value="3">Mar</option>
-                                    <option value="4">Apr</option>
+                                    <option value="1">January</option>
+                                    <option value="2">February</option>
+                                    <option value="3">March</option>
+                                    <option value="4">April</option>
                                     <option value="5">May</option>
-                                    <option value="6">Jun</option>
-                                    <option value="7">Jul</option>
-                                    <option value="8">Aug</option>
-                                    <option value="9">Sep</option>
-                                    <option value="10">Oct</option>
-                                    <option value="11">Nov</option>
-                                    <option value="12">Dec</option>
+                                    <option value="6">June</option>
+                                    <option value="7">July</option>
+                                    <option value="8">August</option>
+                                    <option value="9">September</option>
+                                    <option value="10">October</option>
+                                    <option value="11">November</option>
+                                    <option value="12">December</option>
                                 </select>
                             </div>
                         </div>
@@ -410,7 +413,7 @@
                             </div>
                             <div class="d-flex">
                                 <div class="w-25px">
-                                </div> <select id="periodSelect" class="input rounded h-25px">
+                                </div> <select id="periodSelectexport" class="input rounded h-25px">
                                     <option value="" selected disabled>Select Period</option>
                                 </select>
                             </div>
@@ -418,7 +421,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button {{-- id="exportButton" --}} type="button"
+                    <button id="exportButton2" type="button"
                     class="submitButton submitButton-info h-36px d-flex justify-content-center align-items-center w-auto px-3 me-3">
                     <span class="me-5">Export By Airline</span>
                     <i class="ki-duotone ki-exit-up fs-2 text-light">
@@ -426,7 +429,7 @@
                         <span class="path2"></span>
                     </i>
                 </button>
-                <button {{-- id="exportButton" --}} type="button"
+                <button id="exportButton" type="button"
                 class="submitButton submitButton-yellow h-36px d-flex justify-content-center align-items-center w-auto px-3 me-3">
                 <span class="me-5">Export By Month</span>
                 <i class="ki-duotone ki-exit-up fs-2 text-light">
@@ -493,17 +496,49 @@
         }
     });
     $('#exportButton').on('click', function() {
-        const airline = $('#airline_id').val();
-        const airports = $('#airport').val(); // Get selected airport values (array for multiple)
-        const fromDate = $('#fromDate').val();
-        const toDate = $('#toDate').val();
-        const year = $('#yearSelect').val();
-        const month = $('#monthSelect').val();
-        const period = $('#periodSelect').val();
+        const airline = $('#airline_idexport').val();
+        const airports = $('#airportexport').val(); 
+        const fromDate = $('#fromDateexport').val();
+        const toDate = $('#toDateexport').val();
+        const year = $('#yearSelectexport').val();
+        const month = $('#monthSelectexport').val();
+        const period = $('#periodSelectexport').val();
 
         const params = new URLSearchParams();
 
-        if (airline) params.append('airlines_ids', airline);
+        // if (airline) params.append('airlines_ids', airline);
+        if (airline && airline.length) {
+            airline.forEach(airline => params.append('airlines_ids[]', airline)); 
+        }
+                if (airports && airports.length) {
+            airports.forEach(airport => params.append('airport_iata_code[]', airport)); // Append each airport
+        }
+        if (fromDate) params.append('fromDate', fromDate);
+        if (toDate) params.append('toDate', toDate);
+        if (year) params.append('year', year);
+        if (month) params.append('month', month);
+        if (period) params.append('period', period);
+
+        
+        window.location.href = `/export-billing-report?${params.toString()}`;
+    });
+
+    $('#exportButton2').on('click', function() {
+        const airline = $('#airline_idexport').val();
+        const airports = $('#airportexport').val(); 
+        const fromDate = $('#fromDateexport').val();
+        const toDate = $('#toDateexport').val();
+        const year = $('#yearSelectexport').val();
+        const month = $('#monthSelectexport').val();
+        const period = $('#periodSelectexport').val();
+
+        const params = new URLSearchParams();
+
+        // if (airline) params.append('airlines_ids', airline);
+        if (airline && airline.length) {
+            airline.forEach(airline => params.append('airlines_ids[]', airline)); // Append each airport
+            console.log(airline);
+        }
         if (airports && airports.length) {
             airports.forEach(airport => params.append('airport_iata_code[]', airport)); // Append each airport
         }
@@ -513,53 +548,76 @@
         if (month) params.append('month', month);
         if (period) params.append('period', period);
 
-        // Redirect with dynamically generated query string
-        window.location.href = `/export-billing-report?${params.toString()}`;
+        
+        window.location.href = `/export-to-excel-Airline-1?${params.toString()}`;
     });
 
-    document.addEventListener("DOMContentLoaded", function() {
-        const monthSelect = document.getElementById('monthSelect');
-        const yearSelect = document.getElementById('yearSelect');
-        const periodSelect = document.getElementById('periodSelect');
+    document.addEventListener("DOMContentLoaded", function () {
+    const monthSelect = document.getElementById('monthSelect');
+    const yearSelect = document.getElementById('yearSelect');
+    const periodSelect = document.getElementById('periodSelect');
 
-        // Default to the current year
-        let selectedYear = new Date().getFullYear();
+    // Default to the current year and month
+    const currentDate = new Date();
+    const currentYear = currentDate.getFullYear();
+    const currentMonth = currentDate.getMonth() + 1; // Months are zero-indexed
+    const currentDay = currentDate.getDate();
 
-        // Update selectedYear if the user selects a year
-        yearSelect.addEventListener('change', function() {
-            selectedYear = parseInt(this.value) ||
-                selectedYear; // Use the selected year or default to the current year
-        });
+    // Preselect the current year and month in the dropdowns
+    yearSelect.value = currentYear;
+    monthSelect.value = currentMonth;
 
-        // Update period options based on the selected month and year
-        monthSelect.addEventListener('change', function() {
-            const month = parseInt(this.value); // Get the selected month as a number
+    // Function to update period options
+    function updatePeriodOptions(selectedYear, selectedMonth) {
+        // Clear existing options
+        periodSelect.innerHTML = '<option value="" selected disabled>Select Period</option>';
 
-            // Clear existing options
-            periodSelect.innerHTML = '<option value="" selected disabled>Select Period</option>';
+        // Determine the number of days in the selected month
+        const daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
 
-            // Determine the number of days in the selected month
-            const daysInMonth = new Date(selectedYear, month, 0)
-                .getDate(); // Adjust for leap years if needed
+        // Add monthly option
+        const monthlyOption = document.createElement('option');
+        monthlyOption.value = `monthly-${selectedYear}-${selectedMonth}`;
+        monthlyOption.textContent = 'Monthly';
+        periodSelect.appendChild(monthlyOption);
 
-            // Add monthly option
-            const monthlyOption = document.createElement('option');
-            monthlyOption.value = `monthly-${selectedYear}-${month}`;
-            monthlyOption.textContent = 'Monthly';
-            periodSelect.appendChild(monthlyOption);
+        // Add bi-monthly options
+        const biMonthly1Option = document.createElement('option');
+        biMonthly1Option.value = `bi-monthly-1-15-${selectedYear}-${selectedMonth}`;
+        biMonthly1Option.textContent = 'Bi-Monthly 1-15';
+        periodSelect.appendChild(biMonthly1Option);
 
-            // Add bi-monthly options
-            const biMonthly1Option = document.createElement('option');
-            biMonthly1Option.value = `bi-monthly-1-15-${selectedYear}-${month}`;
-            biMonthly1Option.textContent = 'Bi-Monthly 1-15';
-            periodSelect.appendChild(biMonthly1Option);
+        const biMonthly2Option = document.createElement('option');
+        biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${selectedYear}-${selectedMonth}`;
+        biMonthly2Option.textContent = `Bi-Monthly 16-${daysInMonth}`;
+        periodSelect.appendChild(biMonthly2Option);
 
-            const biMonthly2Option = document.createElement('option');
-            biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${selectedYear}-${month}`;
-            biMonthly2Option.textContent = `Bi-Monthly 16-${daysInMonth}`;
-            periodSelect.appendChild(biMonthly2Option);
-        });
+        // Auto-select the appropriate period if it's the current year and month
+        if (selectedYear === currentYear && selectedMonth === currentMonth) {
+            if (currentDay <= 15) {
+                biMonthly1Option.selected = true;
+            } else {
+                biMonthly2Option.selected = true;
+            }
+        }
+    }
+
+    // Event listeners for user changes
+    yearSelect.addEventListener('change', function () {
+        const selectedYear = parseInt(this.value) || currentYear;
+        const selectedMonth = parseInt(monthSelect.value) || currentMonth;
+        updatePeriodOptions(selectedYear, selectedMonth);
     });
+
+    monthSelect.addEventListener('change', function () {
+        const selectedMonth = parseInt(this.value) || currentMonth;
+        const selectedYear = parseInt(yearSelect.value) || currentYear;
+        updatePeriodOptions(selectedYear, selectedMonth);
+    });
+
+    // **Initialize on Page Load**
+    updatePeriodOptions(currentYear, currentMonth); // Populate on default
+});
 
     $('.multiselect').multiselect({
         columns: 1,
@@ -648,15 +706,35 @@
                         d.month = $('#monthSelect').val();
                         d.period = $('#periodSelect').val();
                     },
-                    error: function(xhr, error, thrown) {
-                        const response = xhr.responseJSON;
-                        if (response && response.error) {
-                            alert(response.message);
-                        } else {
-                            alert('An unexpected error occurred.');
-                        }
+                    error: function (xhr) {
+                    const response = xhr.responseJSON;
+                    $('#tableContainer').hide(); // Hide the table
+                    if (response && response.error) {
+                        $('#errorMessage').text(response.message).show(); // Show error message
+                    } else {
+                        $('#errorMessage').text('An unexpected error occurred.').show();
                     }
                 },
+                dataSrc: function (json) {
+                    if (!json || !json.data || json.data.length === 0) {
+                        $('#tableContainer').hide(); // Hide the table
+                        $('#errorMessage').text('No data available. Please adjust your filters.').show();
+                        return []; // Return empty data
+                    }
+                    $('#errorMessage').hide(); // Hide error message
+                    $('#tableContainer').show(); // Show the table
+                    return json.data;
+                }
+            },
+                //     error: function(xhr, error, thrown) {
+                //         const response = xhr.responseJSON;
+                //         if (response && response.error) {
+                //             alert(response.message);
+                //         } else {
+                //             alert('An unexpected error occurred.');
+                //         }
+                //     }
+                // },
                 columns: [
 
                     {
@@ -826,15 +904,15 @@
                 ],
                 order: [
                     [0, 'desc']
-                ] // Default sorting by the first column
+                ] 
             });
         }
 
-        // Filter Form Submit Handler
+       
         $('#filterForm').on('submit', function(e) {
             e.preventDefault();
 
-            // Destroy DataTable if it already exists
+            
             if ($.fn.DataTable.isDataTable('#BillingReportTable')) {
                 dataTable.destroy();
             }
@@ -845,10 +923,8 @@
 
         // Reset Filters and Reload DataTable
         $('#resetButton').on('click', function() {
-            $('.multiselect').multiselect('deselectAll', false); // Deselect all options
-            $('#airport').val([]); // Clear selected values
-            $('#airport').multiselect('refresh'); // Refresh the multiselect UI
-            $('#airline_id').val('');
+            $('#airport').multiselect('reset'); 
+            $('#airline_id').val('').trigger('change');
             $('#airport').val('');
             $('#fromDate').val('');
             $('#toDate').val('');
@@ -901,6 +977,63 @@
         const fromToRadio = document.getElementById("fromToRadio");
         const fromDate = document.getElementById("fromDate");
         const toDate = document.getElementById("toDate");
+        const fromToRadioyear = document.getElementById("fromToRadioyear");
+
+        fromToRadioyear.addEventListener("change", function() {
+            if (fromToRadioyear.checked) {
+                fromToRadio.checked = false;
+                yearSelect.disabled = false;
+
+                // Disable From/To fields
+                fromDate.disabled = true;
+                toDate.disabled = true;
+                $('#fromDate').val('');
+                $('#toDate').val('');
+                
+                monthSelect.disabled = false;
+                periodSelect.disabled = false;
+            } else {
+                
+                fromDate.disabled = false;
+                toDate.disabled = false;
+            }
+        });
+
+       
+        fromToRadio.addEventListener("change", function() {
+            if (fromToRadio.checked) {
+                
+                yearSelect.value = "";
+                yearSelect.disabled = true;
+
+                
+                monthSelect.disabled = true;
+                periodSelect.disabled = true;
+                $('#monthSelect').val('');
+                $('#periodSelect').val('');
+               
+                fromDate.disabled = false;
+                toDate.disabled = false;
+            } else {
+                
+                $('#fromDate').val('');
+                $('#toDate').val('');
+                monthSelect.disabled = false;
+                periodSelect.disabled = false;
+            }
+        });
+    });
+
+
+
+    // for export filters
+    document.addEventListener("DOMContentLoaded", function() {
+        const yearSelect = document.getElementById("yearSelectexport");
+        const monthSelect = document.getElementById("monthSelectexport");
+        const periodSelect = document.getElementById("periodSelectexport");
+        const fromToRadio = document.getElementById("fromToRadioexport");
+        const fromDate = document.getElementById("fromDateexport");
+        const toDate = document.getElementById("toDateexport");
 
         // Disable/Enable logic for Year, Month, and Period
         yearSelect.addEventListener("change", function() {
@@ -908,15 +1041,14 @@
                 // Uncheck the radio button if a year is selected
                 fromToRadio.checked = false;
 
-                // Disable From/To fields
                 fromDate.disabled = true;
                 toDate.disabled = true;
+                $('#fromDateexport').val('');
+                $('#toDateexport').val('');
 
-                // Enable Month and Period
                 monthSelect.disabled = false;
                 periodSelect.disabled = false;
             } else {
-                // Re-enable From/To fields if "Select Year" is chosen
                 fromDate.disabled = false;
                 toDate.disabled = false;
             }
@@ -925,21 +1057,90 @@
         // Disable/Enable logic for From/To Date
         fromToRadio.addEventListener("change", function() {
             if (fromToRadio.checked) {
-                // Reset Year dropdown and unselect value
+                
                 yearSelect.value = "";
 
-                // Disable Month and Period
+               
                 monthSelect.disabled = true;
                 periodSelect.disabled = true;
+             
+                $('#monthSelectexport').val('');
+                $('#periodSelectexport').val('');
 
-                // Enable From/To fields
                 fromDate.disabled = false;
                 toDate.disabled = false;
             } else {
-                // Enable Year, Month, and Period
+              
                 monthSelect.disabled = false;
                 periodSelect.disabled = false;
             }
         });
     });
+
+    document.addEventListener("DOMContentLoaded", function () {
+    const monthSelect = document.getElementById('monthSelectexport');
+    const yearSelect = document.getElementById('yearSelectexport');
+    const periodSelect = document.getElementById('periodSelectexport');
+
+   
+    const currentDate = new Date();
+    const currentYear = currentDate.getFullYear();
+    const currentMonth = currentDate.getMonth() + 1; 
+    const currentDay = currentDate.getDate();
+
+    
+    yearSelect.value = currentYear;
+    monthSelect.value = currentMonth;
+
+    
+    function updatePeriodOptions(selectedYear, selectedMonth) {
+
+        periodSelect.innerHTML = '<option value="" selected disabled>Select Period</option>';
+
+        
+        const daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
+
+        
+        const monthlyOption = document.createElement('option');
+        monthlyOption.value = `monthly-${selectedYear}-${selectedMonth}`;
+        monthlyOption.textContent = 'Monthly';
+        periodSelect.appendChild(monthlyOption);
+
+       
+        const biMonthly1Option = document.createElement('option');
+        biMonthly1Option.value = `bi-monthly-1-15-${selectedYear}-${selectedMonth}`;
+        biMonthly1Option.textContent = 'Bi-Monthly 1-15';
+        periodSelect.appendChild(biMonthly1Option);
+
+        const biMonthly2Option = document.createElement('option');
+        biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${selectedYear}-${selectedMonth}`;
+        biMonthly2Option.textContent = `Bi-Monthly 16-${daysInMonth}`;
+        periodSelect.appendChild(biMonthly2Option);
+
+        // Auto-select the appropriate period if it's the current year and month
+        if (selectedYear === currentYear && selectedMonth === currentMonth) {
+            if (currentDay <= 15) {
+                biMonthly1Option.selected = true;
+            } else {
+                biMonthly2Option.selected = true;
+            }
+        }
+    }
+
+    
+    yearSelect.addEventListener('change', function () {
+        const selectedYear = parseInt(this.value) || currentYear;
+        const selectedMonth = parseInt(monthSelect.value) || currentMonth;
+        updatePeriodOptions(selectedYear, selectedMonth);
+    });
+
+    monthSelect.addEventListener('change', function () {
+        const selectedMonth = parseInt(this.value) || currentMonth;
+        const selectedYear = parseInt(yearSelect.value) || currentYear;
+        updatePeriodOptions(selectedYear, selectedMonth);
+    });
+
+   
+    updatePeriodOptions(currentYear, currentMonth); 
+});
 </script>

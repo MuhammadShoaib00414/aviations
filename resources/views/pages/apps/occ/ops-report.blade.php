@@ -167,7 +167,7 @@
                     <div>
                         <label class="fs-7 my-0 ms-2">Month</label>
                     </div>
-                    <!-- Container for the second select -->
+                    
 
                     <div class="d-flex">
                         <div id="selectContainer3" class="input-container content"
@@ -220,6 +220,9 @@
                         <div id="selectContainer2" class="input-container content"
                             style="display: none; width: 100%">
                             <select name="year[]" id="yearSelect" class="input rounded h-25px  multiselect" multiple>
+                                {{-- @for ($year = $currentYear; $year >= 2018; $year--)
+                                <option value="{{ $year }}" {{ $year == $currentYear ? 'selected' : '' }}>{{ $year }}</option>
+                                @endfor --}}
                                 @for ($year = 2018; $year <= $currentYear; $year++)
                                     <option value="{{ $year }}">{{ $year }}</option>
                                 @endfor
@@ -360,7 +363,7 @@
         </div>
     </div>
 
-    <div class="data-table table-responsive" >
+    <div class="data-table table-responsive" id="tableContainer" style="display: none" >
         <table id="OpsTable" class="table dataTable mt-4 tableStandard">
             <thead>
                 <tr>
@@ -414,8 +417,8 @@
         search: true, // Enable search
         selectAll: true // Enable "Select All" option
     });
-
-    $(document).ready(function() {
+    $(document).ready(function () {
+        let dataTable;
         let selectedDay = null; // Track selected day
         let selectedWeek = null; // Track selected week
         let selectedMonth = null; // Track selected month
@@ -654,7 +657,9 @@
            
         });
 
-        $('#OpsTable').DataTable({
+        function initializeDataTable() {
+            table = $('#OpsTable').DataTable({
+        // $('#OpsTable').DataTable({
             serverSide: false,
             ajax: {
                 url: '/OPS-report-data', 
@@ -805,6 +810,7 @@
                 [0, 'desc']
             ], 
         });
+    }
         var table = $('#OpsTable').DataTable();
 
         $('#search').on('keyup', function() {
@@ -812,11 +818,39 @@
         });
 
         $('#generate').on('click', function() {
+            if ($.fn.DataTable.isDataTable('#OpsTable')) {
+                table.destroy();
+        }
+
+        
+        initializeDataTable();
+
+        
+        $('#tableContainer').show();
             table.ajax.reload();
         });
 
         $('#reset').on('click', function() {
-            location.reload();
+
+            $('#airport').multiselect('reset');
+            $('#airline_id').multiselect('reset');
+            $('#includeSSR').prop('checked', false);
+            $('#type').val('departure_airport_id');
+            $('#itern').multiselect('reset');
+            $('#flightnumber').multiselect('reset');
+            $('#periodSelect').val('');
+            $('#monthSelect').multiselect('reset');
+            $('#yearSelect').multiselect('reset');
+            $('#fromDate').val('');
+            $('#toDate').val('');
+            $('#search').val('');
+
+
+            $('#tableContainer').hide(); 
+             if ($.fn.DataTable.isDataTable('#OpsTable')) {
+                table.destroy();
+            }
+            // location.reload();
         });
         // Handle month button click
         $(document).on('click', '.month-button', function() {
@@ -942,7 +976,6 @@
                 if ($(this).attr('id') === 'radio3') {
                     $('#selectContainer5').show();
                     $('#selectContainer6').hide();
-
                     $('.type').prop('disabled', false);
                 } else if ($(this).attr('id') === '') {
                     // $('#selectContainer5').hide();
@@ -953,6 +986,7 @@
                 } else if ($(this).attr('id') === 'radio3') {
                     $('#content3').show();
                 } else {
+                    $('.type').val('all')
                     $('#content1').show();
                 }
             });

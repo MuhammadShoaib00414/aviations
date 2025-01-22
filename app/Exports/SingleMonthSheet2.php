@@ -5,8 +5,10 @@ namespace App\Exports;
 use Maatwebsite\Excel\Concerns\WithTitle;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\WithStyles;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class SingleMonthSheet2 implements FromCollection, WithTitle, WithHeadings
+class SingleMonthSheet2 implements FromCollection, WithTitle, WithHeadings, WithStyles
 {
     protected $month;
     protected $data;
@@ -88,7 +90,67 @@ class SingleMonthSheet2 implements FromCollection, WithTitle, WithHeadings
             ]
         ];
     }
+    public function styles(Worksheet $sheet)
+    {
+        
+        $sheet->mergeCells('N1:Q1'); 
+        $sheet->mergeCells('R1:W1'); 
+        $sheet->mergeCells('X1:Y1'); 
+        $sheet->mergeCells('Z1:AC1'); 
 
+        
+        $mergedHeaders = ['N1:Q1', 'R1:W1', 'X1:Y1', 'Z1:AD1'];
+        foreach ($mergedHeaders as $range) {
+            $sheet->getStyle($range)->applyFromArray([
+                'font' => [
+                    'bold' => true,
+                    'size' => 12,
+                ],
+                'alignment' => [
+                    'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                    'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+                ],
+            ]);
+        }
+
+        
+        $sheet->getStyle('A1:M1')->applyFromArray([
+            'font' => [
+                'bold' => true,
+                'size' => 12,
+            ],
+            'alignment' => [
+                'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            ],
+        ]);
+
+        $sheet->getStyle('A2:AD2')->applyFromArray([
+            'font' => [
+                'bold' => true,
+                'size' => 11,
+            ],
+            'alignment' => [
+                'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            ],
+        ]);
+       
+        $dataRange = 'A1:AD100'; 
+        $sheet->getStyle($dataRange)->applyFromArray([
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['argb' => '000000'], 
+                ],
+            ],
+        ]);
+
+        $sheet->getStyle('J')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('Q')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        
+        return [];
+    }
     public function title(): string
     {
         return $this->month; // Use month as the sheet title

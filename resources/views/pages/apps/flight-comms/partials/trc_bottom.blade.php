@@ -216,8 +216,9 @@
                         </td>
                         <td class="fs-9 text-dark">ALTN</td>
                         <td class="border-0 text-center">
-                            <input type="text" name="eet" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8">
+                            <input type="text" name="altn" autocomplete="off"
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                                   value="{{!empty( $lastTrc ) ? $lastTrc->altn : ''}}" id="altn">
                         </td>
                     </tr>
                     <tr>
@@ -234,7 +235,7 @@
                             @endphp
                             <input type="text"  name="block" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value="{{!empty( $block ) ? $block : ''}}" id="block">
+                                value="{{!empty( $lastTrc ) ? $lastTrc->block : ''}}" id="block">
                         </td>
                         <td class="fs-9 text-dark text-nowrap ">TAXI </td>
                         <td class="border-0 text-center">
@@ -246,7 +247,7 @@
                         <td class="border-0 text-center">
                             <input type="text" name="tof_fuel" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value="{{!empty( $lastTrc ) ? $lastTrc->tof_fuel : ''}}" id="tof_fuel">
+                                value="{{!empty( $lastTrc ) ? $lastTrc->take_off : ''}}" id="tof_fuel">
                         </td>
                         <td class="fs-9 text-dark">TRIP</td>
                         <td class="border-0 text-center">

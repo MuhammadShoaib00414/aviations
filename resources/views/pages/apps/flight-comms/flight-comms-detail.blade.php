@@ -1251,7 +1251,6 @@
                                                 SCHEDULE INFO: &nbsp;&nbsp;&nbsp;
                                                 {{ $flight_details['flight']['flight_schedule_info'] }}
                                         </td>
-                        </div>
                         </tr>
                         <tr class="border border-0">
                             <td class="p-4 border border-0 position-relative">
@@ -1259,7 +1258,6 @@
                                     DOCS CHECK: &nbsp;&nbsp;&nbsp;
                                     {{ $flight_details['flight']['flight_docs_check'] }}
                             </td>
-                    </div>
                     </tr>
                     <tr class="border border-0">
                         <td class="p-4 border border-0 position-relative">
@@ -1275,8 +1273,7 @@
                                 OTHERS: &nbsp;&nbsp;&nbsp;
                                 {{ $flight_details['flight']['flight_other'] }}
                         </td>
-                </div>
-                </tr>
+                    </tr>
                 <tr class="border border-0">
                     <td class="b-row pb-3 pt-0 border border-0">
                         <button class="submitButton float-end me-2" data-bs-toggle="modal" type="button"
