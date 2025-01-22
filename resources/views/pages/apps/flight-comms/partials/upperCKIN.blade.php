@@ -563,246 +563,41 @@
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
                                                     <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-70px">SPECIALS</div>
-                                                    <p class="text-wrap fs-7"> ipsum dolor,
-                                                        sit amet consectetur adipisicing elit.
-                                                        Ea dolorem accusamus ad excepturi
-                                                        explicabo voluptatum optio similique,
-                                                        dolorum quos repudiandae? Ipsum maxime
-                                                        provident nihil ipsa exercitationem
-                                                        aspernatur quae, laborum culpa
-                                                        recusandae maiores suscipit incidunt in
-                                                        sit ex voluptatem enim, earum aperiam
-                                                        reiciendis at. Assumenda iure modi quia
-                                                        voluptatum voluptatem dolores unde
-                                                        blanditiis perferendis cum atque nulla
-                                                        eum mollitia, dolore vero, rem maxime,
-                                                        numquam hic magnam? Debitis non fugit
-                                                        eveniet excepturi culpa molestias
-                                                        dolorem ipsum cum dolore rem minus
-                                                        necessitatibus, distinctio maxime sed
-                                                        est autem ea perspiciatis aliquam
-                                                        numquam, voluptas aliquid rerum ex
-                                                        corporis enim? Ipsa facere quia tempore,
-                                                        mollitia libero harum sapiente odio
-                                                        architecto repellendus incidunt,
-                                                        perferendis sint, suscipit est
-                                                        voluptates consectetur soluta aliquam
-                                                        minus molestias magni temporibus
-                                                        blanditiis vel. Maxime adipisci
-                                                        repellendus vero fuga ipsa aliquam porro
-                                                        cumque suscipit, nihil ducimus
-                                                        consectetur aperiam optio officia sequi
-                                                        animi et tempora unde perspiciatis
-                                                        architecto hic alias at beatae ab cum.
-                                                        Eaque consequuntur officiis quos id quo
-                                                        tempora magni aliquid iure amet fuga
-                                                        quod enim dolorum tempore, nihil, illo
-                                                        fugit alias assumenda velit earum! At
-                                                        quos eius dignissimos fuga, alias
-                                                        blanditiis odio! Quibusdam magni sint
-                                                        eos consequuntur minima ex illo pariatur
-                                                        architecto odio veniam numquam facilis
-                                                        mollitia, vitae illum. Vitae, maxime.
-                                                        Quibusdam nesciunt modi hic similique
-                                                        quaerat molestias libero magni, pariatur
-                                                        consectetur nisi eos asperiores
-                                                        accusamus iusto dolores assumenda.<br>
+                                                    <p class="text-wrap fs-7"> {{$flight_details['flight']['flight_special']}}<br>
                                                     </p>
                                                 </div>
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
                                                     <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-125px">BOOKING STATUS
                                                     </div>
-                                                    <p class="text-wrap fs-7"> Velit, tempore
-                                                        consequatur perferendis voluptates
-                                                        tempora eveniet! Beatae, expedita facere
-                                                        iure quo possimus fugiat doloremque et
-                                                        ratione modi nihil sed reiciendis
-                                                        sapiente labore itaque velit dolore
-                                                        officiis ipsam optio commodi distinctio
-                                                        necessitatibus magni? Nobis consectetur
-                                                        facilis iusto aliquam qui explicabo
-                                                        deleniti delectus expedita asperiores
-                                                        vero? Pariatur itaque suscipit fuga
-                                                        saepe quis incidunt quidem
-                                                        reprehenderit. Repellendus debitis
-                                                        ducimus accusamus ratione libero quas
-                                                        impedit! Vero deleniti soluta, inventore
-                                                        culpa omnis beatae libero dolorum veniam
-                                                        adipisci voluptatum fugiat esse id
-                                                        voluptates quaerat? Corrupti quos amet
-                                                        corporis suscipit aut? Repellendus nam
-                                                        animi, itaque quibusdam error
-                                                        accusantium voluptate omnis ratione
-                                                        magnam dolorum nemo maxime officiis
-                                                        veniam temporibus provident! Officia
-                                                        voluptate odio alias sapiente explicabo
-                                                        expedita excepturi in, dolores aliquid
-                                                        esse porro, provident culpa, sequi
-                                                        eligendi. Laborum molestias sed omnis
-                                                        id, atque molestiae in. Fuga, alias?
-                                                        Perspiciatis animi saepe laborum harum
-                                                        a, dolorem iste!<br></p>
+                                                    <p class="text-wrap fs-7"> {{$flight_details['flight']['flight_booking_status']}}<br></p>
                                                 </div>
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
                                                     <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-125px">SCHEDULE INFO
                                                     </div>
-                                                    <p class="text-wrap fs-7"> Nihil delectus
-                                                        minima perspiciatis, debitis nostrum
-                                                        aliquid. Ab libero est, porro excepturi
-                                                        maiores voluptate aperiam similique
-                                                        quibusdam molestiae, incidunt
-                                                        perferendis veritatis nisi dignissimos
-                                                        aliquam voluptatem. Facere corrupti
-                                                        incidunt necessitatibus laborum quis
-                                                        quidem numquam aliquid fuga optio!
-                                                        Ducimus, adipisci eveniet? Eligendi
-                                                        necessitatibus reprehenderit aliquid
-                                                        beatae hic, officia eum tempore
-                                                        veritatis. Esse, facilis soluta fugiat
-                                                        voluptate libero totam architecto
-                                                        pariatur illo dolorum ipsum nesciunt
-                                                        recusandae doloremque rem necessitatibus
-                                                        voluptatem nulla. Nulla commodi, eveniet
-                                                        magnam expedita neque voluptate
-                                                        recusandae id veritatis odio illum eius
-                                                        corrupti tenetur veniam ratione non
-                                                        error hic minima repellat doloremque
-                                                        modi autem optio pariatur? Quos
-                                                        consequuntur unde aut veniam consequatur
-                                                        in hic optio? Similique, quod dolores
-                                                        temporibus animi repudiandae accusamus
-                                                        exercitationem expedita deserunt dolorem
-                                                        beatae, est facilis facere consectetur
-                                                        illo nostrum blanditiis! Maxime pariatur
-                                                        sint id molestias aspernatur eos magnam
-                                                        expedita fugiat quam placeat alias
-                                                        consequuntur voluptas, unde excepturi
-                                                        incidunt officia assumenda libero
-                                                        quisquam impedit nemo quis facilis
-                                                        molestiae! Dolorum, dicta non quasi
-                                                        maiores laudantium magnam? Beatae
-                                                        deserunt blanditiis corporis impedit?
-                                                        Nobis excepturi eos autem, quaerat
-                                                        beatae cum iure accusamus optio
-                                                        perspiciatis, tenetur blanditiis
-                                                        repudiandae earum suscipit maiores ut
-                                                        magnam laboriosam at omnis distinctio.
-                                                        Sapiente optio, et, iste consequatur
-                                                        dolores necessitatibus aperiam facilis,
-                                                        veritatis minima deleniti sunt beatae
-                                                        tempore libero magni distinctio. Itaque
-                                                        error molestiae natus minus eum
-                                                        explicabo doloribus dicta quam magnam
-                                                        quaerat, maxime ipsa dignissimos rem
-                                                        odio, tempora eaque assumenda nihil?
-                                                        <br>
+                                                    <p class="text-wrap fs-7">
+                                                        {{ $flight_details['flight']['flight_schedule_info'] }}<br>
                                                     </p>
                                                 </div>
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
                                                     <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-100px">DOCS CHECK</div>
-                                                    <p class="text-wrap fs-7"> Id magnam, quia
-                                                        doloribus in, deserunt dolor dolore
-                                                        omnis cumque porro corporis optio,
-                                                        quisquam perferendis. Quidem nobis
-                                                        voluptates reprehenderit! Iusto vero
-                                                        quibusdam natus! Dolorem voluptatibus,
-                                                        optio voluptate maiores mollitia id non
-                                                        impedit placeat velit quisquam
-                                                        repellendus, rerum assumenda
-                                                        perspiciatis. Minus tempora, in
-                                                        reiciendis asperiores quasi consectetur
-                                                        debitis assumenda at a provident
-                                                        necessitatibus consequatur, nesciunt
-                                                        accusamus. Natus voluptates nisi
-                                                        deserunt architecto veniam enim
-                                                        perferendis quae reiciendis doloremque
-                                                        laborum, aut tempore aliquid rem autem
-                                                        culpa maxime expedita cum aperiam ut
-                                                        quam voluptatibus quidem. Fuga deserunt
-                                                        iure eveniet, ipsam sit aut vitae
-                                                        pariatur ducimus sint optio autem, omnis
-                                                        corrupti ab! Dignissimos accusamus
-                                                        animi, sit minus cumque iusto placeat
-                                                        voluptatem, qui quidem optio excepturi
-                                                        commodi ipsum at eum numquam suscipit
-                                                        temporibus earum maxime libero, ex
-                                                        architecto cum pariatur! Ratione nam
-                                                        officia temporibus dolor, dicta
-                                                        laboriosam. Reiciendis aliquid ipsum
-                                                        aut, vitae quas voluptas similique
-                                                        consequuntur incidunt beatae quae,
-                                                        perspiciatis sequi porro, perferendis
-                                                        eaque. In, exercitationem perferendis
-                                                        dolor praesentium itaque asperiores
-                                                        dicta illum libero sit, aperiam fugiat
-                                                        officiis nostrum. Totam inventore omnis
-                                                        quae! Eligendi, cupiditate repudiandae,
-                                                        ratione atque unde libero ex adipisci
-                                                        doloribus tenetur voluptatum, placeat
-                                                        alias at temporibus!<br></p>
+                                                    <p class="text-wrap fs-7"> {{ $flight_details['flight']['flight_docs_check'] }}<br></p>
                                                 </div>
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
                                                     <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-125px">RAMP (SPECIAL)
                                                     </div>
-                                                    <p class="text-wrap fs-7"> Totam alias
-                                                        accusamus voluptatibus dolore facere
-                                                        odio at pariatur, porro aliquid, libero
-                                                        reprehenderit debitis voluptatum sed
-                                                        necessitatibus. Quod quisquam iste
-                                                        provident minima, eum consequuntur est,
-                                                        ipsam, ullam beatae possimus eveniet.
-                                                        Delectus soluta amet dicta veniam?
-                                                        Consectetur laborum officiis numquam a.
-                                                        Expedita possimus alias id maiores,
-                                                        ipsum iure consequuntur inventore
-                                                        aperiam tempora dignissimos cupiditate
-                                                        sit molestiae soluta quis ipsam veniam
-                                                        cum ratione unde optio, nesciunt iusto
-                                                        illo repellendus voluptates earum?
-                                                        Debitis laboriosam a earum vel sint aut
-                                                        perspiciatis vitae. Veniam dolor
-                                                        laudantium dolore placeat, nobis
-                                                        repellendus sequi quo et nam esse cumque
-                                                        totam ex sapiente ducimus ipsum qui
-                                                        natus ullam minima deserunt vero?
-                                                        Veritatis, delectus! Aut consectetur<br>
+                                                    <p class="text-wrap fs-7">
+                                                        {{ $flight_details['flight']['flight_ramp'] }}<br>
                                                     </p>
                                                 </div>
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
                                                     <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-70px">OTHERS</div>
-                                                    <p class="text-wrap fs-7"> voluptatem qui
-                                                        ab quae iure rem consequatur saepe
-                                                        doloremque expedita harum quasi, a
-                                                        tempore culpa ut sed, esse vitae soluta.
-                                                        Veritatis aliquam suscipit earum
-                                                        sapiente obcaecati quibusdam voluptatem
-                                                        voluptatibus atque, officiis doloremque
-                                                        fuga corrupti ratione eius facilis
-                                                        assumenda labore doloribus sequi rerum?
-                                                        Delectus natus vel provident non libero
-                                                        quibusdam exercitationem corporis iste
-                                                        optio soluta odio distinctio illum porro
-                                                        fugiat ea commodi laborum sapiente
-                                                        asperiores, alias cum nesciunt nihil.
-                                                        Eius pariatur, sequi excepturi molestiae
-                                                        consequatur nulla sunt, explicabo soluta
-                                                        repellendus maiores expedita odio
-                                                        asperiores, blanditiis natus? Veritatis,
-                                                        non at! Quidem corporis perspiciatis
-                                                        fuga omnis dicta exercitationem nostrum,
-                                                        culpa molestias provident, reprehenderit
-                                                        perferendis, ut suscipit sed nobis
-                                                        impedit. Consectetur assumenda id soluta
-                                                        vitae dolores aliquam, velit corrupti
-                                                        dolorum doloribus omnis delectus quaerat
-                                                        consequatur cumque nulla numquam magni
-                                                        esse aperiam dolor nisi ullam repellat
-                                                        nobis.</p>
+                                                    <p class="text-wrap fs-7">
+                                                        {{ $flight_details['flight']['flight_other'] }}</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -821,9 +616,56 @@
                 </div>
                 <table class="w-100 border-0">
                     <tbody>
+                        @php
+                            $total_value = 0;
+                            $total_bags = 0;
+                            if (!empty($flight_details['flight']['sector_ldm']) && $flight_details['flight']['sector_ldm'] != '-') {
+                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                    $total_value += is_numeric($item['pax_a_actual']) ? $item['pax_a_actual'] : 0;
+                                    $total_value += is_numeric($item['pax_c_actual']) ? $item['pax_c_actual'] : 0;
+                                    $total_value += is_numeric($item['pax_w_actual']) ? $item['pax_w_actual'] : 0;
+                                    $total_value += is_numeric($item['pax_y_actual']) ? $item['pax_y_actual'] : 0;
+                                    $total_bags += is_numeric($item['baggage_pcs']) ? $item['baggage_pcs'] : 0;
+                                }
+                            }
+                            $total_value += is_numeric($flight_details['flight']['pax_a_actual']) ? $flight_details['flight']['pax_a_actual'] : 0;
+                            $total_value += is_numeric($flight_details['flight']['pax_c_actual']) ? $flight_details['flight']['pax_c_actual'] : 0;
+                            $total_value += is_numeric($flight_details['flight']['pax_w_actual']) ? $flight_details['flight']['pax_w_actual'] : 0;
+                            $total_value += is_numeric($flight_details['flight']['pax_y_actual']) ? $flight_details['flight']['pax_y_actual'] : 0;
+                            $total_bags += is_numeric($flight_details['flight']['baggage_pcs']) ? $flight_details['flight']['baggage_pcs'] : 0;
+
+                            $total_value_inf = 0;
+                            if (!empty($flight_details['flight']['sector_ldm']) && $flight_details['flight']['sector_ldm'] != '-') {
+                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                    $total_value_inf += is_numeric($item['pax_inf_actual']) ? $item['pax_inf_actual'] : 0;
+                                }
+                            }
+                            $total_value_inf += is_numeric($flight_details['flight']['pax_inf_actual']) ? $flight_details['flight']['pax_inf_actual'] : 0;
+                        @endphp
                         <tr>
-                            <td class="text-danger ps-5 fw-bold py-19 fs-2 border-0 w-100">
-                                123+4 INF + 1 J/S</td>
+                            <td class="d-flex pt-6 fs-2 fw-bolder text-danger ps-5">
+                                @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                    PAX &nbsp; &nbsp;:
+                                    {{ $flight_details['flight']['pax_mvt_total'] }} +
+                                    {{ $total_value_inf }} INF
+                                @else
+                                    @if ($total_value == 0 and $total_value_inf == 0)
+                                    @else
+                                        PAX &nbsp; &nbsp;:
+                                        {{ $total_value }}
+                                        @if ($total_value_inf > 0)
+                                            + {{ $total_value_inf }} INF
+                                        @else
+                                            + 0 INF
+                                        @endif
+                                    @endif
+                                @endif
+                            </td>
+                            <td class="d-flex pt-2 fs-2 fw-bolder text-danger ps-5">
+                                @if ($total_bags != 0)
+                                    BAGS : {{ $total_bags }} PCs
+                                @endif
+                            </td>
                         </tr>
                     </tbody>
                 </table>

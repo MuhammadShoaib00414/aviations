@@ -127,7 +127,7 @@
             <div class="col-lg-9 ps-5">
                 <div>
                     <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
-                        href="#">{{ $flight_details['flight']['flight_info'] }} |
+                       href="#">{{ $flight_details['flight']['flight_info'] }} |
                         {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
                     <a class="gatePost ps-3">GATE: {{ $flight_details['flight']['gate'] }} | POS:
                         {{ $flight_details['flight']['pos'] }}</a>
@@ -138,12 +138,12 @@
                 <div class="d-flex justify-content-end mt-2">
                     @if (!empty($inbound_pairing_flight))
                         <a href="{{ url('/flight-comms?date=' . \Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $inbound_pairing_flight->flight_id . '&tab=arrival') }}"
-                            class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">I/B
+                           class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">I/B
                             FLT
                             {{ $inbound_pairing_flight->flight_info }}</a>
                     @elseif(!empty($outbound_pairing_flight))
                         <a href="{{ url('/flight-comms?date=' . \Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $outbound_pairing_flight->flight_id . '&tab=departure') }}"
-                            class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">O/B
+                           class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">O/B
                             FLT
                             {{ $outbound_pairing_flight->flight_info }}</a>
                     @endif
@@ -184,63 +184,63 @@
         <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6" role="tablist">
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link active " data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true"
-                    role="tab">Chat</a>
+                   role="tab">Chat</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_1" aria-selected="false" role="tab"
-                    tabindex="-1">TRC</a>
+                <a class="nav-link" data-bs-toggle="tab" id="upperTRC" href="#kt_tab_pane_1" aria-selected="false" role="tab"
+                   tabindex="-1">TRC</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_2" aria-selected="false" role="tab"
-                    tabindex="-1">CKIN</a>
+                <a class="nav-link" data-bs-toggle="tab" id="upperCKIN" href="#kt_tab_pane_2" aria-selected="false" role="tab"
+                   tabindex="-1">CKIN</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_3" aria-selected="false" role="tab"
-                    tabindex="-1">ARR</a>
+                   tabindex="-1">ARR</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link" data-bs-toggle="tab" id="loadFlightCommsPic" href="#kt_tab_pane_4"
-                    aria-selected="false" role="tab" tabindex="-1">PIC</a>
+                   aria-selected="false" role="tab" tabindex="-1">PIC</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'MVT') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_5" aria-selected="false" role="tab"
-                    tabindex="-1">MVT</a>
+                   tabindex="-1">MVT</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LDM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_6" aria-selected="false" tabindex="-1"
-                    role="tab">LDM</a>
+                   role="tab">LDM</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LIR') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_7" aria-selected="false" tabindex="-1"
-                    role="tab">LIR</a>
+                   role="tab">LIR</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LDS') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_8" aria-selected="false" tabindex="-1"
-                    role="tab">LDS</a>
+                   role="tab">LDS</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'NOCTOC') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_9" aria-selected="false" tabindex="-1"
-                    role="tab">NOTOC</a>
+                   role="tab">NOTOC</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'CPM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_10" aria-selected="false"
-                    role="tab" tabindex="-1">CPM</a>
+                   role="tab" tabindex="-1">CPM</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, ['PAL', 'CAL']) !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_11" aria-selected="false"
-                    tabindex="-1" role="tab">PAL/CAL</a>
+                   tabindex="-1" role="tab">PAL/CAL</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'PSM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_12" aria-selected="false"
-                    tabindex="-1" role="tab">PSM</a>
+                   tabindex="-1" role="tab">PSM</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'PTM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_13" aria-selected="false"
-                    tabindex="-1" role="tab">PTM</a>
+                   tabindex="-1" role="tab">PTM</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'SOD') !!}>
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_14" aria-selected="false"
-                    tabindex="-1" role="tab">SOD</a>
+                <a class="nav-link" data-bs-toggle="tab" id="loadFlightCommsSOD" href="#kt_tab_pane_14" aria-selected="false"
+                   tabindex="-1" role="tab">SOD</a>
             </li>
 
         </ul>
@@ -249,10 +249,10 @@
         <div class="chat tab-pane active show" id="kt_tab_pane_0">
             <div class="card-body" id="kt_chat_messenger_body">
                 <div class="scroll-y h-480px chat_body" data-kt-element="messages" data-kt-scroll="true"
-                    data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
-                    data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_app_toolbar, #kt_toolbar, #kt_footer, #kt_app_footer, #kt_chat_messenger_header, #kt_chat_messenger_footer"
-                    data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_messenger_body"
-                    data-kt-scroll-offset="5px">
+                     data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
+                     data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_app_toolbar, #kt_toolbar, #kt_footer, #kt_app_footer, #kt_chat_messenger_header, #kt_chat_messenger_footer"
+                     data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_messenger_body"
+                     data-kt-scroll-offset="5px">
 
                     <div class="container">
                         <div class="content container-fluid bootstrap snippets bootdey">
@@ -332,17 +332,17 @@
 
                     <div class="d-flex align-items-center">
                         <button class="w-125px submitButton" onclick="toggleTabButton()" type="button"
-                            data-kt-element="send">Update Info</button>
+                                data-kt-element="send">Update Info</button>
                         <button type="button" class="bg-transparent border-0 btn-icon btn-active-light-primary me-1"
-                            data-bs-toggle="modal" data-bs-target="#attchmentModal">
+                                data-bs-toggle="modal" data-bs-target="#attchmentModal">
                             <i
                                 class="ki-duotone ki-paper-clip fs-3 clip BlueBg text-light rounded-circle p-2 fs-6"></i>
                         </button>
                     </div>
                     <input type="hidden" id="c_flight_id" name="flight_id"
-                        value="{{ $flight_details['flight']['id'] }}">
+                           value="{{ $flight_details['flight']['id'] }}">
                     <textarea class="input rounded mb-2 " rows="3" data-kt-element="input" placeholder="Type Your Message Here"
-                        id="chat_message"></textarea>
+                              id="chat_message"></textarea>
                     <button class="submitButton sendMsgBtn w-80px px-2" onclick="chat()">Send</button>
                 </div>
             </div>
@@ -356,50 +356,50 @@
                             <ul class="nav nav-tabs nav-line-tabs mt-0" role="tablist">
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#trc" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
-                                        tabindex="-1">TRC</a>
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
+                                       tabindex="-1">TRC</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#chkin" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">CHECK
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       tabindex="-1">CHECK
                                         IN</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#ssr" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">SSR</a>
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       tabindex="-1">SSR</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="true" href="#arr" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">ARR</a>
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       tabindex="-1">ARR</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#pts" data-bs-toggle="tab"
-                                        id="ptsTab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">PTS</a>
+                                       id="ptsTab"
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       tabindex="-1">PTS</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#dsr" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">DSR</a>
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       tabindex="-1">DSR</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#fhr" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        id="fhrTab" tabindex="-1">FHR</a>
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       id="fhrTab" tabindex="-1">FHR</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#staff" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1" id="staffTab">STAFF</a>
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       tabindex="-1" id="staffTab">STAFF</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#occ" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">OCC</a>
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       tabindex="-1">OCC</a>
                                 </li>
                             </ul>
                         </div>
@@ -407,7 +407,7 @@
                     <div class="col-lg-2 col-sm-6 pe-0">
                         <div class="d-flex  float-end">
                             <button id="chatSaveChangesTop" onclick="trc_save()"
-                                class="submitButton saveChangesBtn saveChangesBtn submitButton-green w-100px">Save
+                                    class="submitButton saveChangesBtn saveChangesBtn submitButton-green w-100px">Save
                                 Changes</button>
                         </div>
                     </div>
@@ -511,1144 +511,99 @@
         </div>
 
         <div class="upperTrc tab-pane px-2" id="kt_tab_pane_1">
-            <div class="d-flex flex-stack m-3">
-                <div class="w-100 align-items-center ms-2">
-                    <div class="row">
-                        <div class="col ps-0">
-                            <label class="ps-2 fs-8">Flight No</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2 w-100 h-20px">
-                                {{ $flight_details['flight']['flight_info'] }}
-                            </div>
-                        </div>
-                        <div class="col">
-                            <label class="ps-2 fs-8">Callsign</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2 w-100 h-20px"></div>
-                        </div>
-                        <div class="col">
-                            <label class="ps-2 fs-8">Date</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2">
-                                {{ $flight_details['scheduled_departure_date'] ?? '' }}</div>
-                        </div>
-                        <div class="col">
-                            <label class="ps-2 fs-8">A/C Type</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2 w-100 h-20px">
-                                {{ $flight_details['aircraft']['aircraftType']['icao'] }}
-                            </div>
-                        </div>
-                        <div class="col">
-                            <label class="ps-2 fs-8">A/C REGN</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2 w-100 h-20px">
-                                {{ $flight_details['aircraft']['aircraftType']['iata'] }}
-                            </div>
-                        </div>
-
-                        <div class="col">
-                            <label class="ps-2 fs-8">Gate</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2">
-                                {{ $flight_details['flight']['trcs']['gate_trc'] }}</div>
-                        </div>
-                        <div class="col">
-                            <label class="ps-2 fs-8">Stand</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2">
-                                {{ $flight_details['flight']['pos'] }}</div>
-                        </div>
-                        <div class="col">
-                            <label class="ps-2 fs-8">Baggage Belt</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-8 col-sm-6 mt-3">
-                    <div class="tables-structure tabLowerTrc1 min-h-95px ms-2 my-0 me-0">
-                        <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-75px"> TRC INFO</div>
-
-                        <table class="tabLowerTrc2 float-start w-100 ps-5">
-
-                            <tbody>
-                                <tr class="h-lg-30px">
-                                    <td class=" text-start border-0 fs-8 fw-bold ps-2 w-125px">
-                                        TRC:</td>
-                                    <td class="tabLowerTrc4trc">
-                                        <div
-                                            class="input-field tabLowerTrc5 fs-8 h-20px w-100 border-0  text-start ps-1 pt-0">
-                                            {{ $flight_details['flight']['trcs']['name'] }}</div>
-                                    </td>
-                                    <td class=" text-start border-0 fs-8 fw-bold ps-2 w-125px">
-                                        Mobile No:</td>
-                                    <td class="tabLowerTrc4trc">
-                                        <div
-                                            class="input-field tabLowerTrc5 fs-8 h-20px w-100 border-0  text-start ps-1 pt-0">
-                                            {{ $flight_details['flight']['trcs']['name'] }}</div>
-                                    </td>
-                                </tr>
-
-                                <tr class="h-lg-25px">
-                                    <td class=" text-start fs-8 fw-bold border-0 ps-2 w-125px align-top">
-                                        TRC RMKS:</td>
-                                    <td colspan="4" class="tabLowerTrc4trc">
-                                        <div
-                                            class="input-field tabLowerTrc5 w-100 fs-8 h-20px border-0 text-start ps-1 min-h-50px pt-0">
-                                            {{ $flight_details['flight']['trcs']['remarks'] }}</div>
-                                    </td>
-
-                                </tr>
-                                {{-- <tr>
-                    </tr> --}}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-sm-6 mt-3">
-                    <div class="tables-structure tabLowerTrc1 min-h-95px ms-2 my-0 me-0">
-                        <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-50px"> F.O.D</div>
-                        <table class="tabLowerTrc2 float-start w-100 ps-5">
-
-                            <tbody>
-                                <tr>
-                                    <td class="fs-8 text-dark ps-2 h-25px">Before Arrival:</td>
-                                    <td class="border-0 text-center">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-8 text-dark ps-2 h-25px">Before Departure:</td>
-                                    </td>
-                                    <td class="border-0 text-center">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-8 text-dark ps-2 h-25px">After Departure:</td>
-                                    </td>
-                                    <td class="border-0 text-center">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-            </div>
-            <div class="row">
-                <div class="col-lg-8 col-sm-6 mt-3">
-
-                    <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
-                        <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-70px">A/C Data</div>
-                        <table class="table mb-0">
-                            <tbody>
-                                <tr>
-                                    <td class="fs-8 text-start ps-2">CREW</td>
-                                    <td
-                                        class="fs-8 text-center w-85px border-bottom border-white border-4 greysmallFeild">
-                                        {{ $flight_details['flight']['trcs']['crew'] }}
-                                    </td>
-                                    <td class="fs-8 text-start ps-2">PANTRY</td>
-                                    <td
-                                        class="fs-8 text-center w-85px border-bottom border-white border-4 greysmallFeild">
-                                        {{ $flight_details['flight']['trcs']['pantry'] }}
-                                    </td>
-
-                                    <td class="fs-8 text-start ps-2">UPLIFTED</td>
-                                    <td colspan="3"
-                                        class="fs-8 text-center w-85px border-bottom border-white border-4 greysmallFeild">
-                                        {{ $flight_details['flight']['trcs']['uplifted'] }}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-8 text-start ps-2">DOW</td>
-                                    <td
-                                        class="fs-8 text-center w-85px border-bottom border-white border-4 greysmallFeild">
-                                        {{ $flight_details['flight']['trcs']['dow'] }}
-                                    </td>
-                                    <td class="fs-8 text-start ps-2">DOI</td>
-                                    <td
-                                        class="fs-8 text-center w-85px border-bottom border-white border-4 greysmallFeild">
-                                        {{ $flight_details['flight']['trcs']['doi_trc'] }}
-                                    </td>
-                                    <td class="fs-8 text-start ps-2">MTOW</td>
-                                    <td
-                                        class="fs-8 text-center w-85px border-bottom border-white border-4 greysmallFeild">
-                                        {{ $flight_details['flight']['trcs']['mtow'] }}
-                                    </td>
-                                    <td class="fs-8 text-start ps-2">RTOW</td>
-                                    <td
-                                        class="fs-8 text-center w-85px border-bottom border-white border-4 greysmallFeild">
-                                        {{ $flight_details['flight']['trcs']['rtow'] }}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-8 text-start ps-2">Captain</td>
-                                    <td colspan="7" class="fs-8 border-top border-white border-4 greysmallFeild">
-                                        {{ $flight_details['flight']['trcs']['captain'] }}
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="tables-structure tabLowerTrc1 min-h-70px ms-2 me-0 mt-3">
-                        <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-70px">Fuel Data</div>
-                        <table class="table mb-0">
-                            <tbody>
-                                <tr>
-                                    <td style="width:13%" class="fs-8 text-start ps-2">TAXI+APU</td>
-                                    <td style="width:16.66%"
-                                        class="fs-8 text-center w-60px text-center w-60px border-bottom border-white border-4 greysmallFeild">
-                                        {{ $flight_details['flight']['trcs']['taxi'] }}
-                                    </td>
-                                    <td style="width:13%" class="fs-8 text-start ps-5">BLOCK</td>
-                                    <td style="width:16.66%"
-                                        class="fs-8 text-center w-60px text-center w-60px border-bottom border-white border-4 greysmallFeild">
-                                        {{ $flight_details['flight']['trcs']['block'] }}
-                                    </td>
-                                    <td style="width:13%" class="fs-8 text-start ps-5">TRIP</td>
-                                    <td style="width:16.66%"
-                                        class="fs-8 text-center w-60px text-center w-60px border-bottom border-white border-4 greysmallFeild">
-                                        {{ $flight_details['flight']['trcs']['trip'] }}
-                                    </td>
-
-                                </tr>
-                                <tr>
-
-                                    <td style="width:13%" class="fs-8 text-start ps-2">TAKE OFF</td>
-                                    <td style="width:16.66%"
-                                        class="fs-8 text-center w-60px text-center w-60px border-bottom border-white border-4 greysmallFeild">
-                                        {{ $flight_details['flight']['trcs']['take_off'] }}
-                                    </td>
-                                    <td style="width:13%" class="fs-8 text-start ps-5">ALTN</td>
-                                    <td style="width:16.66%"
-                                        class="fs-8 text-center w-60px text-center w-60px border-bottom border-white border-4 greysmallFeild">
-                                        {{ $flight_details['flight']['trcs']['altn'] }}
-                                    </td>
-                                    <td style="width:13%" class="fs-8 text-start ps-5">EET</td>
-                                    <td style="width:16.66%"
-                                        class="fs-8 text-center w-60px text-center w-60px border-bottom border-white border-4 greysmallFeild">
-                                        {{ $flight_details['flight']['trcs']['eet'] }}
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-sm-6 mt-3">
-                    <div class="tables-structure tabLowerTrc1 min-h-70px ms-2 me-0">
-                        <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-125px">TOTAL ONBOARD</div>
-                        <table class="w-100 border-0">
-                            <tbody>
-                                <tr>
-                                    <td class="text-danger fw-bold py-20 fs-2 border-0 w-100 px-5">
-                                        123+4 INF + 1 J/S</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
+            <div id="trcForm"></div>
         </div>
 
         <div class="upperCkin tab-pane px-2" id="kt_tab_pane_2">
-            <div class="d-flex flex-stack m-3">
-                <div class="w-100 align-items-center ms-2">
-                    <div class="row">
-                        <div class="col ps-0">
-                            <label class="ps-2 fs-8">Flight No</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2 w-100 h-20px">
-                                {{ $flight_details['flight']['flight_info'] }}
-                            </div>
-                        </div>
-                        <div class="col">
-                            <label class="ps-2 fs-8">Callsign</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2 w-100 h-20px"></div>
-                        </div>
-                        <div class="col">
-                            <label class="ps-2 fs-8">Date</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2">
-                                {{ $flight_details['scheduled_departure_date'] ?? '' }}</div>
-                        </div>
-                        <div class="col">
-                            <label class="ps-2 fs-8">A/C Type</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2 w-100 h-20px">
-                                {{ $flight_details['aircraft']['aircraftType']['icao'] }}
-                            </div>
-                        </div>
-                        <div class="col">
-                            <label class="ps-2 fs-8">A/C REGN</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2 w-100 h-20px">
-                                {{ $flight_details['aircraft']['aircraftType']['iata'] }}
-                            </div>
-                        </div>
+            <div id="ckinForm"></div>
+        </div>
 
-                        <div class="col">
-                            <label class="ps-2 fs-8">Gate</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2">
-                                {{ $flight_details['flight']['trcs']['gate_trc'] }}</div>
-                        </div>
-                        <div class="col">
-                            <label class="ps-2 fs-8">Stand</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2">
-                                {{ $flight_details['flight']['pos'] }}</div>
-                        </div>
-                        <div class="col">
-                            <label class="ps-2 fs-8">Baggage Belt</label>
-                            <div class="greysmallFeild fs-8 text-start border-0 ps-2"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="container">
+        <div class="upperLdm tab-pane p-2" id="kt_tab_pane_3">
+            <div class="container tabLowerTrc1 px-2 rounded py-2 mt-5">
                 <div class="row">
-                    <div class="col-lg-6 col-sm-6 mt-3">
-                        <div class="tables-structure tabLowerTrc1 min-h-95px ms-2 my-0 me-0 ps-0">
-                            <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-75px">CKIN INFO</div>
-                            <div class="row w-100 ms-1 mt-2">
-                                {{-- <div class="col d-flex p-0">
-                                    <label class="fs-8 fw-bold">CFG</label>
-                                    <div class=" d-flex">
-                                        <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">
-                                            {{ $flight_details['flight']['capacity_f'] ?? '0' }}
-                                        </div>
-                                        <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">
-                                            @if ($flight_details['flight']['capacity_j'] == null)
-                                                {{ $flight_details['flight']['capacity_c'] ?? '-' }}
-                                            @else
-                                                {{ $flight_details['flight']['capacity_j'] ?? '-' }}
-                                            @endif
-
-                                        </div>
-                                        <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">
-                                            @if ($flight_details['flight']['capacity_s'] == null)
-                                                {{ $flight_details['flight']['capacity_w'] ?? '-' }}
-                                            @else
-                                                {{ $flight_details['flight']['capacity_s'] ?? '-' }}
-                                            @endif
-
-                                        </div>
-                                        <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">
-                                            @if ($flight_details['flight']['capacity_y'] == null)
-                                                {{ $flight_details['flight']['capacity_m'] ?? '-' }}
-                                            @else
-                                                {{ $flight_details['flight']['capacity_y'] ?? '-' }}
-                                            @endif
-                                        </div>
-                                    </div>
-                                </div> --}}
-                                <div class="col-lg-6 col-sm-6 d-flex justify-content-between">
-                                    <label class="fs-9 w-115px">CKIN DESK No.</label>
-                                    <div
-                                        class="input-field  border-bottom border-white border-4 greysmallFeild w-60px fs-8 h-20px border-0">
-                                        {{ !empty($lastCkin) ? $lastCkin->desk_no : '' }}
-                                    </div>
-                                </div>
-                                <div class="col-lg-6 col-sm-6 d-flex justify-content-between">
-                                    <label class="fs-9 w-150px">No OF CKIN DESK USED</label>
-                                    <div
-                                        class="input-field w-70px fs-8 border-bottom border-white border-4 greysmallFeild w-100pxsmall ps-3 h-20px">
-                                        {{ !empty($lastCkin) ? $lastCkin->desk_used : '' }}
-                                    </div>
-                                </div>
-                                <div class="col-lg-6 col-sm-6 d-flex justify-content-between">
-                                    <label class="fs-9 w-150px">ALL MATERIAL SECURED CKIN</label>
-                                    <div
-                                        class="input-field w-25px border-bottom border-white border-4 greysmallFeild fs-8 h-20px border-0">
-                                        {{ !empty($lastCkin) ? $lastCkin->secured_at_ckin : '' }}
-                                    </div>
-                                </div>
-                                <div class="col-lg-6 col-sm-6 d-flex justify-content-between">
-                                    <label class="fs-9 w-150px">ALL MATERIAL SECURED GATE</label>
-                                    <div
-                                        class="input-field w-25px border-bottom border-white border-4 greysmallFeild fs-8 h-20px border-0">
-                                        {{ !empty($lastCkin) ? $lastCkin->secured_at_gate : '' }}
-                                    </div>
-                                </div>
-                                <div class="col-lg-6 col-sm-6 d-flex justify-content-between">
-                                    <label class="fs-9 w-115px">CKIN OPENED &nbsp; &nbsp; </label>
-                                    <div
-                                        class="input-field border-bottom border-white border-4 greysmallFeild w-60px fs-8 h-20px border-0">
-                                        {{ !empty($lastCkin) ? $lastCkin->ckin_opened : '' }}
-                                    </div>
-                                </div>
-                                <div class="col-lg-6 col-sm-6 d-flex justify-content-between">
-                                    <label class="fs-9 w-115px">CKIN CLOSED</label>
-                                    <div
-                                        class="input-field border-bottom border-white border-4 greysmallFeild w-60px fs-8 h-20px border-0">
-                                        {{ !empty($lastCkin) ? $lastCkin->ckin_closed : '' }}
-                                    </div>
-                                </div>
-                                <div class="col-lg-6 col-sm-6 d-flex justify-content-between">
-                                    <label class="fs-9 w-115px">BDG GATE OPENED</label>
-                                    <div
-                                        class="input-field border-bottom border-white border-4 greysmallFeild w-60px fs-8 h-20px border-0">
-                                        {{ !empty($lastCkin) ? $lastCkin->gate_opened : '' }}
-                                    </div>
-                                </div>
-                                <div class="col-lg-6 col-sm-6 d-flex justify-content-between">
-                                    <label class="fs-9 w-115px">BDG STARTED</label>
-                                    <div
-                                        class="input-field border-bottom border-white border-4 greysmallFeild w-60px fs-8 h-20px border-0">
-                                        {{ !empty($lastCkin) ? $lastCkin->bdg_started : '' }}
-                                    </div>
-                                </div>
-                                <div class="col-lg-6 col-sm-6 d-flex justify-content-between">
-                                    <label class="fs-9 w-115px">BDG COMPLETED</label>
-                                    <div
-                                        class="input-field border-bottom border-white border-4 greysmallFeild w-60px fs-8 h-20px border-0">
-                                        {{ !empty($lastCkin) ? $lastCkin->bdg_completed : '' }}
-                                    </div>
-                                </div>
-                                <div class="col-lg-6 col-sm-6 d-flex justify-content-between">
-                                    <label class="fs-9 w-115px">BDG GATE CLOSED</label>
-                                    <div
-                                        class="input-field border-bottom border-white border-4 greysmallFeild w-60px fs-8 h-20px border-0">
-                                        {{ !empty($lastCkin) ? $lastCkin->gate_opened : '' }}
-                                    </div>
-                                </div>
-                            </div>
+                    <div class="col-6">
+                        <div class="form-group mb-5 d-flex">
+                            <label class=" h-20px text-start ps-2 w-100px">LOFO
+                                STAFF</label>
+                            <div class="greysmallFeild  w-275px border-0 ps-2">
+                                {{ isset($lastArr->lofo) ? $lastArr->lofo : '' }}</div>
                         </div>
                     </div>
-                    <div class="col-lg-6 col-sm-6 mt-3">
-                        <div class="tables-structure tabLowerTrc1 min-h-125px ms-2 my-0 me-0">
-                            <div class="mt-n6 ps-1 ms-4 bg-white fs-7 w-85px">STAFF INFO</div>
-                            <div class="row w-100 ms-1 mt-2">
-                                <div class="col d-flex p-0">
-                                    <label class="fs-9 w-100px fw-bold">CKIN STAFF</label>
-                                    <div class="input-field width88 checkinUpperField fs-8 h-20px border-0 ps-4 ms-2">
-                                        @php
-
-                                            $selectedStaffIds = $lastCkin
-                                                ? json_decode($lastCkin->ckin_staff, true) ?? []
-                                                : [];
-                                            $selectedStaffNames = $staffs
-                                                ->whereIn('id', $selectedStaffIds)
-                                                ->pluck('name')
-                                                ->toArray();
-                                        @endphp
-                                        {{ implode(', ', $selectedStaffNames) }}
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row w-100 ms-1 mt-2">
-                                <div class="col d-flex p-0">
-                                    <label class="fs-9 w-100px fw-bold">GATE STAFF</label>
-                                    <div class="input-field width88 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                        {{ !empty($lastCkin) ? $lastCkin->gate_staff : '' }}
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row w-100 ms-1 mt-2">
-                                <div class="col d-flex p-0">
-                                    <label class="fs-9 w-100px fw-bold w-75px">SPVR</label>
-                                    <div
-                                        class="input-field width88 me-1 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                        {{ !empty($lastCkin) ? $lastCkin->spvr : '' }}
-                                    </div>
-                                </div>
-                                <div class="col d-flex p-0">
-                                    <label class="fs-9 w-100px fw-bold">SPVR RMKS</label>
-                                    <div class="input-field width76 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                        {{ !empty($lastCkin) ? $lastCkin->spvr_remark : '' }}
-                                    </div>
-                                </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group mb-5 d-flex">
+                            <label class=" h-20px text-start ps-2 w-100px">LOFO
+                                RMKS</label>
+                            <div class="greysmallFeild  w-100 border-0 ps-2 ms-3">
+                                {{ isset($lastArr->lofo_remarks) ? $lastArr->lofo_remarks : '' }}
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="row w-100 ms-0 mt-3">
-                    <div class="col-lg-4 col-sm-6 pe-2 ps-0 mt-3">
-                        <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
-                            <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-90px">BOOKED PAX</div>
-                            <div class="d-flex justify-content-center">
-                                <table>
-                                    <thead>
-                                        <th class="text-center p-0">F</th>
-                                        <th class="text-center p-0">C</th>
-                                        <th class="text-center p-0">W</th>
-                                        <th class="text-center p-0">Y</th>
-                                        <th class="text-center p-0">INF</th>
-                                    </thead>
-                                    <tbody>
-                                        <td class="ps-3">
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['pax_a_booked'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['pax_c_booked'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['pax_w_booked'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['pax_y_booked'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['pax_inf_booked'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                    </tbody>
-                                </table>
-                            </div>
+                <div class="row">
+                    <div class="col d-flex">
+                        <div class="form-group mb-2 d-flex">
+                            <label class=" h-20px text-start ps-2 w-100px">START
+                                TIME</label>
+                            <div class="greysmallFeild  w-90px border-0 ps-2">
+                                {{ isset($lastArr->start_time) ? $lastArr->start_time : '' }}</div>
+                        </div>
+                        <div class="form-group mb-2 d-flex ms-2">
+                            <label class=" h-20px text-start ps-2 w-80px">END
+                                TIME</label>
+                            <div class="greysmallFeild  w-90px border-0 ps-2">
+                                {{ isset($lastArr->end_time) ? $lastArr->end_time : '' }}</div>
                         </div>
                     </div>
-                    <div class="col-lg-4 col-sm-6 pe-2 ps-0 mt-3">
-                        <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
-                            <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-90px">ACTUAL PAX</div>
-                            <div class="d-flex justify-content-center">
-                                <table>
-                                    <thead>
-                                        <th class="text-center p-0">F</th>
-                                        <th class="text-center p-0">C</th>
-                                        <th class="text-center p-0">W</th>
-                                        <th class="text-center p-0">Y</th>
-                                        <th class="text-center p-0">INF</th>
-                                    </thead>
-                                    <tbody>
-                                        <td class="ps-3">
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['pax_a_actual'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['pax_c_actual'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['pax_w_actual'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['pax_y_actual'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['pax_inf_actual'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                    </tbody>
-                                </table>
-                            </div>
+                    <div class="col d-flex pe-1">
+                        <div class="form-group mb-2 d-flex">
+                            <label class=" h-20px text-start ps-2 w-75px ">MHB
+                                AHL </label>
+                            <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
+                                {{ isset($lastArr->mhb_ahl) ? $lastArr->mhb_ahl : '' }}</div>
                         </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-6 pe-2 ps-0 mt-3 ">
-                        <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
-                            <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-75px">CATERING</div>
-                            <div class="d-flex justify-content-center">
-                                <table>
-                                    <thead>
-                                        <th class="text-center p-0">F</th>
-                                        <th class="text-center p-0">C</th>
-                                        <th class="text-center p-0">W</th>
-                                        <th class="text-center p-0">Y</th>
-                                        <th class="text-center p-0">INF</th>
-                                    </thead>
-                                    <tbody>
-                                        <td class="ps-3">
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                652
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                521
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                787
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                323
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                541
-                                            </div>
-                                        </td>
-                                    </tbody>
-                                </table>
-                            </div>
+                        <div class="form-group mb-2 d-flex">
+                            <label class=" h-20px text-start ps-2 w-75px">OHD</label>
+                            <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
+                                {{ isset($lastArr->ohd) ? $lastArr->ohd : '' }}</div>
                         </div>
-                    </div>
-                </div>
-                <div class="row w-100 ms-0 mt-3">
-                    <div class="col-lg-4 col-sm-6 pe-2 ps-0 mt-3">
-                        <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
-                            <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-70px">PAX TYPE</div>
-                            <div class="d-flex justify-content-center">
-                                <table>
-                                    <thead>
-                                        <th class="text-center p-0">A</th>
-                                        <th class="text-center p-0">M</th>
-                                        <th class="text-center p-0">F</th>
-                                        <th class="text-center p-0">C</th>
-                                        <th class="text-center p-0">INF</th>
-                                    </thead>
-                                    <tbody>
-                                        <td class="ps-3">
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['pax_adults_actual'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['pax_m_actual'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['pax_f_actual'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['pax_ch_actual'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['pax_inf_actual'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                    </tbody>
-                                </table>
-                            </div>
+                        <div class="form-group mb-2 d-flex">
+                            <label class=" h-20px text-start ps-2 w-75px">DPR</label>
+                            <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
+                                {{ isset($lastArr->dpr) ? $lastArr->dpr : '' }}</div>
                         </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-6 pe-2 ps-0 mt-3">
-                        <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
-                            <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-80px">SEAT AREA</div>
-                            <div class="d-flex justify-content-center">
-                                <table>
-                                    <thead>
-                                        <th class="text-center p-0">OA</th>
-                                        <th class="text-center p-0">OB</th>
-                                        <th class="text-center p-0">OC</th>
-                                        <th class="text-center p-0">OD</th>
-                                        <th class="text-center p-0">OE</th>
-                                    </thead>
-                                    <tbody>
-                                        <td class="ps-3">
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['zone_seating']['oa'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['zone_seating']['ob'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['zone_seating']['oc'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['zone_seating']['od'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                {{ $flight_details['flight']['zone_seating']['oe'] ?? '-' }}
-                                            </div>
-                                        </td>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-6 pe-2 ps-0 mt-3">
-                        <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
-                            <div class="d-flex justify-content-center">
-                                <div class="mt-n6 ps-1 ms-4 bg-white fs-7 w-115px">
-                                    BAGGAGE AT CKIN
-                                </div>
-                                <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-125px">
-                                    BAGGAGE AT GATE
-                                </div>
-                            </div>
-                            <div class="tables d-flex justify-content-around">
-                                <table>
-                                    <thead>
-                                        <th class="text-center p-0">PCs</th>
-                                        <th class="text-center p-0">WT</th>
-                                    </thead>
-                                    <tbody>
-                                        <td class="ps-3">
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                45
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                236
-                                            </div>
-                                        </td>
-                                    </tbody>
-                                </table>
-                                <table>
-                                    <thead>
-                                        <th class="text-center p-0">PCs</th>
-                                        <th class="text-center p-0">WT</th>
-                                    </thead>
-                                    <tbody>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                78
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                786
-                                            </div>
-                                        </td>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row w-100 ms-0 mt-3">
-                    <div class="col-lg-8 col-sm-6 pe-2 ps-0 mt-3">
-                        <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px py-0 ms-2 my-0 me-0 ps-0">
-                            <div class="mt-n4 ps-1 ms-6 bg-white fs-7 w-115px">
-                                FLIGHT BRIEFING
-                            </div>
-                            <table class="w-100 border-0">
-                                <tbody>
-                                    <tr>
-                                        <td class="p-4 border border-0 position-relative">
-                                            <div class="textWrap">
-                                                SPECIALS: &nbsp;&nbsp;&nbsp;
-                                                {{ $flight_details['flight']['flight_special'] }}
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class=" borderborder-0">
-                                        <td class="p-4 border border-0 position-relative">
-                                            <div class="textWrap">
-                                                BOOKING STATUS: &nbsp;&nbsp;&nbsp;
-                                                {{ $flight_details['flight']['flight_booking_status'] }}
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="border border-0">
-                                        <td class="p-4 border border-0 position-relative">
-                                            <div class="textWrap">
-                                                SCHEDULE INFO: &nbsp;&nbsp;&nbsp;
-                                                {{ $flight_details['flight']['flight_schedule_info'] }}
-                                        </td>
-                        </tr>
-                        <tr class="border border-0">
-                            <td class="p-4 border border-0 position-relative">
-                                <div class="textWrap">
-                                    DOCS CHECK: &nbsp;&nbsp;&nbsp;
-                                    {{ $flight_details['flight']['flight_docs_check'] }}
-                            </td>
-                    </tr>
-                    <tr class="border border-0">
-                        <td class="p-4 border border-0 position-relative">
-                            <div class="textWrap">
-                                RAMP (SPECIAL): &nbsp;&nbsp;&nbsp;
-                                {{ $flight_details['flight']['flight_ramp'] }}
-                            </div>
-                        </td>
-                    </tr>
-                    <tr class="border border-0">
-                        <td class="p-4 border border-0 position-relative">
-                            <div class="textWrap">
-                                OTHERS: &nbsp;&nbsp;&nbsp;
-                                {{ $flight_details['flight']['flight_other'] }}
-                        </td>
-                    </tr>
-                <tr class="border border-0">
-                    <td class="b-row pb-3 pt-0 border border-0">
-                        <button class="submitButton float-end me-2" data-bs-toggle="modal" type="button"
-                            data-bs-target="#kt_modal_scrollable_1">View
-                            More</button>
-                        <div class="modal fade" tabindex="-1" id="kt_modal_scrollable_1">
-                            <div class="modal-dialog">
-                                <div class="modal-content">
-                                    <div class="modal-header p-2">
-                                        <h5 class="modal-title ps-2">Flight
-                                            briefing</h5>
-                                        <div class="btn btn-icon btn-sm btn-active-light-primary ms-2"
-                                            data-bs-dismiss="modal">
-                                            <i class="ki-duotone ki-cross fs-2x"><span class="path1"></span><span
-                                                    class="path2"></span></i>
-                                        </div>
-                                    </div>
-
-                                    <div class="modal-body m-3 min-h-700px">
-
-                                        <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
-                                            <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-70px">SPECIALS</div>
-                                            <p class="text-wrap fs-7"> ipsum dolor,
-                                                sit amet consectetur adipisicing elit.
-                                                Ea dolorem accusamus ad excepturi
-                                                explicabo voluptatum optio similique,
-                                                dolorum quos repudiandae? Ipsum maxime
-                                                provident nihil ipsa exercitationem
-                                                aspernatur quae, laborum culpa
-                                                recusandae maiores suscipit incidunt in
-                                                sit ex voluptatem enim, earum aperiam
-                                                reiciendis at. Assumenda iure modi quia
-                                                voluptatum voluptatem dolores unde
-                                                blanditiis perferendis cum atque nulla
-                                                eum mollitia, dolore vero, rem maxime,
-                                                numquam hic magnam? Debitis non fugit
-                                                eveniet excepturi culpa molestias
-                                                dolorem ipsum cum dolore rem minus
-                                                necessitatibus, distinctio maxime sed
-                                                est autem ea perspiciatis aliquam
-                                                numquam, voluptas aliquid rerum ex
-                                                corporis enim? Ipsa facere quia tempore,
-                                                mollitia libero harum sapiente odio
-                                                architecto repellendus incidunt,
-                                                perferendis sint, suscipit est
-                                                voluptates consectetur soluta aliquam
-                                                minus molestias magni temporibus
-                                                blanditiis vel. Maxime adipisci
-                                                repellendus vero fuga ipsa aliquam porro
-                                                cumque suscipit, nihil ducimus
-                                                consectetur aperiam optio officia sequi
-                                                animi et tempora unde perspiciatis
-                                                architecto hic alias at beatae ab cum.
-                                                Eaque consequuntur officiis quos id quo
-                                                tempora magni aliquid iure amet fuga
-                                                quod enim dolorum tempore, nihil, illo
-                                                fugit alias assumenda velit earum! At
-                                                quos eius dignissimos fuga, alias
-                                                blanditiis odio! Quibusdam magni sint
-                                                eos consequuntur minima ex illo pariatur
-                                                architecto odio veniam numquam facilis
-                                                mollitia, vitae illum. Vitae, maxime.
-                                                Quibusdam nesciunt modi hic similique
-                                                quaerat molestias libero magni, pariatur
-                                                consectetur nisi eos asperiores
-                                                accusamus iusto dolores assumenda.<br>
-                                            </p>
-                                        </div>
-
-                                        <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
-                                            <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-125px">BOOKING STATUS</div>
-                                            <p class="text-wrap fs-7"> Velit, tempore
-                                                consequatur perferendis voluptates
-                                                tempora eveniet! Beatae, expedita facere
-                                                iure quo possimus fugiat doloremque et
-                                                ratione modi nihil sed reiciendis
-                                                sapiente labore itaque velit dolore
-                                                officiis ipsam optio commodi distinctio
-                                                necessitatibus magni? Nobis consectetur
-                                                facilis iusto aliquam qui explicabo
-                                                deleniti delectus expedita asperiores
-                                                vero? Pariatur itaque suscipit fuga
-                                                saepe quis incidunt quidem
-                                                reprehenderit. Repellendus debitis
-                                                ducimus accusamus ratione libero quas
-                                                impedit! Vero deleniti soluta, inventore
-                                                culpa omnis beatae libero dolorum veniam
-                                                adipisci voluptatum fugiat esse id
-                                                voluptates quaerat? Corrupti quos amet
-                                                corporis suscipit aut? Repellendus nam
-                                                animi, itaque quibusdam error
-                                                accusantium voluptate omnis ratione
-                                                magnam dolorum nemo maxime officiis
-                                                veniam temporibus provident! Officia
-                                                voluptate odio alias sapiente explicabo
-                                                expedita excepturi in, dolores aliquid
-                                                esse porro, provident culpa, sequi
-                                                eligendi. Laborum molestias sed omnis
-                                                id, atque molestiae in. Fuga, alias?
-                                                Perspiciatis animi saepe laborum harum
-                                                a, dolorem iste!<br></p>
-                                        </div>
-
-                                        <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
-                                            <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-125px">SCHEDULE INFO</div>
-                                            <p class="text-wrap fs-7"> Nihil delectus
-                                                minima perspiciatis, debitis nostrum
-                                                aliquid. Ab libero est, porro excepturi
-                                                maiores voluptate aperiam similique
-                                                quibusdam molestiae, incidunt
-                                                perferendis veritatis nisi dignissimos
-                                                aliquam voluptatem. Facere corrupti
-                                                incidunt necessitatibus laborum quis
-                                                quidem numquam aliquid fuga optio!
-                                                Ducimus, adipisci eveniet? Eligendi
-                                                necessitatibus reprehenderit aliquid
-                                                beatae hic, officia eum tempore
-                                                veritatis. Esse, facilis soluta fugiat
-                                                voluptate libero totam architecto
-                                                pariatur illo dolorum ipsum nesciunt
-                                                recusandae doloremque rem necessitatibus
-                                                voluptatem nulla. Nulla commodi, eveniet
-                                                magnam expedita neque voluptate
-                                                recusandae id veritatis odio illum eius
-                                                corrupti tenetur veniam ratione non
-                                                error hic minima repellat doloremque
-                                                modi autem optio pariatur? Quos
-                                                consequuntur unde aut veniam consequatur
-                                                in hic optio? Similique, quod dolores
-                                                temporibus animi repudiandae accusamus
-                                                exercitationem expedita deserunt dolorem
-                                                beatae, est facilis facere consectetur
-                                                illo nostrum blanditiis! Maxime pariatur
-                                                sint id molestias aspernatur eos magnam
-                                                expedita fugiat quam placeat alias
-                                                consequuntur voluptas, unde excepturi
-                                                incidunt officia assumenda libero
-                                                quisquam impedit nemo quis facilis
-                                                molestiae! Dolorum, dicta non quasi
-                                                maiores laudantium magnam? Beatae
-                                                deserunt blanditiis corporis impedit?
-                                                Nobis excepturi eos autem, quaerat
-                                                beatae cum iure accusamus optio
-                                                perspiciatis, tenetur blanditiis
-                                                repudiandae earum suscipit maiores ut
-                                                magnam laboriosam at omnis distinctio.
-                                                Sapiente optio, et, iste consequatur
-                                                dolores necessitatibus aperiam facilis,
-                                                veritatis minima deleniti sunt beatae
-                                                tempore libero magni distinctio. Itaque
-                                                error molestiae natus minus eum
-                                                explicabo doloribus dicta quam magnam
-                                                quaerat, maxime ipsa dignissimos rem
-                                                odio, tempora eaque assumenda nihil?
-                                                <br>
-                                            </p>
-                                        </div>
-
-                                        <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
-                                            <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-100px">DOCS CHECK</div>
-                                            <p class="text-wrap fs-7"> Id magnam, quia
-                                                doloribus in, deserunt dolor dolore
-                                                omnis cumque porro corporis optio,
-                                                quisquam perferendis. Quidem nobis
-                                                voluptates reprehenderit! Iusto vero
-                                                quibusdam natus! Dolorem voluptatibus,
-                                                optio voluptate maiores mollitia id non
-                                                impedit placeat velit quisquam
-                                                repellendus, rerum assumenda
-                                                perspiciatis. Minus tempora, in
-                                                reiciendis asperiores quasi consectetur
-                                                debitis assumenda at a provident
-                                                necessitatibus consequatur, nesciunt
-                                                accusamus. Natus voluptates nisi
-                                                deserunt architecto veniam enim
-                                                perferendis quae reiciendis doloremque
-                                                laborum, aut tempore aliquid rem autem
-                                                culpa maxime expedita cum aperiam ut
-                                                quam voluptatibus quidem. Fuga deserunt
-                                                iure eveniet, ipsam sit aut vitae
-                                                pariatur ducimus sint optio autem, omnis
-                                                corrupti ab! Dignissimos accusamus
-                                                animi, sit minus cumque iusto placeat
-                                                voluptatem, qui quidem optio excepturi
-                                                commodi ipsum at eum numquam suscipit
-                                                temporibus earum maxime libero, ex
-                                                architecto cum pariatur! Ratione nam
-                                                officia temporibus dolor, dicta
-                                                laboriosam. Reiciendis aliquid ipsum
-                                                aut, vitae quas voluptas similique
-                                                consequuntur incidunt beatae quae,
-                                                perspiciatis sequi porro, perferendis
-                                                eaque. In, exercitationem perferendis
-                                                dolor praesentium itaque asperiores
-                                                dicta illum libero sit, aperiam fugiat
-                                                officiis nostrum. Totam inventore omnis
-                                                quae! Eligendi, cupiditate repudiandae,
-                                                ratione atque unde libero ex adipisci
-                                                doloribus tenetur voluptatum, placeat
-                                                alias at temporibus!<br></p>
-                                        </div>
-
-                                        <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
-                                            <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-125px">RAMP (SPECIAL)</div>
-                                            <p class="text-wrap fs-7"> Totam alias
-                                                accusamus voluptatibus dolore facere
-                                                odio at pariatur, porro aliquid, libero
-                                                reprehenderit debitis voluptatum sed
-                                                necessitatibus. Quod quisquam iste
-                                                provident minima, eum consequuntur est,
-                                                ipsam, ullam beatae possimus eveniet.
-                                                Delectus soluta amet dicta veniam?
-                                                Consectetur laborum officiis numquam a.
-                                                Expedita possimus alias id maiores,
-                                                ipsum iure consequuntur inventore
-                                                aperiam tempora dignissimos cupiditate
-                                                sit molestiae soluta quis ipsam veniam
-                                                cum ratione unde optio, nesciunt iusto
-                                                illo repellendus voluptates earum?
-                                                Debitis laboriosam a earum vel sint aut
-                                                perspiciatis vitae. Veniam dolor
-                                                laudantium dolore placeat, nobis
-                                                repellendus sequi quo et nam esse cumque
-                                                totam ex sapiente ducimus ipsum qui
-                                                natus ullam minima deserunt vero?
-                                                Veritatis, delectus! Aut consectetur<br>
-                                            </p>
-                                        </div>
-
-                                        <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
-                                            <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-70px">OTHERS</div>
-                                            <p class="text-wrap fs-7"> voluptatem qui
-                                                ab quae iure rem consequatur saepe
-                                                doloremque expedita harum quasi, a
-                                                tempore culpa ut sed, esse vitae soluta.
-                                                Veritatis aliquam suscipit earum
-                                                sapiente obcaecati quibusdam voluptatem
-                                                voluptatibus atque, officiis doloremque
-                                                fuga corrupti ratione eius facilis
-                                                assumenda labore doloribus sequi rerum?
-                                                Delectus natus vel provident non libero
-                                                quibusdam exercitationem corporis iste
-                                                optio soluta odio distinctio illum porro
-                                                fugiat ea commodi laborum sapiente
-                                                asperiores, alias cum nesciunt nihil.
-                                                Eius pariatur, sequi excepturi molestiae
-                                                consequatur nulla sunt, explicabo soluta
-                                                repellendus maiores expedita odio
-                                                asperiores, blanditiis natus? Veritatis,
-                                                non at! Quidem corporis perspiciatis
-                                                fuga omnis dicta exercitationem nostrum,
-                                                culpa molestias provident, reprehenderit
-                                                perferendis, ut suscipit sed nobis
-                                                impedit. Consectetur assumenda id soluta
-                                                vitae dolores aliquam, velit corrupti
-                                                dolorum doloribus omnis delectus quaerat
-                                                consequatur cumque nulla numquam magni
-                                                esse aperiam dolor nisi ullam repellat
-                                                nobis.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </td>
-                </tr>
-                </tbody>
-                </table>
-            </div>
-        </div>
-        <div class="col-lg-4 col-sm-6 pe-0 ps-0 mt-3">
-            <div class=" tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
-                <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-115px">
-                    TOTAL ONBOARD
-                </div>
-                <table class="w-100 border-0">
-                    <tbody>
-                        <tr>
-                            <td class="text-danger ps-5 fw-bold py-19 fs-2 border-0 w-100">
-                                123+4 INF + 1 J/S</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
-</div>
-
-<div class="upperLdm tab-pane p-2" id="kt_tab_pane_3">
-    <div class="container tabLowerTrc1 px-2 rounded py-2 mt-5">
-        <div class="row">
-            <div class="col-6">
-                <div class="form-group mb-5 d-flex">
-                    <label class=" h-20px text-start ps-2 w-100px">LOFO
-                        STAFF</label>
-                    <div class="greysmallFeild  w-275px border-0 ps-2">
-                        {{ isset($lastArr->lofo) ? $lastArr->lofo : '' }}</div>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col">
-                <div class="form-group mb-5 d-flex">
-                    <label class=" h-20px text-start ps-2 w-100px">LOFO
-                        RMKS</label>
-                    <div class="greysmallFeild  w-100 border-0 ps-2 ms-3">
-                        {{ isset($lastArr->lofo_remarks) ? $lastArr->lofo_remarks : '' }}
                     </div>
                 </div>
             </div>
         </div>
-        <div class="row">
-            <div class="col d-flex">
-                <div class="form-group mb-2 d-flex">
-                    <label class=" h-20px text-start ps-2 w-100px">START
-                        TIME</label>
-                    <div class="greysmallFeild  w-90px border-0 ps-2">
-                        {{ isset($lastArr->start_time) ? $lastArr->start_time : '' }}</div>
-                </div>
-                <div class="form-group mb-2 d-flex ms-2">
-                    <label class=" h-20px text-start ps-2 w-80px">END
-                        TIME</label>
-                    <div class="greysmallFeild  w-90px border-0 ps-2">
-                        {{ isset($lastArr->end_time) ? $lastArr->end_time : '' }}</div>
-                </div>
-            </div>
-            <div class="col d-flex pe-1">
-                <div class="form-group mb-2 d-flex">
-                    <label class=" h-20px text-start ps-2 w-75px ">MHB
-                        AHL </label>
-                    <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
-                        {{ isset($lastArr->mhb_ahl) ? $lastArr->mhb_ahl : '' }}</div>
-                </div>
-                <div class="form-group mb-2 d-flex">
-                    <label class=" h-20px text-start ps-2 w-75px">OHD</label>
-                    <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
-                        {{ isset($lastArr->ohd) ? $lastArr->ohd : '' }}</div>
-                </div>
-                <div class="form-group mb-2 d-flex">
-                    <label class=" h-20px text-start ps-2 w-75px">DPR</label>
-                    <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
-                        {{ isset($lastArr->dpr) ? $lastArr->dpr : '' }}</div>
+
+        <div class="upperLdm tab-pane" id="kt_tab_pane_4">
+            <div class="container">
+                <div class="row" id="append_here_attach">
                 </div>
             </div>
         </div>
-    </div>
-</div>
 
-<div class="upperLdm tab-pane" id="kt_tab_pane_4">
-    <div class="container">
-        <div class="row" id="append_here_attach">
-        </div>
-    </div>
-</div>
-
-<div class="upperMvt tab-pane m-3 scroller" id="kt_tab_pane_5">
-    <div class="row w-100 mt-3">
-        <div class="col ">
-            <div class="upperHead d-flex">
-                <div class="square1 mt-1 h-10px w-10px"></div> &nbsp;- Departure
-            </div>
-            <div id="departure-msg">
-                <div class="departureBody p-3 mb-2 fs-8 text-dark min-h-100px">
-                    @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',0) as $mvt_message)
-                        <div class="departureBody p-3 mb-2">
-                            {!! nl2br($mvt_message['message']) !!}
-                            <hr>
-                            Source: {{ $mvt_message['source'] }}<br>
-                            Received: {{ $mvt_message['received_datetime'] }}<br>
-                            Updated: {{ $mvt_message['received_datetime'] }}
-                        </div>
-                    @empty
-                    @endforelse
-                    {{-- MVT<br>
+        <div class="upperMvt tab-pane m-3 scroller" id="kt_tab_pane_5">
+            <div class="row w-100 mt-3">
+                <div class="col ">
+                    <div class="upperHead d-flex">
+                        <div class="square1 mt-1 h-10px w-10px"></div> &nbsp;- Departure
+                    </div>
+                    <div id="departure-msg">
+                        <div class="departureBody p-3 mb-2 fs-8 text-dark min-h-100px">
+                            @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',0) as $mvt_message)
+                                <div class="departureBody p-3 mb-2">
+                                    {!! nl2br($mvt_message['message']) !!}
+                                    <hr>
+                                    Source: {{ $mvt_message['source'] }}<br>
+                                    Received: {{ $mvt_message['received_datetime'] }}<br>
+                                    Updated: {{ $mvt_message['received_datetime'] }}
+                                </div>
+                            @empty
+                            @endforelse
+                            {{-- MVT<br>
                             AY1482/09.OHLZL.MUC<br>
                             AD8932/8945 EA1151 HEL<br>
                             DL81/8882<br>
@@ -1657,565 +612,284 @@
                             --b1_a61d13d5c12304c1488982eeebdcc3d7--<br>
                             Source: MUC Operations /MUC.Operations@swissportlosch.com/<br>
                             Received: 09-Nov-23 10:21:04 --}}
-                </div>
-            </div>
-        </div>
-        <div class="col ">
-            <div class="upperHead d-flex">
-                <div class="square2 mt-1 h-10px w-10px"></div>&nbsp; - Arrival
-            </div>
-            <div id="arrival-msg">
-                <div class="arrivalBody p-3 mb-2 fs-8 text-dark min-h-100px">
-                    @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',1) as $mvt_message)
-                        <div class="arrivalBody p-3 mb-2">
-                            {!! nl2br($mvt_message['message']) !!}
-                            <hr>
-                            Source: {{ $mvt_message['source'] }}<br>
-                            Received: {{ $mvt_message['received_datetime'] }}<br>
-                            Updated: {{ $mvt_message['received_datetime'] }}
                         </div>
-                    @empty
-                    @endforelse
+                    </div>
+                </div>
+                <div class="col ">
+                    <div class="upperHead d-flex">
+                        <div class="square2 mt-1 h-10px w-10px"></div>&nbsp; - Arrival
+                    </div>
+                    <div id="arrival-msg">
+                        <div class="arrivalBody p-3 mb-2 fs-8 text-dark min-h-100px">
+                            @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',1) as $mvt_message)
+                                <div class="arrivalBody p-3 mb-2">
+                                    {!! nl2br($mvt_message['message']) !!}
+                                    <hr>
+                                    Source: {{ $mvt_message['source'] }}<br>
+                                    Received: {{ $mvt_message['received_datetime'] }}<br>
+                                    Updated: {{ $mvt_message['received_datetime'] }}
+                                </div>
+                            @empty
+                            @endforelse
 
-                    {{-- MVT<br>
+                            {{-- MVT<br>
                             AY1482/09.OHLZL.MUC<br>
                             AD8932/8945 EA1151 HEL<br>
                             <br>
                             Source: MUC Operations /MUC.Operations@swissportlosch.com/<br>
                             Received: 09-Nov-23 10:21:04 --}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_6">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+
+                {{-- LDM --}}
+                @forelse($flight_messages->where('message_type','LDM') as $message)
+                    <div class="popupYellowBody ldm-body p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ $message['received_datetime'] }}
+                    </div>
+                @empty
+                    <div class="popupYellowBody ldm-body p-3 mb-2">No LDM data available</div>
+                @endforelse
+                {{-- [message_type] => MVT<br>
+                [flight_info] => PC993/08<br>
+                [aircraft_registration] => TCCPE [destination] => SAW<br>
+                [actual_departure] => e8e6<br>
+                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
+                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
+                [estimated_arrival_seconds] => 56<br>
+                [final_destination] => FRA<br>
+                [delay_code] => 87<br>
+                [delay_cause_code] => 89<br>
+                [delay_duration] => 8014<br>
+                [delay_effect] => 8027<br>
+                [number_of_passengers] => 171 --}}
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_7">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+                [message_type] => MVT<br>
+                [flight_info] => PC993/08<br>
+                [aircraft_registration] => TCCPE [destination] => SAW<br>
+                [actual_departure] => e8e6<br>
+                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
+                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
+                [estimated_arrival_seconds] => 56<br>
+                [final_destination] => FRA<br>
+                [delay_code] => 87<br>
+                [delay_cause_code] => 89<br>
+                [delay_duration] => 8014<br>
+                [delay_effect] => 8027<br>
+                [number_of_passengers] => 171
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_8">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+                [message_type] => MVT<br>
+                [flight_info] => PC993/08<br>
+                [aircraft_registration] => TCCPE [destination] => SAW<br>
+                [actual_departure] => e8e6<br>
+                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
+                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
+                [estimated_arrival_seconds] => 56<br>
+                [final_destination] => FRA<br>
+                [delay_code] => 87<br>
+                [delay_cause_code] => 89<br>
+                [delay_duration] => 8014<br>
+                [delay_effect] => 8027<br>
+                [number_of_passengers] => 171
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_9">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+                [message_type] => MVT<br>
+                [flight_info] => PC993/08<br>
+                [aircraft_registration] => TCCPE [destination] => SAW<br>
+                [actual_departure] => e8e6<br>
+                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
+                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
+                [estimated_arrival_seconds] => 56<br>
+                [final_destination] => FRA<br>
+                [delay_code] => 87<br>
+                [delay_cause_code] => 89<br>
+                [delay_duration] => 8014<br>
+                [delay_effect] => 8027<br>
+                [number_of_passengers] => 171
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_10">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+                [message_type] => MVT<br>
+                [flight_info] => PC993/08<br>
+                [aircraft_registration] => TCCPE [destination] => SAW<br>
+                [actual_departure] => e8e6<br>
+                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
+                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
+                [estimated_arrival_seconds] => 56<br>
+                [final_destination] => FRA<br>
+                [delay_code] => 87<br>
+                [delay_cause_code] => 89<br>
+                [delay_duration] => 8014<br>
+                [delay_effect] => 8027<br>
+                [number_of_passengers] => 171
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_11">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+                [message_type] => MVT<br>
+                [flight_info] => PC993/08<br>
+                [aircraft_registration] => TCCPE [destination] => SAW<br>
+                [actual_departure] => e8e6<br>
+                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
+                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
+                [estimated_arrival_seconds] => 56<br>
+                [final_destination] => FRA<br>
+                [delay_code] => 87<br>
+                [delay_cause_code] => 89<br>
+                [delay_duration] => 8014<br>
+                [delay_effect] => 8027<br>
+                [number_of_passengers] => 171
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_12">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+                {{-- PSM --}}
+                @forelse($flight_messages->where('message_type','PSM') as $message)
+                    <div class=" p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ $message['received_datetime'] }}
+                    </div>
+                @empty
+                    <div class="popupYellowBody psm-body p-3 mb-2">No PSM data available</div>
+                @endforelse
+                {{-- [message_type] => MVT<br>
+                [flight_info] => PC993/08<br>
+                [aircraft_registration] => TCCPE [destination] => SAW<br>
+                [actual_departure] => e8e6<br>
+                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
+                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
+                [estimated_arrival_seconds] => 56<br>
+                [final_destination] => FRA<br>
+                [delay_code] => 87<br>
+                [delay_cause_code] => 89<br>
+                [delay_duration] => 8014<br>
+                [delay_effect] => 8027<br>
+                [number_of_passengers] => 171 --}}
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_13">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+                {{-- PTM --}}
+                @forelse($flight_messages->where('message_type','PTM') as $message)
+                    <div class=" p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ $message['received_datetime'] }}
+                    </div>
+                @empty
+                    <div class="popupYellowBody ptm-body p-3 mb-2">No PTM data available</div>
+                @endforelse
+                {{-- [message_type] => MVT<br>
+                [flight_info] => PC993/08<br>
+                [aircraft_registration] => TCCPE [destination] => SAW<br>
+                [actual_departure] => e8e6<br>
+                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
+                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
+                [estimated_arrival_seconds] => 56<br>
+                [final_destination] => FRA<br>
+                [delay_code] => 87<br>
+                [delay_cause_code] => 89<br>
+                [delay_duration] => 8014<br>
+                [delay_effect] => 8027<br>
+                [number_of_passengers] => 171 --}}
+            </div>
+        </div>
+
+
+        <div class="upperLdm tab-pane" id="kt_tab_pane_14">
+            <div id="sodForm"></div>
+        </div>
+
+
+    </div>
+
+    <div class="modal fade" id="attchmentModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered d-flex justify-content-center" role="document">
+            <div class="modal-content bg-light w-75">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Add Attachment
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <input type="hidden" id="attach_flight_id" value="{{ $flight_details['flight']['id'] }}">
+
+                    <select id="type" name="type" class="input rounded py-2">
+                        <option selected disabled>select type</option>
+                        <option value="Cargo">Cargo</option>
+                        <option value="Ckin">CKIN</option>
+                        <option value="Docs">DOCS</option>
+                        <option value="Fpln">FPLN</option>
+                        <option value="Fuel">FUEL</option>
+                        <option value="Gate">GATE</option>
+                        <option value="Lds">LDS</option>
+                        <option value="Lir">LIR</option>
+                        <option value="Mics">MICS</option>
+                        <option value="Ramp">RAMP</option>
+                    </select>
+                    <input id="file" name="file" type="file" class="input rounded mt-4" />
+                    <div class="input-group mt-4">
+                        <textarea class="input rounded " id="message_attach"> </textarea>
+                        <label class="user-label">Message</label>
+                    </div>
+                </div>
+                <div class="modal-footer pt-0">
+                    <button class="submitButton  w-80px submitButton-green attachSendBtn"
+                            onclick="attach_send()">Attach</button>
                 </div>
             </div>
         </div>
     </div>
-</div>
-<div class="upperLdm tab-pane scroller" id="kt_tab_pane_6">
-    <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
 
-        {{-- LDM --}}
-        @forelse($flight_messages->where('message_type','LDM') as $message)
-            <div class="popupYellowBody ldm-body p-3 mb-2">
-                {!! nl2br($message['message']) !!}
-                <hr>
-                Source: {{ $message['source'] }}<br>
-                Received: {{ $message['received_datetime'] }}<br>
-                Updated: {{ $message['received_datetime'] }}
-            </div>
-        @empty
-            <div class="popupYellowBody ldm-body p-3 mb-2">No LDM data available</div>
-        @endforelse
-        {{-- [message_type] => MVT<br>
-                [flight_info] => PC993/08<br>
-                [aircraft_registration] => TCCPE [destination] => SAW<br>
-                [actual_departure] => e8e6<br>
-                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-                [estimated_arrival_seconds] => 56<br>
-                [final_destination] => FRA<br>
-                [delay_code] => 87<br>
-                [delay_cause_code] => 89<br>
-                [delay_duration] => 8014<br>
-                [delay_effect] => 8027<br>
-                [number_of_passengers] => 171 --}}
-    </div>
-</div>
-<div class="upperLdm tab-pane scroller" id="kt_tab_pane_7">
-    <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
-        [message_type] => MVT<br>
-        [flight_info] => PC993/08<br>
-        [aircraft_registration] => TCCPE [destination] => SAW<br>
-        [actual_departure] => e8e6<br>
-        [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-        [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-        [estimated_arrival_seconds] => 56<br>
-        [final_destination] => FRA<br>
-        [delay_code] => 87<br>
-        [delay_cause_code] => 89<br>
-        [delay_duration] => 8014<br>
-        [delay_effect] => 8027<br>
-        [number_of_passengers] => 171
-    </div>
-</div>
-<div class="upperLdm tab-pane scroller" id="kt_tab_pane_8">
-    <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
-        [message_type] => MVT<br>
-        [flight_info] => PC993/08<br>
-        [aircraft_registration] => TCCPE [destination] => SAW<br>
-        [actual_departure] => e8e6<br>
-        [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-        [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-        [estimated_arrival_seconds] => 56<br>
-        [final_destination] => FRA<br>
-        [delay_code] => 87<br>
-        [delay_cause_code] => 89<br>
-        [delay_duration] => 8014<br>
-        [delay_effect] => 8027<br>
-        [number_of_passengers] => 171
-    </div>
-</div>
-<div class="upperLdm tab-pane scroller" id="kt_tab_pane_9">
-    <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
-        [message_type] => MVT<br>
-        [flight_info] => PC993/08<br>
-        [aircraft_registration] => TCCPE [destination] => SAW<br>
-        [actual_departure] => e8e6<br>
-        [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-        [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-        [estimated_arrival_seconds] => 56<br>
-        [final_destination] => FRA<br>
-        [delay_code] => 87<br>
-        [delay_cause_code] => 89<br>
-        [delay_duration] => 8014<br>
-        [delay_effect] => 8027<br>
-        [number_of_passengers] => 171
-    </div>
-</div>
-<div class="upperLdm tab-pane scroller" id="kt_tab_pane_10">
-    <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
-        [message_type] => MVT<br>
-        [flight_info] => PC993/08<br>
-        [aircraft_registration] => TCCPE [destination] => SAW<br>
-        [actual_departure] => e8e6<br>
-        [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-        [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-        [estimated_arrival_seconds] => 56<br>
-        [final_destination] => FRA<br>
-        [delay_code] => 87<br>
-        [delay_cause_code] => 89<br>
-        [delay_duration] => 8014<br>
-        [delay_effect] => 8027<br>
-        [number_of_passengers] => 171
-    </div>
-</div>
-<div class="upperLdm tab-pane scroller" id="kt_tab_pane_11">
-    <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
-        [message_type] => MVT<br>
-        [flight_info] => PC993/08<br>
-        [aircraft_registration] => TCCPE [destination] => SAW<br>
-        [actual_departure] => e8e6<br>
-        [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-        [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-        [estimated_arrival_seconds] => 56<br>
-        [final_destination] => FRA<br>
-        [delay_code] => 87<br>
-        [delay_cause_code] => 89<br>
-        [delay_duration] => 8014<br>
-        [delay_effect] => 8027<br>
-        [number_of_passengers] => 171
-    </div>
-</div>
-<div class="upperLdm tab-pane scroller" id="kt_tab_pane_12">
-    <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
-        {{-- PSM --}}
-        @forelse($flight_messages->where('message_type','PSM') as $message)
-            <div class=" p-3 mb-2">
-                {!! nl2br($message['message']) !!}
-                <hr>
-                Source: {{ $message['source'] }}<br>
-                Received: {{ $message['received_datetime'] }}<br>
-                Updated: {{ $message['received_datetime'] }}
-            </div>
-        @empty
-            <div class="popupYellowBody psm-body p-3 mb-2">No PSM data available</div>
-        @endforelse
-        {{-- [message_type] => MVT<br>
-                [flight_info] => PC993/08<br>
-                [aircraft_registration] => TCCPE [destination] => SAW<br>
-                [actual_departure] => e8e6<br>
-                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-                [estimated_arrival_seconds] => 56<br>
-                [final_destination] => FRA<br>
-                [delay_code] => 87<br>
-                [delay_cause_code] => 89<br>
-                [delay_duration] => 8014<br>
-                [delay_effect] => 8027<br>
-                [number_of_passengers] => 171 --}}
-    </div>
-</div>
-<div class="upperLdm tab-pane scroller" id="kt_tab_pane_13">
-    <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
-        {{-- PTM --}}
-        @forelse($flight_messages->where('message_type','PTM') as $message)
-            <div class=" p-3 mb-2">
-                {!! nl2br($message['message']) !!}
-                <hr>
-                Source: {{ $message['source'] }}<br>
-                Received: {{ $message['received_datetime'] }}<br>
-                Updated: {{ $message['received_datetime'] }}
-            </div>
-        @empty
-            <div class="popupYellowBody ptm-body p-3 mb-2">No PTM data available</div>
-        @endforelse
-        {{-- [message_type] => MVT<br>
-                [flight_info] => PC993/08<br>
-                [aircraft_registration] => TCCPE [destination] => SAW<br>
-                [actual_departure] => e8e6<br>
-                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-                [estimated_arrival_seconds] => 56<br>
-                [final_destination] => FRA<br>
-                [delay_code] => 87<br>
-                [delay_cause_code] => 89<br>
-                [delay_duration] => 8014<br>
-                [delay_effect] => 8027<br>
-                [number_of_passengers] => 171 --}}
-    </div>
-</div>
-<div class="upperLdm tab-pane" id="kt_tab_pane_14">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12 staff-container p-0 mh-500px min-h-175px" data-type="">
-                <table class="table-responsive border-bottom" style="width: 10%;">
-                    <tbody>
-                        <tr>
-                            <th class="fw-bold text-center fs-6 text-dark p-2 bg-gray-200">SLA
-                            </th>
+    <div class="modal fade" id="cateringModal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Catering
+                    </h5>
 
-                        </tr>
-                        <tr>
-                            <td class=" border-bottom even-row"><span
-                                    class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">B-COOR</span>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class=" border-bottom even-row"><span
-                                    class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">C-COOR</span>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class=" border-bottom odd-row">1</td>
-                        </tr>
-                        <tr>
-                            <td class=" border-bottom odd-row">2</td>
-                        </tr>
-                        <tr>
-                            <td class=" border-bottom even-row"><span
-                                    class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">GATE</span>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class=" border-bottom odd-row">1</td>
-                        </tr>
-                        <tr>
-                            <td class=" border-bottom even-row"><span
-                                    class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">TRC</span>
-                            </td>
-                        </tr>
-
-                    </tbody>
-                </table>
-                <table class="table-responsive border-bottom" style="width: 29%;margin-left: -5px">
-                    <tbody>
-                        <tr>
-                            <th class="fw-bold text-center fs-6 text-dark p-2 bg-gray-200">
-                                Staff</th>
-
-                        </tr>
-                        <tr>
-                            <td class=" border-bottom even-row">
-                                <span
-                                    class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                <span class="label fw-bold fs-9 text-dark ps-10">Required :
-                                    1</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom even-row">
-                                <span
-                                    class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                <span class="label fw-bold fs-9 text-dark ps-10">Required :
-                                    1</span>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class=" border-bottom odd-row">FRA - Jasmina Nikoloska</td>
-                        </tr>
-                        <tr>
-                            <td class=" border-bottom odd-row">FRA - Jasmina Nikoloska</td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom even-row">
-                                <span
-                                    class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                <span class="label fw-bold fs-9 text-dark ps-10">Required :
-                                    1</span>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class=" border-bottom odd-row">FRA - Jasmina Nikoloska</td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom even-row">
-                                <span
-                                    class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                <span class="label fw-bold fs-9 text-dark ps-10">Required :
-                                    1</span>
-                            </td>
-                        </tr>
-
-                    </tbody>
-                </table>
-                <table class="table-responsive border-bottom" style="width: 22%;margin-left: -5px">
-                    <tbody>
-                        <tr>
-                            <th class="fw-bold text-center fs-6 text-dark p-2 bg-gray-200">
-                                Start Time</th>
-
-                        </tr>
-                        <tr>
-                            <td class=" border-bottom even-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                    06:30</span><span
-                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom even-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                    06:30</span><span
-                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom odd-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                    06:30</span><span
-                                    class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10 ">PLN</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom odd-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                    06:30</span><span
-                                    class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom even-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                    06:30</span><span
-                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom odd-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                    06:30</span><span
-                                    class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom even-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                    06:30</span><span
-                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <table class="table-responsive border-bottom" style="width: 22%;margin-left: -5px">
-                    <tbody>
-                        <tr>
-                            <th class="fw-bold text-center fs-6 text-dark p-2 bg-gray-200 ">
-                                Release Time</th>
-
-                        </tr>
-                        <tr>
-                            <td class=" border-bottom even-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                    06:30</span><span
-                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom even-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                    06:30</span><span
-                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom odd-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                    06:30</span><span
-                                    class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom odd-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                    06:30</span><span
-                                    class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom even-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                    06:30</span><span
-                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom odd-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                    06:30</span><span
-                                    class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom even-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
-                                    06:30</span><span
-                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <table class="table-responsive border-bottom" style="width: 15.9%;margin-left: -5px">
-                    <tbody>
-                        <tr>
-                            <th class="fw-bold text-center fs-6 text-dark p-2 bg-gray-200">
-                                Duration</th>
-
-                        </tr>
-                        <tr>
-                            <td class=" border-bottom even-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
-                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom even-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
-                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom odd-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
-                                    class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                            </td>
-                        </tr>
-
-                        <tr>
-
-                            <td class=" border-bottom odd-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
-                                    class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom even-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
-                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom odd-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
-                                    class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td class=" border-bottom even-row">
-                                <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
-                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
-
-</div>
-
-<div class="modal fade" id="attchmentModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered d-flex justify-content-center" role="document">
-        <div class="modal-content bg-light w-75">
-            <div class="modal-header darkbluebg text-white py-0 px-2">
-                <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
-                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Add Attachment
-                </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close">
-                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                </button>
-            </div>
-            <div class="modal-body">
-
-                <input type="hidden" id="attach_flight_id" value="{{ $flight_details['flight']['id'] }}">
-
-                <select id="type" name="type" class="input rounded py-2">
-                    <option selected disabled>select type</option>
-                    <option value="Cargo">Cargo</option>
-                    <option value="Ckin">CKIN</option>
-                    <option value="Docs">DOCS</option>
-                    <option value="Fpln">FPLN</option>
-                    <option value="Fuel">FUEL</option>
-                    <option value="Gate">GATE</option>
-                    <option value="Lds">LDS</option>
-                    <option value="Lir">LIR</option>
-                    <option value="Mics">MICS</option>
-                    <option value="Ramp">RAMP</option>
-                </select>
-                <input id="file" name="file" type="file" class="input rounded mt-4" />
-                <div class="input-group mt-4">
-                    <textarea class="input rounded " id="message_attach"> </textarea>
-                    <label class="user-label">Message</label>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
-            </div>
-            <div class="modal-footer pt-0">
-                <button class="submitButton  w-80px submitButton-green attachSendBtn"
-                    onclick="attach_send()">Attach</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal fade" id="cateringModal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content bg-light">
-            <div class="modal-header darkbluebg text-white py-0 px-2">
-                <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
-                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Catering
-                </h5>
-
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close">
-                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                </button>
-            </div>
-            <div class="modal-body py-4">
-                <div class="row">
-                    <div class="col">
-                        <div class="table-responsive payloadTableMain">
-                            <table class=" inline-table mt-4 w-100 border-0">
-                                <thead>
+                <div class="modal-body py-4">
+                    <div class="row">
+                        <div class="col">
+                            <div class="table-responsive payloadTableMain">
+                                <table class=" inline-table mt-4 w-100 border-0">
+                                    <thead>
                                     <tr>
                                         <th colspan="7"
                                             class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
@@ -2261,8 +935,8 @@
                                         <td class="border-0 fw-bold">Total</td>
                                         <td class="border-0">INF</td>
                                     </tr>
-                                </thead>
-                                <tbody>
+                                    </thead>
+                                    <tbody>
                                     <tr class="h-30px">
                                         <td class="fs-9 text-dark text-nowrap border-0">
                                             STD MEAL
@@ -2270,48 +944,48 @@
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                value="{{ $flight_details['flight']['catering']['std_meal_f'] }}"
-                                                id="std_meal_f">
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['std_meal_f'] }}"
+                                                   id="std_meal_f">
 
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                value="{{ $flight_details['flight']['catering']['std_meal_c'] }}"
-                                                id="std_meal_c">
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['std_meal_c'] }}"
+                                                   id="std_meal_c">
 
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                value="{{ $flight_details['flight']['catering']['std_meal_w'] }}"
-                                                id="std_meal_w">
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['std_meal_w'] }}"
+                                                   id="std_meal_w">
 
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                value="{{ $flight_details['flight']['catering']['std_meal_y'] }}"
-                                                id="std_meal_y">
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['std_meal_y'] }}"
+                                                   id="std_meal_y">
 
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                value=" " id=" ">
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value=" " id=" ">
 
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                value="{{ $flight_details['flight']['catering']['std_meal_inf'] }}"
-                                                id="std_meal_inf">
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['std_meal_inf'] }}"
+                                                   id="std_meal_inf">
 
                                         </td>
                                     </tr>
@@ -2323,48 +997,48 @@
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                value="{{ $flight_details['flight']['catering']['spcl_meal_f'] }}"
-                                                id="spcl_meal_f">
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['spcl_meal_f'] }}"
+                                                   id="spcl_meal_f">
 
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                value="{{ $flight_details['flight']['catering']['spcl_meal_c'] }}"
-                                                id="spcl_meal_c">
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['spcl_meal_c'] }}"
+                                                   id="spcl_meal_c">
 
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                value="{{ $flight_details['flight']['catering']['spcl_meal_w'] }}"
-                                                id="spcl_meal_w">
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['spcl_meal_w'] }}"
+                                                   id="spcl_meal_w">
 
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                value="{{ $flight_details['flight']['catering']['spcl_meal_y'] }}"
-                                                id="spcl_meal_y">
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['spcl_meal_y'] }}"
+                                                   id="spcl_meal_y">
 
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                value="{{ $flight_details['flight']['catering']['spcl_meal_inf'] }}"
-                                                id="spcl_meal_inf">
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['spcl_meal_inf'] }}"
+                                                   id="spcl_meal_inf">
 
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                value=" " id=" ">
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value=" " id=" ">
 
                                         </td>
                                     </tr>
@@ -2383,8 +1057,8 @@
                                                 $total_value = $std_meal_f + $spcl_meal_f;
                                             @endphp
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
                                         </td>
                                         <td class="border-0 text-center">
                                             @php
@@ -2398,8 +1072,8 @@
                                                 $total_value = $std_meal_f + $spcl_meal_f;
                                             @endphp
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
                                         </td>
                                         <td class="border-0 text-center">
                                             @php
@@ -2413,8 +1087,8 @@
                                                 $total_value = $std_meal_f + $spcl_meal_f;
                                             @endphp
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
                                         </td>
                                         <td class="border-0 text-center">
                                             @php
@@ -2428,19 +1102,19 @@
                                                 $total_value = $std_meal_f + $spcl_meal_f;
                                             @endphp
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
                                         </td>
                                         <td class="border-0 text-center">
                                             {{-- @php
-                                            $total_value = 0;
-                                            $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
-                                            $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
-                                            $total_value = $std_meal_f + $spcl_meal_f;
-                                        @endphp --}}
+                                        $total_value = 0;
+                                        $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
+                                        $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
+                                        $total_value = $std_meal_f + $spcl_meal_f;
+                                    @endphp --}}
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
                                         </td>
                                         <td class="border-0 text-center">
                                             @php
@@ -2454,104 +1128,104 @@
                                                 $total_value = $std_meal_f + $spcl_meal_f;
                                             @endphp
                                             <input type="text" name="text" autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
                                         </td>
                                     </tr>
-                                </tbody>
-                            </table>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer py-1">
-                <div class=" d-flex mt-4">
-                    <button class="submitButton">Update</button>
-                    <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                        data-bs-dismiss="modal" aria-label="Close">Back</button>
+                <div class="modal-footer py-1">
+                    <div class=" d-flex mt-4">
+                        <button class="submitButton">Update</button>
+                        <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                                data-bs-dismiss="modal" aria-label="Close">Back</button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<div class="modal fade" id="viewAttachmentModal">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content bg-light">
-            <div class="modal-header darkbluebg text-white py-0 px-2">
-                <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
-                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Attachment
-                </h5>
+    <div class="modal fade" id="viewAttachmentModal">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Attachment
+                    </h5>
 
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close">
-                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                </button>
-            </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
 
-            <div class="modal-body py-4 viewAttachmentBody">
-                {{-- <object class="attachmentObject" data="" type="application/pdf" style="width: 100%; height: 550px;"></object> --}}
-            </div>
-        </div>
-    </div>
-</div>
-
-{{-- Show image pop up     --}}
-<div class="modal fade" id="viewImageModal">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content bg-light">
-            <div class="modal-header darkbluebg text-white py-0 px-2">
-                <h5 class="modal-title fs-6 text-white fw-light">
-                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Attachment
-                </h5>
-
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close">
-                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                </button>
-            </div>
-
-            <div class="modal-body py-4">
-                <div class="popup-img-container">
-                    <button id="prevImage" class="nav-btn">&#10094;</button>
-
-                    <img id="popupImage" src="" alt="Popup Image" class="img-fluid">
-
-                    <button id="nextImage" class="nav-btn">&#10095;</button>
+                <div class="modal-body py-4 viewAttachmentBody">
+                    {{-- <object class="attachmentObject" data="" type="application/pdf" style="width: 100%; height: 550px;"></object> --}}
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-{{-- Show Staff Pop up model --}}
+    {{-- Show image pop up     --}}
+    <div class="modal fade" id="viewImageModal">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Attachment
+                    </h5>
 
-<div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog"
-    aria-labelledby="toddlersLabel" aria-modal="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content bg-light modal-dialog-centered">
-            <div class="modal-header w-100 darkbluebg text-white py-0 px-2">
-                <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
-                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    <span id="heading">Assign/edit Staff</span>
-                </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
 
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close">
-                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                </button>
+                <div class="modal-body py-4">
+                    <div class="popup-img-container">
+                        <button id="prevImage" class="nav-btn">&#10094;</button>
+
+                        <img id="popupImage" src="" alt="Popup Image" class="img-fluid">
+
+                        <button id="nextImage" class="nav-btn">&#10095;</button>
+                    </div>
+                </div>
             </div>
-
-            <div class="modal-body py-4 addNewStaffFormBody" id="addNewStaffFormBody" style="width: 100%">
-
-            </div>
-
-
         </div>
     </div>
-</div>
+
+    {{-- Show Staff Pop up model --}}
+
+    <div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog"
+         aria-labelledby="toddlersLabel" aria-modal="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light modal-dialog-centered">
+                <div class="modal-header w-100 darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <span id="heading">Assign/edit Staff</span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <div class="modal-body py-4 addNewStaffFormBody" id="addNewStaffFormBody" style="width: 100%">
+
+                </div>
+
+
+            </div>
+        </div>
+    </div>
 
 </div>
 <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
@@ -2598,7 +1272,9 @@
     });
 
 
-    $(document).on('click', '.viewAttachmentBtn', function() {
+
+
+    $(document).on('click','.viewAttachmentBtn',function(){
         const filePath = $(this).attr('file-path');
         const uniqueKey = new Date().getTime(); // Generate a unique timestamp
 
@@ -2637,8 +1313,8 @@
                     })
                     .then((arrayBuffer) => {
                         mammoth.convertToHtml({
-                                arrayBuffer: arrayBuffer
-                            })
+                            arrayBuffer: arrayBuffer
+                        })
                             .then((result) => {
                                 $(".viewAttachmentBody").html(
                                     `<div style="padding: 15px;">${result.value}</div>`);
@@ -3446,7 +2122,7 @@
     $(document).ready(function() {
 
         $(document).on("change",
-            "#aircraft_type_id_trc, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
+            "#aircraft_type_id_trc, #altn, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
             function() {
                 const fieldName = $(this).attr('name');
                 const fieldValue = $(this).val();
@@ -3556,7 +2232,78 @@
             get_attach(flight_id);
         });
 
-        $(document).on('click', '#fhrTab', function() {
+        //Upper TRC Tab
+        $(document).on('click', '#upperTRC', function (e) {
+            e.preventDefault();
+            var flight_id = getQueryParam('flight_id');
+            let url = 'flight-comm/get_trc_form'; // Update this to your correct route.
+            $.ajax({
+                url: url,
+                type: 'GET',
+                data: {
+                    flight_id: flight_id
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function (response) {
+                    jQuery('#trcForm').html(response);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching SOD data:', error);
+                }
+            });
+        });
+
+        //Upper CKIN Tab
+        $(document).on('click', '#upperCKIN', function (e) {
+            e.preventDefault();
+            var flight_id = getQueryParam('flight_id');
+
+            let url = 'flight-comm/get_ckin_form'; // Update this to your correct route.
+            $.ajax({
+                url: url,
+                type: 'GET',
+                data: {
+                    flight_id: flight_id
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function (response) {
+                    jQuery('#ckinForm').html(response);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching SOD data:', error);
+                }
+            });
+        })
+
+        // SOD TAB DATA
+        $(document).on('click', '#loadFlightCommsSOD', function (e) {
+            e.preventDefault();
+            var flight_id = getQueryParam('flight_id');
+
+            let url = 'flight-comm/get_sod_form'; // Update this to your correct route.
+            $.ajax({
+                url: url,
+                type: 'GET',
+                data: {
+                    flight_id: flight_id
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function (response) {
+                    jQuery('#sodForm').html(response);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching SOD data:', error);
+                }
+            });
+        });
+
+        $(document).on('click','#fhrTab',function(){
             var flight_id = getQueryParam('flight_id');
 
             $.ajax({
@@ -3645,9 +2392,6 @@
             });
 
         });
-
-        // Append Employee
-
 
 
 
