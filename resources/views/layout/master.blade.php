@@ -107,51 +107,7 @@
             });
         });
     });
-
-
-        document.addEventListener('DOMContentLoaded', function() {
-            let activityTimeout;
-            const inactivityTime = 30 * 60 * 1000; // 30 minutes in milliseconds
-            let lastActivityTime = new Date().getTime();
-
-            function resetActivityTimer() {
-                clearTimeout(activityTimeout);
-                lastActivityTime = new Date().getTime();
-                
-                activityTimeout = setTimeout(function() {
-                    const currentTime = new Date().getTime();
-                    if (currentTime - lastActivityTime >= inactivityTime) {
-                        // Only logout if actually inactive for 30 minutes
-                        fetch('/update-activity', {
-                            method: 'POST',
-                            headers: {
-                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                                'Accept': 'application/json',
-                            }
-                        }).then(response => {
-                            if (!response.ok) {
-                                window.location.href = "{{ route('logout') }}";
-                            }
-                        });
-                    }
-                }, inactivityTime);
-            }
-
-            // Reset timer on specific user activities only
-            ['click', 'keypress', 'scroll', 'touchstart'].forEach(event => {
-                document.addEventListener(event, function() {
-                    // Only reset if enough time has passed since last reset (e.g., 1 minute)
-                    if (new Date().getTime() - lastActivityTime >= 60000) {
-                        resetActivityTimer();
-                    }
-                });
-            });
-
-            // Initial setup
-            resetActivityTimer();
-        });
 </script>
-
 @livewireScripts
 </body>
 </html>

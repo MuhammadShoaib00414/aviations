@@ -364,7 +364,7 @@
                             <tbody>
                                 <tr>
                                     <td class="w-100px" style="font-size:0.6rem">
-                                        BDG STARTED
+                                        BOARDING STARTED
                                     </td>
                                     <td>
                                         <div class=" d-flex">
@@ -392,7 +392,7 @@
                             <tbody>
                                 <tr>
                                     <td class="w-125px" style="font-size:0.6rem">
-                                        BDG CMPL
+                                        BOARDING COMPLETE
                                     </td>
                                     <td>
                                         <div class=" d-flex">

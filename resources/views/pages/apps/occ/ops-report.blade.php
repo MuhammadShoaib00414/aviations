@@ -167,7 +167,7 @@
                     <div>
                         <label class="fs-7 my-0 ms-2">Month</label>
                     </div>
-                    <!-- Container for the second select -->
+                    
 
                     <div class="d-flex">
                         <div id="selectContainer3" class="input-container content"
@@ -220,6 +220,9 @@
                         <div id="selectContainer2" class="input-container content"
                             style="display: none; width: 100%">
                             <select name="year[]" id="yearSelect" class="input rounded h-25px  multiselect" multiple>
+                                {{-- @for ($year = $currentYear; $year >= 2018; $year--)
+                                <option value="{{ $year }}" {{ $year == $currentYear ? 'selected' : '' }}>{{ $year }}</option>
+                                @endfor --}}
                                 @for ($year = 2018; $year <= $currentYear; $year++)
                                     <option value="{{ $year }}">{{ $year }}</option>
                                 @endfor
@@ -360,7 +363,7 @@
         </div>
     </div>
 
-    <div class="data-table table-responsive">
+    <div class="data-table table-responsive" id="tableContainer" style="display: none" >
         <table id="OpsTable" class="table dataTable mt-4 tableStandard">
             <thead>
                 <tr>
@@ -414,8 +417,8 @@
         search: true, // Enable search
         selectAll: true // Enable "Select All" option
     });
-
-    $(document).ready(function() {
+    $(document).ready(function () {
+        let dataTable;
         let selectedDay = null; // Track selected day
         let selectedWeek = null; // Track selected week
         let selectedMonth = null; // Track selected month
@@ -651,28 +654,31 @@
                 selectedDay = null;
             }
 
-            // table.ajax.reload(); // Reload the table with the cleared filters
+           
         });
-        $('#OpsTable').DataTable({
+
+        function initializeDataTable() {
+            table = $('#OpsTable').DataTable({
+        // $('#OpsTable').DataTable({
             serverSide: false,
             ajax: {
-                url: '/OPS-report-data', // API endpoint
+                url: '/OPS-report-data', 
                 type: 'GET',
                 data: function(d) {
-                    d.airlines_ids = $('#airline_id').val(); // Ensure this is passed correctly
-                    d.airport_iata_code = $('#airport').val(); // Ensure this is passed correctly
-                    d.flight_number = $('#flightnumber').val(); // Ensure this is passed correctly
+                    d.airlines_ids = $('#airline_id').val(); 
+                    d.airport_iata_code = $('#airport').val();
+                    d.flight_number = $('#flightnumber').val(); 
                     d.type = $('#type').val();
-                    d.fromDate = $('#fromDate').val(); // Ensure this is passed correctly
-                    d.toDate = $('#toDate').val(); // Ensure this is passed correctly
-                    d.year = $('#yearSelect').val(); // Multi-select year
-                    d.month = $('#monthSelect').val(); // Multi-select month
+                    d.fromDate = $('#fromDate').val(); 
+                    d.toDate = $('#toDate').val(); 
+                    d.year = $('#yearSelect').val(); 
+                    d.month = $('#monthSelect').val(); 
                     d.itern = $('#itern').val();
-                    d.yearly = selectedYear; // Correctly assign selectedYear
+                    d.yearly = selectedYear; 
                     d.monthly = selectedMonth;
-                    d.quarterly = selectedQuarter; // Pass selected quarter
-                    d.weekly = selectedWeek; // Pass selected week
-                    d.daily = selectedDay; // Pass selected day
+                    d.quarterly = selectedQuarter; 
+                    d.weekly = selectedWeek; 
+                    d.daily = selectedDay; 
 
                     // Send the selected year
                     // d.year = selectedYear; // Send the selected year
@@ -680,7 +686,7 @@
                     console.log('Data being sent to the server:', d);
                 },
                 error: function(xhr, error, thrown) {
-                    console.log('Error:', xhr.responseText); // Log the error message for debugging
+                    console.log('Error:', xhr.responseText); 
                 }
                 // dataSrc: 'data',
             },
@@ -802,8 +808,9 @@
             ],
             order: [
                 [0, 'desc']
-            ], // Default sorting by the first column
+            ], 
         });
+    }
         var table = $('#OpsTable').DataTable();
 
         $('#search').on('keyup', function() {
@@ -811,11 +818,39 @@
         });
 
         $('#generate').on('click', function() {
+            if ($.fn.DataTable.isDataTable('#OpsTable')) {
+                table.destroy();
+        }
+
+        
+        initializeDataTable();
+
+        
+        $('#tableContainer').show();
             table.ajax.reload();
         });
 
         $('#reset').on('click', function() {
-            location.reload();
+
+            $('#airport').multiselect('reset');
+            $('#airline_id').multiselect('reset');
+            $('#includeSSR').prop('checked', false);
+            $('#type').val('departure_airport_id');
+            $('#itern').multiselect('reset');
+            $('#flightnumber').multiselect('reset');
+            $('#periodSelect').val('');
+            $('#monthSelect').multiselect('reset');
+            $('#yearSelect').multiselect('reset');
+            $('#fromDate').val('');
+            $('#toDate').val('');
+            $('#search').val('');
+
+
+            $('#tableContainer').hide(); 
+             if ($.fn.DataTable.isDataTable('#OpsTable')) {
+                table.destroy();
+            }
+            // location.reload();
         });
         // Handle month button click
         $(document).on('click', '.month-button', function() {
@@ -839,44 +874,45 @@
         });
 
         $(document).on('click', '.quarter-button', function() {
-            selectedQuarter = $(this).data('quarter'); // Update selectedQuarter
-            $('.quarter-button').removeClass('active'); // Remove active class from all buttons
-            $(this).addClass('active'); // Add active class to the clicked button
+            selectedQuarter = $(this).data('quarter'); 
+            $('.quarter-button').removeClass('active'); 
+            $(this).addClass('active'); 
 
-            console.log('Selected Quarter:', selectedQuarter); // Debugging output
+            console.log('Selected Quarter:', selectedQuarter); 
 
-            table.ajax.reload(); // Reload the table
+            table.ajax.reload(); 
         });
 
         // Handle week button click
         $(document).on('click', '.week-button', function() {
-            selectedWeek = $(this).data('week'); // Update selectedWeek
-            $('.week-button').removeClass('active'); // Remove active class from all buttons
-            $(this).addClass('active'); // Add active class to the clicked button
+            selectedWeek = $(this).data('week'); 
+            $('.week-button').removeClass('active'); 
+            $(this).addClass('active'); 
 
-            console.log('Selected Week:', selectedWeek); // Debugging output
+            console.log('Selected Week:', selectedWeek); 
 
-            table.ajax.reload(); // Reload the table
+            table.ajax.reload();
         });
-        // Handle day button click
+
+
         $(document).on('click', '.day-button', function() {
-            selectedDay = $(this).data('day'); // Update selectedDay
+            selectedDay = $(this).data('day'); 
             $('.day-button').removeClass('active');
             $(this).addClass('active');
             console.log('Selected Day:', selectedDay);
-            table.ajax.reload(); // Reload the table
+            table.ajax.reload(); 
         });
         $(document).ready(function() {
             $(".radio-filter").on("click", function() {
                 const targetFields = $(this).data("target").split(",");
 
                 if (this.checked) {
-                    // Enable the fields
+                    
                     targetFields.forEach(function(fieldId) {
                         $(fieldId).prop("disabled", false);
                     });
                 } else {
-                    // Uncheck and disable fields
+                   
                     $(this).prop("checked", false);
                     targetFields.forEach(function(fieldId) {
                         $(fieldId).prop("disabled", true);
@@ -884,72 +920,22 @@
                 }
             });
 
-            // Optional: Deselect other radios if this one is checked (if they are in the same group)
+           
             $(".radio-filter").on("change", function() {
                 if (this.checked) {
                     $(".radio-filter1").not(this).each(function() {
                         const otherFields = $(this).data("target").split(",");
-                        $(this).prop("checked", false); // Uncheck other radios
+                        $(this).prop("checked", false);
                         otherFields.forEach(function(fieldId) {
                             $(fieldId).prop("disabled",
-                            true); // Disable their fields
+                            true); 
                         });
                     });
                 }
             });
         });
 
-
-        // $(document).ready(function () {
-        //     $(".radio-filter1").on("click", function () {
-        //         const targetFields = $(this).data("target").split(",");
-
-        //         if (this.checked) {
-        //             // Enable the fields
-        //             targetFields.forEach(function (fieldId) {
-        //                 $(fieldId).prop("disabled", false);
-        //             });
-        //         } else {
-        //             // Uncheck and disable fields
-        //             $(this).prop("checked", false);
-        //             targetFields.forEach(function (fieldId) {
-        //                 $(fieldId).prop("disabled", true);
-        //             });
-        //         }
-        //     });
-
-        //     // Optional: Deselect other radios if this one is checked (if they are in the same group)
-        //     $(".radio-filter1").on("change", function () {
-        //         if (this.checked) {
-        //             $(".radio-filter").not(this).each(function () {
-        //                 const otherFields = $(this).data("target").split(",");
-        //                 $(this).prop("checked", false); // Uncheck other radios
-        //                 otherFields.forEach(function (fieldId) {
-        //                     $(fieldId).prop("disabled", true); // Disable their fields
-        //                 });
-        //             });
-        //         }
-        //     });
-        // });
         $(document).ready(function() {
-            // Radio button change event
-            // $('.content').show().prop('disabled', true);
-
-            // $('input[name="filterOption"]').on('change', function () {
-            //     const target = $(this).data('target'); // Get the target element(s) to toggle
-
-            //     // Hide all content
-
-            //     $('.content1').hide().prop('disabled', true);
-
-            //     if ($(this).is(':checked')) {
-            //         // Show the targeted elements and enable them
-            //         $(target).show().prop('disabled', false);
-            //         $('.content').hide().prop('disabled', true);
-            //     } else {
-            //         $('.content').show().prop('disabled', true);
-            //     }
-            // });
             $('#selectContainer1').show();
             $('#selectContainer4').show();
 
@@ -990,7 +976,6 @@
                 if ($(this).attr('id') === 'radio3') {
                     $('#selectContainer5').show();
                     $('#selectContainer6').hide();
-
                     $('.type').prop('disabled', false);
                 } else if ($(this).attr('id') === '') {
                     // $('#selectContainer5').hide();
@@ -1001,21 +986,11 @@
                 } else if ($(this).attr('id') === 'radio3') {
                     $('#content3').show();
                 } else {
+                    $('.type').val('all')
                     $('#content1').show();
                 }
             });
-            // $(document).ready(function () {
-            //     $('#radio1').on('change', function () {
-            //         if ($(this).is(':checked')) {
-            //             // Show the second select container and hide the first
-            //             $('#selectContainer1').hide();
-            //             $('#selectContainer2').show();
-            //         } else if($(this).is(':unchecked')) {
-            //             // Show the first select container and hide the second
-            //             $('#selectContainer1').show();
-            //             $('#selectContainer2').hide();
-            //         }
-            //     });
+
         });
     });
 </script>
