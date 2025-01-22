@@ -112,7 +112,10 @@ return new class extends Migration {
             $table->string('ac_type')->nullable();
             $table->string('landing_togw')->nullable();
 
-            
+
+            $table->integer('mtow')->nullable();
+            $table->integer('mlw')->nullable();
+
 
             $table->timestamps();
         });
