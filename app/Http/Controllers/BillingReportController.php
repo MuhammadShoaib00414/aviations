@@ -1289,7 +1289,7 @@ $totalDelayTime = $totalDelayMinutes > 0
         'cancellation_reason' =>  $flight->cancellation_reason,
         'airline_name' => $flight->airline->name, 
     ];
-});
+})->sortBy('airline_name');
 
 
 
@@ -1552,7 +1552,7 @@ $totalDelayTime = $totalDelayMinutes > 0
         'cancellation_reason' =>  $flight->cancellation_reason,
         'airline_name' => $flight->airline->name, 
     ];
-});
+})->sortBy('airline_name');
 
 // dd($data);
 
