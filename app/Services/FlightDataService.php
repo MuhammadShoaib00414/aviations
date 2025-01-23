@@ -602,7 +602,7 @@ class FlightDataService
                 $data['crew'] = intval($matches[1]);
                 $data['version'] = (int) $matches[2];
             } elseif (preg_match('/DOW\s+(\d+\s+KGS)/', $line, $matches)) {
-                $data['dow'] = intval($matches[1]);
+                $data['smlaa_si_dow'] = intval($matches[1]);
             } elseif (preg_match('/DOI/', $line)) {
                 $data['doi'] = ''; // DOI is not provided, so we assign an empty string
             } elseif (preg_match('/MTOW\s+(\d+\s+KGS)/', $line, $matches)) {
@@ -610,20 +610,21 @@ class FlightDataService
             } elseif (preg_match('/MLW\s+(\d+\s+KGS)/', $line, $matches)) {
                 $data['mlw'] = intval($matches[1]);
             } elseif (preg_match('/T\/O FUEL\s+(\d+\s+KGS)/', $line, $matches)) {
-                $data['to_fuel'] = intval($matches[1]);
+                $data['take_off_fuel'] = intval($matches[1]);
             } elseif (preg_match('/TRIP FUEL\s+(\d+\s+KGS)/', $line, $matches)) {
-                $data['trip_fuel'] = intval($matches[1]);
+                $data['smlaa_taxi_fuel'] = intval($matches[1]);
             } elseif (preg_match('/TAXI FUEL\s+(\d+\s+KGS)/', $line, $matches)) {
-                $data['taxi_fuel'] = intval($matches[1]);
+                $data['smlaa_taxi_fuel'] = intval($matches[1]);
             } elseif (preg_match('/EET\s+([\d:]+\s+h)/', $line, $matches)) {
                 $data['eet'] = intval($matches[1]);
             }
         }
+        return ($data);
 
-        $reorderedData = $this->reorderData($data);
+        // $reorderedData = $this->reorderData($data);
 
-        header('Content-Type: application/json');
-        echo json_encode($data, JSON_PRETTY_PRINT);
+        // header('Content-Type: application/json');
+        // echo json_encode($data, JSON_PRETTY_PRINT);
     }
     function reorderData(array $data)
     {

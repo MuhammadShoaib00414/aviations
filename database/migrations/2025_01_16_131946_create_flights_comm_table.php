@@ -116,6 +116,7 @@ return new class extends Migration {
 
             $table->integer('mtow')->nullable();
             $table->integer('mlw')->nullable();
+            $table->integer('eet')->nullable();
 
 
             $table->timestamps();

@@ -96,6 +96,7 @@ class PDFController extends Controller
 
     public function saveFlightData(array $flightData)
     {
+        $flightData = array_filter($flightData);
         // dd($flightData);
         FlightCommPDF::create($flightData);
         return back()->with('success', 'Flight data saved successfully');
@@ -190,6 +191,10 @@ class PDFController extends Controller
         if ($this->containsLoadsheetInfo($pdfText)) {
 
             $parsedData = $this->flightDataService->parseLoadSheetInfo($pdfText);
+
+            // $data = explode(' ', $parsedData);
+            // dd($parsedData);
+            $this->saveFlightData($parsedData);
             return response()->json($parsedData);
         }
         return back()->with('error', 'L O A D S H E E T not found');

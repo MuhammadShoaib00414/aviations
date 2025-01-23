@@ -259,6 +259,8 @@
                                 <th>A/C Reg</th>
                                 <th>Version</th>
                                 <th>Crew</th>
+                                <th>Captains Name</th>
+                                <th>Captain</th>
                                 <th>Flight Date</th>
                                 <th>Time</th>
                                 <th>Zero Fuel Weight Actual Max</th>
@@ -275,6 +277,7 @@
                                 <th>Landing TOGW</th>
                                 <th>MTOW</th>
                                 <th>MLW</th>
+                                <th>EET</th>
                                 <th>Created At</th>
                                 <th>Updated At</th>
                             </tr>
@@ -367,6 +370,8 @@
                                     <td>{{ $row->a_c_reg }}</td>
                                     <td>{{ $row->version }}</td>
                                     <td>{{ $row->crew }}</td>
+                                    <td>{{ $row->captains_name }}</td>
+                                    <td>{{ $row->captain }}</td>
                                     <td>{{ $row->flight_date }}</td>
                                     <td>{{ $row->time }}</td>
                                     <td>{{ $row->zero_fuel_weight_actual_max }}</td>
@@ -383,6 +388,8 @@
                                     <td>{{ $row->landing_togw }}</td>
                                     <td>{{ $row->mtow }}</td>
                                     <td>{{ $row->mlw }}</td>
+                                    <td>{{ $row->eet }}</td>
+
                                     <td>{{ $row->created_at }}</td>
                                     <td>{{ $row->updated_at }}</td>
                                 </tr>

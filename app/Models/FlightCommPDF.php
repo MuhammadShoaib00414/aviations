@@ -116,5 +116,8 @@ class FlightCommPDF extends Model
         'landing_togw',
         'mtow',
         'mlw',
+        'captains_name',
+        'captain',
+        'eet'
     ];
 }
