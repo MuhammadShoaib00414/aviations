@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Admin\AirlinePtsField;
 use App\Models\Admin\AirlineSlaService;
 use App\Models\Admin\Sla;
+use App\Models\Catering;
 use App\Models\CKIN;
 use App\Models\Admin\FlightSequences;
 use App\Models\HRM\Employee;
@@ -917,7 +918,7 @@ class FlightCommController extends Controller
 
     public function check_in_save(Request $request)
     {
-//         return $request->all();
+
         $ckin_staff_ids     =   [];
         $ckin_staff_names   =   [];
         $ckin_staffs = $request->ckin_staff;
@@ -955,6 +956,7 @@ class FlightCommController extends Controller
 
         $ckin_exist = CKIN::where('flight_id', $flight_id)->first();
         $zone_exist = ZoneSeating::where('flight_id', $flight_id)->first();
+        $catering_exist = Catering::where('flight_id', $flight_id)->first();
 
         $attributes = [
             'baggage_ckin_pcs'=> $request->baggage_ckin_pcs,
@@ -1951,6 +1953,7 @@ class FlightCommController extends Controller
             }
         //Group 10 end
 
+        // Group 11 Start
         $group_11 ="";
         $baggage_ckin_pcs        =   isset($request->baggage_ckin_pcs)?$request->baggage_ckin_pcs:"";
         $baggage_ckin_wt         =   isset($request->baggage_ckin_wt)?$request->baggage_ckin_wt:"";
@@ -1996,15 +1999,162 @@ class FlightCommController extends Controller
 
         }
 
+        // Group 11 end
+
+        $cateringMeals = [
+            'std_meal_c'   => $request->std_meal_c ? $request->std_meal_c : $catering_exist->std_meal_c ?? null,
+            'std_meal_f'   => $request->std_meal_f ? $request->std_meal_f : $catering_exist->std_meal_f ?? null,
+            'std_meal_w'   => $request->std_meal_w ? $request->std_meal_w : $catering_exist->std_meal_w ?? null,
+            'std_meal_y'   => $request->std_meal_y ? $request->std_meal_y : $catering_exist->std_meal_y ?? null,
+            'std_meal_inf' => $request->std_meal_inf ? $request->std_meal_inf : $catering_exist->std_meal_inf ?? null,
+            'spcl_meal_c'  => $request->spcl_meal_c ? $request->spcl_meal_c : $catering_exist->spcl_meal_c ?? null,
+            'spcl_meal_f'  => $request->spcl_meal_f ? $request->spcl_meal_f : $catering_exist->spcl_meal_f ?? null,
+            'spcl_meal_w'  => $request->spcl_meal_w ? $request->spcl_meal_w : $catering_exist->spcl_meal_w ?? null,
+            'spcl_meal_y'  => $request->spcl_meal_y ? $request->spcl_meal_y : $catering_exist->spcl_meal_y ?? null,
+            'spcl_meal_inf'=> $request->spcl_meal_inf ? $request->spcl_meal_inf : $catering_exist->spcl_meal_inf ?? null,
+        ];
+
+
+        $cateringData = [
+            'flight_id' => $flight_id,
+        ];
+
+        foreach ($cateringMeals as $key => $value) {
+            if (!is_null($value) && $value != '-') {
+                $cateringData[$key] = $value;
+            }
+        }
+
+        Catering::updateOrCreate(
+            ['flight_id' => $flight_id], // Search by flight_id
+            $cateringData               // Data to save or update
+        );
+
+        // Group 12 Start
+
+        $group_12   =   "";
+
+        $std_meal_c = $request->std_meal_c ?? null;
+        $std_meal_f = $request->std_meal_f ?? null;
+        $std_meal_w = $request->std_meal_w ?? null;
+        $std_meal_y = $request->std_meal_y ?? null;
+        $std_meal_inf = $request->std_meal_inf ?? null;
+
+        $spcl_meal_c = $request->spcl_meal_c ?? null;
+        $spcl_meal_f = $request->spcl_meal_f ?? null;
+        $spcl_meal_w = $request->spcl_meal_w ?? null;
+        $spcl_meal_y = $request->spcl_meal_y ?? null;
+        $spcl_meal_inf = $request->spcl_meal_inf ?? null;
+
+
+
+        if (!is_null($std_meal_c) || !is_null($std_meal_f) || !is_null($std_meal_w) || !is_null($std_meal_y) || !is_null($std_meal_inf)
+            || !is_null($spcl_meal_c) || !is_null($spcl_meal_f) || !is_null($spcl_meal_w) || !is_null($spcl_meal_y) || !is_null($spcl_meal_inf)) {
+
+            $std_meal_c   =   !empty($std_meal_c)?$std_meal_c:$catering_exist->std_meal_c??'';
+            $std_meal_f   =   !empty($std_meal_f)?$std_meal_f:$catering_exist->std_meal_f??'';
+            $std_meal_w   =   !empty($std_meal_w)?$std_meal_w:$catering_exist->std_meal_w??'';
+            $std_meal_y   =   !empty($std_meal_y)?$std_meal_y:$catering_exist->std_meal_y??'';
+            $std_meal_inf =   !empty($std_meal_inf)?$std_meal_inf:$catering_exist->std_meal_inf??'';
+
+            $spcl_meal_c  =  !empty($spcl_meal_c)?$spcl_meal_c:$catering_exist->spcl_meal_c??'';
+            $spcl_meal_f  =  !empty($spcl_meal_f)?$spcl_meal_f:$catering_exist->spcl_meal_f??'';
+            $spcl_meal_w  =  !empty($spcl_meal_w)?$spcl_meal_w:$catering_exist->spcl_meal_w??'';
+            $spcl_meal_y  =  !empty($spcl_meal_y)?$spcl_meal_y:$catering_exist->spcl_meal_y??'';
+            $spcl_meal_inf =  !empty($spcl_meal_inf)?$spcl_meal_inf:$catering_exist->spcl_meal_inf??'';
+
+
+
+
+            $group_12    .=  '<table class="table chat-table">
+                    <thead>
+                        <tr>
+                            <th colspan="7">CATERING</th>
+                        </tr>
+                    </thead><tbody><tr>';
+
+            $group_12 .= '<th></th>';
+
+            if ($flight_details['flight']['capacity_f'] != null){
+                $group_12 .= '<td>F</td>';
+            } else {
+                $group_12 .= '<td></td>';
+            }
+
+            if ($flight_details['flight']['capacity_j'] != null){
+                $group_12 .= '<td>J</td>';
+            } elseif($flight_details['flight']['capacity_c'] != null){
+                $group_12 .= '<td>C</td>';
+            } else {
+                $group_12 .= '<td></td>';
+            }
+
+            if ($flight_details['flight']['capacity_s'] != null){
+                $group_12 .= '<td>S</td>';
+            } elseif($flight_details['flight']['capacity_w'] != null){
+                $group_12 .= '<td>W</td>';
+            } else {
+                $group_12 .= '<td></td>';
+            }
+
+            if($flight_details['flight']['capacity_m'] != null){
+                $group_12 .= '<td>M</td>';
+            } elseif($flight_details['flight']['capacity_y'] != null){
+                $group_12 .= '<td>Y</td>';
+            } elseif($flight_details['airline']['flag_mvt_ldm'] == 1){
+                $group_12 .= '<td>Y</td>';
+            } else {
+                $group_12 .= '<td></td>';
+            }
+
+            $group_12 .= '<td>Total</td>';
+            $group_12 .= '<td>INF</td></tr>';
+
+
+            $group_12 .= '<tr>';
+
+            $stdmeal = "STD MEAL";
+
+            $group_12 .= '<td>'.$stdmeal.'</td>';
+            $group_12 .= '<td>'. $std_meal_c.'</td>';
+            $group_12 .= '<td>'.$std_meal_f.'</td>';
+            $group_12 .= '<td>'.$std_meal_w.'</td>';
+            $group_12 .= '<td>'.$std_meal_y.'</td>';
+            $group_12 .= '<td>'.( ($std_meal_c??0)+($std_meal_f??0)+($std_meal_w??0)+($std_meal_y??0)).'</td>';
+            $group_12 .= '<td>'.$spcl_meal_inf.'</td>';
+
+            $group_12 .= '</tr>';
+
+            $group_12 .= '<tr>';
+
+            $spclmeal = "SPCL MEAL";
+
+            $group_12 .= '<td>'.$spclmeal.'</td>';
+            $group_12 .= '<td>'. $spcl_meal_c.'</td>';
+            $group_12 .= '<td>'.$spcl_meal_f.'</td>';
+            $group_12 .= '<td>'.$spcl_meal_w.'</td>';
+            $group_12 .= '<td>'.$spcl_meal_y.'</td>';
+            $group_12 .= '<td>'.( ($spcl_meal_c??0)+($spcl_meal_f??0)+($spcl_meal_w??0)+($spcl_meal_y??0)).'</td>';
+            $group_12 .= '<td>'.$spcl_meal_inf.'</td>';
+
+            $group_12 .= '</tr>';
+
+            $group_12    .= '</tbody></table>';
+
+            $group_12 = preg_replace('/\s+/', ' ', $group_12);
+            $group_12 = trim($group_12);
+        }
+        //Group 12 end
+
 
 
 
         $flight->save();
-        if (!empty($group_first) || !empty($second_group) || !empty($group_3) || !empty($group_4)|| !empty($group_5) || !empty($group_6) || !empty($group_7) || !empty($group_8) || !empty($group_9) || !empty($group_10) || !empty($group_11)) {
+        if (!empty($group_first) || !empty($second_group) || !empty($group_3) || !empty($group_4)|| !empty($group_5) || !empty($group_6) || !empty($group_7) || !empty($group_8) || !empty($group_9) || !empty($group_10) || !empty($group_11) || !empty($group_12)) {
             $data = [
                 'flight_id' => $request->flight_id,
                 'sender_id' => Auth::user()->id,
-                'other' => "<div class='rounded'>$group_first$second_group$group_3$group_4$group_5$group_6$group_7$group_8$group_9$group_10$group_11</div>",
+                'other' => "<div class='rounded'>$group_first$second_group$group_3 $group_11 $group_4$group_5$group_6$group_7$group_8$group_9$group_10$group_12</div>",
                 'message_from'  =>  'CHECK IN'
             ];
 

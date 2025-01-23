@@ -1413,8 +1413,8 @@
                                         }
                                     }
                                     $total_value += is_numeric($flight_details['flight']['pax_inf_actual'])
-                                        ? $flight_details['flight']['pax_inf_actual']
-                                        : 0;
+                                    ? floatval($flight_details['flight']['pax_inf_actual'])
+                                    : 0;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}"
@@ -1442,8 +1442,8 @@
                                         }
                                     }
                                     $total_value += is_numeric($flight_details['flight']['pax_a_actual'])
-                                        ? $flight_details['flight']['pax_a_actual']
-                                        : 0;
+                                    ? floatval($flight_details['flight']['pax_a_actual']) // Cast the value to a float
+                                    : 0;
                                 @endphp
 
                                 @php
@@ -1453,7 +1453,7 @@
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                     @php
-$result = intval($flight_details['flight']['capacity_f']) - $total_value; @endphp
+                                     $result = intval($flight_details['flight']['capacity_f']) - $total_value; @endphp
                                     value="{{ $result == 0 ? '-' : $result }}">
                             </td>
                             <td class="border-0 text-center">
