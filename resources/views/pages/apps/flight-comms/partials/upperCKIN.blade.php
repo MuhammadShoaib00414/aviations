@@ -624,7 +624,6 @@
                             <th class="text-center p-0">C</th>
                             <th class="text-center p-0">W</th>
                             <th class="text-center p-0">Y</th>
-                            <th class="text-center p-0">INF</th>
                         </thead>
                         <tbody>
                             <tr>
@@ -649,11 +648,6 @@
                                         323
                                     </div>
                                 </td>
-                                <td class="border-bottom border-white border-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                        541
-                                    </div>
-                                </td>
                             </tr>
                             <tr>
                                 <th class="text-center p-0">CFG</th>
@@ -675,11 +669,6 @@
                                 <td class="border-bottom border-white border-3">
                                     <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
                                         323
-                                    </div>
-                                </td>
-                                <td class="border-bottom border-white border-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                        541
                                     </div>
                                 </td>
                             </tr>
