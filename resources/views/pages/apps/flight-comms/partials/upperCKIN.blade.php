@@ -563,14 +563,17 @@
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
                                                     <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-70px">SPECIALS</div>
-                                                    <p class="text-wrap fs-7"> {{$flight_details['flight']['flight_special']}}<br>
+                                                    <p class="text-wrap fs-7">
+                                                        {{ $flight_details['flight']['flight_special'] }}<br>
                                                     </p>
                                                 </div>
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
                                                     <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-125px">BOOKING STATUS
                                                     </div>
-                                                    <p class="text-wrap fs-7"> {{$flight_details['flight']['flight_booking_status']}}<br></p>
+                                                    <p class="text-wrap fs-7">
+                                                        {{ $flight_details['flight']['flight_booking_status'] }}<br>
+                                                    </p>
                                                 </div>
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
@@ -583,7 +586,8 @@
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
                                                     <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-100px">DOCS CHECK</div>
-                                                    <p class="text-wrap fs-7"> {{ $flight_details['flight']['flight_docs_check'] }}<br></p>
+                                                    <p class="text-wrap fs-7">
+                                                        {{ $flight_details['flight']['flight_docs_check'] }}<br></p>
                                                 </div>
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
@@ -610,7 +614,80 @@
             </div>
         </div>
         <div class="col-lg-4 col-sm-6 pe-0 ps-0 mt-3">
-            <div class=" tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
+            <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
+                <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-115px">CONFIGURATION</div>
+                <div class="d-flex justify-content-center">
+                    <table>
+                        <thead>
+                            <th class="text-center p-0"></th>
+                            <th class="text-center p-0">F</th>
+                            <th class="text-center p-0">C</th>
+                            <th class="text-center p-0">W</th>
+                            <th class="text-center p-0">Y</th>
+                            <th class="text-center p-0">INF</th>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th class="text-center p-0">CAP</th>
+                                <td class="ps-3 border-bottom border-white border-3">
+                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        652
+                                    </div>
+                                </td>
+                                <td class="border-bottom border-white border-3">
+                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        521
+                                    </div>
+                                </td>
+                                <td class="border-bottom border-white border-3">
+                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        787
+                                    </div>
+                                </td>
+                                <td class="border-bottom border-white border-3">
+                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        323
+                                    </div>
+                                </td>
+                                <td class="border-bottom border-white border-3">
+                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        541
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="text-center p-0">CFG</th>
+                                <td class="border-bottom border-white border-3 ps-3">
+                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        652
+                                    </div>
+                                </td>
+                                <td class="border-bottom border-white border-3">
+                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        521
+                                    </div>
+                                </td>
+                                <td class="border-bottom border-white border-3">
+                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        787
+                                    </div>
+                                </td>
+                                <td class="border-bottom border-white border-3">
+                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        323
+                                    </div>
+                                </td>
+                                <td class="border-bottom border-white border-3">
+                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        541
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class=" tables-structure tabLowerTrc1 min-h-100px ms-2 mb-0 mt-5 me-0 ps-0">
                 <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-115px">
                     TOTAL ONBOARD
                 </div>
@@ -619,7 +696,10 @@
                         @php
                             $total_value = 0;
                             $total_bags = 0;
-                            if (!empty($flight_details['flight']['sector_ldm']) && $flight_details['flight']['sector_ldm'] != '-') {
+                            if (
+                                !empty($flight_details['flight']['sector_ldm']) &&
+                                $flight_details['flight']['sector_ldm'] != '-'
+                            ) {
                                 foreach ($flight_details['flight']['sector_ldm'] as $item) {
                                     $total_value += is_numeric($item['pax_a_actual']) ? $item['pax_a_actual'] : 0;
                                     $total_value += is_numeric($item['pax_c_actual']) ? $item['pax_c_actual'] : 0;
@@ -628,19 +708,36 @@
                                     $total_bags += is_numeric($item['baggage_pcs']) ? $item['baggage_pcs'] : 0;
                                 }
                             }
-                            $total_value += is_numeric($flight_details['flight']['pax_a_actual']) ? $flight_details['flight']['pax_a_actual'] : 0;
-                            $total_value += is_numeric($flight_details['flight']['pax_c_actual']) ? $flight_details['flight']['pax_c_actual'] : 0;
-                            $total_value += is_numeric($flight_details['flight']['pax_w_actual']) ? $flight_details['flight']['pax_w_actual'] : 0;
-                            $total_value += is_numeric($flight_details['flight']['pax_y_actual']) ? $flight_details['flight']['pax_y_actual'] : 0;
-                            $total_bags += is_numeric($flight_details['flight']['baggage_pcs']) ? $flight_details['flight']['baggage_pcs'] : 0;
+                            $total_value += is_numeric($flight_details['flight']['pax_a_actual'])
+                                ? $flight_details['flight']['pax_a_actual']
+                                : 0;
+                            $total_value += is_numeric($flight_details['flight']['pax_c_actual'])
+                                ? $flight_details['flight']['pax_c_actual']
+                                : 0;
+                            $total_value += is_numeric($flight_details['flight']['pax_w_actual'])
+                                ? $flight_details['flight']['pax_w_actual']
+                                : 0;
+                            $total_value += is_numeric($flight_details['flight']['pax_y_actual'])
+                                ? $flight_details['flight']['pax_y_actual']
+                                : 0;
+                            $total_bags += is_numeric($flight_details['flight']['baggage_pcs'])
+                                ? $flight_details['flight']['baggage_pcs']
+                                : 0;
 
                             $total_value_inf = 0;
-                            if (!empty($flight_details['flight']['sector_ldm']) && $flight_details['flight']['sector_ldm'] != '-') {
+                            if (
+                                !empty($flight_details['flight']['sector_ldm']) &&
+                                $flight_details['flight']['sector_ldm'] != '-'
+                            ) {
                                 foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                    $total_value_inf += is_numeric($item['pax_inf_actual']) ? $item['pax_inf_actual'] : 0;
+                                    $total_value_inf += is_numeric($item['pax_inf_actual'])
+                                        ? $item['pax_inf_actual']
+                                        : 0;
                                 }
                             }
-                            $total_value_inf += is_numeric($flight_details['flight']['pax_inf_actual']) ? $flight_details['flight']['pax_inf_actual'] : 0;
+                            $total_value_inf += is_numeric($flight_details['flight']['pax_inf_actual'])
+                                ? $flight_details['flight']['pax_inf_actual']
+                                : 0;
                         @endphp
                         <tr>
                             <td class="d-flex pt-6 fs-2 fw-bolder text-danger ps-5">
