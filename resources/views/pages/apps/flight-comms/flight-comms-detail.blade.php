@@ -514,7 +514,7 @@
             <div id="trcForm"></div>
         </div>
 
-        <div class="upperCkin tab-pane px-2" id="kt_tab_pane_2">
+        <div class="upperCkin tab-pane px-2 pb-5" id="kt_tab_pane_2">
             <div id="ckinForm"></div>
         </div>
 

@@ -1,5 +1,5 @@
 <style>
-   .dropDown #ms-list-4{
+   .ms-options-wrap button{
         width: 80%;
     }
 </style>
@@ -122,7 +122,7 @@
                             ->get();
 
             @endphp
-            <div class="col-lg-4 mb-3 ps-lg-1 dropDown">
+            <div class="col-lg-4 my-3 ps-lg-0 dropDown">
                 <select class="input rounded h-25px w-75 staff_employees staff_{{ $rosterService->service_id }}" id="staff_employees" name="staff_employees[]" multiple>
                         @foreach($employes as $employee)
                             <option value="{{ $employee->id }}">{{ $employee->first_name }} {{ $employee->last_name }}</option>
