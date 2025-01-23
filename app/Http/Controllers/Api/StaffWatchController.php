@@ -735,7 +735,7 @@ class StaffWatchController extends Controller
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         if ($roster_services) {
             foreach ($roster_services as $roster_service) {
-                if($roster_service->row==0){
+                if($roster_service->employee_id){
                     $employee         = Employee::where('id', $roster_service->employee_id)->first();
                     $employee_name    = $airport_name . " | " . $employee->first_name . ' ' . $employee->last_name;
                 }else{
@@ -875,7 +875,7 @@ class StaffWatchController extends Controller
                             $jsonDataEmp[] = [
                                 'date'                => $date,
                                 'employee_id'          => $roster_service_data->employee_id,
-                                'row'          => 0,
+                                //'row'          => 0,
                                  'sla_time_in'         => $roster_service_data->sla_time_in,
                                  'sla_time_out'        => $roster_service_data->sla_time_out,
                                 'sla_id'              => $roster_service_data->sla_id,
@@ -1302,6 +1302,24 @@ class StaffWatchController extends Controller
                 DB::table('staff_sequences')->where('id', $service->id)->update(['row' => $assignedRow]);
             }
 
+
+            $assignEmpSequences = StaffSequence::where('employee_id', '!=', null)
+                                            ->where('date', $date)
+                                            ->where('airport_id', $airport_id)
+                                            ->select('row', 'employee_id')
+                                            ->groupBy('row', 'employee_id')
+                                            ->get();
+                                            
+            $assignEmpSequences->map(function ($assignEmpSequence) use ($date, $airport_id) {
+                StaffSequence::where('row', $assignEmpSequence->row)
+                                                ->where('airport_id', $airport_id)
+                                                ->where('date', $date)
+                                                ->update(['employee_id' => $assignEmpSequence->employee_id, 'row' => 0]);
+
+                $this->addEmptyRow($date, $airport_id, $assignEmpSequence->row);
+                $this->rowdDeleteOrArange($assignEmpSequence->row, $date, $airport_id);
+                
+            });
         }
          
         echo "Services have been assigned to rows.";
@@ -1385,21 +1403,8 @@ class StaffWatchController extends Controller
                     $lines->save();
                 }
             });
-
-            $jsonData = [
-                'date'        => $date,
-                'row'         => $after_row+1,
-                'airport_id'  => $airport_id,
-                'dep_service'         =>  0,
-                'arr_service'         =>  0,
-                'turn_around_service' => 0,
-                'is_active'   => 1,
-                'created_at'  => now(),
-                'updated_at'  => now(),
-            ];
-            if($jsonData){
-                StaffSequence::insert($jsonData);
-            }
+            $this->addEmptyRow($date, $airport_id, $after_row+1);
+            
             DB::commit();
             return response()->json(['success' => true, 'message' => 'Updated successfully. ']);
         } catch (\Exception $e) {
@@ -1537,19 +1542,30 @@ class StaffWatchController extends Controller
         $airport_id  = $request->get('airport_id');
         $row         = $request->get('row');
 
+        $status = $this->rowdDeleteOrArange($row, $date, $airport_id);
+        
+        if($status==true){
+            return response()->json(['success' => true, 'message' => 'Deleted successfully.']);
+        }else{
+            return response()->json(['success' => false, 'message' => 'Not Allowed To Delete. ']);
+        }
+    }
+
+    public function rowdDeleteOrArange($row, $date, $airport_id)
+    {
         $lines = StaffSequence::where('airport_id', $airport_id)
-                                ->where('row', $row)
-                                ->where('date', $date)
-                                ->get();
-        if(count($lines)==1){
+            ->where('row', $row)
+            ->where('date', $date)
+            ->get();
+        if (count($lines) == 1) {
             foreach ($lines as $line) {
-                if($line->sla_id == null && $line->flight_id == null){
+                if ($line->sla_id == null && $line->flight_id == null) {
                     StaffSequence::where('id', $line->id)->delete();
 
                     $lines      = StaffSequence::where('row', '>', $row)
-                                            ->where('airport_id', $airport_id)
-                                            ->where('date', $date)
-                                                ->get();
+                    ->where('airport_id', $airport_id)
+                        ->where('date', $date)
+                        ->get();
 
                     $lines->map(function ($lines) {
                         if ($lines) {
@@ -1557,11 +1573,29 @@ class StaffWatchController extends Controller
                             $lines->save();
                         }
                     });
-                    return response()->json(['success' => true, 'message' => 'Deleted successfully.']);
+                    return true;
                 }
             }
         }
-        return response()->json(['success' => false, 'message' => 'Not Allowed To Delete. ']);
+        return false;
+    }
+
+    public function addEmptyRow($date, $airport_id, $row)
+    {
+        $jsonData = [
+            'date'                => $date,
+            'row'                 => $row,
+            'airport_id'          => $airport_id,
+            'dep_service'         =>  0,
+            'arr_service'         =>  0,
+            'turn_around_service' => 0,
+            'is_active'           => 1,
+            'created_at'          => now(),
+            'updated_at'          => now(),
+        ];
+        if ($jsonData) {
+            StaffSequence::insert($jsonData);
+        }
     }
     
 
