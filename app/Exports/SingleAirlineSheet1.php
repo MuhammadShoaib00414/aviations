@@ -135,15 +135,27 @@ class SingleAirlineSheet1 implements FromCollection, WithTitle, WithHeadings, Wi
             ],
         ]);
        
-        $dataRange = 'A1:AD100'; 
+        $dataRange = 'A1:AD1000'; 
         $sheet->getStyle($dataRange)->applyFromArray([
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['argb' => 'b6b6b6'], 
+                ],
+            ],
+        ]);
+
+
+        $headingsRange = 'A2:AD2';
+        $sheet->getStyle($headingsRange)->applyFromArray([
+            'borders' => [
+                'bottom' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_MEDIUM, 
                     'color' => ['argb' => '000000'], 
                 ],
             ],
         ]);
+
 
         $sheet->getStyle('J')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
         $sheet->getStyle('Q')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);

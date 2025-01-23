@@ -158,12 +158,22 @@ class SingleMonthSheet implements FromCollection, WithTitle, WithHeadings , With
             ],
         ]);
 
-        $dataRange = 'A1:X100'; // Adjust this range to match the full data range
+        $dataRange = 'A1:X1000'; // Adjust this range to match the full data range
         $sheet->getStyle($dataRange)->applyFromArray([
             'borders' => [
-                'vertical' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'], // Black color
+                    'color' => ['argb' => 'b6b6b6'], 
+                ],
+            ],
+        ]);
+
+        $headingsRange = 'A2:X2'; // Adjust this range to match your headings row
+        $sheet->getStyle($headingsRange)->applyFromArray([
+            'borders' => [
+                'bottom' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_MEDIUM, // Use a thicker border for emphasis
+                    'color' => ['argb' => '000000'], // Dark color (black)
                 ],
             ],
         ]);
