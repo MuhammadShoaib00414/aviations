@@ -917,7 +917,7 @@ class FlightCommController extends Controller
 
     public function check_in_save(Request $request)
     {
-        // return $request->all();
+//         return $request->all();
         $ckin_staff_ids     =   [];
         $ckin_staff_names   =   [];
         $ckin_staffs = $request->ckin_staff;
@@ -957,6 +957,10 @@ class FlightCommController extends Controller
         $zone_exist = ZoneSeating::where('flight_id', $flight_id)->first();
 
         $attributes = [
+            'baggage_ckin_pcs'=> $request->baggage_ckin_pcs,
+            'baggage_ckin_wt'=> $request->baggage_ckin_wt,
+            'baggage_gate_pcs'=> $request->baggage_gate_pcs,
+            'baggage_gate_wt'=> $request->baggage_gate_wt,
             'secured_at_ckin' => ($request->ckin_secured == 'on') ? 'yes':$ckin_exist->secured_at_ckin??null,
             'secured_at_gate' => ($request->secured_gate == 'on') ? 'yes':$ckin_exist->secured_at_gate??null,
             'desk_no' => $request->ckin_desk_no,
@@ -1007,6 +1011,8 @@ class FlightCommController extends Controller
             $capacity_j = "";
             $capacity_s = "";
             $capacity_m = "";
+
+
             if (!is_null($request->cfg_capacity_a) && $request->cfg_capacity_a != '-') {
                 $capacity_a = $request->cfg_capacity_a;
                 $first = 'F';
@@ -1944,12 +1950,61 @@ class FlightCommController extends Controller
 
             }
         //Group 10 end
+
+        $group_11 ="";
+        $baggage_ckin_pcs        =   isset($request->baggage_ckin_pcs)?$request->baggage_ckin_pcs:"";
+        $baggage_ckin_wt         =   isset($request->baggage_ckin_wt)?$request->baggage_ckin_wt:"";
+        $baggage_gate_pcs        =   isset($request->baggage_gate_pcs)?$request->baggage_gate_pcs:"";
+        $baggage_gate_wt         =   isset($request->baggage_gate_wt)?$request->baggage_gate_wt:"";
+
+        if (!empty($baggage_ckin_pcs) || !empty($baggage_ckin_wt)
+            || !empty($baggage_gate_pcs) || !empty($baggage_gate_wt))
+        {
+            $baggage_ckin_pcs = !empty($baggage_ckin_pcs) ? $this->highlightChanges($ckin_exist->baggage_ckin_pcs ?? '', $baggage_ckin_pcs) : ($ckin_exist->baggage_ckin_pcs ?? null);
+            $baggage_ckin_wt = !empty($baggage_ckin_wt) ? $this->highlightChanges($ckin_exist->baggage_ckin_wt ?? '', $baggage_ckin_wt) : ($ckin_exist->baggage_ckin_wt ?? null);
+            $baggage_gate_pcs = !empty($baggage_gate_pcs) ? $this->highlightChanges($ckin_exist->baggage_gate_pcs ?? '', $baggage_gate_pcs) : ($ckin_exist->baggage_gate_pcs ?? null);
+            $baggage_gate_wt = !empty($baggage_gate_wt) ? $this->highlightChanges($ckin_exist->baggage_gate_wt ?? '', $baggage_gate_wt) : ($ckin_exist->baggage_gate_wt ?? null);
+
+            $group_11    .=  '<table class="table chat-table">
+                    <thead>
+                        <tr>
+                            <th colspan="2" class="text-center">BAGGAGE AT CKIN</th>
+                            <th colspan="2" class="text-center">BAGGAGE AT GATE</th>
+                        </tr>
+                    </thead><tbody>';
+            $group_11 .= '<tr>';
+
+            $group_11 .= '<td>PCS</td>';
+            $group_11 .= '<td>WT</td>';
+            $group_11 .= '<td>PCS</td>';
+            $group_11 .= '<td>WT</td>';
+
+
+            $group_11 .= '<tr>';
+
+            $group_11 .= '<td>'.$baggage_ckin_pcs.'</td>';
+            $group_11 .= '<td>'.$baggage_ckin_wt.'</td>';
+            $group_11 .= '<td>'.$baggage_gate_pcs.'</td>';
+            $group_11 .= '<td>'.$baggage_gate_wt.'</td>';
+
+            $group_11 .= '</tr>';
+
+            $group_11    .= '</tbody></table>';
+
+            $group_11 = preg_replace('/\s+/', ' ', $group_11);
+            $group_11 = trim($group_11);
+
+        }
+
+
+
+
         $flight->save();
-        if (!empty($group_first) || !empty($second_group) || !empty($group_3) || !empty($group_4)|| !empty($group_5) || !empty($group_6) || !empty($group_7) || !empty($group_8) || !empty($group_9) || !empty($group_10)) {
+        if (!empty($group_first) || !empty($second_group) || !empty($group_3) || !empty($group_4)|| !empty($group_5) || !empty($group_6) || !empty($group_7) || !empty($group_8) || !empty($group_9) || !empty($group_10) || !empty($group_11)) {
             $data = [
                 'flight_id' => $request->flight_id,
                 'sender_id' => Auth::user()->id,
-                'other' => "<div class='rounded'>$group_first$second_group$group_3$group_4$group_5$group_6$group_7$group_8$group_9$group_10</div>",
+                'other' => "<div class='rounded'>$group_first$second_group$group_3$group_4$group_5$group_6$group_7$group_8$group_9$group_10$group_11</div>",
                 'message_from'  =>  'CHECK IN'
             ];
 
