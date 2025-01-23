@@ -200,8 +200,9 @@ class AirlineController extends Controller
                                 }
 
                                 $date_ranges[]  =   [
-                                    'fromDate'  =>  $currentStartDate->format('Y-m-d'),
-                                    'toDate'    =>  $currentEndDate->format('Y-m-d'),
+                                    'fromDate'  =>  Carbon::parse($currentStartDate)->startOfDay(), //$currentStartDate->format('Y-m-d'),
+                                    'toDate'    =>  Carbon::parse($currentEndDate)->endOfDay(),
+                                    // 'toDate'    =>  $currentEndDate->format('Y-m-d'),
                                 ]; 
 
                                 $startDate->addMonth()->startOfMonth();
@@ -215,8 +216,8 @@ class AirlineController extends Controller
                                     $toDate = Carbon::createFromDate($selectedYear, $selectedMonth, 1)->endOfMonth()->format('Y-m-d');
                                     
                                     $date_ranges[]  =   [
-                                        'fromDate'  =>  $fromDate,
-                                        'toDate'    =>  $toDate,
+                                        'fromDate'  =>  Carbon::parse($fromDate)->startOfDay(),
+                                        'toDate'    =>  Carbon::parse($toDate)->endOfDay(),
                                     ];       
                                 }
                             }
@@ -514,114 +515,39 @@ class AirlineController extends Controller
                                 $adjustedToDate = min($toDate, Carbon::parse($quarterDates['toDate']));
                                 
                                 $quarters->push([
-                                    'label' => sprintf('%s, %s', $quarterLabel, $year),
-                                    'fromDate' => $adjustedFromDate->format('Y-m-d'),
-                                    'toDate' => $adjustedToDate->format('Y-m-d')
+                                    'label'     =>  sprintf('%s, %s', $quarterLabel, $year),
+                                    // 'fromDate'  =>  $adjustedFromDate->format('Y-m-d'),
+                                    // 'toDate'    =>  $adjustedToDate->format('Y-m-d')
+                                    'fromDate'  =>  Carbon::parse($adjustedFromDate)->startOfDay(),
+                                    'toDate'    =>  Carbon::parse($adjustedToDate)->endOfDay(),
                                 ]);
                                 
-                                // Move to first day of next month
                                 $currentDate->addMonth()->startOfMonth();
                             }
 
                             $quarters = $quarters->unique(function ($item) {
                                 return $item['label'];
                             })->values();
-                            /*$dateFrom1 = Carbon::parse($request->get('date_from'))->startOfDay();
-                            $dateTo1 = Carbon::parse($request->get('date_to'))->endOfDay();
-                        
-                            $selectedYears = range($dateFrom1->year, $dateTo1->year);
-                            foreach ($selectedYears as $year) {
-                                // Define the quarters with their respective date ranges
-                                for ($quarter = 1; $quarter <= 4; $quarter++) {
-                                    // Calculate the start and end date of each quarter
-                                    $quarterStart = Carbon::create($year, ($quarter - 1) * 3 + 1, 1);
-                                    $quarterEnd = $quarterStart->copy()->endOfQuarter();
-
-                                    // Adjust the dates if they fall within the specified date range
-                                    $adjustedStart = ($quarter === Carbon::parse($dateFrom)->quarter) ? max($quarterStart, Carbon::parse($dateFrom)) : $quarterStart;
-                                    $adjustedEnd = ($quarter === Carbon::parse($dateTo)->quarter) ? min($quarterEnd, Carbon::parse($dateTo)) : $quarterEnd;
-
-                                    $quarters[] = [
-                                        'label' => 'Q' . $quarter . ', ' . $year,
-                                        'fromDate' => $adjustedStart->format('Y-m-d'),
-                                        'toDate' => $adjustedEnd->format('Y-m-d'),
-                                    ];
-                                }
-                            }*/
                         } else {
-
                             $months = $request->get('month');
                             $years = $request->get('year');
-                            
-                            
-                            
+
                             foreach ($years as $year) {
                                 foreach ($months as $month) {
                                     $date = Carbon::createFromDate($year, $month, 1);
                                     
-                                    // Get quarter info for the current month
-                                    $quarterLabel = $quarterMap[$month];
-                                    
+                                    $quarterLabel   =   $quarterMap[$month];
+                                    $startOfMonth   =   $date->copy()->startOfMonth()->format('Y-m-d');  
+                                    $endOfMonth     =   $date->copy()->endOfMonth()->format('Y-m-d');  
                                     $quarters->push([
                                         'label' => sprintf('%s, %s', $quarterLabel, $date->year),
-                                        'fromDate' => $date->copy()->startOfMonth()->format('Y-m-d'),
-                                        'toDate' => $date->copy()->endOfMonth()->format('Y-m-d')
+                                        'fromDate'  =>  Carbon::parse($startOfMonth)->startOfDay(),
+                                        'toDate'    =>  Carbon::parse($endOfMonth)->endOfDay(),
                                     ]);
                                 }
-                            }
-
-                            /*foreach ($years as $year) {
-                                // Define the quarters with months
-                                $quartersDefinition = [
-                                    1 => [1, 2, 3],   // Q1: January, February, March
-                                    2 => [4, 5, 6],   // Q2: April, May, June
-                                    3 => [7, 8, 9],   // Q3: July, August, September
-                                    4 => [10, 11, 12], // Q4: October, November, December
-                                ];
-
-                                // Loop through each quarter and generate the adjusted date ranges
-                                foreach ($quartersDefinition as $quarter => $quarterMonths) {
-                                    // Find the intersection of the input months and the quarter's months
-                                    $intersectingMonths = array_intersect($months, $quarterMonths);
-
-                                    // If the quarter contains any months from the input
-                                    if (!empty($intersectingMonths)) {
-                                        // Determine the first and last month in the intersected months for the quarter
-                                        $firstMonth = min($intersectingMonths);
-                                        $lastMonth = max($intersectingMonths);
-
-                                        // Calculate the start and end date for the quarter, adjusting based on the input months
-                                        $quarterStart = Carbon::create($year, $firstMonth, 1);
-                                        $quarterEnd = Carbon::create($year, $lastMonth, 1)->endOfMonth();
-
-                                        // Add the quarter information to the result array
-                                        $quarters[] = [
-                                            'label' => 'Q' . $quarter . ', ' . $year,
-                                            'fromDate' => $quarterStart->format('Y-m-d'),
-                                            'toDate' => $quarterEnd->format('Y-m-d'),
-                                        ];
-                                    }
-                                }
-
-                                // If there are no months in any quarter, add the whole quarter range
-                                // This handles the case when the input months are outside all quarters
-                                for ($quarter = 1; $quarter <= 4; $quarter++) {
-                                    if (!in_array('Q' . $quarter . ', ' . $year, array_column($quarters, 'label'))) {
-                                        $quarterStart = Carbon::create($year, ($quarter - 1) * 3 + 1, 1);
-                                        $quarterEnd = $quarterStart->copy()->endOfQuarter();
-
-                                        $quarters[] = [
-                                            'label' => 'Q' . $quarter . ', ' . $year,
-                                            'fromDate' => $quarterStart->format('Y-m-d'),
-                                            'toDate' => $quarterEnd->format('Y-m-d'),
-                                        ];
-                                    }
-                                }
-                            }*/
+                            }                      
                         }
 
-                        // return $quarters;
-                        
                         if ($groupByAirport) {
                             $data   =   [];
                             $headers[]  =   'Airports';
@@ -879,17 +805,14 @@ class AirlineController extends Controller
                         $date_ranges    =   [];
 
                         if ($filterCriteria == 'fromTo') {
-                            $fromDate = Carbon::parse($dateFrom);
+                            /*$fromDate = Carbon::parse($dateFrom);
                             $toDate = Carbon::parse($dateTo);
 
                             $current = $fromDate->copy()->startOfWeek(Carbon::SUNDAY);
-
-                            // Loop through weeks within the date range
                             while ($current->lessThanOrEqualTo($dateTo)) {
                                 $startDate = $current->copy();
                                 $endDate = $current->copy()->endOfWeek(Carbon::SATURDAY);
 
-                                // Add week only if it overlaps with the date range
                                 if ($startDate->lessThanOrEqualTo($dateTo) && $endDate->greaterThanOrEqualTo($dateFrom)) {
                                     $date_ranges[] = [
                                         'year' => $startDate->year,
@@ -899,17 +822,76 @@ class AirlineController extends Controller
                                             $startDate->format("dM'y"),
                                             $endDate->format("dM'y")
                                         ),
-                                        'fromDate' => $startDate->toDateString(),
-                                        'toDate' => $endDate->toDateString(),
+                                        'fromDate'  =>  Carbon::parse($startDate)->startOfDay(),
+                                        'toDate'    =>  Carbon::parse($endDate)->endOfDay(),
                                     ];
                                 }
+                                $current->addWeek();
+                            }*/
 
-                                // Move to the next week
+                            $fromDate = Carbon::parse($dateFrom);
+                            $toDate = Carbon::parse($dateTo);
+                            $current = $fromDate->copy()->startOfWeek(Carbon::SUNDAY);
+                            while ($current->lessThanOrEqualTo($dateTo)) {
+                                $startDate = $current->copy();
+                                $endDate = $current->copy()->endOfWeek(Carbon::SATURDAY);
+                                
+                                // Adjust start and end dates to be within the given range
+                                $adjustedStartDate = max($startDate, $fromDate);
+                                $adjustedEndDate = min($endDate, $toDate);
+                                
+                                if ($adjustedStartDate->lessThanOrEqualTo($adjustedEndDate)) {
+                                    $date_ranges[] = [
+                                        'year' => $adjustedStartDate->year,
+                                        'label' => sprintf(
+                                            'WK %02d / %s - %s',
+                                            $startDate->weekOfYear,
+                                            $startDate->format("dM'y"),
+                                            $endDate->format("dM'y")
+                                        ),
+                                        'fromDate' => $adjustedStartDate->startOfDay(),
+                                        'toDate' => $adjustedEndDate->endOfDay(),
+                                    ];
+                                }
                                 $current->addWeek();
                             }
 
                         } else {
                             $months = $request->get('month');
+                            $years = $request->get('year');
+                            foreach ($years as $year) {
+                                foreach ($months as $month) {
+                                    // Get the first and last day of the month
+                                    $startOfMonth = Carbon::create($year, $month, 1);
+                                    $endOfMonth = $startOfMonth->copy()->endOfMonth();
+                                    $current = $startOfMonth->copy()->startOfWeek(Carbon::SUNDAY);
+                                    while ($current->lessThanOrEqualTo($endOfMonth)) {
+                                        $startDate = $current->copy();
+                                        $endDate = $current->copy()->endOfWeek(Carbon::SATURDAY);
+                                        
+                                        // Adjust start and end dates to be within the month's range
+                                        $adjustedStartDate = max($startDate, $startOfMonth);
+                                        $adjustedEndDate = min($endDate, $endOfMonth);
+                                        
+                                        if ($adjustedStartDate->lessThanOrEqualTo($adjustedEndDate)) {
+                                            $date_ranges[] = [
+                                                'year' => $adjustedStartDate->year,
+                                                'label' => sprintf(
+                                                    'WK %02d / %s - %s',
+                                                    $startDate->weekOfYear,
+                                                    $startDate->format("dM'y"),
+                                                    $endDate->format("dM'y")
+                                                ),
+                                                'fromDate' => $adjustedStartDate->startOfDay(),
+                                                'toDate' => $adjustedEndDate->endOfDay(),
+                                            ];
+                                        }
+                                        // Move to the next week
+                                        $current->addWeek();
+                                    }
+                                }
+                            }
+                            /*$months = $request->get('month');
                             $years = $request->get('year'); //
 
                             foreach ($years as $year) {
@@ -918,15 +900,13 @@ class AirlineController extends Controller
                                     $startOfMonth = Carbon::create($year, $month, 1);
                                     $endOfMonth = $startOfMonth->copy()->endOfMonth();
 
-                                    // Start from the first Sunday of the month
                                     $current = $startOfMonth->copy()->startOfWeek(Carbon::SUNDAY);
 
-                                    // Loop through weeks within the month
                                     while ($current->lessThanOrEqualTo($endOfMonth)) {
                                         $startDate = $current->copy();
                                         $endDate = $current->copy()->endOfWeek(Carbon::SATURDAY);
 
-                                        // Add week only if it overlaps with the month
+
                                         if ($startDate->lessThanOrEqualTo($endOfMonth) && $endDate->greaterThanOrEqualTo($startOfMonth)) {
                                             $date_ranges[] = [
                                                 'year' => $startDate->year,
@@ -936,8 +916,10 @@ class AirlineController extends Controller
                                                     $startDate->format("dM'y"),
                                                     $endDate->format("dM'y")
                                                 ),
-                                                'fromDate' => $startDate->toDateString(),
-                                                'toDate' => $endDate->toDateString(),
+                                                'fromDate'  =>  Carbon::parse($startDate)->startOfDay(),
+                                                'toDate'    =>  Carbon::parse($endDate)->endOfDay(),
+                                                // 'fromDate' => $startDate->toDateString(),
+                                                // 'toDate' => $endDate->toDateString(),
                                             ];
                                         }
 
@@ -945,124 +927,10 @@ class AirlineController extends Controller
                                         $current->addWeek();
                                     }
                                 }
-                            }
-                            /*foreach ($years as $year) {
-                                foreach ($months as $month) {
-                                    $date = Carbon::createFromDate($year, $month, 1);
-                                    $lastDay = $date->copy()->endOfMonth();
-                                    
-                                    // Get the first day of the month and adjust to previous Sunday if needed
-                                    $currentDay = $date->copy()->startOfMonth();
-                                    if ($currentDay->dayOfWeek !== Carbon::SUNDAY) {
-                                        $currentDay->previous(Carbon::SUNDAY);
-                                    }
-                                    
-                                    // Loop until we pass the end of the month
-                                    while ($currentDay <= $lastDay) {
-                                        $weekEndDay = $currentDay->copy()->addDays(6);
-                                        
-                                        // Get ISO week number - this matches standard calendar week numbering
-                                        $weekNumber = $currentDay->isoWeek;
-                                        
-                                        // Format year for display (last two digits)
-                                        $startYear = substr($currentDay->year, -2);
-                                        $endYear = substr($weekEndDay->year, -2);
-                                        
-                                        $dateRanges->push([
-                                            'week' => sprintf(
-                                                '%02d / %s%s - %s%s',
-                                                $weekNumber,
-                                                $currentDay->format('dM'),
-                                                $startYear,
-                                                $weekEndDay->format('dM'),
-                                                $endYear
-                                            ),
-                                            'start_date' => $currentDay->format('Y-m-d'),
-                                            'end_date' => $weekEndDay->format('Y-m-d')
-                                        ]);
-                                        
-                                        // Move to next week
-                                        $currentDay->addDays(7);
-                                    }
-                                }
                             }*/
 
-                            /*foreach ($years as $year) {
-                                $weekNumber = 1;
-                                // Start date: Find the first Sunday of the year
-                                $startDate = Carbon::create($year, 1, 1)->startOfYear();
-
-                                // If the first day is not Sunday, find the previous Sunday
-                                if ($startDate->dayOfWeek != Carbon::SUNDAY) {
-                                    $startDate = $startDate->previous(Carbon::SUNDAY);
-                                }
-
-                                // Loop through the year to get all weeks
-                                while ($startDate->year <= $year) {
-                                    $endDate = $startDate->copy()->addDays(6);
-
-                                    // If the endDate falls in the next year, update the year of the week
-                                    if ($endDate->year !== $year) {
-                                        $year = $endDate->year; // Set the year to the next year
-                                        $weekNumber = 1; // Reset the week number for the new year
-                                    }
-
-                                    // Format the week number with leading zeros
-                                    $formattedWeekNumber = sprintf('%02d', $weekNumber);
-
-                                    // Push week data to the collection
-                                    $dateRanges->push([
-                                        'year' => $year,
-                                        'week' => "WK $formattedWeekNumber / " . $startDate->day . $startDate->format('M') . $startDate->format('y') . ' - ' .
-                                                  $endDate->day . $endDate->format('M') . $endDate->format('y'),  // Use 2-digit year
-                                        'start_date' => $startDate->format('Y-m-d'),
-                                        'end_date' => $endDate->format('Y-m-d'),
-                                    ]);
-
-                                    // Move to the next week
-                                    $startDate = $endDate->copy()->addDay();
-                                    $weekNumber++;
-                                }
-                            }*/
-                            /*foreach ($years as $year) {
-                                foreach ($months as $month) {
-                                    $firstDayOfMonth = Carbon::createFromDate($year, $month, 1)->startOfMonth();
-                                    $lastDayOfMonth = Carbon::createFromDate($year, $month, 1)->endOfMonth();
-
-                                    // Find the first Sunday
-                                    $firstSunday = $firstDayOfMonth->copy();
-                                    while ($firstSunday->dayOfWeek !== Carbon::SUNDAY) {
-                                        $firstSunday->subDay();
-                                    }
-
-                                    // Generate weekly ranges
-                                    $currentDate = $firstSunday->copy();
-                                    while ($currentDate <= $lastDayOfMonth) {
-                                        $fromDate = $currentDate->copy();
-                                        $toDate = $currentDate->copy()->addDays(6);
-                                        
-                                        // Check if this range already exists
-                                        $rangeKey = $fromDate->format('Y-m-d') . '_' . $toDate->format('Y-m-d');
-                                        
-                                        if (!$usedRanges->contains($rangeKey)) {
-                                            $dateRanges->push([
-                                                'label' => 'week_' . $weeklyCount,
-                                                'fromDate' => $fromDate->format('Y-m-d'),
-                                                'toDate' => $toDate->format('Y-m-d')
-                                            ]);
-                                            
-                                            $usedRanges->push($rangeKey);
-                                            $weeklyCount++;
-                                        }
-
-                                        $currentDate->addDays(7);
-                                    }
-                                }
-                            }*/
                         }
 
-                        // return $date_ranges;
-                        
                         if ($groupByAirport) {
                             $data   =   [];
                             $headers[]  =   'Airports';
@@ -1316,8 +1184,10 @@ class AirlineController extends Controller
 
                                 $date_ranges[] = [
                                     'label' => $currentDate->year,
-                                    'fromDate' => $yearStart->format('Y-m-d'),
-                                    'toDate' => $yearEnd->format('Y-m-d')
+                                    // 'fromDate' => $yearStart->format('Y-m-d'),
+                                    // 'toDate' => $yearEnd->format('Y-m-d')
+                                    'fromDate'  =>  Carbon::parse($yearStart)->startOfDay(),
+                                    'toDate'    =>  Carbon::parse($yearEnd)->endOfDay(),
                                 ];
 
                                 $currentDate->addYear();
@@ -1332,8 +1202,8 @@ class AirlineController extends Controller
                                     
                                     $date_ranges[]  =   [
                                         'label'     =>  $selectedYear,
-                                        'fromDate'  =>  $fromDate,
-                                        'toDate'    =>  $toDate,
+                                        'fromDate'  =>  Carbon::parse($fromDate)->startOfDay(),
+                                        'toDate'    =>  Carbon::parse($toDate)->endOfDay(),
                                     ];       
                                 }
                             }
@@ -1584,8 +1454,10 @@ class AirlineController extends Controller
                                 $toDate = $currentDate->endOfDay()->format('Y-m-d H:i:s'); 
                                 $date_ranges[] = [
                                     'label' => $label, 
-                                    'fromDate' => $fromDate,
-                                    'toDate' => $toDate,
+                                    // 'fromDate' => $fromDate,
+                                    // 'toDate' => $toDate,
+                                    'fromDate'  =>  Carbon::parse($fromDate)->startOfDay(),
+                                    'toDate'    =>  Carbon::parse($toDate)->endOfDay(),
                                 ];
 
                                 $currentDate->addDay();
@@ -1598,8 +1470,10 @@ class AirlineController extends Controller
 
                                 $date_ranges[] = [
                                     'label' => $label, 
-                                    'fromDate' => $fromDate,
-                                    'toDate' => $toDate,
+                                    // 'fromDate' => $fromDate,
+                                    // 'toDate' => $toDate,
+                                    'fromDate'  =>  Carbon::parse($fromDate)->startOfDay(),
+                                    'toDate'    =>  Carbon::parse($toDate)->endOfDay(),
                                 ];
                             }
                         } else {
@@ -1616,8 +1490,10 @@ class AirlineController extends Controller
                                     for ($currentDate = $startOfMonth; $currentDate->lte($endOfMonth); $currentDate->addDay()) {
                                         $date_ranges[] = [
                                             'label' => $currentDate->format('Y-m-d'),  // Only date, no time
-                                            'fromDate' => $currentDate->startOfDay()->format('Y-m-d H:i:s'), // fromDate is start of the day
-                                            'toDate' => $currentDate->endOfDay()->format('Y-m-d H:i:s'),   // toDate is end of the day (23:59:59)
+                                            'fromDate'  =>  Carbon::parse($currentDate)->startOfDay(),
+                                            'toDate'    =>  Carbon::parse($currentDate)->endOfDay(),
+                                            // 'fromDate' => $currentDate->startOfDay()->format('Y-m-d H:i:s'), // fromDate is start of the day
+                                            // 'toDate' => $currentDate->endOfDay()->format('Y-m-d H:i:s'),   // toDate is end of the day (23:59:59)
                                         ];
                                     }
                                 }
