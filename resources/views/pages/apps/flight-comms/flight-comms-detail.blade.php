@@ -127,7 +127,7 @@
             <div class="col-lg-9 ps-5">
                 <div>
                     <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
-                        href="#">{{ $flight_details['flight']['flight_info'] }} |
+                       href="#">{{ $flight_details['flight']['flight_info'] }} |
                         {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
                     <a class="gatePost ps-3">GATE: {{ $flight_details['flight']['gate'] }} | POS:
                         {{ $flight_details['flight']['pos'] }}</a>
@@ -138,12 +138,12 @@
                 <div class="d-flex justify-content-end mt-2">
                     @if (!empty($inbound_pairing_flight))
                         <a href="{{ url('/flight-comms?date=' . \Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $inbound_pairing_flight->flight_id . '&tab=arrival') }}"
-                            class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">I/B
+                           class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">I/B
                             FLT
                             {{ $inbound_pairing_flight->flight_info }}</a>
                     @elseif(!empty($outbound_pairing_flight))
                         <a href="{{ url('/flight-comms?date=' . \Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $outbound_pairing_flight->flight_id . '&tab=departure') }}"
-                            class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">O/B
+                           class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">O/B
                             FLT
                             {{ $outbound_pairing_flight->flight_info }}</a>
                     @endif
@@ -184,63 +184,63 @@
         <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6" role="tablist">
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link active " data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true"
-                    role="tab">Chat</a>
+                   role="tab">Chat</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link" data-bs-toggle="tab" id="upperTRC" href="#kt_tab_pane_1" aria-selected="false" role="tab"
-                    tabindex="-1">TRC</a>
+                   tabindex="-1">TRC</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link" data-bs-toggle="tab" id="upperCKIN" href="#kt_tab_pane_2" aria-selected="false" role="tab"
-                    tabindex="-1">CKIN</a>
+                   tabindex="-1">CKIN</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_3" aria-selected="false" role="tab"
-                    tabindex="-1">ARR</a>
+                   tabindex="-1">ARR</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link" data-bs-toggle="tab" id="loadFlightCommsPic" href="#kt_tab_pane_4"
-                    aria-selected="false" role="tab" tabindex="-1">PIC</a>
+                   aria-selected="false" role="tab" tabindex="-1">PIC</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'MVT') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_5" aria-selected="false" role="tab"
-                    tabindex="-1">MVT</a>
+                   tabindex="-1">MVT</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LDM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_6" aria-selected="false" tabindex="-1"
-                    role="tab">LDM</a>
+                   role="tab">LDM</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LIR') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_7" aria-selected="false" tabindex="-1"
-                    role="tab">LIR</a>
+                   role="tab">LIR</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LDS') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_8" aria-selected="false" tabindex="-1"
-                    role="tab">LDS</a>
+                   role="tab">LDS</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'NOCTOC') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_9" aria-selected="false" tabindex="-1"
-                    role="tab">NOTOC</a>
+                   role="tab">NOTOC</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'CPM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_10" aria-selected="false"
-                    role="tab" tabindex="-1">CPM</a>
+                   role="tab" tabindex="-1">CPM</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, ['PAL', 'CAL']) !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_11" aria-selected="false"
-                    tabindex="-1" role="tab">PAL/CAL</a>
+                   tabindex="-1" role="tab">PAL/CAL</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'PSM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_12" aria-selected="false"
-                    tabindex="-1" role="tab">PSM</a>
+                   tabindex="-1" role="tab">PSM</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'PTM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_13" aria-selected="false"
-                    tabindex="-1" role="tab">PTM</a>
+                   tabindex="-1" role="tab">PTM</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'SOD') !!}>
                 <a class="nav-link" data-bs-toggle="tab" id="loadFlightCommsSOD" href="#kt_tab_pane_14" aria-selected="false"
-                    tabindex="-1" role="tab">SOD</a>
+                   tabindex="-1" role="tab">SOD</a>
             </li>
 
         </ul>
@@ -249,10 +249,10 @@
         <div class="chat tab-pane active show" id="kt_tab_pane_0">
             <div class="card-body" id="kt_chat_messenger_body">
                 <div class="scroll-y h-480px chat_body" data-kt-element="messages" data-kt-scroll="true"
-                    data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
-                    data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_app_toolbar, #kt_toolbar, #kt_footer, #kt_app_footer, #kt_chat_messenger_header, #kt_chat_messenger_footer"
-                    data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_messenger_body"
-                    data-kt-scroll-offset="5px">
+                     data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
+                     data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_app_toolbar, #kt_toolbar, #kt_footer, #kt_app_footer, #kt_chat_messenger_header, #kt_chat_messenger_footer"
+                     data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_messenger_body"
+                     data-kt-scroll-offset="5px">
 
                     <div class="container">
                         <div class="content container-fluid bootstrap snippets bootdey">
@@ -332,17 +332,17 @@
 
                     <div class="d-flex align-items-center">
                         <button class="w-125px submitButton" onclick="toggleTabButton()" type="button"
-                            data-kt-element="send">Update Info</button>
+                                data-kt-element="send">Update Info</button>
                         <button type="button" class="bg-transparent border-0 btn-icon btn-active-light-primary me-1"
-                            data-bs-toggle="modal" data-bs-target="#attchmentModal">
+                                data-bs-toggle="modal" data-bs-target="#attchmentModal">
                             <i
                                 class="ki-duotone ki-paper-clip fs-3 clip BlueBg text-light rounded-circle p-2 fs-6"></i>
                         </button>
                     </div>
                     <input type="hidden" id="c_flight_id" name="flight_id"
-                        value="{{ $flight_details['flight']['id'] }}">
+                           value="{{ $flight_details['flight']['id'] }}">
                     <textarea class="input rounded mb-2 " rows="3" data-kt-element="input" placeholder="Type Your Message Here"
-                        id="chat_message"></textarea>
+                              id="chat_message"></textarea>
                     <button class="submitButton sendMsgBtn w-80px px-2" onclick="chat()">Send</button>
                 </div>
             </div>
@@ -356,50 +356,50 @@
                             <ul class="nav nav-tabs nav-line-tabs mt-0" role="tablist">
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#trc" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
-                                        tabindex="-1">TRC</a>
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
+                                       tabindex="-1">TRC</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#chkin" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">CHECK
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       tabindex="-1">CHECK
                                         IN</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#ssr" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">SSR</a>
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       tabindex="-1">SSR</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="true" href="#arr" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">ARR</a>
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       tabindex="-1">ARR</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#pts" data-bs-toggle="tab"
-                                        id="ptsTab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">PTS</a>
+                                       id="ptsTab"
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       tabindex="-1">PTS</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#dsr" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">DSR</a>
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       tabindex="-1">DSR</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#fhr" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        id="fhrTab" tabindex="-1">FHR</a>
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       id="fhrTab" tabindex="-1">FHR</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#staff" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1" id="staffTab">STAFF</a>
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       tabindex="-1" id="staffTab">STAFF</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#occ" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">OCC</a>
+                                       class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                       tabindex="-1">OCC</a>
                                 </li>
                             </ul>
                         </div>
@@ -407,7 +407,7 @@
                     <div class="col-lg-2 col-sm-6 pe-0">
                         <div class="d-flex  float-end">
                             <button id="chatSaveChangesTop" onclick="trc_save()"
-                                class="submitButton saveChangesBtn saveChangesBtn submitButton-green w-100px">Save
+                                    class="submitButton saveChangesBtn saveChangesBtn submitButton-green w-100px">Save
                                 Changes</button>
                         </div>
                     </div>
@@ -826,7 +826,7 @@
     </div>
 
     <div class="modal fade" id="attchmentModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
+         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered d-flex justify-content-center" role="document">
             <div class="modal-content bg-light w-75">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -835,7 +835,7 @@
                         Add Attachment
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                            aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -864,7 +864,7 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <button class="submitButton  w-80px submitButton-green attachSendBtn"
-                        onclick="attach_send()">Attach</button>
+                            onclick="attach_send()">Attach</button>
                 </div>
             </div>
         </div>
@@ -880,7 +880,7 @@
                     </h5>
 
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                            aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -890,248 +890,248 @@
                             <div class="table-responsive payloadTableMain">
                                 <table class=" inline-table mt-4 w-100 border-0">
                                     <thead>
-                                        <tr>
-                                            <th colspan="7"
-                                                class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
-                                                Catering</th>
-                                        </tr>
-                                        <tr>
-                                            <th></th>
-                                        </tr>
-                                        <tr class="fs-8 fw-normal text-center">
+                                    <tr>
+                                        <th colspan="7"
+                                            class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
+                                            Catering</th>
+                                    </tr>
+                                    <tr>
+                                        <th></th>
+                                    </tr>
+                                    <tr class="fs-8 fw-normal text-center">
+                                        <td class="border-0"></td>
+                                        @if ($flight_details['flight']['capacity_f'] != null)
+                                            <td class="border-0">F</td>
+                                        @else
                                             <td class="border-0"></td>
-                                            @if ($flight_details['flight']['capacity_f'] != null)
-                                                <td class="border-0">F</td>
-                                            @else
-                                                <td class="border-0"></td>
-                                            @endif
+                                        @endif
 
-                                            @if ($flight_details['flight']['capacity_j'] != null)
-                                                <td class="border-0">J</td>
-                                            @elseif($flight_details['flight']['capacity_c'] != null)
-                                                <td class="border-0">C</td>
-                                            @else
-                                                <td class="border-0"></td>
-                                            @endif
+                                        @if ($flight_details['flight']['capacity_j'] != null)
+                                            <td class="border-0">J</td>
+                                        @elseif($flight_details['flight']['capacity_c'] != null)
+                                            <td class="border-0">C</td>
+                                        @else
+                                            <td class="border-0"></td>
+                                        @endif
 
-                                            @if ($flight_details['flight']['capacity_s'] != null)
-                                                <td class="border-0">S</td>
-                                            @elseif($flight_details['flight']['capacity_w'] != null)
-                                                <td class="border-0">W</td>
-                                            @else
-                                                <td class="border-0"></td>
-                                            @endif
+                                        @if ($flight_details['flight']['capacity_s'] != null)
+                                            <td class="border-0">S</td>
+                                        @elseif($flight_details['flight']['capacity_w'] != null)
+                                            <td class="border-0">W</td>
+                                        @else
+                                            <td class="border-0"></td>
+                                        @endif
 
-                                            @if ($flight_details['flight']['capacity_m'] != null)
-                                                <td class="border-0">M</td>
-                                            @elseif($flight_details['flight']['capacity_y'] != null)
-                                                <td class="border-0">Y</td>
-                                            @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
-                                                <td class="border-0">Y</td>
-                                            @else
-                                                <td class="border-0"></td>
-                                            @endif
+                                        @if ($flight_details['flight']['capacity_m'] != null)
+                                            <td class="border-0">M</td>
+                                        @elseif($flight_details['flight']['capacity_y'] != null)
+                                            <td class="border-0">Y</td>
+                                        @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                            <td class="border-0">Y</td>
+                                        @else
+                                            <td class="border-0"></td>
+                                        @endif
 
-                                            <td class="border-0 fw-bold">Total</td>
-                                            <td class="border-0">INF</td>
-                                        </tr>
+                                        <td class="border-0 fw-bold">Total</td>
+                                        <td class="border-0">INF</td>
+                                    </tr>
                                     </thead>
                                     <tbody>
-                                        <tr class="h-30px">
-                                            <td class="fs-9 text-dark text-nowrap border-0">
-                                                STD MEAL
-                                            </td>
-                                            <td class="border-0 text-center">
+                                    <tr class="h-30px">
+                                        <td class="fs-9 text-dark text-nowrap border-0">
+                                            STD MEAL
+                                        </td>
+                                        <td class="border-0 text-center">
 
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                    value="{{ $flight_details['flight']['catering']['std_meal_f'] }}"
-                                                    id="std_meal_f">
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['std_meal_f'] }}"
+                                                   id="std_meal_f">
 
-                                            </td>
-                                            <td class="border-0 text-center">
+                                        </td>
+                                        <td class="border-0 text-center">
 
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                    value="{{ $flight_details['flight']['catering']['std_meal_c'] }}"
-                                                    id="std_meal_c">
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['std_meal_c'] }}"
+                                                   id="std_meal_c">
 
-                                            </td>
-                                            <td class="border-0 text-center">
+                                        </td>
+                                        <td class="border-0 text-center">
 
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                    value="{{ $flight_details['flight']['catering']['std_meal_w'] }}"
-                                                    id="std_meal_w">
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['std_meal_w'] }}"
+                                                   id="std_meal_w">
 
-                                            </td>
-                                            <td class="border-0 text-center">
+                                        </td>
+                                        <td class="border-0 text-center">
 
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                    value="{{ $flight_details['flight']['catering']['std_meal_y'] }}"
-                                                    id="std_meal_y">
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['std_meal_y'] }}"
+                                                   id="std_meal_y">
 
-                                            </td>
-                                            <td class="border-0 text-center">
+                                        </td>
+                                        <td class="border-0 text-center">
 
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                    value=" " id=" ">
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value=" " id=" ">
 
-                                            </td>
-                                            <td class="border-0 text-center">
+                                        </td>
+                                        <td class="border-0 text-center">
 
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                    value="{{ $flight_details['flight']['catering']['std_meal_inf'] }}"
-                                                    id="std_meal_inf">
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['std_meal_inf'] }}"
+                                                   id="std_meal_inf">
 
-                                            </td>
-                                        </tr>
+                                        </td>
+                                    </tr>
 
-                                        <tr class="h-30px">
-                                            <td class="fs-9 text-dark text-nowrap border-0">
-                                                SPCL MEAL
-                                            </td>
-                                            <td class="border-0 text-center">
+                                    <tr class="h-30px">
+                                        <td class="fs-9 text-dark text-nowrap border-0">
+                                            SPCL MEAL
+                                        </td>
+                                        <td class="border-0 text-center">
 
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                    value="{{ $flight_details['flight']['catering']['spcl_meal_f'] }}"
-                                                    id="spcl_meal_f">
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['spcl_meal_f'] }}"
+                                                   id="spcl_meal_f">
 
-                                            </td>
-                                            <td class="border-0 text-center">
+                                        </td>
+                                        <td class="border-0 text-center">
 
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                    value="{{ $flight_details['flight']['catering']['spcl_meal_c'] }}"
-                                                    id="spcl_meal_c">
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['spcl_meal_c'] }}"
+                                                   id="spcl_meal_c">
 
-                                            </td>
-                                            <td class="border-0 text-center">
+                                        </td>
+                                        <td class="border-0 text-center">
 
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                    value="{{ $flight_details['flight']['catering']['spcl_meal_w'] }}"
-                                                    id="spcl_meal_w">
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['spcl_meal_w'] }}"
+                                                   id="spcl_meal_w">
 
-                                            </td>
-                                            <td class="border-0 text-center">
+                                        </td>
+                                        <td class="border-0 text-center">
 
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                    value="{{ $flight_details['flight']['catering']['spcl_meal_y'] }}"
-                                                    id="spcl_meal_y">
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['spcl_meal_y'] }}"
+                                                   id="spcl_meal_y">
 
-                                            </td>
-                                            <td class="border-0 text-center">
+                                        </td>
+                                        <td class="border-0 text-center">
 
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                    value="{{ $flight_details['flight']['catering']['spcl_meal_inf'] }}"
-                                                    id="spcl_meal_inf">
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['spcl_meal_inf'] }}"
+                                                   id="spcl_meal_inf">
 
-                                            </td>
-                                            <td class="border-0 text-center">
+                                        </td>
+                                        <td class="border-0 text-center">
 
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                    value=" " id=" ">
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value=" " id=" ">
 
-                                            </td>
-                                        </tr>
+                                        </td>
+                                    </tr>
 
-                                        <tr class="h-30px">
-                                            <td class="fs-9 text-dark border-0">Total</td>
-                                            <td class="border-0 text-center">
-                                                @php
-                                                    $total_value = 0;
-                                                    $std_meal_f = is_numeric(
-                                                        $flight_details['flight']['catering']['std_meal_f'],
-                                                    );
-                                                    $spcl_meal_f = is_numeric(
-                                                        $flight_details['flight']['catering']['spcl_meal_f'],
-                                                    );
-                                                    $total_value = $std_meal_f + $spcl_meal_f;
-                                                @endphp
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                    value="{{ $total_value == 0 ? '-' : $total_value }}">
-                                            </td>
-                                            <td class="border-0 text-center">
-                                                @php
-                                                    $total_value = 0;
-                                                    $std_meal_f = is_numeric(
-                                                        $flight_details['flight']['catering']['std_meal_f'],
-                                                    );
-                                                    $spcl_meal_f = is_numeric(
-                                                        $flight_details['flight']['catering']['spcl_meal_f'],
-                                                    );
-                                                    $total_value = $std_meal_f + $spcl_meal_f;
-                                                @endphp
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                    value="{{ $total_value == 0 ? '-' : $total_value }}">
-                                            </td>
-                                            <td class="border-0 text-center">
-                                                @php
-                                                    $total_value = 0;
-                                                    $std_meal_f = is_numeric(
-                                                        $flight_details['flight']['catering']['std_meal_f'],
-                                                    );
-                                                    $spcl_meal_f = is_numeric(
-                                                        $flight_details['flight']['catering']['spcl_meal_f'],
-                                                    );
-                                                    $total_value = $std_meal_f + $spcl_meal_f;
-                                                @endphp
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                    value="{{ $total_value == 0 ? '-' : $total_value }}">
-                                            </td>
-                                            <td class="border-0 text-center">
-                                                @php
-                                                    $total_value = 0;
-                                                    $std_meal_f = is_numeric(
-                                                        $flight_details['flight']['catering']['std_meal_f'],
-                                                    );
-                                                    $spcl_meal_f = is_numeric(
-                                                        $flight_details['flight']['catering']['spcl_meal_f'],
-                                                    );
-                                                    $total_value = $std_meal_f + $spcl_meal_f;
-                                                @endphp
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                    value="{{ $total_value == 0 ? '-' : $total_value }}">
-                                            </td>
-                                            <td class="border-0 text-center">
-                                                {{-- @php
-                                            $total_value = 0;
-                                            $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
-                                            $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
-                                            $total_value = $std_meal_f + $spcl_meal_f;
-                                        @endphp --}}
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                    value="{{ $total_value == 0 ? '-' : $total_value }}">
-                                            </td>
-                                            <td class="border-0 text-center">
-                                                @php
-                                                    $total_value = 0;
-                                                    $std_meal_f = is_numeric(
-                                                        $flight_details['flight']['catering']['std_meal_f'],
-                                                    );
-                                                    $spcl_meal_f = is_numeric(
-                                                        $flight_details['flight']['catering']['spcl_meal_f'],
-                                                    );
-                                                    $total_value = $std_meal_f + $spcl_meal_f;
-                                                @endphp
-                                                <input type="text" name="text" autocomplete="off"
-                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                    value="{{ $total_value == 0 ? '-' : $total_value }}">
-                                            </td>
-                                        </tr>
+                                    <tr class="h-30px">
+                                        <td class="fs-9 text-dark border-0">Total</td>
+                                        <td class="border-0 text-center">
+                                            @php
+                                                $total_value = 0;
+                                                $std_meal_f = is_numeric(
+                                                    $flight_details['flight']['catering']['std_meal_f'],
+                                                );
+                                                $spcl_meal_f = is_numeric(
+                                                    $flight_details['flight']['catering']['spcl_meal_f'],
+                                                );
+                                                $total_value = $std_meal_f + $spcl_meal_f;
+                                            @endphp
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        </td>
+                                        <td class="border-0 text-center">
+                                            @php
+                                                $total_value = 0;
+                                                $std_meal_f = is_numeric(
+                                                    $flight_details['flight']['catering']['std_meal_f'],
+                                                );
+                                                $spcl_meal_f = is_numeric(
+                                                    $flight_details['flight']['catering']['spcl_meal_f'],
+                                                );
+                                                $total_value = $std_meal_f + $spcl_meal_f;
+                                            @endphp
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        </td>
+                                        <td class="border-0 text-center">
+                                            @php
+                                                $total_value = 0;
+                                                $std_meal_f = is_numeric(
+                                                    $flight_details['flight']['catering']['std_meal_f'],
+                                                );
+                                                $spcl_meal_f = is_numeric(
+                                                    $flight_details['flight']['catering']['spcl_meal_f'],
+                                                );
+                                                $total_value = $std_meal_f + $spcl_meal_f;
+                                            @endphp
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        </td>
+                                        <td class="border-0 text-center">
+                                            @php
+                                                $total_value = 0;
+                                                $std_meal_f = is_numeric(
+                                                    $flight_details['flight']['catering']['std_meal_f'],
+                                                );
+                                                $spcl_meal_f = is_numeric(
+                                                    $flight_details['flight']['catering']['spcl_meal_f'],
+                                                );
+                                                $total_value = $std_meal_f + $spcl_meal_f;
+                                            @endphp
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        </td>
+                                        <td class="border-0 text-center">
+                                            {{-- @php
+                                        $total_value = 0;
+                                        $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
+                                        $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
+                                        $total_value = $std_meal_f + $spcl_meal_f;
+                                    @endphp --}}
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        </td>
+                                        <td class="border-0 text-center">
+                                            @php
+                                                $total_value = 0;
+                                                $std_meal_f = is_numeric(
+                                                    $flight_details['flight']['catering']['std_meal_f'],
+                                                );
+                                                $spcl_meal_f = is_numeric(
+                                                    $flight_details['flight']['catering']['spcl_meal_f'],
+                                                );
+                                                $total_value = $std_meal_f + $spcl_meal_f;
+                                            @endphp
+                                            <input type="text" name="text" autocomplete="off"
+                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        </td>
+                                    </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -1142,7 +1142,7 @@
                     <div class=" d-flex mt-4">
                         <button class="submitButton">Update</button>
                         <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                            data-bs-dismiss="modal" aria-label="Close">Back</button>
+                                data-bs-dismiss="modal" aria-label="Close">Back</button>
                     </div>
                 </div>
             </div>
@@ -1159,7 +1159,7 @@
                     </h5>
 
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                            aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -1182,7 +1182,7 @@
                     </h5>
 
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                            aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -1203,7 +1203,7 @@
     {{-- Show Staff Pop up model --}}
 
     <div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog"
-        aria-labelledby="toddlersLabel" aria-modal="true">
+         aria-labelledby="toddlersLabel" aria-modal="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light modal-dialog-centered">
                 <div class="modal-header w-100 darkbluebg text-white py-0 px-2">
@@ -1213,7 +1213,7 @@
                     </h5>
 
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                            aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -1313,8 +1313,8 @@
                     })
                     .then((arrayBuffer) => {
                         mammoth.convertToHtml({
-                                arrayBuffer: arrayBuffer
-                            })
+                            arrayBuffer: arrayBuffer
+                        })
                             .then((result) => {
                                 $(".viewAttachmentBody").html(
                                     `<div style="padding: 15px;">${result.value}</div>`);
@@ -1563,7 +1563,7 @@
         });
 
         $(document).on("change",
-            "#cfg_capacity_a_ci, #cfg_capacity_c_ci, #cfg_capacity_j_ci, #cfg_capacity_w_ci, #cfg_capacity_s_ci, #cfg_capacity_y_ci, #cfg_capacity_m_ci, #aircraft_config_a, #aircraft_config_c, #aircraft_config_w, #aircraft_config_y1,#aircraft_config_y2, #gate_c_in, #stand_ci, #baggage_belt_ci, #ckin_secured, #secured_gate, #ckin_desk_no, #ckin_desk_used, #ckin_opened, #ckin_closed, #bdg_gate_opened, #bdg_gate_started, #bdg_gate_completed, #bdg_gate_closed, #spvr_remarks, #pax_a_booked, #pax_c_booked, #pax_w_booked, #pax_y_booked, #pax_inf_booked, #pax_a_actual, #pax_c_actual, #pax_w_actual, #pax_y_actual, #pax_inf_actual, #pax_jmp_actual, #pax_adults_actual, #pax_f_actual, #pax_ch_actual, #pax_inf_actual_pax, oa, #ob, #oc, #od, #oe, #cargo_pcs, #cargo, #baggage_pcs, #baggage, #mail_pcs, #mail, #eic_pcs, #eic, #transit_pcs, #transit,#flight_special,#flight_booking_status,#flight_schedule_info,#flight_docs_check,#flight_ramp,#flight_other, #pax_m_actual",
+            "#cfg_capacity_a_ci, #cfg_capacity_c_ci, #cfg_capacity_j_ci, #cfg_capacity_w_ci, #cfg_capacity_s_ci, #cfg_capacity_y_ci, #cfg_capacity_m_ci, #aircraft_config_a, #aircraft_config_c, #aircraft_config_w, #aircraft_config_y1,#aircraft_config_y2, #gate_c_in, #stand_ci, #baggage_belt_ci, #ckin_secured, #secured_gate, #ckin_desk_no, #ckin_desk_used, #ckin_opened, #ckin_closed, #bdg_gate_opened, #bdg_gate_started, #bdg_gate_completed, #bdg_gate_closed, #spvr_remarks, #pax_a_booked, #pax_c_booked, #pax_w_booked, #pax_y_booked, #pax_inf_booked, #pax_a_actual, #pax_c_actual, #pax_w_actual, #pax_y_actual, #pax_inf_actual, #pax_jmp_actual, #pax_adults_actual, #pax_f_actual, #pax_ch_actual, #pax_inf_actual_pax, #oa, #ob, #oc, #od, #oe, #cargo_pcs, #cargo, #baggage_pcs, #baggage, #mail_pcs, #mail, #eic_pcs, #eic, #transit_pcs, #transit,#flight_special,#flight_booking_status,#flight_schedule_info,#flight_docs_check,#flight_ramp,#flight_other, #pax_m_actual",
             function() {
                 const fieldName = $(this).attr('name');
                 const fieldValue = $(this).val() || "";
@@ -2259,7 +2259,7 @@
         $(document).on('click', '#upperCKIN', function (e) {
             e.preventDefault();
             var flight_id = getQueryParam('flight_id');
-            alert(flight_id);
+
             let url = 'flight-comm/get_ckin_form'; // Update this to your correct route.
             $.ajax({
                 url: url,

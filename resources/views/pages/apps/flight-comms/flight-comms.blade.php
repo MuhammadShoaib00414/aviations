@@ -49,8 +49,8 @@
             }
 
             /*.tab-pane {
-                animation: slideIn 0.5s ease-in-out;
-            }*/
+                    animation: slideIn 0.5s ease-in-out;
+                }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -85,7 +85,7 @@
                 overflow: hidden;
                 clear: both;
                 max-width: 95% !important;
-                min-width:40%!important;
+                min-width: 40% !important;
             }
 
             .chat-body .answer.left .avatar {
@@ -189,7 +189,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                min-width: 315px;*/
+                    min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -268,8 +268,9 @@
                 /*  overflow-y: auto;*/
                 max-height: 73vh !important;
             }
+
             .scroll-y.chat_body.h-480px {
-                height:64vh !important;
+                height: 64vh !important;
             }
 
             /**************ADD FORM ***************/
@@ -286,14 +287,14 @@
             }
 
             /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                content: "";
-                position: absolute;
-                width: 6px;
-                min-height: 46px;
-                background-color: #0040ff;
-                top: 0px;
-                left: 0px;
-            }*/
+                    content: "";
+                    position: absolute;
+                    width: 6px;
+                    min-height: 46px;
+                    background-color: #0040ff;
+                    top: 0px;
+                    left: 0px;
+                }*/
             .w-350px {
                 width: 370xp !important;
             }
@@ -613,6 +614,7 @@
                 background: #edeff5 !important;
                 height: 20px;
             }
+
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important
@@ -887,8 +889,8 @@
 
             /* Additional styling */
             /*.scroll-y {
-                overflow-y: auto;
-            }*/
+                    overflow-y: auto;
+                }*/
 
             /* Make card-header sticky */
             .sticky {
@@ -937,9 +939,9 @@
             }
 
             /*.cfgHeading, .bkdHeading, .actHeading {
-                font-weight:700!important;
-                color: rgb(12, 175, 85)!important;
-            }*/
+                    font-weight:700!important;
+                    color: rgb(12, 175, 85)!important;
+                }*/
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important;
@@ -1042,10 +1044,10 @@
                 border: 1px solid #93BAF9;
                 padding: 0px 4px;
                 border-radius: 5px;
-                height: 20px!important;
+                height: 20px !important;
                 margin-top: 3px;
                 font-weight: bolder;
-                display:inline-block;
+                display: inline-block;
             }
 
             .messageFromLeft {
@@ -1090,11 +1092,20 @@
             }
 
             .img-thumbnail {
-                cursor: pointer; /* Changes the cursor to a hand icon on hover */
+                cursor: pointer;
+                /* Changes the cursor to a hand icon on hover */
+            }
+
+            .textWrap {
+                white-space: nowrap;
+                width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                position: absolute;
             }
         </style>
     @endpush
-    <audio id="sendMessageBeepSound" src="{{asset('assets//media/send_message.mp3')}}"></audio>
+    <audio id="sendMessageBeepSound" src="{{ asset('assets//media/send_message.mp3') }}"></audio>
     <div class="container-fluid">
         <div class="row pt-5">
             <div class="flex-column  mb-10 mb-lg-1 pe-1 leftSide">
@@ -1587,7 +1598,7 @@
                     }
                 });
 
-                $(document).on('click','.flightwatchTab',function(){
+                $(document).on('click', '.flightwatchTab', function() {
                     var clickTab = $(this).attr('href');
                     switch (clickTab) {
                         case '#chkin':
@@ -1628,8 +1639,8 @@
                 beep.play(); // Play the beep sound
             }
 
-            function toggleTabButton(){
-                if($(".chat_body").hasClass('h-480px')){
+            function toggleTabButton() {
+                if ($(".chat_body").hasClass('h-480px')) {
                     $(".chat_body").removeClass('h-480px');
                     $(".chat_body").addClass('h-100px');
                 } else {
@@ -1692,8 +1703,8 @@
                             initializeAllDataTable(data.all_flights);
                             initializeCencelledDataTable(data.cancelled_flights);
                         }
-                        if(data.newMessageAlert > 0){
-                            var beep = new Audio("{{asset('assets/media/receive_message.mp3')}}");
+                        if (data.newMessageAlert > 0) {
+                            var beep = new Audio("{{ asset('assets/media/receive_message.mp3') }}");
                             beep.play();
                         }
                     }
@@ -1798,8 +1809,6 @@
                     },
                 });
             }
-
-
         </script>
     @endpush
 </x-fullscreen-layout>
