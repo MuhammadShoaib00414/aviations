@@ -114,8 +114,6 @@ Route::get('email-test', function () {
 //    }
 //});
 
-Route::get('/read-pdf', [PDFController::class, 'processPDF']);
-Route::get('/test-read-pdf', [PDFController::class, 'testReadPdf']);
 
 
 Route::post('/detect-delay-code', [DelayCodeController::class, 'detectAndNotifyDelayCode']);
@@ -149,6 +147,15 @@ Route::get('/get-flash-message', function () {
 
 // Route::get('/airline.php', [sla_data_view_controller::class, 'index'])->name('todos.index');
 Route::middleware(['auth', 'verified'])->group(function () {
+
+    Route::get('/read-pdf', [PDFController::class, 'processPDF']);
+Route::get('/test-read-pdf', [PDFController::class, 'testReadPdf']);
+
+
+Route::get('/upload-pdf', [PDFController::class, 'index'])->name('upload-pdf.index');
+Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.upload');
+
+
     Route::view('/choose-panel', 'pages.dashboards.choose_panel');
 
     Route::prefix('occ')->group(function () {

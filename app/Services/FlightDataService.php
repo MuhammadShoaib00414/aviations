@@ -221,9 +221,11 @@ class FlightDataService
                 $data['approved_by'] = '';
                 $data['edno'] = (int) $matches[1];
             } elseif (preg_match('/ALL WEIGHTS IN KG(S?)\s+(.*?)\s+(\d+)/', $line, $matches)) {
+               
                 $data_fillter = explode(' ', $matches[2]);
                 $final_data = array_filter($data_fillter);
                 if ($final_data && $final_data[9]) {
+                    $data['prepared_by'] = trim( $final_data[1]);
                     $data['checked_by'] = trim($final_data[9] . ' ' . $final_data[1]);
                 } else {
                     $data['checked_by'] = trim($matches[2]);

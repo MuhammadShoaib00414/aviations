@@ -17,6 +17,7 @@ return new class extends Migration {
             $table->enum('source', ['flight_watch', 'manual', 'auto', 'flight_comm'])->nullable();
             $table->string('checked_by')->nullable();
             $table->string('approved_by')->nullable();
+            $table->string('prepared_by')->nullable();
             $table->integer('edno')->nullable();
             $table->integer('load_in_compartments')->nullable();
             $table->integer('compartment_1')->nullable();
