@@ -577,15 +577,22 @@
                                             <div class="col-2 text-center fw-bold">TOTAL</div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-2 text-center">WT</div>
                                             <div class="col-1 text-center">PCS</div>
                                             <div class="col-1 text-center">WT</div>
-                                            <div class="col-2 text-center">WT</div>
-                                            <div class="col-2 text-center">WT</div>
-                                            <div class="col-2 text-center">WT</div>
+                                            <div class="col-1 text-center">PCS</div>
+                                            <div class="col-1 text-center">WT</div>
+                                            <div class="col-1 text-center">PCS</div>
+                                            <div class="col-1 text-center">WT</div>
+                                            <div class="col-1 text-center">PCS</div>
+                                            <div class="col-1 text-center">WT</div>
+                                            <div class="col-1 text-center">PCS</div>
+                                            <div class="col-1 text-center">WT</div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-2 text-center">
+                                            <div class="col-1 text-center">
+
+                                            </div>
+                                            <div class="col-1 text-center">
                                                 {{ $flight->cargo ?? '' }}
                                             </div>
                                             <div class="col-1 text-center">
@@ -594,13 +601,22 @@
                                             <div class="col-1 text-center">
                                                 {{ $flight->baggage ?? '' }}
                                             </div>
-                                            <div class="col-2 text-center">
+                                            <div class="col-1 text-center">
+
+                                            </div>
+                                            <div class="col-1 text-center">
                                                 {{ $flight->mail ?? '' }}
                                             </div>
-                                            <div class="col-2 text-center">
+                                            <div class="col-1 text-center">
+
+                                            </div>
+                                            <div class="col-1 text-center">
                                                 {{ $flight->eic ?? '' }}
                                             </div>
-                                            <div class="col-2 text-center">
+                                            <div class="col-1 text-center">
+
+                                            </div>
+                                            <div class="col-1 text-center">
                                                 {{ $flight->transit ?? '' }}
                                             </div>
                                             <div class="col-2 text-center">
