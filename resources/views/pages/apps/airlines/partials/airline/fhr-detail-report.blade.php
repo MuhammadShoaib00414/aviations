@@ -45,30 +45,42 @@
                      alt="{{ $flight->airline->name }}">
             @endif
         </div>
+        <div class="col-8">
+            <div class="d-flex justify-content-between">
+                <div class=" fs-7">
+                    Flight No : <span class="fw-bold fs-6">
+                        BA 8737
+                    </span>
+                </div>
+                <div class=" fs-7">
+                    Date : <span class="fw-bold fs-6">
+                     {{ $flight->flight_datetime ? date('d M Y', strtotime($flight->flight_datetime)) : '' }}
+                    </span>
+                </div>
+                <div class=" fs-7">
+                    Airport : <span class="fw-bold fs-6">
+                        {{ $flight->departureAirport->iata_code ?? '' }} /
+                        {{ $flight->arrivalAirport->iata_code ?? '' }}
+                    </span>
+                </div>
+                <div class=" fs-7">
+                    ATA : <span class="fw-bold fs-6">
+                        18:24
+                    </span>
+                </div>
+                <div class=" fs-7">
+                    ATD : <span class="fw-bold fs-6">
+                        19:10
+                    </span>
+                </div>
+            </div>
+        </div>
         <div class="col-2 text-center">
             <div class="fw-bold fs-5">
                 Company Name
             </div>
             <div class="fw-semibold fs-8">
                 Frankfurt, Germany
-            </div>
-        </div>
-        <div class="col-2">
-            <div class="border rounded p-1 border-dark border-opacity-25">
-                <div class=" fs-7">
-                    Date : <span class="fw-bold fs-6">
-                     {{ $flight->flight_datetime ? date('d M Y', strtotime($flight->flight_datetime)) : '' }}
-                    </span>
-                </div>
-                <hr class="my-1">
-                <div class=" fs-7">
-                    Airport : <span class="fw-bold fs-6">
-                        {{ $flight->departureAirport->iata_code ?? '' }} /
-                        {{ $flight->arrivalAirport->iata_code ?? '' }}
-
-
-                    </span>
-                </div>
             </div>
         </div>
     </div>
@@ -93,11 +105,83 @@
                             <table class="w-100">
                                 <tbody>
                                 <tr>
-                                    <td>
-                                        Airline <span class="mb-0 ms-12">:</span> <b>{{ $flight->airline->name }} </b>
+                                    <td class="align-top">
+                                        @if(!empty($inbound_pairing_flight))
+                                            @php
+                                                $aircraft=\App\Models\Admin\Aircraft::where('id',$inbound_pairing_flight->aircraft_id)->select('icao_code')->first();
+                                                 $aircraftType = \App\Models\Admin\AircraftType::where('id',$inbound_pairing_flight->aircraft_type_id)->select('icao')->first();
+                                                $flight_inbound = \App\Models\Admin\Flight::find($inbound_pairing_flight->flight_id);
+                                            @endphp
+                                            <table>
+                                                <tr>
+                                                    <td colspan="2"><b> Inbound Flight</b></td>
+                                                </tr>
+                                                <tr>
+                                                    <td> Flight No</td>
+                                                    <td>{{$inbound_pairing_flight->flight_info}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>A/C Type</td>
+                                                    <td> : {{$aircraftType->icao}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td> A/C Reg</td>
+                                                    <td> : {{ $aircraft ? $aircraft->icao_code :''}}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td> STA</td>
+                                                    <td> : {{date('d M y  H:i', strtotime($flight_inbound->std))}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td> ATA</td>
+                                                    <td> @if($flight_inbound->ata)
+                                                            : {{ date('d M y H:i', strtotime($flight_inbound->ata)) }}
+                                                        @else
+                                                            :
+                                                        @endif</td>
+                                                </tr>
+                                                <tr>
+                                                    <td> Arrival Delay</td>
+                                                    <td> : 00:00</td>
+                                                </tr>
+                                            </table>
+                                        @else
+                                            <table>
+                                                <tr>
+                                                    <td colspan="2"><b> Inbound Flight</b></td>
+                                                </tr>
+                                                <tr>
+                                                    <td> Flight No</td>
+                                                    <td>: {{$flight->flight_info}}>
+                                                </tr>
+                                                <tr>
+                                                    <td> Aircraft Type</td>
+                                                    <td>: {{$flight->aircraftType->icao}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td> A/C Reg</td>
+                                                    <td> : <td>@if($flight->aircraft)
+                                                            : {{ $flight->aircraft->icao_code }}
+                                                        @else
+                                                            :
+                                                        @endif </td>
+                                                </tr>
+                                                <tr>
+                                                    <td> STA</td>
+                                                    <td> : {{date('d M y  H:i', strtotime($flight->std))}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td> ATA</td>
+                                                    <td> : {{date('d M y  H:i', strtotime($flight->sta))}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td> Arrival Delay</td>
+                                                    <td> : 00:00</td>
+                                                </tr>
+                                            </table>
+                                        @endif
                                     </td>
-                                </tr>
-                                <tr>
                                     <td>
                                         @if(!empty($outbound_pairing_flight))
                                             @php
@@ -183,7 +267,7 @@
                                                 <tr>
                                                     <td> ATD</td>
                                                     <td> @if($flight->atd)
-                                                            :{{ date('d M y H:i', strtotime($flight->atd)) }}
+                                                            : {{ date('d M y H:i', strtotime($flight->atd)) }}
                                                         @else
                                                             :
                                                         @endif</td>
@@ -201,75 +285,7 @@
                                             </table>
                                         @endif
                                     </td>
-                                    <td class="align-top">
-                                        @if(!empty($inbound_pairing_flight))
-                                            @php
-                                                $aircraft=\App\Models\Admin\Aircraft::where('id',$inbound_pairing_flight->aircraft_id)->select('icao_code')->first();
-                                                 $aircraftType = \App\Models\Admin\AircraftType::where('id',$inbound_pairing_flight->aircraft_type_id)->select('icao')->first();
-                                                $flight_inbound = \App\Models\Admin\Flight::find($inbound_pairing_flight->flight_id);
-                                            @endphp
-                                            <table>
-                                                <tr>
-                                                    <td colspan="2"><b> Inbound Flight</b></td>
-                                                </tr>
-                                                <tr>
-                                                    <td> Flight No</td>
-                                                    <td>{{$inbound_pairing_flight->flight_info}}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>A/C Type</td>
-                                                    <td> : {{$aircraftType->icao}}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td> A/C Reg</td>
-                                                    <td> : {{ $aircraft ? $aircraft->icao_code :''}}
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td> STA</td>
-                                                    <td> : {{date('d M y  H:i', strtotime($flight_inbound->std))}}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td> ATA</td>
-                                                    <td> @if($flight_inbound->ata)
-                                                            :{{ date('d M y H:i', strtotime($flight_inbound->ata)) }}
-                                                        @else
-                                                            :
-                                                        @endif</td>
-                                                </tr>
-                                            </table>
-                                        @else
-                                            <table>
-                                                <tr>
-                                                    <td colspan="2"><b> Inbound Flight</b></td>
-                                                </tr>
-                                                <tr>
-                                                    <td> Flight No</td>
-                                                    <td>: {{$flight->flight_info}}>
-                                                </tr>
-                                                <tr>
-                                                    <td> Aircraft Type</td>
-                                                    <td>: {{$flight->aircraftType->icao}}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td> A/C Reg</td>
-                                                    <td> : <td>@if($flight->aircraft)
-                                                            : {{ $flight->aircraft->icao_code }}
-                                                        @else
-                                                            :
-                                                        @endif </td>
-                                                </tr>
-                                                <tr>
-                                                    <td> STA</td>
-                                                    <td> : {{date('d M y  H:i', strtotime($flight->std))}}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td> ATA</td>
-                                                    <td> : {{date('d M y  H:i', strtotime($flight->sta))}}</td>
-                                                </tr>
-                                            </table>
-                                        @endif
-                                    </td>
+
 
                                 </tr>
 
@@ -598,7 +614,7 @@
                     </thead>
                     <tbody>
                     <tr>
-                        <td>
+                        <td class="fw-bold">
                             Actual Ground Time
                         </td>
                         <td>
@@ -607,7 +623,7 @@
                     </tr>
                     @if(!empty($pts->clearners_on_board) || !empty($pts->clearners_off_board ))
                         <tr>
-                            <td>
+                            <td class="fw-bold">
                                 Cleaning Time
                             </td>
                             <td>
@@ -618,7 +634,7 @@
 
                     @if(!empty($pts->boarding_start_time) || !empty($pts->last_pax_boarding_at_gate))
                         <tr>
-                            <td>
+                            <td class="fw-bold">
                                 Boarding Time
                             </td>
                             <td>
@@ -629,7 +645,7 @@
 
                     @if(!empty($pts->fueling_start) || !empty($pts->fueling_completed))
                         <tr>
-                            <td>
+                            <td class="fw-bold">
                                 Fueling Time
                             </td>
                             <td>
@@ -640,7 +656,7 @@
 
                     @if(!empty($pts->first_bag_loaded) || !empty($pts->last_bag_loaded))
                         <tr>
-                            <td>
+                            <td class="fw-bold">
                                 Cargo and Baggage Loading Time (Loading)
                             </td>
                             <td>
@@ -651,7 +667,7 @@
 
                     @if(!empty($pts->first_bag_offloaded) || !empty($pts->last_bag_offloaded))
                         <tr>
-                            <td>
+                            <td class="fw-bold">
                                 Cargo and Baggage Unloading Time
                             </td>
                             <td>
@@ -662,7 +678,7 @@
 
                     @if(!empty($pts->catering_start) || !empty($pts->catering_end))
                         <tr>
-                            <td>
+                            <td class="fw-bold">
                                 Catering Time
                             </td>
                             <td>
@@ -748,7 +764,7 @@
                     @if(!empty($trc->before_arrival) || !empty($trc->before_departure) || !empty($trc->after_departure))
                         <tr>
                             <td class="d-flex">
-                                <div class="w-150px">
+                                <div class="w-150px fw-bold">
                                     F.O.D.
                                 </div>
                                 <table>
@@ -791,7 +807,7 @@
 
                     <tr>
                         <td class="d-flex">
-                            <div class="w-150px">
+                            <div class="w-150px fw-bold">
                                 Arrival
                             </div>
 
@@ -823,7 +839,7 @@
                         (!empty($pts->back_steps_used)) || !empty($pts->jetway_steps_off))
                         <tr>
                             <td class="d-flex">
-                                <div class="w-150px">
+                                <div class="w-150px fw-bold">
                                     JETWAY
                                 </div>
 
@@ -885,7 +901,7 @@
                             !empty($pts->accepted_pax) || !empty($pts->first_pax_boarding_at_gate) ||
                             !empty($pts->last_pax_boarding_at_gate))
                             <td class="d-flex">
-                                <div class="w-150px">
+                                <div class="w-150px fw-bold">
                                     PAX
                                 </div>
 
@@ -970,7 +986,7 @@
                     @if(!empty($pts->clearners_on_board) || !empty($pts->clearners_off_board))
                         <tr>
                             <td class="d-flex">
-                                <div class="w-150px">
+                                <div class="w-150px fw-bold">
                                     CLEANING
                                 </div>
 
@@ -1007,7 +1023,7 @@
                     @if(!empty($pts->fueling_start) || !empty($pts->fueling_completed))
                         <tr>
                             <td class="d-flex">
-                                <div class="w-150px">
+                                <div class="w-150px fw-bold">
                                     FUELLING
                                 </div>
 
@@ -1050,7 +1066,7 @@
 
                         <tr>
                             <td class="d-flex">
-                                <div class="w-150px">
+                                <div class="w-150px fw-bold">
                                     BAGGAGE
                                 </div>
 
@@ -1169,7 +1185,7 @@
                     @if(!empty($pts->ckin_open) || !empty($pts->ckin_closed))
                         <tr>
                             <td class="d-flex">
-                                <div class="w-150px">
+                                <div class="w-150px fw-bold">
                                     CKIN
                                 </div>
 
@@ -1206,7 +1222,7 @@
                     @if(!empty($pts->boarding_start_time) || !empty($pts->pre_boarding_started))
                         <tr>
                             <td class="d-flex">
-                                <div class="w-150px">
+                                <div class="w-150px fw-bold">
                                     BOARDING
                                 </div>
 
@@ -1243,7 +1259,7 @@
                     @if(!empty($pts->catering_start) || !empty($pts->catering_end))
                         <tr>
                             <td class="d-flex">
-                                <div class="w-150px">
+                                <div class="w-150px fw-bold">
                                     CATERING
                                 </div>
 
@@ -1280,7 +1296,7 @@
                     @if(!empty($pts->gate_open) || !empty($pts->crew_at_gate))
                         <tr>
                             <td class="d-flex">
-                                <div class="w-150px">
+                                <div class="w-150px fw-bold">
                                     GATE
                                 </div>
 
@@ -1320,7 +1336,7 @@
 
                         <tr>
                             <td class="d-flex">
-                                <div class="w-150px">
+                                <div class="w-150px fw-bold">
                                     OTHER
                                 </div>
 
@@ -1411,7 +1427,7 @@
                     @if(!empty($pts->mhb_ahl) || !empty($pts->mhb_ahl) || !empty($pts->mhb_dhr))
                         <tr>
                             <td class="d-flex">
-                                <div class="w-150px">
+                                <div class="w-150px fw-bold">
                                     MHB
                                 </div>
 
