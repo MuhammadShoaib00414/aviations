@@ -166,8 +166,8 @@
                 <div class="mt-n6 ps-1 ms-4 bg-white fs-7 w-85px">STAFF INFO</div>
                 <div class="row w-100 ms-1 mt-2">
                     <div class="col d-flex p-0">
-                        <label class="fs-9 w-100px fw-bold">CKIN STAFF</label>
-                        <div class="input-field width88 checkinUpperField fs-8 h-20px border-0 ps-4 ms-2">
+                        <div class="fs-9 w-100px mb-0 fw-bold">CKIN STAFF</div>
+                        <div class="input-field width88 checkinUpperField fs-8 h-20px border-0" style="margin-top: -0.15rem">
                             @php
 
                                 $selectedStaffIds = $lastCkin ? json_decode($lastCkin->ckin_staff, true) ?? [] : [];
@@ -182,8 +182,8 @@
                 </div>
                 <div class="row w-100 ms-1 mt-2">
                     <div class="col d-flex p-0">
-                        <label class="fs-9 w-100px fw-bold">GATE STAFF</label>
-                        <div class="input-field width88 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                        <div class="fs-9 w-100px mb-0 fw-bold">GATE STAFF</div>
+                        <div class="input-field width88 checkinUpperField fs-8 h-20px border-0" style="margin-top: -0.15rem">
                             @php
                                 $selectedStaffIds = $lastCkin ? json_decode($lastCkin->gate_staff, true) ?? [] : [];
                                 $selectedStaffNames = $staffs
@@ -197,8 +197,8 @@
                 </div>
                 <div class="row w-100 ms-1 mt-2">
                     <div class="col d-flex p-0">
-                        <label class="fs-9 w-100px fw-bold w-75px">SPVR</label>
-                        <div class="input-field width88 me-1 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                        <div class="fs-9 w-100px mb-0 fw-bold w-75px">SPVR</div>
+                        <div class="input-field width88 me-1 checkinUpperField fs-8 h-20px border-0" style="margin-top: -0.15rem">
                             @php
                                 $selectedStaffIds = $lastCkin ? json_decode($lastCkin->spvr, true) ?? [] : [];
                                 $selectedStaffNames = $staffs
@@ -210,8 +210,8 @@
                         </div>
                     </div>
                     <div class="col d-flex p-0">
-                        <label class="fs-9 w-100px fw-bold">SPVR RMKS</label>
-                        <div class="input-field width76 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                        <div class="fs-9 w-100px mb-0 fw-bold">SPVR RMKS</div>
+                        <div class="input-field width76 checkinUpperField fs-8 h-20px border-0" style="margin-top: -0.15rem">
                             {{ !empty($lastCkin) ? $lastCkin->spvr_remark : '' }}
                         </div>
                     </div>

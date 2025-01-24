@@ -735,6 +735,7 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
         Route::get('/fetch-aircraft-data', [AircraftController::class, 'fetchAircraftData'])->name('aircraft.fetchData');
         Route::view('/add-aircraft', 'pages.apps.aircraft.add-aircraft');
         Route::view('/add-fleet', 'pages.apps.aircraft.add-fleet');
+        Route::view('/under-construction', 'pages.apps.under-construction.index');
         Route::view('/add-sub-fleet', 'pages.apps.aircraft.add-sub-fleet');
 
 
@@ -1002,16 +1003,15 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
         // Route::view('/Organisation', 'pages.apps.organisation.organisation');
         Route::prefix('telephone/directory')->middleware('auth')->group(function () {
             // Airline Routes
-            Route::get('', [TelephoneDirectoryController::class, 'indexMain'])->name('telephone-directory');
+            Route::get('/', [TelephoneDirectoryController::class, 'indexMain'])->name('telephone-directory');
             Route::post('airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
             Route::get('/airlines/show', [TelephoneDirectoryController::class, 'index'])->name('telephone-directory.index');
             Route::get('/airlines/{id}', [TelephoneDirectoryController::class, 'showAirline'])->name('telephone-directory.show');
             Route::get('/airlines/{id}/edit', [TelephoneDirectoryController::class, 'editAirline'])->name('telephone-directory.edit');
-            Route::put('/airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline'])->name('telephone-directory.update');
-            Route::delete('/airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline'])->name('telephone-directory.delete-airline');
+            Route::put('/airports/{id}', [TelephoneDirectoryController::class, 'updateAirports'])->name('telephone-directory.update-airport');
+           Route::delete('/airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline'])->name('telephone-directory.delete-airline');
 
             // Airport Routes
-            // Route::get('airports', [TelephoneDirectoryController::class, 'indexAirports'])->name('telephone-directory-airports');
             Route::post('/airports/store', [TelephoneDirectoryController::class, 'storeAirports'])->name('telephone-directory.store-airport');
             Route::get('/airports/show', [TelephoneDirectoryController::class, 'indexAirport'])->name('telephone-directory.index-airport');
             Route::get('/airports/{id}', [TelephoneDirectoryController::class, 'showAirports'])->name('telephone-directory.show-airport');

@@ -262,14 +262,19 @@ class TelephoneDirectoryController extends Controller
                     })
                     ->addColumn('actions', function ($row) {
                         return '<div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" data-id="' . $row->id . '" href="' . route('admin.telephone-directory.edit-airport', $row->id) . '" class="editBtn editAirportTelephone rounded-start">Edit</button>
-<button type="button"
-            class="deleteBtn deleteAirportTelephone"
-            data-url="' . route('admin.telephone-directory.delete-airport', $row->id) . '"
-            data-id="' . $row->id . '">
-            Delete
-        </button>                             </div>';
-                    })
+                                    <button type="button" data-id="' . $row->id . '"
+                                        data-href="' . route('admin.telephone-directory.edit-airport', $row->id) . '"
+                                        class="editBtn editAirportTelephone rounded-start">
+                                        Edit
+                                    </button>
+                                    <button type="button"
+                                        class="deleteBtn deleteAirportTelephone"
+                                        data-url="' . route('admin.telephone-directory.delete-airport', $row->id) . '"
+                                        data-id="' . $row->id . '">
+                                        Delete
+                                    </button>
+                                </div>';
+            })
                     ->rawColumns(['actions'])
                     ->make(true);
             } catch (\Exception $e) {
@@ -308,6 +313,7 @@ class TelephoneDirectoryController extends Controller
     }
     public function updateAirports(Request $request, $id)
     {
+
         try {
             // Validate incoming request data
             $request->validate([
@@ -348,5 +354,6 @@ class TelephoneDirectoryController extends Controller
             ], 500);
         }
     }
+
 
 }
