@@ -1159,3 +1159,6 @@ div.dataTables_wrapper div.dataTables_filter label {
 .tableExportBtns:hover {
     background-color: #f1faff !important;
 }
+.select2-container .select2-selection--single .select2-selection__rendered {
+    padding-top: 2px;
+}

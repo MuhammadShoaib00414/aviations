@@ -110,7 +110,7 @@
         <div class="tab-pane fade tableStandard" id="AirportTab" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="add-button  col-lg-3 col-sm-6 text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#addairportNum" fdprocessedid="595jpq">
+                    data-bs-target="#addairportNum" fdprocessedid="595jpq" id="addairportNumButton">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add Airport Number
                 </button>
@@ -209,7 +209,7 @@
                                 <label class="w-175px" for="airline_id">Airline</label>
                                 <div class="input-group">
                                     <select autocomplete="off" class="input rounded h-25px"
-                                        data-close-on-select="true" data-placeholder="Select an airline"
+                                        data-close-on-select="true" data-placeholder="Select airline"
                                         data-allow-clear="true" id="airline_id" name="airline_id">
                                         <option></option> <!-- Placeholder for "select one" behavior -->
                                         @foreach ($airlines as $airline)
@@ -230,7 +230,8 @@
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Department</label>
-                                <select name="department_id" class="input rounded" id="departments">
+                                <select name="department_id" class="input rounded h-25px" id="departments">
+                                    <option></option>
                                     @foreach ($departments as $department)
                                         <option value="{{ $department->id }}">
                                             {{ $department->name }}
@@ -279,10 +280,10 @@
                     <div class="modal-body py-2">
                         <div class="row">
                             <div class="col-sm-12 d-flex mt-4">
-                                <input type="hidden" name="AirportNum_Id" id="AirportNumId">
+                                <input type="hidden" name="AirportNum_Id" id="AirportNumber_id">
                                 <label class="w-175px" for="airport_id">Airport</label>
                                 <select autocomplete="off" class="input rounded h-25px" data-close-on-select="true"
-                                    data-placeholder="Select an airport" data-allow-clear="true" id="airport_id"
+                                    data-placeholder="Select airport" data-allow-clear="true" id="airport_id"
                                     name="airport_id">
                                     <option></option> <!-- Placeholder for "select one" behavior -->
                                     @foreach ($airports as $airport)
@@ -301,7 +302,8 @@
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Department</label>
-                                <select name="department_id" class="input rounded" id="departments_airport">
+                                <select name="department_id" class="input rounded h-25px" id="department_id">
+                                    <option></option>
                                     @foreach ($departments as $department)
                                         <option value="{{ $department->id }}">
                                             {{ $department->name }}
@@ -461,6 +463,59 @@
     @push('scripts')
         <script>
             $(document).ready(function() {
+                $('#airline_id').select2({
+                    dropdownParent: $('#addairlineNum'),
+                    placeholder: "Select Airline",
+                    allowClear: true,
+                    templateResult: formatAirlineOption,
+                    templateSelection: formatAirlineOption
+                });
+
+                $('#departments').select2({
+                    dropdownParent: $('#addairlineNum'),
+                    placeholder: "Select Department",
+                    allowClear: true
+                });
+
+                $('#airport_id').select2({
+                    dropdownParent: $('#addairportNum'),
+                    placeholder: "Select Airport",
+                    allowClear: true,
+                    templateResult: formatAirportOption,
+                    templateSelection: formatAirportOption
+                });
+                $('#department_id').select2({
+                    dropdownParent: $('#addairportNum'),
+                    placeholder: "Select Department",
+                    allowClear: true
+                });
+
+                function formatAirlineOption(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    var $option = $(
+                        '<div class="airline-option">' +
+                        '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                        '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                        option.text.split('|')[2].trim() +
+                        '</div>'
+                    );
+                    return $option;
+                }
+
+                function formatAirportOption(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    var $option = $(
+                        '<div class="airport-option">' +
+                        '<span class="airport-option-iata w-30px">' + option.element.dataset.iata + '</span> | ' +
+                        '<span class="airport-option-icao">' + (option.element.dataset.icao || ' ') + '</span>' +
+                        '</div>'
+                    );
+                    return $option;
+                }
                 // AirlineCode
                 $("#addAirlineNumberForms").submit(function(event) {
                     event.preventDefault();
@@ -630,13 +685,13 @@
 
                     $("#airportSubmitButton").prop("disabled", true);
 
-                    const AirportNumId = $('#AirportNumId').val();
-                    const url = AirportNumId ?
-                        `directory/airports/${AirportNumId}` :
+                    const AirportNumber_id = $('#AirportNumber_id').val();
+                    const url = AirportNumber_id ?
+                        `directory/airports/${AirportNumber_id}` :
                         'directory/airports/store';
-                    const method = AirportNumId ? 'PUT' : 'POST';
+                    const method = AirportNumber_id ? 'PUT' : 'POST';
 
-                    if (AirportNumId) {
+                    if (AirportNumber_id) {
                         airportFormData.append('_method', 'PUT');
                     }
 
@@ -654,9 +709,9 @@
                             $('#flash-message-container').html(response.flasher);
                             $('#addairportNum').modal('hide');
                             $('#airportTelephoneTable').DataTable().ajax.reload(null, false);
-                            $('#AirportNum').val(response.id);
+                            $('#AirportNumber_id').val(response.id);
                             $('#airport_id').val(response.airport_id);
-                            $('#departments_airport').val(response.department_id);
+                            $('#department_id').val(response.department_id);
                             $('#phone_number').val(response.phone_number);
                             $('#email').val(response.email);
                             $('#location').val(response.location);
@@ -733,27 +788,24 @@
                     $("input[name='_method']").remove(); // Remove the _method field
                 });
 
+                $("addairportNumButton").click(function() {
+                    $('#addAirportNumberForms')[0].reset();
+                });
+
+
                 $('#airportTelephoneTable').on('click', '.editAirportTelephone', function() {
-                    var AirportNumId = $('#AirportNumId')
-                .val(); // Get the hidden input value for the airport ID
-
-                    var formData = $(this).serialize(); // Serialize the form data
-
+                    var AirportNumber_id = $(this).data('id'); // Fetch ID from button's data attribute
+                    var airportFormData = $(this).serialize();
                     $.ajax({
-                        url: `/telephone/directory/airports/${AirportNumId}`, // Update the URL with correct ID
-                        type: 'PUT',
-                        data: formData,
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
-                                'content') // Include CSRF token for security
-                        },
+                        url: `directory/airports/${AirportNumber_id}`,
+                        type: 'GET',
                         success: function(response) {
                             $("#airportSubmitButton").prop("disabled", false);
-                            $('#airportTelephoneTable').DataTable().ajax.reload(null, false);
+                            $('#airlineTelephoneTable').DataTable().ajax.reload(null, false);
                             if (response.flasher) {
                                 $('#flash-message-container').html(response.flasher);
                             }
-                            $('#AirportNumId').val(response.id); // Populate hidden input
+                            $('#AirportNumber_id').val(response.id); // Populate hidden input
                             $('select[name="airport_id"]').val(response.airport_id).trigger(
                                 'change');
                             $('select[name="department_id"]').val(response.department_id).trigger(
@@ -762,12 +814,8 @@
                             $('input[name="phone_number"]').val(response.phone_number);
                             $('input[name="email"]').val(response.email);
                             $('#addEditModalTitleAirport').text('Edit Airport Number');
-                            // $('#addairportNum').modal('hide');
-
-
                         },
                         error: function(xhr) {
-
                             console.error('Error fetching details:', xhr);
                         }
                     });
