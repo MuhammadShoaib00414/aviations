@@ -2487,6 +2487,19 @@
                 }
             });
         }
+
+        $(document).on('click', '.copy_act_start_time', function(){
+            var sla_time = $('#start_time_sla').val();
+            var inputField = $(this).closest('.row').find('#start_time_act');
+
+            // Set the SLA time in the `start_time_act` input field
+            if (sla_time) {
+                inputField.val(sla_time); // Update the value
+            }
+
+        });
+
+       
     });
 
     // Catering Total Calculation
