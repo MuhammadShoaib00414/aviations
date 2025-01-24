@@ -81,7 +81,6 @@ class FlightController extends Controller
 
 
             $query->whereNotNull('airline_id')->orderBy('scheduled_departure_time');
-
             return DataTables::of($query)
                 ->filter(function ($query) {
                     if (request()->has('search')) {
