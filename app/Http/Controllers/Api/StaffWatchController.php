@@ -875,11 +875,7 @@ class StaffWatchController extends Controller
                         'end_date'      => $end_datetime,
                         "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href=" . route('hr.staff.edit', $employeeId) . ">{$conut} {$employee_name}</a>",
                         'className'     => "unassigned",
-                        'content'       => "<div id='employee-{$employee->id}' data-department_id='{$department_id}' data-name='{$employee_name}' class='row fw-flight-item ' >
-                                        <div class='col-12 flightStandard'>
-                                            <span class='staff_watch_box_center_100'>Unassigned</span>
-                                        </div>
-                                    </div>"
+                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-staff_sequences='0' data-add_line='1' class='row fw-flight-item'  onclick='openModal(this)'><div class='col-12 flightStandard'><span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
                     ];
                     $a++;
                 }
@@ -1436,6 +1432,7 @@ class StaffWatchController extends Controller
         $row                    = $request->get('row');
         $staff_sequences_id     = $request->get('staff_sequences_id');
         $employee_id     = $request->get('employee_id');
+        $add_line     = $request->get('add_line');
 
         $lines = StaffSequence::where('is_active', 1)
                         ->where('airport_id', $airport_id)
@@ -1446,7 +1443,7 @@ class StaffWatchController extends Controller
                         ->orderBy('row')
                         ->get();
         $employees = Employee::where('is_active', 1)->get();
-        return view('pages.staff-sequence.modals.change_line', compact('lines', 'row', 'staff_sequences_id', 'employees', 'employee_id'));
+        return view('pages.staff-sequence.modals.change_line', compact('lines', 'row', 'staff_sequences_id', 'employees', 'employee_id', 'airport_id', 'add_line'));
     }
     
     public function addRow(Request $request){
@@ -1581,11 +1578,21 @@ class StaffWatchController extends Controller
         ]);
         $id   = $request->get('staff_sequences_id');
         $row  = $request->get('row_number');
+        $airport_id  = $request->get('airport_id');
+        $employee_id  = $request->get('employee_id');
+        $date  = Carbon::parse($request->get('date'));
         $rowData =explode('-',$row);
-        if($rowData[0]=='emp'){
-            StaffSequence::where('id', $id)->update(['employee_id' => $rowData[1], 'row' => 0]);
+        if($id==0){
+                   StaffSequence::where('row', $rowData[1])
+                                ->where('airport_id', $airport_id)
+                                ->where('date', $date)
+                                ->update(['employee_id' =>$employee_id, 'row' => 0]);
         }else{
-            StaffSequence::where('id', $id)->update(['row' => $rowData[1], 'employee_id' => 0]);
+            if($rowData[0]=='emp'){
+                StaffSequence::where('id', $id)->update(['employee_id' => $rowData[1], 'row' => 0]);
+            }else{
+                StaffSequence::where('id', $id)->update(['row' => $rowData[1], 'employee_id' => 0]);
+            }
         }
         return response()->json(['success' => true, 'message' => 'Updated successfully. ']);
     }

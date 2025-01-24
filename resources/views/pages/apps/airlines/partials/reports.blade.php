@@ -3,6 +3,10 @@
         display: flex;
         justify-content: center
     }
+    
+    .airline-option span {display: inline-block;}
+    .airline-option span.airline-option-iata {width: 20px;}
+    .airline-option span.airline-option-icao {width: 27px;}
 </style>
 
 <div class="card my-2">
@@ -17,14 +21,23 @@
                     <div class="w-25px">
                     </div>
                     <div class="input-group justify-content-center">
-                        <select class="multiselect" name="airline[]" multiple>
+                        {{-- <select class="multiselect" name="airline[]" multiple>
                             @foreach ($airlines as $airline)
                                 <option value="{{ $airline->id }}" {{ in_array($airline->id, (array) request('airline')) ? 'selected' : '' }}>
                                     <span class=" mb-0 ml-0 w-35px"> {{ $airline->iata }} | {{ $airline->icao }} |
                                         {{ $airline->name }} </span>
+                                </option>    
+                            @endforeach
+                        </select> --}}
+
+
+                        <select autocomplete="off" class="input rounded" name="airline[]" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
+                            @foreach ($airlines as $airline)
+                                <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}"><span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | <span>{{ $airline->icao }}</span> | {{ $airline->name }}
                                 </option>
                             @endforeach
                         </select>
+
                     </div>
                 </div>
             </div>
@@ -295,6 +308,37 @@
     <link rel="stylesheet" href="{{ asset('multiselect/jquery.multiselect.css') }}">
 
     <script>
+
+        $('#airline').select2({
+                dropdownAutoWidth : true,
+                templateResult: formatAirlineOption,
+                templateSelection: formatAirlineOption
+            });
+
+
+            function formatAirlineOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                var $option = $(
+                    '<div class="airline-option">' +
+                    '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                    option.text.split('|')[2].trim() +
+                    '</div>'
+                );
+                return $option;
+            }
+
+                        jQuery('#airline').on('change', function() {
+                const $select = $(this);
+                const numSelected = $select.select2('data').length;
+                if (numSelected > 0) {
+                    $select.next('span.select2').find('ul').html(function() {
+                        return `<li class="class="select2-selection__choice">${numSelected} selected</li>`;
+                    });
+                }
+            });
         document.addEventListener('DOMContentLoaded', () => {
             const fromToRadio = document.getElementById('fromToRadio');
             const monthYearRadio = document.getElementById('monthYearRadio');

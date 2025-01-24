@@ -536,7 +536,7 @@
             </div>
         </div>
     </div>
-    <div class="card px-2 py-3 mt-4 ms-2 w-100">
+    <div class="card px-2 py-3 mt-4 w-100">
         <div class="row w-100">
             <div class="col-12 pe-0 mt-3">
                 <table class="w-100">
@@ -1616,7 +1616,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
         </thead>
         <tbody>
             <tr style="width: 40%;">
-                <td class="px-3 pt-2 border border-0 d-flex">
+                <td class="pt-2 border border-0 d-flex">
                     <div class="input-group mb-2">
                         <textarea type="text" name="flight_special" autocomplete="off" class="input rounded" id="flight_special"
                             rows="2">{{ $flight_details['flight']['flight_special'] }}</textarea>
@@ -1625,7 +1625,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                 </td>
             </tr>
             <tr class="border border-0">
-                <td class="px-3 pt-2 border border-0 d-flex">
+                <td class="pt-2 border border-0 d-flex">
                     <div class="input-group mb-2">
                         <textarea type="text" name="flight_booking_status" autocomplete="off" class="input rounded"
                             id="flight_booking_status" rows="2">{{ $flight_details['flight']['flight_booking_status'] }}</textarea>
@@ -1634,7 +1634,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                 </td>
             </tr>
             <tr class="border border-0">
-                <td class="px-3 pt-2 border border-0 d-flex">
+                <td class="pt-2 border border-0 d-flex">
                     <div class="input-group mb-2">
                         <textarea type="text" name="flight_schedule_info" autocomplete="off" class="input rounded"
                             id="flight_schedule_info" rows="2">{{ $flight_details['flight']['flight_schedule_info'] }}</textarea>
@@ -1643,7 +1643,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                 </td>
             </tr>
             <tr class="border border-0">
-                <td class="px-3 pt-2 border border-0 d-flex">
+                <td class="pt-2 border border-0 d-flex">
                     <div class="input-group mb-2">
                         <textarea type="text" name="flight_docs_check" autocomplete="off" class="input rounded"
                             id="flight_docs_check" rows="2">{{ $flight_details['flight']['flight_docs_check'] }}</textarea>
@@ -1652,7 +1652,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                 </td>
             </tr>
             <tr class="border border-0">
-                <td class="px-3 pt-2 border border-0 d-flex">
+                <td class="pt-2 border border-0 d-flex">
                     <div class="input-group mb-2">
                         <textarea type="text" name="flight_ramp" autocomplete="off" class="input rounded" id="flight_ramp"
                             rows="2">{{ $flight_details['flight']['flight_ramp'] }}</textarea>

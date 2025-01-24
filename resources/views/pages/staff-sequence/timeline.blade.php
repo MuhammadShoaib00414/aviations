@@ -457,6 +457,7 @@
                 let staff_sequences_id = $(element).attr('data-staff_sequences');
                 let row = $(element).attr('id');
                 let employee_id = $(element).attr('data-employee_id');
+                let add_line = $(element).attr('data-add_line');
                 let date = $('.dateFilter').val();
                 let airport_id = $('#airport').find(":selected").val();
                 let airport_name = $('#airport').find(":selected").text();
@@ -469,6 +470,7 @@
                         'employee_id': employee_id,
                         'date': date,
                         'airport_id': airport_id,
+                        'add_line': add_line,
                     },
                     success: function (data) {
                         $("#viewModal").addClass('Width60');
