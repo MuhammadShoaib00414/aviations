@@ -676,29 +676,51 @@
 
                         </thead>
                         <tbody>
-                             @if (!empty($flight_details['aircraft']))
+
+                            @php
+                                $aircraft = App\Models\Admin\Aircraft::where('id', $flight_details['aircraft']['id'])->first();
+                            @endphp
+
+                             @if (!empty($aircraft))
                                  <tr>
                                 <th class="text-center p-0">CAP</th>
-                                <td class="ps-3 border-bottom border-white border-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                        {{ $flight_details['aircraft']['config_a'] }}
-                                    </div>
-                                </td>
-                                <td class="border-bottom border-white border-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                        {{ $flight_details['aircraft']['config_c'] }}
-                                    </div>
-                                </td>
-                                <td class="border-bottom border-white border-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                        {{ $flight_details['aircraft']['config_w'] }}
-                                    </div>
-                                </td>
-                                <td class="border-bottom border-white border-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                        {{ $flight_details['aircraft']['config_y'] }}
-                                    </div>
-                                </td>
+
+                                    <td class="ps-3 border-bottom border-white border-3">
+                                        @if ($flight_details['flight']['capacity_f'] != null)
+                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                {{ $aircraft->config_a }}
+                                            </div>
+                                        @endif
+                                    </td>
+
+
+
+                                    <td class="border-bottom border-white border-3">
+                                        @if ($flight_details['flight']['capacity_j'] != null || $flight_details['flight']['capacity_c'] != null)
+                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                {{ $aircraft->config_c }}
+                                            </div>
+                                        @endif
+                                    </td>
+
+
+
+                                    <td class="border-bottom border-white border-3">
+                                        @if ($flight_details['flight']['capacity_s'] != null || $flight_details['flight']['capacity_w'] != null)
+                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                {{ $aircraft->config_w }}
+                                            </div>
+                                        @endif
+                                    </td>
+
+                                    <td class="border-bottom border-white border-3">
+                                        @if ($flight_details['flight']['capacity_m'] != null || $flight_details['flight']['capacity_y'] != null || $flight_details['airline']['flag_mvt_ldm'] == 1)
+                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                {{ $aircraft->config_y }}
+                                            </div>
+                                        @endif
+                                    </td>
+
                             </tr>
                              @endif
                             <tr>
@@ -742,15 +764,34 @@
                                     @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                         @if ($flight_details['flight']['capacity_y'] != null)
                                             <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                  {{ $flight_details['flight']['capacity_y'] }}
+                                                {{ $flight_details['flight']['capacity_y'] }}
                                             </div>
                                         @endif
-                                        @if ($flight_details['flight']['capacity_m'] != null)
-                                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                                    {{ $flight_details['flight']['capacity_y'] }}
-                                                </div>
+                                    @else
+                                        @if ($flight_details['flight']['capacity_m'] == null)
+
+                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                             {{ $flight_details['flight']['capacity_y'] }}
+                                            </div>
+                                        @elseif ($flight_details['flight']['capacity_m'] != null)
+                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                {{ $flight_details['flight']['capacity_m'] }}
+                                            </div>
                                         @endif
                                     @endif
+
+{{--                                    @if ($flight_details['airline']['flag_mvt_ldm'] == 1)--}}
+{{--                                        @if ($flight_details['flight']['capacity_y'] != null)--}}
+{{--                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">--}}
+{{--                                                {{ $flight_details['flight']['capacity_y'] }}--}}
+{{--                                            </div>--}}
+{{--                                        @endif--}}
+{{--                                        @if ($flight_details['flight']['capacity_m'] != null)--}}
+{{--                                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">--}}
+{{--                                                    {{ $flight_details['flight']['capacity_y'] }}--}}
+{{--                                                </div>--}}
+{{--                                        @endif--}}
+{{--                                    @endif--}}
 
                                 </td>
                             </tr>
