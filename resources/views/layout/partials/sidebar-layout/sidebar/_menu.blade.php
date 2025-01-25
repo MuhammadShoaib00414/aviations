@@ -65,7 +65,7 @@
         if($hasPermission){
         @endphp
         <div data-kt-menu-trigger="click"
-            class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('admin.*') ? 'here show' : '' }}">
+            class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('admin.*' , 'assets' , 'comments' ,'flights.index' ,'admin-list') ? 'here show' : '' }}">
             <span class="menu-link border border-light pe-2 rounded-0">
                 <span class="menu-icon">
                     <i class="fa fa-lg fa-fw fa-pencil-square"></i>
@@ -159,35 +159,41 @@
             @php
                 }
                 @endphp
-                @can('Assets')
-            <div class="menu-item pt-1">
-                <a class="menu-link border border-light pe-2 rounded-0"
-                    href="{{ route('assets') }}" target="_blank">
-                    <span class="menu-bullet ms-8">
-                        <span class="bullet bullet-dot"></span>
-                    </span>
-                    <span class="menu-title">Assets</span>
-                </a>
-            </div>
-            @endcan
-            @php
-                $module = \App\Models\Module::where('name','Comments')->with(['childModules.permission'])->first();
-                $user = auth()->user();
-                $hasPermission = $user->hasPermissionTo($module->name) ||
-                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-                if($hasPermission){
+                @php
+                  $module = \App\Models\Module::where('name', 'Assets')->with(['childModules.permission'])->first();
+                  $user = auth()->user();
+                  $hasPermission = $user->hasPermissionTo('Assets');
+                  if ($hasPermission) {
                 @endphp
-            <div class="menu-item pt-1">
-                <a class="menu-link border border-light pe-2 rounded-0"
-                    href="{{ url('/comment') }}" target="_blank">
-                    <span class="menu-bullet ms-8">
+                  <div class="menu-item pt-1">
+                     <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('assets') ? 'active' : '' }}"
+                     href="{{ route('assets') }}" target="_blank">
+                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
-                    </span>
-                    <span class="menu-title">Comments</span>
-                </a>
-            </div>
-
-            @php
+                     </span>
+                     <span class="menu-title">Assets</span>
+                     </a>
+                     </div>
+                @php
+                }
+                @endphp
+                @php
+                     $module = \App\Models\Module::where('name', 'Comments')->with(['childModules.permission'])->first();
+                     $user = auth()->user();
+                     $hasPermission = $user->hasPermissionTo($module->name) ||
+                     $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                     if ($hasPermission) {
+                @endphp
+                     <div class="menu-item pt-1">
+                     <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('comments') ? 'active' : '' }}"
+                     href="{{ route('comments') }}" target="_blank">
+                     <span class="menu-bullet ms-8">
+                        <span class="bullet bullet-dot"></span>
+                     </span>
+                     <span class="menu-title">Comments</span>
+                      </a>
+                     </div>
+                @php
                 }
                 @endphp
             <div>
@@ -199,7 +205,9 @@
                 if($hasPermission){
                 @endphp
                 <div class="menu-item pt-1">
-                    <a class="menu-link border border-light pe-2 rounded-0 " href="{{url('Delay-codes')}}"
+                    <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('Delay-codes') ? 'active' : '' }}"
+                    // <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('comments') ? 'active' : '' }}"
+                        href="{{url('Delay-codes')}}"
                         target="_blank">
                         <span class="menu-bullet ms-8">
                             <span class="bullet bullet-dot"></span>
@@ -210,9 +218,16 @@
                 @php
                 }
                 @endphp
-                @can('Device Registration')
-            <div class="menu-item pt-1">
-                <a class="menu-link border border-light pe-2 rounded-0"
+
+                @php
+                $module = \App\Models\Module::where('name','Device Registration')->with(['childModules.permission'])->first();
+                $user = auth()->user();
+                $hasPermission = $user->hasPermissionTo($module->name) ||
+                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                if($hasPermission){
+                @endphp           
+                 <div class="menu-item pt-1">
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('Device-registration') ? 'active' : '' }}"
                     href="{{ url('Device-registration') }}" target="_blank">
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
@@ -220,7 +235,10 @@
                     <span class="menu-title">Device Registration</span>
                 </a>
             </div>
-            @endcan
+            @php
+                }
+                @endphp
+
                 @php
                 $module = \App\Models\Module::where('name','Upload Delay Codes')->with(['childModules.permission'])->first();
                 $user = auth()->user();
@@ -229,7 +247,7 @@
                 if($hasPermission){
                 @endphp
                 <div class="menu-item pt-1">
-                    <a class="menu-link border border-light pe-2 rounded-0"
+                    <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.upload-delay-codes') ? 'active' : '' }}"
                         href="{{url('admin/upload-delay-codes')}}" target="_blank">
                         <span class="menu-bullet ms-8">
                             <span class="bullet bullet-dot"></span>
@@ -242,66 +260,69 @@
                 @endphp
             </div>
 
+                @php
+                    $module = \App\Models\Module::where('name','Email Notifications')->with(['childModules.permission'])->first();
+                    $user = auth()->user();
+                    $hasPermission = $user->hasPermissionTo($module->name) ||
+                    $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
 
-            @php
-                $module = \App\Models\Module::where('name','Email Notifications')->with(['childModules.permission'])->first();
-                $user = auth()->user();
-                $hasPermission = $user->hasPermissionTo($module->name) ||
-                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-                if($hasPermission){
+   
+                    $isActiveParent = request()->routeIs('admin.emailNotificationGroups.index') || 
+                                      request()->is('FHR') || 
+                                      request()->is('License-approval');
                 @endphp
-            <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion">
+                @if ($hasPermission)
+                <div data-kt-menu-trigger="click" 
+                     class="menu-item pt-1 menu-accordion {{ $isActiveParent ? 'here show' : '' }}">
 
-                <span class="menu-link border border-light pe-2 rounded-0">
-                    <span class="menu-bullet ms-8">
-                        <span class="bullet bullet-dot"></span>
+                    <span class="menu-link border border-light pe-2 rounded-0">
+                        <span class="menu-bullet ms-8">
+                            <span class="bullet bullet-dot"></span>
+                        </span>
+                        <span class="menu-title">Email Notifications</span>
+                        <span class="menu-arrow"></span>
                     </span>
-                    <span class="menu-title">Email Notifications</span>
-                    <span class="menu-arrow"></span>
-                </span>
-                <div class="menu-sub menu-sub-accordion innerMenu menu-active-bg" kt-hidden-height="209"
-                    style="display: none; overflow: hidden;">
 
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.emailNotificationGroups.index') ? 'active' : '' }}"
-                            href="{{ route('admin.emailNotificationGroups.index') }}" target="_blank">
-                            <span class="menu-bullet ms-8">
-                                <span class="bullet bullet-dot"></span>
-                            </span>
-                            <span class="menu-title">Delay Diversion</span>
-                        </a>
+                    <div class="menu-sub menu-sub-accordion innerMenu menu-active-bg" 
+                                kt-hidden-height="209" 
+                                style="{{ $isActiveParent ? 'display: block;' : 'display: none;' }}">
+
+                        <!-- Delay Diversion -->
+                        <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.emailNotificationGroups.index') ? 'active' : '' }}" 
+                               href="{{ route('admin.emailNotificationGroups.index') }}" target="_blank">
+                                <span class="menu-bullet ms-8">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Delay Diversion</span>
+                            </a>
+                        </div>
+
+                        <!-- FHR -->
+                        <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('FHR') ? 'active' : '' }}" 
+                               href="{{ url('FHR') }}" target="_blank">
+                                <span class="menu-bullet ms-8">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">FHR</span>
+                            </a>
+                        </div>
+
+                        <!-- License Approval -->
+                        <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('License-approval') ? 'active' : '' }}" 
+                               href="{{ url('License-approval') }}" target="_blank">
+                                <span class="menu-bullet ms-8">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">License Approval</span>
+                            </a>
+                        </div>
+
                     </div>
-
-
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('FHR')}}"
-                            target="_blank">
-                            <span class="menu-bullet ms-8">
-                                <span class="bullet bullet-dot"></span>
-                            </span>
-                            <span class="menu-title">FHR</span>
-                        </a>
-                    </div>
-
-
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0"
-                            href="{{url('License-approval')}}" target="_blank">
-                            <span class="menu-bullet ms-8">
-                                <span class="bullet bullet-dot"></span>
-                            </span>
-                            <span class="menu-title">License Approval</span>
-                        </a>
-                    </div>
-
                 </div>
-
-
-            </div>
-            @php
-                }
-                @endphp
-
+            @endif
             @php
                 $module = \App\Models\Module::where('name','Flight Type')->with(['childModules.permission'])->first();
                 $user = auth()->user();
@@ -352,7 +373,8 @@
                 if($hasPermission){
                 @endphp
             <div class="menu-item pt-1">
-                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('flights.index') ? 'active' : '' }}" href="{{ route('flights.index') }}"
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('flights.index') ? 'active' : '' }}"
+                     href="{{ route('flights.index') }}"
                     target="_blank">
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
@@ -431,8 +453,8 @@
                 if($hasPermission){
                 @endphp
             <div class="menu-item pt-1">
-
-                <a class="menu-link border border-light pe-2 rounded-0" href="{{url('modules')}}"
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('modules') ? 'active' : ''}}" 
+                 href="{{url('modules')}}"
                     target="_blank">
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
@@ -452,7 +474,8 @@
         if($hasPermission){
         @endphp
         <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0" href="{{url('roles')}}" target="_blank">
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('roles') ? 'active' : ''}}" 
+            href="{{url('roles')}}" target="_blank">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
                 </span>
@@ -471,7 +494,7 @@
             @endphp
         <div class="menu-item pt-1">
 
-            <a class="menu-link border border-light pe-2 rounded-0"
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('telephone/directory') ? 'active' : ''}}"
                 href="{{url('telephone/directory')}}"
                 target="_blank">
                 <span class="menu-bullet ms-8">
@@ -492,7 +515,8 @@
         if($hasPermission){
         @endphp
         <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/users-admin') }}"
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('users-admin') ? 'active' : ''}}" 
+            href="{{ url('/users-admin') }}"
                 target="_blank">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>

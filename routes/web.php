@@ -184,7 +184,7 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
     });
 
 
-    Route::view('admin/upload-delay-codes', 'pages.apps.delay_codes.upload_delay');
+    Route::view('admin/upload-delay-codes', 'pages.apps.delay_codes.upload_delay')->name('admin.upload-delay-codes');
     Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
     Route::view('/Create-Schedule', 'pages.apps.flight-schedule.Create-Schedule');
     Route::view('/Upload-Schedule', 'pages.apps.flight-schedule.Upload-Schedule');
@@ -225,7 +225,7 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
     Route::put('/asset-types/{id}', [AssetsController::class, 'updatetype']);
     // Route::view('/comment', 'pages.apps.comments.index');
 
-    Route::get('/comment', [CommentController::class, 'index']);
+    Route::get('/comment', [CommentController::class, 'index'])->name('comments');
     Route::POST('/comments-assign', [CommentController::class, 'create'])->name('comments.create');
     Route::POST('/comments-assign/{id}', [CommentController::class, 'create'])->name('comments.create.id');
     Route::get('/comments-assign/data', [CommentController::class, 'getComments'])->name('comments.assign.data');
@@ -269,7 +269,7 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
     Route::get('/export-to-excel-Airline', [BillingReportController::class, 'exportToExcelAirline'])->name('exportAirline.flights2');
 
 
-    Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index')->middleware('can:Device Registration');
+    Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index')->middleware('can:Device Registration')->name('admin.Device-Registration');
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
     Route::get('/', [DashboardController::class, 'index']);
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
