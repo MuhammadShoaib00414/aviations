@@ -79,7 +79,6 @@ class FlightController extends Controller
                 $query->where('created_by_email',2);
             }
 
-
             $query->whereNotNull('airline_id')->orderBy('scheduled_departure_time');
             return DataTables::of($query)
                 ->filter(function ($query) {
