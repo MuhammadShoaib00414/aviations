@@ -756,17 +756,28 @@
                             {{ $flight_details['departure_airport']['iata_code'] }}
                             -{{ $flight_details['arrival_airport']['iata_code'] }}
                         </td>
-                        <td class="border-0 text-center">
-                            <input type="text" name="pax_a_booked" autocomplete="off"
-                                   class="bookpax-input book-a-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                   placeholder="-" value="{{ $flight_details['flight']['pax_a_booked'] }}"
-                                   id="pax_a_booked">
-                            @php
-                                $booked_pax_row1_total += is_numeric($flight_details['flight']['pax_a_booked'])
-                                    ? $flight_details['flight']['pax_a_booked']
-                                    : 0;
-                            @endphp
-                        </td>
+                        @if ($flight_details['flight']['capacity_f'] != null)
+                            <td class="border-0 text-center">
+                                <input type="text" name="pax_a_booked" autocomplete="off"
+                                       class="bookpax-input book-a-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                       placeholder="-" value="{{ $flight_details['flight']['pax_a_booked'] }}"
+                                       id="pax_a_booked">
+                                @php
+                                    $booked_pax_row1_total += is_numeric($flight_details['flight']['pax_a_booked'])
+                                        ? $flight_details['flight']['pax_a_booked']
+                                        : 0;
+                                @endphp
+                            </td>
+                        @else
+                            <td class="border-0 text-center">
+                                <input type="text" name="pax_a_booked" autocomplete="off"
+                                       class="bookpax-input book-a-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                       placeholder="-"  disabled>
+
+                            </td>
+                        @endif
+
+
                         <td class="border-0 text-center">
                             <input type="text" name="pax_c_booked" autocomplete="off"
                                    class="bookpax-input book-b-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
