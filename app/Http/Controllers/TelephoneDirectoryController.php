@@ -314,26 +314,28 @@ class TelephoneDirectoryController extends Controller
     public function updateAirports(Request $request, $id)
     {
 
+        dd($request->all());
         try {
-            // Validate incoming request data
             $request->validate([
                 'airport_id' => 'required|string',
                 'department_id' => 'required|string',
                 'phone_number' => 'required|string',
-                'email' => 'required|string',
-                'location' => 'required|string'
+                'email' => 'required|string|email',
+                'location' => 'required|string',
             ]);
+
 
             // Find the airport record by ID
             $TelephoneDirectory = TelephoneDirectory::findOrFail($id);
+            // $TelephoneDirectory = TelephoneDirectory::where('id', $validated['AirportNum_Id'])->firstOrFail();
 
             // Update the record with new data
             $TelephoneDirectory->update([
-                'airport_id' => $request->airport_id,
-                'department_id' => $request->department_id,
-                'phone_number' => $request->phone_number,
-                'email' => $request->email,
-                'location' => $request->location,
+                'airport_id' => $request['airport_id'],
+                'department_id' => $request['department_id'],
+                'phone_number' => $request['phone_number'],
+                'email' => $request['email'],
+                'location' => $request['location'],
             ]);
 
             // Success message
