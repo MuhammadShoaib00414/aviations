@@ -304,41 +304,39 @@
 
 @push('scripts')
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
-
     <link rel="stylesheet" href="{{ asset('multiselect/jquery.multiselect.css') }}">
-
     <script>
 
         $('#airline').select2({
-                dropdownAutoWidth : true,
-                templateResult: formatAirlineOption,
-                templateSelection: formatAirlineOption
-            });
+            dropdownAutoWidth : true,
+            templateResult: formatAirlineOption,
+            templateSelection: formatAirlineOption
+        });
 
-
-            function formatAirlineOption(option) {
-                if (!option.id) {
-                    return option.text;
-                }
-                var $option = $(
-                    '<div class="airline-option">' +
-                    '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
-                    option.text.split('|')[2].trim() +
-                    '</div>'
-                );
-                return $option;
+        function formatAirlineOption(option) {
+            if (!option.id) {
+                return option.text;
             }
+            var $option = $(
+                '<div class="airline-option">' +
+                '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                option.text.split('|')[2].trim() +
+                '</div>'
+            );
+            return $option;
+        }
 
-                        jQuery('#airline').on('change', function() {
-                const $select = $(this);
-                const numSelected = $select.select2('data').length;
-                if (numSelected > 0) {
-                    $select.next('span.select2').find('ul').html(function() {
-                        return `<li class="class="select2-selection__choice">${numSelected} selected</li>`;
-                    });
-                }
-            });
+        jQuery('#airline').on('change', function() {
+            const $select = $(this);
+            const numSelected = $select.select2('data').length;
+            if (numSelected > 0) {
+                $select.next('span.select2').find('ul').html(function() {
+                    return `<li class="class="select2-selection__choice">${numSelected} selected</li>`;
+                });
+            }
+        });
+
         document.addEventListener('DOMContentLoaded', () => {
             const fromToRadio = document.getElementById('fromToRadio');
             const monthYearRadio = document.getElementById('monthYearRadio');
@@ -418,7 +416,6 @@
             toggleInputs();
         });
 
-
         $('.multiselect').multiselect({
             search: true,
             selectAll: true,
@@ -429,115 +426,9 @@
         });
 
         $(document).ready(function () {
-
-
-
-            function loadTableData(filters = {}) {
-                const tableID = '#kt_airline_reports_monthly';
-                const sectionID = '#monthly';
-                // Determine if grouping by airport is enabled
-                const groupByAirport = filters?.group_by_airport || false;
-                if ($.fn.DataTable.isDataTable(tableID)) {
-                    $(tableID).DataTable().clear().destroy();
-                }
-
-                $('.content-section').hide();
-                $(sectionID).show();
-
-                const columns = [{
-                    title: 'No',
-                    data: null,
-                    render: (data, type, row, meta) => meta.row + 1,
-                },
-                {
-                    title: 'Airline',
-                    data: 'name'
-                },
-                {
-                    title: 'ICAO',
-                    data: 'icao'
-                },
-                {
-                    title: 'IATA',
-                    data: 'iata'
-                },
-                {
-                    title: 'Total Flights',
-                    data: 'flights_count',
-                    class: 'text-nowrap text-center'
-                },
-                {
-                    title: new Date().getFullYear().toString(),
-                    data: 'flights_' + new Date().getFullYear(),
-                    class: 'text-center'
-                },
-
-                ];
-
-                const thead = $(`${tableID} thead`);
-                const headerRow = $('<tr></tr>');
-                columns.forEach((col) => {
-                    headerRow.append(`<th class="text-center px-3">${col.title}</th>`);
-                });
-                thead.html(headerRow);
-                if (!$.fn.DataTable.isDataTable('#kt_airline_reports_monthly')) {
-                    $(tableID).DataTable({
-                        processing: true,
-                        searching: true,
-                        paging: true,
-                        pageLength: 500,
-                        lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                        dom: 'lfrtip',
-                        fixedHeader: true,
-                        scrollX: true, // Enable horizontal scrolling
-                        fixedColumns: {
-                            leftColumns: 5 // Freeze the first three columns
-                        },
-                        language: {
-                            info: "_TOTAL_ entries"
-                        },
-                        ajax: {
-                            url: '/admin/airlines',
-                            type: 'GET',
-                            data: {
-                                tab: 'reports',
-                                ...filters,
-                                group_by_airport: $('#flexCheckChecked').is(':checked')
-                            },
-                            dataSrc: function (json) {
-                                json.data.forEach((row) => {
-                                    const key = `flights_${new Date().getFullYear()}`;
-                                    if (!row.hasOwnProperty(key)) {
-                                        row[key] = 0;
-                                    }
-                                });
-                                console.log('data 2', json.data);
-                                return json.data;
-                            },
-                        },
-                        columns: columns,
-                        // lengthMenu: [
-                        //     [10, 25, 50, 100, 500],
-                        //     [10, 25, 50, 100, 500]
-                        // ],
-
-                    });
-                }
-                /*$('#report_tab').on('click', function () {
-
-                    // $('#approvedstaff_table').hide(); // Hide the first table
-                    // $('#approvedstaff_tables_edit').show(); // Show the edit table
-
-                    // Ensure proper column alignment for the edit table
-                    var table = $('#kt_airline_reports_monthly').DataTable();
-                    table.columns.adjust().fixedColumns().relayout();
-                });*/
-            }
-            
             $(document).on('click', '#report_tab', function () {
                 $('#generateButton').trigger('click');
             });
-
 
             $('#generateButton').on('click', function () {
 
@@ -573,53 +464,6 @@
                 var period = $('#tabSelector').val();
                 var type = $('select[name="type"]').val();
                 var filterCriteria = $("input[name='filterType']:checked").val()??'monhtYear';
-
-                // $(tableID).DataTable({
-                //     processing: true,
-                //     searching: true,
-                //     paging: true,
-                //     pageLength: 500,
-                //     lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                //     dom: 'lfrtip',
-                //     fixedHeader: true,
-                //     scrollX: true,
-                //     fixedColumns: {
-                //         leftColumns: 5
-                //     },
-                //     language: {
-                //         info: "_TOTAL_ entries"
-                //     },
-                //     ajax: {
-                //         url: '/admin/airlines',
-                //         type: 'GET',
-                //         data: {
-                //             tab: 'reports',
-                //             airline: selectedAirlines,
-                //             airport: selectedAirports,
-                //             date_from: dateFrom,
-                //             date_to: dateTo,
-                //             month: selectedMonths,
-                //             year: selectedYears,
-                //             period: period,
-                //             type: type,
-                //             filterCriteria:filterCriteria,
-                //             group_by_airport: $('#flexCheckChecked').is(':checked')
-                //         },
-                //         dataSrc: function (json) {
-                //             const dynamicColumns = json.all_columns || [];
-                //             json.data.forEach(row => {
-                //                 dynamicColumns.forEach(column => {
-                //                     if (!row.hasOwnProperty(column)) {
-                //                         row[column] = 0;
-                //                     }
-                //                 });
-                //             });
-                //             return json.data;
-                //         }
-                //     },
-                //     columns: columns,
-                //     pageLength: 500,
-                // });
 
                 $.ajax({
                     url: '/admin/airlines',
@@ -689,16 +533,15 @@
                     }
                 });
             });
-
-
         });
+
         $('#flexCheckChecked').on('change', function () {
             if ($('#generateButton').length) {
                 $('#generateButton').click();
             } else {
-                loadTableData({
-                    group_by_airport: this.checked
-                });
+                // loadTableData({
+                //     group_by_airport: this.checked
+                // });
             }
         });
     </script>
