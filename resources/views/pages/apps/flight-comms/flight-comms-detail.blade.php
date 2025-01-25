@@ -348,7 +348,7 @@
             </div>
             {{-- Bottom Tab --}}
 
-            <div id="toggleTab" style="display:none;" class="scroll-y" style="height:280px;">
+            <div id="toggleTab" style="display:none;" style="height:280px;">
                 <div
                     class="row d-flex align-items-center px-0 flightCommsLowerTab text-dark fw-bold border-0 m-2 my-0 rounded pb-0">
                     <div class="col-lg-10 col-md-12 col-sm-6 px-0">

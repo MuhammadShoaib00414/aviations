@@ -275,7 +275,7 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <form id="addAirportNumberForms">
+                <form id="addAirportNumberForm">
                     @csrf
                     <div class="modal-body py-2">
                         <div class="row">
@@ -298,7 +298,7 @@
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Location</label>
-                                <input required type="text" name="location" class="input rounded">
+                                <input required type="text" name="location" class="input rounded" id="location">
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Department</label>
@@ -313,11 +313,11 @@
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Phone</label>
-                                <input required type="text" name="phone_number" class="input rounded">
+                                <input required type="text" name="phone_number" class="input rounded" id="phone_number">
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Email</label>
-                                <input required type="email" name="email" class="input rounded">
+                                <input required type="email" name="email" class="input rounded" id="email">
                             </div>
                         </div>
                     </div>
@@ -677,10 +677,10 @@
                 });
 
                 // AirportCode
-                $("#addAirportNumberForms").submit(function(event) {
+                $("#addAirportNumberForm").submit(function(event) {
                     event.preventDefault();
 
-                    var form = $("#addAirportNumberForms")[0];
+                    var form = $("#addAirportNumberForm")[0];
                     var airportFormData = new FormData(form); // Corrected this line
 
                     $("#airportSubmitButton").prop("disabled", true);
@@ -689,40 +689,33 @@
                     const url = AirportNumber_id ?
                         `directory/airports/${AirportNumber_id}` :
                         'directory/airports/store';
+
                     const method = AirportNumber_id ? 'PUT' : 'POST';
 
                     if (AirportNumber_id) {
                         airportFormData.append('_method', 'PUT');
                     }
+                    console.log([...airportFormData]); // Log the form data to check what is being sent
 
                     $.ajax({
                         url: url,
-                        type: method, // Use the dynamic method here
+                        type: 'POST', // Use the dynamic method here
                         data: airportFormData,
                         processData: false,
                         contentType: false,
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
-                                'content') // Add CSRF token here
-                        },
                         success: function(response) {
                             $('#flash-message-container').html(response.flasher);
                             $('#addairportNum').modal('hide');
                             $('#airportTelephoneTable').DataTable().ajax.reload(null, false);
-                            $('#AirportNumber_id').val(response.id);
-                            $('#airport_id').val(response.airport_id);
-                            $('#department_id').val(response.department_id);
-                            $('#phone_number').val(response.phone_number);
-                            $('#email').val(response.email);
-                            $('#location').val(response.location);
                             $("#airportSubmitButton").prop("disabled", false);
-                            $('#addAirportNumberForms')[0].reset();
+                            $('#addAirportNumberForm')[0].reset();
                         },
                         error: function(xhr) {
                             console.error(xhr);
                         }
                     });
                 });
+
 
                 $('#airportTelephoneTable').DataTable({
                     serverSide: false,

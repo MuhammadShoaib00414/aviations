@@ -54,7 +54,7 @@
 <div class="container">
     <div class="row">
         <div class="col-lg-6 col-sm-6 mt-3">
-            <div class="tables-structure tabLowerTrc1 min-h-95px ms-2 my-0 me-0 ps-0">
+            <div class="tables-structure tabLowerTrc1 min-h-95px m-0 ps-0">
                 <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-75px">CKIN INFO</div>
                 <div class="row w-100 ms-1 mt-2">
                     {{-- <div class="col d-flex p-0">
@@ -221,7 +221,7 @@
     </div>
     <div class="row w-100 ms-0 mt-3">
         <div class="col-lg-4 col-sm-6 pe-2 ps-0 mt-3">
-            <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
+            <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px m-0 ps-0">
                 <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-90px">BOOKED PAX</div>
                 <div class="d-flex justify-content-center">
                     <table>
@@ -306,7 +306,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-lg-4 col-sm-6 pe-2 ps-0 mt-3 ">
+        <div class="col-lg-4 col-sm-6 px-0 mt-3 ">
             <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
                 <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-75px">CATERING</div>
                 <div class="d-flex justify-content-center">
@@ -375,7 +375,7 @@
     </div>
     <div class="row w-100 ms-0 mt-3">
         <div class="col-lg-4 col-sm-6 pe-2 ps-0 mt-3">
-            <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
+            <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px m-0 ps-0">
                 <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-70px">PAX TYPE</div>
                 <div class="d-flex justify-content-center">
                     <table>
@@ -460,7 +460,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-lg-4 col-sm-6 pe-2 ps-0 mt-3">
+        <div class="col-lg-4 col-sm-6 px-0 mt-3">
             <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
                 <div class="d-flex justify-content-center">
                     <div class="mt-n6 ps-1 ms-4 bg-white fs-7 w-115px">
@@ -513,7 +513,7 @@
     </div>
     <div class="row w-100 ms-0 mt-3">
         <div class="col-lg-8 col-sm-6 pe-2 ps-0 mt-3">
-            <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px py-0 ms-2 my-0 me-0 ps-0">
+            <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px py-0 m-0 ps-0">
                 <div class="mt-n4 ps-1 ms-6 bg-white fs-7 w-115px">
                     FLIGHT BRIEFING
                 </div>
@@ -636,7 +636,7 @@
                 </table>
             </div>
         </div>
-        <div class="col-lg-4 col-sm-6 pe-0 ps-0 mt-3">
+        <div class="col-lg-4 col-sm-6 px-0 mt-3">
             <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
                 <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-115px">CONFIGURATION</div>
                 <div class="d-flex justify-content-center">
