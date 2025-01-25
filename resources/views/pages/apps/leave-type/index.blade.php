@@ -138,7 +138,7 @@
                                         </div>
                                         <div class="modal-footer pt-0">
                                             <!-- Delete button -->
-                                            <form action="{{ route('admin.leave-type.destroy', $leavetype->id) }}" method="POST">
+                                            <form action="{{ route('hr.leave-type.destroy', $leavetype->id) }}" method="POST">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-danger btn-sm">Delete</button>
@@ -164,7 +164,7 @@
                                             </button>
                                         </div>
                                         <div class="modal-body py-2">
-                                            <form action="{{ route('admin.leave-type.update', $leavetype->id) }}" method="POST">
+                                            <form action="{{ route('hr.leave-type.update', $leavetype->id) }}" method="POST">
                                                 @csrf
                                                 @method('PUT')
                                                 <div class="row">
@@ -196,7 +196,7 @@
             </div>
         </div>
         {{-- add leave --}}
-        <form action="{{ route('admin.leave-type.store') }}" method="POST">
+        <form action="{{ route('hr.leave-type.store') }}" method="POST">
             @csrf
             <div class="modal fade" id="addNewLeaveType" tabindex="-1" role="dialog" aria-hidden="true">
                 <div class="modal-dialog" role="document">

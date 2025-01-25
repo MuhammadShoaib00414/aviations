@@ -215,7 +215,7 @@
                                     <button type="button" class="submitButton" data-bs-dismiss="modal"
                                         aria-label="Close">Cancel</button>
                                     <!-- Delete button -->
-                                    <form action="{{ route('admin.public-holiday.destroy', $data->id) }}"
+                                    <form action="{{ route('hr.public-holiday.destroy', $data->id) }}"
                                         method="POST">
                                         @csrf
                                         @method('DELETE')
@@ -243,7 +243,7 @@
                                     </button>
                                 </div>
                                 <div class="modal-body py-2">
-                                    <form action="{{ route('admin.public-holiday.update', $data->id) }}"
+                                    <form action="{{ route('hr.public-holiday.update', $data->id) }}"
                                         method="POST">
                                         @csrf
                                         @method('PUT')
@@ -320,7 +320,7 @@
         </table>
     </div>
 
-    <form action="{{ route('admin.public-holiday.store') }}" method="POST">
+    <form action="{{ route('hr.public-holiday.store') }}" method="POST">
         @csrf
         <div class="modal fade" id="holiday" tabindex="-1" role="dialog" aria-labelledby="holidayLabel"
             aria-hidden="true">
