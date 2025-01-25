@@ -780,18 +780,6 @@
                                         @endif
                                     @endif
 
-{{--                                    @if ($flight_details['airline']['flag_mvt_ldm'] == 1)--}}
-{{--                                        @if ($flight_details['flight']['capacity_y'] != null)--}}
-{{--                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">--}}
-{{--                                                {{ $flight_details['flight']['capacity_y'] }}--}}
-{{--                                            </div>--}}
-{{--                                        @endif--}}
-{{--                                        @if ($flight_details['flight']['capacity_m'] != null)--}}
-{{--                                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">--}}
-{{--                                                    {{ $flight_details['flight']['capacity_y'] }}--}}
-{{--                                                </div>--}}
-{{--                                        @endif--}}
-{{--                                    @endif--}}
 
                                 </td>
                             </tr>

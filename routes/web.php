@@ -1088,7 +1088,7 @@ Route::any('/flight-comm/get_trc_form', [FlightCommController::class, 'get_upper
 Route::any('/flight-comm/get_ckin_form', [FlightCommController::class, 'get_upperCKIN_form']);
 Route::any('/flight-comm/get_sod_form', [FlightCommController::class, 'get_sod_form']);
 Route::get('/getEmployeesByService/{id}', [FlightCommController::class, 'getEmployeesByService']);
-
+Route::any('/flight-comm/get_arr_form', [FlightCommController::class, 'get_upperARR_form']);
 
 Route::get('/update-sequence/{date}', function ($date) {
     // FlightSequence::truncate();

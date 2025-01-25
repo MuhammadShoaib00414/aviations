@@ -65,19 +65,19 @@
                 </div>
                 <div class=" fs-7">
                     ATA : <span class="fw-bold fs-6">
-                             @if ($flight->ata)
-                            : {{ date('d M y H:i', strtotime($flight->ata)) }}
+                             @if ($flight->datetime == $flight->ata)
+                            {{$flight->ata ?  date('d H:i', strtotime($flight->ata)) : ''}}
                             @else
-
+                            {{$flight->ata ?  date('d M y H:i', strtotime($flight->ata)) : ''}}
                             @endif
                     </span>
                 </div>
                 <div class=" fs-7">
                     ATD : <span class="fw-bold fs-6">
-                         @if ($flight->atd)
-                            : {{ date('d M y H:i', strtotime($flight->atd)) }}
+                        @if ($flight->datetime == $flight->atd)
+                            {{ $flight->atd ? date('d H:i', strtotime($flight->atd)) : '' }}
                         @else
-
+                            {{ $flight->atd ? date('d M y H:i', strtotime($flight->atd)) : '' }}
                         @endif
                     </span>
                 </div>
