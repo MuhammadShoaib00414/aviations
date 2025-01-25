@@ -171,6 +171,8 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
         Route::get('/create-flight-schedule/{id}', [FlightScheduleController::class, 'createFlightSchedule'])->name('occ.createFlightSchedule')->middleware('can:Single Flight Detail Create');
         Route::post('/save-flight-schedule', [FlightScheduleController::class, 'saveFlightSchedule'])->name('occ.saveFlightSchedule')->middleware('can:Create Schedule Create');
         Route::view('/flight-history', 'pages.apps.flight-tracker.flight-history');
+
+        
     });
 
     Route::prefix('flight')->group(function () {
@@ -183,6 +185,11 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
         Route::get('/save-flight-staff-list', [FlightWatchController::class, 'saveFlightNotes'])->name('save.flight.staff-list');
     });
 
+    Route::view('/Pax-report', 'pages.apps.occ.pax-report');
+
+    Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('occ.opsreport');
+    Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('occ.flight-tracker.index');
+    Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('occ.monthlystatics');
 
     Route::view('admin/upload-delay-codes', 'pages.apps.delay_codes.upload_delay')->name('admin.upload-delay-codes');
     Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
@@ -319,6 +326,11 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
             Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
             Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff List');
             Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List');
+            Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index')->middleware('can:Departments');
+            Route::resource('department-organisation', OrganizationController::class)->middleware('can:Department Organization');
+            Route::resource('leave-type', LeaveTypeController::class);
+            Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Departments Public Holiday');
+            Route::view('/payroll-hours/report', 'pages.apps.hr-module.payroll.payroll-hours-report')->name('hr.Payroll');
 
             Route::get('/hr/staff/service', [StaffController::class, 'StaffServices'])->name('staff-service.index');
         });
@@ -831,14 +843,12 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
 
         //        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
-        Route::view('/payroll-hours', 'pages.apps.hr-module.payroll.payroll-hours-report');
         Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
         Route::view('/By-station', 'pages.apps.occ.punctuality.by-station');
         Route::view('/Uld-report', 'pages.apps.occ.uld-report');
         Route::view('/Report', 'pages.apps.occ.uld-inner');
         Route::view('/Scm-report', 'pages.apps.occ.scm-report');
         // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
-        Route::view('/Pax-report', 'pages.apps.occ.pax-report');
         Route::view('/Pax-detailed-report', 'pages.apps.occ.pax-detailed');
         Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
         Route::view('/Pax-transfer-report', 'pages.apps.occ.pax-transfer-report');
@@ -853,7 +863,6 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
         // Route::view('/Department-position','pages.apps.Department.inner-position');
         // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
         Route::get('/Delay-codes', [AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
-        Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('opsreport');
         Route::get('/OPS-report-data', [OpsReportController::class, 'OpsReportData'])->name('ops.report.data');
 
 
@@ -864,9 +873,7 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
 
 
         // publicholiday
-        Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Departments Public Holiday');
         //leave
-        Route::resource('leave-type', LeaveTypeController::class);
 
         Route::resource('staff-roster', RosterController::class);
         Route::get('/get-employees-by-airport', [RosterController::class, 'getEmployeesByAirport'])->name('getEmployeesByAirport');
@@ -890,7 +897,6 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
 
 
         //department
-        Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index')->middleware('can:Departments');
         Route::get('/departments/create', [DepartmentController::class, 'create'])->name('departments.create');
         Route::post('/departments', [DepartmentController::class, 'store'])->name('departments.store');
         Route::put('/update/{id}', [DepartmentController::class, 'update'])->name('departments.update');
@@ -909,7 +915,6 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
 
         // department-Organization
 
-        Route::resource('department-organisation', OrganizationController::class)->middleware('can:Department Organization');
         Route::get('/organisation-department/{id}', [OrganizationController::class, 'SeprateOrganisation']);
 
 
@@ -953,7 +958,6 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
         Route::view('/flight-tracker-html', 'pages.apps.flight-tracker.index_html');
         Route::view('/flight-tracker-history', 'pages.apps.flight-tracker.flighttracker');
 
-        Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('flight-tracker.index');
 
         Route::get('flight-tracker-data', [FlightTrackerController::class, 'flightTrackerData'])->name('flight-tracker.flightTrackerData')->middleware('can:Flight Tracker Flights View');
         Route::get('ft-flight-messages', [FlightTrackerController::class, 'flightMessages'])->name('flight-tracker.flightMessages')->middleware('can:Flights Messages View');
@@ -964,7 +968,6 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
         Route::get('fth-flight-messages', [FlightTrackerController::class, 'flightTrackerHistoryFlightMessages'])->name('flight-tracker.flightTrackerHistoryFlightMessages');
 
         //Flight Tracker End
-        Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('monthlystatics');
         Route::get('/Monthly-Statics-data', [MonthlyStaticsController::class, 'getMonthlyStaticsData'])->name('monthly.statics.data');
         Route::view('/User-Tracking', 'pages.apps.user-tracking.index');
         Route::view('/live-traffic', 'pages.apps.security.live-traffic');
