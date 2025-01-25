@@ -917,6 +917,7 @@ class FlightCommController extends Controller
 
     public function check_in_save(Request $request)
     {
+//        return $request->all();
 
         $ckin_staff_ids = [];
         $ckin_staff_names = [];
@@ -992,6 +993,7 @@ class FlightCommController extends Controller
         $flight = Flight::where('id', $flight_id)->first();
         $flight_details = \App\Http\Resources\FlightWatchModalResource::make($flight)->toArray($request);
 
+
         //First Group Begin
 
         $aircraft = Aircraft::where('id', $flight->aircraft_id)->first();
@@ -1012,6 +1014,33 @@ class FlightCommController extends Controller
         $capacity_j = "";
         $capacity_s = "";
         $capacity_m = "";
+
+        $config_a  = $request->config_a ?? null;
+        $config_c  = $request->config_c ?? null;
+        $config_w  = $request->config_w ?? null;
+        $config_y  = $request->config_y ?? null;
+
+
+        $aircraft = Aircraft::where('id', $flight->aircraft_id)->first();
+        if (!empty($aircraft)) {
+            if(!empty($config_a)){
+                $aircraft->config_a = $config_a;
+            }
+            if(!empty($config_c)){
+                $aircraft->config_c = $config_c;
+            }
+            if(!empty($config_w)){
+                $aircraft->config_w = $config_w;
+            }
+            if(!empty($config_y)){
+                $aircraft->config_y = $config_y;
+            }
+            $aircraft->save();
+        }
+
+
+
+
 
 
         if (!is_null($request->cfg_capacity_a) && $request->cfg_capacity_a != '-') {
@@ -1084,7 +1113,8 @@ class FlightCommController extends Controller
             $flight->capacity_m = $capacity_m;
         }
 
-        if (!empty($capacity_a) || !empty($capacity_c) || !empty($capacity_w) || !empty($capacity_y) || !empty($capacity_j) || !empty($capacity_s) || !empty($capacity_m)) {
+        if (!empty($capacity_a) || !empty($capacity_c) || !empty($capacity_w) || !empty($capacity_y) || !empty($capacity_j) || !empty($capacity_s) || !empty($capacity_m)
+            || !empty($config_a) || !empty($config_c) || !empty($config_w) || !empty($config_y)) {
 
             $capacity_f = !empty($capacity_a) ? $request->cfg_capacity_a : $flight_details['flight']['capacity_f'];
             $capacity_j = !empty($capacity_j) ? $request->cfg_capacity_j : $flight_details['flight']['capacity_j'];
@@ -1093,6 +1123,13 @@ class FlightCommController extends Controller
             $capacity_w = !empty($capacity_w) ? $request->cfg_capacity_w : $flight_details['flight']['capacity_w'];
             $capacity_m = !empty($capacity_m) ? $request->cfg_capacity_m : $flight_details['flight']['capacity_m'];
             $capacity_y = !empty($capacity_y) ? $request->cfg_capacity_y : $flight_details['flight']['capacity_y'];
+
+            $config_a = !empty($config_a) ? $config_a : $flight_details['aircraft']['config_a'];
+            $config_c = !empty($config_c) ? $config_c : $flight_details['aircraft']['config_c'];
+            $config_w = !empty($config_w) ? $config_w : $flight_details['aircraft']['config_w'];
+            $config_y = !empty($config_y) ? $config_y : $flight_details['aircraft']['config_y'];
+
+
 
             $aircraftTypeIcao = "";
             $aircraftTypeIata = "";
@@ -1160,10 +1197,18 @@ class FlightCommController extends Controller
                 $group_first .= '<td></td>';
             }
 
-            $group_first .= '</tr>
-                        <tr>
-                            <td>CFG</td>
-                            <td>' . $capacity_f . '</td>';
+            $group_first .= '
+             <tr>
+                <td>CAP</td>
+                <td>' . $config_a . '</td>
+                <td>' . $config_c . '</td>
+                <td>' . $config_w . '</td>
+                <td>' . $config_y . '</td>
+            </tr>
+
+            <tr>
+            <td>CFG</td>
+            <td>' . $capacity_f . '</td>';
 
             if (!empty($capacity_j)) {
                 $group_first .= '<td>' . $capacity_j . '</td>';
@@ -2110,8 +2155,8 @@ class FlightCommController extends Controller
             $stdmeal = "STD MEAL";
 
             $group_12 .= '<td>' . $stdmeal . '</td>';
-            $group_12 .= '<td>' . $std_meal_c . '</td>';
             $group_12 .= '<td>' . $std_meal_f . '</td>';
+            $group_12 .= '<td>' . $std_meal_c  . '</td>';
             $group_12 .= '<td>' . $std_meal_w . '</td>';
             $group_12 .= '<td>' . $std_meal_y . '</td>';
             $group_12 .= '<td>' . (($std_meal_c ?? 0) + ($std_meal_f ?? 0) + ($std_meal_w ?? 0) + ($std_meal_y ?? 0)) . '</td>';

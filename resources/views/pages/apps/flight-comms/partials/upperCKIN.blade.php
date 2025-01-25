@@ -322,50 +322,51 @@
                         <tr>
                             <td class="ps-3">
                                 <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
-                                    @if(isset($flight_details['flight']['catering']['std_meal_f']) || isset($flight_details['flight']['catering']['spcl_meal_f']))
-                                        {{ (floatval($flight_details['flight']['catering']['std_meal_f'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_f'] ?? 0)) }}
-                                    @else
-                                        ''
-                                    @endif
+                                    {{
+                                        isset($flight_details['flight']['catering']['std_meal_f']) || isset($flight_details['flight']['catering']['spcl_meal_f'])
+                                        ? ((floatval($flight_details['flight']['catering']['std_meal_f'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_f'] ?? 0)) ?: '')
+                                        : ''
+                                    }}
                                 </div>
                             </td>
                             <td>
                                 <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
-                                    @if(isset($flight_details['flight']['catering']['std_meal_c']) || isset($flight_details['flight']['catering']['spcl_meal_c']))
-                                        {{ (floatval($flight_details['flight']['catering']['std_meal_c'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_c'] ?? 0)) }}
-                                    @else
-                                        ''
-                                    @endif
+                                    {{
+                                        isset($flight_details['flight']['catering']['std_meal_c']) || isset($flight_details['flight']['catering']['spcl_meal_c'])
+                                        ? ((floatval($flight_details['flight']['catering']['std_meal_c'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_c'] ?? 0)) ?: '')
+                                        : ''
+                                    }}
                                 </div>
                             </td>
                             <td>
                                 <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
-                                    @if(isset($flight_details['flight']['catering']['std_meal_w']) || isset($flight_details['flight']['catering']['spcl_meal_w']))
-                                        {{ (floatval($flight_details['flight']['catering']['std_meal_w'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_w'] ?? 0)) }}
-                                    @else
-                                        ''
-                                    @endif
+                                    {{
+                                        isset($flight_details['flight']['catering']['std_meal_w']) || isset($flight_details['flight']['catering']['spcl_meal_w'])
+                                        ? ((floatval($flight_details['flight']['catering']['std_meal_w'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_w'] ?? 0)) ?: '')
+                                        : ''
+                                    }}
                                 </div>
                             </td>
                             <td>
                                 <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
-                                    @if(isset($flight_details['flight']['catering']['std_meal_y']) || isset($flight_details['flight']['catering']['spcl_meal_y']))
-                                        {{ (floatval($flight_details['flight']['catering']['std_meal_y'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_y'] ?? 0)) }}
-                                    @else
-                                        ''
-                                    @endif
+                                    {{
+                                        isset($flight_details['flight']['catering']['std_meal_y']) || isset($flight_details['flight']['catering']['spcl_meal_y'])
+                                        ? ((floatval($flight_details['flight']['catering']['std_meal_y'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_y'] ?? 0)) ?: '')
+                                        : ''
+                                    }}
                                 </div>
                             </td>
                             <td>
                                 <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
-                                    @if(isset($flight_details['flight']['catering']['std_meal_inf']) || isset($flight_details['flight']['catering']['spcl_meal_inf']))
-                                        {{ (floatval($flight_details['flight']['catering']['std_meal_inf'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_inf'] ?? 0)) }}
-                                    @else
-                                        ''
-                                    @endif
+                                    {{
+                                        isset($flight_details['flight']['catering']['std_meal_inf']) || isset($flight_details['flight']['catering']['spcl_meal_inf'])
+                                        ? ((floatval($flight_details['flight']['catering']['std_meal_inf'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_inf'] ?? 0)) ?: '')
+                                        : ''
+                                    }}
                                 </div>
                             </td>
                         </tr>
+
                         </tbody>
                     </table>
                 </div>
@@ -478,12 +479,12 @@
                         <tbody>
                             <td class="ps-3">
                                 <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                    45
+                                    {{$lastCkin->baggage_ckin_pcs ?? ''}}
                                 </div>
                             </td>
                             <td>
                                 <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                    236
+                                     {{ $lastCkin->baggage_ckin_wt ?? '' }}
                                 </div>
                             </td>
                         </tbody>
@@ -496,12 +497,12 @@
                         <tbody>
                             <td>
                                 <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                    78
+                                    {{$lastCkin->baggage_gate_pcs ?? ''}}
                                 </div>
                             </td>
                             <td>
                                 <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                    786
+                                    {{$lastCkin->baggage_gate_wt ?? ''}}
                                 </div>
                             </td>
                         </tbody>
