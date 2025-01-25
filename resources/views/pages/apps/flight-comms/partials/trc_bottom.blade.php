@@ -268,9 +268,9 @@
                     <tr>
                         <td class="fs-9 text-dark">UPLIFTED</td>
                         <td class="border-0 text-center">
-                            <input type="text" name="" autocomplete="off"
+                            <input type="text" name="uplifted" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value=" " id="">
+                                value="{{ !empty($flight_details['flight']['uplifted']) ? $flight_details['flight']['uplifted'] : '' }} " id="uplifted">
                         </td>                        <td class="fs-9 text-dark">CAPTAIN</td>
                         <td class="border-0  px-1" colspan="5">
                             <input type="input" value="{{ !empty($lastTrc) ? $lastTrc->captain : '' }}"

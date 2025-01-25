@@ -3839,9 +3839,10 @@ class FlightCommController extends Controller
         $taxi = $request->taxi ? $request->taxi : "";
         $tof_fuel = $request->tof_fuel ? $request->tof_fuel : "";
         $trip = $request->trip ? $request->trip : "";
+        $uplifted = $request->uplifted ? $request->uplifted: "";
         $captain = $request->captain ? $request->captain : "";
 
-        if (!empty($crew) || !empty($pantry) || !empty($dow) || !empty($doi_trc) || !empty($mtow) || !empty($rtow) || !empty($eet) || !empty($block) || !empty($taxi) || !empty($tof_fuel) || !empty($trip) || !empty($captain)) {
+        if (!empty($crew) || !empty($pantry) || !empty($dow) || !empty($doi_trc) || !empty($mtow) || !empty($rtow) || !empty($eet) || !empty($block) || !empty($taxi) || !empty($tof_fuel) || !empty($trip) || !empty($uplifted) || !empty($captain)) {
 
             $crew = !empty($crew) ? $this->highlightChanges($trc_exist->crew ?? '', $crew) : $trc_exist->crew ?? '';
             $pantry = !empty($pantry) ? $this->highlightChanges($trc_exist->pantry ?? '', $pantry) : $trc_exist->pantry ?? '';
@@ -3855,6 +3856,7 @@ class FlightCommController extends Controller
             $taxi = !empty($taxi) ? $this->highlightChanges($trc_exist->taxi ?? '', $taxi) : $trc_exist->taxi ?? '';
             $tof_fuel = !empty($tof_fuel) ? $this->highlightChanges($trc_exist->take_off ?? '', $tof_fuel) : $trc_exist->take_off ?? '';
             $trip = !empty($trip) ? $this->highlightChanges($trc_exist->trip ?? '', $trip) : $trc_exist->trip ?? '';
+            $uplifted = !empty($uplifted) ? $this->highlightChanges($trc_exist->uplifted ?? '', $uplifted) : $trc_exist->uplifted ?? '';
             $captain = !empty($captain) ? $this->highlightChanges($trc_exist->captain ?? '', $captain) : $trc_exist->captain ?? '';
 
             $group_3 .= '<table class="table chat-table">
@@ -3900,8 +3902,10 @@ class FlightCommController extends Controller
             $group_3 .= '</tr>';
 
             $group_3 .= '<tr>';
+            $group_3 .= '<td>UPLIFTED</td>';
+            $group_3 .= '<td>' . $uplifted . '</td>';
             $group_3 .= '<td>CAPTAIN</td>';
-            $group_3 .= '<td colspan="7">' . $captain . '</td>';
+            $group_3 .= '<td colspan="5">' . $captain . '</td>';
             $group_3 .= '</tr>';
 
             $group_3 .= '</table>';
@@ -4394,6 +4398,15 @@ class FlightCommController extends Controller
 
         return view('pages.apps.flight-comms.partials.upperCKIN',
             compact('lastCkin', 'flight_details', 'staffs'));
+    }
+
+    public function get_upperARR_form(Request $request)
+    {
+        $flight_id = $request->flight_id;
+        $lastArr = ARR::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
+
+        return view('pages.apps.flight-comms.partials.upperARR',
+            compact('lastArr'));
     }
 
     public function get_fhr_form(Request $request)
