@@ -1098,11 +1098,14 @@
 
             .textWrap {
                 white-space: nowrap;
-                width: 100%;
+                width: 98%;
                 overflow: hidden;
                 text-overflow: ellipsis;
                 position: absolute;
             }
+            #sodTable tr {
+    background-color: white !important;
+}
         </style>
     @endpush
     <audio id="sendMessageBeepSound" src="{{ asset('assets//media/send_message.mp3') }}"></audio>

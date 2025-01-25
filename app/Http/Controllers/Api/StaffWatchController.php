@@ -725,6 +725,9 @@ class StaffWatchController extends Controller
         $jsonData               = [];
         $airport_id             = $request->get('airport');
 
+        $start_datetime         = [(string)$startDate->year, $startDate->month - 1, (string)$startDate->day, (string)$startDate->hour, $startDate->minute, 0];
+        $end_datetime           = [(string)$endDate->year, $endDate->month - 1, (string)$endDate->day, (string)$endDate->hour, $endDate->minute, 0];
+
         $roster_services = StaffSequence::where('is_active', 1)
                                         ->where('airport_id', $airport_id)
                                         ->where('row','!=', null)
@@ -735,7 +738,7 @@ class StaffWatchController extends Controller
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         if ($roster_services) {
             foreach ($roster_services as $roster_service) {
-                if($roster_service->row==0){
+                if($roster_service->employee_id){
                     $employee         = Employee::where('id', $roster_service->employee_id)->first();
                     $employee_name    = $airport_name . " | " . $employee->first_name . ' ' . $employee->last_name;
                 }else{
@@ -789,7 +792,97 @@ class StaffWatchController extends Controller
                 ];
             }
         }
+
+
+        $employees      = Employee::with(['leaves', 'notAvailable'])
+                                ->wherehas('user', function ($query) use ($airport_id) {
+                                    $query->where('airport_id', $airport_id);
+                                })
+                                ->where('is_active', 1)
+                                ->get();
+
+        $a = 0;
+        foreach ($employees as $key => $employee) {
+            $employee_name  = $airport_name . " | " . $employee->first_name . ' ' . $employee->last_name;
+            $department_id  = $employee->department_id ?? 0;
+            $is_unassigned  = true;
+            $employeeId = Crypt::encrypt($employee->id);
+            $roster_services = StaffSequence::where('is_active', 1)
+                                            ->where('airport_id', $airport_id)
+                                            ->where('employee_id', $employee->id)
+                                            ->whereBetween('date', [$startDate, $endDate])
+                                            ->orderBy('row')
+                                            ->get();
+
+            // Process leaves
+            if ($employee->leaves->count() > 0) {
+                foreach ($employee->leaves as $leave) {
+                    $leaveStart     = Carbon::parse($leave->start_date);
+                    $leaveEnd       = Carbon::parse($leave->end_date);
+                    $jsonData[]     = [
+                        'start_date'    => [$leaveStart->year, $leaveStart->month - 1, $leaveStart->day, 0, 0, 0],
+                        'end_date'      => [$leaveEnd->year, $leaveEnd->month - 1, $leaveEnd->day, 23, 59, 0],
+                        "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href=" . route('hr.staff.edit', $employeeId) . ">{$employee_name}</a>",
+                        'className'     => "day_off",
+                        'content'       => "<div class='row fw-flight-item' data-location='{$airport_name}' data-staff='{$employee_name}' data-leave='DAY OFF' data-from='{$leave->start_date} 00:00:00' data-to='{$leave->end_date} 23:59:00' data-rmks='{$leave->leave_reason}' data-airline=''>
+                                        <div class='col-12 flightStandard'>
+                                            <span class='staff_watch_box_center_100'>DAY OFF</span>
+                                        </div>
+                                    </div>"
+                    ];
+                }
+                $is_unassigned = false;
+            }
+
+
             
+
+            // Process Not Available
+            if ($employee->notAvailable->count() > 0) {
+                if (isset($roster_services) && $roster_services->count() > 0) {
+                    $group = "data-id='{$employee->id}' data-uname='{$employee_name}'";
+                } else {
+                    $numb = $a = $a + 1;
+                    $group = "data-uname='{$employee_name}' data-id='{$employee->id}'";
+                }
+                foreach ($employee->notAvailable as $not_avilable) {
+                    $na_start_time = Carbon::parse($not_avilable->from);
+                    $na_end_time = Carbon::parse($not_avilable->to);
+                    $na_start = Carbon::parse($startDate)->setTime($na_start_time->hour, $na_start_time->minute, $na_start_time->second);
+                    $na_end = Carbon::parse($endDate)->setTime($na_end_time->hour, $na_end_time->minute, $na_end_time->second);
+
+                    $jsonData[] = [
+                        'start_date' => [(string)$na_start->year, $na_start->month - 1, (string)$na_start->day, (string)$na_start->hour, $na_start->minute, 0],
+                        'end_date' => [(string)$na_end->year, $na_end->month - 1, (string)$na_end->day, (string)$na_end->hour, $na_end->minute, 0],
+                        "group" => "<a {$group} class='color-green' target='_blank' href=" . route('hr.staff.edit', $employeeId) . ">{$numb} {$employee_name}</a>",
+                        'className' => "leave",
+                        'content' => "<div id='employee-{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' data-name='{$employee_name}' data-leave='NOT AVAILABLE' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline='' class='row fw-flight-item' >
+                                        <div class='col-12 flightStandard'>
+                                            <span class='staff_watch_box_center_100'>NOT AVAILABLE</span>
+                                        </div>
+                                    </div>"
+                    ];
+                }
+                $is_unassigned = false;
+            }
+
+
+            if ($is_unassigned === true) {
+                if (isset($roster_services) && $roster_services->count() == 0) {
+                    $conut = $a + 1;
+                    $jsonData[] = [
+                        'start_date'    => $start_datetime,
+                        'end_date'      => $end_datetime,
+                        "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href=" . route('hr.staff.edit', $employeeId) . ">{$conut} {$employee_name}</a>",
+                        'className'     => "unassigned",
+                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-staff_sequences='0' data-add_line='1' class='row fw-flight-item'  onclick='openModal(this)'><div class='col-12 flightStandard'><span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
+                    ];
+                    $a++;
+                }
+            }
+        }
+        
+        
         $response['start_visible_period']       = $startDate;
         $response['end_visible_period']         = $endDate;
         $response['jsonData']                   = $jsonData;
@@ -875,15 +968,13 @@ class StaffWatchController extends Controller
                             $jsonDataEmp[] = [
                                 'date'                => $date,
                                 'employee_id'          => $roster_service_data->employee_id,
-                                'row'          => 0,
-                                 'sla_time_in'         => $roster_service_data->sla_time_in,
-                                 'sla_time_out'        => $roster_service_data->sla_time_out,
+                                'sla_time_in'         => $roster_service_data->sla_time_in,
+                                'sla_time_out'        => $roster_service_data->sla_time_out,
                                 'sla_id'              => $roster_service_data->sla_id,
                                 'airline_id'          => $roster_service_data->airline_id,
                                 'flight_no'           => $flight_info,
                                 'flight_id'           => $roster_service_data->flight_id,
                                 'airport_id'          => $airport_id,
-                                // 'loop_count'          => $i,
                                 'dep_service'         => $roster_service_data->dep_service ?? 0,
                                 'arr_service'         => $roster_service_data->arr_service ?? 0,
                                 'turn_around_service' => $roster_service_data->turn_around_service ?? 0,
@@ -1302,6 +1393,24 @@ class StaffWatchController extends Controller
                 DB::table('staff_sequences')->where('id', $service->id)->update(['row' => $assignedRow]);
             }
 
+
+            $assignEmpSequences = StaffSequence::where('employee_id', '!=', null)
+                                            ->where('date', $date)
+                                            ->where('airport_id', $airport_id)
+                                            ->select('row', 'employee_id')
+                                            ->groupBy('row', 'employee_id')
+                                            ->get();
+                                            
+            $assignEmpSequences->map(function ($assignEmpSequence) use ($date, $airport_id) {
+                StaffSequence::where('row', $assignEmpSequence->row)
+                                                ->where('airport_id', $airport_id)
+                                                ->where('date', $date)
+                                                ->update(['employee_id' => $assignEmpSequence->employee_id, 'row' => 0]);
+
+                $this->addEmptyRow($date, $airport_id, $assignEmpSequence->row);
+                $this->rowdDeleteOrArange($assignEmpSequence->row, $date, $airport_id);
+                
+            });
         }
          
         echo "Services have been assigned to rows.";
@@ -1323,6 +1432,7 @@ class StaffWatchController extends Controller
         $row                    = $request->get('row');
         $staff_sequences_id     = $request->get('staff_sequences_id');
         $employee_id     = $request->get('employee_id');
+        $add_line     = $request->get('add_line');
 
         $lines = StaffSequence::where('is_active', 1)
                         ->where('airport_id', $airport_id)
@@ -1333,7 +1443,7 @@ class StaffWatchController extends Controller
                         ->orderBy('row')
                         ->get();
         $employees = Employee::where('is_active', 1)->get();
-        return view('pages.staff-sequence.modals.change_line', compact('lines', 'row', 'staff_sequences_id', 'employees', 'employee_id'));
+        return view('pages.staff-sequence.modals.change_line', compact('lines', 'row', 'staff_sequences_id', 'employees', 'employee_id', 'airport_id', 'add_line'));
     }
     
     public function addRow(Request $request){
@@ -1385,21 +1495,8 @@ class StaffWatchController extends Controller
                     $lines->save();
                 }
             });
-
-            $jsonData = [
-                'date'        => $date,
-                'row'         => $after_row+1,
-                'airport_id'  => $airport_id,
-                'dep_service'         =>  0,
-                'arr_service'         =>  0,
-                'turn_around_service' => 0,
-                'is_active'   => 1,
-                'created_at'  => now(),
-                'updated_at'  => now(),
-            ];
-            if($jsonData){
-                StaffSequence::insert($jsonData);
-            }
+            $this->addEmptyRow($date, $airport_id, $after_row+1);
+            
             DB::commit();
             return response()->json(['success' => true, 'message' => 'Updated successfully. ']);
         } catch (\Exception $e) {
@@ -1481,11 +1578,21 @@ class StaffWatchController extends Controller
         ]);
         $id   = $request->get('staff_sequences_id');
         $row  = $request->get('row_number');
+        $airport_id  = $request->get('airport_id');
+        $employee_id  = $request->get('employee_id');
+        $date  = Carbon::parse($request->get('date'));
         $rowData =explode('-',$row);
-        if($rowData[0]=='emp'){
-            StaffSequence::where('id', $id)->update(['employee_id' => $rowData[1], 'row' => 0]);
+        if($id==0){
+                   StaffSequence::where('row', $rowData[1])
+                                ->where('airport_id', $airport_id)
+                                ->where('date', $date)
+                                ->update(['employee_id' =>$employee_id, 'row' => 0]);
         }else{
-            StaffSequence::where('id', $id)->update(['row' => $rowData[1], 'employee_id' => 0]);
+            if($rowData[0]=='emp'){
+                StaffSequence::where('id', $id)->update(['employee_id' => $rowData[1], 'row' => 0]);
+            }else{
+                StaffSequence::where('id', $id)->update(['row' => $rowData[1], 'employee_id' => 0]);
+            }
         }
         return response()->json(['success' => true, 'message' => 'Updated successfully. ']);
     }
@@ -1537,19 +1644,30 @@ class StaffWatchController extends Controller
         $airport_id  = $request->get('airport_id');
         $row         = $request->get('row');
 
+        $status = $this->rowdDeleteOrArange($row, $date, $airport_id);
+        
+        if($status==true){
+            return response()->json(['success' => true, 'message' => 'Deleted successfully.']);
+        }else{
+            return response()->json(['success' => false, 'message' => 'Not Allowed To Delete. ']);
+        }
+    }
+
+    public function rowdDeleteOrArange($row, $date, $airport_id)
+    {
         $lines = StaffSequence::where('airport_id', $airport_id)
-                                ->where('row', $row)
-                                ->where('date', $date)
-                                ->get();
-        if(count($lines)==1){
+            ->where('row', $row)
+            ->where('date', $date)
+            ->get();
+        if (count($lines) == 1) {
             foreach ($lines as $line) {
-                if($line->sla_id == null && $line->flight_id == null){
+                if ($line->sla_id == null && $line->flight_id == null) {
                     StaffSequence::where('id', $line->id)->delete();
 
                     $lines      = StaffSequence::where('row', '>', $row)
-                                            ->where('airport_id', $airport_id)
-                                            ->where('date', $date)
-                                                ->get();
+                    ->where('airport_id', $airport_id)
+                        ->where('date', $date)
+                        ->get();
 
                     $lines->map(function ($lines) {
                         if ($lines) {
@@ -1557,11 +1675,29 @@ class StaffWatchController extends Controller
                             $lines->save();
                         }
                     });
-                    return response()->json(['success' => true, 'message' => 'Deleted successfully.']);
+                    return true;
                 }
             }
         }
-        return response()->json(['success' => false, 'message' => 'Not Allowed To Delete. ']);
+        return false;
+    }
+
+    public function addEmptyRow($date, $airport_id, $row)
+    {
+        $jsonData = [
+            'date'                => $date,
+            'row'                 => $row,
+            'airport_id'          => $airport_id,
+            'dep_service'         =>  0,
+            'arr_service'         =>  0,
+            'turn_around_service' => 0,
+            'is_active'           => 1,
+            'created_at'          => now(),
+            'updated_at'          => now(),
+        ];
+        if ($jsonData) {
+            StaffSequence::insert($jsonData);
+        }
     }
     
 

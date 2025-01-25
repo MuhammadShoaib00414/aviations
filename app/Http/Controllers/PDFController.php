@@ -20,7 +20,7 @@ class PDFController extends Controller
 
     public function index()
     {
-        $flightCommPDFs = FlightCommPDF::all();
+        $flightCommPDFs = FlightCommPDF::latest()->limit(1)->get();
 
         // Pass the data to the view
         return view('pages.apps.hr-module.staff-roaster.upload-pdf', compact('flightCommPDFs'));

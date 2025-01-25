@@ -5,10 +5,10 @@
     $rosterservices = \DB::table('roster_services')->where('flight_id', $flight_id)->first();
 @endphp
 <div class="container">
-    <div class="row">
+    <div class="row px-3">
         <div class="col-lg-12 staff-container p-0 mh-500px min-h-175px" data-type="">
             @if (!empty($rosterservices))
-                <table class="table-responsive border-bottom w-100 tableStandard" id="sodTable" style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
+                <table class="table-responsive border-bottom w-100 tableStandard mt-3" id="sodTable" style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                     <thead>
                     <tr>
                         <th class="fw-light text-center fs-7 text-dark bg-gray-200" style="font-weight: 300 !important">SLA
@@ -120,7 +120,7 @@
                                     </td>
                                     <td class="fw-bold text-center fs-6" style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                                             <span
-                                                class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 ms-2">SLA</span>
+                                                class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 me-0">SLA</span>
                                         <span class="label fw-bold fs-9 text-dark ps-0">
                                                 {{ $employeeroster && $employeeroster->sla_time_in
                                                     ? \Carbon\Carbon::parse($employeeroster->sla_time_in)->format('j-M-y H:i')
@@ -129,7 +129,7 @@
                                     </td>
                                     <td class="fw-bold text-center fs-6" style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                                             <span
-                                                class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 ms-2">SLA</span>
+                                                class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 me-0">SLA</span>
                                         <span
                                             class="label fw-bold fs-9 text-dark ps-0">{{ $employeeroster && $employeeroster->sla_time_out
                                                     ? \Carbon\Carbon::parse($employeeroster->sla_time_out)->format('j-M-y H:i')

@@ -166,8 +166,8 @@
                 <div class="mt-n6 ps-1 ms-4 bg-white fs-7 w-85px">STAFF INFO</div>
                 <div class="row w-100 ms-1 mt-2">
                     <div class="col d-flex p-0">
-                        <label class="fs-9 w-100px fw-bold">CKIN STAFF</label>
-                        <div class="input-field width88 checkinUpperField fs-8 h-20px border-0 ps-4 ms-2">
+                        <div class="fs-9 w-100px mb-0 fw-bold">CKIN STAFF</div>
+                        <div class="input-field width88 checkinUpperField fs-8 h-20px border-0" style="margin-top: -0.15rem">
                             @php
 
                                 $selectedStaffIds = $lastCkin ? json_decode($lastCkin->ckin_staff, true) ?? [] : [];
@@ -182,8 +182,8 @@
                 </div>
                 <div class="row w-100 ms-1 mt-2">
                     <div class="col d-flex p-0">
-                        <label class="fs-9 w-100px fw-bold">GATE STAFF</label>
-                        <div class="input-field width88 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                        <div class="fs-9 w-100px mb-0 fw-bold">GATE STAFF</div>
+                        <div class="input-field width88 checkinUpperField fs-8 h-20px border-0" style="margin-top: -0.15rem">
                             @php
                                 $selectedStaffIds = $lastCkin ? json_decode($lastCkin->gate_staff, true) ?? [] : [];
                                 $selectedStaffNames = $staffs
@@ -197,8 +197,8 @@
                 </div>
                 <div class="row w-100 ms-1 mt-2">
                     <div class="col d-flex p-0">
-                        <label class="fs-9 w-100px fw-bold w-75px">SPVR</label>
-                        <div class="input-field width88 me-1 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                        <div class="fs-9 w-100px mb-0 fw-bold w-75px">SPVR</div>
+                        <div class="input-field width88 me-1 checkinUpperField fs-8 h-20px border-0" style="margin-top: -0.15rem">
                             @php
                                 $selectedStaffIds = $lastCkin ? json_decode($lastCkin->spvr, true) ?? [] : [];
                                 $selectedStaffNames = $staffs
@@ -210,8 +210,8 @@
                         </div>
                     </div>
                     <div class="col d-flex p-0">
-                        <label class="fs-9 w-100px fw-bold">SPVR RMKS</label>
-                        <div class="input-field width76 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                        <div class="fs-9 w-100px mb-0 fw-bold">SPVR RMKS</div>
+                        <div class="input-field width76 checkinUpperField fs-8 h-20px border-0" style="margin-top: -0.15rem">
                             {{ !empty($lastCkin) ? $lastCkin->spvr_remark : '' }}
                         </div>
                     </div>
@@ -319,31 +319,53 @@
                             <th class="text-center p-0">INF</th>
                         </thead>
                         <tbody>
+                        <tr>
                             <td class="ps-3">
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                    652
+                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                    @if(isset($flight_details['flight']['catering']['std_meal_f']) || isset($flight_details['flight']['catering']['spcl_meal_f']))
+                                        {{ (floatval($flight_details['flight']['catering']['std_meal_f'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_f'] ?? 0)) }}
+                                    @else
+                                        ''
+                                    @endif
                                 </div>
                             </td>
                             <td>
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                    521
+                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                    @if(isset($flight_details['flight']['catering']['std_meal_c']) || isset($flight_details['flight']['catering']['spcl_meal_c']))
+                                        {{ (floatval($flight_details['flight']['catering']['std_meal_c'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_c'] ?? 0)) }}
+                                    @else
+                                        ''
+                                    @endif
                                 </div>
                             </td>
                             <td>
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                    787
+                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                    @if(isset($flight_details['flight']['catering']['std_meal_w']) || isset($flight_details['flight']['catering']['spcl_meal_w']))
+                                        {{ (floatval($flight_details['flight']['catering']['std_meal_w'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_w'] ?? 0)) }}
+                                    @else
+                                        ''
+                                    @endif
                                 </div>
                             </td>
                             <td>
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                    323
+                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                    @if(isset($flight_details['flight']['catering']['std_meal_y']) || isset($flight_details['flight']['catering']['spcl_meal_y']))
+                                        {{ (floatval($flight_details['flight']['catering']['std_meal_y'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_y'] ?? 0)) }}
+                                    @else
+                                        ''
+                                    @endif
                                 </div>
                             </td>
                             <td>
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                    541
+                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                    @if(isset($flight_details['flight']['catering']['std_meal_inf']) || isset($flight_details['flight']['catering']['spcl_meal_inf']))
+                                        {{ (floatval($flight_details['flight']['catering']['std_meal_inf'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_inf'] ?? 0)) }}
+                                    @else
+                                        ''
+                                    @endif
                                 </div>
                             </td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -563,14 +585,17 @@
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
                                                     <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-70px">SPECIALS</div>
-                                                    <p class="text-wrap fs-7"> {{$flight_details['flight']['flight_special']}}<br>
+                                                    <p class="text-wrap fs-7">
+                                                        {{ $flight_details['flight']['flight_special'] }}<br>
                                                     </p>
                                                 </div>
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
                                                     <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-125px">BOOKING STATUS
                                                     </div>
-                                                    <p class="text-wrap fs-7"> {{$flight_details['flight']['flight_booking_status']}}<br></p>
+                                                    <p class="text-wrap fs-7">
+                                                        {{ $flight_details['flight']['flight_booking_status'] }}<br>
+                                                    </p>
                                                 </div>
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
@@ -583,7 +608,8 @@
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
                                                     <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-100px">DOCS CHECK</div>
-                                                    <p class="text-wrap fs-7"> {{ $flight_details['flight']['flight_docs_check'] }}<br></p>
+                                                    <p class="text-wrap fs-7">
+                                                        {{ $flight_details['flight']['flight_docs_check'] }}<br></p>
                                                 </div>
 
                                                 <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
@@ -610,7 +636,128 @@
             </div>
         </div>
         <div class="col-lg-4 col-sm-6 pe-0 ps-0 mt-3">
-            <div class=" tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
+            <div class="upperckinTable tables-structure tabLowerTrc1 min-h-65px ms-2 my-0 me-0 ps-0">
+                <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-115px">CONFIGURATION</div>
+                <div class="d-flex justify-content-center">
+                    <table>
+                        <thead>
+                            <th class="text-center p-0"></th>
+                            @if ($flight_details['flight']['capacity_f'] != null)
+                                <th class="text-center p-0">F</th>
+                            @else
+                                <th class="text-center p-0"></th>
+                            @endif
+
+                            @if ($flight_details['flight']['capacity_j'] != null)
+                                <th class="text-center p-0">J</th>
+                            @elseif($flight_details['flight']['capacity_c'] != null)
+                            <th class="text-center p-0">C</th>
+                            @else
+                                <td class=""></td>
+                            @endif
+                            @if ($flight_details['flight']['capacity_s'] != null)
+                                <th class="text-center p-0">S</th>
+                            @elseif($flight_details['flight']['capacity_w'] != null)
+                            <th class="text-center p-0">W</th>
+                            @else
+                                <td class="border-0"></td>
+                            @endif
+
+                            @if ($flight_details['flight']['capacity_m'] != null)
+                                <th class="text-center p-0">M</th>
+                            @elseif($flight_details['flight']['capacity_y'] != null)
+                                <th class="text-center p-0">Y</th>
+                            @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                <th class="text-center p-0">Y</th>
+                            @else
+                                <td class=""></td>
+                            @endif
+
+                        </thead>
+                        <tbody>
+                             @if (!empty($flight_details['aircraft']))
+                                 <tr>
+                                <th class="text-center p-0">CAP</th>
+                                <td class="ps-3 border-bottom border-white border-3">
+                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        {{ $flight_details['aircraft']['config_a'] }}
+                                    </div>
+                                </td>
+                                <td class="border-bottom border-white border-3">
+                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        {{ $flight_details['aircraft']['config_c'] }}
+                                    </div>
+                                </td>
+                                <td class="border-bottom border-white border-3">
+                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        {{ $flight_details['aircraft']['config_w'] }}
+                                    </div>
+                                </td>
+                                <td class="border-bottom border-white border-3">
+                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        {{ $flight_details['aircraft']['config_y'] }}
+                                    </div>
+                                </td>
+                            </tr>
+                             @endif
+                            <tr>
+                                <th class="text-center p-0">CFG</th>
+                                <td class="border-bottom border-white border-3 ps-3">
+                                    @if ($flight_details['flight']['capacity_f'] != null)
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            {{ $flight_details['flight']['capacity_f'] }}
+                                        </div>
+                                    @endif
+                                </td>
+                                <td class="border-bottom border-white border-3">
+                                    @if ($flight_details['flight']['capacity_j'] == null)
+                                        @if ($flight_details['flight']['capacity_c'] != null)
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            {{ $flight_details['flight']['capacity_c'] }}
+                                        </div>
+                                        @endif
+                                        @if ($flight_details['flight']['capacity_j'] != null)
+                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                {{ $flight_details['flight']['capacity_j'] }}
+                                            </div>
+                                        @endif
+                                    @endif
+                                </td>
+                                <td class="border-bottom border-white border-3">
+                                    @if ($flight_details['flight']['capacity_s'] == null)
+                                        @if ($flight_details['flight']['capacity_w'] != null)
+                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                {{ $flight_details['flight']['capacity_w'] }}
+                                            </div>
+                                        @endif
+                                        @if ($flight_details['flight']['capacity_s'] != null)
+                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                {{ $flight_details['flight']['capacity_s'] }}
+                                            </div>
+                                        @endif
+                                    @endif
+                                </td>
+                                <td class="border-bottom border-white border-3">
+                                    @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                        @if ($flight_details['flight']['capacity_y'] != null)
+                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                  {{ $flight_details['flight']['capacity_y'] }}
+                                            </div>
+                                        @endif
+                                        @if ($flight_details['flight']['capacity_m'] != null)
+                                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                    {{ $flight_details['flight']['capacity_y'] }}
+                                                </div>
+                                        @endif
+                                    @endif
+
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class=" tables-structure tabLowerTrc1 min-h-100px ms-2 mb-0 mt-5 me-0 ps-0">
                 <div class="mt-n6 ps-1 ms-6 bg-white fs-7 w-115px">
                     TOTAL ONBOARD
                 </div>
@@ -619,7 +766,10 @@
                         @php
                             $total_value = 0;
                             $total_bags = 0;
-                            if (!empty($flight_details['flight']['sector_ldm']) && $flight_details['flight']['sector_ldm'] != '-') {
+                            if (
+                                !empty($flight_details['flight']['sector_ldm']) &&
+                                $flight_details['flight']['sector_ldm'] != '-'
+                            ) {
                                 foreach ($flight_details['flight']['sector_ldm'] as $item) {
                                     $total_value += is_numeric($item['pax_a_actual']) ? $item['pax_a_actual'] : 0;
                                     $total_value += is_numeric($item['pax_c_actual']) ? $item['pax_c_actual'] : 0;
@@ -628,19 +778,36 @@
                                     $total_bags += is_numeric($item['baggage_pcs']) ? $item['baggage_pcs'] : 0;
                                 }
                             }
-                            $total_value += is_numeric($flight_details['flight']['pax_a_actual']) ? $flight_details['flight']['pax_a_actual'] : 0;
-                            $total_value += is_numeric($flight_details['flight']['pax_c_actual']) ? $flight_details['flight']['pax_c_actual'] : 0;
-                            $total_value += is_numeric($flight_details['flight']['pax_w_actual']) ? $flight_details['flight']['pax_w_actual'] : 0;
-                            $total_value += is_numeric($flight_details['flight']['pax_y_actual']) ? $flight_details['flight']['pax_y_actual'] : 0;
-                            $total_bags += is_numeric($flight_details['flight']['baggage_pcs']) ? $flight_details['flight']['baggage_pcs'] : 0;
+                            $total_value += is_numeric($flight_details['flight']['pax_a_actual'])
+                                ? $flight_details['flight']['pax_a_actual']
+                                : 0;
+                            $total_value += is_numeric($flight_details['flight']['pax_c_actual'])
+                                ? $flight_details['flight']['pax_c_actual']
+                                : 0;
+                            $total_value += is_numeric($flight_details['flight']['pax_w_actual'])
+                                ? $flight_details['flight']['pax_w_actual']
+                                : 0;
+                            $total_value += is_numeric($flight_details['flight']['pax_y_actual'])
+                                ? $flight_details['flight']['pax_y_actual']
+                                : 0;
+                            $total_bags += is_numeric($flight_details['flight']['baggage_pcs'])
+                                ? $flight_details['flight']['baggage_pcs']
+                                : 0;
 
                             $total_value_inf = 0;
-                            if (!empty($flight_details['flight']['sector_ldm']) && $flight_details['flight']['sector_ldm'] != '-') {
+                            if (
+                                !empty($flight_details['flight']['sector_ldm']) &&
+                                $flight_details['flight']['sector_ldm'] != '-'
+                            ) {
                                 foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                    $total_value_inf += is_numeric($item['pax_inf_actual']) ? $item['pax_inf_actual'] : 0;
+                                    $total_value_inf += is_numeric($item['pax_inf_actual'])
+                                        ? $item['pax_inf_actual']
+                                        : 0;
                                 }
                             }
-                            $total_value_inf += is_numeric($flight_details['flight']['pax_inf_actual']) ? $flight_details['flight']['pax_inf_actual'] : 0;
+                            $total_value_inf += is_numeric($flight_details['flight']['pax_inf_actual'])
+                                ? $flight_details['flight']['pax_inf_actual']
+                                : 0;
                         @endphp
                         <tr>
                             <td class="d-flex pt-6 fs-2 fw-bolder text-danger ps-5">

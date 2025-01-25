@@ -514,16 +514,17 @@
             <div id="trcForm"></div>
         </div>
 
-        <div class="upperCkin tab-pane px-2" id="kt_tab_pane_2">
+        <div class="upperCkin tab-pane px-2 pb-5" id="kt_tab_pane_2">
             <div id="ckinForm"></div>
         </div>
 
         <div class="upperLdm tab-pane p-2" id="kt_tab_pane_3">
-            <div class="container tabLowerTrc1 px-2 rounded py-2 mt-5">
+            <div class="tables-structure tabLowerTrc1 min-h-95px mt-5">
+                <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-40px">LOFO</div>
                 <div class="row">
                     <div class="col-6">
                         <div class="form-group mb-5 d-flex">
-                            <label class=" h-20px text-start ps-2 w-100px">LOFO
+                            <label class=" h-20px text-start fs-8 mt-1 ps-2 w-100px">LOFO
                                 STAFF</label>
                             <div class="greysmallFeild  w-275px border-0 ps-2">
                                 {{ isset($lastArr->lofo) ? $lastArr->lofo : '' }}</div>
@@ -533,7 +534,7 @@
                 <div class="row">
                     <div class="col">
                         <div class="form-group mb-5 d-flex">
-                            <label class=" h-20px text-start ps-2 w-100px">LOFO
+                            <label class=" h-20px text-start fs-8 mt-1 ps-2 w-100px">LOFO
                                 RMKS</label>
                             <div class="greysmallFeild  w-100 border-0 ps-2 ms-3">
                                 {{ isset($lastArr->lofo_remarks) ? $lastArr->lofo_remarks : '' }}
@@ -544,13 +545,13 @@
                 <div class="row">
                     <div class="col d-flex">
                         <div class="form-group mb-2 d-flex">
-                            <label class=" h-20px text-start ps-2 w-100px">START
+                            <label class=" h-20px text-start fs-8 mt-1 ps-2 w-100px">START
                                 TIME</label>
                             <div class="greysmallFeild  w-90px border-0 ps-2">
                                 {{ isset($lastArr->start_time) ? $lastArr->start_time : '' }}</div>
                         </div>
                         <div class="form-group mb-2 d-flex ms-2">
-                            <label class=" h-20px text-start ps-2 w-80px">END
+                            <label class=" h-20px text-start fs-8 mt-1 ps-2 w-80px">END
                                 TIME</label>
                             <div class="greysmallFeild  w-90px border-0 ps-2">
                                 {{ isset($lastArr->end_time) ? $lastArr->end_time : '' }}</div>
@@ -558,18 +559,18 @@
                     </div>
                     <div class="col d-flex pe-1">
                         <div class="form-group mb-2 d-flex">
-                            <label class=" h-20px text-start ps-2 w-75px ">MHB
+                            <label class=" h-20px text-start fs-8 mt-1 ps-2 w-75px ">MHB
                                 AHL </label>
                             <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
                                 {{ isset($lastArr->mhb_ahl) ? $lastArr->mhb_ahl : '' }}</div>
                         </div>
                         <div class="form-group mb-2 d-flex">
-                            <label class=" h-20px text-start ps-2 w-75px">OHD</label>
+                            <label class=" h-20px text-start fs-8 mt-1 ps-2 w-75px">OHD</label>
                             <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
                                 {{ isset($lastArr->ohd) ? $lastArr->ohd : '' }}</div>
                         </div>
                         <div class="form-group mb-2 d-flex">
-                            <label class=" h-20px text-start ps-2 w-75px">DPR</label>
+                            <label class=" h-20px text-start fs-8 mt-1 ps-2 w-75px">DPR</label>
                             <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
                                 {{ isset($lastArr->dpr) ? $lastArr->dpr : '' }}</div>
                         </div>
@@ -937,6 +938,9 @@
                                     </tr>
                                     </thead>
                                     <tbody>
+                                    @php
+                                        $catering_row1_total = 0;
+                                    @endphp
                                     <tr class="h-30px">
                                         <td class="fs-9 text-dark text-nowrap border-0">
                                             STD MEAL
@@ -944,46 +948,77 @@
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   class="std-input f-input border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                                    value="{{ $flight_details['flight']['catering']['std_meal_f'] }}"
                                                    id="std_meal_f">
 
+                                            @php
+                                                $catering_row1_total += is_numeric(
+                                                    $flight_details['flight']['catering']['std_meal_f'],
+                                                )
+                                                    ? $flight_details['flight']['catering']['std_meal_f']
+                                                    : 0;
+                                            @endphp
+
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   class="std-input c-input border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                                    value="{{ $flight_details['flight']['catering']['std_meal_c'] }}"
                                                    id="std_meal_c">
+                                            @php
+                                                $catering_row1_total += is_numeric(
+                                                    $flight_details['flight']['catering']['std_meal_c'],
+                                                )
+                                                    ? $flight_details['flight']['catering']['std_meal_c']
+                                                    : 0;
+                                            @endphp
 
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   class="std-input w-input border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                                    value="{{ $flight_details['flight']['catering']['std_meal_w'] }}"
                                                    id="std_meal_w">
 
+                                            @php
+                                                $catering_row1_total += is_numeric(
+                                                    $flight_details['flight']['catering']['std_meal_w'],
+                                                )
+                                                    ? $flight_details['flight']['catering']['std_meal_w']
+                                                    : 0;
+                                            @endphp
+
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   class="std-input y-input border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                                    value="{{ $flight_details['flight']['catering']['std_meal_y'] }}"
                                                    id="std_meal_y">
 
+                                            @php
+                                                $catering_row1_total += is_numeric(
+                                                    $flight_details['flight']['catering']['std_meal_y'],
+                                                )
+                                                    ? $flight_details['flight']['catering']['std_meal_y']
+                                                    : 0;
+                                            @endphp
+
+                                        </td>
+                                        <td class="border-0 text-center">
+
+                                           <input type="text" name="text" autocomplete="off"
+                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                            value="{{ $catering_row1_total == 0 ? '-' : $catering_row1_total }}"
+                                            id="std_total" disabled>
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                   value=" " id=" ">
-
-                                        </td>
-                                        <td class="border-0 text-center">
-
-                                            <input type="text" name="text" autocomplete="off"
-                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   class="inf-input border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                                    value="{{ $flight_details['flight']['catering']['std_meal_inf'] }}"
                                                    id="std_meal_inf">
 
@@ -991,145 +1026,169 @@
                                     </tr>
 
                                     <tr class="h-30px">
+                                        @php
+                                            $catering_row2_total = 0;
+                                        @endphp
                                         <td class="fs-9 text-dark text-nowrap border-0">
                                             SPCL MEAL
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   class="spcl-input f-input border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                                    value="{{ $flight_details['flight']['catering']['spcl_meal_f'] }}"
                                                    id="spcl_meal_f">
 
+                                            @php
+                                                $catering_row2_total += is_numeric(
+                                                    $flight_details['flight']['catering']['spcl_meal_f'],
+                                                )
+                                                    ? $flight_details['flight']['catering']['spcl_meal_f']
+                                                    : 0;
+                                            @endphp
+
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   class="spcl-input c-input border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                                    value="{{ $flight_details['flight']['catering']['spcl_meal_c'] }}"
                                                    id="spcl_meal_c">
+                                            @php
+                                                $catering_row2_total += is_numeric(
+                                                    $flight_details['flight']['catering']['spcl_meal_c'],
+                                                )
+                                                    ? $flight_details['flight']['catering']['spcl_meal_c']
+                                                    : 0;
+                                            @endphp
 
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   class="spcl-input w-input border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                                    value="{{ $flight_details['flight']['catering']['spcl_meal_w'] }}"
                                                    id="spcl_meal_w">
+                                            @php
+                                                $catering_row2_total += is_numeric(
+                                                    $flight_details['flight']['catering']['spcl_meal_w'],
+                                                )
+                                                    ? $flight_details['flight']['catering']['spcl_meal_w']
+                                                    : 0;
+                                            @endphp
 
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   class="spcl-input y-input border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                                    value="{{ $flight_details['flight']['catering']['spcl_meal_y'] }}"
                                                    id="spcl_meal_y">
+                                            @php
+                                                $catering_row2_total += is_numeric(
+                                                    $flight_details['flight']['catering']['spcl_meal_y'],
+                                                )
+                                                    ? $flight_details['flight']['catering']['spcl_meal_y']
+                                                    : 0;
+                                            @endphp
 
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                   value="{{ $flight_details['flight']['catering']['spcl_meal_inf'] }}"
-                                                   id="spcl_meal_inf">
+                                                   value="{{ $catering_row2_total == 0 ? '-' : $catering_row2_total }}"
+                                                   id="spcl_total" disabled>
 
                                         </td>
                                         <td class="border-0 text-center">
 
                                             <input type="text" name="text" autocomplete="off"
-                                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                                   value=" " id=" ">
+                                                   class="inf-input border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                   value="{{ $flight_details['flight']['catering']['spcl_meal_inf'] }}" id="spcl_meal_inf">
 
                                         </td>
                                     </tr>
 
                                     <tr class="h-30px">
+                                        @php
+                                            $catering_total = 0;
+                                        @endphp
                                         <td class="fs-9 text-dark border-0">Total</td>
                                         <td class="border-0 text-center">
                                             @php
                                                 $total_value = 0;
-                                                $std_meal_f = is_numeric(
-                                                    $flight_details['flight']['catering']['std_meal_f'],
-                                                );
-                                                $spcl_meal_f = is_numeric(
-                                                    $flight_details['flight']['catering']['spcl_meal_f'],
-                                                );
+                                                $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f'])
+                                                    ? $flight_details['flight']['catering']['std_meal_f']
+                                                    : 0;
+                                                $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f'])
+                                                    ? $flight_details['flight']['catering']['spcl_meal_f']
+                                                    : 0;
                                                 $total_value = $std_meal_f + $spcl_meal_f;
+                                                $catering_total += $total_value;
                                             @endphp
-                                            <input type="text" name="text" autocomplete="off"
-                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                            <input type="text" name="text" autocomplete="off" id="f_total"
+                                                   class="cat-total border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}" disabled>
                                         </td>
                                         <td class="border-0 text-center">
                                             @php
                                                 $total_value = 0;
-                                                $std_meal_f = is_numeric(
-                                                    $flight_details['flight']['catering']['std_meal_f'],
-                                                );
-                                                $spcl_meal_f = is_numeric(
-                                                    $flight_details['flight']['catering']['spcl_meal_f'],
-                                                );
-                                                $total_value = $std_meal_f + $spcl_meal_f;
+                                                $std_meal_c = is_numeric($flight_details['flight']['catering']['std_meal_c'])
+                                                    ? $flight_details['flight']['catering']['std_meal_c']
+                                                    : 0;
+                                                $spcl_meal_c = is_numeric($flight_details['flight']['catering']['spcl_meal_c'])
+                                                    ? $flight_details['flight']['catering']['spcl_meal_c']
+                                                    : 0;
+                                                $total_value = $std_meal_c + $spcl_meal_c;
+                                                $catering_total += $total_value;
                                             @endphp
-                                            <input type="text" name="text" autocomplete="off"
-                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                            <input type="text" name="text" autocomplete="off" id="c_total"
+                                                   class="cat-total border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}" disabled>
                                         </td>
                                         <td class="border-0 text-center">
                                             @php
                                                 $total_value = 0;
-                                                $std_meal_f = is_numeric(
-                                                    $flight_details['flight']['catering']['std_meal_f'],
-                                                );
-                                                $spcl_meal_f = is_numeric(
-                                                    $flight_details['flight']['catering']['spcl_meal_f'],
-                                                );
-                                                $total_value = $std_meal_f + $spcl_meal_f;
+                                                $std_meal_w = is_numeric($flight_details['flight']['catering']['std_meal_w'])
+                                                    ? $flight_details['flight']['catering']['std_meal_w']
+                                                    : 0;
+                                                $spcl_meal_w = is_numeric($flight_details['flight']['catering']['spcl_meal_w'])
+                                                    ? $flight_details['flight']['catering']['spcl_meal_w']
+                                                    : 0;
+                                                $total_value = $std_meal_w + $spcl_meal_w;
+                                                $catering_total += $total_value;
                                             @endphp
-                                            <input type="text" name="text" autocomplete="off"
-                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                            <input type="text" name="text" autocomplete="off" id="w_total"
+                                                   class="cat-total border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}" disabled>
                                         </td>
                                         <td class="border-0 text-center">
                                             @php
                                                 $total_value = 0;
-                                                $std_meal_f = is_numeric(
-                                                    $flight_details['flight']['catering']['std_meal_f'],
-                                                );
-                                                $spcl_meal_f = is_numeric(
-                                                    $flight_details['flight']['catering']['spcl_meal_f'],
-                                                );
-                                                $total_value = $std_meal_f + $spcl_meal_f;
+                                                $std_meal_y = is_numeric($flight_details['flight']['catering']['std_meal_y'])
+                                                    ? $flight_details['flight']['catering']['std_meal_y']
+                                                    : 0;
+                                                $spcl_meal_y = is_numeric($flight_details['flight']['catering']['spcl_meal_y'])
+                                                    ? $flight_details['flight']['catering']['spcl_meal_y']
+                                                    : 0;
+                                                $total_value = $std_meal_y + $spcl_meal_y;
+                                                $catering_total += $total_value;
                                             @endphp
-                                            <input type="text" name="text" autocomplete="off"
-                                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                            <input type="text" name="text" autocomplete="off" id="y_total"
+                                                   class="cat-total border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                   value="{{ $total_value == 0 ? '-' : $total_value }}" disabled>
                                         </td>
                                         <td class="border-0 text-center">
-                                            {{-- @php
-                                        $total_value = 0;
-                                        $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
-                                        $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
-                                        $total_value = $std_meal_f + $spcl_meal_f;
-                                    @endphp --}}
-                                            <input type="text" name="text" autocomplete="off"
+                                            <input type="text" name="text" autocomplete="off" id="total_catering"
                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                                   value="{{ $catering_total == 0 ? '-' : $catering_total }}" disabled>
                                         </td>
                                         <td class="border-0 text-center">
-                                            @php
-                                                $total_value = 0;
-                                                $std_meal_f = is_numeric(
-                                                    $flight_details['flight']['catering']['std_meal_f'],
-                                                );
-                                                $spcl_meal_f = is_numeric(
-                                                    $flight_details['flight']['catering']['spcl_meal_f'],
-                                                );
-                                                $total_value = $std_meal_f + $spcl_meal_f;
-                                            @endphp
-                                            <input type="text" name="text" autocomplete="off"
+
+                                            <input type="text" name="text" autocomplete="off" id="inf_total"
                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                   value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                                   value="" disabled>
                                         </td>
                                     </tr>
                                     </tbody>
@@ -1140,7 +1199,7 @@
                 </div>
                 <div class="modal-footer py-1">
                     <div class=" d-flex mt-4">
-                        <button class="submitButton">Update</button>
+                        <button type="button" class="submitButton catering-update">Update</button>
                         <button type="button" aria-hidden="true" class="submitButton submitButton-red"
                                 data-bs-dismiss="modal" aria-label="Close">Back</button>
                     </div>
@@ -1562,8 +1621,23 @@
             }
         });
 
+        $(document).on('click', '.catering-update', function () {
+            $('#cateringModal').find('input').each(function () {
+                const fieldName = $(this).attr('id'); // Use 'id' as field name
+                const fieldValue = $(this).val() || ""; // Get the value or set to an empty string
+
+                // Add the field to the array
+                checkInFieldsArray.push({
+                    name: fieldName,
+                    value: fieldValue
+                });
+            });
+
+            $('#cateringModal').modal('hide');
+        });
+
         $(document).on("change",
-            "#cfg_capacity_a_ci, #cfg_capacity_c_ci, #cfg_capacity_j_ci, #cfg_capacity_w_ci, #cfg_capacity_s_ci, #cfg_capacity_y_ci, #cfg_capacity_m_ci, #aircraft_config_a, #aircraft_config_c, #aircraft_config_w, #aircraft_config_y1,#aircraft_config_y2, #gate_c_in, #stand_ci, #baggage_belt_ci, #ckin_secured, #secured_gate, #ckin_desk_no, #ckin_desk_used, #ckin_opened, #ckin_closed, #bdg_gate_opened, #bdg_gate_started, #bdg_gate_completed, #bdg_gate_closed, #spvr_remarks, #pax_a_booked, #pax_c_booked, #pax_w_booked, #pax_y_booked, #pax_inf_booked, #pax_a_actual, #pax_c_actual, #pax_w_actual, #pax_y_actual, #pax_inf_actual, #pax_jmp_actual, #pax_adults_actual, #pax_f_actual, #pax_ch_actual, #pax_inf_actual_pax, #oa, #ob, #oc, #od, #oe, #cargo_pcs, #cargo, #baggage_pcs, #baggage, #mail_pcs, #mail, #eic_pcs, #eic, #transit_pcs, #transit,#flight_special,#flight_booking_status,#flight_schedule_info,#flight_docs_check,#flight_ramp,#flight_other, #pax_m_actual",
+            "#cfg_capacity_a_ci, #baggage_ckin_pcs, #baggage_ckin_wt, #baggage_gate_pcs, #baggage_gate_wt,  #cfg_capacity_c_ci, #cfg_capacity_j_ci, #cfg_capacity_w_ci, #cfg_capacity_s_ci, #cfg_capacity_y_ci, #cfg_capacity_m_ci, #aircraft_config_a, #aircraft_config_c, #aircraft_config_w, #aircraft_config_y1,#aircraft_config_y2, #gate_c_in, #stand_ci, #baggage_belt_ci, #ckin_secured, #secured_gate, #ckin_desk_no, #ckin_desk_used, #ckin_opened, #ckin_closed, #bdg_gate_opened, #bdg_gate_started, #bdg_gate_completed, #bdg_gate_closed, #spvr_remarks, #pax_a_booked, #pax_c_booked, #pax_w_booked, #pax_y_booked, #pax_inf_booked, #pax_a_actual, #pax_c_actual, #pax_w_actual, #pax_y_actual, #pax_inf_actual, #pax_jmp_actual, #pax_adults_actual, #pax_f_actual, #pax_ch_actual, #pax_inf_actual_pax, #oa, #ob, #oc, #od, #oe, #cargo_pcs, #cargo, #baggage_pcs, #baggage, #mail_pcs, #mail, #eic_pcs, #eic, #transit_pcs, #transit,#flight_special,#flight_booking_status,#flight_schedule_info,#flight_docs_check,#flight_ramp,#flight_other, #pax_m_actual",
             function() {
                 const fieldName = $(this).attr('name');
                 const fieldValue = $(this).val() || "";
@@ -2393,9 +2467,6 @@
 
         });
 
-
-
-
         function initDateTimePicker() {
             $(".datetimepicker-input").datetimepicker({
                 format: 'Y-m-d H:i',
@@ -2417,10 +2488,102 @@
             });
         }
 
+        $(document).on('click', '.copy_act_start_time', function(){
+            var sla_time = $('#start_time_sla').val();
+            var inputField = $(this).closest('.row').find('#start_time_act');
 
+            // Set the SLA time in the `start_time_act` input field
+            if (sla_time) {
+                inputField.val(sla_time); // Update the value
+            }
 
+        });
 
+       
     });
+
+    // Catering Total Calculation
+    function calculateCateringTotal() {
+        let stdtotal = 0;
+        let spcltotal = 0;
+        let ftotal = 0;
+        let ctotal = 0;
+        let wtotal = 0;
+        let ytotal = 0;
+        let inftotal =0;
+        let cateringtotal = 0;
+
+        document.querySelectorAll('.std-input').forEach(input => {
+            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            stdtotal += value;
+        });
+        document.querySelectorAll('.spcl-input').forEach(input => {
+            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            spcltotal += value;
+        });
+        document.querySelectorAll('.f-input').forEach(input => {
+            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            ftotal += value;
+        });
+        document.querySelectorAll('.c-input').forEach(input => {
+            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            ctotal += value;
+        });
+        document.querySelectorAll('.w-input').forEach(input => {
+            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            wtotal += value;
+        });
+        document.querySelectorAll('.y-input').forEach(input => {
+            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            ytotal += value;
+        });
+        document.querySelectorAll('.inf-input').forEach(input => {
+            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            inftotal += value;
+        });
+        document.querySelectorAll('.cat-total').forEach(input => {
+            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            cateringtotal += value;
+        });
+
+        // Update the total field
+        document.getElementById('std_total').value = stdtotal;
+        document.getElementById('spcl_total').value = spcltotal;
+        document.getElementById('f_total').value = ftotal;
+        document.getElementById('c_total').value = ctotal;
+        document.getElementById('w_total').value = wtotal;
+        document.getElementById('y_total').value = ytotal
+        document.getElementById('inf_total').value = inftotal;
+        document.getElementById('total_catering').value = cateringtotal;
+    }
+
+    // Add event listeners to all inputs to trigger total calculation on input change
+    document.querySelectorAll('.std-input').forEach(input => {
+        input.addEventListener('input', calculateCateringTotal);
+    });
+    document.querySelectorAll('.spcl-input').forEach(input => {
+        input.addEventListener('input', calculateCateringTotal);
+    });
+    document.querySelectorAll('.f-input').forEach(input => {
+        input.addEventListener('input', calculateCateringTotal);
+    });
+    document.querySelectorAll('.c-input').forEach(input => {
+        input.addEventListener('input', calculateCateringTotal);
+    });
+    document.querySelectorAll('.w-input').forEach(input => {
+        input.addEventListener('input', calculateCateringTotal);
+    });
+    document.querySelectorAll('.y-input').forEach(input => {
+        input.addEventListener('input', calculateCateringTotal);
+    });
+    document.querySelectorAll('.inf-input').forEach(input => {
+        input.addEventListener('input', calculateCateringTotal);
+    });
+    document.querySelectorAll('.cat-total').forEach(input => {
+        input.addEventListener('input', calculateCateringTotal);
+    });
+    // End Zone Seating Total Calculation
+
 </script>
 
 <style>
