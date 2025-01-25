@@ -2458,7 +2458,7 @@ $(document).ready(function () {
     $("#Equipment_type").on("submit", function (e) {
         e.preventDefault();
 
-        const ActionMethod = $("#ActionMethod").val();
+        const ActionMethod = $("#ActionMethod").val(); 
         const id = $("#equipmentTypeId").val();
         const formData = $(this).serialize();
         const url = ActionMethod === "edit" ? `/equipment-types/${id}` : "/equipment-types";

@@ -36,8 +36,8 @@
                     <div class="col mx-4 mt-4  ">
                         <label class="mb-0 w-60px">Airport</label>
 
-                        <select class="input rounded h-25px" name="airport_id" id="airport_field">
-                            <option value="" disabled selected>Select Airport</option>
+                        <select class="input rounded h-25px multiselect" name="airport_id[]" id="airport_field" multiple>
+                            {{-- <option value="" disabled>Select Airport</option> --}}
                             @forelse($airport1 as $airport)
                                 <option value="{{ $airport->iata_code }}">
                                     {{ $airport->iata_code }} | {{ $airport->icao_code }}
@@ -222,15 +222,15 @@
 
                 fhrTable = $('#airlineFHRTable').DataTable({
                     processing: true,
-                    serverSide: true,
+                    serverSide: false,
                     searching: true,
                     enableExport: true,
                     paging: true,
                     pageLength: 500,
                     lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
                     dom: 'lfrtip',
                     scrollX: true,
                     fixedColumns: {
@@ -400,7 +400,12 @@
                     ],
                 });
             }
-            $(document).on('click', '#clickFhr', function() {
+
+            // generate_fhr
+            $(document).on('click', '#generate_fhr', function() {
+                    if ($.fn.DataTable.isDataTable('#airlineFHRTable')) {
+                    $('#airlineFHRTable').DataTable().destroy();
+                }
                 initializeFHRDataTable();
             });
             $('.exportCsv').on('click', function() {
@@ -423,13 +428,13 @@
             });
 
             $('#reset_fhr').on('click', function() {
-                $('#airport_field').val('');
+                $('#airport_field').multiselect('reset');
                 $('#fromDate').val('');
                 $('#toDate').val('');
                 fhrTable.ajax.reload();
             });
 
-            // Search functionality for the Airline table
+            
             $('#airlineFhrSearch').on('keyup', function() {
                 fhrTable.search($('#airlineFhrSearch').val()).draw();
             });
