@@ -66,7 +66,7 @@
                 <div class=" fs-7">
                     ATA : <span class="fw-bold fs-6">
                              @if ($flight->ata)
-                            : {{ date('d M y H:i', strtotime($flight->ata)) }}
+                            {{  date('d M y H:i', strtotime($flight->ata)) }}
                             @else
 
                             @endif
@@ -74,8 +74,8 @@
                 </div>
                 <div class=" fs-7">
                     ATD : <span class="fw-bold fs-6">
-                         @if ($flight->atd)
-                            : {{ date('d M y H:i', strtotime($flight->atd)) }}
+                        @if ($flight->atd)
+                            {{ date('d M y H:i', strtotime($flight->atd)) }}
                         @else
 
                         @endif
@@ -131,7 +131,7 @@
                                                  $delay_codes = \App\Models\Admin\FlightDelays::where(
                                                     'flight_id',$inbound_pairing_flight->flight_id,)->get();
                                                 $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
-                                                $totalDelayFormatted = gmdate('H:i', $totalDelaySeconds);
+                                               $totalDelayFormatted = $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
                                             @endphp
                                             <table>
 
@@ -160,12 +160,12 @@
                                                 <tr>
                                                     <td> ATA</td>
                                                     <td>
-                                                        @if ($flight_inbound->ata)
-                                                            :
-                                                            {{ date('d M y H:i', strtotime($flight_inbound->ata)) }}
+                                                        @if ($flight_inbound->datetime == $flight_inbound->ata)
+                                                            :  {{$flight_inbound->ata ?  date('d H:i', strtotime($flight_inbound->ata)) : ''}}
                                                         @else
-                                                            :
+                                                           : {{$flight_inbound->ata ?  date('d M y H:i', strtotime($flight_inbound->ata)) : ''}}
                                                         @endif
+
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -181,7 +181,7 @@
                                                     $flight->id,
                                                     )->get();
                                                     $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
-                                                   $totalDelayFormatted = gmdate('H:i', $totalDelaySeconds);
+                                                    $totalDelayFormatted = $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
                                                 @endphp
                                                 <tr>
                                                     <td colspan="2"><b> Inbound Flight</b></td>
@@ -212,7 +212,12 @@
                                                 </tr>
                                                 <tr>
                                                     <td> ATA</td>
-                                                    <td> : {{ date('d M y  H:i', strtotime($flight->sta)) }}
+                                                    <td> :
+                                                        @if ($flight->datetime == $flight->ata)
+                                                            {{$flight->ata ?  date('d H:i', strtotime($flight->ata)) : ''}}
+                                                        @else
+                                                            {{$flight->ata ?  date('d M y H:i', strtotime($flight->ata)) : ''}}
+                                                        @endif
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -246,7 +251,7 @@
                                                     ->implode('/');
 
                                                 $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
-                                                $totalDelayFormatted = gmdate('H:i', $totalDelaySeconds);
+                                                $totalDelayFormatted = $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
                                             @endphp
                                             <table>
                                                 <tr>
@@ -298,7 +303,7 @@
                                                     ->implode('/');
 
                                                 $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
-                                                $totalDelayFormatted = gmdate('H:i', $totalDelaySeconds);
+                                               $totalDelayFormatted = $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
 
                                             @endphp
                                             <table>
@@ -325,17 +330,20 @@
                                                 </tr>
                                                 <tr>
                                                     <td> STD</td>
-                                                    <td> : {{ date('d M y  H:i', strtotime($flight->std)) }}
+                                                    <td> :
+                                                        {{ date('d M y  H:i', strtotime($flight->std)) }}
                                                     </td>
                                                 </tr>
                                                 <tr>
                                                     <td> ATD</td>
                                                     <td>
-                                                        @if ($flight->atd)
-                                                            : {{ date('d M y H:i', strtotime($flight->atd)) }}
+
+                                                        @if (date('Y-m-d', strtotime($flight->datetime)) == date('Y-m-d', strtotime($flight->atd)))
+                                                            {{ $flight->atd ? date('d H:i', strtotime($flight->atd)) : '' }}
                                                         @else
-                                                            :
+                                                            {{ $flight->atd ? date('d M y H:i', strtotime($flight->atd)) : '' }}
                                                         @endif
+
                                                     </td>
                                                 </tr>
                                                 <tr>
