@@ -236,6 +236,8 @@
                     fixedColumns: {
                         leftColumns: 6,
                     },
+                    fixedHeader: true,
+
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "FHR Report",
