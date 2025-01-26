@@ -5665,23 +5665,26 @@ class AirlineController extends Controller
         $services = Service::all();
         $airports = Airport::where('handling_airport', 1)->get();
 
-        $data = [];
-        foreach ($airlines as $airline) {
+        $records = [];
             $airportCount = 0;
+        foreach ($airlines as $airline) {
             $validAirportRows = [];
-
+            $first = true;
             foreach ($airports as $airport) {
+                if ($first) {
+                    $airportCount++;
+                }
                 $row = [
-                    'DT_RowIndex' => $airportCount + 1, // Added for DataTable index
+                    'DT_RowIndex' => $first?$airportCount:'', // Added for DataTable index
                     'id' => null, // Default to null; set if necessary for first valid row
                     'name' => null,
                     'iata' => null,
                     'icao' => null,
-                    'airport' => '<p class="w-30px">' . $airport->iata_code . '</p> | ' . $airport->icao_code,
+                    'airport' => '<p>'. $airport->iata_code . ' | ' . $airport->icao_code.'</p>',
                     'picture' => null,
                     'rowspan' => 0 // Default; will update for grouped rows
                 ];
-
+                $first = false;
                 $hasAssignedService = false;
 
                 // Add checkboxes for each service and check if any service is assigned
@@ -5702,7 +5705,6 @@ class AirlineController extends Controller
                     $validAirportRows[] = $row;
                 }
 
-                $airportCount++;
             }
 
             if (count($validAirportRows) > 0) {
@@ -5713,11 +5715,12 @@ class AirlineController extends Controller
                 $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
                 $validAirportRows[0]['rowspan'] = count($validAirportRows);
 
-                $data = array_merge($data, $validAirportRows);
+                $records = array_merge($records, $validAirportRows);
             }
         }
-
-        return response()->json($data);
+        $tableHtml = view('pages.apps.airlines.table.airline_service', compact('services','records'))->render();
+            return response()->json(['html' => $tableHtml]);
+        // return response()->json($data);
     }
 
 

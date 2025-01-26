@@ -7,7 +7,7 @@
     }
 </style>
 <div class="row mt-2">
-    <div class="col searchCol ">
+    {{-- <div class="col searchCol ">
         <div class="d-flex align-items-center position-relative">
             <i>
                 <span class="path1"></span>
@@ -16,7 +16,7 @@
             <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search"
                 class="input rounded py-2 w-250px ps-4" placeholder="Search">
         </div>
-    </div>
+    </div> --}}
     <div class="col-sm-5 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
             @can('Airline Operator Export')
@@ -51,22 +51,21 @@
     </div>
 </div>
 <div class="data-table table-responsive align-middle">
-    <table class="table mt-4 align-middle" id="kt_table_handling_airline_service">
-        <thead>
-            <tr>
-                <th class="text-center text-nowrap align-middle px-2">No</th>
-                <th class="text-center text-nowrap align-middle px-2">Airline</th>
-                <th class="text-center text-nowrap align-middle px-2">Name</th>
-                <th class="text-center text-nowrap align-middle px-2">IATA</th>
-                <th class="text-center text-nowrap align-middle px-2">ICAO</th>
-                <th class="text-center text-nowrap align-middle px-2">Airport</th>
-                @foreach ($services as $service)
-                    <th class="text-center text-nowrap align-middle px-2">{{ $service->abbr }}</th>
-                @endforeach
-            </tr>
-        </thead>
-        <tbody id="airline_service_body"></tbody>
-    </table>
+    <div id="airline-service-container">
+        <table class="table mt-4 align-middle" id="kt_table_handling_airline_service">
+            <thead>
+                <tr>
+                    <th class="text-center text-nowrap align-middle px-2">No</th>
+                    <th class="text-center text-nowrap align-middle px-2">Airline</th>
+                    <th class="text-center text-nowrap align-middle px-2">Name</th>
+                    <th class="text-center text-nowrap align-middle px-2">IATA</th>
+                    <th class="text-center text-nowrap align-middle px-2">ICAO</th>
+                    <th class="text-center text-nowrap align-middle px-2">Airport</th>
+                </tr>
+            </thead>
+            {{-- <tbody id="airline_service_body"></tbody> --}}
+        </table>
+    </div>
 </div>
 
 @push('scripts')
@@ -76,7 +75,79 @@
                 $('#kt_table_handling_airline_service').DataTable().destroy();
             }
 
+            $('#kt_table_handling_airline_service').DataTable({
+                reportName: "Export Airline Handling Airports",
+                serverSide: false,
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                scrollX: true,
+            });
+
             $.ajax({
+                url: "{{ route('admin.airline-service.index') }}",
+                method: 'GET',
+                beforeSend: function() {
+                    $('#loader').show();
+                },
+                success: function(response) {
+                    $('#airline-service-container').html(response.html);
+                    
+                    if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
+                        $('#kt_table_handling_airline_service').DataTable().destroy();
+                    }
+
+                    $('#kt_table_handling_airline_service').DataTable({
+                        reportName: "Export Airline Handling Airports",
+                        serverSide: false,
+                        processing: true,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        scrollX: true,
+                        fixedColumns: {
+                            leftColumns: 5
+                        },
+                        ordering: true, // Enable ordering globally
+                        order: [], // Remove default ordering
+                        columnDefs: [
+                            { 
+                                targets: 0, // First column (No.)
+                                orderable: false // Disable ordering for first column
+                            },
+                            {
+                                targets: '_all', // All other columns
+                                orderable: true
+                            }
+                        ],
+                        
+                    });
+                },
+                error: function(error) {
+                    console.error("Error fetching data", error);
+                    $('#loader').hide();
+                },
+                complete: function() {
+                    $('#loader').hide();
+                }
+            });
+            
+            /*$.ajax({
                 url: "{{ route('admin.airline-service.index') }}",
                 method: "GET",
                 success: function(data) {
@@ -170,7 +241,7 @@
                 error: function(xhr) {
                     console.error('Error fetching data:', xhr.responseText);
                 }
-            });
+            });*/
         });
     </script>
 @endpush
