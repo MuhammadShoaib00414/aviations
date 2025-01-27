@@ -2193,16 +2193,16 @@ class FlightCommController extends Controller
             $stdmeal = "STD MEAL";
 
             $group_12 .= '<td>' . $stdmeal . '</td>';
-            $group_12 .= '<td>' . $std_meal_f . '</td>';
-            $group_12 .= '<td>' . $std_meal_c  . '</td>';
+            $group_12 .= '<td>' . $std_meal_f  . '</td>';
+            $group_12 .= '<td>' . $std_meal_c . '</td>';
             $group_12 .= '<td>' . $std_meal_w . '</td>';
             $group_12 .= '<td>' . $std_meal_y . '</td>';
-            $group_12 .= '<td>' .
-                ((floatval($std_meal_c ?? 0)) +
-                    (floatval($std_meal_f ?? 0)) +
-                    (floatval($std_meal_w ?? 0)) +
-                    (floatval($std_meal_y ?? 0))) .
-                '</td>';
+            $total_meals = (floatval($std_meal_c ?? 0)) +
+                (floatval($std_meal_f ?? 0)) +
+                (floatval($std_meal_w ?? 0)) +
+                (floatval($std_meal_y ?? 0));
+
+            $group_12 .= '<td>' . ($total_meals > 0 ? $total_meals : '') . '</td>';
             $group_12 .= '<td>' . $spcl_meal_inf . '</td>';
 
             $group_12 .= '</tr>';
@@ -2212,16 +2212,16 @@ class FlightCommController extends Controller
             $spclmeal = "SPCL MEAL";
 
             $group_12 .= '<td>' . $spclmeal . '</td>';
-            $group_12 .= '<td>' . $spcl_meal_c . '</td>';
             $group_12 .= '<td>' . $spcl_meal_f . '</td>';
+            $group_12 .= '<td>' . $spcl_meal_c . '</td>';
             $group_12 .= '<td>' . $spcl_meal_w . '</td>';
             $group_12 .= '<td>' . $spcl_meal_y . '</td>';
-            $group_12 .= '<td>' .
-                ((floatval($spcl_meal_c ?? 0)) +
-                    (floatval($spcl_meal_f ?? 0)) +
-                    (floatval($spcl_meal_w ?? 0)) +
-                    (floatval($spcl_meal_y ?? 0))) .
-                '</td>';
+            $total_meals = (floatval($spcl_meal_c ?? 0)) +
+                (floatval($spcl_meal_f ?? 0)) +
+                (floatval($spcl_meal_w ?? 0)) +
+                (floatval($spcl_meal_y ?? 0));
+
+            $group_12 .= '<td>' . ($total_meals > 0 ? $total_meals : '') . '</td>';
             $group_12 .= '<td>' . $spcl_meal_inf . '</td>';
 
             $group_12 .= '</tr>';
