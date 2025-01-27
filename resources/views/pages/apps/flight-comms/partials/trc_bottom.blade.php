@@ -122,11 +122,11 @@
     </div>
     <div class="row justify-content-center">
         <div class="col-lg-12 col-sm-6 mt-3 ">
-            <div class="tables-structure d-flex justify-content-around tabLowerTrc1 min-h-100px py-3 mx-0">
+            <div class="tables-structure d-flex justify-content-around tabLowerTrc1 min-h-50px py-3 mx-0">
                 <table class=" tabLowerTrc2 float-start w-100">
                     <tbody>
                         <tr>
-                            <td class=" border border-0 w-100px">
+                            <td class=" border border-0 w-50px">
                                 TRC</td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-group pe-2">
@@ -137,19 +137,20 @@
                             </td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-group">
-                                    <input type="text" name="mobile" autocomplete="off" class="input rounded"
+                                    <input type="text" name="mobile" autocomplete="off" class="input rounded w-225px"
                                         id="trc_mobile" value="{{ !empty($lastTrc) ? $lastTrc->mobile : '' }}">
                                     <label class="user-label">Moblie No</label>
                                 </div>
                             </td>
-                        </tr>
-                        <tr>
-                            <td class=" border border-0 w-100px mt-4">
+                            <td class=" border border-0">
                                 TRC RMKS</td>
                             <td class="tabLowerTrc4trc " colspan="2">
-                                <textarea type="text" name="remarks" autocomplete="off" class="input rounded mt-4" rows="2"
+                                <textarea type="text" name="remarks" autocomplete="off" class="input rounded mt-2" rows="1"
                                     id="trc_remarks">{{ !empty($lastTrc) ? $lastTrc->remarks : '' }}</textarea>
                             </td>
+                        </tr>
+                        <tr>
+
                         </tr>
                     </tbody>
                 </table>
@@ -158,7 +159,7 @@
 
     </div>
     <div class="row justify-content-between trcTableMain">
-        <div class="col-lg-6 col-sm-12 mt-3 ps-lg-6">
+        <div class="col-lg-7 col-sm-12 mt-3 ps-lg-6">
             <table class="inline-table w-100">
                 <thead>
                     <tr>
@@ -171,62 +172,62 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td class="fs-9 text-dark">CREW</td>
+                        <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">CREW</td>
                         <td class="border-0 text-center">
                             <input type="input"
                                 value="{{ !empty($flight_details['flight']['crew']) ? $flight_details['flight']['crew'] : '' }}"
                                 name="crew" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                id="crew">
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 fs-8"
+                                id="crew" oninput="formatNumber(this)">
                         </td>
-                        <td class="fs-9 text-dark">PANTRY</td>
+                        <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">PANTRY</td>
                         <td class="border-0 text-center">
                             <input type="text" name="pantry" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value="{{ !empty($lastTrc) ? $lastTrc->pantry : '' }}" id="pantry">
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 fs-8"
+                                value="{{ !empty($lastTrc) ? $lastTrc->pantry : '' }}" id="pantry" oninput="formatNumber(this)">
                         </td>
-                        <td class="fs-9 text-dark">DOW</td>
+                        <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">DOW</td>
                         <td class="border-0 text-center">
                             <input type="text" name="dow" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value="{{ !empty($lastTrc) ? $lastTrc->dow : '' }}" id="dow">
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 fs-8"
+                                value="{{ !empty($lastTrc) ? $lastTrc->dow : '' }}" id="dow" oninput="formatNumber(this)">
                         </td>
-                        <td class="fs-9 text-dark">DOI</td>
+                        <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">DOI</td>
                         <td class="border-0 text-center">
                             <input type="text" name="doi_trc" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value="{{ !empty($lastTrc) ? $lastTrc->doi_trc : '' }}" id="doi_trc">
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 fs-8"
+                                value="{{ !empty($lastTrc) ? $lastTrc->doi_trc : '' }}" id="doi_trc" oninput="formatNumber(this)">
                         </td>
                     </tr>
 
                     <tr>
-                        <td class="fs-9 text-dark">MTOW</td>
+                        <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">MTOW</td>
                         <td class="border-0 text-center">
                             <input type="text" name="mtow" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value="{{ !empty($lastTrc) ? $lastTrc->mtow : '' }}" id="mtow">
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 fs-8"
+                                value="{{ !empty($lastTrc) ? $lastTrc->mtow : '' }}" id="mtow" oninput="formatNumber(this)">
                         </td>
-                        <td class="fs-9 text-dark">RTOW</td>
+                        <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">RTOW</td>
                         <td class="border-0 text-center">
                             <input type="text" name="rtow" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value="{{ !empty($lastTrc) ? $lastTrc->rtow : '' }}" id="rtow">
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 fs-8"
+                                value="{{ !empty($lastTrc) ? $lastTrc->rtow : '' }}" id="rtow" oninput="formatNumber(this)">
                         </td>
-                        <td class="fs-9 text-dark">E.E.T.</td>
+                        <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">E.E.T</td>
                         <td class="border-0 text-center">
                             <input type="text" name="eet" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value="{{ !empty($lastTrc) ? $lastTrc->eet : '' }}" id="eet">
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 fs-8"
+                                value="{{ !empty($lastTrc) ? $lastTrc->eet : '' }}" id="eet" oninput="formatNumber(this)">
                         </td>
-                        <td class="fs-9 text-dark">ALTN</td>
+                        <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">ALTN</td>
                         <td class="border-0 text-center">
                             <input type="text" name="altn" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value="{{ !empty($lastTrc) ? $lastTrc->altn : '' }}" id="altn">
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 fs-8"
+                                value="{{ !empty($lastTrc) ? $lastTrc->altn : '' }}" id="altn" oninput="formatNumber(this)">
                         </td>
                     </tr>
                     <tr>
-                        <td class="fs-9 text-dark text-nowrap">BLOCK FUEL</td>
+                        <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5 text-nowrap">BLOCK FUEL</td>
                         <td class="text-center">
                             @php
                                 $taxi = isset($flight_details['flight']['trcs']['taxi'])
@@ -242,47 +243,49 @@
                                 }
                             @endphp
                             <input type="text" name="block" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value="{{ !empty($lastTrc) ? $lastTrc->block : '' }}" id="block">
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 fs-8"
+                                value="{{ !empty($lastTrc) ? $lastTrc->block : '' }}" id="block" oninput="formatNumber(this)">
                         </td>
-                        <td class="fs-9 text-dark text-nowrap ">TAXI </td>
+                        <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5 text-nowrap ">TAXI </td>
                         <td class="border-0 text-center">
                             <input type="text" name="taxi" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value="{{ !empty($lastTrc) ? $lastTrc->taxi : '' }}" id="taxi">
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 fs-8"
+                                value="{{ !empty($lastTrc) ? $lastTrc->taxi : '' }}" id="taxi" oninput="formatNumber(this)">
                         </td>
-                        <td class="fs-9 text-dark text-nowrap ">TOF </td>
+                        <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5 text-nowrap ">TOF </td>
                         <td class="border-0 text-center">
                             <input type="text" name="tof_fuel" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value="{{ !empty($lastTrc) ? $lastTrc->take_off : '' }}" id="tof_fuel">
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 fs-8"
+                                value="{{ !empty($lastTrc) ? $lastTrc->take_off : '' }}" id="tof_fuel" oninput="formatNumber(this)">
                         </td>
-                        <td class="fs-9 text-dark">TRIP</td>
+                        <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">TRIP</td>
                         <td class="border-0 text-center">
                             <input type="text" name="trip" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value="{{ !empty($lastTrc) ? $lastTrc->trip : '' }}" id="trip">
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 fs-8"
+                                value="{{ !empty($lastTrc) ? $lastTrc->trip : '' }}" id="trip" oninput="formatNumber(this)">
                         </td>
 
                     </tr>
                     <tr>
-                        <td class="fs-9 text-dark">UPLIFTED</td>
+                        <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">UPLIFTED</td>
                         <td class="border-0 text-center">
-                            <input type="text" name="" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value=" " id="">
-                        </td>                        <td class="fs-9 text-dark">CAPTAIN</td>
-                        <td class="border-0  px-1" colspan="5">
-                            <input type="input" value="{{ !empty($lastTrc) ? $lastTrc->captain : '' }}"
+                            <input type="text" name="uplifted" autocomplete="off"
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 fs-8"
+                                value="{{ !empty($flight_details['flight']['trcs']['uplifted']) ? $flight_details['flight']['trcs']['uplifted'] : '' }} "
+                                id="uplifted" oninput="formatNumber(this)">
+                        </td>
+                        <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">CAPTAIN</td>
+                        <td class="border-0 text-center" colspan="5">
+                            <input type="text" value="{{ !empty($lastTrc) ? $lastTrc->captain : '' }}"
                                 name="captain" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded  mb-1  fs-8"
-                                id="captain">
+                                id="captain"  oninput="formatNumber(this)">
                         </td>
                     </tr>
                 </tbody>
             </table>
         </div>
-        <div class="col-lg-3 col-sm-12 mt-3">
+        <div class="col-lg-2 col-sm-12 mt-3">
             <table class="inline-table ms-lg-1 w-100">
                 <thead>
                     <tr>
@@ -299,7 +302,7 @@
                         <td class="border-0 text-center">
                             <input type="input" value="{{ !empty($lastTrc) ? $lastTrc->before_arrival : '' }}"
                                 name="before_arrival" autocomplete="off"
-                                class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-95px w-xxl-100px w-lg-80px fs-8"
+                                class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-35px fs-8"
                                 id="before_arrival">
                         </td>
                     </tr>
@@ -307,7 +310,7 @@
                         <td class="fs-9 text-dark">Before Departure</td>
                         <td class="border-0 text-center">
                             <input type="text" name="before_departure" autocomplete="off"
-                                class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-95px w-xxl-100px w-lg-80px fs-8"
+                                class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-35px fs-8"
                                 value="{{ !empty($lastTrc) ? $lastTrc->before_departure : '' }}"
                                 id="before_departure">
                         </td>
@@ -316,9 +319,8 @@
                         <td class="fs-9 text-dark">After Departure</td>
                         <td class="border-0 text-center">
                             <input type="text" name="after_departure" autocomplete="off"
-                                class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-xl-95px w-xxl-100px w-lg-80px fs-8"
-                                value="{{ !empty($lastTrc) ? $lastTrc->after_departure : '' }}"
-                                id="after_departure">
+                                class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-35px fs-8"
+                                value="{{ !empty($lastTrc) ? $lastTrc->after_departure : '' }}" id="after_departure">
                         </td>
 
                     </tr>

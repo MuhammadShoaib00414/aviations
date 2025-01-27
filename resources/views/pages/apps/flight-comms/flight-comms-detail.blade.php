@@ -195,7 +195,7 @@
                    tabindex="-1">CKIN</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_3" aria-selected="false" role="tab"
+                <a class="nav-link" data-bs-toggle="tab" id="upperARR" href="#kt_tab_pane_3" aria-selected="false" role="tab"
                    tabindex="-1">ARR</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
@@ -519,63 +519,7 @@
         </div>
 
         <div class="upperLdm tab-pane p-2" id="kt_tab_pane_3">
-            <div class="container tabLowerTrc1 px-2 rounded py-2 mt-5">
-                <div class="row">
-                    <div class="col-6">
-                        <div class="form-group mb-5 d-flex">
-                            <label class=" h-20px text-start ps-2 w-100px">LOFO
-                                STAFF</label>
-                            <div class="greysmallFeild  w-275px border-0 ps-2">
-                                {{ isset($lastArr->lofo) ? $lastArr->lofo : '' }}</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col">
-                        <div class="form-group mb-5 d-flex">
-                            <label class=" h-20px text-start ps-2 w-100px">LOFO
-                                RMKS</label>
-                            <div class="greysmallFeild  w-100 border-0 ps-2 ms-3">
-                                {{ isset($lastArr->lofo_remarks) ? $lastArr->lofo_remarks : '' }}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col d-flex">
-                        <div class="form-group mb-2 d-flex">
-                            <label class=" h-20px text-start ps-2 w-100px">START
-                                TIME</label>
-                            <div class="greysmallFeild  w-90px border-0 ps-2">
-                                {{ isset($lastArr->start_time) ? $lastArr->start_time : '' }}</div>
-                        </div>
-                        <div class="form-group mb-2 d-flex ms-2">
-                            <label class=" h-20px text-start ps-2 w-80px">END
-                                TIME</label>
-                            <div class="greysmallFeild  w-90px border-0 ps-2">
-                                {{ isset($lastArr->end_time) ? $lastArr->end_time : '' }}</div>
-                        </div>
-                    </div>
-                    <div class="col d-flex pe-1">
-                        <div class="form-group mb-2 d-flex">
-                            <label class=" h-20px text-start ps-2 w-75px ">MHB
-                                AHL </label>
-                            <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
-                                {{ isset($lastArr->mhb_ahl) ? $lastArr->mhb_ahl : '' }}</div>
-                        </div>
-                        <div class="form-group mb-2 d-flex">
-                            <label class=" h-20px text-start ps-2 w-75px">OHD</label>
-                            <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
-                                {{ isset($lastArr->ohd) ? $lastArr->ohd : '' }}</div>
-                        </div>
-                        <div class="form-group mb-2 d-flex">
-                            <label class=" h-20px text-start ps-2 w-75px">DPR</label>
-                            <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
-                                {{ isset($lastArr->dpr) ? $lastArr->dpr : '' }}</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div id="arrupperForm"></div>
         </div>
 
         <div class="upperLdm tab-pane" id="kt_tab_pane_4">
@@ -2195,7 +2139,7 @@
     $(document).ready(function() {
 
         $(document).on("change",
-            "#aircraft_type_id_trc, #altn, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
+            "#aircraft_type_id_trc,#uplifted, #altn, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
             function() {
                 const fieldName = $(this).attr('name');
                 const fieldValue = $(this).val();
@@ -2345,6 +2289,30 @@
                 },
                 success: function (response) {
                     jQuery('#ckinForm').html(response);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching SOD data:', error);
+                }
+            });
+        })
+
+        // Upper ARR Tab
+        $(document).on('click', '#upperARR', function (e) {
+            e.preventDefault();
+            var flight_id = getQueryParam('flight_id');
+
+            let url = 'flight-comm/get_arr_form'; // Update this to your correct route.
+            $.ajax({
+                url: url,
+                type: 'GET',
+                data: {
+                    flight_id: flight_id
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function (response) {
+                    jQuery('#arrupperForm').html(response);
                 },
                 error: function (xhr, status, error) {
                     console.error('Error fetching SOD data:', error);
@@ -2563,6 +2531,12 @@
         document.getElementById('y_total').value = ytotal
         document.getElementById('inf_total').value = inftotal;
         document.getElementById('total_catering').value = cateringtotal;
+    }
+
+    // Display number Format
+    function formatNumber(input) {
+        let rawValue = input.value.replace(/,/g, '');
+        input.value = rawValue.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     }
 
     // Add event listeners to all inputs to trigger total calculation on input change
