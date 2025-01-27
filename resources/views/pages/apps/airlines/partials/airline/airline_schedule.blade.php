@@ -78,7 +78,7 @@
                     </div>
                 </div>
             </div>
-            @can('Airline Detail Flight Delete')
+            @can('Airline Detail Flight Schedule Delete')
             @if ($mode === 'edit')
                 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
                     <div class="w-100 d-flex ">
@@ -129,6 +129,7 @@
                 <td></td>
                 <td></td>
                 <td class="text-center">
+                @can('Airline Detail Flight Schedule Delete')
                     <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
                         <button type="button" class="editBtn">Permanent Delete</button>
                         <button type="button" class="deleteBtn">Delete</button>
@@ -136,6 +137,7 @@
                     <div class="justify-content-center d-flex p-0 " role="group" aria-label="Basic example">
                         <input type="text" placeholder="From" class="d-block">
                     </div>
+                @endCan
 
                 </td>
 

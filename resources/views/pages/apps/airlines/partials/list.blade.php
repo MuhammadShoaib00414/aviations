@@ -199,7 +199,7 @@
                                         tabindex="-1">FHR</a>
                                 </li>
                             @endCan
-                            @can('License Approval')
+                            @can('Airline Detail Licence Approval')
                                 <li class="nav-item-inner" role="presentation">
                                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="licenseApprovalTab" href="#tablicapproval" aria-selected="false" role="tab" tabindex="-1">
                                         Licenses Approvals
@@ -218,7 +218,7 @@
                                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="aircraft" href="#tabaircraft" aria-selected="false" role="tab">Aircraft</a>
                                 </li>
                             @endCan
-                            @can('Delay Codes')
+                            @can('Airline Detail Delay Codes')
                                 <li class="nav-item-inner" role="presentation">
                                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="delcode" href="#tabdc" aria-selected="false" tabindex="-1" role="tab">Delay Codes</a>
                                 </li>
@@ -301,7 +301,7 @@
                             </div>
                         @endcan
                         
-                        @can('Delay Codes')
+                        @can('Airline Detail Delay Codes')
                             <div class="tab-pane fade airlineDetailsTable" id="tabdc" role="tabpanel"
                                 aria-labelledby="flightsTab-tab">
                                 @include('pages.apps.airlines.partials.airline.airline_delaycodes')
