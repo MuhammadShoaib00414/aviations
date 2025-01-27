@@ -127,19 +127,19 @@
             <table class="table mb-0 mt-3">
                 <tbody>
                     <tr>
-                        <td class="fs-8 text-start ps-3 w-lg-70px w-md-25px">CREW</td>
+                        <td class="fs-8 text-end ps-3 w-lg-70px w-md-25px">CREW</td>
                         <td class="fs-8 text-center w-lg-100px border-bottom border-white border-4">
                             <div class="greysmallFeild w-lg-60px w-md-30px">
                                 {{ $flight_details['flight']['trcs']['crew'] }}
                             </div>
                         </td>
-                        <td class="fs-8 text-start ps-3 w-lg-70px w-md-25px">PANTRY</td>
+                        <td class="fs-8 text-end ps-3 w-lg-70px w-md-25px">PANTRY</td>
                         <td class="fs-8 text-center w-lg-100px border-bottom border-white border-4">
                             <div class="greysmallFeild w-lg-60px w-md-30px">
                                 {{ $flight_details['flight']['trcs']['pantry'] }}
                             </div>
                         </td>
-                        <td class="fs-8 text-start ps-3 w-lg-70px w-md-25px">Captain</td>
+                        <td class="fs-8 text-end ps-3 w-lg-70px w-md-25px">Captain</td>
                         <td colspan="3" class="fs-8 text-center border-bottom border-white border-4 pe-2 pe-xxl-5">
                             <div class="greysmallFeild">
                                 {{ $flight_details['flight']['trcs']['captain'] }}
@@ -147,25 +147,25 @@
                         </td>
                     </tr>
                     <tr>
-                        <td class="fs-8 text-start ps-3 w-lg-70px w-md-25px">DOW</td>
+                        <td class="fs-8 text-end ps-3 w-lg-70px w-md-25px">DOW</td>
                         <td class="fs-8 text-center w-lg-100px border-bottom border-white border-4">
                             <div class="greysmallFeild w-lg-60px w-md-30px">
                                 {{ $flight_details['flight']['trcs']['dow'] }}
                             </div>
                         </td>
-                        <td class="fs-8 text-start ps-3 w-lg-70px w-md-25px">DOI</td>
+                        <td class="fs-8 text-end ps-3 w-lg-70px w-md-25px">DOI</td>
                         <td class="fs-8 text-center w-lg-100px border-bottom border-white border-4">
                             <div class="greysmallFeild w-lg-60px w-md-30px">
                                 {{ $flight_details['flight']['trcs']['doi_trc'] }}
                             </div>
                         </td>
-                        <td class="fs-8 text-start ps-3 w-lg-70px w-md-25px">MTOW</td>
+                        <td class="fs-8 text-end ps-3 w-lg-70px w-md-25px">MTOW</td>
                         <td class="fs-8 text-center w-lg-100px border-bottom border-white border-4">
                             <div class="greysmallFeild w-lg-60px w-md-30px">
                                 {{ $flight_details['flight']['trcs']['mtow'] }}
                             </div>
                         </td>
-                        <td class="fs-8 text-start ps-3 w-lg-70px w-md-25px">RTOW</td>
+                        <td class="fs-8 text-end ps-3 w-lg-70px w-md-25px">RTOW</td>
                         <td class="fs-8 text-center w-lg-100px border-bottom border-white border-4">
                             <div class="greysmallFeild w-lg-65px">
                                 {{ $flight_details['flight']['trcs']['rtow'] }}
@@ -213,16 +213,16 @@
                                 {{ $flight_details['flight']['trcs']['take_off'] }}
                             </div>
                         </td>
-                        <td  class="fs-8 text-end ps-5 w-lg-65px w-md-25px">ALTN</td>
-                        <td class="fs-8 text-center w-lg-70px w-md-25px border-bottom border-white border-4">
-                            <div class="greysmallFeild w-lg-60px w-md-30px">
-                                {{ $flight_details['flight']['trcs']['altn'] }}
-                            </div>
-                        </td>
                         <td  class="fs-8 text-end ps-3 w-lg-65px w-md-25px">UPLIFTED</td>
                         <td class="fs-8 text-center w-lg-70px w-md-25px border-bottom border-white border-4">
                             <div class="greysmallFeild w-lg-60px w-md-30px">
                                 {{ $flight_details['flight']['trcs']['uplifted'] }}
+                            </div>
+                        </td>
+                        <td  class="fs-8 text-end ps-5 w-lg-65px w-md-25px">ALTN</td>
+                        <td class="fs-8 text-center w-lg-70px w-md-25px border-bottom border-white border-4">
+                            <div class="greysmallFeild w-lg-60px w-md-30px">
+                                {{ $flight_details['flight']['trcs']['altn'] }}
                             </div>
                         </td>
                     </tr>
