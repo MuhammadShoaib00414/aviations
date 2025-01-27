@@ -27,7 +27,7 @@ class OpsReportController extends Controller
             'handling' => $handling,
             'flightno' => $flightno,
             'airlines' => $airlines,
-        ]); // Render the Blade page
+        ]); 
     }
     public function OpsReportData(Request $request)
     {

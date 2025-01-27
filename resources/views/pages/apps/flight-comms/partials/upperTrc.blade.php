@@ -54,7 +54,7 @@
 <div class="row">
     <div class="col-lg-8 col-sm-6 mt-3">
         <div class="tables-structure tabLowerTrc1 min-h-95px ms-2 my-0 me-0">
-            <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-75px"> TRC INFO</div>
+            <div class="mt-n6 ps-1 ms-2 bg-white fs-8 w-55px"> TRC INFO</div>
 
             <table class="tabLowerTrc2 float-start w-100 ps-5">
 
@@ -91,7 +91,7 @@
     </div>
     <div class="col-lg-4 col-sm-6 mt-3">
         <div class="tables-structure tabLowerTrc1 min-h-95px mx-2 my-0">
-            <div class="mt-n6 ps-2 bg-white w-50px"> F.O.D</div>
+            <div class="mt-n6 ps-2 bg-white fs-8 w-40px"> F.O.D</div>
             <table class="tabLowerTrc2 float-start w-100 ps-5">
 
                 <tbody>
@@ -123,7 +123,7 @@
     <div class="col-lg-8 col-sm-6 mt-3">
 
         <div class="tables-structure tabLowerTrc1 min-h-95px ms-2 me-0">
-            <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-70px">A/C Data</div>
+            <div class="mt-n6 ps-1 ms-2 bg-white fs-8 w-55px">A/C Data</div>
             <table class="table mb-0 mt-3">
                 <tbody>
                     <tr>
@@ -177,7 +177,7 @@
             </table>
         </div>
         <div class="tables-structure tabLowerTrc1 min-h-95px ms-2 me-0 mt-lg-7 mt-3">
-            <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-70px">Fuel Data</div>
+            <div class="mt-n6 ps-1 ms-2 bg-white fs-8 w-55px">Fuel Data</div>
             <table class="table mb-0 mt-3">
                 <tbody>
                     <tr>
@@ -232,7 +232,7 @@
     </div>
     <div class="col-lg-4 col-sm-6 mt-3">
         <div class="tables-structure tabLowerTrc1 min-h-95px mx-2">
-            <div class="mt-n6 ps-1 ms-2 bg-white fs-7 w-125px">TOTAL ONBOARD</div>
+            <div class="mt-n6 ps-1 ms-2 bg-white fs-8 w-100px">TOTAL ONBOARD</div>
             <table class="w-100 border-0">
                 <tbody>
                     @php
