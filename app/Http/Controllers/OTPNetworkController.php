@@ -15,55 +15,11 @@ use Carbon\Carbon;
 
 class OTPNetworkController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    // public function index()
-    // {
-    //     // Fetch dynamic data
-    //     $airlines = Airline::all(); // Assuming Airline is a model
-
-    //     $airports = Airport::where('handling_airport', 1)->get(); // Assuming Airport is a model
-    //     $flights = Flight::all(); // Assuming Flight is a model
-    //     $types = ['Departure', 'Arrival', 'All'];
-    //     $years = $flights->map(function ($flight) {
-    //         return date('Y', strtotime($flight->flight_datetime));
-    //     })->unique();
-    //     $months = [
-    //         '01' => 'Jan',
-    //         '02' => 'Feb',
-    //         '03' => 'Mar',
-    //         '04' => 'Apr',
-    //         '05' => 'May',
-    //         '06' => 'Jun',
-    //         '07' => 'Jul',
-    //         '08' => 'Aug',
-    //         '09' => 'Sep',
-    //         '10' => 'Oct',
-    //         '11' => 'Nov',
-    //         '12' => 'Dec'
-    //     ];
-    //     $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id')->toArray();
-
-    //     $delayFlights = Flight::query()
-    //         ->whereYear('scheduled_arrival_time', Carbon::now()->year)
-    //         ->where('status', 'Active')
-    //         ->whereNotNull('airline_id')
-    //         ->whereNull('deleted_at')
-    //         ->where(function ($query) use ($handlingAirportIds) {
-    //             $query->whereIn('departure_airport_id', $handlingAirportIds)
-    //                 ->orWhereIn('arrival_airport_id', $handlingAirportIds);
-    //         })
-    //         ->get();
-
-
-    //     return view('pages.apps.occ.punctuality.punctuality-network', compact('airlines', 'airports', 'flights', 'types', 'years', 'months', 'delayFlights'));
-    // }
     public function index()
     {
-        // Fetch required data efficiently
-        $airlines = Airline::select('id', 'iata', 'icao', 'name')->get(); // Select only necessary columns
-        $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get(); // Select only necessary columns
+
+        $airlines = Airline::select('id', 'iata', 'icao', 'name')->orderby('name','asc')->get(); 
+        $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get(); 
         $flights = Flight::select('id', 'flight_datetime', 'flight_info', 'itinerary')
             // ->whereYear('scheduled_arrival_time', Carbon::now()->year)
             ->get();
@@ -93,10 +49,12 @@ class OTPNetworkController extends Controller
         $types = ['Departure', 'Arrival', 'All'];
         // Use efficient query to fetch delay flights, reducing unnecessary checks
         $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $handling = airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
+        $itineraries = Flight::whereNotNull('itinerary')->distinct()->pluck('itinerary');
 
         $delayFlights = Flight::with('airline')->whereYear('scheduled_arrival_time', Carbon::now()->year)->get();
 
-        return view('pages.apps.occ.punctuality.punctuality-network', compact('airlines', 'airports', 'flights', 'types', 'years', 'months', 'delayFlights'));
+        return view('pages.apps.occ.punctuality.punctuality-network', compact('airlines', 'airports', 'flights', 'types', 'years', 'months', 'delayFlights' , 'handling' ,'itineraries'));
     }
 
 
@@ -104,15 +62,21 @@ class OTPNetworkController extends Controller
     public function getOPTData(Request $request)
     {
 
+        // dd($request->all());
+        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id')->toArray();
-
-        $query = Flight::with(['airline', 'flightDelays', 'aircraft.aircraftType'])
+        $query = Flight::with([
+            'airline',
+             'flightDelays', 
+             'aircraft.aircraftType',
+             'departureAirport:id,iata_code',
+             'arrivalAirport:id,iata_code',
+             ])
             ->where('status', 'Active')
             ->whereNotNull('airline_id')
             ->whereNull('deleted_at');
 
-        $isFilterApplied = $request->hasAny(['airline_id', 'airport', 'year', 'itinerary', 'flight_number']);
+        $isFilterApplied = $request->hasAny(['airline_id', 'airport_id', 'year', 'itinerary', 'flight_number']);
 
         if (!$isFilterApplied) {
             $query->whereYear('scheduled_arrival_time', Carbon::now()->year)
@@ -131,33 +95,56 @@ class OTPNetworkController extends Controller
                 });
         }
 
-        if ($request->filled('airport')) {
-            $query->where(function ($subQuery) use ($request) {
-                $subQuery->whereIn('departure_airport_id', $request->get('airport'))
-                    ->orWhereIn('arrival_airport_id', $request->get('airport'));
+        // if ($request->filled('airport_id')) {
+        //     $query->where(function ($subQuery) use ($request) {
+        //         $subQuery->whereIn('departure_airport_id', $request->get('airport_id'))
+        //             ->orWhereIn('arrival_airport_id', $request->get('airport_id'));
+        //     });
+        // }
+
+        if ($request->has('airport_iata_code') && !empty($request->airport_iata_code)) {
+            $query->whereHas('departureAirport', function ($query) use ($request) {
+                $query->whereIn('iata_code', $request->airport_iata_code);
             });
         }
 
-        if ($request->filled('itinerary')) {
-            $query->whereIn('itinerary', $request->get('itinerary'));
+        if ($request->has('itern') && !empty($request->itern)) {
+            // dd($request->all());
+            $query->whereIn('itinerary', $request->itern);
         }
-        if ($request->filled('sector')) {
-            $query->whereIn('itinerary', $request->get('sector'));
-        }
-        // dd($request->get('flight_number'));
-        if ($request->filled('flight_number')) {
-            $query->whereIn('flight_info', $request->get('flight_number'));
-        }
+        // if ($request->filled('itinerary')) {
+        //     dd($request->all());
+        //     $query->whereIn('itinerary', $request->get('itinerary'));
+        // }
+        // if ($request->filled('sector')) {
+        //     $query->whereIn('itinerary', $request->get('sector'));
+        // }
+        // // dd($request->get('flight_number'));
+        // if ($request->filled('flight_number')) {
+        //     $query->whereIn('flight_info', $request->get('flight_number'));
+        // }
 
-        if ($request->filled(['from_date', 'to_date'])) {
-            $dateFrom = Carbon::parse($request->get('from_date'))->startOfDay();
-            $dateTo = Carbon::parse($request->get('to_date'))->endOfDay();
+        // if ($request->filled(['from_date', 'to_date'])) {
+        //     $dateFrom = Carbon::parse($request->get('from_date'))->startOfDay();
+        //     $dateTo = Carbon::parse($request->get('to_date'))->endOfDay();
          
-            $query->where(function ($query) use ($dateFrom, $dateTo) {
-                $query->where('scheduled_arrival_time', '>=', $dateFrom)
-                    ->where('scheduled_arrival_time', '<=', $dateTo);
-            });
+        //     $query->where(function ($query) use ($dateFrom, $dateTo) {
+        //         $query->where('scheduled_arrival_time', '>=', $dateFrom)
+        //             ->where('scheduled_arrival_time', '<=', $dateTo);
+        //     });
+        // }
+
+        // dd($request->all());
+
+        if ($request->has('from_date') && !empty($request->from_date)) {
+            $query->where('flight_datetime', '>=', $request->from_date);
         }
+
+        if ($request->has('to_date') && !empty($request->to_date)) {
+            $to_date = Carbon::parse($request->to_date)->endOfDay();
+            $query->where('flight_datetime', '<=', $to_date);
+        }
+
         if ($request->filled('period')) {
           
             $period = $request->get('period');
@@ -226,8 +213,8 @@ class OTPNetworkController extends Controller
                     $delays["time" . ($index + 1)] = $delay->delay_date ?? '';
                 }
             }
-            $departureAirport = Airport::where('id', $flight->departure_airport_id)->first();
-            $arrivalAirport = Airport::where('id', $flight->departure_arrival_id)->first();
+            // $departureAirport = Airport::where('id', $flight->departure_airport_id)->first();
+            // $arrivalAirport = Airport::where('id', $flight->arrivalAirport_id)->first();
             return [
                 'no' => $key + 1,
                 'airline' => [
@@ -236,9 +223,9 @@ class OTPNetworkController extends Controller
                 ],
                 'date' => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-y') : '---',
                 'flight_number' => $flight->flight_info ?? '',
-                'note' => $flight->note ?? '',
-                'from' => $departureAirport->iata_code ?? '',
-                'to' => $arrivalAirport->iata_codeZ ?? '',
+                'note' => $flight->itinerary ?? '',
+                'from'  => $flight->departureAirport->iata_code ?? '',
+                'to'    => $flight->arrivalAirport->iata_code ?? '',
                 'ac' => $aircraft->name ?? '',
                 'ac_type' => $aircraft_type->icao ?? '',
                 'std' => $flight->std ? \Carbon\Carbon::parse($flight->std)->format('d-M-y H:i') : '---',
