@@ -51,7 +51,7 @@
                 @include('pages.apps.airlines.partials.reports')
             </div>
         </div>
-@push('script')
+@push('script') 
         <script>
             document.getElementById("showService").addEventListener("click", function() {
                 var serviceContent = document.getElementById("serviceContent");

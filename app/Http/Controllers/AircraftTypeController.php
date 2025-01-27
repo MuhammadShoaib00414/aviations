@@ -61,8 +61,8 @@ class AircraftTypeController extends Controller
         $airlines = Airline::select('id','name','iata','icao')->get();
         $master_aircraft_types = MasterAircraftType::select('id','name','iata','icao')->get();
          $sub_fleets = SubFleet::select('id','name')->get();
-         $canEdit = \Auth::user()->can('Master Aircraft Type Edit');
-         $canDelete = \Auth::user()->can('Master Aircraft Type Delete');
+         $canEdit = \Auth::user()->can('Aircraft Type Edit');
+         $canDelete = \Auth::user()->can('Aircraft Type Delete');
 
         $data   =   [
             'airlines'  =>  $airlines,

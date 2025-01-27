@@ -91,10 +91,10 @@
                                 class="module-checkbox" data-id="{{ $module['permission_id'] }}"
                                 id="module-{{ $module['permission_id'] }}">
                             <label class="bg-transparent fw-bold" id="label-{{ $module['permission_id'] }}"
-                                for="module-{{ $module['permission_id'] }}">{{ $module['name'] }}</label>
+                                for="module-{{ $module['permission_id'] }}">{{ $module['subname'] }}</label>
                             <button type="button" class="btn btn-sm btn-primary edit-btn ms-2"
                                 data-id="{{ $module['permission_id'] }}"
-                                data-name="{{ $module['name'] }}">
+                                data-name="{{ $module['subname'] }}">
                                 <i class="fa-solid fa-edit"></i>
                             </button>
 
@@ -103,7 +103,7 @@
                                 <input type="text" class="form-control form-control-sm d-inline-block me-2"
                                     id="edit-input-{{ $module['permission_id'] }}"
                                     style="width: 200px;"
-                                    value="{{ $module['name'] }}">
+                                    value="{{ $module['subname'] }}">
                                 <button type="button" class="btn btn-sm btn-success save-btn"
                                     data-id="{{ $module['permission_id'] }}">
                                     <i class="fa-solid fa-check"></i>
@@ -143,11 +143,11 @@
                                                     id="submodule-{{ $subModule['permission_id'] }}">
 
                                                 <label class="bg-transparent fw-bold" id="sublabel-{{ $subModule['permission_id'] }}"
-                                                    for="submodule-{{ $subModule['permission_id'] }}">{{ $subModule['name'] }}</label>
+                                                    for="submodule-{{ $subModule['permission_id'] }}">{{ $subModule['subname'] }}</label>
 
                                                 <button type="button" class="btn btn-sm btn-primary edit-submodule-btn ms-2"
                                                     data-id="{{ $subModule['permission_id'] }}"
-                                                    data-name="{{ $subModule['name'] }}">
+                                                    data-name="{{ $subModule['subname'] }}">
                                                     <i class="fa-solid fa-edit"></i>
                                                 </button>
 
@@ -156,7 +156,7 @@
                                                     <input type="text" class="form-control form-control-sm d-inline-block me-2"
                                                         id="edit-submodule-input-{{ $subModule['permission_id'] }}"
                                                         style="width: 200px;"
-                                                        value="{{ $subModule['name'] }}">
+                                                        value="{{ $subModule['subname'] }}">
                                                     <button type="button" class="btn btn-sm btn-success save-submodule-btn"
                                                         data-id="{{ $subModule['permission_id'] }}">
                                                         <i class="fa-solid fa-check"></i>
@@ -183,11 +183,11 @@
                                                     id="link-{{ $subLink['permission_id'] }}">
 
                                                 <label class="bg-transparent" id="link-label-{{ $subLink['permission_id'] }}"
-                                                    for="link-{{ $subLink['permission_id'] }}">{{ $subLink['name'] }}</label>
+                                                    for="link-{{ $subLink['permission_id'] }}">{{ $subLink['subname'] }}</label>
 
                                                 <button type="button" class="btn btn-sm btn-primary edit-link-btn ms-2"
                                                     data-id="{{ $subLink['permission_id'] }}"
-                                                    data-name="{{ $subLink['name'] }}">
+                                                    data-name="{{ $subLink['subname'] }}">
                                                     <i class="fa-solid fa-edit"></i>
                                                 </button>
 
@@ -196,7 +196,7 @@
                                                     <input type="text" class="form-control form-control-sm d-inline-block me-2"
                                                         id="edit-link-input-{{ $subLink['permission_id'] }}"
                                                         style="width: 200px;"
-                                                        value="{{ $subLink['name'] }}">
+                                                        value="{{ $subLink['subname'] }}">
                                                     <button type="button" class="btn btn-sm btn-success save-link-btn"
                                                         data-id="{{ $subLink['permission_id'] }}">
                                                         <i class="fa-solid fa-check"></i>

@@ -529,7 +529,7 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
         Route::resource('admin/staff-location', StaffLocationController::class);
         Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
 
-        Route::resource('/admin/airlines', AirlineController::class);
+        Route::resource('/admin/airlines', AirlineController::class)->middleware('can:Airline');
         Route::resource('/otp-network', NetworkOTPController::class);
 
 
@@ -582,7 +582,7 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
 
 
         //EmailNotification-Crud Operation
-        Route::get('/emailNotificationGroups', [EmailNotificationGroupController::class, 'index'])->name('emailNotificationGroups.index')->middleware('can:Delay Diversion View');
+        Route::get('/emailNotificationGroups', [EmailNotificationGroupController::class, 'index'])->name('emailNotificationGroups.index')->middleware('can:Email Notifications');
         Route::post('/emailNotificationGroups', [EmailNotificationGroupController::class, 'store'])->name('emailNotificationGroups.store');
         Route::get('/emailNotificationGroups/{id}/edit', [EmailNotificationGroupController::class, 'edit'])->name('emailNotificationGroups.edit');
         Route::put('/emailNotificationGroups/{id}', [EmailNotificationGroupController::class, 'update'])->name('emailNotificationGroups.update');
@@ -791,7 +791,7 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
 
         // Aircraft Registration
         //
-        Route::get('/admin/aircraft_registration', [AircraftController::class, 'Aircraft_reg_index'])->name('Aircraft_reg_index')->middleware('can:Aircraft Registration');
+        Route::get('/admin/aircraft_registration', [AircraftController::class, 'Aircraft_reg_index'])->name('Aircraft_reg_index')->middleware('can:Aircraft Registrations');
         Route::post('/aircraft_registration/add', [AircraftController::class, 'Aircraftreg_save'])->name('Aircraftreg_save')->middleware('can:Aircraft Registration Create');
         Route::get('/aircraft_registration/edit/{id}', [AircraftController::class, 'AircraftReg_edit'])->name('AircraftReg_edit')->middleware('can:Aircraft Registration Edit');
         Route::put('/aircraft_registration/update/{id}', [AircraftController::class, 'Aircraftreg_update'])->name('Aircrafttype_update')->middleware('can:Aircraft Registration Edit');
@@ -864,7 +864,7 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
 
 
         // publicholiday
-        Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Departments Public Holiday');
+        Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Public Holiday');
         //leave
         Route::resource('leave-type', LeaveTypeController::class);
 
