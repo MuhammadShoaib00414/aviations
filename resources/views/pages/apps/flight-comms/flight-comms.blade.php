@@ -476,7 +476,7 @@
                 position: absolute;
                 top: -21px;
                 left: 22px;
-                background-color: rgb(255, 255, 179)
+                background-color:rgb(255 255 218);
             }
 
             .ptsLongCol {
@@ -1098,11 +1098,17 @@
 
             .textWrap {
                 white-space: nowrap;
-                width: 100%;
+                width: 98%;
                 overflow: hidden;
                 text-overflow: ellipsis;
                 position: absolute;
             }
+            #sodTable tr {
+    background-color: white !important;
+}
+.numInputWrapper span:after {
+    right: 1px !important;
+}
         </style>
     @endpush
     <audio id="sendMessageBeepSound" src="{{ asset('assets//media/send_message.mp3') }}"></audio>

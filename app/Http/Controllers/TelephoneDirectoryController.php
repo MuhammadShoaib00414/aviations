@@ -262,14 +262,19 @@ class TelephoneDirectoryController extends Controller
                     })
                     ->addColumn('actions', function ($row) {
                         return '<div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" data-id="' . $row->id . '" href="' . route('admin.telephone-directory.edit-airport', $row->id) . '" class="editBtn editAirportTelephone rounded-start">Edit</button>
-<button type="button"
-            class="deleteBtn deleteAirportTelephone"
-            data-url="' . route('admin.telephone-directory.delete-airport', $row->id) . '"
-            data-id="' . $row->id . '">
-            Delete
-        </button>                             </div>';
-                    })
+                                    <button type="button" data-id="' . $row->id . '"
+                                        data-href="' . route('admin.telephone-directory.edit-airport', $row->id) . '"
+                                        class="editBtn editAirportTelephone rounded-start">
+                                        Edit
+                                    </button>
+                                    <button type="button"
+                                        class="deleteBtn deleteAirportTelephone"
+                                        data-url="' . route('admin.telephone-directory.delete-airport', $row->id) . '"
+                                        data-id="' . $row->id . '">
+                                        Delete
+                                    </button>
+                                </div>';
+            })
                     ->rawColumns(['actions'])
                     ->make(true);
             } catch (\Exception $e) {
@@ -308,26 +313,29 @@ class TelephoneDirectoryController extends Controller
     }
     public function updateAirports(Request $request, $id)
     {
+
+        dd($request->all());
         try {
-            // Validate incoming request data
             $request->validate([
                 'airport_id' => 'required|string',
                 'department_id' => 'required|string',
                 'phone_number' => 'required|string',
-                'email' => 'required|string',
-                'location' => 'required|string'
+                'email' => 'required|string|email',
+                'location' => 'required|string',
             ]);
+
 
             // Find the airport record by ID
             $TelephoneDirectory = TelephoneDirectory::findOrFail($id);
+            // $TelephoneDirectory = TelephoneDirectory::where('id', $validated['AirportNum_Id'])->firstOrFail();
 
             // Update the record with new data
             $TelephoneDirectory->update([
-                'airport_id' => $request->airport_id,
-                'department_id' => $request->department_id,
-                'phone_number' => $request->phone_number,
-                'email' => $request->email,
-                'location' => $request->location,
+                'airport_id' => $request['airport_id'],
+                'department_id' => $request['department_id'],
+                'phone_number' => $request['phone_number'],
+                'email' => $request['email'],
+                'location' => $request['location'],
             ]);
 
             // Success message
@@ -348,5 +356,6 @@ class TelephoneDirectoryController extends Controller
             ], 500);
         }
     }
+
 
 }

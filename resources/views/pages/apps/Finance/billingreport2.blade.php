@@ -730,12 +730,12 @@
                 },
                 dataSrc: function (json) {
                     if (!json || !json.data || json.data.length === 0) {
-                        $('#tableContainer').hide(); // Hide the table
+                        $('#tableContainer').hide(); 
                         $('#errorMessage').text('No data available. Please adjust your filters.').show();
-                        return []; // Return empty data
+                        return []; 
                     }
-                    $('#errorMessage').hide(); // Hide error message
-                    $('#tableContainer').show(); // Show the table
+                    $('#errorMessage').hide(); 
+                    $('#tableContainer').show(); 
                     return json.data;
                 }
             },
