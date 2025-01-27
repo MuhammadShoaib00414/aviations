@@ -482,7 +482,7 @@
                                 )->first();
                             @endphp
 
-                            {{-- @if (!empty($aircraft))
+                             @if (!empty($aircraft))
                                 <tr>
                                     <th class="text-center p-0">CAP</th>
 
@@ -526,7 +526,7 @@
                                     </td>
 
                                 </tr>
-                            @endif --}}
+                            @endif
                             <tr>
                                 <th class="text-center p-0">CFG</th>
                                 <td class="border-bottom border-white border-3 ps-3">
@@ -864,46 +864,78 @@
                             <tr>
                                 <td >
                                     <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        {{ $flight_details['flight']['cargo_pcs'] }}
                                     </div>
                                 </td>
                                 <td>
                                     <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        {{ $flight_details['flight']['cargo'] }}
                                     </div>
                                 </td>
                                 <td>
                                     <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        {{ $flight_details['flight']['baggage_pcs'] }}
                                     </div>
                                 </td>
                                 <td>
                                     <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        {{ $flight_details['flight']['baggage'] }}
                                     </div>
                                 </td>
                                 <td>
                                     <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        {{ $flight_details['flight']['mail_pcs'] }}
                                     </div>
                                 </td>
                                 <td>
                                     <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        {{ $flight_details['flight']['mail'] }}
                                     </div>
                                 </td>
                                 <td>
                                     <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        {{ $flight_details['flight']['eic_pcs'] }}
                                     </div>
                                 </td>
                                 <td>
                                     <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        {{ $flight_details['flight']['eic'] }}
                                     </div>
                                 </td>
                                 <td>
                                     <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        {{ $flight_details['flight']['transit_pcs'] }}
                                     </div>
                                 </td>
                                 <td>
                                     <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        {{ $flight_details['flight']['transit'] }}
                                     </div>
                                 </td>
                                 <td>
                                     <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                             @php
+                                                    $cargo_pcs   = $flight_details['flight']['cargo_pcs'] ?? '';
+                                                    $cargo       = $flight_details['flight']['cargo'] ?? '';
+                                                    $baggage_pcs = $flight_details['flight']['baggage_pcs'] ?? '';
+                                                    $baggage     = $flight_details['flight']['baggage'] ?? '';
+                                                    $mail_pcs    = $flight_details['flight']['mail_pcs'] ?? '';
+                                                    $mail        = $flight_details['flight']['mail'] ?? '';
+                                                    $eic_pcs     = $flight_details['flight']['eic_pcs'] ?? '';
+                                                    $eic         = $flight_details['flight']['eic'] ?? '';
+                                                    $transit_pcs = $flight_details['flight']['transit_pcs'] ?? '';
+                                                    $transit     = $flight_details['flight']['transit'] ?? '';
+                                             @endphp
+                                            {{(floatval($cargo_pcs ?? 0)) +
+                                                (floatval($cargo ?? 0)) +
+                                                (floatval($baggage_pcs ?? 0)) +
+                                                (floatval($baggage ?? 0)) +
+                                                (floatval($mail_pcs ?? 0)) +
+                                                (floatval($mail ?? 0)) +
+                                                (floatval($eic_pcs ?? 0)) +
+                                                (floatval($eic ?? 0)) +
+                                                (floatval($transit_pcs ?? 0)) +
+                                                (floatval($transit ?? 0))}}
                                     </div>
                                 </td>
                             </tr>

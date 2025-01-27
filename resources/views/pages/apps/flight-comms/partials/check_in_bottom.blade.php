@@ -819,7 +819,7 @@
                         </td>
                         <td class="border-0 text-center">
                             <input type="text" name="pax_inf_booked" autocomplete="off"
-                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                   class="booked-inf border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                    placeholder="-" value="{{ $flight_details['flight']['pax_inf_booked'] }}"
                                    id="pax_inf_booked">
                         </td>
@@ -950,7 +950,7 @@
                                 <td class="border-0 text-center">
                                     <input type="text" name="pax_inf_booked_sector"
                                            value="{{ $item->pax_inf_booked }}" autocomplete="off"
-                                           class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
+                                           class="bookINFTotal border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
                                            id="pax_inf_booked_sector">
                                 </td>
                             @endforeach
@@ -1067,7 +1067,7 @@
                                     : 0;
                             @endphp
                             <input type="text" name="text" autocomplete="off"
-                                   value="{{ $total_value == 0 ? '' : $total_value }}"
+                                   value="{{ $total_value == 0 ? '' : $total_value }}" id="bookedINFTotal"
                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                    placeholder="-">
                         </td>
@@ -1220,13 +1220,13 @@
                         <td class="border-0 text-center">
                             <input type="text" name="pax_inf_actual"
                                    value="{{ $flight_details['flight']['pax_inf_actual'] }}" autocomplete="off"
-                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
+                                   class="actual-inf border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
                                    id="pax_inf_actual" placeholder="-">
                         </td>
                         <td class="border-0 text-center">
                             <input type="text" name="pax_jmp_actual"
                                    value="{{ $flight_details['flight']['pax_jmp_actual'] }}" autocomplete="off"
-                                   class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
+                                   class="actual-jmp border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
                                    id="pax_jmp_actual" placeholder="-">
                         </td>
                     </tr>
@@ -1356,7 +1356,7 @@
                                 <td class="border-0 text-center">
                                     <input type="text" name="pax_inf_actual_sector"
                                            value="{{ $item->pax_inf_actual }}" autocomplete="off"
-                                           class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                           class="actual-inf border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                            id="pax_inf_actual_sector">
                                 </td>
                             @endforeach
@@ -1372,7 +1372,7 @@
                             @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                 <td class="text-center">
                                     <input type="text" name="text" value="" autocomplete="off"
-                                           class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0">
+                                           class="actual-jmp border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0">
                                 </td>
                             @endforeach
                         @else
@@ -1487,12 +1487,12 @@
                                 : 0;
                             @endphp
                             <input type="text" name="text" autocomplete="off"
-                                   value="{{ $total_value == 0 ? '-' : $total_value }}"
+                                   value="{{ $total_value == 0 ? '-' : $total_value }}" id="actualINFTotal"
                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                         </td>
 
                         <td class="border-0 text-center">
-                            <input type="text" name="text" autocomplete="off" value=" "
+                            <input type="text" name="text" autocomplete="off" value=" " id="actualJMPTotal"
                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                         </td>
                     </tr>
@@ -1931,7 +1931,7 @@
                         <td class="border-0 text-center">
 
                             <input type="text" name="pax_inf_actual_pax" autocomplete="off"
-                                   class=" border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                   class="pax-inf border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                    value="{{ $flight_details['flight']['pax_inf_actual'] }}"
                                    id="pax_inf_actual_pax" placeholder="-">
 
@@ -2074,7 +2074,7 @@
                                 <td class="border-0 text-center">
                                     <input type="text" name="pax_inf_actual_sector_pax"
                                            value="{{ $item->pax_inf_actual }}" autocomplete="off"
-                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                           class="pax-inf border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                            id="pax_inf_actual_sector_pax">
                                 </td>
                             @endforeach
@@ -2226,7 +2226,7 @@
                                     : 0;
                             @endphp
                             <input type="text" name="text" autocomplete="off"
-                                   value="{{ $total_value == 0 ? '-' : $total_value }}"
+                                   value="{{ $total_value == 0 ? '-' : $total_value }}" id="paxINFTotal"
                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                    disabled>
                         </td>
@@ -3272,11 +3272,16 @@
         let bookbtotal = 0;
         let bookctotal = 0;
         let bookdtotal = 0;
+        let bookINFTotal =0;
 
 
         document.querySelectorAll('.bookpax-input').forEach(input => {
             const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
             bookpaxtotal += value;
+        });
+        document.querySelectorAll('.booked-inf').forEach(input => {
+            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            bookINFTotal += value;
         });
         document.querySelectorAll('.book-a-pax').forEach(input => {
             const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
@@ -3303,9 +3308,13 @@
         document.getElementById('bookpaxctotal').value = bookctotal;
         document.getElementById('bookpaxdtotal').value = bookdtotal;
         document.getElementById('all_book_pax_total').value = bookpaxtotal;
+        document.getElementById('bookedINFTotal').value = bookINFTotal;
     }
 
     document.querySelectorAll('.bookpax-input').forEach(input => {
+        input.addEventListener('input', calculateBookedPaxTotal);
+    });
+    document.querySelectorAll('.booked-inf').forEach(input => {
         input.addEventListener('input', calculateBookedPaxTotal);
     });
     document.querySelectorAll('.book-a-pax').forEach(input => {
@@ -3326,6 +3335,8 @@
     //Actual Pax Total Calculation
     function calculateActualPaxTotal() {
         let actualpaxtotal = 0;
+        let actualINFtotal = 0;
+        let actualJMPtotal = 0;
         let actualatotal = 0;
         let actualbtotal = 0;
         let actualctotal = 0;
@@ -3335,6 +3346,14 @@
         document.querySelectorAll('.actual-pax-input').forEach(input => {
             const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
             actualpaxtotal += value;
+        });
+        document.querySelectorAll('.actual-inf').forEach(input => {
+            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            actualINFtotal += value;
+        });
+        document.querySelectorAll('.actual-jmp').forEach(input => {
+            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            actualJMPtotal += value;
         });
         document.querySelectorAll('.actual-a-pax').forEach(input => {
             const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
@@ -3356,6 +3375,8 @@
 
         // Update the total field
         document.getElementById('actualpax_total').value = actualpaxtotal;
+        document.getElementById('actualINFTotal').value  = actualINFtotal;
+        document.getElementById('actualJMPTotal').value  = actualJMPtotal;
         document.getElementById('actualpaxatotal').value = actualatotal;
         document.getElementById('actualpaxbtotal').value = actualbtotal;
         document.getElementById('actualpaxctotal').value = actualctotal;
@@ -3364,6 +3385,12 @@
     }
 
     document.querySelectorAll('.actual-pax-input').forEach(input => {
+        input.addEventListener('input', calculateActualPaxTotal);
+    });
+    document.querySelectorAll('.actual-inf').forEach(input => {
+        input.addEventListener('input', calculateActualPaxTotal);
+    });
+    document.querySelectorAll('.actual-jmp').forEach(input => {
         input.addEventListener('input', calculateActualPaxTotal);
     });
     document.querySelectorAll('.actual-a-pax').forEach(input => {
@@ -3384,6 +3411,7 @@
     // Pax Type Total Calculation
     function calculatePaxTotal() {
         let paxtotal = 0;
+        let paxINFtotal=0;
         let atotal = 0;
         let btotal = 0;
         let ctotal = 0;
@@ -3393,6 +3421,10 @@
         document.querySelectorAll('.pax-input').forEach(input => {
             const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
             paxtotal += value;
+        });
+        document.querySelectorAll('.pax-inf').forEach(input => {
+            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            paxINFtotal += value;
         });
         document.querySelectorAll('.a-pax').forEach(input => {
             const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
@@ -3414,6 +3446,7 @@
 
         // Update the total field
         document.getElementById('pax_total').value = paxtotal;
+        document.getElementById('paxINFTotal').value = paxINFtotal;
         document.getElementById('paxatotal').value = atotal;
         document.getElementById('paxbtotal').value = btotal;
         document.getElementById('paxctotal').value = ctotal;
@@ -3422,6 +3455,9 @@
     }
 
     document.querySelectorAll('.pax-input').forEach(input => {
+        input.addEventListener('input', calculatePaxTotal);
+    });
+    document.querySelectorAll('.pax-inf').forEach(input => {
         input.addEventListener('input', calculatePaxTotal);
     });
     document.querySelectorAll('.a-pax').forEach(input => {
