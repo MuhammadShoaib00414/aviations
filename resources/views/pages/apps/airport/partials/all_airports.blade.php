@@ -26,13 +26,16 @@
 
 
 
+@can('All Airport Create')
 <div class="add-button col-sm-6  col-lg-2  text-md-start mt-2">
     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 addAirport">
         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
         Add Airport
     </button>
 </div>
+@endcan
 <div class="row align-items-center mt-4">
+@can('All Airport Delete')
     <div class="col-lg-5 col-sm-6 d-flex align-items-center">
         <input
             class="form-check-input border border-1 border-black me-2 select-all-checkbox h-15px w-15px aaSelectAllCheckbox"
@@ -41,6 +44,7 @@
         <button type="button" class="deleteBtn rounded fs-7 py-1 aaDeleteSelectAllCheckbox ms-4 h-30px"
             action-from="Live">Delete selected airports</button>
     </div>
+    @endcan
     <div class="col-lg-7 col-sm-6  ">
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"

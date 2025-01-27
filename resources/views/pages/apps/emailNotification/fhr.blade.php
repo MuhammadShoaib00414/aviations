@@ -13,8 +13,10 @@
             </ul>
         </div>
     </div>
+    @can('Fhr Create')
      <div class="add-search row align-items-center mt-md-1">
         <div class="add-button  col-11  col-lg-3  text-md-start mt-2">
+
             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 " data-bs-toggle="modal"
             data-bs-target="#createFhr" fdprocessedid="3g0xk">
                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
@@ -143,80 +145,12 @@
                     </td>
                     <td>
                         <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                             @can('Fhr Edit')
                             <button type="button" class="editBtn rounded-start">Edit</button>
+                            @endcan
+                            @can('Fhr Delete')
                             <button type="button" class="deleteBtn rounded-end">Delete</button>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td class="text-nowrap">IB-FHR</td>
-                    <td class="text-nowrap"><img src="{{ asset('storage/airline_img/IB.png') }}" width="100px">
-                    </td>
-                    <td class="text-nowrap">
-                        <div class="d-flex"><p class="fw-bold w-35px mb-0">FRA</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
-                        <div class="d-flex"><p class="fw-bold w-35px mb-0">HAM</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
-                        <div class="d-flex"><p class="fw-bold w-35px mb-0">DUS</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
-                        <div class="d-flex"><p class="fw-bold w-35px mb-0">MUC</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero</div>
-                    </td>
-                    <td>180</td>
-                    <td class="text-center"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                            class="bi bi-x-lg text-danger w-15px h-15px" viewBox="0 0 16 16">
-                            <path
-                                d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-                        </svg></td>
-
-                    <td></td>
-                    <td class="text-nowrap">John Hana
-                    </td>
-                    <td class="text-nowrap">08 Aug 23 12:21
-                    </td>
-                    <td class="text-nowrap">John Hana
-                    </td>
-                    <td class="text-nowrap">08 Aug 23 12:21
-                    </td>
-                    <td>
-                        <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                            <button type="button" class="editBtn rounded-start">Edit</button>
-
-
-                            <button type="button" class="deleteBtn rounded-end">Delete</button>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td class="text-nowrap">EI-FHR</td>
-                    <td class="text-nowrap"><img src="{{ asset('storage/airline_img/EI.png') }}" width="100px">
-                    </td>
-                    <td class="text-nowrap">
-                        <div class="d-flex"><p class="fw-bold w-35px mb-0">FRA</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
-                        <div class="d-flex"><p class="fw-bold w-35px mb-0">HAM</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
-                        <div class="d-flex"><p class="fw-bold w-35px mb-0">DUS</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
-                        <div class="d-flex"><p class="fw-bold w-35px mb-0">MUC</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero</div>
-                    </td>
-                    <td>180</td>
-                    <td class="text-center"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                            class="bi bi-x-lg text-danger w-15px h-15px" viewBox="0 0 16 16">
-                            <path
-                                d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-                        </svg></td>
-
-                    <td></td>
-                    <td class="text-nowrap">John Hana
-                    </td>
-                    <td class="text-nowrap">08 Aug 23 12:21
-                    </td>
-                    <td class="text-nowrap">John Hana
-                    </td>
-                    <td class="text-nowrap">08 Aug 23 12:21
-                    </td>
-                    <td>
-                        <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                            <button type="button" class="editBtn rounded-start">Edit</button>
-
-
-                            <button type="button" class="deleteBtn rounded-end">Delete</button>
+                            @endcan
                         </div>
                     </td>
                 </tr>

@@ -867,6 +867,7 @@
 
     {{-- Aircraft Registration --}}
     <div class="tab-content">
+        @can('Aircraft Registration')
         <div class="tab-pane fade show active " id="aircraft_reg" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row mt-2">
                 
@@ -1014,6 +1015,7 @@
             </div>
 
         </div>
+        @endcan
         <div class="tab-pane fade" id="certificates" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="container mt-3">
                 <h3 id="certificates-heading" class="d-none">Certificates</h3>
