@@ -570,13 +570,8 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::resource('admin/staff-location', StaffLocationController::class);
         Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
 
-<<<<<<< HEAD
         Route::resource('/admin/airlines', AirlineController::class)->middleware('can:Airline');
         Route::resource('/otp-network', NetworkOTPController::class);
-=======
-        Route::resource('/admin/airlines', AirlineController::class);
->>>>>>> bd9085d0babc3c868a1a6ecf85ec057c4e0cb8a5
-
 
 
         Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
@@ -897,10 +892,8 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
 
         // publicholiday
-<<<<<<< HEAD
         Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Public Holiday');
-=======
->>>>>>> bd9085d0babc3c868a1a6ecf85ec057c4e0cb8a5
+
         //leave
 
         Route::resource('staff-roster', RosterController::class);
