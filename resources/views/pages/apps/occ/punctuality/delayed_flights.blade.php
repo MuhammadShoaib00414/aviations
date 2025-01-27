@@ -131,15 +131,15 @@
                 data: function(d) {
                     // Gather filter data dynamically
                     d.airline_id = $('select[name="airline[]"]').val();
-                    d.airport_id = $('select[name="airport[]"]').val();
+                    d.airport_iata_code = $('select[name="airport_iata_code[]"]').val();
                     d.type = $('select[name="type"]').val(); // type is single select
-                    d.sector = $('select[name="itinerary[]"]').val();
+                    d.itern = $('select[name="itinerary[]"]').val();
                     d.flight_number = $('select[name="flights[]"]').val();
                     d.from_date = $('input[name="date_from"]').val();
                     d.to_date = $('input[name="date_to"]').val();
-                    d.year = $('select[name="year[]"]').val();
-                    d.month = $('select[name="month[]"]').val();
-                    d.period = $('select[name="period"]').val();
+                    d.year = $('#yearSelect').val();
+                    d.month = $('#monthSelect').val();
+                    d.period = $('#periodSelect').val();
                 }
             },
             columns: [{

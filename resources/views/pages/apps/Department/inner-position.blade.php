@@ -257,7 +257,7 @@
                     </div>
                     <div class="modal-body py-2">
                         <form id="addNewPositionForm" method="POST"
-                            action="{{ route('admin.department-positions.store') }}">
+                            action="{{ route('hr.department-positions.store') }}">
                             @csrf
                             <div class="row">
                                 <div class="col-sm-12 d-flex mt-4">

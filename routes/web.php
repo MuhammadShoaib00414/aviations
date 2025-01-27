@@ -349,6 +349,8 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
             Route::resource('leave-type', LeaveTypeController::class);
             Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Departments Public Holiday');
             Route::view('/payroll-hours/report', 'pages.apps.hr-module.payroll.payroll-hours-report')->name('hr.Payroll');
+            Route::resource('department-positions', PositionController::class)->middleware('can:Positions');
+            Route::resource('leave-hierarchy', LeaveHierarchyController::class)->middleware('can:Leave Hierarchy');
 
             Route::get('/hr/staff/service', [StaffController::class, 'StaffServices'])->name('staff-service.index');
         });
@@ -884,7 +886,6 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::get('/OPS-report-data', [OpsReportController::class, 'OpsReportData'])->name('ops.report.data');
 
 
-        Route::resource('leave-hierarchy', LeaveHierarchyController::class)->middleware('can:Leave Hierarchy');
         Route::post('/leave-hierarchy/{id}', [LeaveHierarchyController::class, 'update']);
         // Update a position
         Route::put('/leave-hierarchy-positions/{position}', [LeaveHierarchyController::class, 'updatePositionName'])->name('positions.updatePositionName');
@@ -926,7 +927,6 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::put('/sub-departments/{id}', [DepartmentController::class, 'updatesubdepartment'])->name('sub-departments.updatesubdepartment');
         Route::post('/department/{departmentId}/sub-departments', [DepartmentController::class, 'storesubdepartments'])->name('departments.sub_departments-store');
         // positions
-        Route::resource('department-positions', PositionController::class)->middleware('can:Positions');
         Route::get('/positions-department/{id}', [PositionController::class, 'SepratePositions'])->middleware('can:Department Position');
 
         Route::post('/positions-update/{id}', [PositionController::class, 'updateReportTo'])->name('positions.updateReportTo');
