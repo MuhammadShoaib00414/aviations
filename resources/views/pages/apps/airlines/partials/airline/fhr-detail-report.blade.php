@@ -153,17 +153,35 @@
                                                 </tr>
                                                 <tr>
                                                     <td> STA</td>
-                                                    <td> :
-                                                        {{ date('d M y  H:i', strtotime($flight_inbound->std)) }}
+                                                    <td>
+                                                        @php
+                                                             $flight_datetime = date('Y-m-d', strtotime($flight_inbound->flight_datetime));
+                                                             $sta =  $flight_inbound->sta ? date('Y-m-d', strtotime($flight_inbound->sta)) : '';
+
+                                                        @endphp
+
+                                                        @if ($flight_datetime == $sta)
+                                                            :  {{$flight_inbound->sta ?  date('H:i', strtotime($flight_inbound->sta)) : ''}}
+                                                        @else
+                                                            : {{$flight_inbound->sta ?  date('d H:i', strtotime($flight_inbound->sta)) : ''}}
+                                                        @endif
+
                                                     </td>
                                                 </tr>
                                                 <tr>
                                                     <td> ATA</td>
                                                     <td>
-                                                        @if ($flight_inbound->datetime == $flight_inbound->ata)
-                                                            :  {{$flight_inbound->ata ?  date('d H:i', strtotime($flight_inbound->ata)) : ''}}
+                                                        @php
+
+                                                            $flight_datetime = date('Y-m-d', strtotime($flight_inbound->flight_datetime));
+                                                            $ata =  $flight_inbound->ata ? date('Y-m-d', strtotime($flight_inbound->ata)) : '';
+
+
+                                                        @endphp
+                                                        @if ($flight_datetime == $ata)
+                                                            :  {{$flight_inbound->ata ?  date('H:i', strtotime($flight_inbound->ata)) : ''}}
                                                         @else
-                                                           : {{$flight_inbound->ata ?  date('d M y H:i', strtotime($flight_inbound->ata)) : ''}}
+                                                           : {{$flight_inbound->ata ?  date('d H:i', strtotime($flight_inbound->ata)) : ''}}
                                                         @endif
 
                                                     </td>
@@ -330,18 +348,35 @@
                                                 </tr>
                                                 <tr>
                                                     <td> STD</td>
-                                                    <td> :
-                                                        {{ date('d M y  H:i', strtotime($flight->std)) }}
+                                                    <td>
+                                                        @php
+                                                            $flight_datetime = date('Y-m-d', strtotime($flight->flight_datetime));
+                                                            $std =  $flight->std ? date('Y-m-d', strtotime($flight->std)) : '';
+
+                                                        @endphp
+
+                                                        @if ($flight_datetime == $std)
+                                                            :  {{$flight->std ?  date('H:i', strtotime($flight->std)) : ''}}
+                                                        @else
+                                                            : {{$flight->std ?  date('d H:i', strtotime($flight->std)) : ''}}
+                                                        @endif
+
+
                                                     </td>
                                                 </tr>
                                                 <tr>
                                                     <td> ATD</td>
                                                     <td>
+                                                        @php
 
-                                                        @if (date('Y-m-d', strtotime($flight->datetime)) == date('Y-m-d', strtotime($flight->atd)))
-                                                            {{ $flight->atd ? date('d H:i', strtotime($flight->atd)) : '' }}
+                                                           $flight_datetime = date('Y-m-d', strtotime($flight->flight_datetime));
+                                                           $atd = date('Y-m-d', strtotime($flight->atd));
+                                                        @endphp
+
+                                                        @if ($flight_datetime == $atd)
+                                                            {{ $flight->atd ? date('H:i', strtotime($flight->atd)) : '' }}
                                                         @else
-                                                            {{ $flight->atd ? date('d M y H:i', strtotime($flight->atd)) : '' }}
+                                                            {{ $flight->atd ? date('d H:i', strtotime($flight->atd)) : '' }}
                                                         @endif
 
                                                     </td>
