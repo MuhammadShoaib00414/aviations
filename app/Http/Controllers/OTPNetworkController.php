@@ -17,9 +17,9 @@ class OTPNetworkController extends Controller
 {
     public function index()
     {
-        // Fetch required data efficiently
-        $airlines = Airline::select('id', 'iata', 'icao', 'name')->get(); // Select only necessary columns
-        $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get(); // Select only necessary columns
+
+        $airlines = Airline::select('id', 'iata', 'icao', 'name')->orderby('name','asc')->get(); 
+        $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get(); 
         $flights = Flight::select('id', 'flight_datetime', 'flight_info', 'itinerary')
             // ->whereYear('scheduled_arrival_time', Carbon::now()->year)
             ->get();
