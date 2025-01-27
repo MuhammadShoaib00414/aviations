@@ -226,6 +226,7 @@ class AirlineController extends Controller
                         if ($groupByAirport) {
                             $data   =   [];
                             $headers[]  =   'Airports';
+                            $headers[]  =   'Total';
                             $headers[]  =   'Total Flights';
                             //For grand totals
                                 $grand_total_array = [
@@ -234,7 +235,8 @@ class AirlineController extends Controller
                                     'airport_name' => '',
                                     'iata' => '',
                                         'icao' => '',
-                                    'Airports' => '<span class="bold text-center"><strong>Grand Total</strong></span>',
+                                    'Airports' => '',
+                                    'Total'  =>  '<strong>Grand Total</strong>',
                                     'Total Flights' => 0,
                                 ];
 
@@ -269,9 +271,10 @@ class AirlineController extends Controller
                                             'id' => '',
                                             'name' => '',
                                             'airport_name' => '',
-                                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                                            'Airports' => '<span class="bold text-center"><strong>Total</strong></span>',
+                                            'iata' => '',
+                                                'icao' => '',
+                                            'Airports' => '',
+                                            'Total'  =>  '<strong>Total</strong>',
                                             'Total Flights' => 0,
                                         ];
 
@@ -291,6 +294,7 @@ class AirlineController extends Controller
                                             'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                                             'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                             'Airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
+                                            'Total'  =>  '',
                                             'Total Flights' => 0,
                                         ];
 
@@ -551,6 +555,7 @@ class AirlineController extends Controller
                         if ($groupByAirport) {
                             $data   =   [];
                             $headers[]  =   'Airports';
+                            $headers[]  =   'Total';
                             $headers[]  =   'Total Flights';
                             //For grand totals
                                 $grand_total_array = [
@@ -559,7 +564,8 @@ class AirlineController extends Controller
                                     'airport_name' => '',
                                     'iata' => '',
                                         'icao' => '',
-                                    'Airports' => '<span class="bold text-center"><strong>Grand Total</strong></span>',
+                                    'Airports' => '',
+                                    'Total'  =>  '<strong>Grand Total</strong>',
                                     'Total Flights' => 0,
                                 ];
 
@@ -590,9 +596,10 @@ class AirlineController extends Controller
                                             'id' => '',
                                             'name' => '',
                                             'airport_name' => '',
-                                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                                            'Airports' => '<span class="bold text-center"><strong>Total</strong></span>',
+                                            'iata' => '',
+                                            'icao' => '',
+                                            'Airports' => '',
+                                            'Total'  =>  '<strong>Total</strong>',
                                             'Total Flights' => 0,
                                         ];
 
@@ -609,6 +616,7 @@ class AirlineController extends Controller
                                             'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                                             'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                             'Airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
+                                            'Total'  =>  '',
                                             'Total Flights' => 0,
                                         ];
 
@@ -934,6 +942,7 @@ class AirlineController extends Controller
                         if ($groupByAirport) {
                             $data   =   [];
                             $headers[]  =   'Airports';
+                            $headers[]  =   'Total';
                             $headers[]  =   'Total Flights';
                             //For grand totals
                                 $grand_total_array = [
@@ -942,7 +951,8 @@ class AirlineController extends Controller
                                     'airport_name' => '',
                                     'iata' => '',
                                         'icao' => '',
-                                    'Airports' => '<span class="bold text-center"><strong>Grand Total</strong></span>',
+                                    'Airports' => '',
+                                    'Total'  =>  '<strong>Grand Total</strong>',
                                     'Total Flights' => 0,
                                 ];
 
@@ -974,9 +984,10 @@ class AirlineController extends Controller
                                             'id' => '',
                                             'name' => '',
                                             'airport_name' => '',
-                                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                                            'Airports' => '<span class="bold text-center"><strong>Total</strong></span>',
+                                            'iata' => '',
+                                            'icao' => '',
+                                            'Airports' => '',
+                                            'Total'  =>  '<strong>Total</strong>',
                                             'Total Flights' => 0,
                                         ];
 
@@ -993,6 +1004,7 @@ class AirlineController extends Controller
                                             'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                                             'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                             'Airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
+                                            'Total' => '',
                                             'Total Flights' => 0,
                                         ];
 
@@ -1208,10 +1220,10 @@ class AirlineController extends Controller
                                 }
                             }
                         }
-                        
                         if ($groupByAirport) {
                             $data   =   [];
                             $headers[]  =   'Airports';
+                            $headers[]  =   'Total';
                             $headers[]  =   'Total Flights';
                             //For grand totals
                                 $grand_total_array = [
@@ -1219,8 +1231,9 @@ class AirlineController extends Controller
                                     'name' => '',
                                     'airport_name' => '',
                                     'iata' => '',
-                                        'icao' => '',
-                                    'Airports' => '<span class="bold text-center"><strong>Grand Total</strong></span>',
+                                    'icao' => '',
+                                    'Airports' => '',
+                                    'Total'  =>  '<strong>Grand Total</strong>',
                                     'Total Flights' => 0,
                                 ];
 
@@ -1252,9 +1265,10 @@ class AirlineController extends Controller
                                             'id' => '',
                                             'name' => '',
                                             'airport_name' => '',
-                                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                                            'Airports' => '<span class="bold text-center"><strong>Total</strong></span>',
+                                            'iata' => '',
+                                            'icao' => '',
+                                            'Airports' => '',
+                                            'Total'  =>  '<strong>Total</strong>',
                                             'Total Flights' => 0,
                                         ];
 
@@ -1271,6 +1285,7 @@ class AirlineController extends Controller
                                             'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                                             'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                             'Airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
+                                            'Total'  =>  '',
                                             'Total Flights' => 0,
                                         ];
 
@@ -1323,8 +1338,12 @@ class AirlineController extends Controller
 
                                         //Sum in grand total    
                                         $grand_total_array['Total Flights'] +=  $total_array['Total Flights'];  
+                                        $col_headers    =   [];
                                         foreach ($date_ranges as $date_range) {
-                                            $grand_total_array[$date_range['label']]     +=   $total_array[$date_range['label']];
+                                            if (!in_array($date_range['label'],$col_headers)) {
+                                                $col_headers[]  =   $date_range['label'];
+                                                $grand_total_array[$date_range['label']]     +=   $total_array[$date_range['label']];
+                                            }
                                         }
                                         //Sum in grand total
                                     }
@@ -1503,6 +1522,7 @@ class AirlineController extends Controller
                         if ($groupByAirport) {
                             $data   =   [];
                             $headers[]  =   'Airports';
+                            $headers[]  =   'Total';
                             $headers[]  =   'Total Flights';
                             //For grand totals
                                 $grand_total_array = [
@@ -1511,7 +1531,8 @@ class AirlineController extends Controller
                                     'airport_name' => '',
                                     'iata' => '',
                                         'icao' => '',
-                                    'Airports' => '<span class="bold text-center"><strong>Grand Total</strong></span>',
+                                    'Airports' => '',
+                                    'Total'  =>  '<strong>Grand Total</strong>',
                                     'Total Flights' => 0,
                                 ];
 
@@ -1543,9 +1564,10 @@ class AirlineController extends Controller
                                             'id' => '',
                                             'name' => '',
                                             'airport_name' => '',
-                                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                                            'Airports' => '<span class="bold text-center"><strong>Total</strong></span>',
+                                            'iata' => '',
+                                            'icao' => '',
+                                            'Airports' => '',
+                                            'Total'  =>  '<strong>Total</strong>',
                                             'Total Flights' => 0,
                                         ];
 
@@ -1562,6 +1584,7 @@ class AirlineController extends Controller
                                             'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                                             'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                             'Airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
+                                            'Total'  =>  '',
                                             'Total Flights' => 0,
                                         ];
 
@@ -1811,6 +1834,7 @@ class AirlineController extends Controller
                         if ($groupByAirport) {
                             $data   =   [];
                             $headers[]  =   'Airports';
+                            $headers[]  =   'Total';
                             $headers[]  =   'Total Flights';
                             //For grand totals
                                 $grand_total_array = [
@@ -1819,7 +1843,8 @@ class AirlineController extends Controller
                                     'airport_name' => '',
                                     'iata' => '',
                                         'icao' => '',
-                                    'Airports' => '<span class="bold text-center"><strong>Grand Total</strong></span>',
+                                    'Airports' => '',
+                                    'Total'  =>  '<strong>Grand Total</strong>',
                                     'Total Flights' => 0,
                                 ];
 
@@ -1850,9 +1875,10 @@ class AirlineController extends Controller
                                             'id' => '',
                                             'name' => '',
                                             'airport_name' => '',
-                                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                                            'Airports' => '<span class="bold text-center"><strong>Total</strong></span>',
+                                            'iata' => '',
+                                            'icao' => '',
+                                            'Airports' => '',
+                                            'Total'  =>  '<strong>Total</strong>',
                                             'Total Flights' => 0,
                                         ];
 
@@ -1869,6 +1895,7 @@ class AirlineController extends Controller
                                             'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                                             'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                             'Airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
+                                            'Total'  =>  '',
                                             'Total Flights' => 0,
                                         ];
                                         foreach ($date_ranges as $date_range) {
@@ -5638,23 +5665,26 @@ class AirlineController extends Controller
         $services = Service::all();
         $airports = Airport::where('handling_airport', 1)->get();
 
-        $data = [];
-        foreach ($airlines as $airline) {
+        $records = [];
             $airportCount = 0;
+        foreach ($airlines as $airline) {
             $validAirportRows = [];
-
+            $first = true;
             foreach ($airports as $airport) {
+                if ($first) {
+                    $airportCount++;
+                }
                 $row = [
-                    'DT_RowIndex' => $airportCount + 1, // Added for DataTable index
+                    'DT_RowIndex' => $first?$airportCount:'', // Added for DataTable index
                     'id' => null, // Default to null; set if necessary for first valid row
                     'name' => null,
                     'iata' => null,
                     'icao' => null,
-                    'airport' => '<p class="w-30px">' . $airport->iata_code . '</p> | ' . $airport->icao_code,
+                    'airport' => '<p>'. $airport->iata_code . ' | ' . $airport->icao_code.'</p>',
                     'picture' => null,
                     'rowspan' => 0 // Default; will update for grouped rows
                 ];
-
+                $first = false;
                 $hasAssignedService = false;
 
                 // Add checkboxes for each service and check if any service is assigned
@@ -5675,7 +5705,6 @@ class AirlineController extends Controller
                     $validAirportRows[] = $row;
                 }
 
-                $airportCount++;
             }
 
             if (count($validAirportRows) > 0) {
@@ -5686,11 +5715,12 @@ class AirlineController extends Controller
                 $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
                 $validAirportRows[0]['rowspan'] = count($validAirportRows);
 
-                $data = array_merge($data, $validAirportRows);
+                $records = array_merge($records, $validAirportRows);
             }
         }
-
-        return response()->json($data);
+        $tableHtml = view('pages.apps.airlines.table.airline_service', compact('services','records'))->render();
+            return response()->json(['html' => $tableHtml]);
+        // return response()->json($data);
     }
 
 

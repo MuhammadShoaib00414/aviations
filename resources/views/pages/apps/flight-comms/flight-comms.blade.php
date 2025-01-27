@@ -476,7 +476,7 @@
                 position: absolute;
                 top: -21px;
                 left: 22px;
-                background-color: rgb(255, 255, 179)
+                background-color:rgb(255 255 218);
             }
 
             .ptsLongCol {
@@ -1105,6 +1105,9 @@
             }
             #sodTable tr {
     background-color: white !important;
+}
+.numInputWrapper span:after {
+    right: 1px !important;
 }
         </style>
     @endpush

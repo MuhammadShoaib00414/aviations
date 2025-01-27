@@ -505,6 +505,7 @@ class RolesPermissionsController extends Controller
     public function permmison_name_change()
     {
         $modules = Module::with('childModules')->where('parent_id', 0)->get();
+        // dd($modules);
         $permissionsByModule = [];
     
         foreach ($modules as $module) {
@@ -512,6 +513,7 @@ class RolesPermissionsController extends Controller
                 "name"          => $module->name,
                 "subname"       => $module->subname, // Add subname for parent module
                 "permission_id" => $module->permission ? $module->permission->id : "",
+                "module_id" => $module->id,  // Add this
                 "row_span"      => 0,
             ];
     
@@ -541,6 +543,7 @@ class RolesPermissionsController extends Controller
                                     "name"          => $child2->name,
                                     "subname"       => $child2->subname, // Add subname for child2
                                     "permission_id" => $child2->permission ? $child2->permission->id : "",
+                                    "module_id" => $child2->id,
                                     "children"      => $permissions,
                                     "row_span"      => 1, // Each child2 counts as 1 row span
                                 ];
@@ -560,6 +563,7 @@ class RolesPermissionsController extends Controller
                             $subLinks1[] = [
                                 "name"          => "",
                                 "subname"       => "", // Add subname for empty children
+                                "module_id" => "",
                                 "permission_id" => "",
                                 "children"      => $permissions,
                                 "row_span"      => 1,
@@ -571,6 +575,7 @@ class RolesPermissionsController extends Controller
                             "name"          => $child1->name,
                             "subname"       => $child1->subname, // Add subname for child1
                             "permission_id" => $child1->permission ? $child1->permission->id : "",
+                            "module_id" => $child1->id,
                             "children"      => $subLinks1,
                             "row_span"      => $child1RowSpan,
                         ];
@@ -601,6 +606,7 @@ class RolesPermissionsController extends Controller
                     "name"          => $child->name,
                     "subname"       => $child->subname, // Add subname for child
                     "permission_id" => $child->permission ? $child->permission->id : "",
+                    "module_id" => $child->id,
                     "children"      => $subLinks,
                     "row_span"      => $childRowSpan,
                 ];
@@ -609,7 +615,7 @@ class RolesPermissionsController extends Controller
     
             $moduleRow['children'] = $childrenLinks;
             $permissionsByModule[] = $moduleRow;
-        }
+        } 
     
         // dd($permissionsByModule);
         return view('role_name_change', compact('permissionsByModule'));

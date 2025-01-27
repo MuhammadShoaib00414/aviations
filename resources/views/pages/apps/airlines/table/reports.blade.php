@@ -7,7 +7,7 @@
             <th class="text-center px-3 align-middle">ICAO</th>
             @if($groupByAirport)
                 @foreach($headers as $header)
-                    <th class="text-center px-3 align-middle">{{ $header }}</th>
+                    <th class="text-center px-3 align-middle">{{ ($header == 'Total')?' ':$header }}</th>
                 @endforeach
             @else
                 <th class="text-center px-3 align-middle">Total Flights</th>

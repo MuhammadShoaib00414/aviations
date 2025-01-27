@@ -176,8 +176,8 @@
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         @if ($roster->type == 1)
-                            <td>{{ $flight_info }} {{ $departureAirport->iata_code }} -
-                                {{ $arrivalAirport->iata_code }}<br>
+                            <td>{{ $flight_info }} {{ $departureAirport?->iata_code ?? ' ' }} -
+                                {{ $arrivalAirport?->iata_code ?? '' }}<br>
                                 <div class="d-flex">
                                     @if ($slaService && $slaService->turnaround_service == 1)
                                         <div
