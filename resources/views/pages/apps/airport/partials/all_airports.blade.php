@@ -128,7 +128,7 @@
                 <th class="no_export" class="text-nowrap px-5">Actions</th>
             </tr>
         </thead>
-        <tbody></tbody>
+        {{-- <tbody></tbody> --}}
     </table>
 </div>
 
@@ -182,6 +182,7 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 dom: 'lfrtip',
+                fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
                     leftColumns: 3,
@@ -242,6 +243,8 @@
                     },
                 ]
             });
+
+            allAirportTable.fixedHeader.adjust();
         }
 
         $(document).ready(function() {

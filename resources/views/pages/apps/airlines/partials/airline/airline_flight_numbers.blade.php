@@ -282,17 +282,18 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                         rightColumns: 1
                     },
                     processing: true,
-                        serverSide: true,
-                        searching: true,
-                        enableExport: true,
-                        paging: true,
-                        pageLength: 500,
-                        lengthMenu: [
-                            [10, 25, 50, 100, 500, -1],
-                            [10, 25, 50, 100, 500, "All"]
-                        ],
-                        dom: 'lfrtip',
-                        scrollX: true,
+                    serverSide: false,
+                    searching: true,
+                    enableExport: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true,
                     ajax: {
                         url: "{{ route('admin.flight-number.index') }}",
                         data: {
@@ -364,6 +365,8 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
 
                     ],
                 });
+
+                FlightNumberTable.fixedHeader.adjust();
             }
 
             $('#AirlineSearchFlightNumber').on('keyup', function() {
