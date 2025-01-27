@@ -100,6 +100,13 @@
                                     @endforeach
                                 </select>
 
+{{--                                <select autocomplete="off" class="input rounded" name="airline_ids[]" data-close-on-select="false" data-placeholder="Select Options" data-allow-clear="true" id="airline_id" multiple="multiple">--}}
+{{--                                    <option value="select-all" class="airline-option">select all</option>--}}
+{{--                                    @foreach ($airlines as $airline)--}}
+{{--                                        <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}"><span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>--}}
+{{--                                    @endforeach--}}
+{{--                                </select>--}}
+
                             </div>
 
                             <div class="col-lg-2 col-sm-6 mt-4  ">
@@ -1262,7 +1269,42 @@
                     search: true, // Enable search
                     selectAll: true // Enable "Select All" option
                 });
-
+                //
+                // $('#airline_id').select2({
+                //
+                //     dropdownAutoWidth: true,
+                //     templateResult: formatAirlineOption,
+                //     templateSelection: formatAirlineOption,
+                //     //closeOnSelect: false // Allow multiple selections without closing the dropdown
+                // });
+                //
+                // function formatAirlineOption(option) {
+                //     if (!option.id) {
+                //         return option.text;
+                //     }
+                //     if (option.text === "select all") {
+                //         var $option = $('<div class="airline-option">Select All</div>');
+                //     }else{
+                //         var $option = $(
+                //             '<div class="airline-option">' +
+                //             '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                //             '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                //             option.text.split('|')[2].trim() +
+                //             '</div>'
+                //         );
+                //     }
+                //     return $option;
+                // }
+                //
+                // $('#airline_id').on('select2:select', function(e) {
+                //     const selectedValue = e.params.data.id;
+                //     const $select = $(this);
+                //     if (selectedValue === "select-all") {
+                //         $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
+                //         $select.trigger('change');
+                //         $select.select2("close");
+                //     }
+                // });
 
                 $('#airport_id').select2({
                     placeholder: "Select Airport",

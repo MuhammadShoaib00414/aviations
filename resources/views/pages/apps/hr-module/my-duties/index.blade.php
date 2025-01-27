@@ -146,7 +146,7 @@
                             $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
                             $airline_icao_codes_str = $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name;
                         } else {
-                            $flight_info = 'N/A';
+                            $flight_info = '';
                             $departureAirport = 'N/A';
                             $arrivalAirport = 'N/A';
                             $airline_icao_codes_str = '-';
@@ -190,7 +190,8 @@
                                             class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
                                             DEPARTURE
                                         </div>
-                                        {{ date('d-M-Y h:i', strtotime($flight->scheduled_departure_time)) }}
+                                        {{ $flight?->scheduled_departure_time ? date('d-M-Y h:i', strtotime($flight->scheduled_departure_time)) : '' }}
+
                                     @elseif ($slaService && $slaService->arrival_service == 1)
                                         <div
                                             class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
@@ -250,9 +251,9 @@
                                 <button class="editBtn inputBtn rounded" data-bs-toggle="modal"
                                     data-bs-target="#inputTime" data-roster-id="{{ $rosEmployee->id }}"
                                     @if ($roster->type == 1) data-service-name="{{$slaService && $slaService->abbr }}"
-                                    data-flight-info="{{ $flight->flight_info }}"
-                                    data-departure-airport="{{ $departureAirport->iata_code }}"
-                                    data-arrival-airport="{{ $arrivalAirport->iata_code }}"
+                                    data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
+                                    data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
+                                    data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
                                     @elseif($roster->type == 2)
                                         data-condition-name="{{ $condition_name }}"
                                     data-services-name="{{ $service_abbr }}" @endif
