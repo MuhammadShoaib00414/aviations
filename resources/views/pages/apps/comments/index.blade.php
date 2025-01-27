@@ -86,12 +86,12 @@
 
     </div>
     <div class="row mt-2">
-        <div class="col ms-0 searchCol">
+        {{-- <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4" placeholder="Search">
             </div>
-        </div>
-        <div class="col-sm-5 mt-1 ">
+        </div> --}}
+        <div class="col mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
@@ -172,9 +172,7 @@
                     <th class="text-center align-middle text-nowrap px-5">Action</th>
                 </tr>
             </thead>
-            <tbody>
-
-            </tbody>
+            
         </table>
     </div>
     <div class="card mt-4 p-5">
@@ -525,6 +523,17 @@
             $('#commentsTable').DataTable({
                 processing: true,
                 serverSide: false,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                scrollX: true,
                 ajax: function(data, callback) {
                     // Get filter values
                     var resource = $('#resourceFilter')
@@ -642,9 +651,9 @@
 
             var table = $('#commentsTable').DataTable();
 
-            $('#search-input').on('keyup', function() {
-                table.search(this.value).draw();
-            });
+            // $('#search-input').on('keyup', function() {
+            //     table.search(this.value).draw();
+            // });
         });
 
         $('#commentsTable').on('click', '.deleteasset', function() {

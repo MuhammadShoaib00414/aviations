@@ -920,6 +920,7 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 dom: 'lfrtip',
+                fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
                     leftColumns: 2
@@ -1158,11 +1159,11 @@
                 ],
 
             });
-
+            Slatables.fixedHeader.adjust();
             // Search functionality
-            $('#airlineSlaSearch').on('keyup', function() {
-                Slatables.search($(this).val()).draw();
-            });
+            // $('#airlineSlaSearch').on('keyup', function() {
+            //     Slatables.search($(this).val()).draw();
+            // });
 
 
             // $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
@@ -1172,10 +1173,10 @@
             //     $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
             // });
             // Trigger adjustment after tab content is shown
-            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function(e) {
-                var table = $('#kt_table_handling_airline_sla').DataTable();
-                table.fixedHeader.adjust();
-            });
+            // $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function(e) {
+            //     var table = $('#kt_table_handling_airline_sla').DataTable();
+            //     table.fixedHeader.adjust();
+            // });
 
         }
 

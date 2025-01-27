@@ -121,8 +121,6 @@
                     <th class="px-5" scope="col">Actions</th>
                 </tr>
             </thead>
-            <tbody>
-            </tbody>
         </table>
     </div>
 
@@ -283,6 +281,9 @@
                     ],
                     dom: 'lfrtip',
                     fixedHeader: true,
+                    fixedColumns: {
+                        leftColumns: 4
+                    },
                 ajax: "{{ route('admin.admin-flight-number.index') }}",
                 "columns": [
                     { data: 'sel',class:'w-12', searchable: false, sortable: false },
