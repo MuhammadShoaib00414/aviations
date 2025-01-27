@@ -3727,6 +3727,7 @@ class FlightCommController extends Controller
 
     public function trc_save(Request $request)
     {
+//        return $request->all();
         $flight_id = $request->flight_id;
 
         $trc_exist = TRC::where('flight_id', $flight_id)->first();

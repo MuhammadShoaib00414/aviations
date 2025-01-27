@@ -2533,6 +2533,12 @@
         document.getElementById('total_catering').value = cateringtotal;
     }
 
+    // Display number Format
+    function formatNumber(input) {
+        let rawValue = input.value.replace(/,/g, '');
+        input.value = rawValue.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
     // Add event listeners to all inputs to trigger total calculation on input change
     document.querySelectorAll('.std-input').forEach(input => {
         input.addEventListener('input', calculateCateringTotal);
