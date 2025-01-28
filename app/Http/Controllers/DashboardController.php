@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\Airport;
 use App\Models\Admin\ReadAndSign;
 use App\Models\HRM\AttachLicense;
 use App\Models\HRM\Attendance;
@@ -35,6 +36,10 @@ class DashboardController extends Controller
 
         $read_and_sign = ReadAndSign::with('library')->where('employee_id', $employee->id)->get();
         $read_and_sign_count = ReadAndSign::with('library')->where('employee_id', $employee->id)->where('signed_at', '=', null)->count();
+
+        // OTP Section
+        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+//        dd($handlingAirportIds);
 
         return view('pages.dashboards.index', compact(
             'publicHolidays',
@@ -79,7 +84,7 @@ class DashboardController extends Controller
 
         $read_and_sign_count = ReadAndSign::with('library')->where('employee_id', $employee->id)->where('signed_at', '=', null)->count();
 
-       
+
         return view('pages.dashboards.fetch-read-and-sign-records', compact(
             'publicHolidays',
             'licenceAproval',
