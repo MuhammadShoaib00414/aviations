@@ -504,6 +504,7 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 dom: 'lfrtip',
+                fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
                     leftColumns: 3,
@@ -629,8 +630,8 @@
             createdRow: function(row, data, dataIndex) {
                 $('td:eq(1)', row).html(dataIndex + 1);
             },
-
         });
+            delayTable.fixedHeader.adjust();
             }
 
             $(document).on('click','#delcode',function(){
