@@ -867,6 +867,7 @@
 
     {{-- Aircraft Registration --}}
     <div class="tab-content">
+        @can('Aircraft Registration')
         <div class="tab-pane fade show active " id="aircraft_reg" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row mt-2">
                 
@@ -1014,6 +1015,7 @@
             </div>
 
         </div>
+        @endcan
         <div class="tab-pane fade" id="certificates" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="container mt-3">
                 <h3 id="certificates-heading" class="d-none">Certificates</h3>
@@ -1185,17 +1187,18 @@
                 var AT_REGtable = $('#kt_table_aircraft_registration').DataTable({
                     "ajax": "{{ route('admin.Aircraft_reg_index') }}",
                     processing: true,
-                        serverSide: true,
-                        searching: true,
-                        enableExport: true,
-                        paging: true,
-                        pageLength: 500,
-                        lengthMenu: [
-                            [10, 25, 50, 100, 500, -1],
-                            [10, 25, 50, 100, 500, "All"]
-                        ],
-                        dom: 'lfrtip',
-                        scrollX: true,
+                    serverSide: false,
+                    searching: true,
+                    enableExport: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true,
                     fixedColumns: {
                         leftColumns: 3,
                     },
@@ -1422,12 +1425,13 @@
 
 
                 });
-                $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
+                AT_REGtable.fixedHeader.adjust();
+                // $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
 
-                    var searchText = $(this).val();
+                //     var searchText = $(this).val();
 
-                    AT_REGtable.search(searchText).draw();
-                });
+                //     AT_REGtable.search(searchText).draw();
+                // });
 
                 $('#bulk-change-btn').on('click', function() {
                     var selectedIds = [];

@@ -95,7 +95,7 @@
                 }
                 @endphp
             @php
-                $module = \App\Models\Module::where('name','Aircraft Type')->with(['childModules.permission'])->first();
+                $module = \App\Models\Module::where('name','Aircraft')->with(['childModules.permission'])->first();
                 $user = auth()->user();
                 $hasPermission = $user->hasPermissionTo($module->name) ||
                 $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -287,6 +287,13 @@
                                 kt-hidden-height="209" 
                                 style="{{ $isActiveParent ? 'display: block;' : 'display: none;' }}">
 
+                                @php
+                $module = \App\Models\Module::where('name','Delay Diversion')->with(['childModules.permission'])->first();
+                $user = auth()->user();
+                $hasPermission = $user->hasPermissionTo($module->name) ||
+                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                if($hasPermission){
+                @endphp
                         <!-- Delay Diversion -->
                         <div class="menu-item pt-1">
                             <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.emailNotificationGroups.index') ? 'active' : '' }}" 
@@ -297,7 +304,17 @@
                                 <span class="menu-title">Delay Diversion</span>
                             </a>
                         </div>
+                        @php
+                }
+                @endphp
 
+                @php
+                $module = \App\Models\Module::where('name','Fhr')->with(['childModules.permission'])->first();
+                $user = auth()->user();
+                $hasPermission = $user->hasPermissionTo($module->name) ||
+                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                if($hasPermission){
+                @endphp
                         <!-- FHR -->
                         <div class="menu-item pt-1">
                             <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('FHR') ? 'active' : '' }}" 
@@ -308,6 +325,21 @@
                                 <span class="menu-title">FHR</span>
                             </a>
                         </div>
+                        @php
+                }
+                @endphp
+
+
+                    </div>
+                </div>
+            @endif
+            @php
+                        $module = \App\Models\Module::where('name','License Approval')->with(['childModules.permission'])->first();
+                        $user = auth()->user();
+                        $hasPermission = $user->hasPermissionTo($module->name) ||
+                        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                        if($hasPermission){
+                        @endphp
 
                         <!-- License Approval -->
                         <div class="menu-item pt-1">
@@ -320,9 +352,10 @@
                             </a>
                         </div>
 
-                    </div>
-                </div>
-            @endif
+                        @php
+                        }
+                        @endphp
+
             @php
                 $module = \App\Models\Module::where('name','Flight Type')->with(['childModules.permission'])->first();
                 $user = auth()->user();
@@ -382,6 +415,9 @@
                     <span class="menu-title">Flights</span>
                 </a>
             </div>
+            @php
+                }
+                @endphp
             <div class="menu-item pt-1">
              @php
                  $module = \App\Models\Module::where('name','Library')->with(['childModules.permission'])->first();
@@ -421,9 +457,7 @@
                 }
                 @endphp
             </div>
-            @php
-                }
-                @endphp
+
                 @php
                 $module = \App\Models\Module::where('name','Master Aircraft Type')->with(['childModules.permission'])->first();
                 $user = auth()->user();
@@ -468,7 +502,7 @@
                 }
                 @endphp
                 @php
-        $module = \App\Models\Module::where('name','User Module')->with(['childModules.permission'])->first();
+        $module = \App\Models\Module::where('name','Roles & Permissions')->with(['childModules.permission'])->first();
         $user = auth()->user();
         $hasPermission = $user->hasPermissionTo($module->name) ||
         $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -528,7 +562,26 @@
         @php
         }
         @endphp
+        @php
+            $module = \App\Models\Module::where('name','Public Holiday')->with(['childModules.permission'])->first();
+            $user = auth()->user();
+            $hasPermission = $user->hasPermissionTo($module->name) ||
+            $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+            if($hasPermission){
+            @endphp
+        <div class="menu-item pt-1">
 
+            <a class="menu-link border border-light pe-2 rounded-0"
+                href="{{url('public-holiday')}}" target="_blank">
+                <span class="menu-bullet ms-8">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+                <span class="menu-title">Public Holiday</span>
+            </a>
+        </div>
+        @php
+            }
+            @endphp
 
         <!-- @php
         $module = \App\Models\Module::where('name','User Admin')->with(['childModules.permission'])->first();
@@ -928,6 +981,8 @@ class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('hr.*') || reque
         @php
             }
             @endphp
+
+            
 
 
             @php

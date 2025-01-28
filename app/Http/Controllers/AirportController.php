@@ -132,14 +132,27 @@ class AirportController extends Controller
                             </div>';
                 })
                 ->addColumn('actions', function ($row) {
-                    $actions    =   "";
-                    $actions .= '<div class="btn-group btn-group-sm" role="group">
-                            <button type="button" class="blueBtn text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
-                            <button type="button" class="greenBtn text-nowrap ">Licenses Approvals</button>
-                            <button type="button" class="editBtn removeHandlingAirport btn-disable text-nowrap rounded-end" data-url="'.route('admin.airport.remove_handling').'" data-id="'.$row->id.'">Remove</button>
-                        </div>';
+                    $actions = "";
+                
+                    $actions .= '<div class="btn-group btn-group-sm" role="group">';
+                    if (auth()->user()->can('Hanling Airport Create')) {
+                        $actions .= '<button type="button" class="blueBtn text-nowrap rounded-start airportTerminal" data-id="' . $row->id . '" airport-name="' . $row->name . '">Edit Terminal</button>';
+                    }
+                
+                    if (auth()->user()->can('Hanling Airport Create')) {
+                        $actions .= '<button type="button" class="greenBtn text-nowrap">Licenses Approvals</button>';
+                    }
+                
+                    if (auth()->user()->can('Hanling Airport Delete')) {
+                        $actions .= '<button type="button" class="editBtn removeHandlingAirport btn-disable text-nowrap rounded-end" data-url="' . route('admin.airport.remove_handling') . '" data-id="' . $row->id . '">Remove</button>';
+                    }
+                
+                    // End the button group
+                    $actions .= '</div>';
+                
                     return $actions;
                 })
+                
                ->filterColumn('country', function($query, $keyword) {
                     $query->whereHas("country",function ($q) use ($keyword){
                         $q->where("name", $keyword);
@@ -328,13 +341,21 @@ class AirportController extends Controller
                     }
                 })
                 ->addColumn('actions', function ($row) {
-                    $actions = '<div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" data-id="'.$row->id.'" href="'.route('admin.airport.editAirportForm', $row->id).'" data-title="'.$row->name.'" class="rounded-start editBtn text-nowrap editAirport editAirport w-45px">Edit</button>
-                                    <button type="button" class="deleteBtn deleteAirport btn-disable text-nowrap rounded-end w-45px" data-url="'.route('admin.airport.deleteAirport').'" data-id="'.$row->id.'">Delete</button>
-                                </div>';
-
+                    $actions = '<div class="btn-group btn-group-sm" role="group">';
+                
+                    if (auth()->user()->can('All Airport Edit')) {
+                        $actions .= '<button type="button" data-id="' . $row->id . '" href="' . route('admin.airport.editAirportForm', $row->id) . '" data-title="' . $row->name . '" class="rounded-start editBtn text-nowrap editAirport w-45px">Edit</button>';
+                    }
+                
+                    if (auth()->user()->can('All Airport Delete')) {
+                        $actions .= '<button type="button" class="deleteBtn deleteAirport btn-disable text-nowrap rounded-end w-45px" data-url="' . route('admin.airport.deleteAirport') . '" data-id="' . $row->id . '">Delete</button>';
+                    }
+                
+                    $actions .= '</div>';
+                
                     return $actions;
                 })
+                
                 ->rawColumns(['sel', 'name', 'city', 'timezone', 'country', 'actions'])
                 ->make(true);
         }
