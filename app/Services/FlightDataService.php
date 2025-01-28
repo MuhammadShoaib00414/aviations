@@ -1,10 +1,16 @@
 <?php
 
 namespace App\Services;
+
+use Exception;
 use Illuminate\Http\Request;
 use Smalot\PdfParser\Parser;
+use thiagoalessio\TesseractOCR\TesseractOCR;
+use Imagick;
+use ImagickDraw;
 
-use Spatie\PdfToText\Pdf;
+
+use Spatie\PdfToImage\Pdf;
 class FlightDataService
 {
 
@@ -221,11 +227,11 @@ class FlightDataService
                 $data['approved_by'] = '';
                 $data['edno'] = (int) $matches[1];
             } elseif (preg_match('/ALL WEIGHTS IN KG(S?)\s+(.*?)\s+(\d+)/', $line, $matches)) {
-               
+
                 $data_fillter = explode(' ', $matches[2]);
                 $final_data = array_filter($data_fillter);
                 if ($final_data && $final_data[9]) {
-                    $data['prepared_by'] = trim( $final_data[1]);
+                    $data['prepared_by'] = trim($final_data[1]);
                     $data['checked_by'] = trim($final_data[9] . ' ' . $final_data[1]);
                 } else {
                     $data['checked_by'] = trim($matches[2]);
@@ -482,9 +488,11 @@ class FlightDataService
 
     function parseFlightDetails($lines, &$data)
     {
+
         for ($i = 0, $lineCount = count($lines); $i < $lineCount; $i++) {
             // Check for the header line
             if (preg_match('/FROM\s+TO\s+FLIGHT\s+A\/C REG\s+A\/C Type\s+VERSION\s+CREW\s+DATE\s+TIME/', $lines[$i])) {
+
                 // Check the next line for the actual data
                 if ($i + 1 < $lineCount) {
                     $nextLine = $lines[$i + 1];
@@ -508,6 +516,7 @@ class FlightDataService
 
             if (preg_match($pattern, $line, $matches)) {
                 // dd($line);
+
                 $data['from'] = $matches['from'];
                 $data['to'] = $matches['to'];
                 $data['flight'] = $matches['flight'];
@@ -521,6 +530,7 @@ class FlightDataService
         }
         for ($i = 0, $lineCount = count($lines); $i < $lineCount; $i++) {
             if (preg_match('/FROM\/TO FLIGHT\s+A\/C REG\s+VERSION\s+CREW\s+DATE\s+TIME/', $lines[$i])) {
+                // dd('s');
                 if ($i + 1 < $lineCount) {
                     $nextLine = $lines[$i + 1];
                     if (preg_match('/(\w+)\s+(\w+)\s+(\w+\s*\d+\/\d+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\d{2}\w{3}\d{2})\s+(\d{4})/', trim($nextLine), $matches)) {
@@ -535,6 +545,37 @@ class FlightDataService
                     }
                 }
             }
+        }
+
+
+        $pattern = '/(?P<from>\w{3})\s+(?P<to>\w{3})\s+(?P<flight>[A-Z0-9]+)\s+(?P<a_c_reg>[A-Z0-9\-]+)\s+(?P<version>[A-Z0-9\-\/]+)\s+(?P<date>\d{2}[A-Za-z]{3}\d{2})\s+(?P<time>\d{4})/';
+
+        foreach ($lines as $line) {
+            if (preg_match($pattern, $line, $matches)) {
+                $data['from'] = $matches['from'];
+                $data['to'] = $matches['to'];
+                $data['flight'] = $matches['flight'];
+                $data['a_c_reg'] = $matches['a_c_reg'];
+                $data['version'] = $matches['version'];
+                $data['flight_date'] = $matches['date'];
+                $data['time'] = $matches['time'];
+            }
+        }
+
+        $pattern = '/^(?P<flight>\w+)\s+(?P<date>\w+)\s+(?P<from_to>[A-Z]{3}-[A-Z]{3})\s+(?P<etd>\d{4})\s+(?P<a_c_reg>\w+)\s+(?P<version>\w+)/';
+
+        if (preg_match($pattern, $line, $matches)) {
+
+            $data = [
+                'flight' => $matches['flight'],
+                'date' => $matches['date'],
+                'from_to' => $matches['from_to'],
+                'etd' => $matches['etd'],
+                'a_c_reg' => $matches['a_c_reg'],
+                'version' => $matches['version'],
+            ];
+
+            // print_r($data);
         }
     }
 
@@ -619,6 +660,85 @@ class FlightDataService
                 $data['eet'] = intval($matches[1]);
             }
         }
+        return ($data);
+
+        // $reorderedData = $this->reorderData($data);
+
+        // header('Content-Type: application/json');
+        // echo json_encode($data, JSON_PRETTY_PRINT);
+    }
+    function parseLoadinginstruction($pdfText)
+    {
+        $lines = explode("\n", $pdfText);
+        $data = [];
+        // dd($lines);
+        foreach ($lines as $line) {
+
+            if (preg_match('/ALL WEIGHTS IN KILOGRAM(S?)\s+(.*?)\s+(\d+)/', $line, $matches)) {
+
+                $data['checked_by'] = trim($matches[2]);
+                $data['approved_by'] = '';
+                $data['edno'] = (int) $matches[3];
+            } elseif (preg_match('/ALL WEIGHTS\s+IN KILOS\s+(\d+)/', $line, $matches)) {
+                $data['checked_by'] = '';
+                $data['approved_by'] = '';
+                $data['edno'] = (int) $matches[1];
+            } elseif (preg_match('/\s*(?P<prepared_by>[A-Z\s]+)\s+(?P<edno>\d+)\s+(?P<time>\d{4})$/', $line, $matches)) {
+                $data['prepared_by'] = trim($matches['prepared_by']);
+                $data['time'] = $matches['time'];
+                $data['edno'] = (int) $matches['edno'];
+            } elseif (preg_match('/ALL WEIGHTS IN KG(S?)\s+(.*?)\s+(\d+)/', $line, $matches)) {
+
+                $data_fillter = explode(' ', $matches[2]);
+                $final_data = array_filter($data_fillter);
+                if ($final_data && $final_data[9]) {
+                    $data['prepared_by'] = trim($final_data[1]);
+                    $data['checked_by'] = trim($final_data[9] . ' ' . $final_data[1]);
+                } else {
+                    $data['checked_by'] = trim($matches[2]);
+                }
+
+                if ($final_data && $final_data[15]) {
+                    $data['approved_by'] = $final_data[15];
+                } else {
+                    $data['approved_by'] = '';
+                }
+
+                $data['edno'] = (int) $matches[3];
+
+            } elseif (strpos($line, 'LOAD IN COMPARTMENTS') !== false) {
+                $this->parseLoadInCompartments($line, $data);
+            } elseif (preg_match('/PASSENGER\/CABIN BAG|PASSENGER \/ CABIN BAG/', $line)) {
+                $this->parsePassengerCabinBag($line, $data);
+            } elseif (preg_match('/PASSENGER\s*\/\s*CABIN\s*BAG/', $line)) {
+                $this->parsePassengerCabinBag($line, $data);
+            } elseif (preg_match('/CAPTAINS NAME\s+([A-Za-z\s]+)/', $line, $matches)) {
+                $data['captains_name'] = trim($matches[1]);
+            } elseif (preg_match('/TRIP FUEL\s+(\d+)/', $line, $matches)) {
+                $data['trip_fuel'] = (int) $matches[1];
+            } elseif (preg_match('/TAKE OFF FUEL\s+(\d+)/', $line, $matches)) {
+                $data['take_off_fuel'] = (int) $matches[1];
+            } elseif (preg_match('/TOTAL TRAFFIC LOAD\s+(\d+)/', $line, $matches)) {
+                $data['total_traffic_load'] = (int) $matches[1];
+            } elseif (preg_match('/TOTAL\s+TRAFFIC\s+LOAD\s+(\d+)/', $line, $matches)) {
+                $data['total_traffic_load'] = (int) $matches[1];
+            } elseif (preg_match('/DRY OPERATING WEIGHT\s+(\d+)/', $line, $matches)) {
+                $data['dry_operating_weight'] = (int) $matches[1];
+            } elseif (preg_match('/DRY\s+OPERATING\s+WEIGHT\s+(\d+)/', $line, $matches)) {
+                $data['dry_operating_weight'] = (int) $matches[1];
+            }
+            if (strpos($line, 'LOADING INSTRUCTION/REPORT') !== false) {
+                $data_fillter = explode(' ', $line);
+                $final_data = array_filter($data_fillter);
+                if ($final_data[0] != "***") {
+                    $data['prepared_by'] = trim($final_data[5] . ' ' . str_replace('EDNO', '', $final_data[6]));
+                }
+
+            }
+
+        }
+        $this->parseFlightDetails($lines, $data);
+        // dd($data);
         return ($data);
 
         // $reorderedData = $this->reorderData($data);
@@ -810,6 +930,184 @@ class FlightDataService
             return response()->json(array_merge($result, $data), 200, ['Content-Type' => 'application/json; charset=UTF-8'], JSON_PRETTY_PRINT);
         }
     }
+    // public function extractTextFromPDF($pdfFilePath)
+    // {
+    //     $pdfFilePaths = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/01.jpg'); 
+
+
+
+    //    $imagick = new Imagick();
+    //     $imagick->readImage($pdfFilePaths);
+
+    //     $text = '';
+
+    //     foreach ($imagick as $pageNumber => $image) {
+    //         // Convert each PDF page to PNG
+    //         $image->setImageFormat('png');
+    //         $tempImagePath = sys_get_temp_dir() . "/page-{$pageNumber}.png";
+    //         $image->writeImage($tempImagePath);
+
+    //         // Extract text from the image using Tesseract
+    //         $ocr = new TesseractOCR($tempImagePath);
+    //         $text .= $ocr->run() . "\n";
+
+    //         // Clean up temporary image
+    //         unlink($tempImagePath);
+    //     }
+
+    //     // Free resources
+    //     $imagick->clear();
+    //     $imagick->destroy();
+
+    //     return $text;
+    // }
+
+
+  
+
+function convertImagePdfToTextPdf($inputPdfPath, $outputPdfPath)
+{
+    // Step 1: Convert PDF pages to images
+    $pdf = new Pdf($inputPdfPath);
+    $totalPages = $pdf->getNumberOfPages();
+
+    $extractedText = '';
+
+    for ($page = 1; $page <= $totalPages; $page++) {
+        // Save the page as an image
+        $imagePath = storage_path("app/page_{$page}.jpg");
+        $pdf->setPage($page)->saveImage($imagePath);
+
+        // Step 2: Perform OCR on the image
+        $ocr = new TesseractOCR($imagePath);
+        $extractedText .= $ocr->run() . "\n\n";
+
+        // Delete the temporary image file
+        unlink($imagePath);
+    }
+
+    // Step 3: Create a text-based PDF
+    $dompdf = new Dompdf();
+    $dompdf->loadHtml(nl2br(htmlspecialchars($extractedText)));
+    $dompdf->setPaper('A4', 'portrait');
+    $dompdf->render();
+
+    // Save the output PDF
+    file_put_contents($outputPdfPath, $dompdf->output());
+
+    return "Text-based PDF created at: $outputPdfPath";
+}
+    public function extractTextFromImagePdf($pdfPath)
+    {
+        // dd($pdfPath);
+        // $outputText = '';
+        // $imageDirectory = storage_path('app/public/pdf_images');
+
+        // // Ensure the directory exists
+        // if (!file_exists($imageDirectory)) {
+        //     mkdir($imageDirectory, 0755, true);
+        // }
+        // $pdfPath = storage_path('app/public/sample.pdf'); // Path to PDF
+        $outputPath =   storage_path('app/public/images/'); // Output directory
+
+        // Ensure the directory exists
+        if (!file_exists($outputPath)) {
+            mkdir($outputPath, 0755, true);
+        }
+
+
+
+        $imagick = new \Imagick();
+        $imagick->setResolution(300, 300); // Set DPI for high-quality images
+        $imagick->readImage($pdfPath);
+        dd($imagick);
+        foreach ($imagick as $page => $imagickPage) {
+            dd($imagickPage);
+            $imagickPage->setImageFormat('jpeg');
+            $imagePath = $outputPath . "page-{$page}.jpg";
+            $imagickPage->writeImage($imagePath);
+        }
+
+        $imagick->clear();
+        $imagick->destroy();
+        // try {
+            // Get the number of pages using Imagick
+            // $imagick = new Imagick();
+            // $imagick->readImage($pdfPath);
+            // $numberOfPages = $imagick->getNumberImages(); // Total number of pages
+            // $imagick->clear();
+// dd($numberOfPages);
+            // Convert PDF to images
+            // $pdf = new Pdf($pdfPath);
+            // $pageNumber = 1;
+          
+            // // foreach (range(1, $numberOfPages) as $pageNumber) {
+            //     $imagePath = $imageDirectory . "/page_{$pageNumber}.png";
+          
+            //     $pdf->setPage($pageNumber)->saveImage($imagePath);
+            //     dd($imagePath);
+            //     // Perform OCR on the image
+            //     $text = (new TesseractOCR($imagePath))->run();
+            //     $outputText .= $text . "\n";
+            // }
+        // } catch (\Exception $e) {
+        //     return "Error: " . $e->getMessage();
+        // }
+
+        return $outputText;
+    }
+
+    public function extractTextFromPDFdddddddd($pdfFilePath)
+    {
+        if (!class_exists('Imagick')) {
+            throw new Exception('Imagick is not installed or enabled.');
+        }
+
+        if (!class_exists('TesseractOCR')) {
+            return 'TesseractOCR is not installed or enabled. Please install Tesseract to enable text extraction.';
+        }
+
+        $imagick = new Imagick();
+        $text = '';
+
+        try {
+            // Set resolution for better OCR accuracy
+            $imagick->setResolution(300, 300);
+            $imagick->readImage($pdfFilePath);
+
+            foreach ($imagick as $pageNumber => $image) {
+                $image->setImageFormat('png');
+
+                $tempImagePath = sys_get_temp_dir() . "/page-{$pageNumber}.png";
+
+                try {
+                    $image->writeImage($tempImagePath);
+
+                    // Perform OCR on the image
+                    $ocr = new TesseractOCR($tempImagePath);
+                    $text .= $ocr->run() . "\n";
+                } finally {
+                    // Clean up temporary image
+                    if (file_exists($tempImagePath)) {
+                        unlink($tempImagePath);
+                    }
+                }
+
+                // Free resources for each page
+                $image->clear();
+                $image->destroy();
+            }
+        } catch (Exception $e) {
+            return 'Error processing PDF: ' . $e->getMessage();
+        } finally {
+            // Free Imagick resources
+            $imagick->clear();
+            $imagick->destroy();
+        }
+
+        return $text;
+    }
+
 }
 
 function checkMissingKeys(array $requiredKeys, array $dataArray)
@@ -828,3 +1126,5 @@ function checkMissingKeys(array $requiredKeys, array $dataArray)
         return "All keys are present.";
     }
 }
+
+
