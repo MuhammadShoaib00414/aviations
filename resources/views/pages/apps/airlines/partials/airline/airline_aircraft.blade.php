@@ -36,7 +36,7 @@
                 <div class="tab-pane fade show active admin-depart-4 tableStandard" role="tabpanel"
                     aria-labelledby="flightsTab-tab">
                     <div class="row mt-2">
-                        <div class="col searchCol ">
+                        {{-- <div class="col searchCol ">
                             <div class="d-flex align-items-center position-relative">
                                 <i>
                                     <span class="path1"></span>
@@ -46,8 +46,8 @@
                                     name="datatables-search" class="input rounded py-2 w-250px ps-4"
                                     placeholder="Search" fdprocessedid="1ijwd">
                             </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 ">
+                        </div> --}}
+                        <div class="col mt-1 ">
                             <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
@@ -178,7 +178,7 @@
                 <div class="tab-pane fade show active admin-depart-4 tableStandard" role="tabpanel"
                     aria-labelledby="flightsTab-tab">
                     <div class="row">
-                        <div class="col ms-0 searchCol">
+                        {{-- <div class="col ms-0 searchCol">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i>
                                     <span class="path1"></span>
@@ -187,8 +187,8 @@
                                 <input type="text" data-kt-docs-filter="search" name="datatables-search"
                                     class="form-control form-control-solid w-250px ps-15" placeholder="Search ">
                             </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
+                        </div> --}}
+                        <div class="col mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
@@ -317,7 +317,7 @@
                 <div class="tab-pane fade show active admin-depart-4 tableStandard" role="tabpanel"
                     aria-labelledby="flightsTab-tab">
                     <div class="row">
-                        <div class="col ms-0 searchCol">
+                        {{-- <div class="col ms-0 searchCol">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i>
                                     <span class="path1"></span>
@@ -326,8 +326,8 @@
                                 <input type="text" data-kt-filter="search" name="datatables-search"
                                     class="form-control form-control-solid w-250px ps-15" placeholder="Search ">
                             </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
+                        </div> --}}
+                        <div class="col mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
@@ -452,10 +452,15 @@
             }
             var aicraftTable = $('#kt_table_handling_aircraft').DataTable({
                 processing: true,
-                serverSide: true,
+                serverSide: false,
                 pageLength: 500,
                 fixedHeader: true,
                 scrollX: true,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
                 fixedColumns: {
                     leftColumns: 4
                 },
@@ -518,10 +523,11 @@
                 ],
                 order: [[1, 'ASC']]
             });
-            $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
-                var searchText = $(this).val();
-                aicraftTable.search(searchText).draw();
-            });
+            // $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
+            //     var searchText = $(this).val();
+            //     aicraftTable.search(searchText).draw();
+            // });
+            aicraftTable.fixedHeader.adjust();
         }
 
         // DataTables for Subfleet
@@ -530,9 +536,22 @@
                 $('#kt_table_handling_subfleet').DataTable().destroy();
             }
             var subfleetTable = $('#kt_table_handling_subfleet').DataTable({
+                // processing: true,
+                // serverSide: true,
+                // pageLength: 500,
                 processing: true,
-                serverSide: true,
+                serverSide: false,
                 pageLength: 500,
+                fixedHeader: true,
+                scrollX: true,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedColumns: {
+                    leftColumns: 4
+                },
                 ajax: "{{ route('admin.airport-subfleet.index', ['id' => $id]) }}",
                 columns: [
                     { data: 'DT_RowIndex', searchable: false, orderable: false, class: 'fw-bold' },
@@ -592,10 +611,11 @@
                 ],
                 order: [[1, 'ASC']]
             });
-            $('[data-kt-docs-filter="search"]').on('keyup', function () {
+            subfleetTable.fixedHeader.adjust();
+            /*$('[data-kt-docs-filter="search"]').on('keyup', function () {
                 var searchText = $(this).val();
                 subfleetTable.search(searchText).draw();
-            });
+            });*/
         }
 
         function loadAircraftRegistration(){
@@ -604,12 +624,14 @@
             }
             var aircraftRegTable = $('#kt_table_handling_aircraft_registration').DataTable({
                 processing: true,
-                serverSide: true,
+                serverSide: false,
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                 fixedHeader: true,
                 scrollX: true,
+                dom: 'lfrtip',
+
                 // autoWidth: false,
                 // fixedColumns: {
                 //     leftColumns: 2
@@ -759,11 +781,12 @@
                 order: [[1, 'ASC']]
             });
             
-            $('[data-kt-filter="search"]').on('keyup', function () {
-                var searchText = $(this).val();
-                aircraftRegTable.search(searchText).draw();
-            });
+            // $('[data-kt-filter="search"]').on('keyup', function () {
+            //     var searchText = $(this).val();
+            //     aircraftRegTable.search(searchText).draw();
+            // });
             // $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
+            aircraftRegTable.fixedHeader.adjust();
         }
 
         $(document).ready(function(){

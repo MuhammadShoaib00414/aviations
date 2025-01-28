@@ -228,14 +228,16 @@
                     paging: true,
                     pageLength: 500,
                     lengthMenu: [
-                    [10, 25, 50, 100, 500, -1],
-                    [10, 25, 50, 100, 500, "All"]
-                ],
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
                     dom: 'lfrtip',
-                    scrollX: true,
                     fixedColumns: {
                         leftColumns: 6,
                     },
+                    fixedHeader: true,
+                    scrollX: true,
+
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "FHR Report",

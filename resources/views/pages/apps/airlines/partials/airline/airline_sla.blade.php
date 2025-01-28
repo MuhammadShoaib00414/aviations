@@ -920,6 +920,7 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 dom: 'lfrtip',
+                fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
                     leftColumns: 2
@@ -1127,7 +1128,7 @@
                                 var actions = '';
                                 // var editUrl = "{{ route('admin.airline.edit-sla', ':id') }}".replace(':id', row
                                 //     .id);
-                                @if (auth()->user()->can('Airline Detail SLA Edit'))
+                                @if (auth()->user()->can('SLA Settings Edit'))
                                     actions +=
                                         '<a href="javascript:void(0);" class="editBtn-sla p-1 w-45px h-25px rounded-start" data-id="' +
                                         row.id + '">Edit</a>';
@@ -1135,7 +1136,7 @@
                                         .replace(':id',
                                             row.id);
                                 @endif
-                                @if (auth()->user()->can('Airline Detail SLA Delete'))
+                                @if (auth()->user()->can('SLA Settings Delete'))
                                     actions +=
                                         '<a href="javascript:void(0);" class="deleteBtn p-1 deleteBtn-sla w-45px h-25px rounded-end" style="padding: 5.5px 6px !important;" data-url="' +
                                         deleteUrl + '">Delete</a>';
@@ -1158,11 +1159,11 @@
                 ],
 
             });
-
+            Slatables.fixedHeader.adjust();
             // Search functionality
-            $('#airlineSlaSearch').on('keyup', function() {
-                Slatables.search($(this).val()).draw();
-            });
+            // $('#airlineSlaSearch').on('keyup', function() {
+            //     Slatables.search($(this).val()).draw();
+            // });
 
 
             // $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
@@ -1172,10 +1173,10 @@
             //     $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
             // });
             // Trigger adjustment after tab content is shown
-            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function(e) {
-                var table = $('#kt_table_handling_airline_sla').DataTable();
-                table.fixedHeader.adjust();
-            });
+            // $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function(e) {
+            //     var table = $('#kt_table_handling_airline_sla').DataTable();
+            //     table.fixedHeader.adjust();
+            // });
 
         }
 

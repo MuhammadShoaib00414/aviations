@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Department;
 use App\Models\Position;
 use Illuminate\Http\Request;
+use Spatie\Permission\Models\Role as ModelsRole;
 
 class PositionController extends Controller
 {
@@ -17,9 +18,15 @@ class PositionController extends Controller
     public function index()
     {
 
-        $positions = Position::with('department')->get();
+        $positions = Position::with('department' , 'role')->get();
         $departments = Department::all(); // Assuming you need to pass departments for the dropdown
-        return view('pages.apps.Department.inner-position', compact('positions', 'departments'));
+        $roles = ModelsRole::all();
+
+
+        $filteredRoles = $roles->filter(function ($role) {
+            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
+        });
+        return view('pages.apps.Department.inner-position', compact('positions', 'departments' , 'filteredRoles'));
     }
 
     public function SepratePositions(Request $request, $id)
@@ -62,6 +69,7 @@ class PositionController extends Controller
         $position->department_id = $request->input('department');
         $position->type = $request->input('type');
         $position->is_head = $request->has('is_head');
+        $position->role_id = $request->has('role_id');
         $position->save();
 
         return redirect()->back()->with('success', 'Position added successfully.');
@@ -86,10 +94,11 @@ class PositionController extends Controller
             'department_id' => 'nullable|exists:departments,id',
             'type' => 'required|string',
             'is_head' => 'nullable|boolean',
+            'role_id' => 'nullable',
         ]);
 
         // Set default value of 'is_head' to 0 if not present in request
-        $data = $request->only('name', 'department_id', 'type');
+        $data = $request->only('name', 'department_id', 'type' , 'role_id');
         $data['is_head'] = $request->input('is_head', 0);
 
         $position->update($data);

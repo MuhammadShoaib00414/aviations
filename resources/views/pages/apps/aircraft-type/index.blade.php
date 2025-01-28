@@ -157,9 +157,6 @@
 
                 </tr>
             </thead>
-            <tbody>
-
-            </tbody>
         </table>
     </div>
 
@@ -416,7 +413,7 @@
                 var ATtable = $('#aircraftTypeTable').DataTable({
                     "ajax": "{{ route('admin.aircraft-type.index') }}",
                     processing: true,
-                    serverSide: true,
+                    serverSide: false,
                     searching: true,
                     enableExport: true,
                     paging: true,
@@ -426,10 +423,17 @@
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     dom: 'lfrtip',
-                    scrollX: true,
                     fixedColumns: {
-                        leftColumns: 4,
+                        leftColumns: 4
                     },
+                    fixedHeader: {
+                        header: true,
+                        headerOffset: 0  // Set to your header height if needed
+                    },
+                    scrollX: true,
+                    autoWidth: false,
+                    scrollCollapse: true,
+
                     "columns": [{
                             "data": "DT_RowIndex",
                             "orderable": true,
@@ -523,12 +527,36 @@
                                 return buttons || '-'; // Return '-' if no buttons
                             }
                         }
-                    ]
+                    ],
+                    initComplete: function() {
+                        // Adjust header alignment after table is fully loaded
+                        $(window).trigger('resize');
+                        this.api().columns.adjust();
+                    }
                 });
-                $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
-                    var searchText = $(this).val();
-                    ATtable.search(searchText).draw();
-                });
+                
+
+             
+                // ATtable.fixedHeader.adjust();
+
+                // $(window).on('resize', function() {
+                //     ATtable.columns.adjust();
+                //     ATtable.fixedHeader.adjust();
+                // });
+                // $(window).on('scroll', function() {
+                //     if (ATtable) {
+                //          ATtable.fixedHeader.adjust();
+        
+                //         if (ATtable.fixedColumns) {
+                //             ATtable.columns.adjust();  // This is the correct way to adjust columns
+                //         }
+                //     }
+                // });
+                // $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
+                //     var searchText = $(this).val();
+                //     ATtable.search(searchText).draw();
+                // });
+
                 $('#aircraftTypeTable').on('click', '[id^="deleteBtn_"]', function() {
                     if (confirm('Are you sure you want to delete this Aircraft type?')) {
                         var id = $(this).attr('data-id');

@@ -349,6 +349,8 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
             Route::resource('leave-type', LeaveTypeController::class);
             Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Departments Public Holiday');
             Route::view('/payroll-hours/report', 'pages.apps.hr-module.payroll.payroll-hours-report')->name('hr.Payroll');
+            Route::resource('department-positions', PositionController::class)->middleware('can:Positions');
+            Route::resource('leave-hierarchy', LeaveHierarchyController::class)->middleware('can:Leave Hierarchy');
 
             Route::get('/hr/staff/service', [StaffController::class, 'StaffServices'])->name('staff-service.index');
         });
@@ -568,8 +570,8 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::resource('admin/staff-location', StaffLocationController::class);
         Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
 
-        Route::resource('/admin/airlines', AirlineController::class);
-
+        Route::resource('/admin/airlines', AirlineController::class)->middleware('can:Airline');
+        Route::resource('/otp-network', NetworkOTPController::class);
 
 
         Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
@@ -620,7 +622,7 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
 
         //EmailNotification-Crud Operation
-        Route::get('/emailNotificationGroups', [EmailNotificationGroupController::class, 'index'])->name('emailNotificationGroups.index')->middleware('can:Delay Diversion View');
+        Route::get('/emailNotificationGroups', [EmailNotificationGroupController::class, 'index'])->name('emailNotificationGroups.index')->middleware('can:Email Notifications');
         Route::post('/emailNotificationGroups', [EmailNotificationGroupController::class, 'store'])->name('emailNotificationGroups.store');
         Route::get('/emailNotificationGroups/{id}/edit', [EmailNotificationGroupController::class, 'edit'])->name('emailNotificationGroups.edit');
         Route::put('/emailNotificationGroups/{id}', [EmailNotificationGroupController::class, 'update'])->name('emailNotificationGroups.update');
@@ -828,7 +830,7 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
         // Aircraft Registration
         //
-        Route::get('/admin/aircraft_registration', [AircraftController::class, 'Aircraft_reg_index'])->name('Aircraft_reg_index')->middleware('can:Aircraft Registration');
+        Route::get('/admin/aircraft_registration', [AircraftController::class, 'Aircraft_reg_index'])->name('Aircraft_reg_index')->middleware('can:Aircraft Registrations');
         Route::post('/aircraft_registration/add', [AircraftController::class, 'Aircraftreg_save'])->name('Aircraftreg_save')->middleware('can:Aircraft Registration Create');
         Route::get('/aircraft_registration/edit/{id}', [AircraftController::class, 'AircraftReg_edit'])->name('AircraftReg_edit')->middleware('can:Aircraft Registration Edit');
         Route::put('/aircraft_registration/update/{id}', [AircraftController::class, 'Aircraftreg_update'])->name('Aircrafttype_update')->middleware('can:Aircraft Registration Edit');
@@ -884,13 +886,14 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::get('/OPS-report-data', [OpsReportController::class, 'OpsReportData'])->name('ops.report.data');
 
 
-        Route::resource('leave-hierarchy', LeaveHierarchyController::class)->middleware('can:Leave Hierarchy');
         Route::post('/leave-hierarchy/{id}', [LeaveHierarchyController::class, 'update']);
         // Update a position
         Route::put('/leave-hierarchy-positions/{position}', [LeaveHierarchyController::class, 'updatePositionName'])->name('positions.updatePositionName');
 
 
         // publicholiday
+        Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Public Holiday');
+
         //leave
 
         Route::resource('staff-roster', RosterController::class);
@@ -926,7 +929,6 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::put('/sub-departments/{id}', [DepartmentController::class, 'updatesubdepartment'])->name('sub-departments.updatesubdepartment');
         Route::post('/department/{departmentId}/sub-departments', [DepartmentController::class, 'storesubdepartments'])->name('departments.sub_departments-store');
         // positions
-        Route::resource('department-positions', PositionController::class)->middleware('can:Positions');
         Route::get('/positions-department/{id}', [PositionController::class, 'SepratePositions'])->middleware('can:Department Position');
 
         Route::post('/positions-update/{id}', [PositionController::class, 'updateReportTo'])->name('positions.updateReportTo');
