@@ -1805,9 +1805,9 @@
                         get_chat(flight_id);
                         seenMessage(flight_id);
                         // get_attach(flight_id);
-                        loadChatsInterval = setInterval(function() {
-                            get_chat(flight_id);
-                        }, 5000);
+                        // loadChatsInterval = setInterval(function() {
+                        //     get_chat(flight_id);
+                        // }, 5000);
 
                     },
                     error: function() {

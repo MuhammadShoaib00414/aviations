@@ -105,7 +105,7 @@
                         </div>
                     </div>
                     <div class="col d-flex p-0">
-                        <div class="fs-9 w-100px mb-0 fw-bold">SPVR RMKS</div>
+                        <div class="fs-9 w-100px ps-6 mb-0 fw-bold">SPVR RMKS</div>
                         <div class="input-field width76 checkinUpperField fs-8 h-20px border-0"
                             style="margin-top: -0.15rem">
                             {{ !empty($lastCkin) ? $lastCkin->spvr_remark : '' }}
@@ -789,7 +789,7 @@
                                 </div>
                             </td>
                             <td>
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild ps-1 ">
                                     {{ $lastCkin->baggage_ckin_wt ?? '' }}
                                 </div>
                             </td>
@@ -807,7 +807,7 @@
                                 </div>
                             </td>
                             <td>
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                <div class="input-field w-55kpx h-20px border-0 ms-1 greysmallFeild ps-1 ">
                                     {{ $lastCkin->baggage_gate_wt ?? '' }}
                                 </div>
                             </td>
@@ -868,7 +868,7 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild ps-1">
                                         {{ $flight_details['flight']['cargo'] }}
                                     </div>
                                 </td>
@@ -878,7 +878,7 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild ps-1">
                                         {{ $flight_details['flight']['baggage'] }}
                                     </div>
                                 </td>
@@ -888,7 +888,7 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild ps-1">
                                         {{ $flight_details['flight']['mail'] }}
                                     </div>
                                 </td>
@@ -898,7 +898,7 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild ps-1">
                                         {{ $flight_details['flight']['eic'] }}
                                     </div>
                                 </td>
@@ -908,12 +908,12 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild ps-1">
                                         {{ $flight_details['flight']['transit'] }}
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild ps-1">
                                              @php
                                                     $cargo_pcs   = $flight_details['flight']['cargo_pcs'] ?? '';
                                                     $cargo       = $flight_details['flight']['cargo'] ?? '';
