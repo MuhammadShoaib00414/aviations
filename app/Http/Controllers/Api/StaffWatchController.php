@@ -780,7 +780,9 @@ class StaffWatchController extends Controller
                 if($roster_service->employee_id!=0&& $roster_service->employee_id!=''){
 
                     $context= 'context-menu-three';
+                    $isEmployee = 1;
                 }else{
+                    $isEmployee = 0;
 
                     $context='context-menu-one';
                 }
@@ -789,7 +791,7 @@ class StaffWatchController extends Controller
                     'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                     "group"      => "<a data-id='{$roster_service->row}' data-uname='{$employee_name}' class='color-green context-menu-two' >{$employee_name}</a>",
                     'className'  => $abbr,
-                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
+                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                 ];
             }
         }
