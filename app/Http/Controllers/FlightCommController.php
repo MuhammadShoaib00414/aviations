@@ -1164,7 +1164,7 @@ class FlightCommController extends Controller
                 $airlineIata .= '-' . $flight_details['aircraft']['aircraftType']['iata'];
             }
 
-            $group_first .= '<table class="table chat-table w-25 inline-table">
+            $group_first .= '<table class="table chat-table w-25 ">
                         <thead>
                             <tr>
                                 <th colspan="1">A/C</th>
@@ -1321,7 +1321,7 @@ class FlightCommController extends Controller
             $pax_y_booked = !empty($pax_y_booked) ? $pax_y_booked : $flight->pax_y_booked ?? '';
             $pax_inf_booked = !empty($pax_inf_booked) ? $pax_inf_booked : $flight->pax_inf_booked ?? '';
 
-            $second_group .= '<table class="table chat-table w-25 inline-table ms-3">
+            $second_group .= '<table class="table chat-table inline-table me-4" style="width:47%">
                     <thead>
                         <tr>
                             <th colspan="7">Booked Pax</th>
@@ -1456,7 +1456,7 @@ class FlightCommController extends Controller
             $pax_inf_actual = !empty($pax_inf_actual) ? $pax_inf_actual : $flight->pax_inf_actual ?? '';
             $pax_jmp_actual = !empty($pax_jmp_actual) ? $pax_jmp_actual : $flight->pax_jmp_actual ?? '';
 
-            $group_3 .= '<table class="table chat-table w-25 inline-table ms-3">
+            $group_3 .= '<table class="table chat-table inline-table" style="width:47%">
                     <thead>
                         <tr>
                             <th colspan="8">Actual Pax</th>
@@ -1692,7 +1692,7 @@ class FlightCommController extends Controller
             $gate = !empty($gate) ? $gate : $flight->gate;
             $stand_ci = !empty($stand_ci) ? $stand_ci : $flight->pos;
             $baggage_belt_ci = !empty($baggage_belt_ci) ? $baggage_belt_ci : $flight->baggage;
-            $group_6 .= '<table class="table chat-table w-25 inline-table ms-3 mb-3">
+            $group_6 .= '<table class="table chat-table w-25 inline-table me-3 mb-3">
                         <thead>
                             <tr>
                                 <th>GATE</th>
@@ -1876,7 +1876,7 @@ class FlightCommController extends Controller
             $pax_inf_actual_pax = $pax_inf_actual_pax ?? $flight->pax_inf_actual;
 
 
-            $group_8 .= '<table class="table chat-table ms-3 inline-table mb-3" style="width:48%">
+            $group_8 .= '<table class="table chat-table me-3 inline-table mb-3" style="width:48%">
                     <thead>
                         <tr>
                             <th colspan="8">Pax Type</th>
@@ -1960,7 +1960,7 @@ class FlightCommController extends Controller
             $od = isset($request->od) ? $request->od : $zone_exist->od;
             $oe = isset($request->oe) ? $request->oe : $zone_exist->oe;
 
-            $group_9 .= '<table class="table chat-table inline-table ms-3 mb-3" style="width:48%">
+            $group_9 .= '<table class="table chat-table inline-table me-3 mb-3" style="width:48%">
                     <thead>
                         <tr>
                             <th colspan="7">Zone Seating</th>
@@ -2056,7 +2056,7 @@ class FlightCommController extends Controller
             $transit = isset($request->transit) ? $request->transit : $flight->transit ?? null;
             $flight->transit = $transit;
 
-            $group_10 .= '<table class="table chat-table ms-3 mb-0">
+            $group_10 .= '<table class="table chat-table mb-0">
                     <thead>
                         <tr>
                             <th>Payload</th>
@@ -2139,7 +2139,7 @@ class FlightCommController extends Controller
             $baggage_gate_pcs = !empty($baggage_gate_pcs) ? $this->highlightChanges($ckin_exist->baggage_gate_pcs ?? '', $baggage_gate_pcs) : ($ckin_exist->baggage_gate_pcs ?? null);
             $baggage_gate_wt = !empty($baggage_gate_wt) ? $this->highlightChanges($ckin_exist->baggage_gate_wt ?? '', $baggage_gate_wt) : ($ckin_exist->baggage_gate_wt ?? null);
 
-            $group_11 .= '<table class="table chat-table inline-table w-25 ms-3 mb-3">
+            $group_11 .= '<table class="table chat-table inline-table w-25 me-3 mb-3">
                     <thead>
                         <tr>
                             <th colspan="2" class="text-center text-nowrap">BAGGAGE AT CKIN</th>
