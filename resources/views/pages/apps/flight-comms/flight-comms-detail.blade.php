@@ -1628,9 +1628,9 @@
                 playSendMessageBeep();
                 toggleTabButton();
                 seenMessage(flight_id);
-                // loadChatsInterval = setInterval(function() {
-                //     get_chat(flight_id);
-                // }, 5000);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
             error: function() {
                 alert('error occured .');
@@ -2139,7 +2139,7 @@
     $(document).ready(function() {
 
         $(document).on("change",
-            "#aircraft_type_id_trc,#uplifted, #altn, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
+            "#aircraft_type_id_trc,#uplifted,#altn, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
             function() {
                 const fieldName = $(this).attr('name');
                 const fieldValue = $(this).val();

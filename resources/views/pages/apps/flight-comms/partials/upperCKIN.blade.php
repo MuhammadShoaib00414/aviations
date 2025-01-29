@@ -63,11 +63,12 @@
                             style="margin-top: -0.15rem">
                             @php
 
-                                $selectedStaffIds = $lastCkin ? json_decode($lastCkin->ckin_staff, true) ?? [] : [];
-                                $selectedStaffNames = $staffs
-                                    ->whereIn('id', $selectedStaffIds)
-                                    ->pluck('name')
-                                    ->toArray();
+                                $selectedStaffNames = $lastCkin ? json_decode($lastCkin->ckin_staff_names, true) ?? [] : [];
+//                                $selectedStaffNames = $staffs
+//                                    ->whereIn('id', $selectedStaffIds)
+//                                    ->pluck('name')
+//                                    ->toArray();
+
                             @endphp
                             {{ implode(', ', $selectedStaffNames) }}
                         </div>
@@ -79,11 +80,7 @@
                         <div class="input-field width88 checkinUpperField fs-8 h-20px border-0"
                             style="margin-top: -0.15rem">
                             @php
-                                $selectedStaffIds = $lastCkin ? json_decode($lastCkin->gate_staff, true) ?? [] : [];
-                                $selectedStaffNames = $staffs
-                                    ->whereIn('id', $selectedStaffIds)
-                                    ->pluck('name')
-                                    ->toArray();
+                                $selectedStaffNames = $lastCkin ? json_decode($lastCkin->gate_staff_names, true) ?? [] : [];
                             @endphp
                             {{ implode(', ', $selectedStaffNames) }}
                         </div>
@@ -95,11 +92,7 @@
                         <div class="input-field width88 me-1 checkinUpperField fs-8 h-20px border-0"
                             style="margin-top: -0.15rem">
                             @php
-                                $selectedStaffIds = $lastCkin ? json_decode($lastCkin->spvr, true) ?? [] : [];
-                                $selectedStaffNames = $staffs
-                                    ->whereIn('id', $selectedStaffIds)
-                                    ->pluck('name')
-                                    ->toArray();
+                                $selectedStaffNames = $lastCkin ? json_decode($lastCkin->spvr_names, true) ?? [] : [];
                             @endphp
                             {{ implode(', ', $selectedStaffNames) }}
                         </div>
@@ -405,13 +398,29 @@
                             $total_value_inf += is_numeric($flight_details['flight']['pax_inf_actual'])
                                 ? $flight_details['flight']['pax_inf_actual']
                                 : 0;
+
+                            $total_value_jmp =0;
+                            if (
+                                !empty($flight_details['flight']['sector_ldm']) &&
+                                $flight_details['flight']['sector_ldm'] != '-'
+                            ) {
+                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                    $total_value_jmp += is_numeric($item['pax_jmp_actual'])
+                                        ? $item['pax_jmp_actual']
+                                        : 0;
+                                }
+                            }
+                            $total_value_jmp += is_numeric($flight_details['flight']['pax_jmp_actual'])
+                                ? $flight_details['flight']['pax_jmp_actual']
+                                : 0;
                         @endphp
                         <tr>
                             <td class="d-flex pt-6 fs-2 fw-bolder text-danger ps-7">
                                 @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                     PAX &nbsp; &nbsp;:
                                     {{ $flight_details['flight']['pax_mvt_total'] }} +
-                                    {{ $total_value_inf }} INF
+                                    {{ $total_value_inf }} INF +
+                                    {{ $total_value_jmp }} JMP
                                 @else
                                     @if ($total_value == 0 and $total_value_inf == 0)
                                     @else
@@ -421,6 +430,11 @@
                                             + {{ $total_value_inf }} INF
                                         @else
                                             + 0 INF
+                                        @endif
+                                        @if ($total_value_jmp > 0)
+                                            + {{ $total_value_jmp }} JMP
+                                        @else
+                                            + 0 JMP
                                         @endif
                                     @endif
                                 @endif
@@ -917,28 +931,37 @@
                                 </td>
                                 <td>
                                     <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild ps-1">
-                                             @php
-                                                    $cargo_pcs   = $flight_details['flight']['cargo_pcs'] ?? '';
-                                                    $cargo       = $flight_details['flight']['cargo'] ?? '';
-                                                    $baggage_pcs = $flight_details['flight']['baggage_pcs'] ?? '';
-                                                    $baggage     = $flight_details['flight']['baggage'] ?? '';
-                                                    $mail_pcs    = $flight_details['flight']['mail_pcs'] ?? '';
-                                                    $mail        = $flight_details['flight']['mail'] ?? '';
-                                                    $eic_pcs     = $flight_details['flight']['eic_pcs'] ?? '';
-                                                    $eic         = $flight_details['flight']['eic'] ?? '';
-                                                    $transit_pcs = $flight_details['flight']['transit_pcs'] ?? '';
-                                                    $transit     = $flight_details['flight']['transit'] ?? '';
-                                             @endphp
-                                            {{(floatval($cargo_pcs ?? 0)) +
-                                                (floatval($cargo ?? 0)) +
-                                                (floatval($baggage_pcs ?? 0)) +
-                                                (floatval($baggage ?? 0)) +
-                                                (floatval($mail_pcs ?? 0)) +
-                                                (floatval($mail ?? 0)) +
-                                                (floatval($eic_pcs ?? 0)) +
-                                                (floatval($eic ?? 0)) +
-                                                (floatval($transit_pcs ?? 0)) +
-                                                (floatval($transit ?? 0))}}
+                                        @php
+                                            $cargo_pcs   = $flight_details['flight']['cargo_pcs'] ?? '';
+                                            $cargo       = $flight_details['flight']['cargo'] ?? '';
+                                            $baggage_pcs = $flight_details['flight']['baggage_pcs'] ?? '';
+                                            $baggage     = $flight_details['flight']['baggage'] ?? '';
+                                            $mail_pcs    = $flight_details['flight']['mail_pcs'] ?? '';
+                                            $mail        = $flight_details['flight']['mail'] ?? '';
+                                            $eic_pcs     = $flight_details['flight']['eic_pcs'] ?? '';
+                                            $eic         = $flight_details['flight']['eic'] ?? '';
+                                            $transit_pcs = $flight_details['flight']['transit_pcs'] ?? '';
+                                            $transit     = $flight_details['flight']['transit'] ?? '';
+
+                                            // Calculate total
+                                              $total = (
+                                                floatval(str_replace(',', '', $cargo_pcs ?? 0)) +
+                                                floatval(str_replace(',', '', $cargo ?? 0)) +
+                                                floatval(str_replace(',', '', $baggage_pcs ?? 0)) +
+                                                floatval(str_replace(',', '', $baggage ?? 0)) +
+                                                floatval(str_replace(',', '', $mail_pcs ?? 0)) +
+                                                floatval(str_replace(',', '', $mail ?? 0)) +
+                                                floatval(str_replace(',', '', $eic_pcs ?? 0)) +
+                                                floatval(str_replace(',', '', $eic ?? 0)) +
+                                                floatval(str_replace(',', '', $transit_pcs ?? 0)) +
+                                                floatval(str_replace(',', '', $transit ?? 0))
+                                            );
+
+                                            // Format total with commas
+                                            $formatted_total = number_format($total);
+                                        @endphp
+
+                                        {{ $formatted_total }}
                                     </div>
                                 </td>
                             </tr>
