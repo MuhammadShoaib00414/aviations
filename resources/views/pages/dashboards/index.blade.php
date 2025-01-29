@@ -195,49 +195,7 @@
         <!--begin::Col-->
         <div class="col-xl-4 mb-md-2 mb-xl-4">
             <!--begin::Chart widget 36-->
-            <div class="card card-flush">
-                <!--begin::Header-->
-                <div class="card-header pt-0">
-                    <!--begin::Title-->
-                    <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold text-dark me-0">OTP By Station</span>
-                        <span class="text-gray-400 mt-1 fw-semibold fs-6">Total : 2756 Flights</span>
-                    </h3>
-                    <!--end::Title-->
-                </div>
-                <!--end::Header-->
-                <!--begin::Card body-->
-                <div class="card-body d-flex  p-0">
-
-                    <div class="row">
-                        <div class="col px-0">
-                            <h4 class="ps-12">On-Time</h4>
-                            <div id="kt_charts_widget_38_chart" class="h-150px w-200px">
-                            </div>
-
-                        </div>
-                        <div class="col px-0">
-                            <h4 class="ps-12">Within 30 min</h4>
-                            <div id="kt_charts_widget_38_chart_2" class="h-150px w-200px">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col px-0">
-                            <h4 class="ps-12">Within 10 min</h4>
-                            <div id="kt_charts_widget_38_chart_1" class="h-150px w-200px">
-                            </div>
-
-                        </div>
-                        <div class="col px-0">
-                            <h4 class="ps-12">Above 1 hr</h4>
-                            <div id="kt_charts_widget_38_chart_3" class="h-150px w-200px">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!--end::Card body-->
-            </div>
+           @include('pages.dashboards.partials.otp_section')
             <!--end::Chart widget -->
         </div>
         <!--end::Col-->
@@ -2674,6 +2632,7 @@
         integrity="sha512-mh+AjlD3nxImTUGisMpHXW03gE6F4WdQyvuFRkjecwuWLwD2yCijw4tKA3NsEFpA1C3neiKhGXPSIGSfCYPMlQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
+
         // var start = moment().subtract(18, "days");
         // var end = moment();
 
