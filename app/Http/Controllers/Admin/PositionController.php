@@ -62,6 +62,7 @@ class PositionController extends Controller
             'department' => 'required|integer',
             'type' => 'required|string|max:255',
             'is_head' => 'nullable|boolean',
+            'role_id' => 'nullable',
         ]);
 
         $position = new Position();
