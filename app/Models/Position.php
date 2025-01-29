@@ -5,13 +5,14 @@ use App\Models\HRM\Employee;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Permission\Models\Role;
 
 class Position extends Model
 {
     // use HasFactory;
     use SoftDeletes;
     protected $fillable = [
-        'name','report_to','alternate_report_to' ,'department_id', 'type', 'is_head',
+        'name','report_to','alternate_report_to' ,'department_id', 'type', 'is_head' , 'role_id',
         // Add any other fields here that you want to allow mass assignment for
     ];
     public function department()
@@ -31,5 +32,8 @@ class Position extends Model
     {
         return $this->belongsTo(Position::class, 'alternate_report_to', 'name');
     }
-
+    public function role()
+    {
+        return $this->belongsTo(Role::class);
+    }
 }

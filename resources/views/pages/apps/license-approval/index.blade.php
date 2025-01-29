@@ -468,6 +468,7 @@
                     paging: true,
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
+                    scrollX: true,
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
@@ -567,6 +568,7 @@
                     paging: true,
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
+
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
@@ -670,6 +672,7 @@
                     paging: true,
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
+
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
@@ -774,6 +777,7 @@
                     paging: true,
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
+
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
@@ -876,6 +880,7 @@
                     paging: true,
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
+
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]

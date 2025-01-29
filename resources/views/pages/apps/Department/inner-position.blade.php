@@ -92,6 +92,7 @@
                     <th class="text-center align-middle text-nowrap px-5">Reports To</th>
                     <th class="text-center align-middle text-nowrap px-5">Alternate Reports To</th>
                     <th class="text-center align-middle text-nowrap px-5">Department </th>
+                    <th class="text-center align-middle text-nowrap px-5">Role </th>
                     <th class="text-center align-middle text-nowrap px-5">Head</th>
                     <th class="text-center align-middle text-nowrap px-5">Type</th>
                     <th class="text-center align-middle text-nowrap px-5">Show All Leave Requests</th>
@@ -136,6 +137,7 @@
                             </select>
                         </td>
                         <td class="text-start text-nowrap">{{ $position->department->name ?? 'N/A' }}</td>
+                        <td> {{ $position->role->name ?? 'N/A' }}</td>
                         <td class="text-center align-middle">
                             @if ($position->is_head)
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
@@ -223,6 +225,18 @@
                                         </select>
                                     </div>
                                 </div>
+
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-175px">Roles</label>
+                                    <select class="input rounded h-25px" name="role_id">
+                                        <option value="">Select a role</option>
+                                        @foreach ($filteredRoles as $val)
+                                            <option value="{{ $val->id }}" {{ $position->role_id == $val->id ? 'selected' : '' }}>
+                                                {{ $val->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
                                 <div class="col-sm-12 d-flex mt-3">
                                     <label class="w-175px">Head of Department</label>
                                     <div class="input-group w-75 form-check">
@@ -291,6 +305,15 @@
                                         </select>
                                     </div>
                                 </div>
+                                <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Roles</label>
+                                    <select class="input rounded h-25px" name="role_id">
+                                        <option value="" selected>Select a role</option>
+                                        @foreach ($filteredRoles as $val)
+                                            <option value="{{ $val->id }}">{{ $val->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
                                 <div class="col-sm-12 d-flex mt-3">
                                     <label class="w-175px">Head of Department</label>
                                     <div class="input-group w-75 form-check">
@@ -298,12 +321,15 @@
                                             type="checkbox" name="is_head" value="1" id="defaultCheck1">
                                     </div>
                                 </div>
+
+
                             </div>
                             <div class="modal-footer py-2 pe-0">
                                 <button type="submit"
                                     class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                                     <i class="fa-save fa-solid"></i></button>
                             </div>
+
                         </form>
                     </div>
                 </div>

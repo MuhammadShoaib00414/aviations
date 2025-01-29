@@ -451,8 +451,9 @@
         }
 
         function openModal(element) {
-            $("#viewModal").modal('show');
-            
+            let prefix = $(element).attr('data-employee');
+            if(prefix==0){
+                $("#viewModal").modal('show');
                 $('#loader').show()
                 let staff_sequences_id = $(element).attr('data-staff_sequences');
                 let row = $(element).attr('id');
@@ -492,7 +493,48 @@
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
-            
+            }else if(prefix == 1) {
+                $('#loader').show()
+                let department_id = $(element).attr('data-department_id');
+                let name = $(element).attr('data-name');
+                let airport_id = $('#airport').find(":selected").val()
+                let date = $('.dateFilter').val()
+                let airport_name = $('#airport').find(":selected").text();
+                let employee_name = name;
+                let employee_id = $(element).attr('data-employee_id');
+                $.ajax({
+                    url: "{{url('api/staff-watch/view-flight-staff-details')}}",
+                    method: 'GET',
+                    data: {
+                        'employee_id': employee_id,
+                        'employee_name': employee_name,
+                        'department_id': department_id,
+                        'date': date,
+                        'airport_id': airport_id,
+                        'airport_name': airport_name
+                    },
+                    success: function (data) {
+                        $("#viewStaffModalMain").addClass('Width900');
+                        $("#viewStaffModalMain").removeClass('Width60');
+                        $("#viewStafffFormBody").html(data);
+                        $('select[data-control="select2"]').each(function () {
+                            $(this).select2({
+                                dropdownParent: $('.viewStaffModalMain'),
+                                closeOnSelect: $(this).data('close-on-select') === true,
+                                placeholder: $(this).data('placeholder'),
+                                allowClear: $(this).data('allow-clear') === true
+                            });
+                        });
+                        $("#viewStaffModalMain").modal('show');
+                        $('#loader').hide();
+                    },
+                    error: function (xhr, status, error) {
+                        $('#loader').hide();
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            }
         }
 
         $(function() {
