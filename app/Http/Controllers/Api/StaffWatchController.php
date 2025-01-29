@@ -740,7 +740,9 @@ class StaffWatchController extends Controller
                 if($roster_service->employee_id){
                     $employee         = Employee::where('id', $roster_service->employee_id)->first();
                     $employee_name    = $employee->first_name . ' ' . $employee->last_name;
+                    $department_id  = $employee->department_id ?? 0;
                 }else{
+                    $department_id  = 0;
                     $employee_name    = 'line '.$roster_service->row;
                 }
                 $service              = $roster_service->slaService;
@@ -777,7 +779,7 @@ class StaffWatchController extends Controller
                 }
                 if($roster_service->employee_id!=0&& $roster_service->employee_id!=''){
 
-                    $context='';
+                    $context= 'context-menu-three';
                 }else{
 
                     $context='context-menu-one';
@@ -787,7 +789,7 @@ class StaffWatchController extends Controller
                     'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                     "group"      => "<a data-id='{$roster_service->row}' data-uname='{$employee_name}' class='color-green context-menu-two' >{$employee_name}</a>",
                     'className'  => $abbr,
-                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-staff_sequences='{$roster_service->id}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
+                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                 ];
             }
         }
@@ -874,7 +876,7 @@ class StaffWatchController extends Controller
                         'end_date'      => $unassigned_end_datetime,
                         "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href=" . route('hr.staff.edit', $employeeId) . ">{$conut} {$employee_name}</a>",
                         'className'     => "unassigned",
-                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-staff_sequences='0' data-add_line='1' class='row fw-flight-item'  onclick='openModal(this)'><div class='col-12 flightStandard'><span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
+                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'><span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
                     ];
                     $a++;
                 }

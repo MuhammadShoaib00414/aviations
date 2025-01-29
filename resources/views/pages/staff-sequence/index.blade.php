@@ -485,6 +485,29 @@
             </div>
         </div>
 
+        <div class="modal fade viewStaffModalMain" id="viewStaffModalMain" role="dialog" aria-labelledby="toddlersLabel" aria-modal="true">
+            <div class=" modal-dialog" role="document">
+                <div class="modal-content bg-light modal-dialog-centered">
+                    <div class="modal-header width-i darkbluebg text-white py-0 px-2">
+                        <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            <span id="heading">view</span>
+                        </h5>
+
+                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                                aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
+
+                    <div class="modal-body py-4 viewStafffFormBody" id="viewStafffFormBody" style="width: 100%">
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
 
     @endcan
     <!-- Add new flight modal End -->
@@ -731,6 +754,61 @@
                     console.log('clicked', this);
                 })
 
+
+                $.contextMenu({
+                    selector: '.context-menu-three',
+                    callback: function (key, opt, e) {
+                        if (key === "assign-line") {
+                            $("#viewModal").modal('show');
+                            $('#loader').show()
+                            let staff_sequences_id = $(this).attr('data-staff_sequences');
+                            let row = $(this).attr('id');
+                            let employee_id = $(this).attr('data-employee_id');
+                            let add_line = $(this).attr('data-add_line');
+                            let date = $('.dateFilter').val();
+                            let airport_id = $('#airport').find(":selected").val();
+                            let airport_name = $('#airport').find(":selected").text();
+                            $.ajax({
+                                url: "{{url('api/staff-sequence/change-row')}}",
+                                method: 'GET',
+                                data: {
+                                    'staff_sequences_id': staff_sequences_id,
+                                    'row': row,
+                                    'employee_id': employee_id,
+                                    'date': date,
+                                    'airport_id': airport_id,
+                                    'add_line': add_line,
+                                },
+                                success: function (data) {
+                                    $("#viewModal").addClass('Width60');
+                                    $("#viewModalBody").html(data);
+                                    $('select[data-control="select2"]').each(function () {
+                                        $(this).select2({
+                                            dropdownParent: $('.viewModal'),
+                                            closeOnSelect: $(this).data('close-on-select') === true,
+                                            placeholder: $(this).data('placeholder'),
+                                            allowClear: $(this).data('allow-clear') === true
+                                        });
+                                    });
+                                    $("#viewModal").modal('show');
+                                    $('#loader').hide();
+                                },
+                                error: function (xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
+                    },
+                    items: {
+                        "assign-line": {name: "Assign Line", icon: "add"}
+                    }
+                });
+
+                $('.context-menu-three').on('click', function (e) {
+                    console.log('clicked', this);
+                })
                 
 
             $(window).on('load', function () {
