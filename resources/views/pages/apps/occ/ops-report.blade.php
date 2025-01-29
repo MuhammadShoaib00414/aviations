@@ -414,18 +414,18 @@
             placeholder: 'Select',
             search: 'Search'
         },
-        search: true, // Enable search
-        selectAll: true // Enable "Select All" option
+        search: true, 
+        selectAll: true 
     });
     $(document).ready(function () {
         let dataTable;
-        let selectedDay = null; // Track selected day
-        let selectedWeek = null; // Track selected week
-        let selectedMonth = null; // Track selected month
-        let selectedQuarter = null; // Track selected quarter
-        let selectedYear = null; // Track selected year
+        let selectedDay = null; 
+        let selectedWeek = null; 
+        let selectedMonth = null; 
+        let selectedQuarter = null; 
+        let selectedYear = null; 
 
-        // Month names array
+        
         const monthly = [{
                 name: 'January',
                 value: 1

@@ -83,7 +83,7 @@
                 @endphp
                 <div class="menu-item pt-1">
                     <a target="_blank"
-                        class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.airlines.index') ? 'active' : '' }}"
+                        class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.airlines.index') || request()->routeIs('admin.airline-list.index') || request()->routeIs('admin.airline-settings.edit') ? 'active' : '' }}"
                         href="{{ route('admin.airlines.index') }}">
                         <span class="menu-bullet ms-8">
                             <span class="bullet bullet-dot"></span>
@@ -426,7 +426,8 @@
                  $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
              if($hasPermission){
              @endphp
-                 <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/open-library') }}"
+                 <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.library.index_main') ? 'active' : '' }}"
+                  href="{{ url('/open-library') }}"
                  target="_blank">
              <span class="menu-bullet ms-8">
              <span class="bullet bullet-dot"></span>
