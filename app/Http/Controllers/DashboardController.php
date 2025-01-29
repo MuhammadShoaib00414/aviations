@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Admin\Airport;
 use App\Models\Admin\ReadAndSign;
+use App\Models\Admin\Flight;
 use App\Models\HRM\AttachLicense;
 use App\Models\HRM\Attendance;
 use App\Models\HRM\Employee;
@@ -11,6 +12,7 @@ use App\Models\HRM\Leave;
 use App\Models\HRM\LeaveType;
 use App\Models\PublicHoliday;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
@@ -38,23 +40,145 @@ class DashboardController extends Controller
         $read_and_sign_count = ReadAndSign::with('library')->where('employee_id', $employee->id)->where('signed_at', '=', null)->count();
 
         // OTP Section
+        $startDate = Carbon::today()->subDays(6)->format('Y-m-d H:i:s');
+        $endDate = Carbon::today()->format('Y-m-d H:i:s');
+
+
+
         $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id')->toArray();
-//        dd($handlingAirportIds);
+        $airportIataCodes  = Airport::where('handling_airport', 1)
+            ->pluck('iata_code', 'id')
+            ->toArray();
+
+        $airportData = [];
+
+        $flightData = Flight::where('status', 'Active')
+            ->whereNotNull('airline_id')
+            ->whereNull('deleted_at')
+            ->whereBetween('scheduled_arrival_time', [$startDate, $endDate]) // Filter for the past week
+            ->where(function ($query) use ($handlingAirportIds) {
+                $query->whereIn('departure_airport_id', $handlingAirportIds)
+                    ->orWhereIn('arrival_airport_id', $handlingAirportIds);
+            })
+            ->get();
+
+        foreach ($handlingAirportIds as $airportId) {
+            $airportData[$airportId] = [
+                'airport_iata' => $airportIataCodes[$airportId], // IATA code
+                'on_time' => 0,
+                'within_15_mins' => 0,
+                'within_30_mins' => 0,
+                'above_60_mins' => 0,
+                'total_flights' => 0,
+            ];
+        }
+
+        // Categorize flights per airport
+        foreach ($flightData as $flight) {
+            if (!empty($flight->atd) && !empty($flight->std)) {
+                $departureAirportId = $flight->departure_airport_id;
+                $arrivalAirportId = $flight->arrival_airport_id;
+
+                $actualTime = Carbon::parse($flight->atd);
+                $scheduledTime = Carbon::parse($flight->std);
+
+                // Check departure airport
+                if (in_array($departureAirportId, $handlingAirportIds)) {
+                    $this->calculateTimeCategories(
+                        $actualTime,
+                        $scheduledTime,
+                        $airportData[$departureAirportId]['on_time'],
+                        $airportData[$departureAirportId]['within_15_mins'],
+                        $airportData[$departureAirportId]['within_30_mins'],
+                        $airportData[$departureAirportId]['above_60_mins']
+                    );
+                    $airportData[$departureAirportId]['total_flights']++;
+                }
+
+                // Check arrival airport
+                if (in_array($arrivalAirportId, $handlingAirportIds)) {
+                    $this->calculateTimeCategories(
+                        $actualTime,
+                        $scheduledTime,
+                        $airportData[$arrivalAirportId]['on_time'],
+                        $airportData[$arrivalAirportId]['within_15_mins'],
+                        $airportData[$arrivalAirportId]['within_30_mins'],
+                        $airportData[$arrivalAirportId]['above_60_mins']
+                    );
+                    $airportData[$arrivalAirportId]['total_flights']++;
+                }
+            }
+        }
+        // Prepare data for each chart category
+        $onTimeData = [];
+        $within30MinData = [];
+        $within15MinData = [];
+        $above60MinData = [];
+        $airportLabels = [];
+
+        foreach ($airportData as $airportId => $airport) {
+            // Store the IATA code for the airport
+            $airportLabels[] = $airport['airport_iata'];
+
+            // Store flight counts for each category
+            $onTimeData[] = $airport['on_time'];
+            $within30MinData[] = $airport['within_30_mins'];
+            $within15MinData[] = $airport['within_15_mins'];
+            $above60MinData[] = $airport['above_60_mins'];
+        }
+
+
+//        dd($airportLabels, $onTimeData, $within30MinData, $within15MinData, $above60MinData);
+
+
+
+
+//        $airportFlightCounts = collect($handlingAirportIds)->mapWithKeys(function ($airportId) use ($flightData, $airportIataMap) {
+//            $flightCount = $flightData->filter(function ($flight) use ($airportId) {
+//                return $flight->departure_airport_id === $airportId || $flight->arrival_airport_id === $airportId;
+//            })->count();
+//
+//
+//            return [
+//                $airportIataMap[$airportId] => $flightCount
+//            ];
+//        });
+//
+//        $airportFlightCountsArray = $airportFlightCounts->toArray();
+//        dd($airportFlightCountsArray);
+
+
+//        $data = $flightData->map(function ($flight, $key) use ($airport_iata) {
+//
+//
+//        });
+
+
+
+
 
         return view('pages.dashboards.index', compact(
-            'publicHolidays',
-            'licenceAproval',
-            'leaves',
-            'leavetypes',
-            'employees',
-            'employee'
-            ,
-            'userDetail',
-            'attendances',
-            'read_and_sign',
-            'read_and_sign_count'
+            'publicHolidays', 'licenceAproval', 'leaves', 'leavetypes',
+            'employees', 'employee', 'userDetail', 'attendances', 'read_and_sign',
+            'read_and_sign_count', 'onTimeData', 'within30MinData', 'within15MinData',
+            'above60MinData', 'airportLabels'
         ));
 
+    }
+
+    private function calculateTimeCategories($actualTime, $scheduledTime, &$onTimeCount, &$within15MinsCount, &$within30MinsCount, &$above60MinsCount)
+    {
+        $differenceInMinutes = $actualTime->diffInMinutes($scheduledTime, false);
+
+        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
+            $onTimeCount++;
+        } elseif ($differenceInMinutes > 0 && $differenceInMinutes <= 15) {
+            $within15MinsCount++;
+        } elseif ($differenceInMinutes > 15 && $differenceInMinutes <= 30) {
+            $within30MinsCount++;
+        }  elseif ($differenceInMinutes > 60) {
+            $above60MinsCount++;
+        }
     }
 
 

@@ -18,8 +18,8 @@ class OTPNetworkController extends Controller
     public function index()
     {
 
-        $airlines = Airline::select('id', 'iata', 'icao', 'name')->orderby('name','asc')->get(); 
-        $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get(); 
+        $airlines = Airline::select('id', 'iata', 'icao', 'name')->orderby('name','asc')->get();
+        $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
         $flights = Flight::select('id', 'flight_datetime', 'flight_info', 'itinerary')
             // ->whereYear('scheduled_arrival_time', Carbon::now()->year)
             ->get();
@@ -67,7 +67,7 @@ class OTPNetworkController extends Controller
 
         $query = Flight::with([
             'airline',
-             'flightDelays', 
+             'flightDelays',
              'aircraft.aircraftType',
              'departureAirport:id,iata_code',
              'arrivalAirport:id,iata_code',
@@ -127,7 +127,7 @@ class OTPNetworkController extends Controller
         // if ($request->filled(['from_date', 'to_date'])) {
         //     $dateFrom = Carbon::parse($request->get('from_date'))->startOfDay();
         //     $dateTo = Carbon::parse($request->get('to_date'))->endOfDay();
-         
+
         //     $query->where(function ($query) use ($dateFrom, $dateTo) {
         //         $query->where('scheduled_arrival_time', '>=', $dateFrom)
         //             ->where('scheduled_arrival_time', '<=', $dateTo);
@@ -146,13 +146,13 @@ class OTPNetworkController extends Controller
         }
 
         if ($request->filled('period')) {
-          
+
             $period = $request->get('period');
             $dateFrom = null;
             $dateTo = null;
 
             if (preg_match('/bi-monthly-(\d+)-(\d+)-(\d+)-(\d+)/', $period, $matches)) {
-                
+
                 $startDay = intval($matches[1]);
                 $endDay = intval($matches[2]);
                 $year = intval($matches[3]);
@@ -167,7 +167,7 @@ class OTPNetworkController extends Controller
                 $dateFrom = Carbon::create($year, $month, 1)->startOfDay();
                 $dateTo = Carbon::create($year, $month, 1)->endOfMonth()->endOfDay();
             }
-          
+
             if ($dateFrom && $dateTo) {
                 $query->where(function ($query) use ($dateFrom, $dateTo) {
                     $query->where('scheduled_arrival_time', '>=', $dateFrom)
@@ -323,13 +323,13 @@ class OTPNetworkController extends Controller
         }
 
         if ($request->filled('period')) {
-          
+
             $period = $request->get('period');
             $dateFrom = null;
             $dateTo = null;
 
             if (preg_match('/bi-monthly-(\d+)-(\d+)-(\d+)-(\d+)/', $period, $matches)) {
-                
+
                 $startDay = intval($matches[1]);
                 $endDay = intval($matches[2]);
                 $year = intval($matches[3]);
@@ -344,7 +344,7 @@ class OTPNetworkController extends Controller
                 $dateFrom = Carbon::create($year, $month, 1)->startOfDay();
                 $dateTo = Carbon::create($year, $month, 1)->endOfMonth()->endOfDay();
             }
-          
+
             if ($dateFrom && $dateTo) {
                 $query->where(function ($query) use ($dateFrom, $dateTo) {
                     $query->where('scheduled_arrival_time', '>=', $dateFrom)
@@ -354,71 +354,6 @@ class OTPNetworkController extends Controller
         }
 
 
-        // $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id')->toArray();
-        // $query = Flight::query()
-        //     ->whereYear('scheduled_arrival_time', Carbon::now()->year)
-        //     ->where('status', 'Active')
-        //     ->whereNotNull('airline_id')
-        //     ->whereNull('deleted_at')
-        //     ->where(function ($query) use ($handlingAirportIds) {
-        //         $query->whereIn('departure_airport_id', $handlingAirportIds)
-        //             ->orWhereIn('arrival_airport_id', $handlingAirportIds);
-        //     });
-
-        // // Apply filters if provided
-        // if ($request->has('airline_id') && $request->airline_id) {
-        //     $query->where('airline_id', $request->airline_id);
-        // }
-        // if ($request->has('airport_id') && $request->airport_id) {
-        //     // $query->where('airport_id', $request->airport_id);
-        //     $query->whereIn('departure_airport_id', $request->airport_id);
-        //     $query->whereIn('departure_airport_id', $request->airport_id);
-        // }
-        // if ($request->has('from_date') && $request->from_date) {
-        //     $query->whereDate('flight_datetime', '>=', $request->from_date);
-        // }
-        // if ($request->has('to_date') && $request->to_date) {
-        //     $query->whereDate('flight_datetime', '<=', $request->to_date);
-        // }
-
-        // if ($request->get('type') === 'Departure') {
-        //     $query->whereIn('departure_airport_id', $handlingAirportIds);
-        // } elseif ($request->get('type') === 'Arrival') {
-        //     $query->whereIn('arrival_airport_id', $handlingAirportIds);
-        // } else {
-        //     $query->where(function ($q) use ($handlingAirportIds) {
-        //         $q->orWhereIn('departure_airport_id', $handlingAirportIds)
-        //             ->orWhereIn('arrival_airport_id', $handlingAirportIds);
-
-        //     });
-        // }
-        // $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id')->toArray();
-
-        // // if ($request->filled('type')) {
-
-        // //     $query->where(function ($subQuery) use ($request, $handlingAirportIds) {
-        // //         if (in_array('Departure', $request->type)) {
-        // //             $subQuery->whereIn('departure_airport_id', $handlingAirportIds);
-        // //             // $subQuery->whereIn('departure_airport_id', Flight::distinct('departure_airport_id')->pluck('departure_airport_id')->toArray());
-        // //         }
-        // //         if (in_array('Arrival', $request->type)) {
-        // //             $subQuery->whereIn('arrival_airport_id', $handlingAirportIds);
-        // //             // $subQuery->WhereIn('arrival_airport_id', Flight::distinct('arrival_airport_id')->pluck('arrival_airport_id')->toArray());
-        // //         }
-        // //     });
-        // // }
-
-        // if ($request->get('type') === 'Departure') {
-        //     $query->whereIn('departure_airport_id', $handlingAirportIds);
-        // } elseif ($request->get('type') === 'Arrival') {
-        //     $query->whereIn('arrival_airport_id', $handlingAirportIds);
-        // } else {
-        //     $query->where(function ($q) use ($handlingAirportIds) {
-        //         $q->orWhereIn('departure_airport_id', $handlingAirportIds)
-        //             ->orWhereIn('arrival_airport_id', $handlingAirportIds);
-
-        //     });
-        // }
         $flights = $query->get();
         $totalFlights = $flights->count();
         // dd($totalFlights);
@@ -595,13 +530,13 @@ class OTPNetworkController extends Controller
         }
 
         if ($request->filled('period')) {
-          
+
             $period = $request->get('period');
             $dateFrom = null;
             $dateTo = null;
 
             if (preg_match('/bi-monthly-(\d+)-(\d+)-(\d+)-(\d+)/', $period, $matches)) {
-                
+
                 $startDay = intval($matches[1]);
                 $endDay = intval($matches[2]);
                 $year = intval($matches[3]);
@@ -616,7 +551,7 @@ class OTPNetworkController extends Controller
                 $dateFrom = Carbon::create($year, $month, 1)->startOfDay();
                 $dateTo = Carbon::create($year, $month, 1)->endOfMonth()->endOfDay();
             }
-          
+
             if ($dateFrom && $dateTo) {
                 $flightSchedules->where(function ($query) use ($dateFrom, $dateTo) {
                     $query->where('scheduled_arrival_time', '>=', $dateFrom)
@@ -707,7 +642,7 @@ class OTPNetworkController extends Controller
             return $b['delayTime_count'] - $a['delayTime_count']; // Sorting in descending order
         });
 
-       
+
 
         $racountDelayData = array_filter($delayData, function ($data) {
             return strpos($data['flight_delays'], 'RA') !== false;
