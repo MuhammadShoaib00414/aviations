@@ -68,7 +68,7 @@
                                     <label class="user-label">OHD</label>
                                 </div>
                             </div>
-                            <div class="col pe-1">
+                            <div class="col">
                                 <div class="input-group mb-4">
                                     <input type="text" name="text" autocomplete="off" class="input rounded"
                                         id="dpr" value="{{isset($lastArr->dpr) ? $lastArr->dpr : ''}}">
