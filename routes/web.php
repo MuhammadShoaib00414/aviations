@@ -1760,6 +1760,11 @@ Route::get('assign-role-to-user/{id}', function ($id) {
     }
 });
 
+Route::get('lir',function(){
+    $new_message = \App\Models\Admin\IMAPMsgs::where('id',435617)->first();
+    createFlightSchedule($new_message);
+});
+
 Route::get('test/{date}', function ($date) {
 
     $flight_sequences =  App\Models\Admin\FlightSequences::whereDate('flight_date', $date)->get();

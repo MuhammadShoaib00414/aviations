@@ -19,6 +19,8 @@ return new class extends Migration
             $table->string('delay_tol', 255)->nullable();
             $table->string('flight_numbers', 255)->nullable();
             $table->string('delay_codes', 255)->nullable();
+            $table->string('airline_operations_type', 50)->nullable();
+            $table->string('flight_auto_created_by', 255)->nullable();
             $table->timestamp('created_at')->nullable();
             $table->timestamp('updated_at')->nullable();
         });

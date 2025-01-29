@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('department_id')->constrained()->onDelete('cascade');
             $table->string('type');
             $table->boolean('is_head')->default(false);
+            $table->integer('role_id')->default(null);
             $table->timestamps();
             $table->softDeletes();
         });

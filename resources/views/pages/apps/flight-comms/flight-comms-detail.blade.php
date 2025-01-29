@@ -1382,9 +1382,9 @@
                 playSendMessageBeep();
                 seenMessage(flight_id);
                 // get_attach(flight_id);
-                loadChatsInterval = setInterval(function() {
-                    get_chat(flight_id);
-                }, 5000);
+                // loadChatsInterval = setInterval(function() {
+                //     get_chat(flight_id);
+                // }, 5000);
 
             },
             error: function() {
@@ -1628,9 +1628,9 @@
                 playSendMessageBeep();
                 toggleTabButton();
                 seenMessage(flight_id);
-                loadChatsInterval = setInterval(function() {
-                    get_chat(flight_id);
-                }, 5000);
+                // loadChatsInterval = setInterval(function() {
+                //     get_chat(flight_id);
+                // }, 5000);
             },
             error: function() {
                 alert('error occured .');
