@@ -1,7 +1,7 @@
 <div class="add-search row align-items-center mt-md-1">
     <div id="flash-message-container"></div>
     <style>
-        .ms-options-wrap>button:focus,
+        /* .ms-options-wrap>button:focus,
         .ms-options-wrap>button {
             height: 30px;
         }
@@ -14,7 +14,7 @@
 
         #ms-list-4 button span {
             padding-left: 10px
-        }
+        } */
 
         .un-checked-check {
             display: none;
