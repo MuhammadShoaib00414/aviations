@@ -2849,7 +2849,7 @@
         updateElementValue('inf_total', inftotal);
         updateElementValue('total_catering', cateringtotal);
     }
-    
+
     // Add event listeners to all inputs to trigger total calculation on input change
     document.querySelectorAll('.std-input, .spcl-input, .f-input, .c-input, .w-input, .y-input, .inf-input')
         .forEach(input => input.addEventListener('input', calculateCateringTotal));

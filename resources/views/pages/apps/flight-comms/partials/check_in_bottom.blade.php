@@ -3910,7 +3910,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
 
 
     //Actual Pax Total Calculation
-
+    
     function calculateActualPaxTotal() {
             let actualpaxtotal = 0;
             let actualINFtotal = 0;
@@ -3967,6 +3967,8 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
         updateElementValue('actualpaxdtotal', actualdtotal);
         updateElementValue('all_actual_pax_total', actualpaxtotal);
     }
+
+    // Attach event listeners to inputs
 
     document.querySelectorAll('.actual-pax-input, .actual-inf, .actual-jmp, .actual-a-pax, .actual-b-pax, .actual-c-pax, .actual-d-pax')
         .forEach(input => input.addEventListener('input', calculateActualPaxTotal));
