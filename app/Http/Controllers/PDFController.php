@@ -169,7 +169,6 @@ class PDFController extends Controller
 
         if ($this->containsLoadinginstruction($pdfText)) {
 
-           dd($pdfText);
             $parsedData = $this->flightDataService->parseLoadinginstruction($pdfText);
             // $this->saveFlightData($parsedData);
             return response()->json($parsedData);
@@ -200,10 +199,9 @@ class PDFController extends Controller
 
     private function containsLoadinginstruction($text)
     {
+        return strpos($text, 'LOADING') !== false && strpos($text, 'INSTRUCTION/REPORT') !== false;
         
-       
-       dd( strpos($text, "LOADING \t INSTRUCTION/REPORT \t PREPARED \t BY FRA_E.Gunes \t EDNO 01") !== false);
-        return strpos($text, 'LOADING INSTRUCTION/REPORT') !== false || strpos($text, "LOADING \t INSTRUCTION/REPORT \t") !== false;
+        // return strpos($text, 'LOADING INSTRUCTION/REPORT') !== false || strpos($text, "LOADING \t INSTRUCTION/REPORT \t PREPARED \t BY FRA_E.Gunes \t EDNO 01") !== false;
     }
 
 

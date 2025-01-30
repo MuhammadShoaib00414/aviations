@@ -672,6 +672,7 @@ class FlightDataService
         // dd($lines);
         foreach ($lines as $line) {
 
+
             if (preg_match('/ALL WEIGHTS IN KILOGRAM(S?)\s+(.*?)\s+(\d+)/', $line, $matches)) {
 
                 $data['checked_by'] = trim($matches[2]);
@@ -685,6 +686,10 @@ class FlightDataService
                 $data['prepared_by'] = trim($matches['prepared_by']);
                 $data['time'] = $matches['time'];
                 $data['edno'] = (int) $matches['edno'];
+            } elseif (preg_match('/BY\s+(?P<prepared_by>[\w._-]+)\s+EDNO\s+(?P<edno>\d+)/', $line, $matches)) {
+                $data['prepared_by'] = $matches['prepared_by'];
+                $data['edno'] = $matches['edno'];
+
             } elseif (preg_match('/ALL WEIGHTS IN KG(S?)\s+(.*?)\s+(\d+)/', $line, $matches)) {
 
                 $data_fillter = explode(' ', $matches[2]);
@@ -732,6 +737,19 @@ class FlightDataService
                     $data['prepared_by'] = trim($final_data[5] . ' ' . str_replace('EDNO', '', $final_data[6]));
                 }
             }
+
+            $categories = ['transit', 'reload', 'subtotal', 'onload', 'total'];
+
+        
+                foreach ($categories as $category) {
+                    if (preg_match("/\|" . strtoupper($category) . "\s+KG\.\s+\|\s*(\d+)\|\s*(\d+)\|\s*(\d+)\|\s*(\d+)/", $line, $matches)) {
+                        $data["{$category}_h1"] = (int) $matches[1];
+                        $data["{$category}_h2"] = (int) $matches[2];
+                        $data["{$category}_h3"] = (int) $matches[3];
+                        $data["{$category}_h4"] = (int) $matches[4];
+                    }
+                }
+            
         }
 
         $this->parseFlightDetails($lines, $data);
@@ -804,7 +822,7 @@ class FlightDataService
 
 
             if (preg_match($pattern, $line, $matches)) {
-                $data['aircraft_' . (int)$matches[1]] = (int)$matches[2];
+                $data['aircraft_' . (int) $matches[1]] = (int) $matches[2];
             }
 
         }
