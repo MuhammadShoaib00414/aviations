@@ -18,218 +18,145 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        addVendors(['amcharts', 'amcharts-maps', 'amcharts-stock']);
+            addVendors(['amcharts', 'amcharts-maps', 'amcharts-stock']);
 
-        $employee = Employee::where('user_id', \Auth::user()->id)->first();
-
-
-        $publicHolidays = PublicHoliday::where('user_id', \Auth::user()->id)->get();
-        $licenceAproval = AttachLicense::with('license')->where('employee_id', $employee->id)->get();
-
-        $leaves = Leave::with('leaveType')->where('employee_id', $employee->id)->get();
-
-        $leavetypes = LeaveType::get();
-        $employees = Employee::where('user_id', '=', \Auth::user()->id)->first();
-        $employee = Employee::find($employee->id);
-        $userDetail = Employee::with('user', 'airports')->find($employee->id);
+            $employee = Employee::where('user_id', \Auth::user()->id)->first();
 
 
-        $attendances = Attendance::where('employee_id', $employee->id)->get();
+            $publicHolidays = PublicHoliday::where('user_id', \Auth::user()->id)->get();
+            $licenceAproval = AttachLicense::with('license')->where('employee_id', $employee->id)->get();
 
-        $read_and_sign = ReadAndSign::with('library')->where('employee_id', $employee->id)->get();
-        $read_and_sign_count = ReadAndSign::with('library')->where('employee_id', $employee->id)->where('signed_at', '=', null)->count();
+            $leaves = Leave::with('leaveType')->where('employee_id', $employee->id)->get();
 
-        // OTP Section
-//        $startDate = Carbon::today()->subDays(6)->format('Y-m-d H:i:s');
-//        $endDate = Carbon::today()->format('Y-m-d H:i:s');
-
-        $startDate = Carbon::today()->subDays(6)->startOfDay(); // 00:00:00 of 6 days ago
-        $endDate = Carbon::today()->endOfDay();
+            $leavetypes = LeaveType::get();
+            $employees = Employee::where('user_id', '=', \Auth::user()->id)->first();
+            $employee = Employee::find($employee->id);
+            $userDetail = Employee::with('user', 'airports')->find($employee->id);
 
 
+            $attendances = Attendance::where('employee_id', $employee->id)->get();
+
+            $read_and_sign = ReadAndSign::with('library')->where('employee_id', $employee->id)->get();
+            $read_and_sign_count = ReadAndSign::with('library')->where('employee_id', $employee->id)->where('signed_at', '=', null)->count();
+
+            // OTP Section
+
+            $startDate = Carbon::today()->subDays(6)->startOfDay();
+            $endDate = Carbon::today()->endOfDay();
+
+            $handlingAirports = Airport::where('handling_airport', 1)
+                ->get(['id', 'iata_code'])
+                ->keyBy('id');
+
+            $handlingAirportIds = $handlingAirports->keys()->toArray();
+            $airportData = $handlingAirports->mapWithKeys(fn($airport) => [
+                $airport->id => [
+                    'airport_iata' => $airport->iata_code,
+                    'on_time' => 0,
+                    'within_15_mins' => 0,
+                    'within_30_mins' => 0,
+                    'above_60_mins' => 0,
+                    'total_flights' => 0,
+                ]
+            ])->toArray();
+
+            // Fetch active flights within the date range
+            $flightData = Flight::where('status', 'Active')
+                ->whereNotNull('airline_id')
+                ->whereNull('deleted_at')
+                ->whereBetween('flight_datetime', [$startDate, $endDate])
+                ->where(fn($query) => $query
+                    ->whereIn('departure_airport_id', $handlingAirportIds)
+                    ->orWhereIn('arrival_airport_id', $handlingAirportIds)
+                )
+                ->get(['departure_airport_id', 'arrival_airport_id','airline_id', 'atd', 'std','ata','sta']);
 
 
+            $flight_count = $flightData->count();
 
-//        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id')->toArray();
-//        $airportIataCodes  = Airport::where('handling_airport', 1)
-//            ->pluck('iata_code', 'id')
-//            ->toArray();
-//
-//        $airportData = [];
-//
-//        $flightData = Flight::where('status', 'Active')
-//            ->whereNotNull('airline_id')
-//            ->whereNull('deleted_at')
-//            ->whereBetween('scheduled_arrival_time', [$startDate, $endDate]) // Filter for the past week
-//            ->where(function ($query) use ($handlingAirportIds) {
-//                $query->whereIn('departure_airport_id', $handlingAirportIds)
-//                    ->orWhereIn('arrival_airport_id', $handlingAirportIds);
-//            })
-//            ->get();
+            // For each flight, OTP By Station
+            foreach ($flightData as $flight) {
 
+                $departureAirportId = $flight->departure_airport_id;
+                $arrivalAirportId = $flight->arrival_airport_id;
 
+                if (in_array($departureAirportId, $handlingAirportIds)) {
 
-//        foreach ($handlingAirportIds as $airportId) {
-//            $airportData[$airportId] = [
-//                'airport_iata' => $airportIataCodes[$airportId], // IATA code
-//                'on_time' => 0,
-//                'within_15_mins' => 0,
-//                'within_30_mins' => 0,
-//                'above_60_mins' => 0,
-//                'total_flights' => 0,
-//            ];
-//        }
-//
-//        // Categorize flights per airport
-//        foreach ($flightData as $flight) {
-//            if (!empty($flight->atd) && !empty($flight->std)) {
-//                $departureAirportId = $flight->departure_airport_id;
-//                $arrivalAirportId = $flight->arrival_airport_id;
-//
-//                $actualTime = Carbon::parse($flight->atd);
-//                $scheduledTime = Carbon::parse($flight->std);
-//
-//                // Check departure airport
-//                if (in_array($departureAirportId, $handlingAirportIds)) {
-//                    $this->calculateTimeCategories(
-//                        $actualTime,
-//                        $scheduledTime,
-//                        $airportData[$departureAirportId]['on_time'],
-//                        $airportData[$departureAirportId]['within_15_mins'],
-//                        $airportData[$departureAirportId]['within_30_mins'],
-//                        $airportData[$departureAirportId]['above_60_mins']
-//                    );
-//                    $airportData[$departureAirportId]['total_flights']++;
-//                }
-//
-//                // Check arrival airport
-//                if (in_array($arrivalAirportId, $handlingAirportIds)) {
-//                    $this->calculateTimeCategories(
-//                        $actualTime,
-//                        $scheduledTime,
-//                        $airportData[$arrivalAirportId]['on_time'],
-//                        $airportData[$arrivalAirportId]['within_15_mins'],
-//                        $airportData[$arrivalAirportId]['within_30_mins'],
-//                        $airportData[$arrivalAirportId]['above_60_mins']
-//                    );
-//                    $airportData[$arrivalAirportId]['total_flights']++;
-//                }
-//            }
-//        }
-//        // Prepare data for each chart category
-//        $onTimeData = [];
-//        $within30MinData = [];
-//        $within15MinData = [];
-//        $above60MinData = [];
-//        $airportLabels = [];
-//
-//        foreach ($airportData as $airportId => $airport) {
-//            // Store the IATA code for the airport
-//            $airportLabels[] = $airport['airport_iata'];
-//
-//            // Store flight counts for each category
-//            $onTimeData[] = $airport['on_time'];
-//            $within30MinData[] = $airport['within_30_mins'];
-//            $within15MinData[] = $airport['within_15_mins'];
-//            $above60MinData[] = $airport['above_60_mins'];
-//        }
+                        $this->calculateTimeCategories(
+                            $actualTime = Carbon::parse($flight->atd),
+                            $scheduledTime = Carbon::parse($flight->std),
+                            $airportData[$departureAirportId]['on_time'],
+                            $airportData[$departureAirportId]['within_15_mins'],
+                            $airportData[$departureAirportId]['within_30_mins'],
+                            $airportData[$departureAirportId]['above_60_mins']
+                        );
+                        $airportData[$departureAirportId]['total_flights']++;
+                }
 
-        $handlingAirports = Airport::where('handling_airport', 1)
-            ->get(['id', 'iata_code'])
-            ->keyBy('id');
+                if (in_array($arrivalAirportId, $handlingAirportIds)) {
+                    $this->calculateTimeCategories(
+                        $actualTime = Carbon::parse($flight->ata),
+                        $scheduledTime = Carbon::parse($flight->sta),
+                        $airportData[$arrivalAirportId]['on_time'],
+                        $airportData[$arrivalAirportId]['within_15_mins'],
+                        $airportData[$arrivalAirportId]['within_30_mins'],
+                        $airportData[$arrivalAirportId]['above_60_mins']
+                    );
+                    $airportData[$arrivalAirportId]['total_flights']++;
+                }
+            }
 
-        $handlingAirportIds = $handlingAirports->keys()->toArray();
-        $airportData = $handlingAirports->mapWithKeys(fn($airport) => [
-            $airport->id => [
-                'airport_iata' => $airport->iata_code,
-                'on_time' => 0,
-                'within_15_mins' => 0,
-                'within_30_mins' => 0,
-                'above_60_mins' => 0,
-                'total_flights' => 0,
-            ]
-        ])->toArray();
-
-// Fetch active flights within the date range
-        $flightData = Flight::where('status', 'Active')
-            ->whereNotNull('airline_id')
-            ->whereNull('deleted_at')
-            ->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
-            ->where(fn($query) => $query
-                ->whereIn('departure_airport_id', $handlingAirportIds)
-                ->orWhereIn('arrival_airport_id', $handlingAirportIds)
-            )
-            ->get(['departure_airport_id', 'arrival_airport_id', 'atd', 'std']);
-
-        $flight_count = $flightData->count();
+            $airportLabels = array_column($airportData, 'airport_iata');
+            $onTimeData = array_column($airportData, 'on_time');
+            $within15MinData = array_column($airportData, 'within_15_mins');
+            $within30MinData = array_column($airportData, 'within_30_mins');
+            $above60MinData = array_column($airportData, 'above_60_mins');
 
 
-// Categorize flights per airport
+            //OTP By Airline - Arrival
+            $arrivalAirlineData = [];
+
         foreach ($flightData as $flight) {
-            if (!$flight->atd || !$flight->std) continue;
+            $airlineId = $flight->airline_id;
+            $arrivalAirportId = $flight->arrival_airport_id;
 
-            $actualTime = Carbon::parse($flight->atd);
-            $scheduledTime = Carbon::parse($flight->std);
+            if (!isset($arrivalAirlineData[$airlineId])) {
+                $arrivalAirlineData[$airlineId] = [
+                    'total_flights' => 0,
+                    'on_time' => 0,
+                    'within_15_mins' => 0,
+                    'within_30_mins' => 0,
+                    'above_60_mins' => 0,
+                ];
+            }
 
-            foreach (['departure_airport_id', 'arrival_airport_id'] as $airportField) {
-                $airportId = $flight->$airportField;
-                if (!isset($airportData[$airportId])) continue;
-
+            if (in_array($arrivalAirportId, $handlingAirportIds)) {
                 $this->calculateTimeCategories(
-                    $actualTime,
-                    $scheduledTime,
-                    $airportData[$airportId]['on_time'],
-                    $airportData[$airportId]['within_15_mins'],
-                    $airportData[$airportId]['within_30_mins'],
-                    $airportData[$airportId]['above_60_mins']
+                    Carbon::parse($flight->ata),
+                    Carbon::parse($flight->sta),
+                    $arrivalAirlineData[$airlineId]['on_time'],
+                    $arrivalAirlineData[$airlineId]['within_15_mins'],
+                    $arrivalAirlineData[$airlineId]['within_30_mins'],
+                    $arrivalAirlineData[$airlineId]['above_60_mins']
                 );
-                $airportData[$airportId]['total_flights']++;
+
+                $arrivalAirlineData[$airlineId]['total_flights']++;
             }
         }
 
 
-        $airportLabels = array_column($airportData, 'airport_iata');
-        $onTimeData = array_column($airportData, 'on_time');
-        $within15MinData = array_column($airportData, 'within_15_mins');
-        $within30MinData = array_column($airportData, 'within_30_mins');
-        $above60MinData = array_column($airportData, 'above_60_mins');
-
-
-//        dd($airportLabels, $onTimeData, $within30MinData, $within15MinData, $above60MinData);
-
-
-
-
-//        $airportFlightCounts = collect($handlingAirportIds)->mapWithKeys(function ($airportId) use ($flightData, $airportIataMap) {
-//            $flightCount = $flightData->filter(function ($flight) use ($airportId) {
-//                return $flight->departure_airport_id === $airportId || $flight->arrival_airport_id === $airportId;
-//            })->count();
-//
-//
-//            return [
-//                $airportIataMap[$airportId] => $flightCount
-//            ];
-//        });
-//
-//        $airportFlightCountsArray = $airportFlightCounts->toArray();
-//        dd($airportFlightCountsArray);
-
-
-//        $data = $flightData->map(function ($flight, $key) use ($airport_iata) {
-//
-//
-//        });
+//        dd($arrivalAirlineData);
 
 
 
 
 
-        return view('pages.dashboards.index', compact(
-            'publicHolidays', 'licenceAproval', 'leaves', 'leavetypes',
-            'employees', 'employee', 'userDetail', 'attendances', 'read_and_sign',
-            'read_and_sign_count', 'onTimeData', 'within30MinData', 'within15MinData',
-            'above60MinData', 'airportLabels','flight_count',
-        ));
+            return view('pages.dashboards.index', compact(
+                'publicHolidays', 'licenceAproval', 'leaves', 'leavetypes',
+                'employees', 'employee', 'userDetail', 'attendances', 'read_and_sign',
+                'read_and_sign_count', 'onTimeData', 'within30MinData', 'within15MinData',
+                'above60MinData', 'airportLabels','flight_count',
+            ));
 
     }
 
