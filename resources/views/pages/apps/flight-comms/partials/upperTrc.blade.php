@@ -291,7 +291,7 @@
                                 : 0;
                     @endphp
                     <tr>
-                        <td class="d-flex pt-2 fs-2 fw-bolder text-danger ps-3">
+                        <td class="d-flex pt-2 fs-3 fw-bolder text-danger ps-3">
                             @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                 PAX &nbsp; &nbsp;:
                                 {{ $flight_details['flight']['pax_mvt_total'] }} +
@@ -315,7 +315,7 @@
                                 @endif
                             @endif
                         </td>
-                        <td class="d-flex pt-2 fs-2 fw-bolder text-danger ps-3">
+                        <td class="d-flex pt-2 fs-3 fw-bolder text-danger ps-3">
                             @if ($total_bags != 0)
                                 BAGS : {{ $total_bags }} PCs
                             @endif

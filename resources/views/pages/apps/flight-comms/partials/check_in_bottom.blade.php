@@ -310,7 +310,7 @@
                             </th>
                         </tr>
                         <tr class="fs-8 fw-normal text-center">
-                            <td class="border-0 w-50px"></td>
+                            {{-- <td class="border-0 w-50px"></td> --}}
                             @if ($flight_details['flight']['capacity_f'] != null)
                                 <td class="border-0 w-50px">F</td>
                             @else
@@ -423,7 +423,7 @@
                             </tr>
                         @endif --}}
                         <tr>
-                            <td class=" text-dark fs-8 w-65px">CFG</td>
+                            {{-- <td class=" text-dark fs-8 w-65px">CFG</td> --}}
                             @if ($flight_details['flight']['capacity_f'] != null)
                                 <td class="border-0 text-center w-50px">
                                     <input type="text" name="cfg_capacity_a" autocomplete="off"
@@ -2475,7 +2475,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 : 0;
                     @endphp
                     <tr>
-                        <td class="d-flex pt-6 fs-2 fw-bolder text-danger ps-5">
+                        <td class="d-flex pt-6 fs-3 fw-bolder text-danger ps-5">
                             @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                 PAX &nbsp; &nbsp;:
                                 {{ $flight_details['flight']['pax_mvt_total'] }} +
@@ -2499,7 +2499,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 @endif
                             @endif
                         </td>
-                        <td class="d-flex pt-2 fs-2 fw-bolder text-danger ps-5">
+                        <td class="d-flex pt-2 fs-3 fw-bolder text-danger ps-5">
                             @if ($total_bags != 0)
                                 BAGS : {{ $total_bags }} PCs
                             @endif
