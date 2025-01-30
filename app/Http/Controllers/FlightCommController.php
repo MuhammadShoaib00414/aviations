@@ -1129,7 +1129,6 @@ class FlightCommController extends Controller
 
         if (
             !empty($capacity_a) || !empty($capacity_c) || !empty($capacity_w) || !empty($capacity_y) || !empty($capacity_j) || !empty($capacity_s) || !empty($capacity_m)
-            || !empty($config_a) || !empty($config_c) || !empty($config_w) || !empty($config_y)
         ) {
 
             $capacity_f = !empty($capacity_a) ? $request->cfg_capacity_a : $flight_details['flight']['capacity_f'];
@@ -1140,10 +1139,6 @@ class FlightCommController extends Controller
             $capacity_m = !empty($capacity_m) ? $request->cfg_capacity_m : $flight_details['flight']['capacity_m'];
             $capacity_y = !empty($capacity_y) ? $request->cfg_capacity_y : $flight_details['flight']['capacity_y'];
 
-            $config_a = !empty($config_a) ? $config_a : $flight_details['aircraft']['config_a'];
-            $config_c = !empty($config_c) ? $config_c : $flight_details['aircraft']['config_c'];
-            $config_w = !empty($config_w) ? $config_w : $flight_details['aircraft']['config_w'];
-            $config_y = !empty($config_y) ? $config_y : $flight_details['aircraft']['config_y'];
 
 
 
@@ -1164,7 +1159,7 @@ class FlightCommController extends Controller
                 $airlineIata .= '-' . $flight_details['aircraft']['aircraftType']['iata'];
             }
 
-            $group_first .= '<table class="table chat-table w-25 inline-table">
+            $group_first .= '<table class="table chat-table w-25 ">
                         <thead>
                             <tr>
                                 <th colspan="1">A/C</th>
@@ -1213,42 +1208,6 @@ class FlightCommController extends Controller
                 $group_first .= '<td class="d-none"></td>';
             }
 
-
-
-
-
-            $group_first .= '
-             <tr>
-                <td>CAP</td>';
-
-            if ($flight_details['flight']['capacity_f'] != null) {
-                $group_first .= '<td>' . $config_a . '</td>';
-            } else {
-                $group_first .= '<td class="d-none"></td>';
-            }
-            if ($flight_details['flight']['capacity_j'] != null) {
-                $group_first .= '<td>' . $config_c . '</td>';
-            } elseif ($flight_details['flight']['capacity_c'] != null) {
-                $group_first .= '<td>' . $config_c . '</td>';
-            } else {
-                $group_first .= '<td class="d-none"></td>';
-            }
-            if ($flight_details['flight']['capacity_s'] != null) {
-                $group_first .= '<td>' . $config_w . '</td>';
-            } elseif ($flight_details['flight']['capacity_w'] != null) {
-                $group_first .= '<td>' . $config_w . '</td>';
-            } else {
-                $group_first .= '<td class="d-none"></td>';
-            }
-            if ($flight_details['flight']['capacity_m'] != null) {
-                $group_first .= ' <td>' . $config_y . '</td>';
-            } elseif ($flight_details['flight']['capacity_y'] != null) {
-                $group_first .= ' <td>' . $config_y . '</td>';
-            } elseif ($flight_details['airline']['flag_mvt_ldm'] == 1) {
-                $group_first .= ' <td>' . $config_y . '</td>';
-            } else {
-                $group_first .= '<td class="d-none"></td>';
-            }
             $group_first .= '</tr>
             <tr>
             <td>CFG</td>';
@@ -1321,7 +1280,7 @@ class FlightCommController extends Controller
             $pax_y_booked = !empty($pax_y_booked) ? $pax_y_booked : $flight->pax_y_booked ?? '';
             $pax_inf_booked = !empty($pax_inf_booked) ? $pax_inf_booked : $flight->pax_inf_booked ?? '';
 
-            $second_group .= '<table class="table chat-table w-25 inline-table ms-3">
+            $second_group .= '<table class="table chat-table inline-table me-4" style="width:47%">
                     <thead>
                         <tr>
                             <th colspan="7">Booked Pax</th>
@@ -1456,7 +1415,7 @@ class FlightCommController extends Controller
             $pax_inf_actual = !empty($pax_inf_actual) ? $pax_inf_actual : $flight->pax_inf_actual ?? '';
             $pax_jmp_actual = !empty($pax_jmp_actual) ? $pax_jmp_actual : $flight->pax_jmp_actual ?? '';
 
-            $group_3 .= '<table class="table chat-table w-25 inline-table ms-3">
+            $group_3 .= '<table class="table chat-table inline-table" style="width:47%">
                     <thead>
                         <tr>
                             <th colspan="8">Actual Pax</th>
@@ -1692,7 +1651,7 @@ class FlightCommController extends Controller
             $gate = !empty($gate) ? $gate : $flight->gate;
             $stand_ci = !empty($stand_ci) ? $stand_ci : $flight->pos;
             $baggage_belt_ci = !empty($baggage_belt_ci) ? $baggage_belt_ci : $flight->baggage;
-            $group_6 .= '<table class="table chat-table w-25 inline-table ms-3 mb-3">
+            $group_6 .= '<table class="table chat-table w-25 inline-table me-3 mb-3">
                         <thead>
                             <tr>
                                 <th>GATE</th>
@@ -1876,7 +1835,7 @@ class FlightCommController extends Controller
             $pax_inf_actual_pax = $pax_inf_actual_pax ?? $flight->pax_inf_actual;
 
 
-            $group_8 .= '<table class="table chat-table ms-3 inline-table mb-3" style="width:48%">
+            $group_8 .= '<table class="table chat-table me-3 inline-table mb-3" style="width:48%">
                     <thead>
                         <tr>
                             <th colspan="8">Pax Type</th>
@@ -1960,7 +1919,7 @@ class FlightCommController extends Controller
             $od = isset($request->od) ? $request->od : $zone_exist->od;
             $oe = isset($request->oe) ? $request->oe : $zone_exist->oe;
 
-            $group_9 .= '<table class="table chat-table inline-table ms-3 mb-3" style="width:48%">
+            $group_9 .= '<table class="table chat-table inline-table me-3 mb-3" style="width:48%">
                     <thead>
                         <tr>
                             <th colspan="7">Zone Seating</th>
@@ -2056,7 +2015,7 @@ class FlightCommController extends Controller
             $transit = isset($request->transit) ? $request->transit : $flight->transit ?? null;
             $flight->transit = $transit;
 
-            $group_10 .= '<table class="table chat-table ms-3 mb-0">
+            $group_10 .= '<table class="table chat-table mb-0">
                     <thead>
                         <tr>
                             <th>Payload</th>
@@ -2100,18 +2059,25 @@ class FlightCommController extends Controller
             $group_10 .= '<td>' . $eic . '</td>';
             $group_10 .= '<td>' . $transit_pcs . '</td>';
             $group_10 .= '<td>' . $transit . '</td>';
-            $group_10 .= '<td>' .
-                ((floatval($cargo_pcs ?? 0)) +
-                    (floatval($cargo ?? 0)) +
-                    (floatval($baggage_pcs ?? 0)) +
-                    (floatval($baggage ?? 0)) +
-                    (floatval($mail_pcs ?? 0)) +
-                    (floatval($mail ?? 0)) +
-                    (floatval($eic_pcs ?? 0)) +
-                    (floatval($eic ?? 0)) +
-                    (floatval($transit_pcs ?? 0)) +
-                    (floatval($transit ?? 0))) .
-                '</td>';
+
+            $total = (
+                floatval(str_replace(',', '', $cargo_pcs ?? 0)) +
+                floatval(str_replace(',', '', $cargo ?? 0)) +
+                floatval(str_replace(',', '', $baggage_pcs ?? 0)) +
+                floatval(str_replace(',', '', $baggage ?? 0)) +
+                floatval(str_replace(',', '', $mail_pcs ?? 0)) +
+                floatval(str_replace(',', '', $mail ?? 0)) +
+                floatval(str_replace(',', '', $eic_pcs ?? 0)) +
+                floatval(str_replace(',', '', $eic ?? 0)) +
+                floatval(str_replace(',', '', $transit_pcs ?? 0)) +
+                floatval(str_replace(',', '', $transit ?? 0))
+            );
+
+
+            $formatted_total = number_format($total);
+
+
+            $group_10 .= '<td>' . $formatted_total . '</td>';
 
 
             $group_10 .= '</tr>';
@@ -2139,7 +2105,7 @@ class FlightCommController extends Controller
             $baggage_gate_pcs = !empty($baggage_gate_pcs) ? $this->highlightChanges($ckin_exist->baggage_gate_pcs ?? '', $baggage_gate_pcs) : ($ckin_exist->baggage_gate_pcs ?? null);
             $baggage_gate_wt = !empty($baggage_gate_wt) ? $this->highlightChanges($ckin_exist->baggage_gate_wt ?? '', $baggage_gate_wt) : ($ckin_exist->baggage_gate_wt ?? null);
 
-            $group_11 .= '<table class="table chat-table inline-table w-25 ms-3 mb-3">
+            $group_11 .= '<table class="table chat-table inline-table w-25 me-3 mb-3">
                     <thead>
                         <tr>
                             <th colspan="2" class="text-center text-nowrap">BAGGAGE AT CKIN</th>
@@ -3922,23 +3888,22 @@ class FlightCommController extends Controller
             $group_2 = trim($group_2);
         }
 
+        // A/C Data
         $group_3 = "";
         $crew = $request->crew ? $request->crew : "";
         $pantry = $request->pantry ? $request->pantry : "";
+        $captain = $request->captain ? $request->captain : "";
         $dow = $request->dow ? $request->dow : "";
         $doi_trc = $request->doi_trc ? $request->doi_trc : "";
         $mtow = $request->mtow ? $request->mtow : "";
         $rtow = $request->rtow ? $request->rtow : "";
-        $eet = $request->eet ? $request->eet : "";
-        $altn = $request->altn ? $request->altn : "";
-        $block = $request->block ? $request->block : "";
-        $taxi = $request->taxi ? $request->taxi : "";
-        $tof_fuel = $request->tof_fuel ? $request->tof_fuel : "";
-        $trip = $request->trip ? $request->trip : "";
-        $uplifted = $request->uplifted ? $request->uplifted : "";
-        $captain = $request->captain ? $request->captain : "";
 
-        if (!empty($crew) || !empty($pantry) || !empty($dow) || !empty($doi_trc) || !empty($mtow) || !empty($rtow) || !empty($eet) || !empty($block) || !empty($taxi) || !empty($tof_fuel) || !empty($trip) || !empty($uplifted) || !empty($captain)) {
+
+
+
+
+        if (!empty($crew) || !empty($pantry) || !empty($dow) || !empty($doi_trc) ||
+            !empty($mtow) || !empty($rtow) ||  !empty($captain)) {
 
             $crew = !empty($crew) ? $this->highlightChanges($trc_exist->crew ?? '', $crew) : $trc_exist->crew ?? '';
             $pantry = !empty($pantry) ? $this->highlightChanges($trc_exist->pantry ?? '', $pantry) : $trc_exist->pantry ?? '';
@@ -3946,19 +3911,12 @@ class FlightCommController extends Controller
             $doi_trc = !empty($doi_trc) ? $this->highlightChanges($trc_exist->doi_trc ?? '', $doi_trc) : $trc_exist->doi_trc ?? '';
             $mtow = !empty($mtow) ? $this->highlightChanges($trc_exist->mtow ?? '', $mtow) : $trc_exist->mtow ?? '';
             $rtow = !empty($rtow) ? $this->highlightChanges($trc_exist->rtow ?? '', $rtow) : $trc_exist->rtow ?? '';
-            $eet = !empty($eet) ? $this->highlightChanges($trc_exist->eet ?? '', $eet) : $trc_exist->eet ?? '';
-            $altn = !empty($altn) ? $this->highlightChanges($trc_exist->altn ?? '', $altn) : $trc_exist->altn ?? '';
-            $block = !empty($block) ? $this->highlightChanges($trc_exist->block ?? '', $block) : $trc_exist->block ?? '';
-            $taxi = !empty($taxi) ? $this->highlightChanges($trc_exist->taxi ?? '', $taxi) : $trc_exist->taxi ?? '';
-            $tof_fuel = !empty($tof_fuel) ? $this->highlightChanges($trc_exist->take_off ?? '', $tof_fuel) : $trc_exist->take_off ?? '';
-            $trip = !empty($trip) ? $this->highlightChanges($trc_exist->trip ?? '', $trip) : $trc_exist->trip ?? '';
-            $uplifted = !empty($uplifted) ? $this->highlightChanges($trc_exist->uplifted ?? '', $uplifted) : $trc_exist->uplifted ?? '';
             $captain = !empty($captain) ? $this->highlightChanges($trc_exist->captain ?? '', $captain) : $trc_exist->captain ?? '';
 
             $group_3 .= '<table class="table chat-table">
                 <thead>
                     <tr>
-                        <th colspan="8">A/C & Fuel Data</th>
+                        <th colspan="8">A/C Data</th>
                     </tr>
                 </thead>
                 ';
@@ -3968,40 +3926,19 @@ class FlightCommController extends Controller
             $group_3 .= '<td>' . $crew . '</td>';
             $group_3 .= '<td>PANTRY</td>';
             $group_3 .= '<td>' . $pantry . '</td>';
+            $group_3 .= '<td>CAPTAIN</td>';
+            $group_3 .= '<td colspan="5">' . $captain . '</td>';
+            $group_3 .= '</tr>';
+
+            $group_3 .= '<tr>';
             $group_3 .= '<td>DOW</td>';
             $group_3 .= '<td>' . $dow . '</td>';
             $group_3 .= '<td>DOI</td>';
             $group_3 .= '<td>' . $doi_trc . '</td>';
-            $group_3 .= '</tr>';
-
-            $group_3 .= '<tr>';
             $group_3 .= '<td>MTOW</td>';
             $group_3 .= '<td>' . $mtow . '</td>';
             $group_3 .= '<td>RTOW</td>';
             $group_3 .= '<td>' . $rtow . '</td>';
-            $group_3 .= '<td>E.E.T.</td>';
-            $group_3 .= '<td>' . $eet . '</td>';
-            $group_3 .= '<td>ALTN</td>';
-            $group_3 .= '<td>' . $altn . '</td>';
-            $group_3 .= '<td colspan="2"></td>';
-            $group_3 .= '</tr>';
-
-            $group_3 .= '<tr>';
-            $group_3 .= '<td>BLOCK FUEL</td>';
-            $group_3 .= '<td>' . $block . '</td>';
-            $group_3 .= '<td>TAXI</td>';
-            $group_3 .= '<td>' . $taxi . '</td>';
-            $group_3 .= '<td>TOF</td>';
-            $group_3 .= '<td>' . $tof_fuel . '</td>';
-            $group_3 .= '<td>TRIP</td>';
-            $group_3 .= '<td>' . $trip . '</td>';
-            $group_3 .= '</tr>';
-
-            $group_3 .= '<tr>';
-            $group_3 .= '<td>UPLIFTED</td>';
-            $group_3 .= '<td>' . $uplifted . '</td>';
-            $group_3 .= '<td>CAPTAIN</td>';
-            $group_3 .= '<td colspan="5">' . $captain . '</td>';
             $group_3 .= '</tr>';
 
             $group_3 .= '</table>';
@@ -4009,6 +3946,66 @@ class FlightCommController extends Controller
             $group_3 = preg_replace('/\s+/', ' ', $group_3);
             $group_3 = trim($group_3);
         }
+
+
+        // Fuel Data
+
+        $group_5 = "";
+        $eet = $request->eet ? $request->eet : "";
+        $altn = $request->altn ? $request->altn : "";
+        $block = $request->block ? $request->block : "";
+        $taxi = $request->taxi ? $request->taxi : "";
+        $tof_fuel = $request->tof_fuel ? $request->tof_fuel : "";
+        $trip = $request->trip ? $request->trip : "";
+        $uplifted = $request->uplifted ? $request->uplifted : "";
+
+        if ( !empty($eet) || !empty($block) || !empty($taxi) || !empty($tof_fuel)
+            || !empty($trip) || !empty($uplifted) || !empty($altn)) {
+
+            $eet = !empty($eet) ? $this->highlightChanges($trc_exist->eet ?? '', $eet) : $trc_exist->eet ?? '';
+            $altn = !empty($altn) ? $this->highlightChanges($trc_exist->altn ?? '', $altn) : $trc_exist->altn ?? '';
+            $block = !empty($block) ? $this->highlightChanges($trc_exist->block ?? '', $block) : $trc_exist->block ?? '';
+            $taxi = !empty($taxi) ? $this->highlightChanges($trc_exist->taxi ?? '', $taxi) : $trc_exist->taxi ?? '';
+            $tof_fuel = !empty($tof_fuel) ? $this->highlightChanges($trc_exist->take_off ?? '', $tof_fuel) : $trc_exist->take_off ?? '';
+            $trip = !empty($trip) ? $this->highlightChanges($trc_exist->trip ?? '', $trip) : $trc_exist->trip ?? '';
+            $uplifted = !empty($uplifted) ? $this->highlightChanges($trc_exist->uplifted ?? '', $uplifted) : $trc_exist->uplifted ?? '';
+
+            $group_5 .= '<table class="table chat-table">
+                <thead>
+                    <tr>
+                        <th colspan="8">Fuel Data</th>
+                    </tr>
+                </thead>
+                ';
+
+            $group_5 .= '<tr>';
+            $group_5 .= '<td>TAXI</td>';
+            $group_5 .= '<td>' . $taxi . '</td>';
+            $group_5 .= '<td>BLOCK FUEL</td>';
+            $group_5 .= '<td>' . $block . '</td>';
+            $group_5 .= '<td>TRIP</td>';
+            $group_5 .= '<td>' . $trip . '</td>';
+            $group_5 .= '<td>E.E.T.</td>';
+            $group_5 .= '<td>' . $eet . '</td>';
+            $group_5 .= '</tr>';
+
+
+            $group_5 .= '<tr>';
+            $group_5 .= '<td>TOF</td>';
+            $group_5 .= '<td>' . $tof_fuel . '</td>';
+            $group_5 .= '<td>UPLIFTED</td>';
+            $group_5 .= '<td>' . $uplifted . '</td>';
+            $group_5 .= '<td>ALTN</td>';
+            $group_5 .= '<td>' . $altn . '</td>';
+            $group_5 .= '</tr>';
+
+            $group_5 .= '</table>';
+
+            $group_5 = preg_replace('/\s+/', ' ', $group_5);
+            $group_5 = trim($group_5);
+        }
+
+
 
         $group_4 = "";
         $before_arrival = !empty($request->before_arrival) ? $request->before_arrival : '';
@@ -4204,7 +4201,8 @@ class FlightCommController extends Controller
             }
 
             $trc_exist->save();
-        } else {
+        }
+        else {
             $trc = new TRC();
             if (!is_null($request->before_arrival)) {
                 $trc->before_arrival = $request->before_arrival;
@@ -4323,11 +4321,11 @@ class FlightCommController extends Controller
             $trc->save();
         }
 
-        if (!empty($group_1) || !empty($group_2) || !empty($group_3) || !empty($group_4)) {
+        if (!empty($group_1) || !empty($group_2) || !empty($group_3) || !empty($group_5) || !empty($group_4)) {
             $data = [
                 'flight_id' => $request->flight_id,
                 'sender_id' => Auth::user()->id,
-                'other' => "<div class='rounded'>$group_1$group_2$group_3$group_4</div>",
+                'other' => "<div class='rounded'>$group_1$group_2$group_3$group_5$group_4</div>",
                 'message_from' => 'TRC'
             ];
 

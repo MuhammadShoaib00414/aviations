@@ -598,6 +598,9 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         //Airline Fhr
         //        Route::get('/admin/airline/fhr/{id}', [MonthlyStaticsController::class, 'getAirlineFhrData'])->name('airline-fhr.index');
         Route::get('/airline-fhr-data/{id}', [MonthlyStaticsController::class, 'getAirlineFHRData'])->name('airlineFHR.data');
+        Route::get('/airline-fhr-data-export/{id}', [MonthlyStaticsController::class, 'getAirlineFHRDataExport'])->name('fhrexport.flights');
+        Route::get('/airline-fhr-data-weekly-export/{id}', [MonthlyStaticsController::class, 'getAirlineFHRDataWeeklyExport'])->name('fhrweeklyexport.flights');
+        Route::get('/airline-fhr-data-daily-export/{id}', [MonthlyStaticsController::class, 'getAirlineFHRDataDailyExport'])->name('fhrdailyexport.flights');
 
         //Delaycode-Crud Operation
         Route::get('/admin/airline/delaycodes', [DelayCodeController::class, 'index'])->name('airline.delaycodes.index');

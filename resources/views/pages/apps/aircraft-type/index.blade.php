@@ -10,6 +10,10 @@
                 transform: translateX(-50%);
                 z-index: 1000;
             }
+
+            .airline-option span {display: inline-block;}
+            .airline-option span.airline-option-iata {width: 20px;}
+            .airline-option span.airline-option-icao {width: 27px;}
         </style>
     @endpush
     @section('title')
@@ -184,7 +188,7 @@
                                     <select class="input rounded  h-25px" data-control="select2"
                                         data-close-on-select="true" data-placeholder="Select Airline"
                                         data-allow-clear="true" id="airline_id" name="airline_id">
-                                        <option value=""></option>
+                                        <option class="airline-option" value=""></option>
                                         @foreach ($airlines as $airline)
                                             @php
                                                 $name = $airline->name;

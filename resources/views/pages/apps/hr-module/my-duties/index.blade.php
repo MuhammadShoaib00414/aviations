@@ -85,8 +85,8 @@
                     <th class="px-5 align-middle" scope="col" rowspan="2">Actions</th>
                 </tr>
                 <tr>
-                    <th>From</th>
-                    <th> To</th>
+                    <th class="px-5">From</th>
+                    <th class="px-5">To</th>
                 </tr>
             </thead>
             <tbody>
