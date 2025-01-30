@@ -395,15 +395,31 @@
                             $total_value_inf += is_numeric($flight_details['flight']['pax_inf_actual'])
                                 ? $flight_details['flight']['pax_inf_actual']
                                 : 0;
+
+                            $total_value_jmp =0;
+                            if (
+                                !empty($flight_details['flight']['sector_ldm']) &&
+                                $flight_details['flight']['sector_ldm'] != '-'
+                            ) {
+                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                    $total_value_jmp += is_numeric($item['pax_jmp_actual'])
+                                        ? $item['pax_jmp_actual']
+                                        : 0;
+                                }
+                            }
+                            $total_value_jmp += is_numeric($flight_details['flight']['pax_jmp_actual'])
+                                ? $flight_details['flight']['pax_jmp_actual']
+                                : 0;
                         @endphp
                         <tr>
                             <td class="d-flex pt-6 fs-2 fw-bolder text-danger">
                                 @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                     PAX &nbsp; &nbsp;:
                                     {{ $flight_details['flight']['pax_mvt_total'] }} +
-                                    {{ $total_value_inf }} INF
+                                    {{ $total_value_inf }} INF +
+                                    {{ $total_value_jmp }} JMP
                                 @else
-                                    @if ($total_value == 0 and $total_value_inf == 0)
+                                    @if ($total_value == 0 and $total_value_inf == 0 )
                                     @else
                                         PAX &nbsp; &nbsp;:
                                         {{ $total_value }}
@@ -411,6 +427,11 @@
                                             + {{ $total_value_inf }} INF
                                         @else
                                             + 0 INF
+                                        @endif
+                                        @if ($total_value_jmp > 0)
+                                            + {{ $total_value_jmp }} JMP
+                                        @else
+                                            + 0 JMP
                                         @endif
                                     @endif
                                 @endif
