@@ -2782,6 +2782,12 @@
         });
     });
 
+    // Display number Format
+    function formatNumber(input) {
+        let rawValue = input.value.replace(/,/g, '');
+        input.value = rawValue.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
     // Catering Total Calculation
     function calculateCateringTotal() {
         let stdtotal = 0;
@@ -2826,48 +2832,27 @@
             cateringtotal += value;
         });
 
+        function updateElementValue(id, value) {
+            let element = document.getElementById(id);
+            if (element) {
+                element.value = value;
+            }
+        }
+
         // Update the total field
-        document.getElementById('std_total').value = stdtotal;
-        document.getElementById('spcl_total').value = spcltotal;
-        document.getElementById('f_total').value = ftotal;
-        document.getElementById('c_total').value = ctotal;
-        document.getElementById('w_total').value = wtotal;
-        document.getElementById('y_total').value = ytotal
-        document.getElementById('inf_total').value = inftotal;
-        document.getElementById('total_catering').value = cateringtotal;
+        updateElementValue('std_total', stdtotal);
+        updateElementValue('spcl_total', spcltotal);
+        updateElementValue('f_total', ftotal);
+        updateElementValue('c_total', ctotal);
+        updateElementValue('w_total', wtotal);
+        updateElementValue('y_total', ytotal);
+        updateElementValue('inf_total', inftotal);
+        updateElementValue('total_catering', cateringtotal);
     }
-
-    // Display number Format
-    function formatNumber(input) {
-        let rawValue = input.value.replace(/,/g, '');
-        input.value = rawValue.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    }
-
+    
     // Add event listeners to all inputs to trigger total calculation on input change
-    document.querySelectorAll('.std-input').forEach(input => {
-        input.addEventListener('input', calculateCateringTotal);
-    });
-    document.querySelectorAll('.spcl-input').forEach(input => {
-        input.addEventListener('input', calculateCateringTotal);
-    });
-    document.querySelectorAll('.f-input').forEach(input => {
-        input.addEventListener('input', calculateCateringTotal);
-    });
-    document.querySelectorAll('.c-input').forEach(input => {
-        input.addEventListener('input', calculateCateringTotal);
-    });
-    document.querySelectorAll('.w-input').forEach(input => {
-        input.addEventListener('input', calculateCateringTotal);
-    });
-    document.querySelectorAll('.y-input').forEach(input => {
-        input.addEventListener('input', calculateCateringTotal);
-    });
-    document.querySelectorAll('.inf-input').forEach(input => {
-        input.addEventListener('input', calculateCateringTotal);
-    });
-    document.querySelectorAll('.cat-total').forEach(input => {
-        input.addEventListener('input', calculateCateringTotal);
-    });
+    document.querySelectorAll('.std-input, .spcl-input, .f-input, .c-input, .w-input, .y-input, .inf-input')
+        .forEach(input => input.addEventListener('input', calculateCateringTotal));
     // End Zone Seating Total Calculation
 </script>
 

@@ -3848,7 +3848,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
     });
 
     //Booked Pax Total Calculation
-    
+
     function calculateBookedPaxTotal() {
         let bookpaxtotal = 0;
         let bookatotal = 0;
@@ -3910,78 +3910,67 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
 
 
     //Actual Pax Total Calculation
+
     function calculateActualPaxTotal() {
-        let actualpaxtotal = 0;
-        let actualINFtotal = 0;
-        let actualJMPtotal = 0;
-        let actualatotal = 0;
-        let actualbtotal = 0;
-        let actualctotal = 0;
-        let actualdtotal = 0;
+            let actualpaxtotal = 0;
+            let actualINFtotal = 0;
+            let actualJMPtotal = 0;
+            let actualatotal = 0;
+            let actualbtotal = 0;
+            let actualctotal = 0;
+            let actualdtotal = 0;
 
+            document.querySelectorAll('.actual-pax-input').forEach(input => {
+                const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+                actualpaxtotal += value;
+            });
+            document.querySelectorAll('.actual-inf').forEach(input => {
+                const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+                actualINFtotal += value;
+            });
+            document.querySelectorAll('.actual-jmp').forEach(input => {
+                const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+                actualJMPtotal += value;
+            });
+            document.querySelectorAll('.actual-a-pax').forEach(input => {
+                const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+                actualatotal += value;
+            });
+            document.querySelectorAll('.actual-b-pax').forEach(input => {
+                const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+                actualbtotal += value;
+            });
+            document.querySelectorAll('.actual-c-pax').forEach(input => {
+                const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+                actualctotal += value;
+            });
+            document.querySelectorAll('.actual-d-pax').forEach(input => {
+                const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+                actualdtotal += value;
+            });
 
-        document.querySelectorAll('.actual-pax-input').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
-            actualpaxtotal += value;
-        });
-        document.querySelectorAll('.actual-inf').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
-            actualINFtotal += value;
-        });
-        document.querySelectorAll('.actual-jmp').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
-            actualJMPtotal += value;
-        });
-        document.querySelectorAll('.actual-a-pax').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
-            actualatotal += value;
-        });
-        document.querySelectorAll('.actual-b-pax').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
-            actualbtotal += value;
-        });
-        document.querySelectorAll('.actual-c-pax').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
-            actualctotal += value;
-        });
-        document.querySelectorAll('.actual-d-pax').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
-            actualdtotal += value;
-        });
+        // Function to safely update value if element exists
+        function updateElementValue(id, value) {
+            let element = document.getElementById(id);
+            if (element) {
+                element.value = value;
+            }
+        }
 
-
-        // Update the total field
-        document.getElementById('actualpax_total').value = actualpaxtotal;
-        document.getElementById('actualINFTotal').value = actualINFtotal;
-        document.getElementById('actualJMPTotal').value = actualJMPtotal;
-        document.getElementById('actualpaxatotal').value = actualatotal;
-        document.getElementById('actualpaxbtotal').value = actualbtotal;
-        document.getElementById('actualpaxctotal').value = actualctotal;
-        document.getElementById('actualpaxdtotal').value = actualdtotal;
-        document.getElementById('all_actual_pax_total').value = actualpaxtotal;
+        // Update the total fields only if they exist
+        updateElementValue('actualpax_total', actualpaxtotal);
+        updateElementValue('actualINFTotal', actualINFtotal);
+        updateElementValue('actualJMPTotal', actualJMPtotal);
+        updateElementValue('actualpaxatotal', actualatotal);
+        updateElementValue('actualpaxbtotal', actualbtotal);
+        updateElementValue('actualpaxctotal', actualctotal);
+        updateElementValue('actualpaxdtotal', actualdtotal);
+        updateElementValue('all_actual_pax_total', actualpaxtotal);
     }
 
-    document.querySelectorAll('.actual-pax-input').forEach(input => {
-        input.addEventListener('input', calculateActualPaxTotal);
-    });
-    document.querySelectorAll('.actual-inf').forEach(input => {
-        input.addEventListener('input', calculateActualPaxTotal);
-    });
-    document.querySelectorAll('.actual-jmp').forEach(input => {
-        input.addEventListener('input', calculateActualPaxTotal);
-    });
-    document.querySelectorAll('.actual-a-pax').forEach(input => {
-        input.addEventListener('input', calculateActualPaxTotal);
-    });
-    document.querySelectorAll('.actual-b-pax').forEach(input => {
-        input.addEventListener('input', calculateActualPaxTotal);
-    });
-    document.querySelectorAll('.actual-c-pax').forEach(input => {
-        input.addEventListener('input', calculateActualPaxTotal);
-    });
-    document.querySelectorAll('.actual-d-pax').forEach(input => {
-        input.addEventListener('input', calculateActualPaxTotal);
-    });
+    document.querySelectorAll('.actual-pax-input, .actual-inf, .actual-jmp, .actual-a-pax, .actual-b-pax, .actual-c-pax, .actual-d-pax')
+        .forEach(input => input.addEventListener('input', calculateActualPaxTotal));
+
     // End Actual Pax Total Calculation
 
 
