@@ -7,20 +7,10 @@
     }
 </style>
 <div class="row mt-2">
-    {{-- <div class="col searchCol ">
-        <div class="d-flex align-items-center position-relative">
-            <i>
-                <span class="path1"></span>
-                <span class="path2"></span>
-            </i>
-            <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search"
-                class="input rounded py-2 w-250px ps-4" placeholder="Search">
-        </div>
-    </div> --}}
-    <div class="col-sm-5 mt-1 ">
+    <div class="col-12 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
             @can('Airline Operator Export')
-                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -100,7 +90,7 @@
                 },
                 success: function(response) {
                     $('#airline-service-container').html(response.html);
-                    
+
                     if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
                         $('#kt_table_handling_airline_service').DataTable().destroy();
                     }
@@ -126,7 +116,7 @@
                         ordering: true, // Enable ordering globally
                         order: [], // Remove default ordering
                         columnDefs: [
-                            { 
+                            {
                                 targets: 0, // First column (No.)
                                 orderable: false // Disable ordering for first column
                             },
@@ -135,7 +125,7 @@
                                 orderable: true
                             }
                         ],
-                        
+
                     });
                 },
                 error: function(error) {
@@ -146,7 +136,7 @@
                     $('#loader').hide();
                 }
             });
-            
+
             /*$.ajax({
                 url: "{{ route('admin.airline-service.index') }}",
                 method: "GET",

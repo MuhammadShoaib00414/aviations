@@ -25,7 +25,7 @@
     <div class="row justify-content-between">
         @can('Airline Detail SLA Create')
             <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addServicesToAirport">
+                <button class="rounded border-0 py-2 px-5 px-lg-4 text-nowrap fw-medium mt-md-1 mt-2" id="addServicesToAirport">
                     <span class="rounded-2 me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add Services To All Airports
                 </button>

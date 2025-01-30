@@ -123,7 +123,7 @@
                     }
                 ],
                 fixedHeader: true,
-                scrollX: true, // Enable horizontal scrolling
+                // scrollX: true, // Enable horizontal scrolling
                 reportName: "Export Handling Airlines Services",
                 ajax: {
                     url: "{{ route('admin.airlines.index') }}",
