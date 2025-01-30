@@ -137,11 +137,8 @@ class PDFController extends Controller
         $pdfText = $pdf->getText();
 
         if($pdfText == null){
-
             $extractor = new FlightDataService();
             // $extractedText = $extractor->extractTextFromImagePdf($pdfFilePath);
-    
-    
             // $inputPdf = $request->file('pdf')->store('uploads');
             $outputPdf = storage_path('app/converted_text_based.pdf');
         
@@ -149,9 +146,6 @@ class PDFController extends Controller
         
             // return response()->download($outputPdf)->deleteFileAfterSend(true);
     //         $extractedText = $this->flightDataService->extractTextFromPDF($pdfFilePath);
-
-
-    dd($extractedText);
             return response()->json([
                 'text' => $extractedText ?: 'No text could be extracted. The PDF may contain unreadable images.',
             ]);
@@ -175,7 +169,6 @@ class PDFController extends Controller
 
         if ($this->containsLoadinginstruction($pdfText)) {
 
-           
             $parsedData = $this->flightDataService->parseLoadinginstruction($pdfText);
             // $this->saveFlightData($parsedData);
             return response()->json($parsedData);
@@ -206,9 +199,9 @@ class PDFController extends Controller
 
     private function containsLoadinginstruction($text)
     {
-       
-
-        return strpos($text, 'LOADING INSTRUCTION/REPORT') !== false;
+        return strpos($text, 'LOADING') !== false && strpos($text, 'INSTRUCTION/REPORT') !== false;
+        
+        // return strpos($text, 'LOADING INSTRUCTION/REPORT') !== false || strpos($text, "LOADING \t INSTRUCTION/REPORT \t PREPARED \t BY FRA_E.Gunes \t EDNO 01") !== false;
     }
 
 

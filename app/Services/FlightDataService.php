@@ -484,6 +484,8 @@ class FlightDataService
             $data['extra'] = (int) $matches[5];                // Additional passengers or category
             $data['total_passengers'] = (int) $matches[6];     // Total passengers
         }
+
+
     }
 
     function parseFlightDetails($lines, &$data)
@@ -565,18 +567,14 @@ class FlightDataService
         $pattern = '/^(?P<flight>\w+)\s+(?P<date>\w+)\s+(?P<from_to>[A-Z]{3}-[A-Z]{3})\s+(?P<etd>\d{4})\s+(?P<a_c_reg>\w+)\s+(?P<version>\w+)/';
 
         if (preg_match($pattern, $line, $matches)) {
-
-            $data = [
-                'flight' => $matches['flight'],
-                'date' => $matches['date'],
-                'from_to' => $matches['from_to'],
-                'etd' => $matches['etd'],
-                'a_c_reg' => $matches['a_c_reg'],
-                'version' => $matches['version'],
-            ];
-
-            // print_r($data);
+            $data['flight'] = trim($matches['flight']);
+            $data['date'] = trim($matches['date']);
+            $data['from_to'] = trim($matches['from_to']);
+            $data['etd'] = trim($matches['etd']);
+            $data['a_c_reg'] = trim($matches['a_c_reg']);
+            $data['version'] = trim($matches['version']);
         }
+
     }
 
     function parseWeights($pdfText, &$data)
@@ -674,6 +672,7 @@ class FlightDataService
         // dd($lines);
         foreach ($lines as $line) {
 
+
             if (preg_match('/ALL WEIGHTS IN KILOGRAM(S?)\s+(.*?)\s+(\d+)/', $line, $matches)) {
 
                 $data['checked_by'] = trim($matches[2]);
@@ -687,6 +686,10 @@ class FlightDataService
                 $data['prepared_by'] = trim($matches['prepared_by']);
                 $data['time'] = $matches['time'];
                 $data['edno'] = (int) $matches['edno'];
+            } elseif (preg_match('/BY\s+(?P<prepared_by>[\w._-]+)\s+EDNO\s+(?P<edno>\d+)/', $line, $matches)) {
+                $data['prepared_by'] = $matches['prepared_by'];
+                $data['edno'] = $matches['edno'];
+
             } elseif (preg_match('/ALL WEIGHTS IN KG(S?)\s+(.*?)\s+(\d+)/', $line, $matches)) {
 
                 $data_fillter = explode(' ', $matches[2]);
@@ -733,12 +736,97 @@ class FlightDataService
                 if ($final_data[0] != "***") {
                     $data['prepared_by'] = trim($final_data[5] . ' ' . str_replace('EDNO', '', $final_data[6]));
                 }
+            }
 
+            $categories = ['transit', 'reload', 'subtotal', 'onload', 'total'];
+
+        
+                foreach ($categories as $category) {
+                    if (preg_match("/\|" . strtoupper($category) . "\s+KG\.\s+\|\s*(\d+)\|\s*(\d+)\|\s*(\d+)\|\s*(\d+)/", $line, $matches)) {
+                        $data["{$category}_h1"] = (int) $matches[1];
+                        $data["{$category}_h2"] = (int) $matches[2];
+                        $data["{$category}_h3"] = (int) $matches[3];
+                        $data["{$category}_h4"] = (int) $matches[4];
+                    }
+                }
+            
+        }
+
+        $this->parseFlightDetails($lines, $data);
+        foreach ($lines as $key => $line) {
+            // Extract FWD MACTOW
+            if (preg_match('/FWD MACTOW LIMIT (?P<fwd_mactow>\d+\.\d+)/', $line, $matches)) {
+                $data['mactow'] = (int) $matches['fwd_mactow'];
+            }
+
+            // Extract AFT MACTOW
+            if (preg_match('/AFT MACTOW LIMIT (?P<after_mactow>\d+\.\d+)/', $line, $matches)) {
+                $data['after_mactow'] = (int) $matches['after_mactow'];
+            }
+
+            // Extract SALEABLE CONFIGURATION
+            if (preg_match('/SALEABLE CONFIGURATION (?P<smlaa_saleable_configuration_1>\d+)C\/(?P<smlaa_saleable_configuration_2>\d+)Y/', $line, $matches)) {
+                $data['smlaa_saleable_configuration_1'] = (int) $matches['smlaa_saleable_configuration_1'];
+                $data['smlaa_saleable_configuration_2'] = (int) $matches['smlaa_saleable_configuration_2'];
+            }
+
+
+            $pattern = '/C\s(?P<auth_c>\d+)\s+Y\s(?P<auth_y>\d+)\s+C\s(?P<auth_c2>\d+)\s+M\s(?P<auth_m>\d+)\s+B\s(?P<auth_b>\d+)/';
+
+            if (preg_match($pattern, $line, $matches)) {
+
+                $data['smlaa_ath_c'] = (int) $matches['auth_c'];
+                $data['auth_y'] = (int) $matches['auth_y'];
+                $data['smlaa_ath_c2'] = (int) $matches['auth_c2']; // Another occurrence of C (if not needed, remove)
+                $data['smlaa_m'] = (int) $matches['auth_m'];
+                $data['smlaa_b'] = (int) $matches['auth_b'];
+                // Remove duplicate 'auth_c2' if needed
+                // unset($data['auth_c2']);
+                // print_r($data);
+            }
+            $pattern = '/(?P<auth_y>\d+)Y\s+\/\s+(?P<smlaa_ath_c>\d+)C\s+(?P<smlaa_m>\d+)M\s+(?P<smlaa_b>\d+)B/';
+
+            if (preg_match($pattern, $line, $matches)) {
+
+                $data['smlaa_ath_c'] = (int) $matches['smlaa_ath_c'];
+                $data['auth_y'] = (int) $matches['auth_y'];
+                $data['smlaa_m'] = (int) $matches['smlaa_m'];
+                $data['smlaa_b'] = (int) $matches['smlaa_b'];
+
+
+                // print_r($data);
+            }
+            $pattern = '/0\/(?P<passenger_cabin_bag>\d+)\s+1\/(?P<male>\d+)\s+2\/(?P<male_cabin_bag>\d+)\s+3\/(?P<female>\d+)\s+4\/(?P<extra>\d+)/';
+
+            if (preg_match($pattern, $line, $matches)) {
+
+                $data['passenger_cabin_bag'] = (int) $matches['passenger_cabin_bag'];
+                $data['male'] = (int) $matches['male'];
+                $data['male_cabin_bag'] = (int) $matches['male_cabin_bag'];
+                $data['female'] = (int) $matches['female'];
+                $data['extra'] = (int) $matches['extra'];
+            }
+            $patterns = '/(?P<flight>\w+)\s+(?P<date>\d{2}[A-Z]{3})\s+(?P<from>\w+)-(?P<to>\w+)\s+(?P<etd>\d{4})\s+(?P<ac_reg>\w+)\s+(?P<version>\S+)/';
+
+            if (preg_match($patterns, $line, $matches)) {
+                $data['flight'] = trim($matches['flight']);
+                $data['date'] = trim($matches['date']);
+                $data['from'] = trim($matches['from']);
+                $data['to'] = trim($matches['to']);
+                $data['etd'] = trim($matches['etd']);
+                $data['ac_reg'] = trim($matches['ac_reg']);
+                $data['version'] = trim($matches['version']);
+            }
+            $pattern = '/(\d+):\s+A(\d+)/';
+
+
+
+            if (preg_match($pattern, $line, $matches)) {
+                $data['aircraft_' . (int) $matches[1]] = (int) $matches[2];
             }
 
         }
-        $this->parseFlightDetails($lines, $data);
-        // dd($data);
+        dd($data);
         return ($data);
 
         // $reorderedData = $this->reorderData($data);
@@ -963,40 +1051,40 @@ class FlightDataService
     // }
 
 
-  
 
-function convertImagePdfToTextPdf($inputPdfPath, $outputPdfPath)
-{
-    // Step 1: Convert PDF pages to images
-    $pdf = new Pdf($inputPdfPath);
-    $totalPages = $pdf->getNumberOfPages();
 
-    $extractedText = '';
+    function convertImagePdfToTextPdf($inputPdfPath, $outputPdfPath)
+    {
+        // Step 1: Convert PDF pages to images
+        $pdf = new Pdf($inputPdfPath);
+        $totalPages = $pdf->getNumberOfPages();
 
-    for ($page = 1; $page <= $totalPages; $page++) {
-        // Save the page as an image
-        $imagePath = storage_path("app/page_{$page}.jpg");
-        $pdf->setPage($page)->saveImage($imagePath);
+        $extractedText = '';
 
-        // Step 2: Perform OCR on the image
-        $ocr = new TesseractOCR($imagePath);
-        $extractedText .= $ocr->run() . "\n\n";
+        for ($page = 1; $page <= $totalPages; $page++) {
+            // Save the page as an image
+            $imagePath = storage_path("app/page_{$page}.jpg");
+            $pdf->setPage($page)->saveImage($imagePath);
 
-        // Delete the temporary image file
-        unlink($imagePath);
+            // Step 2: Perform OCR on the image
+            $ocr = new TesseractOCR($imagePath);
+            $extractedText .= $ocr->run() . "\n\n";
+
+            // Delete the temporary image file
+            unlink($imagePath);
+        }
+
+        // Step 3: Create a text-based PDF
+        $dompdf = new Dompdf();
+        $dompdf->loadHtml(nl2br(htmlspecialchars($extractedText)));
+        $dompdf->setPaper('A4', 'portrait');
+        $dompdf->render();
+
+        // Save the output PDF
+        file_put_contents($outputPdfPath, $dompdf->output());
+
+        return "Text-based PDF created at: $outputPdfPath";
     }
-
-    // Step 3: Create a text-based PDF
-    $dompdf = new Dompdf();
-    $dompdf->loadHtml(nl2br(htmlspecialchars($extractedText)));
-    $dompdf->setPaper('A4', 'portrait');
-    $dompdf->render();
-
-    // Save the output PDF
-    file_put_contents($outputPdfPath, $dompdf->output());
-
-    return "Text-based PDF created at: $outputPdfPath";
-}
     public function extractTextFromImagePdf($pdfPath)
     {
         // dd($pdfPath);
@@ -1008,7 +1096,7 @@ function convertImagePdfToTextPdf($inputPdfPath, $outputPdfPath)
         //     mkdir($imageDirectory, 0755, true);
         // }
         // $pdfPath = storage_path('app/public/sample.pdf'); // Path to PDF
-        $outputPath =   storage_path('app/public/images/'); // Output directory
+        $outputPath = storage_path('app/public/images/'); // Output directory
 
         // Ensure the directory exists
         if (!file_exists($outputPath)) {
@@ -1031,25 +1119,25 @@ function convertImagePdfToTextPdf($inputPdfPath, $outputPdfPath)
         $imagick->clear();
         $imagick->destroy();
         // try {
-            // Get the number of pages using Imagick
-            // $imagick = new Imagick();
-            // $imagick->readImage($pdfPath);
-            // $numberOfPages = $imagick->getNumberImages(); // Total number of pages
-            // $imagick->clear();
+        // Get the number of pages using Imagick
+        // $imagick = new Imagick();
+        // $imagick->readImage($pdfPath);
+        // $numberOfPages = $imagick->getNumberImages(); // Total number of pages
+        // $imagick->clear();
 // dd($numberOfPages);
-            // Convert PDF to images
-            // $pdf = new Pdf($pdfPath);
-            // $pageNumber = 1;
-          
-            // // foreach (range(1, $numberOfPages) as $pageNumber) {
-            //     $imagePath = $imageDirectory . "/page_{$pageNumber}.png";
-          
-            //     $pdf->setPage($pageNumber)->saveImage($imagePath);
-            //     dd($imagePath);
-            //     // Perform OCR on the image
-            //     $text = (new TesseractOCR($imagePath))->run();
-            //     $outputText .= $text . "\n";
-            // }
+        // Convert PDF to images
+        // $pdf = new Pdf($pdfPath);
+        // $pageNumber = 1;
+
+        // // foreach (range(1, $numberOfPages) as $pageNumber) {
+        //     $imagePath = $imageDirectory . "/page_{$pageNumber}.png";
+
+        //     $pdf->setPage($pageNumber)->saveImage($imagePath);
+        //     dd($imagePath);
+        //     // Perform OCR on the image
+        //     $text = (new TesseractOCR($imagePath))->run();
+        //     $outputText .= $text . "\n";
+        // }
         // } catch (\Exception $e) {
         //     return "Error: " . $e->getMessage();
         // }
