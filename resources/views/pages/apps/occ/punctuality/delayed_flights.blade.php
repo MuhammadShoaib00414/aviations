@@ -81,6 +81,7 @@
                 <th style="line-height:2" class="text-dark px-5">AC</th>
                 <th style="line-height:2" class="text-dark px-5">AC Type</th>
                 <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">STD</th>
+                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">ATD</th>
                 <th style="line-height:2" class="text-dark px-5">PTD</th>
                 <th style="line-height:2" class="text-dark px-5">ETD</th>
                 <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">ABN</th>
@@ -187,6 +188,9 @@
                 },
                 {
                     data: 'std'
+                },
+                {
+                    data: 'atd'
                 },
                 {
                     data: 'ptd'
