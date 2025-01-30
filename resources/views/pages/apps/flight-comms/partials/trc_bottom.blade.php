@@ -215,13 +215,13 @@
                                 <input type="input"
                                     value="{{ !empty($flight_details['flight']['crew']) ? $flight_details['flight']['crew'] : '' }}"
                                     name="crew" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-lg-85px w-45px"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-xxl-85px w-lg-75px w-45px"
                                     id="crew" oninput="formatNumber(this)">
                             </td>
                             <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">PANTRY</td>
                             <td class="border-0 ">
                                 <input type="text" name="pantry" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-lg-85px w-45px"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-xxl-85px w-lg-75px w-45px"
                                     value="{{ !empty($lastTrc) ? $lastTrc->pantry : '' }}" id="pantry"
                                     oninput="formatNumber(this)">
                             </td>
@@ -239,28 +239,28 @@
                             <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">DOW</td>
                             <td class="border-0 ">
                                 <input type="text" name="dow" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-lg-85px w-45px"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-xxl-85px w-lg-75px w-45px"
                                     value="{{ !empty($lastTrc) ? $lastTrc->dow : '' }}" id="dow"
                                     oninput="formatNumber(this)">
                             </td>
                             <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">DOI</td>
                             <td class="border-0 ">
                                 <input type="text" name="doi_trc" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-lg-85px w-45px"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-xxl-85px w-lg-75px w-45px"
                                     value="{{ !empty($lastTrc) ? $lastTrc->doi_trc : '' }}" id="doi_trc"
                                     oninput="formatNumber(this)">
                             </td>
                             <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">MTOW</td>
                             <td class="border-0 ">
                                 <input type="text" name="mtow" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-lg-85px w-45px"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-xxl-85px w-lg-75px w-45px"
                                     value="{{ !empty($lastTrc) ? $lastTrc->mtow : '' }}" id="mtow"
                                     oninput="formatNumber(this)">
                             </td>
                             <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">RTOW</td>
                             <td class="border-0 text-end">
                                 <input type="text" name="rtow" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-lg-85px w-45px"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-xxl-85px w-lg-75px w-45px"
                                     value="{{ !empty($lastTrc) ? $lastTrc->rtow : '' }}" id="rtow"
                                     oninput="formatNumber(this)">
                             </td>
@@ -278,7 +278,7 @@
                             <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5 text-nowrap w-65px">TAXI+APU </td>
                             <td class="border-0 ">
                                 <input type="text" name="taxi" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-lg-85px w-45px"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-xxl-85px w-lg-75px w-45px"
                                     value="{{ !empty($lastTrc) ? $lastTrc->taxi : '' }}" id="taxi"
                                     oninput="formatNumber(this)">
                             </td>
@@ -298,21 +298,21 @@
                                     }
                                 @endphp
                                 <input type="text" name="block" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-lg-85px w-45px"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-xxl-85px w-lg-75px w-45px"
                                     value="{{ !empty($lastTrc) ? $lastTrc->block : '' }}" id="block"
                                     oninput="formatNumber(this)">
                             </td>
                             <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">TRIP</td>
                             <td class="border-0 ">
                                 <input type="text" name="trip" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-lg-85px w-45px"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-xxl-85px w-lg-75px w-45px"
                                     value="{{ !empty($lastTrc) ? $lastTrc->trip : '' }}" id="trip"
                                     oninput="formatNumber(this)">
                             </td>
                             <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">E.E.T</td>
                             <td class="border-0 text-end">
                                 <input type="text" name="eet" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-lg-85px w-45px"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-xxl-85px w-lg-75px w-45px"
                                     value="{{ !empty($lastTrc) ? $lastTrc->eet : '' }}" id="eet"
                                     oninput="formatNumber(this)">
                             </td>
@@ -321,21 +321,21 @@
                             <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5 text-nowrap ">TAKE OFF </td>
                             <td class="border-0 ">
                                 <input type="text" name="tof_fuel" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-lg-85px w-45px"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-xxl-85px w-lg-75px w-45px"
                                     value="{{ !empty($lastTrc) ? $lastTrc->take_off : '' }}" id="tof_fuel"
                                     oninput="formatNumber(this)">
                             </td>
                             <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">UPLIFTED</td>
                             <td class="border-0 ">
                                 <input type="text" name="uplifted" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-lg-85px w-45px"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-xxl-85px w-lg-75px w-45px"
                                     value="{{ !empty($flight_details['flight']['trcs']['uplifted']) ? $flight_details['flight']['trcs']['uplifted'] : '' }} "
                                     id="uplifted" oninput="formatNumber(this)">
                             </td>
                             <td class="fs-9 text-dark text-end pe-1 ps-3 mb-5">ALTN</td>
                             <td class="border-0 ">
                                 <input type="text" name="altn" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-lg-85px w-45px"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 my-2 fs-8 w-xxl-85px w-lg-75px w-45px"
                                     value="{{ !empty($lastTrc) ? $lastTrc->altn : '' }}" id="altn"
                                     oninput="formatNumber(this)">
                             </td>
@@ -395,15 +395,31 @@
                             $total_value_inf += is_numeric($flight_details['flight']['pax_inf_actual'])
                                 ? $flight_details['flight']['pax_inf_actual']
                                 : 0;
+
+                            $total_value_jmp =0;
+                            if (
+                                !empty($flight_details['flight']['sector_ldm']) &&
+                                $flight_details['flight']['sector_ldm'] != '-'
+                            ) {
+                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                    $total_value_jmp += is_numeric($item['pax_jmp_actual'])
+                                        ? $item['pax_jmp_actual']
+                                        : 0;
+                                }
+                            }
+                            $total_value_jmp += is_numeric($flight_details['flight']['pax_jmp_actual'])
+                                ? $flight_details['flight']['pax_jmp_actual']
+                                : 0;
                         @endphp
                         <tr>
-                            <td class="d-flex pt-6 fs-2 fw-bolder text-danger">
+                            <td class="d-flex pt-6 fs-3 fw-bolder text-danger">
                                 @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                     PAX &nbsp; &nbsp;:
                                     {{ $flight_details['flight']['pax_mvt_total'] }} +
-                                    {{ $total_value_inf }} INF
+                                    {{ $total_value_inf }} INF +
+                                    {{ $total_value_jmp }} JMP
                                 @else
-                                    @if ($total_value == 0 and $total_value_inf == 0)
+                                    @if ($total_value == 0 and $total_value_inf == 0 )
                                     @else
                                         PAX &nbsp; &nbsp;:
                                         {{ $total_value }}
@@ -412,10 +428,15 @@
                                         @else
                                             + 0 INF
                                         @endif
+                                        @if ($total_value_jmp > 0)
+                                            + {{ $total_value_jmp }} JMP
+                                        @else
+                                            + 0 JMP
+                                        @endif
                                     @endif
                                 @endif
                             </td>
-                            <td class="d-flex pt-2 fs-2 fw-bolder text-danger">
+                            <td class="d-flex pt-2 fs-3 fw-bolder text-danger">
                                 @if ($total_bags != 0)
                                     BAGS : {{ $total_bags }} PCs
                                 @endif

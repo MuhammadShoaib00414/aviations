@@ -13,7 +13,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" aria-current="page">Email Notification</a></li>
+                <li><a href="#" aria-current="page" class="w-200px">Email Notification</a></li>
                 <li><a href="#" class="w-200px">License Approvals</a></li>
             </ul>
         </div>

@@ -36,7 +36,7 @@
             </div>
             <div class="col-lg-7 col-xl-7 col-sm-12 mt-md-2 displaynone">
                 <div class="d-flex flex-row weeklyDates">
-                    <div class="d-flex gap-4 justify-content-center flex-grow-1">
+                    <div class="d-flex gap-3 justify-content-center flex-grow-1">
                         @foreach ($dates as $date)
                             <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date2' : '' }}"
                                 style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6;">
@@ -63,7 +63,7 @@
                     <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
                         @foreach ($airlines as $airline)
                             <option value="{{ $airline->id }}" class="airline-option" data-full-name="{{ $airline->full_name }}">
-                                <span>{{ $airline->full_name }}</span> 
+                                <span>{{ $airline->full_name }}</span>
                             </option>
                         @endforeach
                     </select>
@@ -178,7 +178,7 @@
                 templateResult: formatAirlineOption,
                 templateSelection: formatAirlineOption
             });
-            
+
             $('#group_id').select2({
                 dropdownAutoWidth: true,
                 templateResult: formatGroupOption,
@@ -201,7 +201,7 @@
                 );
                 return $option;
             }
-            
+
             function formatGroupOption(option) {
                 if (!option.id) {
                     return option.text;
@@ -234,7 +234,7 @@
                     });
                 }
             });
-            
+
             jQuery('#group_id').on('change', function() {
                 const $select = $(this);
                 const numSelected = $select.select2('data').length;

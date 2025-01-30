@@ -371,7 +371,7 @@
                 background-color: #016064d6 !important;
                 border-radius: 5px !important;
                 border: 1px solid #ececec !important;
-                margin: 0 55px !important;
+                margin: 0 35px !important;
             }
 
             .current-date2 a {
@@ -809,7 +809,7 @@
                 $('.context-menu-three').on('click', function (e) {
                     console.log('clicked', this);
                 })
-                
+
 
             $(window).on('load', function () {
                 setTimeout(function () {

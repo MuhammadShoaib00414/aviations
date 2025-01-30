@@ -310,7 +310,7 @@
                             </th>
                         </tr>
                         <tr class="fs-8 fw-normal text-center">
-                            <td class="border-0 w-50px"></td>
+                            {{-- <td class="border-0 w-50px"></td> --}}
                             @if ($flight_details['flight']['capacity_f'] != null)
                                 <td class="border-0 w-50px">F</td>
                             @else
@@ -423,7 +423,7 @@
                             </tr>
                         @endif --}}
                         <tr>
-                            <td class=" text-dark fs-8 w-65px">CFG</td>
+                            {{-- <td class=" text-dark fs-8 w-65px">CFG</td> --}}
                             @if ($flight_details['flight']['capacity_f'] != null)
                                 <td class="border-0 text-center w-50px">
                                     <input type="text" name="cfg_capacity_a" autocomplete="off"
@@ -580,26 +580,26 @@
                                 <td class="ps-5 text-center">
                                     <input type="text"
                                         value="{{ !empty($lastCkin) ? $lastCkin->baggage_gate_pcs : '' }}"
-                                        autocomplete="off" name="baggage_gate_pcs" id="baggage_gate_pcs"
+                                        autocomplete="off" name="baggage_gate_pcs" id="baggage_gate_pcs" oninput="formatNumber(this)"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-65px w-xxl-70px fs-8">
                                 </td>
                                 <td class="text-center">
                                     <input type="text"
                                         value="{{ !empty($lastCkin) ? $lastCkin->baggage_gate_wt : '' }}"
-                                        autocomplete="off" name="baggage_gate_wt" id="baggage_gate_wt"
+                                        autocomplete="off" name="baggage_gate_wt" id="baggage_gate_wt" oninput="formatNumber(this)"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-65px w-xxl-70px fs-8">
                                 </td>
 
                                 <td class="text-center">
-                                    <input type="number"
+                                    <input type="text"
                                         value="{{ !empty($lastCkin) ? $lastCkin->baggage_ckin_pcs : '' }}"
-                                        autocomplete="off" name="baggage_ckin_pcs" id="baggage_ckin_pcs"
+                                        autocomplete="off" name="baggage_ckin_pcs" id="baggage_ckin_pcs" oninput="formatNumber(this)"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-65px w-xxl-70px fs-8">
                                 </td>
                                 <td class="text-center">
-                                    <input type="number"
+                                    <input type="text"
                                         value="{{ !empty($lastCkin) ? $lastCkin->baggage_ckin_wt : '' }}"
-                                        autocomplete="off" name="baggage_ckin_wt" id="baggage_ckin_wt"
+                                        autocomplete="off" name="baggage_ckin_wt" id="baggage_ckin_wt" oninput="formatNumber(this)"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-65px w-xxl-70px fs-8">
                                 </td>
                             </tr>
@@ -2457,13 +2457,30 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                         $total_value_inf += is_numeric($flight_details['flight']['pax_inf_actual'])
                             ? $flight_details['flight']['pax_inf_actual']
                             : 0;
+
+
+                        $total_value_jmp =0;
+                            if (
+                                !empty($flight_details['flight']['sector_ldm']) &&
+                                $flight_details['flight']['sector_ldm'] != '-'
+                            ) {
+                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                    $total_value_jmp += is_numeric($item['pax_jmp_actual'])
+                                        ? $item['pax_jmp_actual']
+                                        : 0;
+                                }
+                            }
+                            $total_value_jmp += is_numeric($flight_details['flight']['pax_jmp_actual'])
+                                ? $flight_details['flight']['pax_jmp_actual']
+                                : 0;
                     @endphp
                     <tr>
-                        <td class="d-flex pt-6 fs-2 fw-bolder text-danger ps-5">
+                        <td class="d-flex pt-6 fs-3 fw-bolder text-danger ps-5">
                             @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                 PAX &nbsp; &nbsp;:
                                 {{ $flight_details['flight']['pax_mvt_total'] }} +
-                                {{ $total_value_inf }} INF
+                                {{ $total_value_inf }} INF +
+                                {{ $total_value_jmp }} JMP
                             @else
                                 @if ($total_value == 0 and $total_value_inf == 0)
                                 @else
@@ -2474,10 +2491,15 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                     @else
                                         + 0 INF
                                     @endif
+                                    @if ($total_value_jmp > 0)
+                                        + {{ $total_value_jmp }} JMP
+                                    @else
+                                        + 0 JMP
+                                    @endif
                                 @endif
                             @endif
                         </td>
-                        <td class="d-flex pt-2 fs-2 fw-bolder text-danger ps-5">
+                        <td class="d-flex pt-2 fs-3 fw-bolder text-danger ps-5">
                             @if ($total_bags != 0)
                                 BAGS : {{ $total_bags }} PCs
                             @endif
@@ -3306,7 +3328,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 <input type="text" name="cargo_pcs"
                                     value="{{ $flight_details['flight']['cargo_pcs'] }}" autocomplete="off"
                                     class="payload-input cargo_pcs border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="cargo_pcs" placeholder="-">
+                                    id="cargo_pcs" placeholder="-" oninput="formatNumber(this)">
 
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['cargo_pcs'])
@@ -3320,7 +3342,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 <input type="text" name="cargo"
                                     value="{{ $flight_details['flight']['cargo'] }}" autocomplete="off"
                                     class="payload-input cargo_wt border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="cargo" placeholder="-">
+                                    id="cargo" placeholder="-" oninput="formatNumber(this)">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['cargo'])
                                         ? $flight_details['flight']['cargo']
@@ -3333,7 +3355,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 <input type="text" name="baggage_pcs"
                                     value="{{ $flight_details['flight']['baggage_pcs'] }}" autocomplete="off"
                                     class="payload-input bag_pcs border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="baggage_pcs" placeholder="-">
+                                    id="baggage_pcs" placeholder="-" oninput="formatNumber(this)">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['baggage_pcs'])
                                         ? $flight_details['flight']['baggage_pcs']
@@ -3346,7 +3368,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 <input type="text" name="baggage"
                                     value="{{ $flight_details['flight']['baggage'] }}" autocomplete="off"
                                     class="payload-input bag_wt border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="baggage" placeholder="-">
+                                    id="baggage" placeholder="-" oninput="formatNumber(this)">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['baggage'])
                                         ? $flight_details['flight']['baggage']
@@ -3359,7 +3381,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 <input type="text" name="mail_pcs"
                                     value="{{ $flight_details['flight']['mail_pcs'] }}" autocomplete="off"
                                     class="payload-input mail_pcs border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="mail_pcs" placeholder="-">
+                                    id="mail_pcs" placeholder="-" oninput="formatNumber(this)">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['mail_pcs'])
                                         ? $flight_details['flight']['mail_pcs']
@@ -3372,7 +3394,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 <input type="text" name="mail" autocomplete="off"
                                     value="{{ $flight_details['flight']['mail'] }}"
                                     class="payload-input mail_wt border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="mail" placeholder="-">
+                                    id="mail" placeholder="-" oninput="formatNumber(this)">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['mail'])
                                         ? $flight_details['flight']['mail']
@@ -3385,7 +3407,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 <input type="text" name="eic_pcs" autocomplete="off"
                                     value="{{ $flight_details['flight']['eic_pcs'] }}"
                                     class="payload-input eic_pcs border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="eic_pcs" placeholder="-">
+                                    id="eic_pcs" placeholder="-" oninput="formatNumber(this)">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['eic_pcs'])
                                         ? $flight_details['flight']['eic_pcs']
@@ -3399,7 +3421,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 <input type="text" name="eic" autocomplete="off"
                                     value="{{ $flight_details['flight']['eic'] }}"
                                     class="payload-input  eic_wt border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="eic" placeholder="-">
+                                    id="eic" placeholder="-" oninput="formatNumber(this)">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['eic'])
                                         ? $flight_details['flight']['eic']
@@ -3412,7 +3434,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 <input type="text" name="transit_pcs" autocomplete="off"
                                     value="{{ $flight_details['flight']['transit_pcs'] }}"
                                     class="payload-input transit_pcs border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="transit_pcs" placeholder="-">
+                                    id="transit_pcs" placeholder="-" oninput="formatNumber(this)">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['transit_pcs'])
                                         ? $flight_details['flight']['transit_pcs']
@@ -3426,7 +3448,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 <input type="text" name="transit" autocomplete="off"
                                     value="{{ $flight_details['flight']['transit'] }}"
                                     class="payload-input transit_wt border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="transit" placeholder="-">
+                                    id="transit" placeholder="-" oninput="formatNumber(this)">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['transit'])
                                         ? $flight_details['flight']['transit']
@@ -3439,7 +3461,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 <input type="text" name="text" autocomplete="off"
                                     value="{{ $payload_total }}" id="payload_total"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    disabled>
+                                    disabled oninput="formatNumber(this)">
 
                             </td>
                         </tr>
@@ -3868,7 +3890,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 <input type="text" name="text" autocomplete="off" id="all_payload_total"
                                     value="{{ $payload_total }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    disabled>
+                                    disabled oninput="formatNumber(this)">
                             </td>
 
                         </tr>
@@ -4182,7 +4204,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
 
     // Paylod Total Calculation
     function calculatePayloadTotal() {
-        let payloadtotal = 0;
+        let payloadTotal = 0;
         let cargo_pcstotal = 0;
         let cargo_wttotal = 0;
         let bag_pcstotal = 0;
@@ -4195,64 +4217,78 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
         let transit_wttotal = 0;
 
         document.querySelectorAll('.payload-input').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
-            payloadtotal += value;
+            let rawValue = input.value.replace(/,/g, ''); // Remove commas before parsing
+            let value = parseFloat(rawValue) || 0;
+            payloadTotal += value;
         });
+
+
+
         document.querySelectorAll('.cargo_pcs').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            let rawValue = input.value.replace(/,/g, '');
+            let value = parseFloat(rawValue) || 0;
             cargo_pcstotal += value;
         });
         document.querySelectorAll('.cargo_wt').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            let rawValue = input.value.replace(/,/g, '');
+            let value = parseFloat(rawValue) || 0;
             cargo_wttotal += value;
         });
         document.querySelectorAll('.bag_pcs').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            let rawValue = input.value.replace(/,/g, '');
+            let value = parseFloat(rawValue) || 0;
             bag_pcstotal += value;
         });
         document.querySelectorAll('.bag_wt').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            let rawValue = input.value.replace(/,/g, '');
+            let value = parseFloat(rawValue) || 0;
             bag_wttotal += value;
         });
         document.querySelectorAll('.mail_pcs').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            let rawValue = input.value.replace(/,/g, '');
+            let value = parseFloat(rawValue) || 0;
             mail_pcstotal += value;
         });
         document.querySelectorAll('.mail_wt').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            let rawValue = input.value.replace(/,/g, '');
+            let value = parseFloat(rawValue) || 0;
             mail_wttotal += value;
         });
         document.querySelectorAll('.eic_pcs').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            let rawValue = input.value.replace(/,/g, '');
+            let value = parseFloat(rawValue) || 0;
             eic_pcstotal += value;
         });
         document.querySelectorAll('.eic_wt').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            let rawValue = input.value.replace(/,/g, '');
+            let value = parseFloat(rawValue) || 0;
             eic_wttotal += value;
         });
         document.querySelectorAll('.transit_pcs').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            let rawValue = input.value.replace(/,/g, '');
+            let value = parseFloat(rawValue) || 0;
             transit_pcstotal += value;
         });
         document.querySelectorAll('.transit_wt').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            let rawValue = input.value.replace(/,/g, '');
+            let value = parseFloat(rawValue) || 0;
             transit_wttotal += value;
         });
 
 
         // Update the total field
-        document.getElementById('payload_total').value = payloadtotal;
-        document.getElementById('cargo_pcs_total').value = cargo_pcstotal;
-        document.getElementById('cargo_wt_total').value = cargo_wttotal;
-        document.getElementById('bag_pcs_total').value = bag_pcstotal;
-        document.getElementById('bag_wt_total').value = bag_wttotal;
-        document.getElementById('mail_pcs_total').value = mail_pcstotal;
-        document.getElementById('mail_wt_total').value = mail_wttotal;
-        document.getElementById('eic_pcs_total').value = eic_pcstotal;
-        document.getElementById('eic_wt_total').value = eic_wttotal;
-        document.getElementById('transit_pcs_total').value = transit_pcstotal;
-        document.getElementById('transit_wt_total').value = transit_wttotal;
-        document.getElementById('all_payload_total').value = payloadtotal;
+        document.getElementById('payload_total').value = payloadTotal.toLocaleString();
+        document.getElementById('cargo_pcs_total').value = cargo_pcstotal.toLocaleString();
+        document.getElementById('cargo_wt_total').value = cargo_wttotal.toLocaleString();
+        document.getElementById('bag_pcs_total').value = bag_pcstotal.toLocaleString();
+        document.getElementById('bag_wt_total').value = bag_wttotal.toLocaleString();
+        document.getElementById('mail_pcs_total').value = mail_pcstotal.toLocaleString();
+        document.getElementById('mail_wt_total').value = mail_wttotal.toLocaleString();
+        document.getElementById('eic_pcs_total').value = eic_pcstotal.toLocaleString();
+        document.getElementById('eic_wt_total').value = eic_wttotal.toLocaleString();
+        document.getElementById('transit_pcs_total').value = transit_pcstotal.toLocaleString();
+        document.getElementById('transit_wt_total').value = transit_wttotal.toLocaleString();
+        document.getElementById('all_payload_total').value = payloadTotal.toLocaleString();
 
     }
 
