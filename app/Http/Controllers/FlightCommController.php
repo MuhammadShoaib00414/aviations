@@ -1805,6 +1805,7 @@ class FlightCommController extends Controller
         $pax_f_actual = $request->pax_f_actual ?? null;
         $pax_ch_actual = $request->pax_ch_actual ?? null;
         $pax_inf_actual_pax = $request->pax_inf_actual_pax ?? null;
+        $pax_type_jmp = $request->pax_type_jmp ?? null;
 
         if (!is_null($pax_adults_actual) && $pax_adults_actual !== '-') {
             $flight->pax_adults_actual = $pax_adults_actual;
@@ -1821,11 +1822,14 @@ class FlightCommController extends Controller
         if (!is_null($pax_inf_actual_pax) && $pax_inf_actual_pax !== '-') {
             $flight->pax_inf_actual = $pax_inf_actual_pax;
         }
+        if (!is_null($pax_type_jmp) && $pax_type_jmp !== '-') {
+            $flight->pax_jmp_actual = $pax_type_jmp;
+        }
 
 
         if (
             !empty($pax_adults_actual) || !empty($pax_m_actual) || !empty($pax_f_actual) ||
-            !empty($pax_ch_actual) || !empty($pax_inf_actual_pax)
+            !empty($pax_ch_actual) || !empty($pax_inf_actual_pax) || !empty($pax_type_jmp)
         ) {
 
             $pax_adults_actual = $pax_adults_actual ?? $flight->pax_adults_actual;
@@ -1833,6 +1837,7 @@ class FlightCommController extends Controller
             $pax_f_actual = $pax_f_actual ?? $flight->pax_f_actual;
             $pax_ch_actual = $pax_ch_actual ?? $flight->pax_ch_actual;
             $pax_inf_actual_pax = $pax_inf_actual_pax ?? $flight->pax_inf_actual;
+            $pax_type_jmp = $pax_type_jmp ?? $flight->pax_jmp_actual;
 
 
             $group_8 .= '<table class="table chat-table me-3 inline-table mb-3" style="width:48%">
@@ -1870,7 +1875,7 @@ class FlightCommController extends Controller
                     (floatval($pax_ch_actual ?? 0))) .
                 '</td>';
             $group_8 .= '<td>' . $pax_inf_actual_pax . '</td>';
-            $group_8 .= '<td></td>';
+            $group_8 .= '<td>'.$pax_type_jmp.'</td>';
 
             $group_8 .= '</tr>';
 

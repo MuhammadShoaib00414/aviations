@@ -614,635 +614,552 @@
                     {{-- Booked Pax --}}
                     <table class=" inline-table h-175px w-100">
                         <thead>
-                            <tr>
-                                <th colspan="7"
-                                    class="table-heading-conf border-bottom py-0 border-dark fw-semibold ">
-                                    Booked Pax
-                                </th>
-                            </tr>
-                            <tr>
-                                <th></th>
-                            </tr>
-                            <tr class="fs-8 fw-normal text-center">
-                                <td class="border-0"></td>
-                                @if ($flight_details['flight']['capacity_f'] != null)
-                                    <td class="border-0">F</td>
-                                @else
-                                    <td class="border-0 d-none"></td>
-                                @endif
+                        <tr>
+                            <th colspan="7"
+                                class="table-heading-conf border-bottom py-0 border-dark fw-semibold ">
+                                Booked Pax
+                            </th>
+                        </tr>
+                        <tr>
+                            <th></th>
+                        </tr>
+                        <tr class="fs-8 fw-normal text-center">
+                            <td class="border-0"></td>
+                            @if ($flight_details['flight']['capacity_f'] != null)
+                                <td class="border-0">F</td>
+                            @else
+                                <td class="border-0 d-none"></td>
+                            @endif
 
-                                @if ($flight_details['flight']['capacity_j'] != null)
-                                    <td class="border-0">J</td>
-                                @elseif($flight_details['flight']['capacity_c'] != null)
-                                    <td class="border-0">C</td>
-                                @else
-                                    <td class="border-0 d-none"></td>
-                                @endif
+                            @if ($flight_details['flight']['capacity_j'] != null)
+                                <td class="border-0">J</td>
+                            @elseif($flight_details['flight']['capacity_c'] != null)
+                                <td class="border-0">C</td>
+                            @else
+                                <td class="border-0 d-none"></td>
+                            @endif
 
-                                @if ($flight_details['flight']['capacity_s'] != null)
-                                    <td class="border-0">S</td>
-                                @elseif($flight_details['flight']['capacity_w'] != null)
-                                    <td class="border-0">W</td>
-                                @else
-                                    <td class="border-0 d-none"></td>
-                                @endif
+                            @if ($flight_details['flight']['capacity_s'] != null)
+                                <td class="border-0">S</td>
+                            @elseif($flight_details['flight']['capacity_w'] != null)
+                                <td class="border-0">W</td>
+                            @else
+                                <td class="border-0 d-none"></td>
+                            @endif
 
-                                @if ($flight_details['flight']['capacity_m'] != null)
-                                    <td class="border-0">M</td>
-                                @elseif($flight_details['flight']['capacity_y'] != null)
-                                    <td class="border-0">Y</td>
-                                @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
-                                    <td class="border-0">Y</td>
-                                @else
-                                    <td class="border-0 d-none"></td>
-                                @endif
-                                <td class="border-0 fw-bold">Total</td>
-                                <td class="border-0">INF</td>
-                            </tr>
+                            @if ($flight_details['flight']['capacity_m'] != null)
+                                <td class="border-0">M</td>
+                            @elseif($flight_details['flight']['capacity_y'] != null)
+                                <td class="border-0">Y</td>
+                            @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                <td class="border-0">Y</td>
+                            @else
+                                <td class="border-0 d-none"></td>
+                            @endif
+                            <td class="border-0 fw-bold">Total</td>
+                            <td class="border-0">INF</td>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                @php
-                                    $booked_pax_row1_total = 0;
-                                @endphp
-                                <td class="fs-9 text-dark text-nowrap">
-                                    {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}
+                        <tr>
+                            @php
+                                $booked_pax_row1_total = 0;
+                            @endphp
+                            <td class="fs-9 text-dark text-nowrap">
+                                {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}
+                            </td>
+                            @if ($flight_details['flight']['capacity_f'] != null)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="pax_a_booked" autocomplete="off"
+                                           class="bookpax-input book-a-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                           placeholder="-" value="{{ $flight_details['flight']['pax_a_booked'] }}"
+                                           id="pax_a_booked">
+                                    @php
+                                        $booked_pax_row1_total += is_numeric(
+                                            $flight_details['flight']['pax_a_booked'],
+                                        )
+                                            ? $flight_details['flight']['pax_a_booked']
+                                            : 0;
+                                    @endphp
                                 </td>
-                                @if ($flight_details['flight']['capacity_f'] != null)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="pax_a_booked" autocomplete="off"
-                                            class="bookpax-input book-a-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                            placeholder="-" value="{{ $flight_details['flight']['pax_a_booked'] }}"
-                                            id="pax_a_booked">
-                                        @php
-                                            $booked_pax_row1_total += is_numeric(
-                                                $flight_details['flight']['pax_a_booked'],
-                                            )
-                                                ? $flight_details['flight']['pax_a_booked']
-                                                : 0;
-                                        @endphp
-                                    </td>
-                                @else
-                                    <td class="border-0 text-center d-none">
-                                        <input type="text" name="pax_a_booked" autocomplete="off"
-                                            class="bookpax-input book-a-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                            placeholder="-" disabled>
+                            @else
+                                <td class="border-0 text-center d-none">
+                                    <input type="text" name="pax_a_booked" autocomplete="off"
+                                           class="bookpax-input book-a-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                           placeholder="-" disabled>
 
-                                    </td>
-                                @endif
-                                @if ($flight_details['flight']['capacity_j'] != null)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="pax_c_booked" autocomplete="off"
-                                            class="bookpax-input book-b-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                            placeholder="-" value="{{ $flight_details['flight']['pax_c_booked'] }}"
-                                            id="pax_c_booked">
-                                        @php
-                                            $booked_pax_row1_total += is_numeric(
-                                                $flight_details['flight']['pax_c_booked'],
-                                            )
-                                                ? $flight_details['flight']['pax_c_booked']
-                                                : 0;
-                                        @endphp
-                                    </td>
-                                @elseif($flight_details['flight']['capacity_c'] != null)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="pax_c_booked" autocomplete="off"
-                                            class="bookpax-input book-b-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                            placeholder="-" value="{{ $flight_details['flight']['pax_c_booked'] }}"
-                                            id="pax_c_booked">
-                                        @php
-                                            $booked_pax_row1_total += is_numeric(
-                                                $flight_details['flight']['pax_c_booked'],
-                                            )
-                                                ? $flight_details['flight']['pax_c_booked']
-                                                : 0;
-                                        @endphp
-                                    </td>
-                                @else
-                                    <td class="border-0 d-none"></td>
-                                @endif
-                                @if ($flight_details['flight']['capacity_s'] != null)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="pax_w_booked" autocomplete="off"
-                                            class="bookpax-input book-c-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                            placeholder="-" value="{{ $flight_details['flight']['pax_w_booked'] }}"
-                                            id="pax_w_booked">
-                                        @php
-                                            $booked_pax_row1_total += is_numeric(
-                                                $flight_details['flight']['pax_w_booked'],
-                                            )
-                                                ? $flight_details['flight']['pax_w_booked']
-                                                : 0;
-                                        @endphp
-                                    </td>
-                                @elseif($flight_details['flight']['capacity_w'] != null)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="pax_w_booked" autocomplete="off"
-                                            class="bookpax-input book-c-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                            placeholder="-" value="{{ $flight_details['flight']['pax_w_booked'] }}"
-                                            id="pax_w_booked">
-                                        @php
-                                            $booked_pax_row1_total += is_numeric(
-                                                $flight_details['flight']['pax_w_booked'],
-                                            )
-                                                ? $flight_details['flight']['pax_w_booked']
-                                                : 0;
-                                        @endphp
-                                    </td>
-                                @else
-                                    <td class="border-0 d-none"></td>
-                                @endif
+                                </td>
+                            @endif
+                            @if ($flight_details['flight']['capacity_j'] != null)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="pax_c_booked" autocomplete="off"
+                                           class="bookpax-input book-b-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                           placeholder="-" value="{{ $flight_details['flight']['pax_c_booked'] }}"
+                                           id="pax_c_booked">
+                                    @php
+                                        $booked_pax_row1_total += is_numeric(
+                                            $flight_details['flight']['pax_c_booked'],
+                                        )
+                                            ? $flight_details['flight']['pax_c_booked']
+                                            : 0;
+                                    @endphp
+                                </td>
+                            @elseif($flight_details['flight']['capacity_c'] != null)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="pax_c_booked" autocomplete="off"
+                                           class="bookpax-input book-b-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                           placeholder="-" value="{{ $flight_details['flight']['pax_c_booked'] }}"
+                                           id="pax_c_booked">
+                                    @php
+                                        $booked_pax_row1_total += is_numeric(
+                                            $flight_details['flight']['pax_c_booked'],
+                                        )
+                                            ? $flight_details['flight']['pax_c_booked']
+                                            : 0;
+                                    @endphp
+                                </td>
+                            @else
+                                <td class="border-0 d-none"></td>
+                            @endif
+                            @if ($flight_details['flight']['capacity_s'] != null)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="pax_w_booked" autocomplete="off"
+                                           class="bookpax-input book-c-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                           placeholder="-" value="{{ $flight_details['flight']['pax_w_booked'] }}"
+                                           id="pax_w_booked">
+                                    @php
+                                        $booked_pax_row1_total += is_numeric(
+                                            $flight_details['flight']['pax_w_booked'],
+                                        )
+                                            ? $flight_details['flight']['pax_w_booked']
+                                            : 0;
+                                    @endphp
+                                </td>
+                            @elseif($flight_details['flight']['capacity_w'] != null)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="pax_w_booked" autocomplete="off"
+                                           class="bookpax-input book-c-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                           placeholder="-" value="{{ $flight_details['flight']['pax_w_booked'] }}"
+                                           id="pax_w_booked">
+                                    @php
+                                        $booked_pax_row1_total += is_numeric(
+                                            $flight_details['flight']['pax_w_booked'],
+                                        )
+                                            ? $flight_details['flight']['pax_w_booked']
+                                            : 0;
+                                    @endphp
+                                </td>
+                            @else
+                                <td class="border-0 d-none"></td>
+                            @endif
 
-                                @if ($flight_details['flight']['capacity_m'] != null)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="pax_y_booked" autocomplete="off"
-                                            class="bookpax-input book-d-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                            placeholder="-" value="{{ $flight_details['flight']['pax_y_booked'] }}"
-                                            id="pax_y_booked">
+                            @if ($flight_details['flight']['capacity_m'] != null)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="pax_y_booked" autocomplete="off"
+                                           class="bookpax-input book-d-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                           placeholder="-" value="{{ $flight_details['flight']['pax_y_booked'] }}"
+                                           id="pax_y_booked">
 
-                                        @php
-                                            $booked_pax_row1_total += is_numeric(
-                                                $flight_details['flight']['pax_y_booked'],
-                                            )
-                                                ? $flight_details['flight']['pax_y_booked']
-                                                : 0;
-                                        @endphp
-                                    </td>
-                                @elseif($flight_details['flight']['capacity_y'] != null)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="pax_y_booked" autocomplete="off"
-                                            class="bookpax-input book-d-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                            placeholder="-" value="{{ $flight_details['flight']['pax_y_booked'] }}"
-                                            id="pax_y_booked">
+                                    @php
+                                        $booked_pax_row1_total += is_numeric(
+                                            $flight_details['flight']['pax_y_booked'],
+                                        )
+                                            ? $flight_details['flight']['pax_y_booked']
+                                            : 0;
+                                    @endphp
+                                </td>
+                            @elseif($flight_details['flight']['capacity_y'] != null)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="pax_y_booked" autocomplete="off"
+                                           class="bookpax-input book-d-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                           placeholder="-" value="{{ $flight_details['flight']['pax_y_booked'] }}"
+                                           id="pax_y_booked">
 
-                                        @php
-                                            $booked_pax_row1_total += is_numeric(
-                                                $flight_details['flight']['pax_y_booked'],
-                                            )
-                                                ? $flight_details['flight']['pax_y_booked']
-                                                : 0;
-                                        @endphp
-                                    </td>
-                                @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="pax_y_booked" autocomplete="off"
-                                            class="bookpax-input book-d-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                            placeholder="-" value="{{ $flight_details['flight']['pax_y_booked'] }}"
-                                            id="pax_y_booked">
+                                    @php
+                                        $booked_pax_row1_total += is_numeric(
+                                            $flight_details['flight']['pax_y_booked'],
+                                        )
+                                            ? $flight_details['flight']['pax_y_booked']
+                                            : 0;
+                                    @endphp
+                                </td>
+                            @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="pax_y_booked" autocomplete="off"
+                                           class="bookpax-input book-d-pax border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                           placeholder="-" value="{{ $flight_details['flight']['pax_y_booked'] }}"
+                                           id="pax_y_booked">
 
-                                        @php
-                                            $booked_pax_row1_total += is_numeric(
-                                                $flight_details['flight']['pax_y_booked'],
-                                            )
-                                                ? $flight_details['flight']['pax_y_booked']
-                                                : 0;
-                                        @endphp
+                                    @php
+                                        $booked_pax_row1_total += is_numeric(
+                                            $flight_details['flight']['pax_y_booked'],
+                                        )
+                                            ? $flight_details['flight']['pax_y_booked']
+                                            : 0;
+                                    @endphp
+                                </td>
+                            @else
+                                <td class="border-0 d-none"></td>
+                            @endif
+
+                            <td class="border-0 text-center">
+                                <input type="text" name="text" autocomplete="off" id="bookpax_total"
+                                       class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                       placeholder="-" value="{{ $booked_pax_row1_total }}">
+                            </td>
+                            <td class="border-0 text-center">
+                                <input type="text" name="pax_inf_booked" autocomplete="off"
+                                       class="booked-inf border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                       placeholder="-" value="{{ $flight_details['flight']['pax_inf_booked'] }}"
+                                       id="pax_inf_booked">
+                            </td>
+                        </tr>
+                        <tr>
+                            @php
+                                $booked_pax_row2_total = 0;
+                            @endphp
+                            @if ($flight_details['flight']['sector_ldm'] != '[]')
+                                @foreach ($flight_details['flight']['sector_ldm'] as $item)
+                                    <td class="fs-9 text-dark text-nowrap">
+                                        {{ $flight_details['departure_airport']['iata_code'] }}-{{ $item->arrivalAirport->iata_code }}
                                     </td>
-                                @else
-                                    <td class="border-0 d-none"></td>
-                                @endif
+                                @endforeach
+                            @else
+                                <td class="fs-9 text-dark text-nowrap text-center d-none"></td>
+                            @endif
+
+                            @if ($flight_details['flight']['sector_ldm'] != '[]')
+                                @foreach ($flight_details['flight']['sector_ldm'] as $item)
+                                    <td class="border-0 text-center">
+                                        <input type="text" name="pax_a_booked_sector"
+                                               value="{{ $item->pax_a_booked }}" autocomplete="off"
+                                               class="book-a-pax border  border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
+                                               id="pax_a_booked_sector">
+                                    </td>
+                                    @php
+                                        $booked_pax_row2_total += is_numeric($item->pax_a_booked)
+                                            ? $item->pax_a_booked
+                                            : 0;
+                                    @endphp
+                                @endforeach
+                            @else
+                                <td class="border-0 text-center d-none">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
+                                           disabled value='-'>
+                                </td>
+                            @endif
+
+                            @if ($flight_details['flight']['sector_ldm'] != '[]')
+                                @foreach ($flight_details['flight']['sector_ldm'] as $item)
+                                    <td class="border-0 text-center">
+                                        <input type="text" name="pax_c_booked_sector"
+                                               value="{{ $item->pax_c_booked }}" autocomplete="off"
+                                               class="book-b-pax border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
+                                               id="pax_c_booked_sector">
+                                    </td>
+                                    @php
+                                        $booked_pax_row2_total += is_numeric($item->pax_c_booked)
+                                            ? $item->pax_c_booked
+                                            : 0;
+                                    @endphp
+                                @endforeach
+                            @else
+                                <td class="border-0 text-center d-none">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
+                                           disabled value='-'>
+                                </td>
+                            @endif
+
+                            @if ($flight_details['flight']['sector_ldm'] != '[]')
+                                @foreach ($flight_details['flight']['sector_ldm'] as $item)
+                                    <td class="border-0 text-center">
+                                        <input type="text" name="pax_w_booked_sector"
+                                               value="{{ $item->pax_w_booked }}" autocomplete="off"
+                                               class="book-c-pax border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
+                                               id="pax_w_booked_sector">
+                                    </td>
+
+                                    @php
+                                        $booked_pax_row2_total += is_numeric($item->pax_w_booked)
+                                            ? $item->pax_w_booked
+                                            : 0;
+                                    @endphp
+                                @endforeach
+                            @else
+                                <td class="border-0 text-center d-none">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="book-d-pax border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
+                                           disabled value='-'>
+                                </td>
+                            @endif
+
+                            @if ($flight_details['flight']['sector_ldm'] != '[]')
+                                @foreach ($flight_details['flight']['sector_ldm'] as $item)
+                                    <td class="border-0 text-center">
+                                        <input type="text" name="pax_y_booked_sector"
+                                               value="{{ $item->pax_y_booked }}" autocomplete="off"
+                                               class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
+                                               id="pax_y_booked_sector">
+                                    </td>
+
+                                    @php
+                                        $booked_pax_row2_total += is_numeric($item->pax_y_booked)
+                                            ? $item->pax_y_booked
+                                            : 0;
+                                    @endphp
+                                @endforeach
+                            @else
+                                <td class="border-0 text-center d-none">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
+                                           disabled value='-'>
+                                </td>
+                            @endif
+
+                            @if ($flight_details['flight']['sector_ldm'] != '[]')
+                                @foreach ($flight_details['flight']['sector_ldm'] as $item)
+                                    <td class="border-0 text-center">
+                                        <input type="text" name="text"
+                                               value="{{ $booked_pax_row2_total }}" autocomplete="off"
+                                               class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
+                                               id="">
+                                    </td>
+                                @endforeach
+                            @else
+                                <td class="border-0 text-center d-none">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
+                                           disabled value='-'>
+                                </td>
+                            @endif
+                            @if ($flight_details['flight']['sector_ldm'] != '[]')
+                                @foreach ($flight_details['flight']['sector_ldm'] as $item)
+                                    <td class="border-0 text-center">
+                                        <input type="text" name="pax_inf_booked_sector"
+                                               value="{{ $item->pax_inf_booked }}" autocomplete="off"
+                                               class="bookINFTotal border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
+                                               id="pax_inf_booked_sector">
+                                    </td>
+                                @endforeach
+                            @else
+                                <td class="border-0 text-center d-none">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
+                                           disabled value='-'>
+                                </td>
+                            @endif
+                        </tr>
+                        <tr>
+
+                            @php
+                                $booked_pax_final_total = 0;
+                            @endphp
+                            <td class="fs-9 text-dark text-nowrap">Total</td>
+                            @if ($flight_details['flight']['capacity_f'] != null)
+                                @php
+                                    $total_value = 0;
+                                    if ($flight_details['flight']['sector_ldm'] != '[]') {
+                                        foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                            $total_value += is_numeric($item['pax_a_booked'])
+                                                ? $item['pax_a_booked']
+                                                : 0;
+                                        }
+                                    }
+                                    $total_value += is_numeric($flight_details['flight']['pax_a_booked'])
+                                        ? $flight_details['flight']['pax_a_booked']
+                                        : 0;
+
+                                    $booked_pax_final_total += $total_value;
+                                @endphp
 
                                 <td class="border-0 text-center">
-                                    <input type="text" name="text" autocomplete="off" id="bookpax_total"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                        placeholder="-" value="{{ $booked_pax_row1_total }}">
+                                    <input type="text" name="text" placeholder="-" id="bookpaxatotal"
+                                           value="{{ $total_value == 0 ? '' : $total_value }}" autocomplete="off"
+                                           class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0" disabled>
                                 </td>
+                            @else
+                                <td class="border-0 d-none"></td>
+                            @endif
+                            @if ($flight_details['flight']['capacity_j'] != null || $flight_details['flight']['capacity_c'] != null)
                                 <td class="border-0 text-center">
-                                    <input type="text" name="pax_inf_booked" autocomplete="off"
-                                        class="booked-inf border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                        placeholder="-" value="{{ $flight_details['flight']['pax_inf_booked'] }}"
-                                        id="pax_inf_booked">
-                                </td>
-                            </tr>
-                            <tr>
-                                @php
-                                    $booked_pax_row2_total = 0;
-                                @endphp
-                                @if ($flight_details['flight']['sector_ldm'] != '[]')
-                                    @foreach ($flight_details['flight']['sector_ldm'] as $item)
-                                        <td class="fs-9 text-dark text-nowrap">
-                                            {{ $flight_details['departure_airport']['iata_code'] }}-{{ $item->arrivalAirport->iata_code }}
-                                        </td>
-                                    @endforeach
-                                @else
-                                    <td class="fs-9 text-dark text-nowrap text-center d-none"></td>
-                                @endif
-
-                                @if ($flight_details['flight']['sector_ldm'] != '[]')
-                                    @foreach ($flight_details['flight']['sector_ldm'] as $item)
-                                        <td class="border-0 text-center">
-                                            <input type="text" name="pax_a_booked_sector"
-                                                value="{{ $item->pax_a_booked }}" autocomplete="off"
-                                                class="book-a-pax border  border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
-                                                id="pax_a_booked_sector">
-                                        </td>
-                                        @php
-                                            $booked_pax_row2_total += is_numeric($item->pax_a_booked)
-                                                ? $item->pax_a_booked
-                                                : 0;
-                                        @endphp
-                                    @endforeach
-                                @else
-                                    <td class="border-0 text-center d-none">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
-                                            disabled value='-'>
-                                    </td>
-                                @endif
-
-                                @if ($flight_details['flight']['sector_ldm'] != '[]')
-                                    @foreach ($flight_details['flight']['sector_ldm'] as $item)
-                                        <td class="border-0 text-center">
-                                            <input type="text" name="pax_c_booked_sector"
-                                                value="{{ $item->pax_c_booked }}" autocomplete="off"
-                                                class="book-b-pax border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
-                                                id="pax_c_booked_sector">
-                                        </td>
-                                        @php
-                                            $booked_pax_row2_total += is_numeric($item->pax_c_booked)
-                                                ? $item->pax_c_booked
-                                                : 0;
-                                        @endphp
-                                    @endforeach
-                                @else
-                                    <td class="border-0 text-center d-none">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
-                                            disabled value='-'>
-                                    </td>
-                                @endif
-
-                                @if ($flight_details['flight']['sector_ldm'] != '[]')
-                                    @foreach ($flight_details['flight']['sector_ldm'] as $item)
-                                        <td class="border-0 text-center">
-                                            <input type="text" name="pax_w_booked_sector"
-                                                value="{{ $item->pax_w_booked }}" autocomplete="off"
-                                                class="book-c-pax border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
-                                                id="pax_w_booked_sector">
-                                        </td>
-
-                                        @php
-                                            $booked_pax_row2_total += is_numeric($item->pax_w_booked)
-                                                ? $item->pax_w_booked
-                                                : 0;
-                                        @endphp
-                                    @endforeach
-                                @else
-                                    <td class="border-0 text-center d-none">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="book-d-pax border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
-                                            disabled value='-'>
-                                    </td>
-                                @endif
-
-                                @if ($flight_details['flight']['sector_ldm'] != '[]')
-                                    @foreach ($flight_details['flight']['sector_ldm'] as $item)
-                                        <td class="border-0 text-center">
-                                            <input type="text" name="pax_y_booked_sector"
-                                                value="{{ $item->pax_y_booked }}" autocomplete="off"
-                                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
-                                                id="pax_y_booked_sector">
-                                        </td>
-
-                                        @php
-                                            $booked_pax_row2_total += is_numeric($item->pax_y_booked)
-                                                ? $item->pax_y_booked
-                                                : 0;
-                                        @endphp
-                                    @endforeach
-                                @else
-                                    <td class="border-0 text-center d-none">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
-                                            disabled value='-'>
-                                    </td>
-                                @endif
-
-                                @if ($flight_details['flight']['sector_ldm'] != '[]')
-                                    @foreach ($flight_details['flight']['sector_ldm'] as $item)
-                                        <td class="border-0 text-center">
-                                            <input type="text" name="text"
-                                                value="{{ $booked_pax_row2_total }}" autocomplete="off"
-                                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
-                                                id="">
-                                        </td>
-                                    @endforeach
-                                @else
-                                    <td class="border-0 text-center d-none">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
-                                            disabled value='-'>
-                                    </td>
-                                @endif
-                                @if ($flight_details['flight']['sector_ldm'] != '[]')
-                                    @foreach ($flight_details['flight']['sector_ldm'] as $item)
-                                        <td class="border-0 text-center">
-                                            <input type="text" name="pax_inf_booked_sector"
-                                                value="{{ $item->pax_inf_booked }}" autocomplete="off"
-                                                class="bookINFTotal border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
-                                                id="pax_inf_booked_sector">
-                                        </td>
-                                    @endforeach
-                                @else
-                                    <td class="border-0 text-center d-none">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
-                                            disabled value='-'>
-                                    </td>
-                                @endif
-                            </tr>
-                            <tr>
-
-                                @php
-                                    $booked_pax_final_total = 0;
-                                @endphp
-                                <td class="fs-9 text-dark text-nowrap">Total</td>
-                                @if ($flight_details['flight']['capacity_f'] != null)
                                     @php
                                         $total_value = 0;
                                         if ($flight_details['flight']['sector_ldm'] != '[]') {
                                             foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                                $total_value += is_numeric($item['pax_a_booked'])
-                                                    ? $item['pax_a_booked']
+                                                $total_value += is_numeric($item['pax_c_booked'])
+                                                    ? $item['pax_c_booked']
                                                     : 0;
                                             }
                                         }
-                                        $total_value += is_numeric($flight_details['flight']['pax_a_booked'])
-                                            ? $flight_details['flight']['pax_a_booked']
+                                        $total_value += is_numeric($flight_details['flight']['pax_c_booked'])
+                                            ? $flight_details['flight']['pax_c_booked']
+                                            : 0;
+                                        $booked_pax_final_total += $total_value;
+                                    @endphp
+                                    <input type="text" name="text" placeholder="-" id="bookpaxbtotal"
+                                           value="{{ $total_value == 0 ? '' : $total_value }}" autocomplete="off"
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" disabled>
+                                </td>
+                            @else
+                                <td class="border-0 d-none"></td>
+                            @endif
+                            @if ($flight_details['flight']['capacity_s'] != null || $flight_details['flight']['capacity_w'] != null)
+                                <td class="border-0 text-center">
+                                    @php
+                                        $total_value = 0;
+                                        if ($flight_details['flight']['sector_ldm'] != '[]') {
+                                            foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                                $total_value += is_numeric($item['pax_w_booked'])
+                                                    ? $item['pax_w_booked']
+                                                    : 0;
+                                            }
+                                        }
+                                        $total_value += is_numeric($flight_details['flight']['pax_w_booked'])
+                                            ? $flight_details['flight']['pax_w_booked']
                                             : 0;
 
                                         $booked_pax_final_total += $total_value;
                                     @endphp
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="text" placeholder="-" id="bookpaxatotal"
-                                            value="{{ $total_value == 0 ? '' : $total_value }}" autocomplete="off"
-                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0">
-                                    </td>
-                                @else
-                                    <td class="border-0 d-none"></td>
-                                @endif
-                                @if ($flight_details['flight']['capacity_j'] != null)
-                                    <td class="border-0 text-center">
-                                        @php
-                                            $total_value = 0;
-                                            if ($flight_details['flight']['sector_ldm'] != '[]') {
-                                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                                    $total_value += is_numeric($item['pax_c_booked'])
-                                                        ? $item['pax_c_booked']
-                                                        : 0;
-                                                }
-                                            }
-                                            $total_value += is_numeric($flight_details['flight']['pax_c_booked'])
-                                                ? $flight_details['flight']['pax_c_booked']
-                                                : 0;
-                                            $booked_pax_final_total += $total_value;
-                                        @endphp
-                                        <input type="text" name="text" placeholder="-" id="bookpaxbtotal"
-                                            value="{{ $total_value == 0 ? '' : $total_value }}" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @elseif($flight_details['flight']['capacity_c'] != null)
-                                    <td class="border-0 text-center">
-                                        @php
-                                            $total_value = 0;
-                                            if ($flight_details['flight']['sector_ldm'] != '[]') {
-                                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                                    $total_value += is_numeric($item['pax_c_booked'])
-                                                        ? $item['pax_c_booked']
-                                                        : 0;
-                                                }
-                                            }
-                                            $total_value += is_numeric($flight_details['flight']['pax_c_booked'])
-                                                ? $flight_details['flight']['pax_c_booked']
-                                                : 0;
-                                            $booked_pax_final_total += $total_value;
-                                        @endphp
-                                        <input type="text" name="text" placeholder="-" id="bookpaxbtotal"
-                                            value="{{ $total_value == 0 ? '' : $total_value }}" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @else
-                                    <td class="border-0 d-none"></td>
-                                @endif
-                                @if ($flight_details['flight']['capacity_s'] != null)
-                                    <td class="border-0 text-center">
-                                        @php
-                                            $total_value = 0;
-                                            if ($flight_details['flight']['sector_ldm'] != '[]') {
-                                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                                    $total_value += is_numeric($item['pax_w_booked'])
-                                                        ? $item['pax_w_booked']
-                                                        : 0;
-                                                }
-                                            }
-                                            $total_value += is_numeric($flight_details['flight']['pax_w_booked'])
-                                                ? $flight_details['flight']['pax_w_booked']
-                                                : 0;
-
-                                            $booked_pax_final_total += $total_value;
-                                        @endphp
-                                        <input type="text" name="text" autocomplete="off" id="bookpaxctotal"
-                                            value="{{ $total_value == 0 ? '' : $total_value }}" placeholder="-"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @elseif($flight_details['flight']['capacity_w'] != null)
-                                    <td class="border-0 text-center">
-                                        @php
-                                            $total_value = 0;
-                                            if ($flight_details['flight']['sector_ldm'] != '[]') {
-                                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                                    $total_value += is_numeric($item['pax_w_booked'])
-                                                        ? $item['pax_w_booked']
-                                                        : 0;
-                                                }
-                                            }
-                                            $total_value += is_numeric($flight_details['flight']['pax_w_booked'])
-                                                ? $flight_details['flight']['pax_w_booked']
-                                                : 0;
-
-                                            $booked_pax_final_total += $total_value;
-                                        @endphp
-                                        <input type="text" name="text" autocomplete="off" id="bookpaxctotal"
-                                            value="{{ $total_value == 0 ? '' : $total_value }}" placeholder="-"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @else
-                                    <td class="border-0 d-none"></td>
-                                @endif
-                                @if ($flight_details['flight']['capacity_m'] != null)
-                                    <td class="border-0 text-center">
-                                        @php
-                                            $total_value = 0;
-                                            if ($flight_details['flight']['sector_ldm'] != '[]') {
-                                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                                    $total_value += is_numeric($item['pax_y_booked'])
-                                                        ? $item['pax_y_booked']
-                                                        : 0;
-                                                }
-                                            }
-                                            $total_value += is_numeric($flight_details['flight']['pax_y_booked'])
-                                                ? $flight_details['flight']['pax_y_booked']
-                                                : 0;
-
-                                            $booked_pax_final_total += $total_value;
-                                        @endphp
-                                        <input type="text" name="text" autocomplete="off" id="bookpaxdtotal"
-                                            value="{{ $total_value == 0 ? '' : $total_value }}"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                            placeholder="-">
-                                    </td>
-                                @elseif($flight_details['flight']['capacity_y'] != null)
-                                    <td class="border-0 text-center">
-                                        @php
-                                            $total_value = 0;
-                                            if ($flight_details['flight']['sector_ldm'] != '[]') {
-                                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                                    $total_value += is_numeric($item['pax_y_booked'])
-                                                        ? $item['pax_y_booked']
-                                                        : 0;
-                                                }
-                                            }
-                                            $total_value += is_numeric($flight_details['flight']['pax_y_booked'])
-                                                ? $flight_details['flight']['pax_y_booked']
-                                                : 0;
-
-                                            $booked_pax_final_total += $total_value;
-                                        @endphp
-                                        <input type="text" name="text" autocomplete="off" id="bookpaxdtotal"
-                                            value="{{ $total_value == 0 ? '' : $total_value }}"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                            placeholder="-">
-                                    </td>
-                                @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
-                                    <td class="border-0 text-center">
-                                        @php
-                                            $total_value = 0;
-                                            if ($flight_details['flight']['sector_ldm'] != '[]') {
-                                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                                    $total_value += is_numeric($item['pax_y_booked'])
-                                                        ? $item['pax_y_booked']
-                                                        : 0;
-                                                }
-                                            }
-                                            $total_value += is_numeric($flight_details['flight']['pax_y_booked'])
-                                                ? $flight_details['flight']['pax_y_booked']
-                                                : 0;
-
-                                            $booked_pax_final_total += $total_value;
-                                        @endphp
-                                        <input type="text" name="text" autocomplete="off" id="bookpaxdtotal"
-                                            value="{{ $total_value == 0 ? '' : $total_value }}"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                            placeholder="-">
-                                    </td>
-                                @else
-                                    <td class="border-0 d-none"></td>
-                                @endif
-
-                                <td class="border-0 text-center">
-
-                                    <input type="text" name="text" autocomplete="off" id="all_book_pax_total"
-                                        value="{{ $booked_pax_final_total == 0 ? '' : $booked_pax_final_total }}"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                        placeholder="-">
+                                    <input type="text" name="text" autocomplete="off" id="bookpaxctotal"
+                                           value="{{ $total_value == 0 ? '' : $total_value }}" placeholder="-"
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" disabled>
                                 </td>
+                            @else
+                                <td class="border-0 d-none"></td>
+                            @endif
+
+                            @if ($flight_details['flight']['capacity_m'] != null || $flight_details['flight']['capacity_y'] != null || $flight_details['airline']['flag_mvt_ldm'] == 1)
                                 <td class="border-0 text-center">
                                     @php
                                         $total_value = 0;
                                         if ($flight_details['flight']['sector_ldm'] != '[]') {
                                             foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                                $total_value += is_numeric($item['pax_inf_booked'])
-                                                    ? $item['pax_inf_booked']
+                                                $total_value += is_numeric($item['pax_y_booked'])
+                                                    ? $item['pax_y_booked']
                                                     : 0;
                                             }
                                         }
-                                        $total_value += is_numeric($flight_details['flight']['pax_inf_booked'])
-                                            ? $flight_details['flight']['pax_inf_booked']
+                                        $total_value += is_numeric($flight_details['flight']['pax_y_booked'])
+                                            ? $flight_details['flight']['pax_y_booked']
                                             : 0;
+
+                                        $booked_pax_final_total += $total_value;
                                     @endphp
-                                    <input type="text" name="text" autocomplete="off"
-                                        value="{{ $total_value == 0 ? '' : $total_value }}" id="bookedINFTotal"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                        placeholder="-">
+                                    <input type="text" name="text" autocomplete="off" id="bookpaxdtotal"
+                                           value="{{ $total_value == 0 ? '' : $total_value }}"
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                           placeholder="-">
                                 </td>
-                            </tr>
-                            <tr class="">
-                                <td class="fs-9 text-dark">Available</td>
-                                @if ($flight_details['flight']['capacity_f'] != null)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @else
-                                    <td class="border-0 text-center d-none">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @endif
-                                @if ($flight_details['flight']['capacity_j'] != null)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @elseif($flight_details['flight']['capacity_c'] != null)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @else
-                                    <td class="border-0 text-center d-none">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @endif
+                            @else
+                                <td class="border-0 d-none"></td>
+                            @endif
 
-                                @if ($flight_details['flight']['capacity_s'] != null)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @elseif($flight_details['flight']['capacity_w'] != null)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @else
-                                    <td class="border-0 text-center d-none">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @endif
+                            <td class="border-0 text-center">
 
-                                @if ($flight_details['flight']['capacity_m'] != null)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @elseif($flight_details['flight']['capacity_y'] != null)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @else
-                                    <td class="border-0 text-center d-none">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                    </td>
-                                @endif
+                                <input type="text" name="text" autocomplete="off" id="all_book_pax_total"
+                                       value="{{ $booked_pax_final_total == 0 ? '' : $booked_pax_final_total }}"
+                                       class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                       placeholder="-">
+                            </td>
+                            <td class="border-0 text-center">
+                                @php
+                                    $total_value = 0;
+                                    if ($flight_details['flight']['sector_ldm'] != '[]') {
+                                        foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                            $total_value += is_numeric($item['pax_inf_booked'])
+                                                ? $item['pax_inf_booked']
+                                                : 0;
+                                        }
+                                    }
+                                    $total_value += is_numeric($flight_details['flight']['pax_inf_booked'])
+                                        ? $flight_details['flight']['pax_inf_booked']
+                                        : 0;
+                                @endphp
+                                <input type="text" name="text" autocomplete="off"
+                                       value="{{ $total_value == 0 ? '' : $total_value }}" id="bookedINFTotal"
+                                       class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                       placeholder="-">
+                            </td>
+                        </tr>
+                        <tr class="">
+                            <td class="fs-9 text-dark">Available</td>
+                            @if ($flight_details['flight']['capacity_f'] != null)
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
+                            @else
+                                <td class="border-0 text-center d-none">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                            @endif
+                            @if ($flight_details['flight']['capacity_j'] != null)
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
-                            </tr>
+                            @elseif($flight_details['flight']['capacity_c'] != null)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                            @else
+                                <td class="border-0 text-center d-none">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                            @endif
+
+                            @if ($flight_details['flight']['capacity_s'] != null)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                            @elseif($flight_details['flight']['capacity_w'] != null)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                            @else
+                                <td class="border-0 text-center d-none">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                            @endif
+
+                            @if ($flight_details['flight']['capacity_m'] != null)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                            @elseif($flight_details['flight']['capacity_y'] != null)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                            @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                            @else
+                                <td class="border-0 text-center d-none">
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                            @endif
+                            <td class="border-0 text-center">
+                                <input type="text" name="text" autocomplete="off"
+                                       class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                            </td>
+                            <td class="border-0 text-center">
+                                <input type="text" name="text" autocomplete="off"
+                                       class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -2609,9 +2526,9 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                             </td>
                             <td class="border-0 text-center">
 
-                                <input type="text" name="text" autocomplete="off"
+                                <input type="text" name="pax_type_jmp" autocomplete="off"  id="pax_type_jmp"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    value="" placeholder="-">
+                                    value="{{ $flight_details['flight']['pax_jmp_actual'] }}" placeholder="-">
 
                             </td>
                         </tr>
@@ -3931,6 +3848,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
     });
 
     //Booked Pax Total Calculation
+
     function calculateBookedPaxTotal() {
         let bookpaxtotal = 0;
         let bookatotal = 0;
@@ -3939,137 +3857,122 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
         let bookdtotal = 0;
         let bookINFTotal = 0;
 
-
         document.querySelectorAll('.bookpax-input').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            const value = parseFloat(input.value) || 0;
             bookpaxtotal += value;
         });
         document.querySelectorAll('.booked-inf').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            const value = parseFloat(input.value) || 0;
             bookINFTotal += value;
         });
         document.querySelectorAll('.book-a-pax').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            const value = parseFloat(input.value) || 0;
             bookatotal += value;
         });
         document.querySelectorAll('.book-b-pax').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            const value = parseFloat(input.value) || 0;
             bookbtotal += value;
         });
         document.querySelectorAll('.book-c-pax').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            const value = parseFloat(input.value) || 0;
             bookctotal += value;
         });
         document.querySelectorAll('.book-d-pax').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            const value = parseFloat(input.value) || 0;
             bookdtotal += value;
         });
 
+        // Function to safely update value if element exists
+        function updateElementValue(id, value) {
+            let element = document.getElementById(id);
+            if (element) {
+                element.value = value;
+            }
+        }
 
-        // Update the total field
-        document.getElementById('bookpax_total').value = bookpaxtotal;
-        document.getElementById('bookpaxatotal').value = bookatotal;
-        document.getElementById('bookpaxbtotal').value = bookbtotal;
-        document.getElementById('bookpaxctotal').value = bookctotal;
-        document.getElementById('bookpaxdtotal').value = bookdtotal;
-        document.getElementById('all_book_pax_total').value = bookpaxtotal;
-        document.getElementById('bookedINFTotal').value = bookINFTotal;
+        // Update the total fields only if they exist
+        updateElementValue('bookpax_total', bookpaxtotal);
+        updateElementValue('bookpaxatotal', bookatotal);
+        updateElementValue('bookpaxbtotal', bookbtotal);
+        updateElementValue('bookpaxctotal', bookctotal);
+        updateElementValue('bookpaxdtotal', bookdtotal);
+        updateElementValue('all_book_pax_total', bookpaxtotal);
+        updateElementValue('bookedINFTotal', bookINFTotal);
     }
 
-    document.querySelectorAll('.bookpax-input').forEach(input => {
-        input.addEventListener('input', calculateBookedPaxTotal);
-    });
-    document.querySelectorAll('.booked-inf').forEach(input => {
-        input.addEventListener('input', calculateBookedPaxTotal);
-    });
-    document.querySelectorAll('.book-a-pax').forEach(input => {
-        input.addEventListener('input', calculateBookedPaxTotal);
-    });
-    document.querySelectorAll('.book-b-pax').forEach(input => {
-        input.addEventListener('input', calculateBookedPaxTotal);
-    });
-    document.querySelectorAll('.book-c-pax').forEach(input => {
-        input.addEventListener('input', calculateBookedPaxTotal);
-    });
-    document.querySelectorAll('.book-d-pax').forEach(input => {
-        input.addEventListener('input', calculateBookedPaxTotal);
-    });
+    // Attach event listeners to inputs
+    document.querySelectorAll('.bookpax-input, .booked-inf, .book-a-pax, .book-b-pax, .book-c-pax, .book-d-pax')
+        .forEach(input => input.addEventListener('input', calculateBookedPaxTotal));
+
+
+
     // End Booked Pax Total Calculation
 
 
     //Actual Pax Total Calculation
+    
     function calculateActualPaxTotal() {
-        let actualpaxtotal = 0;
-        let actualINFtotal = 0;
-        let actualJMPtotal = 0;
-        let actualatotal = 0;
-        let actualbtotal = 0;
-        let actualctotal = 0;
-        let actualdtotal = 0;
+            let actualpaxtotal = 0;
+            let actualINFtotal = 0;
+            let actualJMPtotal = 0;
+            let actualatotal = 0;
+            let actualbtotal = 0;
+            let actualctotal = 0;
+            let actualdtotal = 0;
 
+            document.querySelectorAll('.actual-pax-input').forEach(input => {
+                const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+                actualpaxtotal += value;
+            });
+            document.querySelectorAll('.actual-inf').forEach(input => {
+                const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+                actualINFtotal += value;
+            });
+            document.querySelectorAll('.actual-jmp').forEach(input => {
+                const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+                actualJMPtotal += value;
+            });
+            document.querySelectorAll('.actual-a-pax').forEach(input => {
+                const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+                actualatotal += value;
+            });
+            document.querySelectorAll('.actual-b-pax').forEach(input => {
+                const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+                actualbtotal += value;
+            });
+            document.querySelectorAll('.actual-c-pax').forEach(input => {
+                const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+                actualctotal += value;
+            });
+            document.querySelectorAll('.actual-d-pax').forEach(input => {
+                const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+                actualdtotal += value;
+            });
 
-        document.querySelectorAll('.actual-pax-input').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
-            actualpaxtotal += value;
-        });
-        document.querySelectorAll('.actual-inf').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
-            actualINFtotal += value;
-        });
-        document.querySelectorAll('.actual-jmp').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
-            actualJMPtotal += value;
-        });
-        document.querySelectorAll('.actual-a-pax').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
-            actualatotal += value;
-        });
-        document.querySelectorAll('.actual-b-pax').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
-            actualbtotal += value;
-        });
-        document.querySelectorAll('.actual-c-pax').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
-            actualctotal += value;
-        });
-        document.querySelectorAll('.actual-d-pax').forEach(input => {
-            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
-            actualdtotal += value;
-        });
+        // Function to safely update value if element exists
+        function updateElementValue(id, value) {
+            let element = document.getElementById(id);
+            if (element) {
+                element.value = value;
+            }
+        }
 
-
-        // Update the total field
-        document.getElementById('actualpax_total').value = actualpaxtotal;
-        document.getElementById('actualINFTotal').value = actualINFtotal;
-        document.getElementById('actualJMPTotal').value = actualJMPtotal;
-        document.getElementById('actualpaxatotal').value = actualatotal;
-        document.getElementById('actualpaxbtotal').value = actualbtotal;
-        document.getElementById('actualpaxctotal').value = actualctotal;
-        document.getElementById('actualpaxdtotal').value = actualdtotal;
-        document.getElementById('all_actual_pax_total').value = actualpaxtotal;
+        // Update the total fields only if they exist
+        updateElementValue('actualpax_total', actualpaxtotal);
+        updateElementValue('actualINFTotal', actualINFtotal);
+        updateElementValue('actualJMPTotal', actualJMPtotal);
+        updateElementValue('actualpaxatotal', actualatotal);
+        updateElementValue('actualpaxbtotal', actualbtotal);
+        updateElementValue('actualpaxctotal', actualctotal);
+        updateElementValue('actualpaxdtotal', actualdtotal);
+        updateElementValue('all_actual_pax_total', actualpaxtotal);
     }
 
-    document.querySelectorAll('.actual-pax-input').forEach(input => {
-        input.addEventListener('input', calculateActualPaxTotal);
-    });
-    document.querySelectorAll('.actual-inf').forEach(input => {
-        input.addEventListener('input', calculateActualPaxTotal);
-    });
-    document.querySelectorAll('.actual-jmp').forEach(input => {
-        input.addEventListener('input', calculateActualPaxTotal);
-    });
-    document.querySelectorAll('.actual-a-pax').forEach(input => {
-        input.addEventListener('input', calculateActualPaxTotal);
-    });
-    document.querySelectorAll('.actual-b-pax').forEach(input => {
-        input.addEventListener('input', calculateActualPaxTotal);
-    });
-    document.querySelectorAll('.actual-c-pax').forEach(input => {
-        input.addEventListener('input', calculateActualPaxTotal);
-    });
-    document.querySelectorAll('.actual-d-pax').forEach(input => {
-        input.addEventListener('input', calculateActualPaxTotal);
-    });
+    // Attach event listeners to inputs
+
+    document.querySelectorAll('.actual-pax-input, .actual-inf, .actual-jmp, .actual-a-pax, .actual-b-pax, .actual-c-pax, .actual-d-pax')
+        .forEach(input => input.addEventListener('input', calculateActualPaxTotal));
+
     // End Actual Pax Total Calculation
 
 
