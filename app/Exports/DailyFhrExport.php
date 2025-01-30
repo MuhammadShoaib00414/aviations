@@ -29,7 +29,7 @@ class DailyFhrExport implements WithMultipleSheets
 
         // Create a sheet for each day
         foreach ($groupedByDay as $day => $data) {
-            $sheets[] = new SingleDailyFhrSheet($day, $data);
+            $sheets[] = new singleDailyFhrSheet($day, $data);
         }
 
         return $sheets;

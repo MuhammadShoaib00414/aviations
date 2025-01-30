@@ -11,7 +11,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep">Library Settings</a></li>
+                <li><a href="#" class="secondStep w-200px">Library Settings</a></li>
             </ul>
         </div>
     </div>

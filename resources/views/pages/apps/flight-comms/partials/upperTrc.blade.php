@@ -135,7 +135,7 @@
                             </div>
                         </td>
                         <td class="fs-8 text-end ps-3 w-lg-70px w-md-25px">Captain</td>
-                        <td colspan="3" class="fs-8 text-start border-bottom border-white border-4 pe-2 pe-xxl-5">
+                        <td colspan="3" class="fs-8 text-end border-bottom border-white border-4">
                             <div class="greysmallFeild ps-2">
                                 {{ $flight_details['flight']['trcs']['captain'] }}
                             </div>
@@ -161,7 +161,7 @@
                             </div>
                         </td>
                         <td class="fs-8 text-end ps-3 w-lg-70px w-md-25px">RTOW</td>
-                        <td class="fs-8 text-center w-lg-100px border-bottom border-white border-4">
+                        <td class="fs-8 text-end border-bottom border-white border-4">
                             <div class="greysmallFeild w-lg-65px">
                                 {{ $flight_details['flight']['trcs']['rtow'] }}
                             </div>
@@ -291,7 +291,7 @@
                                 : 0;
                     @endphp
                     <tr>
-                        <td class="d-flex pt-2 fs-2 fw-bolder text-danger ps-3">
+                        <td class="d-flex pt-2 fs-3 fw-bolder text-danger ps-3">
                             @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                 PAX &nbsp; &nbsp;:
                                 {{ $flight_details['flight']['pax_mvt_total'] }} +
@@ -315,7 +315,7 @@
                                 @endif
                             @endif
                         </td>
-                        <td class="d-flex pt-2 fs-2 fw-bolder text-danger ps-3">
+                        <td class="d-flex pt-2 fs-3 fw-bolder text-danger ps-3">
                             @if ($total_bags != 0)
                                 BAGS : {{ $total_bags }} PCs
                             @endif

@@ -229,6 +229,7 @@ class OTPNetworkController extends Controller
                 'ac' => $aircraft->name ?? '',
                 'ac_type' => $aircraft_type->icao ?? '',
                 'std' => $flight->std ? \Carbon\Carbon::parse($flight->std)->format('d-M-y H:i') : '---',
+                'atd' => $flight->atd ? \Carbon\Carbon::parse($flight->atd)->format('d-M-y H:i') : '---',
                 'ptd' => $flight->ptd ? \Carbon\Carbon::parse($flight->ptd)->format('H:i') : '---',
                 'etd' => $flight->etd ? \Carbon\Carbon::parse($flight->etd)->format('H:i') : '---',
                 'abn' => $flight->abn ? \Carbon\Carbon::parse($flight->abn)->format('H:i') : '---',
