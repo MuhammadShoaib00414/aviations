@@ -155,7 +155,7 @@ class DashboardController extends Controller
                 'publicHolidays', 'licenceAproval', 'leaves', 'leavetypes',
                 'employees', 'employee', 'userDetail', 'attendances', 'read_and_sign',
                 'read_and_sign_count', 'onTimeData', 'within30MinData', 'within15MinData',
-                'above60MinData', 'airportLabels','flight_count',
+                'above60MinData', 'airportLabels','flight_count','arrivalAirlineData'
             ));
 
     }

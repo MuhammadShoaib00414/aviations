@@ -494,20 +494,21 @@
                         @if ($flight->capacity_f != null)
                             <td style="background: #edeff5 !important;"
                                 class="text-center border-bottom border-3 border-light border-end">
-                                {{ $flight->capacity_f }}
+                                {{ $flight_details['flight']['capacity_f'] }}
                             </td>
                         @endif
 
 
-                        @if ($flight->capacity_j != null)
+                        @if (!empty($flight->capacity_j))
                             <td style="background: #edeff5 !important;"
                                 class="text-center border-bottom border-3 border-light border-end">
-                                {{ $flight->capacity_j }}
+                                {{ $flight_details['flight']['capacity_j'] }}
                             </td>
-                        @elseif ($flight->capacity_c != null)
+                        @elseif (!empty($flight->capacity_c))
                             <td style="background: #edeff5 !important;"
                                 class="text-center border-bottom border-3 border-light border-end">
-                                {{ $flight->capacity_c }}
+                                {{ $flight_details['flight']['capacity_c'] }}
+
                             </td>
                         @endif
 
@@ -516,12 +517,12 @@
                         @if ($flight->capacity_s != null)
                             <td style="background: #edeff5 !important;"
                                 class="text-center border-bottom border-3 border-light border-end">
-                                {{ $flight->capacity_s }}
+                                {{ $flight_details['flight']['capacity_s'] }}
                             </td>
                         @elseif ($flight->capacity_w != null)
                             <td style="background: #edeff5 !important;"
                                 class="text-center border-bottom border-3 border-light border-end">
-                                {{ $flight->capacity_w }}
+                                {{ $flight_details['flight']['capacity_w'] }}
                             </td>
                         @endif
 
@@ -530,12 +531,12 @@
                         @if ($flight->capacity_m != null)
                             <td style="background: #edeff5 !important;"
                                 class="text-center border-bottom border-3 border-light border-end">
-                                {{ $flight->capacity_m }}
+                                {{ $flight_details['flight']['capacity_m'] }}
                             </td>
                         @elseif ($flight->capacity_y != null)
                             <td style="background: #edeff5 !important;"
                                 class="text-center border-bottom border-3 border-light border-end">
-                                {{ $flight->capacity_y }}
+                                {{ $flight_details['flight']['capacity_y'] }}
                             </td>
                         @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
                             <td style="background: #edeff5 !important;"
@@ -716,19 +717,19 @@
 
                                                 // Calculate total
                                                 $total =
-                                                    floatval(str_replace(',', '', $cargo_pcs ?? 0)) +
-                                                    floatval(str_replace(',', '', $cargo ?? 0)) +
-                                                    floatval(str_replace(',', '', $baggage_pcs ?? 0)) +
-                                                    floatval(str_replace(',', '', $baggage ?? 0)) +
-                                                    floatval(str_replace(',', '', $mail_pcs ?? 0)) +
-                                                    floatval(str_replace(',', '', $mail ?? 0)) +
-                                                    floatval(str_replace(',', '', $eic_pcs ?? 0)) +
-                                                    floatval(str_replace(',', '', $eic ?? 0)) +
-                                                    floatval(str_replace(',', '', $transit_pcs ?? 0)) +
-                                                    floatval(str_replace(',', '', $transit ?? 0));
+                                                (float) str_replace(',', '', $cargo_pcs) +
+                                                (float) str_replace(',', '', $cargo) +
+                                                (float) str_replace(',', '', $baggage_pcs) +
+                                                (float) str_replace(',', '', $baggage) +
+                                                (float) str_replace(',', '', $mail_pcs) +
+                                                (float) str_replace(',', '', $mail) +
+                                                (float) str_replace(',', '', $eic_pcs) +
+                                                (float) str_replace(',', '', $eic) +
+                                                (float) str_replace(',', '', $transit_pcs) +
+                                                (float) str_replace(',', '', $transit);
 
                                                 // Format total with commas
-                                                $formatted_total = number_format($total);
+                                               $formatted_total = ($total > 0) ? number_format($total) : '';
                                             @endphp
 
                                             {{ $formatted_total }}

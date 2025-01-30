@@ -6,7 +6,7 @@
             <!--begin::Title-->
             <h3 class="card-title align-items-start flex-column">
                 <span class="card-label fw-bold text-dark me-0">OTP By Airline - Arrival</span>
-                <span class="text-gray-400 mt-1 fw-semibold fs-6">Total : 2756 Flights</span>
+                <span class="text-gray-400 mt-1 fw-semibold fs-6">Total : {{ array_sum(array_column($arrivalAirlineData, 'total_flights')) }} Flights</span>
             </h3>
             <!--end::Title-->
         </div>
@@ -14,9 +14,10 @@
         <!--begin::Body-->
         <div class="card-body px-5 pt-1 mb-3 arilinePunctualityCol mh-275px overflow-auto">
 
-            <!--begin::Item-->
+
+            @foreach ($arrivalAirlineData as $airlineId => $data)
             <div class="d-flex flex-stack">
-                <!--begin::Wrapper-->
+
                 <div class="d-flex flex-column align-items-center me-3">
                     <!--begin::Logo-->
                     <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/12.png') }}">
@@ -25,9 +26,7 @@
                             </span>
                     <!--end::Logo-->
                 </div>
-                <!--end::Wrapper-->
 
-                <!--begin::Statistics-->
                 <div class="progressBars w-100">
                     <div class="d-flex align-items-center w-100 justify-content-end float-end">
                         <!--begin::Value-->
@@ -108,11 +107,9 @@
                     </div>
 
                 </div>
-                <!--end::Statistics-->
             </div>
-            <!--end::Item-->
+            @endforeach
 
-            <!--begin::Separator-->
             <div class="separator separator-dashed my-3"></div>
             <!--end::Separator-->
 
