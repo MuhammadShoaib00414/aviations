@@ -461,42 +461,43 @@
                     <table>
                         <thead>
                             @if ($flight_details['flight']['capacity_f'] != null)
-                                <th class="text-center fs-8 fw-semibold">F</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">F</th>
                             @else
-                                <th class="text-center fs-8 fw-semibold d-none"></th>
+                                <th class="text-center fs-8 fw-semibold ps-3 d-none"></th>
                             @endif
 
                             @if ($flight_details['flight']['capacity_j'] != null)
-                                <th class="text-center fs-8 fw-semibold">J</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">J</th>
                             @elseif($flight_details['flight']['capacity_c'] != null)
-                                <th class="text-center fs-8 fw-semibold">C</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">C</th>
                             @else
                                 <td class="d-none"></td>
                             @endif
                             @if ($flight_details['flight']['capacity_s'] != null)
-                                <th class="text-center fs-8 fw-semibold">S</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">S</th>
                             @elseif($flight_details['flight']['capacity_w'] != null)
-                                <th class="text-center fs-8 fw-semibold">W</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">W</th>
                             @else
                                 <td class="border-0 d-none"></td>
                             @endif
 
                             @if ($flight_details['flight']['capacity_m'] != null)
-                                <th class="text-center fs-8 fw-semibold">M</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">M</th>
                             @elseif($flight_details['flight']['capacity_y'] != null)
-                                <th class="text-center fs-8 fw-semibold">Y</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">Y</th>
                             @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
-                                <th class="text-center fs-8 fw-semibold">Y</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">Y</th>
                             @else
                                 <td class="d-none"></td>
                             @endif
+                            <th class="text-center fs-8 fw-semibold ps-3">Total</th>
 
                         </thead>
                         <tbody>
                             <tr>
                                 @if ($flight_details['flight']['capacity_f'] != null)
                                     <td class="border-bottom border-white border-3 ps-3">
-                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                             {{ $flight_details['flight']['capacity_f'] }}
                                         </div>
                                     </td>
@@ -506,14 +507,14 @@
 
                                 @if ($flight_details['flight']['capacity_j'] != null)
                                     <td class="border-bottom border-white border-3 ps-3">
-                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                             {{ $flight_details['flight']['capacity_j'] }}
                                         </div>
 
                                     </td>
                                 @elseif($flight_details['flight']['capacity_c'] != null)
                                     <td class="border-bottom border-white border-3 ps-3">
-                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                             {{ $flight_details['flight']['capacity_c'] }}
                                         </div>
                                     </td>
@@ -523,13 +524,13 @@
 
                                 @if ($flight_details['flight']['capacity_s'] != null)
                                     <td class="border-bottom border-white border-3 ps-3">
-                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                             {{ $flight_details['flight']['capacity_s'] }}
                                         </div>
                                     </td>
                                 @elseif($flight_details['flight']['capacity_w'] != null)
                                     <td class="border-bottom border-white border-3 ps-3">
-                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                        <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                             {{ $flight_details['flight']['capacity_w'] }}
                                         </div>
                                     </td>
@@ -542,19 +543,19 @@
                                         @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                             @if ($flight_details['flight']['capacity_y'] != null)
                                                 <div
-                                                    class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                    class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                                     {{ $flight_details['flight']['capacity_y'] }}
                                                 </div>
                                             @endif
                                         @else
                                             @if ($flight_details['flight']['capacity_m'] == null)
                                                 <div
-                                                    class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                    class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                                     {{ $flight_details['flight']['capacity_y'] }}
                                                 </div>
                                             @elseif ($flight_details['flight']['capacity_m'] != null)
                                                 <div
-                                                    class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                    class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                                     {{ $flight_details['flight']['capacity_m'] }}
                                                 </div>
                                             @endif
@@ -565,19 +566,19 @@
                                         @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                             @if ($flight_details['flight']['capacity_y'] != null)
                                                 <div
-                                                    class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                    class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                                     {{ $flight_details['flight']['capacity_y'] }}
                                                 </div>
                                             @endif
                                         @else
                                             @if ($flight_details['flight']['capacity_m'] == null)
                                                 <div
-                                                    class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                    class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                                     {{ $flight_details['flight']['capacity_y'] }}
                                                 </div>
                                             @elseif ($flight_details['flight']['capacity_m'] != null)
                                                 <div
-                                                    class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                    class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                                     {{ $flight_details['flight']['capacity_m'] }}
                                                 </div>
                                             @endif
@@ -588,19 +589,19 @@
                                         @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                             @if ($flight_details['flight']['capacity_y'] != null)
                                                 <div
-                                                    class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                    class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                                     {{ $flight_details['flight']['capacity_y'] }}
                                                 </div>
                                             @endif
                                         @else
                                             @if ($flight_details['flight']['capacity_m'] == null)
                                                 <div
-                                                    class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                    class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                                     {{ $flight_details['flight']['capacity_y'] }}
                                                 </div>
                                             @elseif ($flight_details['flight']['capacity_m'] != null)
                                                 <div
-                                                    class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                    class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                                     {{ $flight_details['flight']['capacity_m'] }}
                                                 </div>
                                             @endif
@@ -609,7 +610,10 @@
                                 @else
                                     <td class="d-none"></td>
                                 @endif
-
+                                <td class="border-bottom border-white border-3 ps-3">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
+                                    </div>
+                                </td>
 
                             </tr>
                         </tbody>
@@ -624,57 +628,57 @@
                     <table>
                         <thead>
                             @if ($flight_details['flight']['capacity_f'] != null)
-                                <th class="text-center fs-8 fw-semibold">F</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">F</th>
                             @else
-                                <th class="text-center fs-8 fw-semibold d-none"></th>
+                                <th class="text-center fs-8 fw-semibold ps-3 d-none"></th>
                             @endif
 
                             @if ($flight_details['flight']['capacity_j'] != null)
-                                <th class="text-center fs-8 fw-semibold">J</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">J</th>
                             @elseif($flight_details['flight']['capacity_c'] != null)
-                                <th class="text-center fs-8 fw-semibold">C</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">C</th>
                             @else
                                 <td class="d-none"></td>
                             @endif
                             @if ($flight_details['flight']['capacity_s'] != null)
-                                <th class="text-center fs-8 fw-semibold">S</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">S</th>
                             @elseif($flight_details['flight']['capacity_w'] != null)
-                                <th class="text-center fs-8 fw-semibold">W</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">W</th>
                             @else
                                 <td class="border-0 d-none"></td>
                             @endif
 
                             @if ($flight_details['flight']['capacity_m'] != null)
-                                <th class="text-center fs-8 fw-semibold">M</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">M</th>
                             @elseif($flight_details['flight']['capacity_y'] != null)
-                                <th class="text-center fs-8 fw-semibold">Y</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">Y</th>
                             @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
-                                <th class="text-center fs-8 fw-semibold">Y</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">Y</th>
                             @else
                                 <td class="d-none"></td>
                             @endif
-                            <th class="text-center fs-8 fw-semibold">INF</th>
+                            <th class="text-center fs-8 fw-semibold ps-3">INF</th>
 
                         </thead>
                         <tbody>
                             @if ($flight_details['flight']['capacity_f'] != null)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_a_booked'] ?? '-' }}
                                     </div>
                                 </td>
                             @else
-                                <th class="text-center fs-8 fw-semibold d-none"></th>
+                                <th class="text-center fs-8 fw-semibold ps-3 d-none"></th>
                             @endif
                             @if ($flight_details['flight']['capacity_j'] != null)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_c_booked'] ?? '-' }}
                                     </div>
                                 </td>
                             @elseif($flight_details['flight']['capacity_c'] != null)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_c_booked'] ?? '-' }}
                                     </div>
                                 </td>
@@ -683,13 +687,13 @@
                             @endif
                             @if ($flight_details['flight']['capacity_s'] != null)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_w_booked'] ?? '-' }}
                                     </div>
                                 </td>
                             @elseif($flight_details['flight']['capacity_w'] != null)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_w_booked'] ?? '-' }}
                                     </div>
                                 </td>
@@ -698,19 +702,19 @@
                             @endif
                             @if ($flight_details['flight']['capacity_m'] != null)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_y_booked'] ?? '-' }}
                                     </div>
                                 </td>
                             @elseif($flight_details['flight']['capacity_y'] != null)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_y_booked'] ?? '-' }}
                                     </div>
                                 </td>
                             @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_y_booked'] ?? '-' }}
                                     </div>
                                 </td>
@@ -719,7 +723,7 @@
                             @endif
 
                             <td class="ps-3">
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                     {{ $flight_details['flight']['pax_inf_booked'] ?? '-' }}
                                 </div>
                             </td>
@@ -735,58 +739,58 @@
                     <table>
                         <thead>
                             @if ($flight_details['flight']['capacity_f'] != null)
-                                <th class="text-center fs-8 fw-semibold">F</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">F</th>
                             @else
-                                <th class="text-center fs-8 fw-semibold d-none"></th>
+                                <th class="text-center fs-8 fw-semibold ps-3 d-none"></th>
                             @endif
 
                             @if ($flight_details['flight']['capacity_j'] != null)
-                                <th class="text-center fs-8 fw-semibold">J</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">J</th>
                             @elseif($flight_details['flight']['capacity_c'] != null)
-                                <th class="text-center fs-8 fw-semibold">C</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">C</th>
                             @else
                                 <td class="d-none"></td>
                             @endif
                             @if ($flight_details['flight']['capacity_s'] != null)
-                                <th class="text-center fs-8 fw-semibold">S</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">S</th>
                             @elseif($flight_details['flight']['capacity_w'] != null)
-                                <th class="text-center fs-8 fw-semibold">W</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">W</th>
                             @else
                                 <td class="border-0 d-none"></td>
                             @endif
 
                             @if ($flight_details['flight']['capacity_m'] != null)
-                                <th class="text-center fs-8 fw-semibold">M</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">M</th>
                             @elseif($flight_details['flight']['capacity_y'] != null)
-                                <th class="text-center fs-8 fw-semibold">Y</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">Y</th>
                             @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
-                                <th class="text-center fs-8 fw-semibold">Y</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">Y</th>
                             @else
                                 <td class="d-none"></td>
                             @endif
-                            <th class="text-center fs-8 fw-semibold">INF</th>
-                            <th class="text-center fs-8 fw-semibold">JMP</th>
+                            <th class="text-center fs-8 fw-semibold ps-3">INF</th>
+                            <th class="text-center fs-8 fw-semibold ps-3">JMP</th>
 
                         </thead>
                         <tbody>
                             @if ($flight_details['flight']['capacity_f'] != null)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_a_actual'] ?? '-' }}
                                     </div>
                                 </td>
                             @else
-                                <th class="text-center fs-8 fw-semibold d-none"></th>
+                                <th class="text-center fs-8 fw-semibold ps-3 d-none"></th>
                             @endif
                             @if ($flight_details['flight']['capacity_j'] != null)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_c_actual'] ?? '-' }}
                                     </div>
                                 </td>
                             @elseif($flight_details['flight']['capacity_c'] != null)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_c_actual'] ?? '-' }}
                                     </div>
                                 </td>
@@ -795,13 +799,13 @@
                             @endif
                             @if ($flight_details['flight']['capacity_s'] != null)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_w_actual'] ?? '-' }}
                                     </div>
                                 </td>
                             @elseif($flight_details['flight']['capacity_w'] != null)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_w_actual'] ?? '-' }}
                                     </div>
                                 </td>
@@ -810,19 +814,19 @@
                             @endif
                             @if ($flight_details['flight']['capacity_m'] != null)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_y_actual'] ?? '-' }}
                                     </div>
                                 </td>
                             @elseif($flight_details['flight']['capacity_y'] != null)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_y_actual'] ?? '-' }}
                                     </div>
                                 </td>
                             @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                         {{ $flight_details['flight']['pax_y_actual'] ?? '-' }}
                                     </div>
                                 </td>
@@ -831,12 +835,12 @@
                             @endif
 
                             <td class="ps-3">
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                     {{ $flight_details['flight']['pax_inf_actual'] ?? '-' }}
                                 </div>
                             </td>
                             <td class="ps-3">
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                 </div>
                             </td>
                         </tbody>
@@ -860,28 +864,28 @@
                             <th class="text-center fs-8 fw-semibold">INF</th>
                         </thead>
                         <tbody>
-                            <td class="ps-3">
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                            <td>
+                                <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                     {{ $flight_details['flight']['pax_adults_actual'] ?? '-' }}
                                 </div>
                             </td>
                             <td>
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                     {{ $flight_details['flight']['pax_m_actual'] ?? '-' }}
                                 </div>
                             </td>
                             <td>
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                     {{ $flight_details['flight']['pax_f_actual'] ?? '-' }}
                                 </div>
                             </td>
                             <td>
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                     {{ $flight_details['flight']['pax_ch_actual'] ?? '-' }}
                                 </div>
                             </td>
                             <td>
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                     {{ $flight_details['flight']['pax_inf_actual'] ?? '-' }}
                                 </div>
                             </td>
@@ -903,28 +907,28 @@
                             <th class="text-center fs-8 fw-semibold">OE</th>
                         </thead>
                         <tbody>
-                            <td class="ps-3">
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                            <td>
+                                <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                     {{ $flight_details['flight']['zone_seating']['oa'] ?? '-' }}
                                 </div>
                             </td>
                             <td>
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                     {{ $flight_details['flight']['zone_seating']['ob'] ?? '-' }}
                                 </div>
                             </td>
                             <td>
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                     {{ $flight_details['flight']['zone_seating']['oc'] ?? '-' }}
                                 </div>
                             </td>
                             <td>
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                     {{ $flight_details['flight']['zone_seating']['od'] ?? '-' }}
                                 </div>
                             </td>
                             <td>
-                                <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3 ">
                                     {{ $flight_details['flight']['zone_seating']['oe'] ?? '-' }}
                                 </div>
                             </td>
@@ -1139,43 +1143,43 @@
                     <table>
                         <thead>
                             @if ($flight_details['flight']['capacity_f'] != null)
-                                <th class="text-center fs-8 fw-semibold">F</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">F</th>
                             @else
-                                <th class="text-center fs-8 fw-semibold d-none"></th>
+                                <th class="text-center fs-8 fw-semibold ps-3 d-none"></th>
                             @endif
 
                             @if ($flight_details['flight']['capacity_j'] != null)
-                                <th class="text-center fs-8 fw-semibold">J</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">J</th>
                             @elseif($flight_details['flight']['capacity_c'] != null)
-                                <th class="text-center fs-8 fw-semibold">C</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">C</th>
                             @else
                                 <td class="d-none"></td>
                             @endif
                             @if ($flight_details['flight']['capacity_s'] != null)
-                                <th class="text-center fs-8 fw-semibold">S</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">S</th>
                             @elseif($flight_details['flight']['capacity_w'] != null)
-                                <th class="text-center fs-8 fw-semibold">W</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">W</th>
                             @else
                                 <td class="border-0 d-none"></td>
                             @endif
 
                             @if ($flight_details['flight']['capacity_m'] != null)
-                                <th class="text-center fs-8 fw-semibold">M</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">M</th>
                             @elseif($flight_details['flight']['capacity_y'] != null)
-                                <th class="text-center fs-8 fw-semibold">Y</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">Y</th>
                             @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
-                                <th class="text-center fs-8 fw-semibold">Y</th>
+                                <th class="text-center fs-8 fw-semibold ps-3">Y</th>
                             @else
                                 <td class="d-none"></td>
                             @endif
-                            <th class="text-center fs-8 fw-semibold">Total</th>
-                            <th class="text-center fs-8 fw-semibold">INF</th>
+                            <th class="text-center fs-8 fw-semibold ps-3">Total</th>
+                            <th class="text-center fs-8 fw-semibold ps-3">INF</th>
                         </thead>
                         <tbody>
                             <tr>
                                 @if ($flight_details['flight']['capacity_f'] != null)
                                     <td class="ps-3">
-                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3">
                                             {{ isset($flight_details['flight']['catering']['std_meal_f']) ||
                                             isset($flight_details['flight']['catering']['spcl_meal_f'])
                                                 ? (floatval($flight_details['flight']['catering']['std_meal_f'] ?? 0) +
@@ -1190,7 +1194,7 @@
 
                                 @if ($flight_details['flight']['capacity_j'] != null)
                                     <td class="ps-3">
-                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3">
                                             {{ isset($flight_details['flight']['catering']['std_meal_c']) ||
                                             isset($flight_details['flight']['catering']['spcl_meal_c'])
                                                 ? (floatval($flight_details['flight']['catering']['std_meal_c'] ?? 0) +
@@ -1201,7 +1205,7 @@
                                     </td>
                                 @elseif($flight_details['flight']['capacity_c'] != null)
                                     <td class="ps-3">
-                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3">
                                             {{ isset($flight_details['flight']['catering']['std_meal_c']) ||
                                             isset($flight_details['flight']['catering']['spcl_meal_c'])
                                                 ? (floatval($flight_details['flight']['catering']['std_meal_c'] ?? 0) +
@@ -1216,7 +1220,7 @@
 
                                 @if ($flight_details['flight']['capacity_s'] != null)
                                     <td class="ps-3">
-                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3">
                                             {{ isset($flight_details['flight']['catering']['std_meal_w']) ||
                                             isset($flight_details['flight']['catering']['spcl_meal_w'])
                                                 ? (floatval($flight_details['flight']['catering']['std_meal_w'] ?? 0) +
@@ -1227,7 +1231,7 @@
                                     </td>
                                 @elseif($flight_details['flight']['capacity_w'] != null)
                                     <td class="ps-3">
-                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3">
                                             {{ isset($flight_details['flight']['catering']['std_meal_w']) ||
                                             isset($flight_details['flight']['catering']['spcl_meal_w'])
                                                 ? (floatval($flight_details['flight']['catering']['std_meal_w'] ?? 0) +
@@ -1242,7 +1246,7 @@
 
                                 @if ($flight_details['flight']['capacity_m'] != null)
                                     <td class="ps-3">
-                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3">
                                             {{ isset($flight_details['flight']['catering']['std_meal_y']) ||
                                             isset($flight_details['flight']['catering']['spcl_meal_y'])
                                                 ? (floatval($flight_details['flight']['catering']['std_meal_y'] ?? 0) +
@@ -1253,7 +1257,7 @@
                                     </td>
                                 @elseif($flight_details['flight']['capacity_y'] != null)
                                     <td class="ps-3">
-                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3">
                                             {{ isset($flight_details['flight']['catering']['std_meal_y']) ||
                                             isset($flight_details['flight']['catering']['spcl_meal_y'])
                                                 ? (floatval($flight_details['flight']['catering']['std_meal_y'] ?? 0) +
@@ -1264,7 +1268,7 @@
                                     </td>
                                 @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
                                     <td class="ps-3">
-                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                        <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3">
                                             {{ isset($flight_details['flight']['catering']['std_meal_y']) ||
                                             isset($flight_details['flight']['catering']['spcl_meal_y'])
                                                 ? (floatval($flight_details['flight']['catering']['std_meal_y'] ?? 0) +
@@ -1279,12 +1283,12 @@
 
 
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3">
 
                                     </div>
                                 </td>
                                 <td class="ps-3">
-                                    <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild ps-3">
                                         {{ isset($flight_details['flight']['catering']['std_meal_inf']) ||
                                         isset($flight_details['flight']['catering']['spcl_meal_inf'])
                                             ? (floatval($flight_details['flight']['catering']['std_meal_inf'] ?? 0) +

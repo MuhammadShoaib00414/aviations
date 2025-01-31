@@ -33,8 +33,8 @@
         in_array('cabin_bags_at_gate', $airline_pts_fields) || in_array('all_doors_and_panels_are_closed', $airline_pts_fields) ||
         in_array('first_bag_offloaded', $airline_pts_fields) || in_array('last_bag_offloaded', $airline_pts_fields) )
 
-        <div class="tabLowerTrc1 tables-structure">
-            <div class="row ptsRow h-100-md mt-5">
+        <div class="tabLowerTrc1 tables-structure mt-0 ">
+            <div class="row ptsRow">
 
                 @if(in_array('jetway/steps', $airline_pts_fields))
                     <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
@@ -1554,7 +1554,7 @@
 
 @endif
 <div class="d-flex">
-    <button class="submitButton saveChangesBtn submitButton-green w-100px" onclick="pts_save()">Save
+    <button class="submitButton saveChangesBtn submitButton-green w-100px ms-5" onclick="pts_save()">Save
         Changes
     </button>
 </div>

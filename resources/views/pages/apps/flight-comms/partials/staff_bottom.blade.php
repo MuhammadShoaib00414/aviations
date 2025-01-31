@@ -1,6 +1,6 @@
 <style>
-   .ms-options-wrap button{
-        width: 80%;
+    .ms-options-wrap button {
+        width: 84%;
     }
 </style>
 <div class="row px-0">
@@ -39,14 +39,14 @@
 </div>
 <hr class="my-3">
 
-{{--<div class="row">--}}
-{{--    <div class="col-lg-4 mb-3 ps-lg-1 dropDown">--}}
-{{--        <select class="input rounded h-25px w-75" id="staff_employees" name="staff_employees[]" multiple>--}}
+{{-- <div class="row"> --}}
+{{--    <div class="col-lg-4 mb-3 ps-lg-1 dropDown"> --}}
+{{--        <select class="input rounded h-25px w-75" id="staff_employees" name="staff_employees[]" multiple> --}}
 
 
-{{--        </select>--}}
-{{--    </div>--}}
-{{--</div>--}}
+{{--        </select> --}}
+{{--    </div> --}}
+{{-- </div> --}}
 
 
 @if ($rosterservices->isNotEmpty())
@@ -82,198 +82,199 @@
 
         <div class="row sla-info">
             <div class="row text-center">
-                <div class="col-sm-4 fs-6">
+                <div class="col-lg-3 col-sm-12 fs-6">
                     <div class="w-75">
                         {{ dateTimeFormate($slaTime->sla_time_in, 'H:i') }}
                         - {{ dateTimeFormate($slaTime->sla_time_out, 'H:i') }}
                     </div>
-                </div>
-            </div>
-            <div class="col-sm-4 col-12  d-flex align-items-center text-center ps-0">
-                <div class="oceanBg text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center"
-                    style="width: 70%">{{ $airline_sla->abbr }} - {{ $total_staff_reqs }}</div>
-                <input type="checkbox" class="service-checkbox" name="service_id[]"
-                    style="margin-top:0px; margin-left:9px; transform: scale(1.7);"
-                    data-roster_id="{{ $roster_id }}" data-flight_id="{{ $roster->flight_id }}"
-                    data-airline_id="{{ $roster->airline_id }}" data-service_id="{{ $rosterService->service_id }}"
-                    data-sla-time-in="{{ dateTimeFormate($slaTime->sla_time_in) }}"
-                    data-sla-time-out="{{ dateTimeFormate($slaTime->sla_time_out) }}" />
+                    <div class="d-flex align-items-center text-center ps-0">
+                        <div class="oceanBg text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center"
+                            style="width: 70%">{{ $airline_sla->abbr }} - {{ $total_staff_reqs }}</div>
+                        <input type="checkbox" class="service-checkbox" name="service_id[]"
+                            style="margin-top:0px; margin-left:9px; transform: scale(1.7);"
+                            data-roster_id="{{ $roster_id }}" data-flight_id="{{ $roster->flight_id }}"
+                            data-airline_id="{{ $roster->airline_id }}"
+                            data-service_id="{{ $rosterService->service_id }}"
+                            data-sla-time-in="{{ dateTimeFormate($slaTime->sla_time_in) }}"
+                            data-sla-time-out="{{ dateTimeFormate($slaTime->sla_time_out) }}" />
 
-            </div>
-        </div>
+                    </div>
+                    @php
+                        $airlinesla = \App\Models\Admin\AirlineSlaService::where('id', $rosterService->service_id)
+                            ->select('airline_sla_id')
+                            ->first();
 
+                        $sla = \App\Models\Admin\Sla::find($airlinesla->airline_sla_id);
 
-        <div class="row">
-            @php
-                $airlinesla = \App\Models\Admin\AirlineSlaService::where('id', $rosterService->service_id)
-                 ->select('airline_sla_id')
-                 ->first();
+                        $user_id = Illuminate\Support\Facades\DB::table('staff_airline_slas')
+                            ->where('service_id', $sla->service_id)
+                            ->where('airline_id', $sla->airline_id)
+                            ->where('airport_id', $sla->airport_id)
+                            ->pluck('staff_id');
 
-                $sla = \App\Models\Admin\Sla::find($airlinesla->airline_sla_id);
-
-                $user_id = Illuminate\Support\Facades\DB::table('staff_airline_slas')
-                        ->where('service_id', $sla->service_id)
-                        ->where('airline_id', $sla->airline_id)
-                        ->where('airport_id', $sla->airport_id)
-                        ->pluck('staff_id');
-
-                 $employes =\App\Models\HRM\Employee::whereIn('user_id', $user_id)
+                        $employes = \App\Models\HRM\Employee::whereIn('user_id', $user_id)
                             ->select('id', 'first_name', 'last_name')
                             ->get();
 
-            @endphp
-            <div class="col-lg-4 my-3 ps-lg-0 dropDown">
-                <select class="input rounded h-25px w-75 staff_employees staff_{{ $rosterService->service_id }}" id="staff_employees" name="staff_employees[]" multiple>
-                        @foreach($employes as $employee)
-                            <option value="{{ $employee->id }}">{{ $employee->first_name }} {{ $employee->last_name }}</option>
-                        @endforeach
+                    @endphp
+                    <div class="my-3 text-start dropDown">
+                        <select
+                            class="input rounded h-25px w-75 staff_employees staff_{{ $rosterService->service_id }}"
+                            id="staff_employees" name="staff_employees[]" multiple>
+                            @foreach ($employes as $employee)
+                                <option value="{{ $employee->id }}">{{ $employee->first_name }}
+                                    {{ $employee->last_name }}</option>
+                            @endforeach
 
-                </select>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-9 col-sm-12">
+                    @foreach ($rosterServiceEmployees as $rosterServiceEmp)
+                    <div class="row">
+
+                        <div class="col-sm-4 mt-2 ps-0">
+
+                            @php
+                                $emp = \App\Models\HRM\Employee::where('id', $rosterServiceEmp->employee_id)
+                                    ->select('first_name', 'last_name')
+                                    ->first();
+
+                            @endphp
+                            <div class="d-flex mt-2">
+                                <div style="width: 100%;text-align:start !important"><strong>{{ $emp->first_name }} {{ $emp->last_name }}</strong></div>
+                                <button onclick="staff_remove(this)" class="rounded deleteBtn  h-20px fs-7"
+                                    data-id="{{ $rosterServiceEmp->id }}">X
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 mt-2 ps-0">
+
+                            <div class="row justify-content-end display-n">
+                                {{--                        <div class="col-3"> --}}
+                                {{--                            <span class="label label-warning-slaStaff default-label-staff">SLA</span> --}}
+                                {{--                        </div> --}}
+                                <div class=" col-8 p-0">
+                                    <input type="hidden" id="start_time_sla" readonly disabled name="start_time_sla[]"
+                                        data-emp-id="{{ $rosterServiceEmp->employee_id }}"
+                                        value="{{ dateTimeFormate($rosterServiceEmp->sla_time_in) }}" autocomplete="off"
+                                        class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
+                                </div>
+                            </div>
+
+                            <div class="row mb-3 justify-content-center">
+                                <div class="col-4">
+                                    <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
+                                </div>
+                                <div class=" col-8 p-0 d-flex">
+                                    <div class="no-padding" style="width: 100%">
+                                        <input type="text" id="start_time_pln" name="start_time_pln[]"
+                                            value="{{ dateTimeFormate($rosterServiceEmp->sla_time_in) }}" autocomplete="off"
+                                            class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                                    </div>
+                                    <a id=""
+                                        class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_sla_start_time">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px copy_sla_start_time">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                            </path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <div class="col-4">
+                                    <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
+                                </div>
+                                <div class=" col-8 p-0 d-flex">
+                                    <div class="no-padding" style="width: 100%">
+                                        <input type="text" id="start_time_act" name="start_time_act[]" autocomplete="off"
+                                            value="{{ dateTimeFormate($rosterServiceEmp->actual_time_in) }}"
+                                            class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                                    </div>
+                                    <a id=""
+                                        class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_act_start_time">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.5" stroke="currentColor"
+                                            class="w-6 h-6 h-20px copy_act_start_time">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                            </path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 mt-2 ps-0">
+                            <div class="row justify-content-end display-n">
+                                {{--                        <div class="col-3"> --}}
+                                {{--                            <span class="label label-warning-slaStaff default-label-staff">SLA</span> --}}
+                                {{--                        </div> --}}
+                                <div class=" col-8 p-0">
+                                    <input type="hidden" id="release_time_sla" readonly disabled name="release_time_sla[]"
+                                        value="{{ dateTimeFormate($rosterServiceEmp->sla_time_out) }}" autocomplete="off"
+                                        class="input rounded h-25px border border-dark fs-8 border-opacity-50 " />
+                                </div>
+                            </div>
+                            <div class="row mb-3 justify-content-end">
+                                <div class="col-4">
+                                    <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
+                                </div>
+                                <div class=" col-8 p-0 d-flex">
+                                    <div class="no-padding" style="width: 100%">
+                                        <input type="text" id="release_time_pln" name="release_time_pln[]"
+                                            value="{{ dateTimeFormate($rosterServiceEmp->sla_time_out) }}" autocomplete="off"
+                                            class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                                    </div>
+                                    <a id=""
+                                        class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_sla_release_time">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.5" stroke="currentColor"
+                                            class="w-6 h-6 h-20px copy_sla_release_time">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                            </path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="row justify-content-end">
+                                <div class="col-4">
+                                    <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
+                                </div>
+                                <div class=" col-8 p-0 d-flex">
+                                    <div class="no-padding" style="width: 100%">
+                                        <input type="text" id="release_time_act" name="release_time_act[]"
+                                            autocomplete="off"
+                                            value="{{ dateTimeFormate($rosterServiceEmp->actual_time_out) }}"
+                                            class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                                    </div>
+                                    <a id=""
+                                        class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_act_release_time">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.5" stroke="currentColor"
+                                            class="w-6 h-6 h-20px copy_act_release_time">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                            </path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+                </div>
             </div>
         </div>
 
 
-
-        @foreach ($rosterServiceEmployees as $rosterServiceEmp)
-            <div class="row">
-
-                <div class="col-sm-4">
-
-                    @php
-                        $emp = \App\Models\HRM\Employee::where('id', $rosterServiceEmp->employee_id)
-                            ->select('first_name', 'last_name')
-                            ->first();
-
-                    @endphp
-                    <div class="d-flex mt-2">
-                        <div style="width: 70.8%"><strong>{{ $emp->first_name }} {{ $emp->last_name }}</strong></div>
-                        <button onclick="staff_remove(this)" class="rounded deleteBtn  h-20px fs-7"
-                            data-id="{{ $rosterServiceEmp->id }}">X
-                        </button>
-                    </div>
-                </div>
-                <div class="col-sm-4 mt-2 ">
-
-                    <div class="row justify-content-end display-n">
-                        {{--                        <div class="col-3"> --}}
-                        {{--                            <span class="label label-warning-slaStaff default-label-staff">SLA</span> --}}
-                        {{--                        </div> --}}
-                        <div class=" col-8 p-0">
-                            <input type="hidden" id="start_time_sla" readonly disabled name="start_time_sla[]"
-                                data-emp-id="{{ $rosterServiceEmp->employee_id }}"
-                                value="{{ dateTimeFormate($rosterServiceEmp->sla_time_in) }}" autocomplete="off"
-                                class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
-                        </div>
-                    </div>
-
-                    <div class="row mb-1 justify-content-center">
-                        <div class="col-3">
-                            <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                        </div>
-                        <div class=" col-8 p-0 d-flex">
-                            <div class="no-padding" style="width: 100%">
-                                <input type="text" id="start_time_pln" name="start_time_pln[]"
-                                    value="{{ dateTimeFormate($rosterServiceEmp->sla_time_in) }}" autocomplete="off"
-                                    class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
-                            </div>
-                            <a id=""
-                                class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_sla_start_time">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                    stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px copy_sla_start_time">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                    </path>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="row justify-content-center">
-                        <div class="col-3">
-                            <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                        </div>
-                        <div class=" col-8 p-0 d-flex">
-                            <div class="no-padding" style="width: 100%">
-                                <input type="text" id="start_time_act" name="start_time_act[]" autocomplete="off"
-                                    value="{{ dateTimeFormate($rosterServiceEmp->actual_time_in) }}"
-                                    class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
-                            </div>
-                            <a id=""
-                                class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_act_start_time">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                    stroke-width="1.5" stroke="currentColor"
-                                    class="w-6 h-6 h-20px copy_act_start_time">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                    </path>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-4 mt-2">
-                    <div class="row justify-content-end display-n">
-                        {{--                        <div class="col-3"> --}}
-                        {{--                            <span class="label label-warning-slaStaff default-label-staff">SLA</span> --}}
-                        {{--                        </div> --}}
-                        <div class=" col-8 p-0">
-                            <input type="hidden" id="release_time_sla" readonly disabled name="release_time_sla[]"
-                                value="{{ dateTimeFormate($rosterServiceEmp->sla_time_out) }}" autocomplete="off"
-                                class="input rounded h-25px border border-dark fs-8 border-opacity-50 " />
-                        </div>
-                    </div>
-                    <div class="row mb-1 justify-content-end">
-                        <div class="col-3">
-                            <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                        </div>
-                        <div class=" col-8 p-0 d-flex">
-                            <div class="no-padding" style="width: 100%">
-                                <input type="text" id="release_time_pln" name="release_time_pln[]"
-                                    value="{{ dateTimeFormate($rosterServiceEmp->sla_time_out) }}" autocomplete="off"
-                                    class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
-                            </div>
-                            <a id=""
-                                class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_sla_release_time">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                    stroke-width="1.5" stroke="currentColor"
-                                    class="w-6 h-6 h-20px copy_sla_release_time">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                    </path>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="row justify-content-end">
-                        <div class="col-3">
-                            <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                        </div>
-                        <div class=" col-8 p-0 d-flex">
-                            <div class="no-padding" style="width: 100%">
-                                <input type="text" id="release_time_act" name="release_time_act[]"
-                                    autocomplete="off"
-                                    value="{{ dateTimeFormate($rosterServiceEmp->actual_time_out) }}"
-                                    class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
-                            </div>
-                            <a id=""
-                                class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_act_release_time">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                    stroke-width="1.5" stroke="currentColor"
-                                    class="w-6 h-6 h-20px copy_act_release_time">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                    </path>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        @endforeach
 
         <div class="col-12 mt-3" id="service-employee-container-{{ $rosterService->service_id }}"></div>
     @endforeach
 @else
-     No Employee Found 
+    No Employee Found
 
 @endif
 
@@ -290,7 +291,7 @@
 
 
 
-        $('.service-checkbox').on('change', function () {
+        $('.service-checkbox').on('change', function() {
             // Get the latest checked service_id and SLA times
             var serviceId = $(this).data('service_id');
             const slaTimeIn = $(this).data('sla-time-in'); // SLA Time In
@@ -304,7 +305,7 @@
             // alert('Latest selected service ID: ' + serviceId); // Alert for testing
         });
 
-        $('.staff_employees').on('change', function () {
+        $('.staff_employees').on('change', function() {
             // Get the service_id from the latest checked checkbox
             const selectedServiceId = $('.staff_employees').data('selected-service-id');
             const slaTimeIn = $('.staff_employees').data('sla-time-in'); // SLA Time In
@@ -318,13 +319,14 @@
 
             // Get the selected employees
             const selectedEmployees = $(this).find('option:selected');
-            const container = $(`#service-employee-container-${selectedServiceId}`); // Get the container for the selected service
+            const container = $(
+            `#service-employee-container-${selectedServiceId}`); // Get the container for the selected service
 
             // Clear the container before appending new data
             container.empty();
 
             // Iterate through selected employees and append them
-            selectedEmployees.each(function () {
+            selectedEmployees.each(function() {
                 const employeeId = $(this).val();
                 const employeeName = $(this).text();
 
