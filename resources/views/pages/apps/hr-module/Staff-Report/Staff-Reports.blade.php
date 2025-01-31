@@ -8,6 +8,11 @@
         .airline-option span {display: inline-block;}
         .airline-option span.airline-option-iata {width: 20px;}
         .airline-option span.airline-option-icao {width: 27px;}
+
+        
+    .airport-option span {display: inline-block;}
+    .airport-option span.airport-option-iata {width: 35px;}
+    .airport-option span.airport-option-icao {width: 35px;}
     </style>
     @section('title')
         Staff Report
@@ -114,11 +119,20 @@
 
                             <div class="col-lg-2 col-sm-6 mt-4  ">
                                 <label class="mb-0 ms-2">Airport</label>
-                                <select class="input rounded h-25px" data-control="select2" id="airport_id">
+                                {{-- <select class="input rounded h-25px" id="airport_id">
                                     <option disabled selected>Select Airport</option>
                                     @foreach ($airports as $airport)
                                         <option value="{{ $airport->id }}">
                                             {{ $airport->iata_code }} | {{ $airport->icao_code }}
+                                        </option>
+                                    @endforeach
+                                </select> --}}
+                                <select class="input rounded h-25px" id="airport_id">
+                                    <option value="" selected disabled>Select airports</option>
+                                    @foreach ($airports as $airport)
+                                        <option value="{{ $airport->id }}" data-iata="{{ $airport->iata_code }}"
+                                            data-icao="{{ $airport->icao_code }}">
+                                            {{ $airport->iata_code }}|{{ $airport->icao_code }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -1262,6 +1276,41 @@
     @push('scripts')
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
+
+$(document).ready(function() {
+        $('#airport_id').select2({
+            dropdownAutoWidth: true,
+            templateResult: formatOption, // Customize option appearance
+            templateSelection: formatSelection // Customize selected item
+        });
+
+        // Format options with minimized spacing
+        function formatOption(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+
+
+            return $(
+                `<div style="display: grid; grid-template-columns: 35px 5px 30px 5px 2fr; gap: 4px;">
+                    <span>${icao}</span>
+                    <span>|</span>
+                    <span>${iata}</span>
+
+                </div>`
+            );
+        }
+
+        // Format the selected option
+        function formatSelection(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+
+
+            return `${iata} | ${icao}`;
+        }
+    });
             $(document).ready(function() {
                 $('.multiselect').multiselect({
                     columns: 1,
@@ -1308,10 +1357,21 @@
                         $select.select2("close");
                     }
                 });
+                $('#airline_id').on('change', function() {
+const $select = $(this);
+const numSelected = $select.select2('data').length;
+const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
+$select.find('option[value="select-all"]').prop('selected', allSelected);
+if (numSelected > 1) {
+    $select.next('span.select2').find('ul').html(function() {
+        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+    });
+}
+});
 
-                $('#airport_id').select2({
-                    placeholder: "Select Airport",
-                });
+                // $('#airport_id').select2({
+                //     placeholder: "Select Airport",
+                // });
 
 
                 $('#month').select2({
