@@ -22,7 +22,7 @@ class LeaveHierarchyController extends Controller
         // $departments = Department::all(); // Assuming you need to pass departments for the dropdown
         $leaveHierarchy = LeaveHierarchy::all()->keyBy('position_id'); // Group by position_id for easy access
 
-        $positions = Position::with('department')->get();
+        $positions = Position::with('department')->orderBy('name',)->get();
         $departments = Department::all(); // Assuming you need to pass departments for the dropdown
 
         return view('pages.apps.leave-hierarchy.index', compact('positions', 'departments', 'leaveHierarchy'));
