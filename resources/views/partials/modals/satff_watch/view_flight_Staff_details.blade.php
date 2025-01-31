@@ -345,10 +345,7 @@
                 });
 
                 const currentDate = new Date();
-              //  const nextMonth= new Date(currentDate);
-                // nextMonth.setUTCMonth(nextMonth.getUTCMonth() + 1);
                 const nextMonth = new Date(currentDate.getUTCFullYear(), currentDate.getUTCMonth() + 1, 1);
-
                 const calendar2 = new FullCalendar.Calendar(calendarEl2, {
                     height: 360,
                     headerToolbar: {
