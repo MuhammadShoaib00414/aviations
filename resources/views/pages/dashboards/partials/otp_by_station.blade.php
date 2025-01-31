@@ -42,7 +42,12 @@
     <!--end::Card body-->
 </div>
 
+
+
+
 @push('scripts')
+
+
 
 <script>
     var airportLabels = @json($airportLabels);  // IATA codes of airports
