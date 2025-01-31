@@ -872,8 +872,8 @@ class StaffWatchController extends Controller
 
             if ($is_unassigned === true) {
                 if (isset($roster_services) && $roster_services->count() == 0) {
-                    //$employeeDetails = Employee::with('user.staffAirlineServices.airline')->where('id', $employee->id)->first();
-                    $groupedServices = $employee->user->staffAirlineServices->groupBy(function ($service) {
+                    $employeeDetails = Employee::with('user.staffAirlineServices.airline')->where('id', $employee->id)->first();
+                    $groupedServices = $employeeDetails->user->staffAirlineServices->groupBy(function ($service) {
                         return $service->airline ? $service->airline->id : null;
                     });
                     $airlineName='';
@@ -881,7 +881,7 @@ class StaffWatchController extends Controller
                         if($airlineId){
 
                             $airline_id  = $airlineId;
-                            $staff_id  = $employee->user->id;
+                            $staff_id  = $employeeDetails->user->id;
 
                             $sla = StaffAirlineSla::join('airline_sla', 'staff_airline_slas.service_id', '=', 'airline_sla.service_id')
                             ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
