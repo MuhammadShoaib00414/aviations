@@ -327,11 +327,11 @@
                 </div>
             </div>
 
-            <div class="card-footer pt-4c pb-0" id="kt_chat_messenger_footer">
+            <div class="card-footer pt-4c pb-0 px-2" id="kt_chat_messenger_footer">
                 <div class="d-flex justify-content-around align-items-center">
 
                     <div class="d-flex align-items-center">
-                        <button class="w-125px submitButton" onclick="toggleTabButton()" type="button"
+                        <button class="w-125px submitButton submitButton-info" onclick="toggleTabButton()" type="button"
                             data-kt-element="send">Update Info</button>
                         <button type="button" class="bg-transparent border-0 btn-icon btn-active-light-primary me-1"
                             data-bs-toggle="modal" data-bs-target="#attchmentModal">
@@ -343,7 +343,7 @@
                         value="{{ $flight_details['flight']['id'] }}">
                     <textarea class="input rounded mb-2 " rows="3" data-kt-element="input" placeholder="Type Your Message Here"
                         id="chat_message"></textarea>
-                    <button class="submitButton sendMsgBtn w-80px px-2" onclick="chat()">Send</button>
+                    <button class="submitButton sendMsgBtn ms-4 px-2" onclick="chat()">Send</button>
                 </div>
             </div>
             {{-- Bottom Tab --}}
