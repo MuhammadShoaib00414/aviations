@@ -1,22 +1,29 @@
+<style>
+    #ms-list-3 button ,
+    #ms-list-2 button {
+    width: 100% !important;
+}
+</style>
+
 
 <div class="tab-pane fade bg-color-white editable_div" id="occ" role="tabpanel">
                         <div class="row mt-2">
 
-                            <div class="col-lg-2 d-flex">
+                            <div class="col-lg-2 col-sm-6 d-flex">
                                 <label class="pe-3">From</label>
                                 <div class="input-group mb-4">
-                                    <input class="datepicker input rounded h-25px"
+                                    <input class="datepicker input rounded h-25px border border-dark border-opacity-50"
                                            id="occ_from">
                                 </div>
                             </div>
-                            <div class="col-lg-2 d-flex">
+                            <div class="col-lg-2 col-sm-6 d-flex">
                                 <label class="pe-3">To</label>
                                 <div class="input-group mb-4">
-                                    <input class="datepicker input rounded h-25px"
+                                    <input class="datepicker input rounded h-25px border border-dark border-opacity-50"
                                            id="occ_to">
                                 </div>
                             </div>
-                            <div class="col-lg-2 ">
+                            <div class="col-lg-2 col-sm-6 ">
                                 <div class="input-group mb-4">
                                     <select class="input rounded h-25px" id="occ_airline_id" name="airline_ids"
                                             data-control="select2">
@@ -32,9 +39,9 @@
                                 </div>
                             </div>
 
-                            <div class="col-lg-2 ">
+                            <div class="col-lg-2 col-sm-6 ">
                                 <div class="input-group mb-4">
-                                    <select class="input rounded h-25px multiselect" id="occ_flight_no_id" name="flight_no_id[]"
+                                    <select class="input rounded h-25px multiselect border border-dark border-opacity-50" id="occ_flight_no_id" name="flight_no_id[]"
                                         multiple>
 
 
@@ -43,9 +50,9 @@
                                     <label class="user-label">Select Flight Number</label>
                                 </div>
                             </div>
-                            <div class="col-lg-2 ">
+                            <div class="col-lg-2 col-sm-6 ">
                                 <div class="input-group mb-4">
-                                    <select class="input rounded h-25px multiselect" id="occ_airport_id" name="airport_ids[]"
+                                    <select class="input rounded h-25px multiselect border border-dark border-opacity-50" id="occ_airport_id" name="airport_ids[]"
                                             multiple>
 
                                         @foreach ($airports as $airport)
@@ -57,9 +64,9 @@
                                     <label class="user-label">Select Airport</label>
                                 </div>
                             </div>
-                            <div class="col-lg-2 ">
+                            <div class="col-lg-2 col-sm-6 ">
                                 <div class="input-group mb-4">
-                                    <select type="text" name="text" autocomplete="off" class="input rounded"
+                                    <select type="text" name="text" autocomplete="off" class="input rounded h-25px"
                                             data-control="select2" id="occ_type">
                                         <option value="" disabled selected>Select</option>
                                         <option value="departure" >DEPARTURE</option>

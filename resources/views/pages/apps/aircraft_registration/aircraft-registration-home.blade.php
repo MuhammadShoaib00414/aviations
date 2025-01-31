@@ -32,6 +32,19 @@
             padding: 0.25rem 0.25rem 0.1rem 0.25rem;
             font-size: 0.75rem;
         }
+        /* .select2-results__option {
+            font-size: 12px
+        } */
+
+        .select2-container .select2-selection--single .select2-selection__rendered {
+            margin-top: 2px !important;
+            padding-left: 3px !important;
+        }
+        .ms-options-wrap {
+        display: flex;
+        justify-content: center
+    }
+    
     </style>
     @section('title')
         Aircraft Registration
@@ -126,12 +139,20 @@
                                     <div class="col-sm-10 d-flex mt-4">
                                         <label class=" w-325px">Airline</label>
                                         <div class="input-group">
-                                            <select type="text" class="input rounded w-200px" data-control="select2"
+                                            {{-- <select type="text" class="input rounded w-200px" data-control="select2"
                                                 id="airline_id">
                                                 <option value="" selected="" disabled="">Select Airline</option>
                                                 @foreach ($airlines as $airline)
                                                     <option value="{{ $airline->id }}">
                                                         {{ $airline->iata . ' - ' . $airline->icao . ' - ' . $airline->name }}
+                                                    </option>
+                                                @endforeach
+                                            </select> --}}
+                                            <select class="input rounded w-200px" id="airline_id" data-control="select2" data-placeholder="Select airline">
+                                                <option value=""></option> 
+                                                @foreach ($airlines as $airline)
+                                                    <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}" data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                                        {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -1168,6 +1189,42 @@
 
     @push('scripts')
         <script>
+             $(document).ready(function() {
+        $('#airline_id').select2({
+            dropdownAutoWidth: true,
+            templateResult: formatOption,
+            templateSelection: formatSelection 
+        });
+
+       
+        function formatOption(option) {
+            if (!option.id) return option.text; 
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+
+            return $(
+                `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                    <span>|</span>
+                    <span>${name}</span>
+                </div>`
+            );
+        }
+
+        // Format the selected option
+        function formatSelection(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+
+            return `${iata} | ${icao} | ${name}`;
+        }
+    });
+
             $(document).ready(function() {
                 $('#addNewaircraftreg').on('hide.bs.modal', function() {
                     $("#aircraftRegForm")[0].reset();
