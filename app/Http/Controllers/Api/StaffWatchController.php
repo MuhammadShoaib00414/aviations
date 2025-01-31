@@ -872,13 +872,50 @@ class StaffWatchController extends Controller
 
             if ($is_unassigned === true) {
                 if (isset($roster_services) && $roster_services->count() == 0) {
+                    $employeeDetails = Employee::with('user.staffAirlineServices.airline')->where('id', $employee->id)->first();
+                    $groupedServices = $employeeDetails->user->staffAirlineServices->groupBy(function ($service) {
+                        return $service->airline ? $service->airline->id : null;
+                    });
+                    $airlineName='';
+                    foreach ($groupedServices as $airlineId => $services){
+                        if($airlineId){
+
+                            $airline_id  = $airlineId;
+                            $staff_id  = $employeeDetails->user->id;
+
+                            $airline = Airline::where('id', $airline_id)->first();
+                            $sla = StaffAirlineSla::join('airline_sla', 'staff_airline_slas.service_id', '=', 'airline_sla.service_id')
+                            ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
+                            ->where('staff_airline_slas.staff_id', $staff_id)
+                            ->where('staff_airline_slas.airline_id', $airline_id)
+                            ->select('airline_sla_services.abbr', 'staff_airline_slas.service_id')
+                            ->groupBy('staff_airline_slas.service_id', 'airline_sla_services.abbr')
+                            ->get();
+
+                            $slaNames='';
+                            foreach ($sla as $key => $row) {
+                                $slaNames= $slaNames.' '.$row->abbr;
+                            }
+                            $airline = $services->first()->airline;
+                            if($airlineName==''){
+
+                                $airlineName = $airline->full_name.' ('.$slaNames.' )';
+                            }else{
+                                $airlineName = $airlineName.' , ' .$airline->full_name.' ('.$slaNames.' )';
+                            }
+
+                        }
+                    }
+
+
+                    
                     $conut = $a + 1;
                     $jsonData[] = [
                         'start_date'    => $start_datetime,
                         'end_date'      => $unassigned_end_datetime,
                         "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href=" . route('hr.staff.edit', $employeeId) . ">{$conut} {$employee_name}</a>",
                         'className'     => "unassigned",
-                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'><span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
+                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'><span class='staff_watch_box_center_100'>{$airlineName} &nbsp;&nbsp;&nbsp; Unassigned</span></div></div>"
                     ];
                     $a++;
                 }
