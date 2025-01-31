@@ -884,12 +884,12 @@ class StaffWatchController extends Controller
                             $staff_id  = $employeeDetails->user->id;
 
                             $sla = StaffAirlineSla::join('airline_sla', 'staff_airline_slas.service_id', '=', 'airline_sla.service_id')
-                            ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
-                            ->where('staff_airline_slas.staff_id', $staff_id)
-                            ->where('staff_airline_slas.airline_id', $airline_id)
-                            ->select('airline_sla_services.abbr')
-                            ->groupBy('staff_airline_slas.service_id', 'airline_sla_services.abbr')
-                            ->get();
+                                                    ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
+                                                    ->where('staff_airline_slas.staff_id', $staff_id)
+                                                    ->where('staff_airline_slas.airline_id', $airline_id)
+                                                    ->select('airline_sla_services.abbr')
+                                                    ->groupBy('staff_airline_slas.service_id', 'airline_sla_services.abbr')
+                                                    ->get();
 
                             $slaNames='';
                             foreach ($sla as $key => $row) {
