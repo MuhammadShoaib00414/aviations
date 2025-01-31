@@ -881,7 +881,7 @@ class StaffWatchController extends Controller
                         if($airlineId){
 
                             $airline_id  = $airlineId;
-                            $staff_id  = $employeeDetails->user->id;
+                            $staff_id  = $employee->user->id;
 
                             $sla = StaffAirlineSla::join('airline_sla', 'staff_airline_slas.service_id', '=', 'airline_sla.service_id')
                             ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
