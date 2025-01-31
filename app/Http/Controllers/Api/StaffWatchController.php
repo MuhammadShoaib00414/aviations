@@ -877,35 +877,7 @@ class StaffWatchController extends Controller
                         return $service->airline ? $service->airline->id : null;
                     });
                     $airlineName='';
-                    foreach ($groupedServices as $airlineId => $services){
-                        if($airlineId){
-
-                            $airline_id  = $airlineId;
-                            $staff_id  = $employeeDetails->user->id;
-
-                            $airline = Airline::where('id', $airline_id)->first();
-                            $sla = StaffAirlineSla::join('airline_sla', 'staff_airline_slas.service_id', '=', 'airline_sla.service_id')
-                            ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
-                            ->where('staff_airline_slas.staff_id', $staff_id)
-                            ->where('staff_airline_slas.airline_id', $airline_id)
-                            ->select('airline_sla_services.abbr', 'staff_airline_slas.service_id')
-                            ->groupBy('staff_airline_slas.service_id', 'airline_sla_services.abbr')
-                            ->get();
-
-                            $slaNames='';
-                            foreach ($sla as $key => $row) {
-                                $slaNames= $slaNames.' '.$row->abbr;
-                            }
-                            $airline = $services->first()->airline;
-                            if($airlineName==''){
-
-                                $airlineName = $airline->full_name.' ('.$slaNames.' )';
-                            }else{
-                                $airlineName = $airlineName.' , ' .$airline->full_name.' ('.$slaNames.' )';
-                            }
-
-                        }
-                    }
+                    
 
 
                     
