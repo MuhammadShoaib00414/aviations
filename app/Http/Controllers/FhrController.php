@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Http\Resources\FlightCommModalResource;
 use App\Models\Admin\AirlineFhrField;
 use App\Models\Admin\AirlinePtsField;
 use App\Models\Admin\Airport;
@@ -111,7 +112,7 @@ class FhrController extends Controller
         return redirect()->back()->with('success', 'FHR setting update.');
     }
 
-    public function fhrReport($id){
+    public function fhrReport($id, Request $request){
 
         $flight =  Flight::with(
             'airline:id,name,iata,icao,callsign,picture',
@@ -122,6 +123,7 @@ class FhrController extends Controller
             ->where('id', $id)
             ->first();
 
+        $flight_details = FlightCommModalResource::make($flight)->toArray($request);
 
 
         // Find Out-Bound or In-Bound
@@ -233,6 +235,6 @@ class FhrController extends Controller
                 'totalBoardingTime','inbound_pairing_flight','outbound_pairing_flight'
             ,'totalTimeOnLand','totalFuelingTime','totalLoadingTime','totalUnloadingTime',
             'totalCateringTime','totalLandMinute','totalCleaningMinute','totalBoardingMinute',
-            'totalFuelingMinute','totalLoadingMinute','totalUnloadingMinute','trc','staffs'));
+            'totalFuelingMinute','totalLoadingMinute','totalUnloadingMinute','trc','staffs','flight_details'));
     }
 }

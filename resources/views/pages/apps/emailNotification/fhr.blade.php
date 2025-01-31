@@ -13,7 +13,7 @@
             </ul>
         </div>
     </div>
-    @can('Fhr Create')
+{{--    @can('Fhr Create')--}}
      <div class="add-search row align-items-center mt-md-1">
         <div class="add-button  col-11  col-lg-3  text-md-start mt-2">
 
@@ -249,4 +249,5 @@
             </div>
         </div>
     </div>
+{{--    @endcan--}}
 </x-default-layout>

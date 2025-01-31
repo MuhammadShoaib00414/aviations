@@ -230,6 +230,25 @@
             ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected {
                 background: lightgreen;
             }
+            .select2-results__option {
+            font-size: 12px
+        }
+
+        .select2-container .select2-selection--single .select2-selection__rendered {
+            margin-top: 2px !important;
+            padding-left: 3px !important;
+        }
+        .ms-options-wrap {
+        display: flex;
+        justify-content: center
+    }
+    #tabreports .select2-container--bootstrap5 .select2-selection__clear{
+        right: 1rem !important;
+    }
+    
+    .airline-option span {display: inline-block;}
+    .airline-option span.airline-option-iata {width: 20px;}
+    .airline-option span.airline-option-icao {width: 27px;}
 
             .cross-background::before {
                 content: '';

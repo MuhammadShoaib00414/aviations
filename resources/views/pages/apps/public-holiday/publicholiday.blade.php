@@ -216,7 +216,6 @@
                                         aria-label="Close">Cancel</button>
                                     <!-- Delete button -->
                                     <form action="{{ route('hr.public-holiday.destroy', $data->id) }}"
-                                        method="POST">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="submitButton submitButton-red">Delete</button>

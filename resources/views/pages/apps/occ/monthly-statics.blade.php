@@ -31,6 +31,29 @@
         .card {
             --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
         }
+        .select2-results__option {
+            font-size: 12px
+        }
+
+        .select2-container .select2-selection--single .select2-selection__rendered {
+            margin-top: 2px !important;
+            padding-left: 3px !important;
+        }
+        .ms-options-wrap {
+        display: flex;
+        justify-content: center
+    }
+    #tabreports .select2-container--bootstrap5 .select2-selection__clear{
+        right: 1rem !important;
+    }
+    
+    .airline-option span {display: inline-block;}
+    .airline-option span.airline-option-iata {width: 20px;}
+    .airline-option span.airline-option-icao {width: 27px;}
+
+    .airport-option span {display: inline-block;}
+    .airport-option span.airport-option-iata {width: 35px;}
+    .airport-option span.airport-option-icao {width: 35px;}
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -50,22 +73,36 @@
                 <hr class="m-0">
                 <div class="col mx-4 mt-4 ">
                     <label class="mb-0 w-60px">Airline</label>
-                    <select class="input rounded h-25px multiselect" id="airline_id" name="airlines_ids[]"
+                    {{-- <select class="input rounded h-25px multiselect" id="airline_id" name="airlines_ids[]"
                             multiple>
                         @foreach ($airlines as $airline )
                             <option value="{{ $airline->id }}">
                                 {{$airline->iata}} | {{$airline->icao}} | {{$airline->name}}</option>
+                        @endforeach
+                    </select> --}}
+                    <select autocomplete="off" class="input rounded" name="airlines_ids[]" data-close-on-select="false" data-placeholder="Select Airline" data-allow-clear="true" id="airline_id" multiple="multiple">
+                        <option value="select-all" class="airline-option">select all</option>
+                        @foreach ($airlines as $airline)
+                        <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}"><span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
                         @endforeach
                     </select>
                 </div>
 
                 <div class="col mx-4 mt-4  ">
                     <label class="mb-0 w-60px">Airport</label>
-                    <select class="input  rounded h-25px multiselect" id="airport" name="airport_iata_code[]"
+                    {{-- <select class="input  rounded h-25px multiselect" id="airport" name="airport_iata_code[]"
                             multiple>
                         @foreach ( $handling as $codes)
                             <option value="{{$codes->iata_code}}">
                                 {{$codes->icao_code}} | {{$codes->iata_code}}</option>
+                        @endforeach
+                    </select> --}}
+                    <select class="input rounded h-25px" id="airport" name="airport_iata_code[]" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
+                        <option value="select-all">Select All</option> 
+                        @foreach ($handling as $codes)
+                            <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}" data-iata="{{ $codes->iata_code }}">
+                                {{ $codes->icao_code }} | {{ $codes->iata_code }}
+                            </option>
                         @endforeach
                     </select>
                 </div>
@@ -239,7 +276,121 @@
 {{-- <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script> --}}
 <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 <script>
-    // Initialize multiselect dropdown
+    $(document).ready(function () {
+    
+    $('#airport').select2({
+        dropdownAutoWidth: true,
+        templateResult: formatAirportOption, 
+        templateSelection: formatAirportSelection,
+        closeOnSelect: false 
+    });
+
+    function formatAirportOption(option) {
+        if (!option.id) {
+            return option.text; 
+        }
+        if (option.text === "Select All") {
+            return $('<div class="airport-option">Select All</div>'); 
+        } else {
+            return $(
+                '<div class="airport-option">' +
+                '<span class="airport-option-icao">' + (option.element.dataset.icao || ' ') + '</span> | ' +
+                '<span class="airport-option-iata">' + option.element.dataset.iata + '</span>' +
+                '</div>'
+            );
+        }
+    }
+
+
+    function formatAirportSelection(option) {
+        if (!option.id) {
+            return option.text; 
+        }
+        if (option.text === "Select All") {
+            return "Select All"; 
+        } else {
+            return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
+        }
+    }
+
+ 
+    $('#airport').on('select2:select', function (e) {
+        const selectedValue = e.params.data.id;
+        const $select = $(this);
+        if (selectedValue === "select-all") {
+
+            $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
+            $select.trigger('change');
+            $select.select2("close");
+        }
+    });
+
+
+    $('#airport').on('change', function () {
+        const $select = $(this);
+        const numSelected = $select.select2('data').length;
+        const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
+
+   
+        $select.find('option[value="select-all"]').prop('selected', allSelected);
+
+
+        if (numSelected > 1) {
+            $select.next('span.select2').find('ul').html(function () {
+                return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+            });
+        }
+    });
+});
+
+$('#airline_id').select2({
+
+dropdownAutoWidth: true,
+templateResult: formatAirlineOption,
+templateSelection: formatAirlineOption,
+//closeOnSelect: false // Allow multiple selections without closing the dropdown
+});
+
+function formatAirlineOption(option) {
+if (!option.id) {
+    return option.text;
+}
+if (option.text === "select all") {
+    var $option = $('<div class="airline-option">Select All</div>');
+}else{
+    var $option = $(
+        '<div class="airline-option">' +
+        '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+        '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+        option.text.split('|')[2].trim() +
+        '</div>'
+    );
+}
+return $option;
+}
+
+$('#airline_id').on('select2:select', function(e) {
+const selectedValue = e.params.data.id;
+const $select = $(this);
+if (selectedValue === "select-all") {
+    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
+    $select.trigger('change');
+    $select.select2("close");
+}
+});
+
+$('#airline_id').on('change', function() {
+const $select = $(this);
+const numSelected = $select.select2('data').length;
+const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
+$select.find('option[value="select-all"]').prop('selected', allSelected);
+if (numSelected > 1) {
+    $select.next('span.select2').find('ul').html(function() {
+        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+    });
+}
+});
+
     $('.multiselect').multiselect({
         columns: 1,
         texts: {
