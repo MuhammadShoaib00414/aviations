@@ -872,8 +872,8 @@ class StaffWatchController extends Controller
 
             if ($is_unassigned === true) {
                 if (isset($roster_services) && $roster_services->count() == 0) {
-                    $employeeDetails = Employee::with('user.staffAirlineServices.airline')->where('id', $employee->id)->first();
-                    $groupedServices = $employeeDetails->user->staffAirlineServices->groupBy(function ($service) {
+                    //$employeeDetails = Employee::with('user.staffAirlineServices.airline')->where('id', $employee->id)->first();
+                    $groupedServices = $employee->user->staffAirlineServices->groupBy(function ($service) {
                         return $service->airline ? $service->airline->id : null;
                     });
                     $airlineName='';
