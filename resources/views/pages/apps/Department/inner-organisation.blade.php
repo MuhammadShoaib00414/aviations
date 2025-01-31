@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Organisation
+    Organisation
     @endsection
     <div class="d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -32,7 +32,7 @@
     </div>
     <div class="row">
         <div class="col-lg-3 col-sm-12 mt-5">
-            <div class="border scroll-y h-lg-auto mh-650px p-3" >
+            <div class="border scroll-y h-lg-auto mh-650px p-3" style="display: none;">
                 <h3>
                     Auto Layout Options
                 </h3>
@@ -187,12 +187,423 @@
             </div>
 
         </div>
-        <div class="col-lg-9 col-sm-12">
+        <div class="col-lg-12 col-sm-12 ">
+            <ol class="level-2-wrapper">
+                <li>
+                    <div class="level-2  bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2 mx-auto ">
+                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                            John Albert | FRA
+                        </div>
+                        <div class="d-flex ">
+                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                          <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                        </div>
+                    </div>
+                  <ol class="level-3-wrapper">
+                    <li>
+                        <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                John Albert | FRA
+                            </div>
+                            <div class="d-flex ">
+                                <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                              <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                            </div>
+                        </div>
+                      <ol class="level-4-wrapper">
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                      </ol>
+                    </li>
+                    <li>
+                        <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                John Albert | FRA
+                            </div>
+                            <div class="d-flex ">
+                                <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                              <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                            </div>
+                        </div>
+                      <ol class="level-4-wrapper">
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                      </ol>
+                    </li>
+                  </ol>
+                </li>
+                <li>
+                    <div class="level-2  bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2 mx-auto ">
+                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                            John Albert | FRA
+                        </div>
+                        <div class="d-flex ">
+                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                          <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                        </div>
+                    </div>
+                  <ol class="level-3-wrapper">
+                    <li>
+                        <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                John Albert | FRA
+                            </div>
+                            <div class="d-flex ">
+                                <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                              <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                            </div>
+                        </div>
+                      <ol class="level-4-wrapper">
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                      </ol>
+                    </li>
+                    <li>
+                        <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                John Albert | FRA
+                            </div>
+                            <div class="d-flex ">
+                                <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                              <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                            </div>
+                        </div>
+                      <ol class="level-4-wrapper">
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="level-4">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    John Albert | FRA
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                        </li>
+                      </ol>
+                    </li>
+                  </ol>
+                </li>
+              </ol>
+            {{-- <ol class="level-3-wrapper list-style-none position-relative d-grid my-0 mx-auto ps-0 w-100">
+
+                <li class="mt-5">
+                    <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2 mx-auto w-25">
+                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                            John Albert | FRA
+                        </div>
+                        <div class="d-flex ">
+                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                          <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                        </div>
+                    </div>
+                    <ol class="level-4-wrapper">
+                        <li class="level-4">
+                            <h4 class="fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    Henry William | FRA
+                                </div>
+                                <div class="d-flex">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                            </h4>
+
+                            <!-- Level 5 (Vertical under Level 4) -->
+                            <ol class="level-5-wrapper">
+                                <li class="level-5">
+                                    <div class="fw-normal bg-light bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            Alex Doe | FRA
+                                        </div>
+                                        <div class="d-flex">
+                                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                            <span class="fs-7 text-dark ms-2 mt-2">Intern</span>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="level-5">
+                                    <div class="fw-normal bg-light bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            Sarah Smith | FRA
+                                        </div>
+                                        <div class="d-flex">
+                                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                            <span class="fs-7 text-dark ms-2 mt-2">Junior Agent</span>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ol>
+                        </li>
+                        <li>
+                            <h4
+                                class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    Henry William | FRA
+                                </div>
+                            <div class="d-flex ">
+                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                        </div>
+                            </h4>
+                        </li>
+                        <li>
+                            <h4
+                                class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    Henry William | FRA
+                                </div>
+                            <div class="d-flex ">
+                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                        </div>
+                            </h4>
+                        </li>
+                        <li>
+                            <h4
+                                class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    Henry William | FRA
+                                </div>
+                            <div class="d-flex ">
+                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                        </div>
+                            </h4>
+                        </li>
+                    </ol>
+
+                </li>
+
+                <li class="mt-5">
+                    <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2 mx-auto w-25">
+                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                            John Albert | FRA
+                        </div>
+                        <div class="d-flex ">
+                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                          <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                        </div>
+                    </div>
+                    <ol class="level-4-wrapper position-relative w-75 mx-auto list-style-none ps-0">
+                        <li>
+                            <h4
+                                class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    Henry William | FRA
+                                </div>
+                            <div class="d-flex ">
+                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                        </div>
+                            </h4>
+                        </li>
+                        <li>
+                            <h4
+                                class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    Henry William | FRA
+                                </div>
+                            <div class="d-flex ">
+                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                        </div>
+                            </h4>
+                        </li>
+                        <li>
+                            <h4
+                                class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    Henry William | FRA
+                                </div>
+                            <div class="d-flex ">
+                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                        </div>
+                            </h4>
+                        </li>
+                        <li>
+                            <h4
+                                class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    Henry William | FRA
+                                </div>
+                            <div class="d-flex ">
+                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                        </div>
+                            </h4>
+                        </li>
+                    </ol>
+                </li>
+            </ol> --}}
+        </div>
+
+        <div class="col-lg-9 col-sm-12" style="display:none">
             <ol class="level-3-wrapper list-style-none position-relative d-grid my-0 mx-auto ps-0 w-100">
                 @foreach ($heads as $head)
                     <li class="mt-5">
                         @if ($head->is_head == 1)
-                            <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
+                            <div class="bg-opacity-25 bg-dark mb-8 rectangle shadow-sm position-relative px-4 py-2 mx-auto w-25">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     <!-- Displaying the name of the first employee under the head -->
                                     @if ($head->employees->isNotEmpty())
@@ -211,29 +622,32 @@
                                 </div>
                             </div>
                         @endif
-                        <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
-                            @foreach ($head->employees->skip(1) as $employee)
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            {{ $employee->name }} | FRA
-                                        </div>
-                                        <div class="d-flex">
-                                            @if ($employee->user->avatar)
-                                                <img src="{{ asset('uploads/avatar/' . $employee->user->avatar) }}"
-                                                    height="35px" class="rounded">
-                                            @else
-                                                <img src="/storage/uploads/avatar/avatar.png" height="35px"
-                                                    class="rounded">
-                                            @endif
-                                            <span
-                                                class="fs-7 text-dark ms-2 mt-2">{{ $employee->position->report_to }}</span>
-                                        </div>
-                                    </h4>
-                                </li>
+
+                        <ol class="level-4-wrapper position-relative w-75 mx-auto list-style-none ps-0">
+                            @foreach ($others as $head)
+                                @foreach ($head->employees->skip(1) as $employee)
+                                    <li>
+                                        <h4
+                                            class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                            <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                                {{ $employee->name }} | FRA
+                                            </div>
+                                            <div class="d-flex">
+                                                @if ($employee->user->avatar)
+                                                    <img src="{{ asset('uploads/avatar/' . $employee->user->avatar) }}" height="35px"
+                                                        class="rounded">
+                                                @else
+                                                    <img src="/storage/uploads/avatar/avatar.png" height="35px" class="rounded">
+                                                @endif
+                                                <span class="fs-7 text-dark ms-2 mt-2">{{ $employee->position->report_to }}</span>
+                                            </div>
+                                        </h4>
+                                    </li>
+                                @endforeach
                             @endforeach
                         </ol>
+
+
                     </li>
                 @endforeach
             </ol>
@@ -244,11 +658,11 @@
 
 </x-default-layout>
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         const departmentSelect = document.getElementById('department-select');
         const positionsLink = document.getElementById('positions-link');
 
-        departmentSelect.addEventListener('change', function() {
+        departmentSelect.addEventListener('change', function () {
             const selectedDepartmentId = this.value;
             if (selectedDepartmentId) {
                 positionsLink.href = `/organisation-department/${selectedDepartmentId}`;
