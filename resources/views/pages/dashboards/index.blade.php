@@ -1660,10 +1660,10 @@
                 success: function (response) {
                     $("#totalFlightsByStation").text('Total : '+response.flight_count+' Flights')
 
-                    loadStationGraph('kt_charts_widget_38chart','--bs-green',response.onTimeData);
-                    loadStationGraph('kt_charts_widget_38chart_2','--bs-orange',response.within30MinData);
-                    loadStationGraph('kt_charts_widget_38chart_1','--bs-blue',response.within15MinData);
-                    loadStationGraph('kt_charts_widget_38chart_3','--bs-pink',response.above60MinData);
+                    loadStationGraph('kt_charts_widget_38chart','On-Time', '--bs-green',response.onTimeData);
+                    loadStationGraph('kt_charts_widget_38chart_2','Within 30 min', '--bs-orange',response.within30MinData);
+                    loadStationGraph('kt_charts_widget_38chart_1','Within 15 min', '--bs-blue',response.within15MinData);
+                    loadStationGraph('kt_charts_widget_38chart_3','Above 1 hr','--bs-pink',response.above60MinData);
                     // $("#otpByStation").html(response);
                     // jQuery('#otpByStation').html(response);
                 },
@@ -1675,7 +1675,7 @@
 
         var stationCharts = {};
 
-        function loadStationGraph(id,color,data)
+        function loadStationGraph(id,name,color,data)
         {
             var airportLabels = @json($airportLabels);
 
@@ -1704,7 +1704,7 @@
 
             var options = {
                 series: [{
-                    name: 'On-Time',
+                    name: name,
                     data: data
                 }],
                 chart: {

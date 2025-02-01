@@ -67,7 +67,7 @@
         </div>
     </form>
     <div class="table-responsive">
-        <table id="myDutyTable" class="table mt-4 tableStandard" id="">
+        <table id="myDutyTable" class="table mt-4 tableStandard" >
             <thead class="text-center">
                 <tr>
                     <th class="px-5 align-middle align-middle text-center w-1" rowspan="2">No.</th>
@@ -451,7 +451,6 @@
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     dom: 'lfrtip',
-                    fixedHeader: true,
                     fixedHeader: true,
                     scrollX: true, // Enable horizontal scrolling
                     fixedColumns: {

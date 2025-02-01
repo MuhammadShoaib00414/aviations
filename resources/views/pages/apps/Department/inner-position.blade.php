@@ -368,8 +368,8 @@
 </x-default-layout>
 <script>
     $(document).ready(function() {
-        var example = $('#example').DataTable({
-            serverSide: false,
+
+        $('#example').DataTable({
             processing: true,
             searching: true,
             enableExport: true,
@@ -384,8 +384,17 @@
             scrollX: true,
             fixedColumns: {
                 leftColumns: 3
-            }
+            },
+            columnDefs: [
+                {
+                    targets: [2, 3], // Column index for "Reports To" & "Alternate Reports To"
+                    render: function(data, type, row) {
+                        return $(data).find('.report-to-text, .alternate-report-to-text').text().trim();
+                    }
+                }
+            ]
         });
+
         // Handle click on the "Reports To" cell to show the dropdown
         $(document).on('click', '.report-to-cell', function() {
             var $cell = $(this);

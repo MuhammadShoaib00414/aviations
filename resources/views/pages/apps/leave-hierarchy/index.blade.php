@@ -73,7 +73,7 @@
                 </div>
             </div>
         </div>
-        <div class="data-table table-responsive  ">
+        <div class="data-table table-responsive">
             <table class="table dataTable no-footer mt-4 tableStandard" id="leaveHeirarchy">
                 <thead>
                     <tr>
@@ -227,7 +227,7 @@
 </x-default-layout>
 <script>
     $(document).ready(function() {
-        var leaveHeirarchy = $('#leaveHeirarchy').DataTable({
+        var leaveTable = $('#leaveHeirarchy').DataTable({
             serverSide: false,
             processing: true,
             searching: true,
@@ -243,8 +243,17 @@
             scrollX: true,
             fixedColumns: {
                 leftColumns: 3
-            }
+            },
+            columnDefs: [
+                {
+                    targets: [3, 4, 5], // Columns: "Leave Approved by", "Final Approver", "Leave Override"
+                    render: function (data, type, row, meta) {
+                        return $(data).find('span').text().trim(); // Extracts the text from the <span>
+                    }
+                }
+            ]
         });
+
         var now = new Date();
         var month = (now.getMonth() + 1).toString().padStart(2, '0');
         var day = now.getDate().toString().padStart(2, '0');
