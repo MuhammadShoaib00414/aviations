@@ -22,7 +22,7 @@ class FhrController extends Controller
         $pts_records = AirlinePtsField::where('airline_id', $id)->pluck('field_name')->toArray();
 
         $fhr_fields  = [
-            'MISSED ARTSG 5 EXPLANATION',
+            'MISSED ARTG-5 EXPLANATION',
             'DELAY EXPLANATION',
             'CHECK-IN/TKTG ISSUES',
             'RAMP/CREWDISRUPTIVE PAX ETC',

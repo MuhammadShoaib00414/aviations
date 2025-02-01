@@ -93,7 +93,7 @@
 
     <div class="row ">
         <div class="col-lg-5 col-sm-12 mt-4">
-            <div class="tabLowerTrc1 tables-structure min-h-225px">
+            <div class="tabLowerTrc1 tables-structure min-h-300px" >
                 <table class=" inline-table w-100">
                     <thead>
                         <tr>
@@ -152,11 +152,11 @@
                                                         </tr>
                                                         <tr>
                                                             <td>A/C Type</td>
-                                                            <td> : {{ $aircraftType->icao }}</td>
+                                                            <td>{{ $aircraftType->icao }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td> A/C Reg</td>
-                                                            <td> : {{ $aircraft ? $aircraft->icao_code : '' }}
+                                                            <td>{{ $aircraft ? $aircraft->icao_code : '' }}
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -174,10 +174,8 @@
                                                                 @endphp
 
                                                                 @if ($flight_datetime == $sta)
-                                                                    :
                                                                     {{ $flight_inbound->sta ? date('H:i', strtotime($flight_inbound->sta)) : '' }}
                                                                 @else
-                                                                    :
                                                                     {{ $flight_inbound->sta ? date('d H:i', strtotime($flight_inbound->sta)) : '' }}
                                                                 @endif
 
@@ -198,18 +196,16 @@
 
                                                                 @endphp
                                                                 @if ($flight_datetime == $ata)
-                                                                    :
                                                                     {{ $flight_inbound->ata ? date('H:i', strtotime($flight_inbound->ata)) : '' }}
                                                                 @else
-                                                                    :
                                                                     {{ $flight_inbound->ata ? date('d H:i', strtotime($flight_inbound->ata)) : '' }}
                                                                 @endif
 
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td> Arrival Delay</td>
-                                                            <td> : {{ $totalDelayFormatted }}</td>
+                                                            <td class="w-100px"> Arrival Delay</td>
+                                                            <td>{{ $totalDelayFormatted }}</td>
                                                         </tr>
                                                     </table>
                                                 @else
@@ -230,31 +226,30 @@
                                                         </tr>
                                                         <tr>
                                                             <td> Flight No</td>
-                                                            <td>: {{ $flight->flight_info }}>
+                                                            <td>{{ $flight->flight_info }}>
                                                         </tr>
                                                         <tr>
                                                             <td> Aircraft Type</td>
-                                                            <td>: {{ $flight->aircraftType->icao }}</td>
+                                                            <td>{{ $flight->aircraftType->icao }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td> A/C Reg</td>
-                                                            <td> :
+                                                            <td>
                                                             <td>
                                                                 @if ($flight->aircraft)
-                                                                    : {{ $flight->aircraft->icao_code }}
+                                                                    {{ $flight->aircraft->icao_code }}
                                                                 @else
-                                                                    :
                                                                 @endif
                                                             </td>
                                                         </tr>
                                                         <tr>
                                                             <td> STA</td>
-                                                            <td> : {{ date('d M y  H:i', strtotime($flight->std)) }}
+                                                            <td>{{ date('d M y  H:i', strtotime($flight->std)) }}
                                                             </td>
                                                         </tr>
                                                         <tr>
                                                             <td> ATA</td>
-                                                            <td> :
+                                                            <td>
                                                                 @if ($flight->datetime == $flight->ata)
                                                                     {{ $flight->ata ? date('d H:i', strtotime($flight->ata)) : '' }}
                                                                 @else
@@ -264,7 +259,7 @@
                                                         </tr>
                                                         <tr>
                                                             <td> Arrival Delay</td>
-                                                            <td> : {{ $totalDelayFormatted }}</td>
+                                                            <td>{{ $totalDelayFormatted }}</td>
                                                         </tr>
                                                     </table>
                                                 @endif
@@ -309,35 +304,35 @@
                                                         </tr>
                                                         <tr>
                                                             <td> Flight No</td>
-                                                            <td> : {{ $flight_outbound->flight_info }}</td>
+                                                            <td>{{ $flight_outbound->flight_info }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td> A/C Type</td>
-                                                            <td> : {{ $aircraftType->icao }}</td>
+                                                            <td>{{ $aircraftType->icao }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td> A/C Reg</td>
-                                                            <td> : {{ $aircraft->icao_code }}</td>
+                                                            <td>{{ $aircraft->icao_code }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td> STD</td>
-                                                            <td> :
+                                                            <td>
                                                                 {{ date('d M y  H:i', strtotime($flight_outbound->std)) }}
                                                             </td>
                                                         </tr>
                                                         <tr>
                                                             <td> ATD</td>
-                                                            <td> :
+                                                            <td>
                                                                 {{ date('d M y  H:i', strtotime($flight_outbound->sta)) }}
                                                             </td>
                                                         </tr>
                                                         <tr>
                                                             <td> DL CODE</td>
-                                                            <td class="text-danger"> : {{ $dlCodeDisplay }}</td>
+                                                            <td class="text-danger"> {{ $dlCodeDisplay }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td> DL TIME</td>
-                                                            <td class="text-danger"> : {{ $totalDelayFormatted }}</td>
+                                                            <td class="text-danger"> {{ $totalDelayFormatted }}</td>
                                                         </tr>
                                                     </table>
                                                 @else
@@ -365,19 +360,18 @@
                                                         </tr>
                                                         <tr>
                                                             <td> Flight No</td>
-                                                            <td>: {{ $flight->flight_info }}</td>
+                                                            <td>{{ $flight->flight_info }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td>A/C Type</td>
-                                                            <td>: {{ $flight->aircraftType->icao }}</td>
+                                                            <td>{{ $flight->aircraftType->icao }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td>A/C Reg</td>
                                                             <td>
                                                                 @if ($flight->aircraft)
-                                                                    : {{ $flight->aircraft->icao_code }}
+                                                                    {{ $flight->aircraft->icao_code }}
                                                                 @else
-                                                                    :
                                                                 @endif
                                                             </td>
                                                         </tr>
@@ -396,10 +390,8 @@
                                                                 @endphp
 
                                                                 @if ($flight_datetime == $std)
-                                                                    :
                                                                     {{ $flight->std ? date('H:i', strtotime($flight->std)) : '' }}
                                                                 @else
-                                                                    :
                                                                     {{ $flight->std ? date('d H:i', strtotime($flight->std)) : '' }}
                                                                 @endif
 
@@ -428,13 +420,11 @@
                                                         </tr>
                                                         <tr>
                                                             <td> DL CODE</td>
-                                                            <td class="text-danger">
-
-                                                                : {{ $dlCodeDisplay }}</td>
+                                                            <td class="text-danger">{{ $dlCodeDisplay }}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td> DL TIME</td>
-                                                            <td class="text-danger"> : {{ $totalDelayFormatted }}</td>
+                                                            <td class="w-100px"> DL TIME</td>
+                                                            <td class="text-danger ">{{ $totalDelayFormatted }}</td>
                                                         </tr>
                                                     </table>
                                                 @endif
@@ -451,83 +441,394 @@
                 </table>
             </div>
         </div>
-        <div class="col-lg-3 col-sm-12 mt-4">
-            <div class="tabLowerTrc1 tables-structure  min-h-225px pb-0 mx-0">
-                <table class=" inline-table w-100">
-                    <thead>
-                        <tr>
-                            <th class="table-heading-conf border-bottom py-0 border-dark fw-semibold" colspan="4">
-                                <i class="fa-solid text-dark me-3 ms-1 fa-briefcase"></i> <b>Payload
-                                </b>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td colspan="8">
-                                <div class="row">
+        <div class="col-lg-7 col-sm-12 mt-4">
+            <div class="col-lg-12 col-sm-12 mt-4">
+                <div class="tabLowerTrc1 tables-structure  min-h-150px">
+                    <table class=" inline-table w-100">
+                        <thead>
+                            <tr>
+                                <th class="table-heading-conf border-bottom py-0 border-dark fw-semibold"
+                                    colspan="6">
+                                    <i class="fa-solid text-dark me-3 ms-1 fa-briefcase"></i> <b>PAX
+                                    </b>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="">
+                                <td style="width:17% !important;"></td>
+                                @if ($flight->capacity_f != null)
+                                    <td style="width:12.5% !important;" class="text-center pe-3">
+                                        F
+                                    </td>
+                                @else
+                                    <td style="width:12.5% !important;" class="text-center d-none">
+
+                                    </td>
+                                @endif
+
+                                @if ($flight->capacity_j != null)
+                                    <td style="width:12.5% !important;" class="text-center pe-3">
+                                        J
+                                    </td>
+                                @elseif ($flight->capacity_c != null)
+                                    <td style="width:12.5% !important;" class="text-center pe-3">
+                                        C
+                                    </td>
+                                @else
+                                    <td style="width:12.5% !important;" class="text-center d-none">
+
+                                    </td>
+                                @endif
+
+                                @if ($flight->capacity_s != null)
+                                    <td style="width:12.5% !important;" class="text-center pe-3">
+                                        S
+                                    </td>
+                                @elseif ($flight->capacity_w != null)
+                                    <td style="width:12.5% !important;" class="text-center pe-3">
+                                        W
+                                    </td>
+                                @else
+                                    <td style="width:12.5% !important;" class="text-center d-none">
+
+                                    </td>
+                                @endif
+
+                                @if ($flight->capacity_m != null)
+                                    <td style="width:12.5% !important;" class="text-center pe-3">M</td>
+                                @elseif($flight->capacity_y != null)
+                                    <td style="width:12.5% !important;" class="text-center pe-3">Y</td>
+                                @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                    <td style="width:12.5% !important;" class="text-center pe-3">Y</td>
+                                @else
+                                    <td style="width:12.5% !important;" class="text-center d-none">
+                                    </td>
+                                @endif
+
+                                @if (
+                                    !empty($flight->capacity_f) ||
+                                        !empty($flight->capacity_j) ||
+                                        !empty($flight->capacity_c) ||
+                                        !empty($flight->capacity_s) ||
+                                        !empty($flight->capacity_w) ||
+                                        !empty($flight->capacity_m) ||
+                                        !empty($flight->capacity_y))
+                                    <td style="width:12.5% !important;" class="text-center pe-3">
+                                        Total
+                                    </td>
+                                    <td style="width:12.5% !important;" class="text-center pe-3">
+                                        INF
+                                    </td>
+                                    {{-- <td style="width:12.5% !important;" class="text-center">
+                                    JMP
+                                </td> --}}
+                                @endif
+
+                            </tr>
+                            <tr>
+                                <td style="">CFG</td>
+                                @if ($flight->capacity_f != null)
+                                    <td class="text-center border-bottom border-5 border-light pe-3">
+                                        <div style="background: #edeff5 !important;">
+                                            {{ $flight_details['flight']['capacity_f'] }}
+                                        </div>
+                                    </td>
+                                @endif
+
+
+                                @if (!empty($flight->capacity_j))
+                                    <td class="text-center border-bottom border-5 border-light pe-3">
+                                        <div style="background: #edeff5 !important;">
+                                            {{ $flight_details['flight']['capacity_j'] }}
+                                        </div>
+                                    </td>
+                                @elseif (!empty($flight->capacity_c))
+                                    <td class="text-center border-bottom border-5 border-light pe-3">
+                                        <div style="background: #edeff5 !important;">
+                                            {{ $flight_details['flight']['capacity_c'] }}
+                                        </div>
+
+                                    </td>
+                                @endif
+
+
+
+                                @if ($flight->capacity_s != null)
+                                    <td class="text-center border-bottom border-5 border-light pe-3">
+                                        <div style="background: #edeff5 !important;">
+                                            {{ $flight_details['flight']['capacity_s'] }}
+                                        </div>
+                                    </td>
+                                @elseif ($flight->capacity_w != null)
+                                    <td class="text-center border-bottom border-5 border-light pe-3">
+                                        <div style="background: #edeff5 !important;">
+                                            {{ $flight_details['flight']['capacity_w'] }}
+                                        </div>
+                                    </td>
+                                @endif
+
+
+
+                                @if ($flight->capacity_m != null)
+                                    <td class="text-center border-bottom border-5 border-light pe-3">
+                                        <div style="background: #edeff5 !important;">
+                                            {{ $flight_details['flight']['capacity_m'] }}
+                                        </div>
+                                    </td>
+                                @elseif ($flight->capacity_y != null)
+                                    <td class="text-center border-bottom border-5 border-light pe-3">
+                                        <div style="background: #edeff5 !important;">
+                                            {{ $flight_details['flight']['capacity_y'] }}
+                                        </div>
+                                    </td>
+                                @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                    <td class="text-center border-bottom border-5 border-light pe-3">
+                                        <div style="background: #edeff5 !important;">
+                                            {{ $flight_details['flight']['capacity_y'] }}
+                                        </div>
+                                    </td>
+                                @else
+                                    <td style="width:12.5% !important;" class="text-center d-none">
+
+                                    </td>
+                                @endif
+
+                            </tr>
+                            <tr class="">
+                                <td style="width:50px">Booked Pax</td>
+                                @if (
+                                    !empty($flight->capacity_f) ||
+                                        !empty($flight->capacity_j) ||
+                                        !empty($flight->capacity_c) ||
+                                        !empty($flight->capacity_s) ||
+                                        !empty($flight->capacity_w) ||
+                                        !empty($flight->capacity_m) ||
+                                        !empty($flight->capacity_y) ||
+                                        !empty($flight_details['airline']['flag_mvt_ldm']))
+                                    @if ($flight->capacity_f != null)
+                                        <td class=" text-center border-bottom border-5 border-light pe-3">
+                                            <div style="background: #edeff5 !important;">
+                                                {{ $flight->pax_a_booked ?? '' }}
+                                            </div>
+                                        </td>
+                                    @endif
+
+                                    @if (!empty($flight->capacity_j) || !empty($flight->capacity_c))
+                                        <td class="text-center border-bottom border-5 border-light pe-3">
+                                            <div style="background: #edeff5 !important;">
+                                                {{ $flight->pax_c_booked ?? '' }}
+                                            </div>
+                                        </td>
+                                    @endif
+
+                                    @if (!empty($flight->capacity_s) || !empty($flight->capacity_w))
+                                        <td class=" text-center border-bottom border-5 border-light pe-3">
+                                            <div style="background: #edeff5 !important;">
+                                                {{ $flight->pax_w_booked ?? '' }}
+                                            </div>
+                                        </td>
+                                    @endif
+
+
+                                    @if (!empty($flight->capacity_m) || !empty($flight->capacity_y) || !empty($flight_details['airline']['flag_mvt_ldm']))
+                                        <td class=" text-center border-bottom border-5 border-light pe-3">
+                                            <div style="background: #edeff5 !important;">
+                                                {{ $flight->pax_y_booked ?? '' }}
+                                            </div>
+                                        </td>
+                                    @endif
+                                    <td class=" text-center border-bottom border-5 border-light pe-3">
+                                        <div style="background: #edeff5 !important;">
+                                            {{ ($flight->pax_a_booked ?? '0') +
+                                                ($flight->pax_c_booked ?? '0') +
+                                                ($flight->pax_w_booked ?? '0') +
+                                                ($flight->pax_y_booked ?? '0') }}
+                                        </div>
+                                    </td>
+                                    <td class=" text-center border-bottom border-5 border-light pe-3">
+                                        <div style="background: #edeff5 !important;">
+                                            {{ $flight->pax_inf_booked ?? '' }}
+                                        </div>
+                                    </td>
+                                    {{-- <td class="text-center border-bottom border-5 border-light">
+                                            <div style="background: #edeff5 !important;">
+                                            </div>
+                                       </td> --}}
+                                @endif
+                            </tr>
+                            <tr class="">
+                                <td style="">Actual Pax</td>
+                                @if (
+                                    !empty($flight->capacity_f) ||
+                                        !empty($flight->capacity_j) ||
+                                        !empty($flight->capacity_c) ||
+                                        !empty($flight->capacity_s) ||
+                                        !empty($flight->capacity_w) ||
+                                        !empty($flight->capacity_m) ||
+                                        !empty($flight->capacity_y) ||
+                                        !empty($flight_details['airline']['flag_mvt_ldm']))
+
+                                    @if ($flight->capacity_f != null)
+                                        <td class="text-center border-bottom border-5 border-light pe-3">
+                                            <div style="background: #edeff5 !important;">
+                                                {{ $flight->pax_a_actual ?? '' }}
+                                            </div>
+                                        </td>
+                                    @endif
+
+                                    @if (!empty($flight->capacity_j) || !empty($flight->capacity_c))
+                                        <td class="text-center border-bottom border-5 border-light pe-3">
+                                            <div style="background: #edeff5 !important;">
+                                                {{ $flight->pax_c_actual ?? '' }}
+                                            </div>
+                                        </td>
+                                    @endif
+
+                                    @if (!empty($flight->capacity_s) || !empty($flight->capacity_w))
+                                        <td class="text-center border-bottom border-5 border-light pe-3">
+                                            <div style="background: #edeff5 !important;">
+                                                {{ $flight->pax_w_actual ?? '' }}
+                                            </div>
+                                        </td>
+                                    @endif
+
+                                    @if (!empty($flight->capacity_m) || !empty($flight->capacity_y) || !empty($flight_details['airline']['flag_mvt_ldm']))
+                                        <td class="text-center border-bottom border-5 border-light pe-3">
+                                            <div style="background: #edeff5 !important;">
+                                                {{ $flight->pax_y_actual ?? '' }}
+                                            </div>
+                                        </td>
+                                    @endif
+
+                                    <td class="text-center border-bottom border-5 border-light pe-3">
+                                        <div style="background: #edeff5 !important;">
+                                            {{ (int) ($flight->pax_a_actual ?? 0) +
+                                                (int) ($flight->pax_c_actual ?? 0) +
+                                                (int) ($flight->pax_w_actual ?? 0) +
+                                                (int) ($flight->pax_y_actual ?? 0) }}
+                                        </div>
+                                    </td>
+                                    <td class="text-center border-bottom border-5 border-light pe-3">
+                                        <div style="background: #edeff5 !important;">
+                                            {{ $flight->pax_inf_actual ?? '' }}
+                                        </div>
+                                    </td>
+                                    {{-- <td class="text-center border-bottom border-5 border-light">
+                                            <div style="background: #edeff5 !important;">
+                                            </div> 
+                                        </td> --}}
+                                @endif
+                            </tr>
+                            @if (!empty($pts->accepted_pax))
+                                @if (!empty($pts->accepted_pax || !empty($pts->ckin_open) || !empty($pts->ckin_closed)))
+                                    <tr>
+                                        <td style="">Accepted Pax</td>
+                                        <td class="text-center border-bottom border-5 border-light pe-3">
+                                            <div style="background: #edeff5 !important;">
+                                                {{ $pts && $pts->accepted_pax ? date('H:i', strtotime($pts->accepted_pax)) : '' }}
+                                            </div>
+                                        </td>
+                                  
+                                        @if (!empty($pts->ckin_open))
+                                        <td style="">CKIN Open</td>
+                                        
+                                        <td class="text-center border-bottom border-5 border-light pe-3">
+                                            <div style="background: #edeff5 !important;">
+                                                {{ $pts->ckin_open ? date('H:i', strtotime($pts->ckin_open)) : '' }}
+                                            </div>
+                                        </td>
+                                    @endif
+                                        @if (!empty($pts->ckin_closed))
+                                        <td style="">CKIN Closed</td>
+                                        
+                                        <td class="text-center border-bottom border-5 border-light pe-3" style="width:12.5% !important;" >
+                                            <div style="background: #edeff5 !important;">
+                                                {{ $pts->ckin_closed ? date('H:i', strtotime($pts->ckin_closed)) : '' }}
+                                            </div>
+                                        </td>
+                                    @endif
+                                    </tr>
+                                @endif
+                            @endif
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-lg-12 col-sm-12 mt-8">
+                <div class="tabLowerTrc1 tables-structure  min-h-75px ">
+                    <table class=" inline-table w-100">
+                        <thead>
+                            <tr>
+                                <th class="table-heading-conf border-bottom py-0 border-dark fw-semibold"
+                                    colspan="4">
+                                    <i class="fa-solid text-dark me-3 ms-1 fa-briefcase"></i> <b>Payload
+                                    </b>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="8">
                                     <div class="col-lg-12 col-sm-12 mt-2">
                                         <div class="row">
-                                            <div class="col-4 text-start"></div>
-                                            <div class="col-4 text-center">
-                                                PCs
-                                            </div>
-                                            <div class="col-4 text-center">
-                                                Weight
-                                            </div>
+                                            <div class="col-2 text-center fw-bold">CARGO</div>
+                                            <div class="col-2 text-center fw-bold">BAGGAGE</div>
+                                            <div class="col-2 text-center fw-bold">MAIL</div>
+                                            <div class="col-2 text-center fw-bold">EIC</div>
+                                            <div class="col-2 text-center fw-bold">TRANSIT</div>
+                                            <div class="col-2 text-center fw-bold">TOTAL</div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-4 text-start">CARGO</div>
-                                            <div class="col-4 text-center">
+                                            <div class="col-1 text-center">PCS</div>
+                                            <div class="col-1 text-center">WT</div>
+                                            <div class="col-1 text-center">PCS</div>
+                                            <div class="col-1 text-center">WT</div>
+                                            <div class="col-1 text-center">PCS</div>
+                                            <div class="col-1 text-center">WT</div>
+                                            <div class="col-1 text-center">PCS</div>
+                                            <div class="col-1 text-center">WT</div>
+                                            <div class="col-1 text-center">PCS</div>
+                                            <div class="col-1 text-center">WT</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-1 text-center">
                                                 {{ $flight->cargo_pcs ?? '' }}
                                             </div>
-                                            <div class="col-4 text-start">
+                                            <div class="col-1 text-center">
                                                 {{ $flight->cargo ?? '' }}
                                             </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-4 text-start">BAGGAGE</div>
-                                            <div class="col-4 text-center">
+                                            <div class="col-1 text-center">
                                                 {{ $flight->baggage_pcs ?? '' }}
                                             </div>
-                                            <div class="col-4 text-start">
+                                            <div class="col-1 text-center">
                                                 {{ $flight->baggage ?? '' }}
                                             </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-4 text-start">MAIL</div>
-                                            <div class="col-4 text-center">
+                                            <div class="col-1 text-center">
                                                 {{ $flight->mail_pcs ?? '' }}
                                             </div>
-                                            <div class="col-4 text-start">
+                                            <div class="col-1 text-center">
                                                 {{ $flight->mail ?? '' }}
                                             </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-4 text-start">EIC</div>
-                                            <div class="col-4 text-center">
+                                            <div class="col-1 text-center">
                                                 {{ $flight->eic_pcs ?? '' }}
                                             </div>
-                                            <div class="col-4 text-start">
+                                            <div class="col-1 text-center">
                                                 {{ $flight->eic ?? '' }}
                                             </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-4 text-start">TRANSIT</div>
-                                            <div class="col-4 text-center">
+                                            <div class="col-1 text-center">
                                                 {{ $flight->transit_pcs ?? '' }}
                                             </div>
-                                            <div class="col-4 text-start">
+                                            <div class="col-1 text-center">
                                                 {{ $flight->transit ?? '' }}
                                             </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-4 text-start">TOTAL</div>
-                                            <div class="col-4 text-center"></div>
-                                            <div class="col-4 text-center">
+                                            <div class="col-2 text-center">
                                                 @php
                                                     $cargo_pcs = $flight->cargo ?? '';
                                                     $cargo = $flight->cargo ?? '';
@@ -560,422 +861,19 @@
                                                 {{ $formatted_total }}
                                             </div>
                                         </div>
-                                        {{-- <div class="row">
-                                        <div class="col-2 text-center fw-bold">CARGO</div>
-                                        <div class="col-2 text-center fw-bold">BAGGAGE</div>
-                                        <div class="col-2 text-center fw-bold">MAIL</div>
-                                        <div class="col-2 text-center fw-bold">EIC</div>
-                                        <div class="col-2 text-center fw-bold">TRANSIT</div>
-                                        <div class="col-2 text-center fw-bold">TOTAL</div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-1 text-center">PCS</div>
-                                        <div class="col-1 text-center">WT</div>
-                                        <div class="col-1 text-center">PCS</div>
-                                        <div class="col-1 text-center">WT</div>
-                                        <div class="col-1 text-center">PCS</div>
-                                        <div class="col-1 text-center">WT</div>
-                                        <div class="col-1 text-center">PCS</div>
-                                        <div class="col-1 text-center">WT</div>
-                                        <div class="col-1 text-center">PCS</div>
-                                        <div class="col-1 text-center">WT</div>
-                                    </div> --}}
-                                        {{-- <div class="row">
-                                        <div class="col-1 text-center">
-                                            {{ $flight->cargo_pcs ?? '' }}
-                                        </div>
-                                        <div class="col-1 text-center">
-                                            {{ $flight->cargo ?? '' }}
-                                        </div>
-                                        <div class="col-1 text-center">
-                                            {{ $flight->baggage_pcs ?? '' }}
-                                        </div>
-                                        <div class="col-1 text-center">
-                                            {{ $flight->baggage ?? '' }}
-                                        </div>
-                                        <div class="col-1 text-center">
-                                            {{ $flight->mail_pcs ?? '' }}
-                                        </div>
-                                        <div class="col-1 text-center">
-                                            {{ $flight->mail ?? '' }}
-                                        </div>
-                                        <div class="col-1 text-center">
-                                            {{ $flight->eic_pcs ?? '' }}
-                                        </div>
-                                        <div class="col-1 text-center">
-                                            {{ $flight->eic ?? '' }}
-                                        </div>
-                                        <div class="col-1 text-center">
-                                            {{ $flight->transit_pcs ?? '' }}
-                                        </div>
-                                        <div class="col-1 text-center">
-                                            {{ $flight->transit ?? '' }}
-                                        </div>
-                                        <div class="col-2 text-center">
-                                            @php
-                                                $cargo_pcs = $flight->cargo ?? '';
-                                                $cargo = $flight->cargo ?? '';
-                                                $baggage_pcs = $flight->baggage_pcs ?? '';
-                                                $baggage = $flight->baggage ?? '';
-                                                $mail_pcs = $flight->mail_pcs ?? '';
-                                                $mail = $flight->mail ?? '';
-                                                $eic_pcs = $flight->eic_pcs ?? '';
-                                                $eic = $flight->eic ?? '';
-                                                $transit_pcs = $flight->transit_pcs ?? '';
-                                                $transit = $flight->transit ?? '';
-
-                                                // Calculate total
-                                                $total =
-                                                (float) str_replace(',', '', $cargo_pcs) +
-                                                (float) str_replace(',', '', $cargo) +
-                                                (float) str_replace(',', '', $baggage_pcs) +
-                                                (float) str_replace(',', '', $baggage) +
-                                                (float) str_replace(',', '', $mail_pcs) +
-                                                (float) str_replace(',', '', $mail) +
-                                                (float) str_replace(',', '', $eic_pcs) +
-                                                (float) str_replace(',', '', $eic) +
-                                                (float) str_replace(',', '', $transit_pcs) +
-                                                (float) str_replace(',', '', $transit);
-
-                                                // Format total with commas
-                                               $formatted_total = ($total > 0) ? number_format($total) : '';
-                                            @endphp
-
-                                            {{ $formatted_total }}
-                                        </div>
-                                    </div> --}}
-                                    </div>
-                                </div>
-
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        <div class="col-lg-4 col-sm-12 mt-4">
-            <div class="tabLowerTrc1 tables-structure  min-h-225px pb-0">
-                <table class=" inline-table w-100">
-                    <thead>
-                        <tr>
-                            <th class="table-heading-conf border-bottom py-0 border-dark fw-semibold" colspan="6">
-                                <i class="fa-solid text-dark me-3 ms-1 fa-briefcase"></i> <b>Configuration
-                                </b>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr class="">
-                            <td style="width:17% !important;"></td>
-                            @if ($flight->capacity_f != null)
-                                <td style="width:12.5% !important;" class="text-center pe-3">
-                                    F
-                                </td>
-                            @else
-                                <td style="width:12.5% !important;" class="text-center d-none">
-
-                                </td>
-                            @endif
-
-                            @if ($flight->capacity_j != null)
-                                <td style="width:12.5% !important;" class="text-center pe-3">
-                                    J
-                                </td>
-                            @elseif ($flight->capacity_c != null)
-                                <td style="width:12.5% !important;" class="text-center pe-3">
-                                    C
-                                </td>
-                            @else
-                                <td style="width:12.5% !important;" class="text-center d-none">
-
-                                </td>
-                            @endif
-
-                            @if ($flight->capacity_s != null)
-                                <td style="width:12.5% !important;" class="text-center pe-3">
-                                    S
-                                </td>
-                            @elseif ($flight->capacity_w != null)
-                                <td style="width:12.5% !important;" class="text-center pe-3">
-                                    W
-                                </td>
-                            @else
-                                <td style="width:12.5% !important;" class="text-center d-none">
-
-                                </td>
-                            @endif
-
-                            @if ($flight->capacity_m != null)
-                                <td style="width:12.5% !important;" class="text-center pe-3">M</td>
-                            @elseif($flight->capacity_y != null)
-                                <td style="width:12.5% !important;" class="text-center pe-3">Y</td>
-                            @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
-                                <td style="width:12.5% !important;" class="text-center pe-3">Y</td>
-                            @else
-                                <td style="width:12.5% !important;" class="text-center d-none">
-                                </td>
-                            @endif
-
-                            @if (
-                                !empty($flight->capacity_f) ||
-                                    !empty($flight->capacity_j) ||
-                                    !empty($flight->capacity_c) ||
-                                    !empty($flight->capacity_s) ||
-                                    !empty($flight->capacity_w) ||
-                                    !empty($flight->capacity_m) ||
-                                    !empty($flight->capacity_y))
-                                <td style="width:12.5% !important;" class="text-center pe-3">
-                                    Total
-                                </td>
-                                <td style="width:12.5% !important;" class="text-center pe-3">
-                                    INF
-                                </td>
-                                {{-- <td style="width:12.5% !important;" class="text-center">
-                                JMP
-                            </td> --}}
-                            @endif
-
-                        </tr>
-                        <tr>
-                            <td style=""><b>CFG</b></td>
-                            @if ($flight->capacity_f != null)
-                                <td class="text-center border-bottom border-5 border-light pe-3">
-                                    <div style="background: #edeff5 !important;">
-                                        {{ $flight_details['flight']['capacity_f'] }}
-                                    </div>
-                                </td>
-                            @endif
-
-
-                            @if (!empty($flight->capacity_j))
-                                <td class="text-center border-bottom border-5 border-light pe-3">
-                                    <div style="background: #edeff5 !important;">
-                                        {{ $flight_details['flight']['capacity_j'] }}
-                                    </div>
-                                </td>
-                            @elseif (!empty($flight->capacity_c))
-                                <td class="text-center border-bottom border-5 border-light pe-3">
-                                    <div style="background: #edeff5 !important;">
-                                        {{ $flight_details['flight']['capacity_c'] }}
-                                    </div>
-
-                                </td>
-                            @endif
-
-
-
-                            @if ($flight->capacity_s != null)
-                                <td class="text-center border-bottom border-5 border-light pe-3">
-                                    <div style="background: #edeff5 !important;">
-                                        {{ $flight_details['flight']['capacity_s'] }}
-                                    </div>
-                                </td>
-                            @elseif ($flight->capacity_w != null)
-                                <td class="text-center border-bottom border-5 border-light pe-3">
-                                    <div style="background: #edeff5 !important;">
-                                        {{ $flight_details['flight']['capacity_w'] }}
-                                    </div>
-                                </td>
-                            @endif
-
-
-
-                            @if ($flight->capacity_m != null)
-                                <td class="text-center border-bottom border-5 border-light pe-3">
-                                    <div style="background: #edeff5 !important;">
-                                        {{ $flight_details['flight']['capacity_m'] }}
-                                    </div>
-                                </td>
-                            @elseif ($flight->capacity_y != null)
-                                <td class="text-center border-bottom border-5 border-light pe-3">
-                                    <div style="background: #edeff5 !important;">
-                                        {{ $flight_details['flight']['capacity_y'] }}
-                                    </div>
-                                </td>
-                            @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
-                                <td class="text-center border-bottom border-5 border-light pe-3">
-                                    <div style="background: #edeff5 !important;">
-                                        {{ $flight_details['flight']['capacity_y'] }}
-                                    </div>
-                                </td>
-                            @else
-                                <td style="width:12.5% !important;" class="text-center d-none">
-
-                                </td>
-                            @endif
-
-                        </tr>
-                        <tr class="">
-                            <th style="width:50px">BKD Pax</th>
-                            @if (
-                                !empty($flight->capacity_f) ||
-                                    !empty($flight->capacity_j) ||
-                                    !empty($flight->capacity_c) ||
-                                    !empty($flight->capacity_s) ||
-                                    !empty($flight->capacity_w) ||
-                                    !empty($flight->capacity_m) ||
-                                    !empty($flight->capacity_y) ||
-                                    !empty($flight_details['airline']['flag_mvt_ldm']))
-                                @if ($flight->capacity_f != null)
-                                    <td class=" text-center border-bottom border-5 border-light pe-3">
-                                        <div style="background: #edeff5 !important;">
-                                            {{ $flight->pax_a_booked ?? '' }}
-                                        </div>
-                                    </td>
-                                @endif
-
-                                @if (!empty($flight->capacity_j) || !empty($flight->capacity_c))
-                                    <td class="text-center border-bottom border-5 border-light pe-3">
-                                        <div style="background: #edeff5 !important;">
-                                            {{ $flight->pax_c_booked ?? '' }}
-                                        </div> 
-                                    </td>
-                                @endif
-
-                                @if (!empty($flight->capacity_s) || !empty($flight->capacity_w))
-                                    <td class=" text-center border-bottom border-5 border-light pe-3">
-                                        <div style="background: #edeff5 !important;">
-                                            {{ $flight->pax_w_booked ?? '' }}
-                                        </div>
-                                    </td>
-                                @endif
-
-
-                                @if (!empty($flight->capacity_m) || !empty($flight->capacity_y) || !empty($flight_details['airline']['flag_mvt_ldm']))
-                                    <td class=" text-center border-bottom border-5 border-light pe-3">
-                                        <div style="background: #edeff5 !important;">
-                                            {{ $flight->pax_y_booked ?? '' }}
-                                        </div>
-                                    </td>
-                                @endif
-                                <td class=" text-center border-bottom border-5 border-light pe-3">
-                                    <div style="background: #edeff5 !important;">
-                                    {{ ($flight->pax_a_booked ?? '0') +
-                                        ($flight->pax_c_booked ?? '0') +
-                                        ($flight->pax_w_booked ?? '0') +
-                                        ($flight->pax_y_booked ?? '0') }}
-                                    </div>
-                                </td>
-                                <td class=" text-center border-bottom border-5 border-light pe-3">
-                                    <div style="background: #edeff5 !important;">
-                                        {{ $flight->pax_inf_booked ?? '' }}
-                                    </div>
-                                </td>
-                                {{-- <td 
-             ="text-center border-bottom border-5 border-light">
-    
-     <div style="background: #edeff5 !important;">
-        
-    </div>       </td> --}}
-                            @endif
-                        </tr>
-                        <tr class="">
-                            <td style=""><b>ACT Pax</b></td>
-                            @if (
-                                !empty($flight->capacity_f) ||
-                                    !empty($flight->capacity_j) ||
-                                    !empty($flight->capacity_c) ||
-                                    !empty($flight->capacity_s) ||
-                                    !empty($flight->capacity_w) ||
-                                    !empty($flight->capacity_m) ||
-                                    !empty($flight->capacity_y) ||
-                                    !empty($flight_details['airline']['flag_mvt_ldm']))
-
-                                @if ($flight->capacity_f != null)
-                                    <td class="text-center border-bottom border-5 border-light pe-3">
-                                        <div style="background: #edeff5 !important;">
-                                            {{ $flight->pax_a_actual ?? '' }}
-                                        </div> 
-                                    </td>
-                                @endif
-
-                                @if (!empty($flight->capacity_j) || !empty($flight->capacity_c))
-                                    <td class="text-center border-bottom border-5 border-light pe-3">
-                                        <div style="background: #edeff5 !important;">
-                                            {{ $flight->pax_c_actual ?? '' }}
-                                        </div> 
-                                    </td>
-                                @endif
-
-                                @if (!empty($flight->capacity_s) || !empty($flight->capacity_w))
-                                    <td class="text-center border-bottom border-5 border-light pe-3">
-                                        <div style="background: #edeff5 !important;">
-                                            {{ $flight->pax_w_actual ?? '' }}
-                                        </div> 
-                                    </td>
-                                @endif
-
-                                @if (!empty($flight->capacity_m) || !empty($flight->capacity_y) || !empty($flight_details['airline']['flag_mvt_ldm']))
-                                    <td class="text-center border-bottom border-5 border-light pe-3">
-                                        <div style="background: #edeff5 !important;">
-                                            {{ $flight->pax_y_actual ?? '' }}
-                                        </div> 
-                                    </td>
-                                @endif
-
-                                <td class="text-center border-bottom border-5 border-light pe-3">
-                                    <div style="background: #edeff5 !important;">
-                                    {{ (int) ($flight->pax_a_actual ?? 0) +
-                                        (int) ($flight->pax_c_actual ?? 0) +
-                                        (int) ($flight->pax_w_actual ?? 0) +
-                                        (int) ($flight->pax_y_actual ?? 0) }}
-                                    </div>
-                                </td>
-                                <td class="text-center border-bottom border-5 border-light pe-3">
-                                    <div style="background: #edeff5 !important;">
-                                        {{ $flight->pax_inf_actual ?? '' }}
-                                    </div> 
-                                </td>
-                                {{-- <td 
-             ="text-center border-bottom border-5 border-light">
-    
-     <div style="background: #edeff5 !important;">
-        
-    </div>       </td> --}}
-                            @endif
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-    </div>
-    <div class="row ">
-        <div class="col-lg-12 col-sm-12 mt-8">
-            <div class="tabLowerTrc1 tables-structure">
-                <table class=" inline-table w-100">
-                    <thead>
-                        <tr>
-                            <th class="table-heading-conf border-bottom py-0 border-dark fw-semibold" colspan="2">
-                                <i class="fa-solid text-dark me-3 ms-1 fa-plane"></i> <b>FHR Details </b>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($fhr as $record)
-                            <tr>
-                                <td>
-                                    <div class="">
-                                        <div class="input-group my-4">
-                                            <textarea type="text" autocomplete="off" class="input rounded" rows="2" disabled>{{ $record->value }}</textarea>
-                                            <label class="user-label">{{ $record->name }}</label>
-                                        </div>
                                     </div>
 
                                 </td>
                             </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                        </tbody>
+                    </table>
+                </div>
             </div>
+
         </div>
+
     </div>
+
     <div class="row ">
         <div class="col-lg-5 col-sm-12">
             <div class="tabLowerTrc1 tables-structure h-md-100 mt-4">
@@ -1101,11 +999,14 @@
                                                 });
 
                                         @endphp
-                                        <div class="col-lg-3 col-sm-6">
-                                            <div class="fw-bold text-center">
+                                        <div class="col-lg-2 col-sm-6 mt-2">
+                                            <div class="fw-bold text-start ps-5">
                                                 {{ $airline_sla->abbr }}
                                             </div>
-                                            <div class="staffName h-40px border-dark border-opacity-25 border-bottom">
+                                        </div>
+                                        <div class="col-lg-10 col-sm-6 mt-2">
+                                       
+                                            <div class="staffName h-25px">
                                                 {{ $employees->implode(', ') }}
                                             </div>
                                         </div>
@@ -1128,7 +1029,7 @@
                     <thead>
                         <tr>
                             <th class="table-heading-conf border-bottom py-0 border-dark fw-semibold" colspan="2">
-                                <i class="fa-regular text-dark me-3 ms-1 fa-clock"></i> <b>STATEMENTS </b>
+                                <i class="fa-regular text-dark me-3 ms-1 fa-clock"></i> <b>RAMP </b>
                             </th>
                         </tr>
                         <tr>
@@ -1279,7 +1180,6 @@
                                     !empty($pts->last_pax_off) ||
                                     !empty($pts->first_pax_on_board) ||
                                     !empty($pts->last_pax_on_board) ||
-                                    !empty($pts->accepted_pax) ||
                                     !empty($pts->first_pax_boarding_at_gate) ||
                                     !empty($pts->last_pax_boarding_at_gate))
                                 <td class="d-flex">
@@ -1323,17 +1223,6 @@
                                                     </td>
                                                     <td class="px-5">
                                                         {{ $pts && $pts->last_pax_on_board ? date('H:i', strtotime($pts->last_pax_on_board)) : '' }}
-                                                    </td>
-                                                </tr>
-                                            @endif
-
-                                            @if (!empty($pts->accepted_pax))
-                                                <tr>
-                                                    <td class="w-150px">
-                                                        ACCEPTED PAX
-                                                    </td>
-                                                    <td class="px-5">
-                                                        {{ $pts && $pts->accepted_pax ? date('H:i', strtotime($pts->accepted_pax)) : '' }}
                                                     </td>
                                                 </tr>
                                             @endif
@@ -1569,40 +1458,7 @@
 
 
                         {{-- Ckin --}}
-                        @if (!empty($pts->ckin_open) || !empty($pts->ckin_closed))
-                            <tr>
-                                <td class="d-flex">
-                                    <div class="w-150px fw-bold">
-                                        CKIN
-                                    </div>
-
-                                    <table>
-                                        <tbody>
-                                            @if (!empty($pts->ckin_open))
-                                                <tr>
-                                                    <td class="w-150px">
-                                                        OPEN
-                                                    </td>
-                                                    <td class="px-5">
-                                                        {{ $pts->ckin_open ? date('H:i', strtotime($pts->ckin_open)) : '' }}
-                                                    </td>
-                                                </tr>
-                                            @endif
-                                            @if (!empty($pts->ckin_closed))
-                                                <tr>
-                                                    <td class="w-150px">
-                                                        CLOSE
-                                                    </td>
-                                                    <td class="px-5">
-                                                        {{ $pts->ckin_closed ? date('H:i', strtotime($pts->ckin_closed)) : '' }}
-                                                    </td>
-                                                </tr>
-                                            @endif
-                                        </tbody>
-                                    </table>
-                                </td>
-                            </tr>
-                        @endif
+                       
                         {{-- Ckin End --}}
 
                         {{-- Boarding --}}
@@ -1876,6 +1732,39 @@
                     </div>
                     <div id="kt_charts_6" class="h-325px w-100 ps-4 pe-6"></div>
                 </div>
+            </div>
+        </div>
+    </div>
+    <div class="row ">
+        <div class="col-lg-12 col-sm-12 mt-5">
+            <div class="tabLowerTrc1 tables-structure">
+                <table class=" inline-table w-100">
+                    <thead>
+                        <tr>
+                            <th class="table-heading-conf border-bottom py-0 border-dark fw-semibold" colspan="2">
+                                <i class="fa-solid text-dark me-3 ms-1 fa-plane"></i> <b>FEEDBACK-CHECK-IN/GATE/RAMP </b>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($fhr as $record)
+                            <tr>
+                                <td>
+                                    <div class="">
+                                        <div class="input-group my-4">
+                                            <textarea type="text" autocomplete="off" class="input rounded" rows="2" disabled>{{ $record->value }}</textarea>
+                                            <label class="user-label">{{ $record->name }}</label>
+                                        </div>
+                                    </div>
+
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
