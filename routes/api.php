@@ -6,7 +6,7 @@ use App\Http\Controllers\Api\FlightWatchController;
 use App\Http\Controllers\Api\StaffWatchController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\Admin\OrganizationController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -124,3 +124,5 @@ Route::post('/flight-watch/create-div', [FlightWatchController::class, 'update_d
  * ======================
  * */
 Route::get('/turn-around/ajax-get-range', [TurnAroundController::class, 'getTurnAroundData']);
+
+Route::get('/get-positions-hierarchy', [OrganizationController::class, 'getPositionsHierarchy']);

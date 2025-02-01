@@ -266,10 +266,21 @@ class DashboardController extends Controller
         $within30MinData = array_column($airportData, 'within_30_mins');
         $above60MinData = array_column($airportData, 'above_60_mins');
 
-        return view('pages.dashboards.partials.otp_by_station', compact(
-            'airportLabels', 'onTimeData', 'within15MinData',
-            'within30MinData', 'above60MinData','flight_count'
-        ));
+        $data   =   [
+            'flight_count'      =>  $flight_count,
+            'airportLabels'     =>  $airportLabels,
+            'onTimeData'        =>  $onTimeData,
+            'within15MinData'   =>  $within15MinData,
+            'within30MinData'   =>  $within30MinData,
+            'above60MinData'    =>  $above60MinData,
+        ];
+
+        return response()->json($data);
+
+        // return view('pages.dashboards.partials.otp_by_station', compact(
+        //     'airportLabels', 'onTimeData', 'within15MinData',
+        //     'within30MinData', 'above60MinData','flight_count'
+        // ));
 
 
     }
