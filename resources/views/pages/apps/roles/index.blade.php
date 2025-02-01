@@ -98,7 +98,7 @@
         </div>
     </div>
     <div class="data-table table-responsive  ">
-        <table class="table  dataTable mt-4 tableStandard" id="emailGroupsTable">
+        <table id="rolesGroupsTable" class="table  dataTable mt-4 tableStandard" >
             <thead>
                 <tr>
                     <th class="text-nowrap px-5 align-middle w-1" rowspan="2">No</th>
@@ -109,7 +109,7 @@
             <tbody>
                 @foreach($roles as $index => $role)
                     <tr>
-                        <td class="text-nowrap px-5 align-middle">{{ $index + 1 }}</td>
+                        <td class="text-nowrap px-5 align-middle">{{$loop->iteration}}</td>
                         <td class="text-nowrap px-5 align-middle">{{ $role->name }}</td>
                         <td class="text-center">
 
@@ -129,4 +129,65 @@
             </tbody>
         </table>
     </div>
+
+
+    @push('scripts')
+
+        <script>
+
+
+
+            document.addEventListener("DOMContentLoaded", function () {
+                const searchInput = document.getElementById("handlingAirportSearch");
+                const tableRows = document.querySelectorAll("#rolesGroupsTable tbody tr");
+
+                searchInput.addEventListener("keyup", function () {
+                    let filterValue = searchInput.value.toLowerCase();
+
+                    tableRows.forEach(row => {
+                        let nameCell = row.querySelector("td:nth-child(2)"); // Adjust column index if needed
+                        if (nameCell) {
+                            let text = nameCell.textContent.toLowerCase();
+                            row.style.display = text.includes(filterValue) ? "" : "none";
+                        }
+                    });
+                });
+            });
+
+
+            document.addEventListener("DOMContentLoaded", function () {
+                const table = document.getElementById("rolesGroupsTable");
+                const headers = table.querySelectorAll("th");
+                const tbody = table.querySelector("tbody");
+
+                headers.forEach((header, index) => {
+                    if (index === 2) return; // Skip sorting for "Actions" column
+
+                    header.style.cursor = "pointer"; // Indicate it's clickable
+                    header.addEventListener("click", () => {
+                        let rows = Array.from(tbody.querySelectorAll("tr"));
+                        let ascending = header.dataset.order === "asc";
+                        header.dataset.order = ascending ? "desc" : "asc";
+
+                        rows.sort((rowA, rowB) => {
+                            let cellA = rowA.cells[index].textContent.trim().toLowerCase();
+                            let cellB = rowB.cells[index].textContent.trim().toLowerCase();
+
+                            if (!isNaN(cellA) && !isNaN(cellB)) { // If numbers, compare as numbers
+                                return ascending ? cellA - cellB : cellB - cellA;
+                            }
+                            return ascending ? cellA.localeCompare(cellB) : cellB.localeCompare(cellA);
+                        });
+
+                        tbody.innerHTML = "";
+                        rows.forEach(row => tbody.appendChild(row));
+                    });
+                });
+            });
+
+        </script>
+
+    @endpush
+
 </x-default-layout>
+

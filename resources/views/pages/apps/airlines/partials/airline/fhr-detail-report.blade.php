@@ -90,7 +90,9 @@
             </div>
         </div>
     </div>
-
+    <form method="GET" action="{{ route('admin.fhrdetailexport.flights', $flight->id) }}">
+        <button type="submit" name="export" value="1">Export to Excel</button>
+    </form>
     <div class="row ">
         <div class="col-lg-5 col-sm-12 mt-4">
             <div class="tabLowerTrc1 tables-structure min-h-300px" >

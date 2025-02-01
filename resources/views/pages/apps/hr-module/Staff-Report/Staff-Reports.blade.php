@@ -1279,6 +1279,10 @@
 
 $(document).ready(function() {
         $('#airport_id').select2({
+            minimumResultsForSearch: Infinity ,// Hides the search box
+            maximumSelectionLength: 2,
+            placeholder: 'Select Airport',
+
             dropdownAutoWidth: true,
             templateResult: formatOption, // Customize option appearance
             templateSelection: formatSelection // Customize selected item
@@ -1310,6 +1314,7 @@ $(document).ready(function() {
 
             return `${iata} | ${icao}`;
         }
+        
     });
             $(document).ready(function() {
                 $('.multiselect').multiselect({

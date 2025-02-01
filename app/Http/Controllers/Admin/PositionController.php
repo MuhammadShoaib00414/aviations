@@ -18,7 +18,7 @@ class PositionController extends Controller
     public function index()
     {
 
-        $positions = Position::with('department' , 'role')->get();
+        $positions = Position::with('department' , 'role')->orderBy('name')->get();
         $departments = Department::all(); // Assuming you need to pass departments for the dropdown
         $roles = ModelsRole::all();
 
