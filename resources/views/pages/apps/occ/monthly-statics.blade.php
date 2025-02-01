@@ -325,15 +325,12 @@
         }
     });
 
-
     $('#airport').on('change', function () {
         const $select = $(this);
         const numSelected = $select.select2('data').length;
         const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
 
-   
         $select.find('option[value="select-all"]').prop('selected', allSelected);
-
 
         if (numSelected > 1) {
             $select.next('span.select2').find('ul').html(function () {

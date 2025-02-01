@@ -470,6 +470,7 @@
 
             return `${iata} | ${icao} | ${name}`;
         }
+        
     });
     $(document).ready(function () {
     $('#aircraft_type_master_id').select2({
