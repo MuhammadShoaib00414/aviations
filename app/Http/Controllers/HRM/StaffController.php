@@ -232,7 +232,7 @@ class StaffController extends Controller
         $minHours = Setting::where('name', 'min_hours')->value('value');
         $leaveType = LeaveType::get()->toArray();
         $airports = DB::table('airports')->where('handling_airport', 1)->
-        orwhere('handling_airport', 2)->get();
+            orwhere('handling_airport', 2)->get();
         $companies = Company::where('status', 1)->get();
 
         return view('pages.apps.hr-module.staff-list.create', compact('companies', 'leaveType', 'maxHour', 'minHours', 'users', 'airports', 'employees', 'employeesId', 'departments', 'designations', 'documents', 'branches', 'company_settings'));
@@ -820,7 +820,7 @@ class StaffController extends Controller
         })->with('airports')->get();
 
         $allAirports = Airport::where('handling_airport', 1)
-        ->orwhere('handling_airport', 2)->get();
+            ->orwhere('handling_airport', 2)->get();
         $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
         $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
 
@@ -834,7 +834,7 @@ class StaffController extends Controller
         $day_off = EmployeeOffDay::where('employee_id', $id)->first();
         $user = \Auth::user();
 
-        
+
         if ($user->type === 'user') {
             return view('pages.apps.hr-module.staff-list.user-profile.user-view-profile', compact(
                 'positionName',
@@ -1238,56 +1238,60 @@ class StaffController extends Controller
         $staffapproservices = Service::select('name', 'id', 'abbr')->get();
 
         $staff_airline_ids = StaffAirport::where('employee_id', $id)->pluck('airline_id');
-        $airlineId = Airline::where('id', $staff_airline_ids[0])->first(['id', 'name']);
+//    dd($staff_airline_ids->isNotEmpty());
+        if ( $staff_airline_ids->isNotEmpty()) {
+            $airlineId = Airline::where('id', $staff_airline_ids[0])->first(['id', 'name']);
 
-        // dd($staff_airline_ids);
-        $airlineAirportMappingIds = ClientAirportAirlineMapping::where('airline_id', $airlineId->id)->pluck('airport_id')->toArray();
+            $airlineAirportMappingIds = ClientAirportAirlineMapping::where('airline_id', $airlineId->id)->pluck('airport_id')->toArray();
+            $airlineAirports = Airport::select('id', 'name', 'iata_code', 'icao_code')->whereIn('id', $airlineAirportMappingIds)->get();
+            $customOrder = ['CKIN', 'CKIN-T', 'Gate', 'GATE-T', 'Admn', 'ADMN-T', 'SPVR', 'SPVR-T', 'TRC', 'TRC-T', 'LOFO', 'LOFO-T'];
+            $query = AirlineSlaService::query();
 
-        $airlineAirports = Airport::select('id', 'name', 'iata_code', 'icao_code')->whereIn('id', $airlineAirportMappingIds)->get();
-        $customOrder = ['CKIN', 'CKIN-T', 'Gate', 'GATE-T', 'Admn', 'ADMN-T', 'SPVR', 'SPVR-T', 'TRC', 'TRC-T', 'LOFO', 'LOFO-T'];
-        $query = AirlineSlaService::query();
+            $query->with('airlineSlaServiceConfigs');
 
-        $query->with('airlineSlaServiceConfigs');
-
-        $query->whereHas('airlineSla', function ($subquery) use ($airlineId, $airlineAirportMappingIds) {
-            $subquery->where('airline_id', $airlineId->id);
-            if ($airlineAirportMappingIds && $airlineAirportMappingIds != 'all_airports') {
-                $subquery->whereIn('airport_id', $airlineAirportMappingIds);
+            $query->whereHas('airlineSla', function ($subquery) use ($airlineId, $airlineAirportMappingIds) {
+                $subquery->where('airline_id', $airlineId->id);
+                if ($airlineAirportMappingIds && $airlineAirportMappingIds != 'all_airports') {
+                    $subquery->whereIn('airport_id', $airlineAirportMappingIds);
+                }
+            });
+            $orderByCase = [];
+            foreach ($customOrder as $index => $abbr) {
+                $orderByCase[] = "WHEN abbr = '{$abbr}' THEN {$index}";
             }
-        });
+
+            $orderByQuery = implode(' ', $orderByCase);
+
+            $staffServiceedit = $query->where('status', 'Active')
+                ->orderByRaw("CASE {$orderByQuery} ELSE 99 END") // Use ELSE for items not in the array
+                ->get();
+
+                $airport_ids = DB::table('airline_sla')->where('airline_id', $airlineId->id)->distinct()->pluck('airport_id')->toArray();
+                $staffServiceedit_ids = DB::table('airline_sla')
+                ->whereIn('airport_id', $airport_ids)
+                ->where('airline_id', $airlineId->id)
+                ->pluck('service_id')
+                ->toArray();
+    
+            $staffServiceedit = DB::table('services')
+                ->whereIn('id', $staffServiceedit_ids)
+                ->get();
+    
+            $servicesGroupedByUser = DB::table('staff_airline_slas')
+                ->where('airline_id', $airlineId->id)
+                ->select('service_id')
+                ->groupBy('service_id')
+                ->pluck('service_id')
+                ->toArray();
+        }
+
+
 
 
         // Create a CASE statement for ordering
-        $orderByCase = [];
-        foreach ($customOrder as $index => $abbr) {
-            $orderByCase[] = "WHEN abbr = '{$abbr}' THEN {$index}";
-        }
-
-        $orderByQuery = implode(' ', $orderByCase);
-
-        $staffServiceedit = $query->where('status', 'Active')
-            ->orderByRaw("CASE {$orderByQuery} ELSE 99 END") // Use ELSE for items not in the array
-            ->get();
 
 
-        $airport_ids = DB::table('airline_sla')->where('airline_id', $airlineId->id)->distinct()->pluck('airport_id')->toArray();
-
-        $staffServiceedit_ids = DB::table('airline_sla')
-            ->whereIn('airport_id', $airport_ids)
-            ->where('airline_id', $airlineId->id)
-            ->pluck('service_id')
-            ->toArray();
-
-        $staffServiceedit = DB::table('services')
-            ->whereIn('id', $staffServiceedit_ids)
-            ->get();
-
-        $servicesGroupedByUser = DB::table('staff_airline_slas')
-            ->where('airline_id', $airlineId->id)
-            ->select('service_id')
-            ->groupBy('service_id')
-            ->pluck('service_id')
-            ->toArray();
+       
 
 
 
@@ -1359,10 +1363,10 @@ class StaffController extends Controller
 
 
             $recordData = [
-                'staff_id'      =>  $data['userId'],
-                'service_id'    =>  $data['serviceId'],
-                'airline_id'    =>  $data['airlineId'],
-                'airport_id'    =>  $data['airportId'], // Include airport_id
+                'staff_id' => $data['userId'],
+                'service_id' => $data['serviceId'],
+                'airline_id' => $data['airlineId'],
+                'airport_id' => $data['airportId'], // Include airport_id
             ];
 
             // Check if the record exists in the staff_airport table
