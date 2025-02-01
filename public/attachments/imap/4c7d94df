@@ -1,0 +1,10 @@
+Reporting-MTA: dns;amqslon-mta2.xax.net (tcp_local-daemon)
+Arrival-date: Thu, 30 Jan 2025 07:56:47 +0000 (GMT)
+
+Original-recipient: rfc822;Funder@stuttgart-airport.com
+Final-recipient: rfc822;Funder@stuttgart-airport.com
+Action: failed
+Status: 5.0.0 (Remote SMTP server has rejected address)
+Remote-MTA: dns;mail.stuttgart-airport.com
+ (TCP|144.243.236.61|49184|195.243.185.204|25) (mail.airport-stuttgart.de ESMTP)
+Diagnostic-code: smtp;550 #5.1.0 Address rejected.
