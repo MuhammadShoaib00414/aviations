@@ -1,0 +1,10 @@
+Reporting-MTA: dns;amqslon-mta1.xax.net (tcp_local-daemon)
+Arrival-date: Thu, 30 Jan 2025 08:08:26 +0000 (GMT)
+
+Original-recipient: rfc822;flug@flirt.ham.airport.de
+Final-recipient: rfc822;flug@flirt.ham.airport.de
+Action: failed
+Status: 5.0.0 (Remote SMTP server has rejected address)
+Remote-MTA: dns;relay.ipcare.de (TCP|144.243.236.60|44053|194.195.3.135|25)
+ (mailrelay.nexinto.com ESMTP Exim 4.92.3 Thu, 30 Jan 2025 09:09:07 +0100)
+Diagnostic-code: smtp;550 relay not permitted
