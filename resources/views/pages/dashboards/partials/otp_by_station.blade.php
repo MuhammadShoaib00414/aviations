@@ -4,7 +4,7 @@
         <!--begin::Title-->
         <h3 class="card-title align-items-start flex-column">
             <span class="card-label fw-bold text-dark me-0">OTP By Station</span>
-            <span class="text-gray-400 mt-1 fw-semibold fs-6" id="totalFlightsByStation">Total : {{$flight_count}} Flights</span>
+            <span class="text-gray-400 mt-1 fw-semibold fs-6" id="totalFlightsByStation"> </span>
         </h3>
         <!--end::Title-->
     </div>

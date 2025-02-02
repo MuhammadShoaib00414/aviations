@@ -435,6 +435,7 @@
         <script>
      $(document).ready(function() {
         $('#airline_id').select2({
+            dropdownParent: $('#addAircraftTypeModal'),
             dropdownAutoWidth: true,
             placeholder: 'Select airline',
             allowClear: true, 
@@ -469,9 +470,11 @@
 
             return `${iata} | ${icao} | ${name}`;
         }
+        
     });
     $(document).ready(function () {
     $('#aircraft_type_master_id').select2({
+        dropdownParent: $('#addAircraftTypeModal'),
         dropdownAutoWidth: true,
         templateResult: formatAircraftOption, // Customize option appearance
         templateSelection: formatAircraftSelection // Customize selected item

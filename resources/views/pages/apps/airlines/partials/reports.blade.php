@@ -19,10 +19,8 @@
             <h4 class="text-muted">Filter Criteria</h4>
             <hr class="m-0">
             <div class="col mt-4">
-                <label class="mb-0 ps-8">Airline</label>
+                <label class="mb-0 ps-2">Airline</label>
                 <div class="d-flex">
-                    <div class="w-25px">
-                    </div>
                     <div class="input-group">
                         {{-- <select class="multiselect" name="airline[]" multiple>
                             @foreach ($airlines as $airline)
@@ -78,9 +76,6 @@
                 <input placeholder="" class="input rounded h-25px datepicker" name="date_to" autocomplete="off"
                     id="dateTo">
             </div>
-        </div>
-
-        <div class="row">
             <div class="col mt-4 from_to_show_default">
                 <div>
                     <label class="mb-0 ps-8">Month</label>
@@ -174,14 +169,12 @@
                     </div>
                 </div>
             </div>
-            <div class="col"></div>
-            <div class="col"></div>
         </div>
     </div>
 
     <div class="card-footer p-3">
         <div class="row">
-            <div class="col-lg-2 col-sm-6">
+            <div class="col">
                 <div class="form-check">
                     <input class="w-15px h-15px" type="checkbox" id="flexCheckChecked">
                     <label class="mb-0 fs-5 ms-n3" for="flexCheckChecked"

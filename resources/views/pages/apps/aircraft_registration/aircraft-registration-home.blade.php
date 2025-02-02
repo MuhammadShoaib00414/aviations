@@ -1191,6 +1191,7 @@
         <script>
              $(document).ready(function() {
         $('#airline_id').select2({
+            dropdownParent: $('#addNewaircraftreg'),
             dropdownAutoWidth: true,
             templateResult: formatOption,
             templateSelection: formatSelection 

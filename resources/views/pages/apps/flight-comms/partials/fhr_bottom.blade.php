@@ -17,7 +17,7 @@
         <div class="input-group my-5">
             <textarea type="text" name="MISSED_ARTSG_5_EXPLANATION" autocomplete="off" class="input rounded fhr_fields" rows="3"
                 id="missed_artsg">{{ $lastfhr['MISSED ARTSG 5 EXPLANATION'] ?? '' }}</textarea>
-            <label class="user-label">MISSED ARTSG 5 EXPLANATION</label>
+            <label class="user-label">MISSED ARTG-5 EXPLANATION</label>
         </div>
     </div>
     <div class="">
