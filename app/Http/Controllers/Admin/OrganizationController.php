@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Department;
 use App\Models\Position;
+use App\Models\User;
 
 class OrganizationController extends Controller
 {
@@ -60,21 +61,35 @@ class OrganizationController extends Controller
                 // Append the relationship between parent and child
                 $data[] = [$parentName, $position->name];
                 if (isset($position->employee) && !empty($position->employee)) {
+                    $avatarProfile = User::where('id', $position->employee->user_id)->first();
+                    if ($avatarProfile->avatar) {
+                        $avatar = asset('uploads/avatar/' . $avatarProfile->avatar);
+                    } else {
+                        $avatar = asset('uploads/avatar/avatar.jpg');
+                    }
+                    // echo '<img src="' . $avatar . '" height="35px" class="rounded">';
+                  
                     $nodes[]    =   [
                         'id' => $position->name,
                         'title' => $position->name,
                         'name' => $position->employee->name,
-                        'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131126/Highsoft_03862_.jpg'
+                        'image' => $avatar
                     ];
                 }
                 if (isset($position->employees) && count($position->employees) > 0) {
                     foreach ($position->employees as $key => $employee) {
+                        $avatarProfile = User::where('id', $position->employee->user_id)->first();
+                        if ($avatarProfile->avatar) {
+                            $avatar = asset('uploads/avatar/' . $avatarProfile->avatar);
+                        } else {
+                            $avatar = asset('uploads/avatar/avatar.jpg');
+                        }
                         $data[]     =   [$position->name,$employee->name];
                         $nodes[]    =   [
                             'id' => $employee->name,
                             'title' => $position->name,
                             'name' => $employee->name,
-                            'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131126/Highsoft_03862_.jpg'
+                            'image' =>  $avatar,
                         ];
                     }
                 }
@@ -82,11 +97,17 @@ class OrganizationController extends Controller
                 // If there is no parent, just add the name alone
                 $data[] = [$position->name];
                 if (isset($position->employee) && !empty($position->employee)) {
+                    $avatarProfile = User::where('id', $position->employee->user_id)->first();
+                    if ($avatarProfile->avatar) {
+                        $avatar = asset('uploads/avatar/' . $avatarProfile->avatar);
+                    } else {
+                        $avatar = asset('uploads/avatar/avatar.jpg');
+                    }
                     $nodes[]    =   [
                         'id' => $position->name,
                         'title' => $position->name,
                         'name' => $position->employee->name,
-                        'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131126/Highsoft_03862_.jpg'
+                        'image' =>  $avatar,
                     ];
                 }
             }
@@ -238,11 +259,11 @@ class OrganizationController extends Controller
             //     ['id' => 'Sales', 'name' => 'Sales team'],
             //     ['id' => 'Market', 'name' => 'Marketing team', 'column' => 5]
             // ],
-            'colorByPoint' => false,
+            'colorByPoint' => true,
             'color' => '#007ad0',
             'dataLabels' => ['color' => 'white'],
             'borderColor' => 'white',
-            'nodeWidth' => 100
+            'nodeWidth' => 90
         ];
 
         // Pass the current department ID to the view
