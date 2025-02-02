@@ -2,7 +2,7 @@
     @section('title')
     Organisation
     @endsection
-    <link rel="stylesheet" href="./chart/style.css">
+    <!-- <link rel="stylesheet" href="./chart/style.css"> -->
     <script src="https://code.highcharts.com/highcharts.js"></script>
     <script src="https://code.highcharts.com/modules/sankey.js"></script>
     <script src="https://code.highcharts.com/modules/organization.js"></script>
@@ -17,6 +17,22 @@
             </ul>
         </div>
     </div>
+    <style>
+        div#org_chart {
+            width: 3550px;
+            /* border: 1px solid black; */
+            overflow-y: scroll !important;
+            white-space: nowrap;
+        }
+
+        div#organizational_chart {
+
+            width: 3350px;
+            /* border: 1px solid black;
+            overflow-x: scroll;
+            white-space: nowrap; */
+        }
+    </style>
     <div class="row">
         <div class="col-sm-5 d-flex mt-4">
             <label class="w-125px">Select Department</label>
@@ -37,20 +53,9 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-lg-12 col-sm-12">
-            <figure class="highcharts-figure">
-                <div id="organizational_chart"></div>
-                <!-- <p class="highcharts-description">
-                    Organization charts are a common case of hierarchical network charts,
-                    where the parent/child relationships between nodes are visualized.
-                    Highcharts includes a dedicated organization chart type that streamlines
-                    the process of creating these types of visualizations.
-                </p> -->
-            </figure>
+        <div class="col-lg-12 col-sm-12" id="org_chart">
+            <div id="organizational_chart"></div>
         </div>
-
-       
-
     </div>
 
 </x-default-layout>
@@ -106,13 +111,13 @@
                 name: 'Highsoft',
                 keys: ['from', 'to'],
                 data: @json($data['data']),
-                levels: @json($data['levels']??[]),
-                nodes: @json($data['nodes']??[]),
-                colorByPoint: @json($data['colorByPoint']??[]),
-                color: @json($data['color']??[]),
-                dataLabels: @json($data['dataLabels']??[]),
-                borderColor: @json($data['borderColor']??[]),
-                nodeWidth: @json($data['nodeWidth']??[])
+                levels: @json($data['levels']),
+                nodes: @json($data['nodes']),
+                colorByPoint: @json($data['colorByPoint']),
+                color: @json($data['color']),
+                dataLabels: @json($data['dataLabels']),
+                borderColor: @json($data['borderColor']),
+                nodeWidth: @json($data['nodeWidth'])
             }],
             tooltip: {
                 outside: true
