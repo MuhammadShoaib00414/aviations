@@ -47,180 +47,202 @@ class OrganizationController extends Controller
 
     public function SeprateOrganisation(Request $request, $id = null)
     {
-        // Fetch positions based on department_id or get all positions if 'All' is selected
-        // if ($id === 'all' || $id === null) {
-        //     $positions = Position::with('employees')->get()->groupBy('is_head');
-        // } else {
-        //     $positions = Position::with('employees')
-        //         ->where('department_id', $id)
-        //         ->get()
-        //         ->groupBy('is_head');
-        // }
-        // // Fetch all departments
-        // $departments = Department::all();
-        // // dd($positions);
-        // // Group heads and others
-        // $heads = $positions->get(1) ?? collect();
-        // $others = $positions->get(0) ?? collect();
-        // $positions = Position::with('employees')->where('parent_id',0)->get();
-
-        // $parenetChild = [];
-        // foreach ($positions as $position) {
-        //     $p = Position::with('employees')->where('parent_id',$position->id)->first();
-        //     $position['child'] = $p;
-        //     $parenetChild[] = $position;
-
-        // }
-        $positions = Position::with('employees')->where('parent_id', 0)->get();
-
-        function getHierarchy($position, $level = 0)
+        $positions = Position::with('children','employees','employee')->where('parent_id', 0)->where('id',14)->get();
+        // dd($positions);
+        $records    =   [];
+        $data       =   [];
+        $lavels     =   [];
+        $nodes      =   [];
+        function buildPositionHierarchy($position,&$data,&$levels,&$nodes, $parentName = null,$level = 0)
         {
-            $children = Position::with('employees')->where('parent_id', $position->id)->get();
-
-            $hierarchy = [];
-            foreach ($children as $child) {
-                $hierarchy[] = [
-                    'from' => $position->name,
-                    'to' => $child->name,
-                    'level' => $level,
-                ]; // Create parent-child relationship
-                $hierarchy = array_merge($hierarchy, getHierarchy($child, $level + 1)); // Recursively get children
+            $colors = ['silver', 'blue', 'green', 'red', 'orange', 'purple', 'yellow', 'brown', 'pink', 'cyan'];
+            if ($parentName) {
+                // Append the relationship between parent and child
+                $data[] = [$parentName, $position->name];
+                if (isset($position->employee) && !empty($position->employee)) {
+                    $nodes[]    =   [
+                        'id' => $position->name,
+                        'title' => $position->name,
+                        'name' => $position->employee->name,
+                        'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131126/Highsoft_03862_.jpg'
+                    ];
+                }
+                if (isset($position->employees) && count($position->employees) > 0) {
+                    foreach ($position->employees as $key => $employee) {
+                        $data[]     =   [$position->name,$employee->name];
+                        $nodes[]    =   [
+                            'id' => $employee->name,
+                            'title' => $position->name,
+                            'name' => $employee->name,
+                            'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131126/Highsoft_03862_.jpg'
+                        ];
+                    }
+                }
+            } else {
+                // If there is no parent, just add the name alone
+                $data[] = [$position->name];
+                if (isset($position->employee) && !empty($position->employee)) {
+                    $nodes[]    =   [
+                        'id' => $position->name,
+                        'title' => $position->name,
+                        'name' => $position->employee->name,
+                        'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131126/Highsoft_03862_.jpg'
+                    ];
+                }
             }
 
-            return $hierarchy;
+            if (!isset($levels[$level])) {
+                $color = $colors[$level % count($colors)];
+                $levels[$level] = [
+                    'level' => $level,
+                    'color' => $color,
+                    'dataLabels' => ['color' => 'black'],
+                    'height' => 100
+                ];
+            }
+
+            // if (isset($position->employees) && count($position->employees) > 1) {
+            //     foreach ($position->employees as $key => $employee) {
+            //         $data[]     =   [$n,$employee->name];
+            //         $nodes[]    =   [
+            //             'id' => $position->name,
+            //             'title' => $employee->name,
+            //             'name' => $employee->name,
+            //             'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131126/Highsoft_03862_.jpg'
+            //         ];
+            //     }
+            // }
+
+            foreach ($position->children as $child) {
+                buildPositionHierarchy($child, $data,$levels,$nodes, $position->name,  $level + 1);
+            }
         }
 
-        // Generate the hierarchy array dynamically
-        $data = [['Shareholders', 'Board']]; // Initial root data
         foreach ($positions as $position) {
-            $data[] = ['Board', $position->name]; // Direct reports to Board
-            $data = array_merge($data, getHierarchy($position)); // Get children dynamically
+            buildPositionHierarchy($position,$data,$levels,$nodes);
         }
-
-        dd($data); // Check the output
-
-
-        // dd($parenetChild);
-        // Build hierarchical structure 
-        // $hierarchy = $this->buildHierarchy($positions);
-
+        $levels = array_values($levels);
+        // dd($nodes);
         $departments = Department::all();
         $data = [
-            'data' => [
-                ['Shareholders', 'Board'],
-                ['Board', 'Managing Director'],
-                ['Managing Director', 'CTO'],
-                ['Managing Director', 'CPO'],
-                ['Managing Director', 'CSO'],
-                ['Managing Director', 'HR'],
-                ['Managing Director', 'MD'],
-                ['Managing Director', 'AMD'],
-                ['AMD', 'test-1'],
-                ['AMD', 'test-2'],
-                ['CTO', 'Product'],
-                ['CTO', 'Web'],
-                ['CSO', 'Sales'],
-                ['HR', 'Market'],
-                ['CSO', 'Market'],
-                ['HR', 'Market'],
-                ['CTO', 'Market'],
-            ],
-            'levels' => [
-                [
-                    'level' => 0,
-                    'color' => 'silver',
-                    'dataLabels' => ['color' => 'black'],
-                    'height' => 25
-                ],
-                [
-                    'level' => 1,
-                    'color' => 'silver',
-                    'dataLabels' => ['color' => 'black'],
-                    'height' => 25
-                ],
-                [
-                    'level' => 2,
-                    'color' => '#980104'
-                ],
-                [
-                    'level' => 4,
-                    'color' => '#359154'
-                ]
-            ],
-            'nodes' => [
-                ['id' => 'Shareholders'],
-                ['id' => 'Board'],
-                [
-                    'id' => 'Managing Director',
-                    'title' => 'Managing Director',
-                    'name' => 'Grethe Hjetland',
-                    'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131126/Highsoft_03862_.jpg'
-                ],
-                [
-                    'id' => 'HR',
-                    'title' => 'Finance Officer',
-                    'name' => 'Anne Jorunn Fjærestad',
-                    'color' => '#007ad0',
-                    'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131210/Highsoft_04045_.jpg'
-                ],
-                [
-                    'id' => 'CTO',
-                    'title' => 'Finance Officer',
-                    'name' => 'Christer Vasseng',
-                    'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131120/Highsoft_04074_.jpg'
-                ],
-                [
-                    'id' => 'CPO',
-                    'title' => 'Finance Officer',
-                    'name' => 'Torstein Hønsi',
-                    'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131213/Highsoft_03998_.jpg'
-                ],
-                [
-                    'id' => 'CSO',
-                    'title' => 'Finance Officer',
-                    'name' => 'Anita Nesse',
-                    'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131156/Highsoft_03834_.jpg'
-                ],
-                [
-                    'id' => 'MD',
-                    'title' => 'Manager Operational Safety and Quality',
-                    'name' => 'Anita Nesse',
-                    'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131156/Highsoft_03834_.jpg'
-                ],
+            'data'  =>  $data,
+            'levels'    =>  $levels,
+            'nodes' =>  $nodes,
+            // 'data' => [
+            //     // ['Shareholders', 'Board'],
+            //     // ['', 'Managing Director'],
+            //     ['Managing Director3'],
+            //     ['Managing Director', 'CPO'],
+            //     ['Managing Director', 'CSO'],
+            //     ['Managing Director1', 'HR'],
+            //     ['Managing Director1', 'MD'],
+            //     ['Managing Director1', 'AMD'],
+            //     // ['AMD', 'test-1'],
+            //     // ['AMD', 'test-2'],
+            //     // ['CTO', 'Product'],
+            //     // ['CTO', 'Web'],
+            //     // ['CSO', 'Sales'],
+            //     // ['HR', 'Market'],
+            //     // ['CSO', 'Market'],
+            //     // ['HR', 'Market'],
+            //     // ['CTO', 'Market'],
+            // ],
+            // 'levels' => [
+            //     [
+            //         'level' => 0,
+            //         'color' => 'silver',
+            //         'dataLabels' => ['color' => 'black'],
+            //         'height' => 25
+            //     ],
+            //     [
+            //         'level' => 1,
+            //         'color' => 'silver',
+            //         'dataLabels' => ['color' => 'black'],
+            //         'height' => 25
+            //     ],
+            //     [
+            //         'level' => 2,
+            //         'color' => '#980104'
+            //     ],
+            //     [
+            //         'level' => 4,
+            //         'color' => '#359154'
+            //     ]
+            // ],
+            // 'nodes' => [
+            //     ['id' => 'Shareholders'],
+            //     ['id' => 'Board'],
+            //     [
+            //         'id' => 'Managing Director',
+            //         'title' => 'Managing Director',
+            //         'name' => 'Grethe Hjetland',
+            //         'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131126/Highsoft_03862_.jpg'
+            //     ],
+            //     [
+            //         'id' => 'HR',
+            //         'title' => 'Finance Officer',
+            //         'name' => 'Anne Jorunn Fjærestad',
+            //         'color' => '#007ad0',
+            //         'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131210/Highsoft_04045_.jpg'
+            //     ],
+            //     [
+            //         'id' => 'CTO',
+            //         'title' => 'Finance Officer',
+            //         'name' => 'Christer Vasseng',
+            //         'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131120/Highsoft_04074_.jpg'
+            //     ],
+            //     [
+            //         'id' => 'CPO',
+            //         'title' => 'Finance Officer',
+            //         'name' => 'Torstein Hønsi',
+            //         'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131213/Highsoft_03998_.jpg'
+            //     ],
+            //     [
+            //         'id' => 'CSO',
+            //         'title' => 'Finance Officer',
+            //         'name' => 'Anita Nesse',
+            //         'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131156/Highsoft_03834_.jpg'
+            //     ],
+            //     [
+            //         'id' => 'MD',
+            //         'title' => 'Manager Operational Safety and Quality',
+            //         'name' => 'Anita Nesse',
+            //         'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131156/Highsoft_03834_.jpg'
+            //     ],
 
 
-                [
-                    'id' => 'AMD',
-                    'title' => 'Assistant to Managing Director',
-                    'name' => 'Test 1',
-                    'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131156/Highsoft_03834_.jpg'
-                ],
+            //     [
+            //         'id' => 'AMD',
+            //         'title' => 'Assistant to Managing Director',
+            //         'name' => 'Test 1',
+            //         'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131156/Highsoft_03834_.jpg'
+            //     ],
 
-                [
-                    'id' => 'test-1',
-                    'title' => 'CSO',
-                    'name' => 'Test',
-                    'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131156/Highsoft_03834_.jpg'
-                ],
+            //     [
+            //         'id' => 'test-1',
+            //         'title' => 'CSO',
+            //         'name' => 'Test',
+            //         'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131156/Highsoft_03834_.jpg'
+            //     ],
 
-                [
-                    'id' => 'test-2',
-                    'title' => 'CSO',
-                    'name' => 'Test',
-                    'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131156/Highsoft_03834_.jpg'
-                ],
+            //     [
+            //         'id' => 'test-2',
+            //         'title' => 'CSO',
+            //         'name' => 'Test',
+            //         'image' => 'https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2020/03/17131156/Highsoft_03834_.jpg'
+            //     ],
 
 
-                ['id' => 'Product', 'name' => 'Product developers'],
-                ['id' => 'Web', 'name' => 'Web devs, sys admin'],
-                ['id' => 'Sales', 'name' => 'Sales team'],
-                ['id' => 'Market', 'name' => 'Marketing team', 'column' => 5]
-            ],
+            //     ['id' => 'Product', 'name' => 'Product developers'],
+            //     ['id' => 'Web', 'name' => 'Web devs, sys admin'],
+            //     ['id' => 'Sales', 'name' => 'Sales team'],
+            //     ['id' => 'Market', 'name' => 'Marketing team', 'column' => 5]
+            // ],
             'colorByPoint' => false,
             'color' => '#007ad0',
             'dataLabels' => ['color' => 'white'],
             'borderColor' => 'white',
-            'nodeWidth' => 65
+            'nodeWidth' => 100
         ];
 
         // Pass the current department ID to the view

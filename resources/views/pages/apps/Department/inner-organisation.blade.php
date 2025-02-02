@@ -106,13 +106,13 @@
                 name: 'Highsoft',
                 keys: ['from', 'to'],
                 data: @json($data['data']),
-                levels: @json($data['levels']),
-                nodes: @json($data['nodes']),
-                colorByPoint: @json($data['colorByPoint']),
-                color: @json($data['color']),
-                dataLabels: @json($data['dataLabels']),
-                borderColor: @json($data['borderColor']),
-                nodeWidth: @json($data['nodeWidth'])
+                levels: @json($data['levels']??[]),
+                nodes: @json($data['nodes']??[]),
+                colorByPoint: @json($data['colorByPoint']??[]),
+                color: @json($data['color']??[]),
+                dataLabels: @json($data['dataLabels']??[]),
+                borderColor: @json($data['borderColor']??[]),
+                nodeWidth: @json($data['nodeWidth']??[])
             }],
             tooltip: {
                 outside: true
