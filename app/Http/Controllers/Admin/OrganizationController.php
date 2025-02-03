@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\Admin\Airport;
 use App\Models\Department;
 use App\Models\Position;
 use App\Models\User;
@@ -62,6 +63,9 @@ class OrganizationController extends Controller
                 $data[] = [$parentName, $position->name];
                 if (isset($position->employee) && !empty($position->employee)) {
                     $avatarProfile = User::where('id', $position->employee->user_id)->first();
+
+                    $airport = Airport::where('id', $avatarProfile->airport_id)->first();
+
                     if ($avatarProfile->avatar) {
                         $avatar = asset('uploads/avatar/' . $avatarProfile->avatar);
                     } else {
@@ -71,7 +75,7 @@ class OrganizationController extends Controller
                   
                     $nodes[]    =   [
                         'id' => $position->name,
-                        'title' => $position->name,
+                        'title' => sprintf('(<b>%s</b>) - %s', $airport->iata_code, $position->name),
                         'name' => $position->employee->name,
                         'image' => $avatar
                     ];
@@ -79,6 +83,8 @@ class OrganizationController extends Controller
                 if (isset($position->employees) && count($position->employees) > 0) {
                     foreach ($position->employees as $key => $employee) {
                         $avatarProfile = User::where('id', $position->employee->user_id)->first();
+                        $airport = Airport::where('id', $avatarProfile->airport_id)->first();
+
                         if ($avatarProfile->avatar) {
                             $avatar = asset('uploads/avatar/' . $avatarProfile->avatar);
                         } else {
@@ -87,7 +93,7 @@ class OrganizationController extends Controller
                         $data[]     =   [$position->name,$employee->name];
                         $nodes[]    =   [
                             'id' => $employee->name,
-                            'title' => $position->name,
+                            'title' => sprintf('(<b>%s</b>) - %s', $airport->iata_code, $position->name),
                             'name' => $employee->name,
                             'image' =>  $avatar,
                         ];
@@ -98,6 +104,8 @@ class OrganizationController extends Controller
                 $data[] = [$position->name];
                 if (isset($position->employee) && !empty($position->employee)) {
                     $avatarProfile = User::where('id', $position->employee->user_id)->first();
+                    $airport = Airport::where('id', $avatarProfile->airport_id)->first();
+
                     if ($avatarProfile->avatar) {
                         $avatar = asset('uploads/avatar/' . $avatarProfile->avatar);
                     } else {
@@ -105,7 +113,7 @@ class OrganizationController extends Controller
                     }
                     $nodes[]    =   [
                         'id' => $position->name,
-                        'title' => $position->name,
+                        'title' => sprintf('(<b>%s</b>) - %s', $airport->iata_code, $position->name),
                         'name' => $position->employee->name,
                         'image' =>  $avatar,
                     ];
@@ -263,7 +271,7 @@ class OrganizationController extends Controller
             'color' => '#007ad0',
             'dataLabels' => ['color' => 'white'],
             'borderColor' => 'white',
-            'nodeWidth' => 90
+            'nodeWidth' => 70
         ];
 
         // Pass the current department ID to the view
