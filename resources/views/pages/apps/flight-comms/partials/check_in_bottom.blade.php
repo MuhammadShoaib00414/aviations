@@ -379,7 +379,7 @@
                             @if ($flight_details['flight']['capacity_f'] != null)
                                 <td class="border-0 text-center">
                                     <input type="text" name="cfg_capacity_a" autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        class="capacity-input border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         value="{{ $flight_details['flight']['capacity_f'] }}" id="cfg_capacity_a_ci">
                                 </td>
                             @else
@@ -394,7 +394,7 @@
                                 @if ($flight_details['flight']['capacity_c'] != null)
                                     <td class="border-0 text-center">
                                         <input type="text" name="cfg_capacity_c" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            class="capacity-input border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                             value="{{ $flight_details['flight']['capacity_c'] }}"
                                             id="cfg_capacity_c_ci">
                                     </td>
@@ -409,7 +409,7 @@
                                 @if ($flight_details['flight']['capacity_j'] != null)
                                     <td class="border-0 text-center">
                                         <input type="text" name="cfg_capacity_j" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            class="capacity-input border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                             value="{{ $flight_details['flight']['capacity_j'] }}"
                                             id="cfg_capacity_j_ci">
                                     </td>
@@ -426,7 +426,7 @@
                                 @if ($flight_details['flight']['capacity_w'] != null)
                                     <td class="border-0 text-center">
                                         <input type="text" name="cfg_capacity_w" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            class="capacity-input border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                             value="{{ $flight_details['flight']['capacity_w'] }}"
                                             id="cfg_capacity_w_ci">
                                     </td>
@@ -441,7 +441,7 @@
                                 @if ($flight_details['flight']['capacity_s'] != null)
                                     <td class="border-0 text-center">
                                         <input type="text" name="cfg_capacity_s" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            class="capacity-input border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                             value="{{ $flight_details['flight']['capacity_s'] }}"
                                             id="cfg_capacity_s_ci">
                                     </td>
@@ -459,7 +459,7 @@
                                 @if ($flight_details['flight']['capacity_y'] != null)
                                     <td class="border-0 text-center">
                                         <input type="text" name="cfg_capacity_y" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            class="capacity-input border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                             value="{{ $flight_details['flight']['capacity_y'] }}"
                                             id="cfg_capacity_y_ci">
                                     </td>
@@ -474,7 +474,7 @@
                                 @if ($flight_details['flight']['capacity_m'] == null)
                                     <td class="border-0 text-center">
                                         <input type="text" name="cfg_capacity_y" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            class="capacity-input border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                             value="{{ $flight_details['flight']['capacity_y'] }}"
                                             id="cfg_capacity_y_ci">
                                     </td>
@@ -482,7 +482,7 @@
                                     @if ($flight_details['flight']['capacity_m'] != null)
                                         <td class="border-0 text-center">
                                             <input type="text" name="cfg_capacity_m" autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                class="capacity-input border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                                 value="{{ $flight_details['flight']['capacity_m'] }}"
                                                 id="cfg_capacity_m_ci">
                                         </td>
@@ -496,8 +496,34 @@
                                 @endif
                             @endif
                             <td class="border-0 text-center">
-                                <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                @php
+                                  $total_capacity= 0;
+                                  if($flight_details['flight']['capacity_f'] != null){
+                                    $total_capacity += $flight_details['flight']['capacity_f'];
+                                  }
+                                  if($flight_details['flight']['capacity_j'] != null){
+                                    $total_capacity += $flight_details['flight']['capacity_j'];
+                                  }
+                                  if($flight_details['flight']['capacity_s'] != null){
+                                    $total_capacity += $flight_details['flight']['capacity_s'];
+                                  }
+                                  if($flight_details['flight']['capacity_m'] != null){
+                                    $total_capacity += $flight_details['flight']['capacity_m'];
+                                  }
+                                  if($flight_details['flight']['capacity_y'] != null){
+                                    $total_capacity += $flight_details['flight']['capacity_y'];
+                                  }
+                                  if($flight_details['flight']['capacity_w'] != null){
+                                    $total_capacity += $flight_details['flight']['capacity_w'];
+                                  }
+                                  if($flight_details['flight']['capacity_c'] != null){
+                                    $total_capacity += $flight_details['flight']['capacity_c'];
+                                  }
+
+                                @endphp
+
+                                <input type="text" name="text" autocomplete="off" id="total_capacity" value="{{$total_capacity}}"
+                                       class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                     disabled>
                             </td>
                             <td class="border-0 text-center w-75px">
@@ -3783,28 +3809,57 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
     </div>
 </div>
 <script>
+
     $(document).ready(function() {
         $('#ckin_staff').select2({
             tags: true,
             placeholder: "Select or Add CKIN staff",
-            tokenSeparators: [',', ' '], // Allow separating tags with commas or spaces
+            tokenSeparators: [','],
             width: '100%' // Make it responsive
         });
 
         $('#gate_staff').select2({
             tags: true,
             placeholder: "Select or Add Gate staff",
-            tokenSeparators: [',', ' '], // Allow separating tags with commas or spaces
+            tokenSeparators: [','], // Allow separating tags with commas or spaces
             width: '100%' // Make it responsive
         });
 
         $('#spvr').select2({
             tags: true,
             placeholder: "Select or Add SPVR staff",
-            tokenSeparators: [',', ' '], // Allow separating tags with commas or spaces
+            tokenSeparators: [','], // Allow separating tags with commas or spaces
             width: '100%' // Make it responsive
         });
     });
+
+    //Configuration Total
+
+    function calculateCapacityTotal() {
+        let total = 0;
+
+        document.querySelectorAll('.capacity-input').forEach(input => {
+            const value = parseFloat(input.value) || 0; // Default to 0 if input is empty
+            total += value;
+        });
+
+        // Function to safely update value if element exists
+        function updateElementValue(id, value) {
+            let element = document.getElementById(id);
+            if (element) {
+                element.value = value;
+            }
+        }
+
+        // Update the total fields only if they exist
+        updateElementValue('total_capacity', total);
+    }
+
+    // Attach event listeners to inputs
+
+    document.querySelectorAll('.capacity-input')
+        .forEach(input => input.addEventListener('input', calculateCapacityTotal));
+
 
     //Booked Pax Total Calculation
 
