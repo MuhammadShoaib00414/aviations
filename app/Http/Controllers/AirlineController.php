@@ -2,31 +2,32 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin\ContactGeneral;
-use App\Models\Admin\EmailNotificationGroup;
-use App\Models\Admin\DelayCodeGroup;
-use App\Models\Admin\Airline;
-use App\Models\Admin\Airport;
-use App\Models\Admin\Aircraft;
-use App\Models\Admin\AirlineSlaService;
-use App\Models\Admin\Country;
-use App\Models\Admin\Delay;
-use App\Models\Admin\Flighttype;
-use App\Models\Admin\LibraryClosure;
-use App\Models\Admin\Sla;
-use App\Models\User;
-use App\Models\Admin\Service;
-use App\Models\Admin\General;
-use App\Models\Admin\ClientAirportAirlineMapping;
-use App\Models\AirlineAirportTerminal;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Http\Request;
-use Carbon\Carbon;
-use Yajra\DataTables\Facades\DataTables;
-use App\Models\Employee;
 use DB;
 use Auth;
+use Carbon\Carbon;
+use App\Models\User;
+use App\Models\Employee;
+use App\Models\Admin\Sla;
+use App\Models\Admin\Delay;
+use Illuminate\Http\Request;
+use App\Models\Admin\Airline;
+use App\Models\Admin\Airport;
+use App\Models\Admin\Country;
+use App\Models\Admin\General;
+use App\Models\Admin\Service;
+use App\Models\Admin\Aircraft;
+use App\Models\AirlineContact;
+use App\Models\Admin\Flighttype;
 use Flasher\Laravel\Facade\Flasher;
+use App\Models\Admin\ContactGeneral;
+use App\Models\Admin\DelayCodeGroup;
+use App\Models\Admin\LibraryClosure;
+use App\Models\AirlineAirportTerminal;
+use App\Models\Admin\AirlineSlaService;
+use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Validator;
+use App\Models\Admin\EmailNotificationGroup;
+use App\Models\Admin\ClientAirportAirlineMapping;
 
 class AirlineController extends Controller
 {
@@ -4956,6 +4957,7 @@ class AirlineController extends Controller
         $currentYear = date('Y');
         $years = range(2018, $currentYear);
         $airports = Airport::where('handling_airport', 1)->get();
+
         return view('pages.apps.airlines.index', compact('airlines', 'years', 'airports'));
     }
 
@@ -5241,7 +5243,7 @@ class AirlineController extends Controller
 
             $delayCodeGroups = DelayCodeGroup::all();
             $emailNotificationGroups = EmailNotificationGroup::all();
-            $contact_airline = ContactGeneral::where('airline_id', $id)->get();
+            $contact_airline = AirlineContact::where('airline_id', $id)->get();
             $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)->get();
 
 
@@ -6183,7 +6185,70 @@ class AirlineController extends Controller
 
         }
     }
+    public function saveContacts(Request $request)
+    {
+    
+        $request->validate([
+            'id.*' => 'nullable|exists:airline_contacts,id', 
+            'name_department.*' => 'required|string',
+            'phone_no.*' => 'nullable|string',
+            'email.*' => 'nullable|email',
+            'airport.*' => 'required|string',
+            'sita.*' => 'nullable|string',
+            'airline_id' => 'required|exists:airline,id',
+        ]);
+    
+
+        foreach ($request->name_department as $index => $name) {
+            AirlineContact::updateOrCreate(
+                ['id' => $request->id[$index] ?? null], 
+                [
+                    'name_department' => $name,
+                    'phone_no' => $request->phone_no[$index] ?? null,
+                    'email' => $request->email[$index] ?? null,
+                    'airport_id' => $request->airport[$index],
+                    'sita' => $request->sita[$index] ?? null,
+                    'airline_id' => $request->airline_id,
+                ]
+            );
+        }
+        Flasher::addSuccess('Contacts saved successfully!');
+        return response()->json([
+            'success' => true,
+            'flasher' => Flasher::render(), // Render the flasher script
+        ]);
+        
+        Flasher::addError('Error saving contacts.');
+        return response()->json([
+            'success' => false,
+            'errors' => $e->errors(),
+            'flasher' => Flasher::render(),
+        ], 422);
+
+    }
 
 
+    public function deleteContact(Request $request)
+    {
+        $contact = AirlineContact::find($request->contact_id);
+        
+        if ($contact) {
+            $contact->delete();
+            // return response()->json(['success' => true]);
+            Flasher::addSuccess('Contact deleted successfully!');
+            return response()->json([
+                'success' => true,
+                'flasher' => Flasher::render(), // Render the flasher script
+            ]);
+        }
+
+        Flasher::addError('Contact not found.');
+        return response()->json([
+            'success' => false,
+            'errors' => $e->errors(),
+            'flasher' => Flasher::render(),
+        ], 422);
+        // return response()->json(['success' => false, 'message' => 'Contact not found']);
+    }
 
 }

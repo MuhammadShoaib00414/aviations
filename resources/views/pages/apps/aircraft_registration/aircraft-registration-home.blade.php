@@ -44,6 +44,9 @@
         display: flex;
         justify-content: center
     }
+            .airline-option span {display: inline-block;}
+            .airline-option span.airline-option-iata {width: 20px;}
+            .airline-option span.airline-option-icao {width: 27px;}
     
     </style>
     @section('title')
@@ -774,19 +777,27 @@
                         </button>
                     </div>
                 </div>
-                <div class="modal-body">
+                <div class="modal-body" id="bulkChanges">
                     <form id="bulkchangeForm">
                         <div class="row">
                             <input type="hidden" id="QeditAcreg">
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-150px">Airline</label>
                                 <div class="input-group ms-6">
-                                    <select type="text" class="input rounded" data-control="select2"
+                                    {{-- <select type="text" class="input rounded" data-control="select2"
                                         id="airlineID">
                                         <option value="" selected disabled>Airline</option>
                                         @foreach ($airlines as $airline)
                                             <option value="{{ $airline->id }}">
                                                 {{ $airline->iata . ' - ' . $airline->icao . ' - ' . $airline->name }}
+                                            </option>
+                                        @endforeach
+                                    </select> --}}
+                                    <select class="input rounded h-25px" id="airlineID" data-allow-clear="true" data-placeholder="Select airline">
+                                        <option value=""></option>
+                                        @foreach ($airlines as $airline)
+                                            <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}" data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                                {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -1225,7 +1236,42 @@
             return `${iata} | ${icao} | ${name}`;
         }
     });
+    $(document).ready(function() {
+        $('#airlineID').select2({
+            dropdownParent: $('#bulkChanges'),
+            dropdownAutoWidth: true,
+            templateResult: formatOption,
+            templateSelection: formatSelection 
+        });
 
+       
+        function formatOption(option) {
+            if (!option.id) return option.text; 
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+
+            return $(
+                `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                    <span>|</span>
+                    <span>${name}</span>
+                </div>`
+            );
+        }
+
+        // Format the selected option
+        function formatSelection(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+
+            return `${iata} | ${icao} | ${name}`;
+        }
+    });
             $(document).ready(function() {
                 $('#addNewaircraftreg').on('hide.bs.modal', function() {
                     $("#aircraftRegForm")[0].reset();
