@@ -38,7 +38,7 @@
             <label class="w-125px">Select Department</label>
             <div class="input-group w-150px">
                 <select name="department_id" id="department-select" class="input rounded w-150px">
-                    <option value="">Select</option>
+                    <!-- <option value="">Select</option> -->
                     <option value="all" @if ($id === 'all') selected @endif>All</option>
                     @foreach ($departments as $department)
                         <option value="{{ $department->id }}" @if ($department->id == $id) selected @endif>

@@ -5,7 +5,7 @@
     @if($sub->sender_id == Auth::user()->id )
         @if(!empty($sub->file_name)  || !empty($sub->message) || !empty($sub->other))
         <div class="answer right float-end">
-            <div class="avatar h-30px w-30px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">
                 @if($sub->user?->image)
                     <img src="{{ $sub->user->image }}" class="rounded-circle" alt="{{ $sub->user?->name }}">
                 @else
@@ -87,7 +87,7 @@
         @if(!empty($sub->file_name)  || !empty($sub->message) || !empty($sub->other))
             <div class="answer left text-start float-start">
 
-                <div class="avatar h-30px w-30px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">
+                <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">
                     @if($sub->user?->image)
                         <img src="{{ $sub->user->image }}" class="rounded-circle" alt="{{ $sub->user?->name }}">
                     @else
