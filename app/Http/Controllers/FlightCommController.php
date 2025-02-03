@@ -1605,35 +1605,35 @@ class FlightCommController extends Controller
             $group_5 .= '<table class="table chat-table">
                         <tbody>
                             <tr>
-                                <td class="fs-9">ALL MATERIAL SECURED AT CKIN:</td><td class="fs-9">' . $ckin_secured . '</td>
+                                <td class="fs-9 w-200px">ALL MATERIAL SECURED AT CKIN:</td><td class="fs-9">' . $ckin_secured . '</td>
                                  </tr>
                             <tr>
-                                <td class="fs-9">CKIN DESKS NO:</td><td class="fs-9">' . $ckin_desk_no . '</td>
+                                <td class="fs-9 w-200px">CKIN DESKS NO:</td><td class="fs-9">' . $ckin_desk_no . '</td>
 
                                  </tr>
                             <tr>
-                                <td class="fs-9">CKIN OPENED:</td><td class="fs-9">' . $ckin_opened . '</td>
+                                <td class="fs-9 w-200px">CKIN OPENED:</td><td class="fs-9">' . $ckin_opened . '</td>
                                  </tr>
                             <tr>
-                                <td class="fs-9">CKIN CLOSED:</td><td class="fs-9">' . $ckin_closed . '</td>
+                                <td class="fs-9 w-200px">CKIN CLOSED:</td><td class="fs-9">' . $ckin_closed . '</td>
                                  </tr>
                             <tr>
-                                <td class="fs-9">BDG GATE OPENED:</td><td class="fs-9">' . $bdg_gate_opened . '</td>
+                                <td class="fs-9 w-200px">BDG GATE OPENED:</td><td class="fs-9">' . $bdg_gate_opened . '</td>
                             </tr>
                             <tr>
-                                <td class="fs-9">ALL MATERIAL SECURED AT GATE:</td><td class="fs-9">' . $secured_gate . '</td>
+                                <td class="fs-9 w-200px">ALL MATERIAL SECURED AT GATE:</td><td class="fs-9">' . $secured_gate . '</td>
                                  </tr>
                             <tr>
-                                <td class="fs-9">NO OF CKIN DESKS USED:</td><td class="fs-9">' . $ckin_desk_used . '</td>
+                                <td class="fs-9 w-200px">NO OF CKIN DESKS USED:</td><td class="fs-9">' . $ckin_desk_used . '</td>
                                  </tr>
                             <tr>
-                                <td class="fs-9">BDG STARTED:</td><td class="fs-9">' . $bdg_gate_started . '</td>
+                                <td class="fs-9 w-200px">BDG STARTED:</td><td class="fs-9">' . $bdg_gate_started . '</td>
                                  </tr>
                             <tr>
-                                <td class="fs-9">BDG COMPLETED:</td><td class="fs-9">' . $bdg_gate_completed . '</td>
+                                <td class="fs-9 w-200px">BDG COMPLETED:</td><td class="fs-9">' . $bdg_gate_completed . '</td>
                                  </tr>
                             <tr>
-                                <td class="fs-9">BDG GATE CLOSED:</td><td class="fs-9">' . $bdg_gate_closed . '</td>
+                                <td class="fs-9 w-200px">BDG GATE CLOSED:</td><td class="fs-9">' . $bdg_gate_closed . '</td>
                             </tr>
                         </tbody>
                     </table>';
