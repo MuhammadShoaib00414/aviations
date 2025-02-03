@@ -195,6 +195,8 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
 Route::name('Operations.')->group(function() {
     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction3');
 });
+Route::get('security-dashboard', [SystemSecurityController::class, 'index'])->name('settings.security-dashboard.index');
+
 Route::view('/login-history', 'pages.apps.security.login-history')->name('settings.login-history');
 Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings.live-traffic');
 
@@ -1004,7 +1006,6 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::view('/User-Tracking', 'pages.apps.user-tracking.index');
         Route::view('/ip-lookup', 'pages.apps.security.ip-lookup');
         // Route::view('/security-dashboard', 'pages.apps.security.security-dashboard');
-        Route::get('security-dashboard', [SystemSecurityController::class, 'index'])->name('security-dashboard.index');
         Route::get('login-data', [SystemSecurityController::class, 'getLoginData'])->name('security.login-data');
         Route::get('logout-data', [SystemSecurityController::class, 'getLogoutData'])->name('security.logout-data');
 
