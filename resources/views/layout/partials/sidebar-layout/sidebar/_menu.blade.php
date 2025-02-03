@@ -1567,7 +1567,8 @@ class="menu-item pt-1 menu-accordion pe-1 {{request()->routeIs('settings.*') ? '
             </a>
         </div>
         <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0" href="{{route('admin.security-dashboard.index')}}"
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('settings.security-dashboard.index') ? 'active' : ''}}"
+             href="{{route('settings.security-dashboard.index')}}"
                 target="_blank">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
