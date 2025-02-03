@@ -141,7 +141,6 @@
                 Servicetables = $('#kt_table_airline_service').DataTable({
                     reportName: "Export Handling Airlines Services",
                     processing: true,
-                    serverSide: true,
                     searching: true,
                     enableExport: true,
                     paging: true,

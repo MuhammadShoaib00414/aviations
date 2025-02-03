@@ -672,16 +672,10 @@
                     <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
                         <div class="form-group d-flex flex-column justify-content-center align-items-center">
                             <label class="y-row w-100-md h-30px text-center">ACCEPTED PAX</label>
-                            <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                     stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-30px">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                          d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                </svg>
-                            </div>
+
                             <input type="text" id="accepted_pax" name="accepted_pax"
                                    value="{{!empty( $lastpts ) ? $lastpts->accepted_pax : ''}}"
-                                   class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+                                   class="input-field  text-center border-0 w-100 h-15px w-100-md" oninput="formatNumber(this)">
                         </div>
                     </div>
                 @endif
@@ -1401,16 +1395,10 @@
             <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                     <label class="y-row w-100-md h-30px text-center">ACCEPTED PAX</label>
-                    <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-30px">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                  d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                    </div>
+
                     <input type="text" id="accepted_pax" name="accepted_pax"
                            value="{{!empty( $lastpts ) ? $lastpts->accepted_pax : ''}}"
-                           class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+                           class="input-field  text-center border-0 w-100 h-15px w-100-md" oninput="formatNumber(this)">
                 </div>
             </div>
 
