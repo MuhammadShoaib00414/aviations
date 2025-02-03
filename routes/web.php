@@ -1,86 +1,86 @@
 <?php
 
-use App\Http\Controllers\Admin\FlightStaffController;
-use App\Http\Controllers\NetworkOTPController;
-use App\Http\Controllers\StaffModulePermissionController;
 use Carbon\Carbon;
+use GuzzleHttp\Middleware;
 use Illuminate\Support\Str;
-use App\Http\Controllers\Admin\FlightWatchController;
-use App\Http\Controllers\AircraftController;
-use App\Http\Controllers\FlightNumberController;
-use App\Http\Controllers\AircraftTypeController;
-use App\Http\Controllers\MasterAircraftTypeController;
+use Spatie\Permission\Models\Role;
+use App\Mail\DelayNotificationMail;
+use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\FhrController;
+use App\Http\Controllers\PDFController;
+use App\Http\Controllers\SlaController;
+use Illuminate\Support\Facades\Artisan;
+use App\Http\Controllers\AssetsController;
+use App\Http\Controllers\FlightController;
+use App\Http\Controllers\ModuleController;
+use App\Http\Controllers\RosterController;
 use App\Http\Controllers\AirlineController;
 use App\Http\Controllers\AirportController;
-use App\Http\Controllers\Apps\PermissionManagementController;
-use App\Http\Controllers\Apps\RoleManagementController;
-use App\Http\Controllers\Apps\UserManagementController;
-use App\Http\Controllers\Auth\SocialiteController;
-use App\Http\Controllers\Auth\TwoFactorController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\LibraryController;
-use App\Http\Controllers\StaffLocationController;
-use App\Http\Controllers\FlightCommController;
-use App\Http\Controllers\ServiceController;
-use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\EmailNotificationGroupController;
-use App\Http\Controllers\Admin\TurnAroundController;
-use App\Http\Controllers\DelayCodeController;
-use App\Http\Controllers\AdminDelayCodeController;
-use App\Http\Controllers\SlaController;
-use App\Http\Controllers\AssetsController;
+use App\Http\Controllers\CommentController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\GeneralController;
-use App\Http\Controllers\Occ\FlightScheduleController;
-use App\Http\Controllers\AirlineLibraryController;
-use App\Http\Controllers\FlightController;
-use App\Http\Controllers\AirlineSettingController;
-use App\Http\Controllers\LicenseApprovalController;
-use App\Http\Controllers\RosterController;
-use App\Http\Controllers\FlightTypeController;
-use App\Http\Controllers\Admin\FlightTrackerController;
-use App\Http\Controllers\ModuleController;
-
+use App\Http\Controllers\LibraryController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\AircraftController;
 use App\Http\Controllers\HRM\UserController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DelayCodeController;
+use App\Http\Controllers\HRM\AssetController;
+use App\Http\Controllers\HRM\LeaveController;
 use App\Http\Controllers\HRM\StaffController;
+use App\Http\Controllers\EquipmentsController;
+use App\Http\Controllers\FlightCommController;
+use App\Http\Controllers\FlightTypeController;
 use App\Http\Controllers\HRM\ReportController;
+use App\Http\Controllers\NetworkOTPController;
+use App\Http\Controllers\OTPNetworkController;
 use App\Http\Controllers\HRM\CompanyController;
-use App\Http\Controllers\Admin\LeaveTypeController;
+use phpseclib3\File\ASN1\Maps\OrganizationName;
+use App\Http\Controllers\AircraftTypeController;
+
+use App\Http\Controllers\FlightNumberController;
 use App\Http\Controllers\HRM\DocumentController;
 use App\Http\Controllers\HRM\EmployeeController;
 use App\Http\Controllers\HRM\LocationController;
-use App\Http\Controllers\HRM\LeaveController;
-use App\Http\Controllers\HRM\DepartmentController as MainDepartmentController;
-use App\Http\Controllers\Admin\DepartmentController;
-use App\Http\Controllers\Admin\PositionController;
-use App\Http\Controllers\Admin\OrganizationController;
-use App\Http\Controllers\Admin\LeaveHierarchyController;
-use App\Http\Controllers\HRM\WorkinghourConroller;
-use App\Http\Controllers\HRM\DesignationController;
-use App\Http\Controllers\HRM\AssetController;
-use App\Http\Controllers\Admin\PublicHolidayController;
-use App\Http\Controllers\HRM\StaffReportController;
-use phpseclib3\File\ASN1\Maps\OrganizationName;
-use App\Http\Controllers\TelephoneDirectoryController;
-use App\Http\Controllers\Admin\AdminFlightNumberController;
-use App\Http\Controllers\RolesPermissionsController;
-use App\Http\Controllers\Occ\MonthlyStaticsController;
-use App\Http\Controllers\Occ\OpsReportController;
-use App\Http\Controllers\CommentController;
-use App\Http\Controllers\EquipmentsController;
-use App\Http\Controllers\AssetInventoryController;
 use App\Http\Controllers\BillingReportController;
-use App\Http\Controllers\FhrController;
-
-use Flasher\Laravel\Facade\Flasher;
-use GuzzleHttp\Middleware;
-use App\Http\Controllers\OTPNetworkController;
-use App\Http\Controllers\PDFController;
+use App\Http\Controllers\Occ\OpsReportController;
+use App\Http\Controllers\StaffLocationController;
+use App\Http\Controllers\Admin\PositionController;
+use App\Http\Controllers\AdminDelayCodeController;
+use App\Http\Controllers\AirlineLibraryController;
+use App\Http\Controllers\AirlineSettingController;
+use App\Http\Controllers\AssetInventoryController;
+use App\Http\Controllers\Auth\SocialiteController;
+use App\Http\Controllers\Auth\TwoFactorController;
+use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\SystemSecurityController;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\Admin\LeaveTypeController;
+use App\Http\Controllers\HRM\DesignationController;
+use App\Http\Controllers\HRM\StaffReportController;
+use App\Http\Controllers\LicenseApprovalController;
+use App\Http\Controllers\Admin\DepartmentController;
+use App\Http\Controllers\Admin\TurnAroundController;
+use App\Http\Controllers\RolesPermissionsController;
+use App\Http\Controllers\Admin\FlightStaffController;
+use App\Http\Controllers\Admin\FlightWatchController;
+use App\Http\Controllers\Admin\OrganizationController;
+use App\Http\Controllers\MasterAircraftTypeController;
+use App\Http\Controllers\Occ\FlightScheduleController;
+use App\Http\Controllers\Occ\MonthlyStaticsController;
+use App\Http\Controllers\TelephoneDirectoryController;
 
-use App\Mail\DelayNotificationMail;
-use Illuminate\Support\Facades\Mail;
+use App\Http\Controllers\Admin\FlightTrackerController;
+use App\Http\Controllers\Admin\PublicHolidayController;
+use App\Http\Controllers\Apps\RoleManagementController;
+use App\Http\Controllers\Apps\UserManagementController;
+use App\Http\Controllers\Admin\LeaveHierarchyController;
+use App\Http\Controllers\StaffModulePermissionController;
+
+use App\Http\Controllers\EmailNotificationGroupController;
+use App\Http\Controllers\Admin\AdminFlightNumberController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -335,6 +335,8 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
     Route::post('password/reset', 'Auth\ResetPasswordController@reset')->name('password.update');
 
 
+    Route::post('/save-contacts', [AirlineController::class, 'saveContacts'])->name('admin.save.contacts');
+    Route::post('/admin/delete-contact', [AirlineController::class, 'deleteContact'])->name('admin.delete.contact');
 
     Route::name('hr.')->group(function () {
         // Route::resource('/hr/staff', StaffController::class);
@@ -586,7 +588,6 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
         Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
         Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
-
         Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index');
         Route::get('/un-authorize-employees', [AirlineController::class, 'unAuthorizeEmployees'])->name('un-authorize-employees');
         Route::post('/authorize-access', [AirlineController::class, 'authorizeAccess'])->name('authorize.access');
@@ -1761,7 +1762,8 @@ Route::get('flightaware/{flight_id}', function ($flight_id) {
     getFlightDataApi($flight_id);
 });
 
-use Spatie\Permission\Models\Role;
+use App\Http\Controllers\Apps\PermissionManagementController;
+use App\Http\Controllers\HRM\DepartmentController as MainDepartmentController;
 
 Route::get('assign-role-to-user/{id}', function ($id) {
     $user = \App\Models\User::find($id);

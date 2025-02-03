@@ -124,24 +124,24 @@
                 timepicker: true,
                 todayButton: true,
             });*/
-            var contactCounter = {{ $contact_airline->count() }};
-            $('#addContact').on('click', function(e) {
-                e.preventDefault();
-                var clonedRow = $('.contact-row').first().clone();
-                clonedRow.find('input').val('');
-                $('#contact-container').append(clonedRow);
-                $('.remove-contact').show();
-                contactCounter++;
-            });
+            // var contactCounter = {{ $contact_airline->count() }};
+            // $('#addContact').on('click', function(e) {
+            //     e.preventDefault();
+            //     var clonedRow = $('.contact-row').first().clone();
+            //     clonedRow.find('input').val('');
+            //     $('#contact-container').append(clonedRow);
+            //     $('.remove-contact').show();
+            //     contactCounter++;
+            // });
 
 
-            $(document).on('click', '.remove-contact', function(e) {
-                e.preventDefault();
-                if (contactCounter > 0) {
-                    $(this).closest('.contact-row').remove();
-                    contactCounter--;
-                }
-            });
+            // $(document).on('click', '.remove-contact', function(e) {
+            //     e.preventDefault();
+            //     if (contactCounter > 0) {
+            //         $(this).closest('.contact-row').remove();
+            //         contactCounter--;
+            //     }
+            // });
 
 
             $('#updateGeneralForm').on('submit', function(e) {

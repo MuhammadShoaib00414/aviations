@@ -1112,6 +1112,12 @@
                                                     return $employee->first_name . ' ' . $employee->last_name;
                                                 });
 
+                                            $employee_count = \App\Models\HRM\RosterServiceClient::where(
+                                                'roster_service_id',
+                                                $staff->id)
+                                                 ->where('is_active', 1)
+                                                ->count();
+
                                         @endphp
                                         <div class="col-lg-2 col-sm-6 mt-2">
                                             <div class="fw-semibold text-start ps-5">
@@ -1120,9 +1126,15 @@
                                         </div>
                                         <div class="col-lg-10 col-sm-6 mt-2">
 
+                                            @if(isset($staff_option) && $staff_option->field_name === "count")
+                                                <div>
+                                                    {{ $employee_count }}
+                                                </div>
+                                            @else
                                             <div class="staffName h-25px">
                                                 {{ $employees->implode(', ') }}
                                             </div>
+                                            @endif
                                         </div>
                                     @endforeach
 

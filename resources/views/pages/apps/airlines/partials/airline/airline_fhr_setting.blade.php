@@ -113,6 +113,24 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="col-lg-4 col-sm-6">
+                    <label class="text-16px">Show Staff Option</label>
+                    <div class="row mt-2">
+                        <div class="col-8 p-0">
+                            <div class="input-group">
+
+                                <select name="staff_option" class="input rounded" id="staff_option">
+
+                                    <option selected disabled value="">Select Staff</option>
+                                    <option value="name" {{ isset($staff_option) && $staff_option == 'name' ? 'selected' : '' }}>Name</option>
+                                    <option value="count" {{ isset($staff_option) && $staff_option == 'count' ? 'selected' : '' }}>Count</option>
+                                </select>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
                 <button type="submit" id="btnsla"
                     class="submitButton h-30px float-end submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save

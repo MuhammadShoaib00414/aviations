@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Admin\AirlineStaffOption;
 use Carbon\Carbon;
 use App\Models\Fhr;
 use App\Models\Pts;
@@ -22,6 +23,8 @@ class FhrController extends Controller
     {
         $records = AirlineFhrField::where('airline_id',$id)->get();
         $pts_records = AirlinePtsField::where('airline_id', $id)->pluck('field_name')->toArray();
+        $staff = AirlineStaffOption::where('airline_id', $id)->first();
+        $staff_option = $staff ? $staff->field_name : '';
 
         $fhr_fields  = [
             'MISSED ARTG-5 EXPLANATION',
@@ -82,7 +85,8 @@ class FhrController extends Controller
             'mhb_dhr'=>'MHB DHR',
         ];
 
-        return view('pages.apps.airlines.partials.airline.airline_fhr_setting',['airline_id'=>$id,'fhr_fields'=>$fhr_fields, 'records'=>$records ,'pts_options'=> $pts_options, 'pts_records'=>$pts_records]);
+        return view('pages.apps.airlines.partials.airline.airline_fhr_setting',['airline_id'=>$id,'fhr_fields'=>$fhr_fields, 'records'=>$records ,'pts_options'=> $pts_options,
+            'pts_records'=>$pts_records, 'staff_option'=>$staff_option]);
     }
 
     public function saveFhrSettings(Request $request)
@@ -109,6 +113,16 @@ class FhrController extends Controller
                 ]);
             }
         }
+
+        AirlineStaffOption::where('airline_id',$airline_id)->delete();
+        if (isset($request->staff_option)) {
+                AirlineStaffOption::create([
+                    'airline_id'    =>  $airline_id,
+                    'field_name'    =>  $request->staff_option,
+                ]);
+
+        }
+
 
 
         return redirect()->back()->with('success', 'FHR setting update.');
@@ -188,6 +202,9 @@ class FhrController extends Controller
         // Show Staff
         $staffs = RosterService::where('flight_id', $id)->get();
 
+        // Show staff Option Name & Count
+        $staff_option = AirlineStaffOption::where('airline_id', $flight->airline_id)->first();
+
 
         // Calculate Total Time on Land
         $on_land = strtotime($flight->atd ?? '00:00:00');
@@ -237,7 +254,8 @@ class FhrController extends Controller
                 'totalBoardingTime','inbound_pairing_flight','outbound_pairing_flight'
             ,'totalTimeOnLand','totalFuelingTime','totalLoadingTime','totalUnloadingTime',
             'totalCateringTime','totalLandMinute','totalCleaningMinute','totalBoardingMinute',
-            'totalFuelingMinute','totalLoadingMinute','totalUnloadingMinute','trc','staffs','flight_details'));
+            'totalFuelingMinute','totalLoadingMinute','totalUnloadingMinute','trc','staffs',
+             'flight_details','staff_option'));
     }
 
     public function fhrReportExport($id, Request $request){
