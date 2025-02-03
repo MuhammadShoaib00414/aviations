@@ -663,7 +663,6 @@
                                                     (int) ($flight_details['flight']['capacity_s'] ?? '0') +
                                                     (int) ($flight_details['flight']['capacity_w'] ?? '0') +
                                                     (int) ($flight_details['flight']['capacity_m'] ?? '0') +
-                                                    (int) ($flight_details['flight']['capacity_y'] ?? '0') +
                                                     (int) ($flight_details['flight']['capacity_y'] ?? '0')}}
                                             </div>
                                         </div>
