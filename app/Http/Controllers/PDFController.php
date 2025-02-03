@@ -158,23 +158,18 @@ class PDFController extends Controller
             return response()->json($parsedData);
         }
         if ($this->containsLoadsheetInfo($pdfText)) {
-
             $parsedData = $this->flightDataService->parseLoadSheetInfo($pdfText);
-
             // $data = explode(' ', $parsedData);
             // dd($parsedData);
             $this->saveFlightData($parsedData);
             return response()->json($parsedData);
         }
-
         if ($this->containsLoadinginstruction($pdfText)) {
-
             $parsedData = $this->flightDataService->parseLoadinginstruction($pdfText);
-            // $this->saveFlightData($parsedData);
+            $this->saveFlightData($parsedData);
             return response()->json($parsedData);
         }
         return back()->with('error', 'LOADING INSTRUCTION/REPORT not found');
-
         // return response()->json(['error' => 'L O A D S H E E T not found'], 404);
     }
 

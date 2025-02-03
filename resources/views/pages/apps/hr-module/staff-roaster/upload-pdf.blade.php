@@ -418,7 +418,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            
+
                             @foreach ($flightCommPDFs as $row)
                                 @if ($row->id)
                                     <tr>
@@ -1020,6 +1020,80 @@
                                         <td>{{ $row->eet }}</td>
                                     </tr>
                                 @endif
+
+
+                                @if ($row->smlaa_ath_c2)
+                                    <tr>
+                                        <td>SMLAA ATH C2</td>
+                                        <td>{{ $row->smlaa_ath_c2 }}</td>
+                                    </tr>
+                                @endif
+                                @if ($row->auth_y)
+                                    <tr>
+                                        <td>Auth Y</td>
+                                        <td>{{ $row->auth_y }}</td>
+                                    </tr>
+                                @endif
+                                @if ($row->after_mactow)
+                                    <tr>
+                                        <td>After Mactow</td>
+                                        <td>{{ $row->after_mactow }}</td>
+                                    </tr>
+                                @endif
+                                @if ($row->aircraft_1)
+                                    <tr>
+                                        <td>Aircraft 1</td>
+                                        <td>{{ $row->aircraft_1 }}</td>
+                                    </tr>
+                                @endif
+                                @if ($row->aircraft_2)
+                                    <tr>
+                                        <td>Aircraft 2</td>
+                                        <td>{{ $row->aircraft_2 }}</td>
+                                    </tr>
+                                @endif
+                                @if ($row->aircraft_3)
+                                    <tr>
+                                        <td>Aircraft 3</td>
+                                        <td>{{ $row->aircraft_3 }}</td>
+                                    </tr>
+                                @endif
+
+                                @for ($i = 1; $i <= 4; $i++)
+                                    @if ($row->{'transit_h' . $i} != 0 || 
+                                        $row->{'reload_h' . $i} != 0 || 
+                                        $row->{'subtotal_h' . $i} != 0 || 
+                                        $row->{'onload_h' . $i} != 0 || 
+                                        $row->{'total_h' . $i} != 0 || 
+                                        $row->{'maximum_h' . $i} != 0)
+
+                                        <tr>
+                                            <td>Transit H{{ $i }}</td>
+                                            <td>{{ $row->{'transit_h' . $i} }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Reload H{{ $i }}</td>
+                                            <td>{{ $row->{'reload_h' . $i} }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Subtotal H{{ $i }}</td>
+                                            <td>{{ $row->{'subtotal_h' . $i} }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Onload H{{ $i }}</td>
+                                            <td>{{ $row->{'onload_h' . $i} }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Total H{{ $i }}</td>
+                                            <td>{{ $row->{'total_h' . $i} }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Maximum H{{ $i }}</td>
+                                            <td>{{ $row->{'maximum_h' . $i} }}</td>
+                                        </tr>
+                                    @endif
+                                @endfor
+
                                 @if ($row->created_at)
                                     <tr>
                                         <td>Created At</td>
