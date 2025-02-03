@@ -1,0 +1,7 @@
+Reporting-MTA: dns;amqslon-mta2.xax.net (tcp_intranet-daemon)
+Arrival-date: Thu, 30 Jan 2025 06:04:44 +0000 (GMT)
+
+Original-recipient: rfc822;LM.SGN@VIAGS
+Final-recipient: rfc822;LM.SGN@VIAGS.avinetmail.aero
+Action: failed
+Status: 5.4.4 (Illegal host/domain name found)

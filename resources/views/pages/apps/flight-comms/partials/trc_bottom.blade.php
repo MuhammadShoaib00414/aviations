@@ -345,7 +345,7 @@
             </div>
         </div>
         <div class="col-lg-4 col-sm-6">
-            <div class="tables-structure tabLowerTrc1 min-h-95px ms-2 me-0">
+            <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
                 <div class="mt-n6 ps-1 fw-semibold ms-2 bg-white fs-8 w-80px">Total Onboard</div>
                 <table class="w-100 border-0">
                     <tbody>

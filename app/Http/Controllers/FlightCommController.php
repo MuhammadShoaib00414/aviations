@@ -1214,7 +1214,7 @@ class FlightCommController extends Controller
 
             if (!empty($capacity_f)) {
                 $group_first .= '<td>' . $capacity_f . '</td>';
-            }  else {
+            } else {
                 $group_first .= '<td class="d-none"></td>';
             }
             if (!empty($capacity_j)) {
@@ -1533,21 +1533,21 @@ class FlightCommController extends Controller
 
             if (!empty($ckin_staff_names_str)) {
                 $group_4 .= '<tr>
-                            <td>CKIN Staff:</td>
+                            <td>CKIN:</td>
                             <td>' . $ckin_staff_names_str . '</td>
                         </tr>';
             }
 
             if (!empty($gate_staff_names_str)) {
                 $group_4 .= '<tr>
-                            <td>Gate Staff:</td>
+                            <td>GATE:</td>
                             <td>' . $gate_staff_names_str . '</td>
                         </tr>';
             }
 
             if (!empty($spvr_names_str)) {
                 $group_4 .= '<tr>
-                            <td>SPVR Staff:</td>
+                            <td>SPVR:</td>
                             <td>' . $spvr_names_str . '</td>
                         </tr>';
             }
@@ -1605,18 +1605,35 @@ class FlightCommController extends Controller
             $group_5 .= '<table class="table chat-table">
                         <tbody>
                             <tr>
-                                <td class="fs-9">ALL MATERIAL SECURED AT CKIN: ' . $ckin_secured . '</td>
-                                <td class="fs-9">CKIN DESKS NO: ' . $ckin_desk_no . '</td>
-                                <td class="fs-9">CKIN OPENED: ' . $ckin_opened . '</td>
-                                <td class="fs-9">CKIN CLOSED: ' . $ckin_closed . '</td>
-                                <td class="fs-9">BDG GATE OPENED: ' . $bdg_gate_opened . '</td>
+                                <td class="fs-9">ALL MATERIAL SECURED AT CKIN:</td><td class="fs-9">' . $ckin_secured . '</td>
+                                 </tr>
+                            <tr>
+                                <td class="fs-9">CKIN DESKS NO:</td><td class="fs-9">' . $ckin_desk_no . '</td>
+
+                                 </tr>
+                            <tr>
+                                <td class="fs-9">CKIN OPENED:</td><td class="fs-9">' . $ckin_opened . '</td>
+                                 </tr>
+                            <tr>
+                                <td class="fs-9">CKIN CLOSED:</td><td class="fs-9">' . $ckin_closed . '</td>
+                                 </tr>
+                            <tr>
+                                <td class="fs-9">BDG GATE OPENED:</td><td class="fs-9">' . $bdg_gate_opened . '</td>
                             </tr>
                             <tr>
-                                <td class="fs-9">ALL MATERIAL SECURED AT GATE: ' . $secured_gate . '</td>
-                                <td class="fs-9">NO OF CKIN DESKS USED: ' . $ckin_desk_used . '</td>
-                                <td class="fs-9">BDG STARTED: ' . $bdg_gate_started . '</td>
-                                <td class="fs-9">BDG COMPLETED: ' . $bdg_gate_completed . '</td>
-                                <td class="fs-9">BDG GATE CLOSED: ' . $bdg_gate_closed . '</td>
+                                <td class="fs-9">ALL MATERIAL SECURED AT GATE:</td><td class="fs-9">' . $secured_gate . '</td>
+                                 </tr>
+                            <tr>
+                                <td class="fs-9">NO OF CKIN DESKS USED:</td><td class="fs-9">' . $ckin_desk_used . '</td>
+                                 </tr>
+                            <tr>
+                                <td class="fs-9">BDG STARTED:</td><td class="fs-9">' . $bdg_gate_started . '</td>
+                                 </tr>
+                            <tr>
+                                <td class="fs-9">BDG COMPLETED:</td><td class="fs-9">' . $bdg_gate_completed . '</td>
+                                 </tr>
+                            <tr>
+                                <td class="fs-9">BDG GATE CLOSED:</td><td class="fs-9">' . $bdg_gate_closed . '</td>
                             </tr>
                         </tbody>
                     </table>';
@@ -1875,7 +1892,7 @@ class FlightCommController extends Controller
                     (floatval($pax_ch_actual ?? 0))) .
                 '</td>';
             $group_8 .= '<td>' . $pax_inf_actual_pax . '</td>';
-            $group_8 .= '<td>'.$pax_type_jmp.'</td>';
+            $group_8 .= '<td>' . $pax_type_jmp . '</td>';
 
             $group_8 .= '</tr>';
 
@@ -3907,8 +3924,10 @@ class FlightCommController extends Controller
 
 
 
-        if (!empty($crew) || !empty($pantry) || !empty($dow) || !empty($doi_trc) ||
-            !empty($mtow) || !empty($rtow) ||  !empty($captain)) {
+        if (
+            !empty($crew) || !empty($pantry) || !empty($dow) || !empty($doi_trc) ||
+            !empty($mtow) || !empty($rtow) ||  !empty($captain)
+        ) {
 
             $crew = !empty($crew) ? $this->highlightChanges($trc_exist->crew ?? '', $crew) : $trc_exist->crew ?? '';
             $pantry = !empty($pantry) ? $this->highlightChanges($trc_exist->pantry ?? '', $pantry) : $trc_exist->pantry ?? '';
@@ -3964,8 +3983,10 @@ class FlightCommController extends Controller
         $trip = $request->trip ? $request->trip : "";
         $uplifted = $request->uplifted ? $request->uplifted : "";
 
-        if ( !empty($eet) || !empty($block) || !empty($taxi) || !empty($tof_fuel)
-            || !empty($trip) || !empty($uplifted) || !empty($altn)) {
+        if (
+            !empty($eet) || !empty($block) || !empty($taxi) || !empty($tof_fuel)
+            || !empty($trip) || !empty($uplifted) || !empty($altn)
+        ) {
 
             $eet = !empty($eet) ? $this->highlightChanges($trc_exist->eet ?? '', $eet) : $trc_exist->eet ?? '';
             $altn = !empty($altn) ? $this->highlightChanges($trc_exist->altn ?? '', $altn) : $trc_exist->altn ?? '';
@@ -4206,8 +4227,7 @@ class FlightCommController extends Controller
             }
 
             $trc_exist->save();
-        }
-        else {
+        } else {
             $trc = new TRC();
             if (!is_null($request->before_arrival)) {
                 $trc->before_arrival = $request->before_arrival;

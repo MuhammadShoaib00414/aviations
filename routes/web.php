@@ -172,7 +172,7 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
         Route::post('/save-flight-schedule', [FlightScheduleController::class, 'saveFlightSchedule'])->name('occ.saveFlightSchedule')->middleware('can:Create Schedule Create');
         Route::view('/flight-history', 'pages.apps.flight-tracker.flight-history');
 
-        
+
     });
 
     Route::prefix('flight')->group(function () {
@@ -302,6 +302,8 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/fetch-read-and-sign-records', [DashboardController::class, 'fetchRecords']);
+    Route::get('otp-by-station', [DashboardController::class, 'otpByStation']);
+    Route::get('otp-by-airline', [DashboardController::class, 'otpByAirline']);
 
 
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch')->middleware('can:Timeline View');
@@ -354,7 +356,13 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
             Route::resource('department-positions', PositionController::class)->middleware('can:Positions');
             Route::resource('leave-hierarchy', LeaveHierarchyController::class)->middleware('can:Leave Hierarchy');
 
+
             Route::get('/hr/staff/service', [StaffController::class, 'StaffServices'])->name('staff-service.index');
+            Route::post('/public-holiday-store', [PublicHolidayController::class, 'store'])->name('public-holiday.store');
+            Route::any('/public-holiday-delete/{id}', [PublicHolidayController::class, 'destroy'])->name('public-holiday.destroy');
+            Route::get('/public-holiday-edit/{id}', [PublicHolidayController::class, 'edit'])->name('public-holiday.edit');
+            Route::put('/public-holiday-update/{id}', [PublicHolidayController::class, 'update'])->name('public-holiday.update');
+
         });
 
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
