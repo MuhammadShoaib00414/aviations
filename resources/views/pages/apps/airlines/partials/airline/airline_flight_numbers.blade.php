@@ -282,7 +282,6 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                         rightColumns: 1
                     },
                     processing: true,
-                    serverSide: false,
                     searching: true,
                     enableExport: true,
                     paging: true,

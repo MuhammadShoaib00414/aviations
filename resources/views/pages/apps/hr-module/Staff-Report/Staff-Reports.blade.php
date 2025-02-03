@@ -9,7 +9,7 @@
         .airline-option span.airline-option-iata {width: 20px;}
         .airline-option span.airline-option-icao {width: 27px;}
 
-        
+
     .airport-option span {display: inline-block;}
     .airport-option span.airport-option-iata {width: 35px;}
     .airport-option span.airport-option-icao {width: 35px;}
@@ -1314,7 +1314,7 @@ $(document).ready(function() {
 
             return `${iata} | ${icao}`;
         }
-        
+
     });
             $(document).ready(function() {
                 $('.multiselect').multiselect({
@@ -1836,7 +1836,6 @@ if (numSelected > 1) {
             }
 
             var byStafftable = $('#byStaffTable').DataTable({
-                serverSide: false,
                 processing: true,
                 searching: true,
                 enableExport: true,
@@ -1937,7 +1936,6 @@ if (numSelected > 1) {
             }
 
             var officeDutyTable = $('#officeDutyTable').DataTable({
-                serverSide: false,
                 processing: true,
                 searching: true,
                 enableExport: true,
@@ -1949,6 +1947,7 @@ if (numSelected > 1) {
                 ],
                 dom: 'lfrtip',
                 fixedHeader: true,
+                scrollX: true,
                 fixedColumns: {
                     leftColumns: 4
                 },

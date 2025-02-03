@@ -184,7 +184,7 @@
 
                 @foreach($employees as $staff_data)
                 <tr>
-                    <td>{{ $employeeCounter++ }}</td> 
+                    <td>{{ $employeeCounter++ }}</td>
                     <td>
                         <a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($staff_data->id)]) }}">
                             {{ $staff_data->first_name }}

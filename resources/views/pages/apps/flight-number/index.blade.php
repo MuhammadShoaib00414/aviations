@@ -98,27 +98,22 @@
         </div>
     </div>
 
-    <div class="data-table table-responsive  ">
+    <div>
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="flightNumberTable">
             <thead class="text-center">
                 <tr>
-                    {{-- <th  class="px-1 align-middle w-1">Id</th>
-                    <th  class="px-5 align-middle">Name</th>
-                    <th  class="px-5 align-middle">Code</th>
-                    <th  class="px-5 align-middle" nowrap="nowrap">Action</th> --}}
-
-                    <th class="px-0 w-1" scope="col">Sel</th>
-                    <th class="px-5" class="align-middle text-center" scope="col">No.</th>
-                    <th class="px-5" scope="col">Airline</th>
-                    <th class="px-5" scope="col">Flight Number</th>
-                    <th class="px-5" scope="col">Flight Type</th>
-                    <th class="px-5" scope="col">ATC CIS</th>
-                    <th class="px-5" scope="col">Departure Airport</th>
-                    <th class="px-5" scope="col">Arrival Airport</th>
-                    <th class="px-5" scope="col">Direction</th>
-                    <th class="px-5" scope="col">Duration</th>
-                    <th class="px-5" scope="col">Distance (km)</th>
-                    <th class="px-5" scope="col">Actions</th>
+                    <th class="px-0 w-1">Sel</th>
+                    <th class="px-5 align-middle text-center">No.</th>
+                    <th class="px-5">Airline</th>
+                    <th class="px-5">Flight Number</th>
+                    <th class="px-5">Flight Type</th>
+                    <th class="px-5">ATC CIS</th>
+                    <th class="px-5">Departure Airport</th>
+                    <th class="px-5">Arrival Airport</th>
+                    <th class="px-5">Direction</th>
+                    <th class="px-5">Duration</th>
+                    <th class="px-5">Distance (km)</th>
+                    <th class="px-5">Actions</th>
                 </tr>
             </thead>
         </table>
@@ -268,19 +263,19 @@
             });
 
             var flightNumberTable =   $('#flightNumberTable').DataTable({
-                processing: true,
-                    serverSide: false,
+                    processing: true,
                     searching: true,
                     enableExport: true,
                     paging: true,
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
+                    dom: 'lfrtip',
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
-                    dom: 'lfrtip',
                     fixedHeader: true,
+                    scrollX: true,
                     fixedColumns: {
                         leftColumns: 4
                     },

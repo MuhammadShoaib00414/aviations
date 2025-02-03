@@ -33,7 +33,7 @@
     #tabreports .select2-container--bootstrap5 .select2-selection__clear{
         right: 1rem !important;
     }
-    
+
     .airline-option span {display: inline-block;}
     .airline-option span.airline-option-iata {width: 20px;}
     .airline-option span.airline-option-icao {width: 27px;}
@@ -192,7 +192,7 @@
                                     @endforeach
                                 </select> --}}
                                 <select class="input rounded h-25px" id="airportIds" name="airportIds" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
-                                    <option value="select-all">Select All</option> 
+                                    <option value="select-all">Select All</option>
                                     @foreach ($airlineAirports as $codes)
                                         <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}" data-iata="{{ $codes->iata_code }}">
                                             {{ $codes->icao_code }} | {{ $codes->iata_code }}
@@ -913,20 +913,20 @@
 @push('scripts')
     <script>
           $(document).ready(function () {
-    
+
     $('#airportIds').select2({
         dropdownAutoWidth: true,
-        templateResult: formatAirportOption, 
+        templateResult: formatAirportOption,
         templateSelection: formatAirportSelection,
-        closeOnSelect: false 
+        closeOnSelect: false
     });
 
     function formatAirportOption(option) {
         if (!option.id) {
-            return option.text; 
+            return option.text;
         }
         if (option.text === "Select All") {
-            return $('<div class="airport-option">Select All</div>'); 
+            return $('<div class="airport-option">Select All</div>');
         } else {
             return $(
                 '<div class="airport-option">' +
@@ -940,16 +940,16 @@
 
     function formatAirportSelection(option) {
         if (!option.id) {
-            return option.text; 
+            return option.text;
         }
         if (option.text === "Select All") {
-            return "Select All"; 
+            return "Select All";
         } else {
             return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
         }
     }
 
- 
+
     $('#airportIds').on('select2:select', function (e) {
         const selectedValue = e.params.data.id;
         const $select = $(this);
@@ -1006,7 +1006,7 @@
             }
             Slatables = $('#kt_table_handling_airline_sla').DataTable({
                 // processing: true,
-                serverSide: true,
+                // serverSide: true,
                 searching: true,
                 enableExport: true,
                 paging: true,
