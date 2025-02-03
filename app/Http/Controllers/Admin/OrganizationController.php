@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\Admin\Airport;
 use App\Models\Department;
 use App\Models\Position;
 use App\Models\User;
@@ -48,13 +49,36 @@ class OrganizationController extends Controller
 
     public function SeprateOrganisation(Request $request, $id = null)
     {
-        $positions = Position::with('children','employees','employee')->where('parent_id', 0)->where('id',14)->get();
+
+        if ($id === 'all' || $id === null) {
+            // dd('all');
+            $positions = Position::with('children', 'employees', 'employee')
+                ->where('parent_id', 0)
+                ->whereNull('deleted_at')
+                ->get();
+
+        } else {
+           
+            $positions = Position::with('children', 'employees', 'employee')
+            ->where('parent_id', 0)
+            ->where('department_id', $id)
+            ->whereNull('deleted_at')
+            ->get();
+          
+        }
+        // dd(count($positions));
+        if (count($positions) == 0) {
+            return redirect()->back()->with('error', 'No positions found for the selected department.');
+        }
+        // Fetch all departments
+        $departments = Department::all();
+        // $positions = Position::with('children','employees','employee')->where('parent_id', 0)->get();
         // dd($positions);
-        $records    =   [];
-        $data       =   [];
-        $lavels     =   [];
-        $nodes      =   [];
-        function buildPositionHierarchy($position,&$data,&$levels,&$nodes, $parentName = null,$level = 0)
+        $records = [];
+        $data = [];
+        $lavels = [];
+        $nodes = [];
+        function buildPositionHierarchy($position, &$data, &$levels, &$nodes, $parentName = null, $level = 0)
         {
             $colors = ['silver', 'blue', 'green', 'red', 'orange', 'purple', 'yellow', 'brown', 'pink', 'cyan'];
             if ($parentName) {
@@ -62,16 +86,19 @@ class OrganizationController extends Controller
                 $data[] = [$parentName, $position->name];
                 if (isset($position->employee) && !empty($position->employee)) {
                     $avatarProfile = User::where('id', $position->employee->user_id)->first();
+
+                    $airport = Airport::where('id', $avatarProfile->airport_id)->first();
+
                     if ($avatarProfile->avatar) {
                         $avatar = asset('uploads/avatar/' . $avatarProfile->avatar);
                     } else {
                         $avatar = asset('uploads/avatar/avatar.jpg');
                     }
                     // echo '<img src="' . $avatar . '" height="35px" class="rounded">';
-                  
-                    $nodes[]    =   [
+
+                    $nodes[] = [
                         'id' => $position->name,
-                        'title' => $position->name,
+                        'title' => sprintf('(<b>%s</b>) - %s', $airport->iata_code, $position->name),
                         'name' => $position->employee->name,
                         'image' => $avatar
                     ];
@@ -79,17 +106,19 @@ class OrganizationController extends Controller
                 if (isset($position->employees) && count($position->employees) > 0) {
                     foreach ($position->employees as $key => $employee) {
                         $avatarProfile = User::where('id', $position->employee->user_id)->first();
+                        $airport = Airport::where('id', $avatarProfile->airport_id)->first();
+
                         if ($avatarProfile->avatar) {
                             $avatar = asset('uploads/avatar/' . $avatarProfile->avatar);
                         } else {
                             $avatar = asset('uploads/avatar/avatar.jpg');
                         }
-                        $data[]     =   [$position->name,$employee->name];
-                        $nodes[]    =   [
+                        $data[] = [$position->name, $employee->name];
+                        $nodes[] = [
                             'id' => $employee->name,
-                            'title' => $position->name,
+                            'title' => sprintf('(<b>%s</b>) - %s', $airport->iata_code, $position->name),
                             'name' => $employee->name,
-                            'image' =>  $avatar,
+                            'image' => $avatar,
                         ];
                     }
                 }
@@ -98,16 +127,18 @@ class OrganizationController extends Controller
                 $data[] = [$position->name];
                 if (isset($position->employee) && !empty($position->employee)) {
                     $avatarProfile = User::where('id', $position->employee->user_id)->first();
+                    $airport = Airport::where('id', $avatarProfile->airport_id)->first();
+
                     if ($avatarProfile->avatar) {
                         $avatar = asset('uploads/avatar/' . $avatarProfile->avatar);
                     } else {
                         $avatar = asset('uploads/avatar/avatar.jpg');
                     }
-                    $nodes[]    =   [
+                    $nodes[] = [
                         'id' => $position->name,
-                        'title' => $position->name,
+                        'title' => sprintf('(<b>%s</b>) - %s', $airport->iata_code, $position->name),
                         'name' => $position->employee->name,
-                        'image' =>  $avatar,
+                        'image' => $avatar,
                     ];
                 }
             }
@@ -135,20 +166,20 @@ class OrganizationController extends Controller
             // }
 
             foreach ($position->children as $child) {
-                buildPositionHierarchy($child, $data,$levels,$nodes, $position->name,  $level + 1);
+                buildPositionHierarchy($child, $data, $levels, $nodes, $position->name, $level + 1);
             }
         }
 
         foreach ($positions as $position) {
-            buildPositionHierarchy($position,$data,$levels,$nodes);
+            buildPositionHierarchy($position, $data, $levels, $nodes);
         }
         $levels = array_values($levels);
         // dd($nodes);
         $departments = Department::all();
         $data = [
-            'data'  =>  $data,
-            'levels'    =>  $levels,
-            'nodes' =>  $nodes,
+            'data' => $data,
+            'levels' => $levels,
+            'nodes' => $nodes,
             // 'data' => [
             //     // ['Shareholders', 'Board'],
             //     // ['', 'Managing Director'],
@@ -263,7 +294,7 @@ class OrganizationController extends Controller
             'color' => '#007ad0',
             'dataLabels' => ['color' => 'white'],
             'borderColor' => 'white',
-            'nodeWidth' => 90
+            'nodeWidth' => 60
         ];
 
         // Pass the current department ID to the view
