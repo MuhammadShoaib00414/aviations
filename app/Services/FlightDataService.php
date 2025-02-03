@@ -734,25 +734,50 @@ class FlightDataService
                 $data_fillter = explode(' ', $line);
                 $final_data = array_filter($data_fillter);
                 if ($final_data[0] != "***") {
+
                     $data['prepared_by'] = trim($final_data[5] . ' ' . str_replace('EDNO', '', $final_data[6]));
+                } else {
+
                 }
             }
 
-            $categories = ['transit', 'reload', 'subtotal', 'onload', 'total'];
+            // if (preg_match('/PREPARED BY\s+(?P<prepared_by>[\w\.\s]+)\s+EDNO/', $line, $matches)) {
+            //     $data['prepared_by'] = trim($matches['prepared_by']);
+            // }
+            $pattern = '/(?P<from>\w{3})\s+(?P<to>\w{3})\s+(?P<flight>[A-Z0-9]+)\s+(?P<a_c_reg>[A-Z0-9-]+)\s+(?P<version>[A-Z0-9-\/]+)\s+(?P<gate>[A-Z]?)\s+(?P<date>\d{2}[A-Za-z]{3}\d{2})\s+(?P<time>\d{4})/';
+            if (preg_match($pattern, $line, $matches)) {
+                $data = [
+                    "from" => $matches['from'],       // FRA
+                    "to" => $matches['to'],           // RIX
+                    "flight" => $matches['flight'],   // BT244
+                    "a_c_reg" => $matches['a_c_reg'], // YL-ABB
+                    "version" => $matches['version'], // A220-300
+                    "date" => $matches['date'],       // 13JAN25
+                    "time" => $matches['time']        // 0727
+                ];
+            }
 
-        
+
+
+            $categories = ['transit', 'reload', 'subtotal', 'onload', 'total', 'maximum'];
+
+
+            foreach ($lines as $line) {
                 foreach ($categories as $category) {
-                    if (preg_match("/\|" . strtoupper($category) . "\s+KG\.\s+\|\s*(\d+)\|\s*(\d+)\|\s*(\d+)\|\s*(\d+)/", $line, $matches)) {
-                        $data["{$category}_h1"] = (int) $matches[1];
-                        $data["{$category}_h2"] = (int) $matches[2];
-                        $data["{$category}_h3"] = (int) $matches[3];
-                        $data["{$category}_h4"] = (int) $matches[4];
+                    // Using \s* to allow any space/tab characters
+                    if (preg_match("/\|" . preg_quote(strtoupper($category), '/') . "\s*(KG\.)?\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)/i", $line, $matches)) {
+                        $data["{$category}_h1"] = (int) $matches[2];
+                        $data["{$category}_h2"] = (int) $matches[3];
+                        $data["{$category}_h3"] = (int) $matches[4];
+                        $data["{$category}_h4"] = (int) $matches[5];
                     }
                 }
-            
+            }
+
         }
 
         $this->parseFlightDetails($lines, $data);
+        // dd($data);
         foreach ($lines as $key => $line) {
             // Extract FWD MACTOW
             if (preg_match('/FWD MACTOW LIMIT (?P<fwd_mactow>\d+\.\d+)/', $line, $matches)) {
@@ -780,9 +805,6 @@ class FlightDataService
                 $data['smlaa_ath_c2'] = (int) $matches['auth_c2']; // Another occurrence of C (if not needed, remove)
                 $data['smlaa_m'] = (int) $matches['auth_m'];
                 $data['smlaa_b'] = (int) $matches['auth_b'];
-                // Remove duplicate 'auth_c2' if needed
-                // unset($data['auth_c2']);
-                // print_r($data);
             }
             $pattern = '/(?P<auth_y>\d+)Y\s+\/\s+(?P<smlaa_ath_c>\d+)C\s+(?P<smlaa_m>\d+)M\s+(?P<smlaa_b>\d+)B/';
 
@@ -796,6 +818,28 @@ class FlightDataService
 
                 // print_r($data);
             }
+            if (preg_match('/(\w+)\s+Y(\d+)\s+C\s+(\d+)\s+M\s+(\d+)\s+B\s+(\d+)/', $line, $matches)) {
+                // $data["destination"] = $matches[1]; 
+                $data["auth_y"] = (int) $matches[2];
+                $data["smlaa_ath_c"] = (int) $matches[3]; // 0
+                $data["smlaa_m"] = (int) $matches[4]; // 0
+                $data["smlaa_b"] = (int) $matches[5]; // 1980
+
+            }
+
+            $pattern = '/(?P<from>\w{3})\s+C\s+(?P<c1>\d+)\s+Y\s+(?P<y>\d+)\s+C\s+(?P<c2>\d+)\s+M\s+(?P<m>\d+)\s+B\s+(?P<b>\d+)/';
+
+            if (preg_match($pattern, $line, $matches)) {
+
+                $data["smlaa_ath_c"] = (int) $matches['c1']; // First C (0)
+                $data["auth_y"] = (int) $matches['y'];       // Y (44)
+                $data["smlaa_ath_c2"] = (int) $matches['c2']; // Second C (0)
+                $data["smlaa_m"] = (int) $matches['m'];       // M (687)
+                $data["smlaa_b"] = (int) $matches['b'];       // B (322)
+
+            }
+
+
             $pattern = '/0\/(?P<passenger_cabin_bag>\d+)\s+1\/(?P<male>\d+)\s+2\/(?P<male_cabin_bag>\d+)\s+3\/(?P<female>\d+)\s+4\/(?P<extra>\d+)/';
 
             if (preg_match($pattern, $line, $matches)) {
@@ -817,6 +861,53 @@ class FlightDataService
                 $data['ac_reg'] = trim($matches['ac_reg']);
                 $data['version'] = trim($matches['version']);
             }
+
+            // Extract PREPARED BY (with Unicode spaces support)
+            foreach ($lines as $line) {
+                if (preg_match('/PREPARED BY[\p{Zs}\xA0]+([A-Za-z\p{Zs}\xA0]+?)[\p{Zs}\xA0]+EDNO/ui', $line, $matches)) {
+                    $data['prepared_by'] = preg_replace('/[\p{Zs}\xA0]+/u', ' ', trim($matches[1]));
+                }
+            }
+
+            $pattern_flight = '/(?P<from>\w+)\s+(?P<to>\w+)\s+(?P<flight>\w+)\s+(?P<a_c_reg>[A-Z0-9-]+)\s+(?P<version>[A-Z0-9-]+)?\s+(?P<date>\d{2}[A-Z]{3}\d{2})\s+(?P<time>\d{4})/';
+
+            foreach ($lines as $line) {
+                // Replace non-breaking spaces (if present)
+                $line = preg_replace('/\x{A0}/u', ' ', $line);
+            
+                if (preg_match($pattern_flight, trim($line), $matches)) {
+                    $data['from'] = $matches['from'];
+                    $data['to'] = $matches['to'];
+                    $data['flight'] = $matches['flight'];
+                    $data['a_c_reg'] = $matches['a_c_reg'];
+                    $data['version'] = isset($matches['version']) ? $matches['version'] : ''; // Handle missing versions
+                    $data['date'] = $matches['date'];
+                    $data['time'] = $matches['time'];
+                    $data['flight_date'] = $matches['date'];
+                }
+            }
+            
+
+
+            // Extract Flight Details (Line 3)
+
+            // Extract Cargo/Baggage Details (Line 6)
+
+            $cargoLine = preg_replace('/\xA0/u', ' ', $lines[6]);
+
+            preg_match('/J\s+(\d+)/', $cargoLine, $j) && $data['smlaa_ath_c'] = (int) $j[1];
+            preg_match('/Y\s+(\d+)/', $cargoLine, $y) && $data['auth_y'] = (int) $y[1];
+            preg_match('/C\s+(\d+)/', $cargoLine, $c) && $data['smlaa_ath_c2'] = (int) $c[1];
+            preg_match('/M\s+(\d+)/', $cargoLine, $m) && $data['smlaa_m'] = (int) $m[1];
+            preg_match('/B\s+(\d+)/', $cargoLine, $b) && $data['smlaa_b'] = (int) $b[1];
+
+
+
+            // Extract Prepared By
+            $pattern_prepared = '/PREPARED BY\s+(?P<prepared_by>[A-Za-z\s]+)/';
+            if (preg_match($pattern_prepared, $line, $matches)) {
+                $data['prepared_by'] = trim($matches['prepared_by']);
+            }
             $pattern = '/(\d+):\s+A(\d+)/';
 
 
@@ -825,8 +916,19 @@ class FlightDataService
                 $data['aircraft_' . (int) $matches[1]] = (int) $matches[2];
             }
 
+            if (strpos($line, 'LOADING INSTRUCTION/REPORT') !== false) {
+                $data_fillter = explode(' ', $line);
+                $final_data = array_filter($data_fillter);
+                if ($final_data[0] != "***") {
+
+                    $data['prepared_by'] = trim($final_data[5] . ' ' . str_replace('EDNO', '', $final_data[6]));
+                } else {
+
+                }
+            }
+
         }
-        dd($data);
+
         return ($data);
 
         // $reorderedData = $this->reorderData($data);
