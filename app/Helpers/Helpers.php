@@ -41,6 +41,7 @@ use Illuminate\Support\Facades\Artisan;
 use App\Models\Admin\CrawlerHistory;
 use Illuminate\Support\Facades\Cache;
 use App\Traits\FlightCalculations;
+use App\Models\StaffAirport;
 
 function renderModuleRow($module) {
     $html = '';
@@ -139,6 +140,23 @@ if (!function_exists('getRosterServices')) {
         $rosterService = $rosterService->get();
         $rosterService = json_decode($rosterService);
         return $rosterService;
+    }
+}
+
+
+if (!function_exists('staffAirports')) {
+    function staffAirports($employee_id, $airline_id)
+    {   
+        // Fetch assigned airports for the current airline
+        $staffAirports = StaffAirport::where('employee_id', $employee_id)
+                                    ->where('airline_id', $airline_id)
+                                    ->get();
+        $airportIds = $staffAirports->pluck('airport_id')->toArray();
+        $airports =   Airport::whereIn('id', $airportIds)
+                                    ->where('handling_airport', 1)
+                                    ->get();
+                            
+        return $airports;
     }
 }
 
