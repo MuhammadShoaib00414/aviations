@@ -1513,7 +1513,6 @@
 
         <script>
             $(document).ready(function () {
-                alert('a');
                 $('#leaveHeirarchy').DataTable({
                     processing: true,
                     searching: true, // Enable search

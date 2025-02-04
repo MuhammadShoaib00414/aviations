@@ -468,7 +468,7 @@
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">
                         <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                            <span id="heading">Change Line</span>
+                            <span id="heading"></span>
                         </h5>
 
                         <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
@@ -800,9 +800,53 @@
                                 }
                             });
                         }
+                        if (key === "sla-detail") {
+                            $("#viewModal").modal('show');
+                            $('#loader').show()
+                            // let staff_sequences_id = $(this).attr('data-staff_sequences');
+                            // let row = $(this).attr('id');
+                            let employee_id = $(this).attr('data-employee_id');
+                            // let add_line = $(this).attr('data-add_line');
+                            // let date = $('.dateFilter').val();
+                            // let airport_id = $('#airport').find(":selected").val();
+                            // let airport_name = $('#airport').find(":selected").text();
+                            $.ajax({
+                                url: "{{url('api/staff-sequence/sla-details')}}",
+                                method: 'GET',
+                                data: {
+                                    // 'staff_sequences_id': staff_sequences_id,
+                                    // 'row': row,
+                                    'employee_id': employee_id,
+                                    // 'date': date,
+                                    // 'airport_id': airport_id,
+                                    // 'add_line': add_line,
+                                },
+                                success: function (data) {
+                                  //  $("#viewModal").addClass('Width60');
+                                    $("#viewModalBody").html(data);
+                                    // $('select[data-control="select2"]').each(function () {
+                                    //     $(this).select2({
+                                    //         dropdownParent: $('.viewModal'),
+                                    //         closeOnSelect: $(this).data('close-on-select') === true,
+                                    //         placeholder: $(this).data('placeholder'),
+                                    //         allowClear: $(this).data('allow-clear') === true
+                                    //     });
+                                    // });
+                                    $("#viewModal").modal('show');
+                                    $('#loader').hide();
+                                },
+                                error: function (xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
+                        
                     },
                     items: {
-                        "assign-line": {name: "Assign Line", icon: "add"}
+                        "assign-line": {name: "Assign Line", icon: "add"},
+                        "sla-detail": {name: "Details", icon: "add"}
                     }
                 });
 

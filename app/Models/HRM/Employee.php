@@ -2,6 +2,7 @@
 
 namespace App\Models\HRM;
 
+use App\Models\Position;
 use Illuminate\Database\Eloquent\Model;
 use SebastianBergmann\CodeCoverage\Percentage;
 
@@ -274,6 +275,11 @@ class Employee extends Model
     public function phone()
     {
         return $this->hasOne('App\Models\Employee', 'id', 'phone');
+    }
+
+    public function children()
+    {
+        return $this->hasMany(Position::class, 'parent_id')->with('children','employees','employee');
     }
 
     public function department()

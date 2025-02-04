@@ -145,6 +145,7 @@ class FhrController extends Controller
         // Find Out-Bound or In-Bound
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
+
         $handling_airport= "";
         $inbound_pairing_flight = "";
         $outbound_pairing_flight = "";
@@ -194,6 +195,7 @@ class FhrController extends Controller
             }
 
         }
+
 
         $fhr = Fhr::where('flight_id', $id)->get();
         $pts = Pts::where('flight_id', $id)->first();
@@ -255,7 +257,7 @@ class FhrController extends Controller
             ,'totalTimeOnLand','totalFuelingTime','totalLoadingTime','totalUnloadingTime',
             'totalCateringTime','totalLandMinute','totalCleaningMinute','totalBoardingMinute',
             'totalFuelingMinute','totalLoadingMinute','totalUnloadingMinute','trc','staffs',
-             'flight_details','staff_option'));
+             'flight_details','staff_option','h_airports'));
     }
 
     public function fhrReportExport($id, Request $request){
