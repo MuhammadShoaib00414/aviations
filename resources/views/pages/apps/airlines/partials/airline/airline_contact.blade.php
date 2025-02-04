@@ -99,11 +99,11 @@
                         </div>
                         <div class="col-lg-2 col-sm-6">
                             <div class="input-group">
-                                <select name="airport[]" id="airport-{{ $index }}" class="input rounded">
+                                <select name="airport[]" id="airport-{{ $index ?? 'new' }}" class="input rounded">
                                     @foreach ($handling_airports as $codes)
-                                        <option value="{{ $codes->id }}" data-iata="{{ $codes->iata_code }}"
-                                            data-icao="{{ $codes->icao_code }}">
-                                            {{ $codes->iata_code }} | {{ $codes->icao_code }}</option>
+                                        <option value="{{ $codes->id }}" data-iata="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}">
+                                            {{ $codes->iata_code }} | {{ $codes->icao_code }}
+                                        </option>
                                     @endforeach
                                 </select>
                                 {{-- <option value="FRA">FRA</option>
