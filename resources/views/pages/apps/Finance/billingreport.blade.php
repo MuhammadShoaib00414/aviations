@@ -609,6 +609,7 @@
         }
     });
 });
+
     $(document).ready(function() {
         $('#airline_id').select2({
             minimumResultsForSearch: Infinity,

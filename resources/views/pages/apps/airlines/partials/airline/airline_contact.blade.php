@@ -393,15 +393,23 @@
                 }
             });
 
-            newInput.addEventListener("input", debounce(function() {
+            // newInput.addEventListener("input", debounce(function() {
+            //     if (!iti.isValidNumber()) {
+            //         alert("Invalid phone number for the selected country!");
+            //         newInput.classList.add("error");
+            //     } else {
+            //         newInput.classList.remove("error");
+            //     }
+            // }, 500));
+            // Validation on blur
+            newInput.addEventListener("blur", function() {
                 if (!iti.isValidNumber()) {
                     alert("Invalid phone number for the selected country!");
                     newInput.classList.add("error");
                 } else {
                     newInput.classList.remove("error");
                 }
-            }, 500));
-
+            });
 
             var airportSelect = clonedRow.find('select[name="airport[]"]');
             var newAirportId = 'airport-' + contactCounter;
