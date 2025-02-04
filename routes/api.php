@@ -42,6 +42,7 @@ Route::POST('/staff-sequence/add-row-update', [StaffWatchController::class, 'add
 Route::get('/staff-sequence/delete-row', [StaffWatchController::class, 'deleteRow'])->name('deleteRow');
 Route::get('/staff-sequence/swap-row', [StaffWatchController::class, 'swapRow'])->name('swapRow');
 Route::post('/staff-sequence/swap-row-update', [StaffWatchController::class, 'swapRowUpdate'])->name('swapRowUpdate');
+Route::get('/staff-sequence/sla-details', [StaffWatchController::class, 'slaDetails'])->name('slaDetails');
 Route::get('/staff-sequence/change-row', [StaffWatchController::class, 'changeRow'])->name('changeRow');
 Route::post('/staff-sequence/change-row-update', [StaffWatchController::class, 'changeRowUpdate'])->name('changeRowUpdate');
 Route::post('/staff-sequence-draff', [StaffWatchController::class, 'staffSequenceDraff'])->name('staffSequenceDraff');
