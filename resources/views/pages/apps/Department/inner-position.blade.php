@@ -385,14 +385,14 @@
             fixedColumns: {
                 leftColumns: 3
             },
-            columnDefs: [
-                {
-                    targets: [2, 3], // Column index for "Reports To" & "Alternate Reports To"
-                    render: function(data, type, row) {
-                        return $(data).find('.report-to-text, .alternate-report-to-text').text().trim();
-                    }
-                }
-            ]
+            // columnDefs: [
+            //     {
+            //         targets: [2, 3], // Column index for "Reports To" & "Alternate Reports To"
+            //         render: function(data, type, row) {
+            //             return $(data).find('.report-to-text, .alternate-report-to-text').text().trim();
+            //         }
+            //     }
+            // ]
         });
 
         // Handle click on the "Reports To" cell to show the dropdown
