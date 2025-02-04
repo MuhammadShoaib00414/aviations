@@ -135,9 +135,10 @@
                             </div>
                         </div>
                     </div>
-                    <?php
+                    @php
                     $currentYear = date('Y');
-                    ?>
+                    $lastYear = $currentYear - 1;
+                    @endphp
                     <div class="col-lg-2 col-sm-6 mt-4">
                         <div>
                             <label class="fs-7 my-0 ms-lg-9 ms-2">Year</label>
@@ -163,9 +164,10 @@
                                     {{-- @for ($year = $currentYear; $year >= 2018; $year--)
                                     <option value="{{ $year }}" {{ $year == $currentYear ? 'selected' : '' }}>{{ $year }}</option>
                                     @endfor --}}
-                                    @for ($year = 2018; $year <= $currentYear; $year++)
-                                        <option value="{{ $year }}">{{ $year }}</option>
-                                    @endfor
+
+                                
+                                <option value="{{ $currentYear }}">{{ $currentYear }}</option>
+                                <option value="{{ $lastYear }}">{{ $lastYear }}</option>
                                 </select>
                             </div>
                         </div>
@@ -1108,6 +1110,7 @@ $(document).ready(function () {
                     ],
                 });
             }
+            initializeFHRDataTable();
 
             // generate_fhr
             $(document).on('click', '#generate_fhr', function() {

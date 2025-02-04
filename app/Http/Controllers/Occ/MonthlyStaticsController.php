@@ -292,6 +292,12 @@ class MonthlyStaticsController extends Controller
 
         if ($request->has('fromDate') && !empty($request->fromDate)) {
             $flights->where('flight_datetime', '>=', $request->fromDate);
+        }else {
+            // If no filter is applied, show only yesterday's data
+            $yesterday = date('Y-m-d 00:00:00', strtotime('-1 day'));
+            $today = date('Y-m-d 23:59:59', strtotime('-1 day'));
+        
+            $flights->whereBetween('flight_datetime', [$yesterday, $today]);
         }
 
         if ($request->has('toDate') && !empty($request->toDate)) {
