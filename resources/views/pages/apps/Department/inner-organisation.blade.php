@@ -27,7 +27,7 @@
 
         div#organizational_chart {
 
-            width: 3350px;
+            width:62350px;
             /* border: 1px solid black;
             overflow-x: scroll;
             white-space: nowrap; */
