@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-    Flight Handling Report
+        Flight Handling Report
     @endsection
     <style>
         i.bi,
@@ -71,26 +71,22 @@
                 </div>
                 <div class=" fs-7">
                     Airport : <span class="fw-bold fs-6">
-                        {{ $flight->departureAirport->iata_code ?? '' }} |
-                        {{ $flight->departureAirport->icao_code ?? '' }}
+                        {{ $flight->departureAirport->iata_code ?? '' }}
                     </span>
                 </div>
-                <div class=" fs-7">
-                    ATA : <span class="fw-bold fs-6">
-                        @if ($flight->ata)
-                            {{ date('d M y H:i', strtotime($flight->ata)) }}
-                        @else
-                        @endif
+                {{-- <div class=" fs-7">
+                     <span class="fw-bold fs-6">
+
                     </span>
-                </div>
-                <div class=" fs-7">
+                </div> --}}
+                {{-- <div class=" fs-7">
                     ATD : <span class="fw-bold fs-6">
                         @if ($flight->atd)
                             {{ date('d M y H:i', strtotime($flight->atd)) }}
                         @else
                         @endif
                     </span>
-                </div>
+                </div> --}}
             </div>
         </div>
         <div class="col-2 text-end">
@@ -106,7 +102,7 @@
 
     <div class="row ">
         <div class="col-lg-5 col-sm-12 mt-4">
-            <div class="tabLowerTrc1 tables-structure min-h-325px" style="">
+            <div class="tabLowerTrc1 tables-structure min-h-300px" style="">
                 <table class=" inline-table w-100">
                     <thead>
                         <tr>
@@ -116,10 +112,13 @@
                             </th>
                         </tr>
                         <tr>
-                            <th></th>
+                            <th class="pb-3"></th>
                         </tr>
                     </thead>
                     <tbody>
+                        <tr>
+                            <th class="text-center">Turnaround</th>
+                        </tr>
                         <tr>
                             <td>
                                 <table class="w-100">
@@ -158,7 +157,7 @@
                                                     <table>
 
                                                         <tr>
-                                                            <td colspan="2"><b> Inbound Flight</b></td>
+                                                            <td colspan="2"><b> Inbound</b> LHR-MUC</td>
                                                         </tr>
                                                         <tr>
                                                             <td> Flight No</td>
@@ -174,7 +173,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td> STA</td>
+                                                            <td class="d-flex"><p class="mb-0 w-35px">SIBT</p>| STA</td>
                                                             <td>
                                                                 @php
                                                                     $flight_datetime = date(
@@ -196,7 +195,13 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td> ATA</td>
+                                                            <td class="d-flex"><p class="mb-0 w-35px">ALDT</p>| TDN</td>
+                                                            <td>
+                                                                14:16
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="d-flex"><p class="mb-0 w-35px">AIBT</p>| ATA</td>
                                                             <td>
                                                                 @php
 
@@ -236,7 +241,7 @@
                                                                     : '';
                                                         @endphp
                                                         <tr>
-                                                            <td colspan="2"><b> Inbound Flight</b></td>
+                                                            <td colspan="2"><b> Inbound</b> LHR-MUC</td>
                                                         </tr>
                                                         <tr>
                                                             <td> Flight No</td>
@@ -257,12 +262,18 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td> STA</td>
+                                                            <td class="d-flex"><p class="mb-0 w-35px">SIBT</p>| STA</td>
                                                             <td>{{ date('d M y  H:i', strtotime($flight->std)) }}
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td> ATA</td>
+                                                            <td class="d-flex"><p class="mb-0 w-35px">ALDT</p> | TDN</td>
+                                                            <td>
+                                                                14:16
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="d-flex"><p class="mb-0 w-35px">AIBT</p>| ATA</td>
                                                             <td>
                                                                 @if ($flight->datetime == $flight->ata)
                                                                     {{ $flight->ata ? date('d H:i', strtotime($flight->ata)) : '' }}
@@ -314,7 +325,7 @@
                                                     @endphp
                                                     <table>
                                                         <tr>
-                                                            <td colspan="2"><b> Outbound Flight</b></td>
+                                                            <td colspan="2"><b> Outbound</b> MUC-LHR</td>
                                                         </tr>
                                                         <tr>
                                                             <td> Flight No</td>
@@ -329,17 +340,24 @@
                                                             <td>{{ $aircraft->icao_code }}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td> STD</td>
+                                                            <td>SOBT | STD</td>
                                                             <td>
                                                                 {{ date('d M y  H:i', strtotime($flight_outbound->std)) }}
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td> ATD</td>
+                                                            <td>AOBT | ATD</td>
                                                             <td>
                                                                 {{ date('d M y  H:i', strtotime($flight_outbound->sta)) }}
                                                             </td>
                                                         </tr>
+                                                        <tr>
+                                                            <td>ATOT | ABN</td>
+                                                            <td>
+                                                                14:08
+                                                            </td>
+                                                        </tr>
+
                                                         <tr>
                                                             <td> DL CODE</td>
                                                             <td class="text-danger"> {{ $dlCodeDisplay }}</td>
@@ -370,7 +388,7 @@
                                                     @endphp
                                                     <table>
                                                         <tr>
-                                                            <td colspan="2"><b> Outbound Flight</b></td>
+                                                            <td colspan="2"><b> Outbound</b> MUC-LHR</td>
                                                         </tr>
                                                         <tr>
                                                             <td> Flight No</td>
@@ -390,7 +408,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td> STD</td>
+                                                            <td>SOBT | STD</td>
                                                             <td>
                                                                 @php
                                                                     $flight_datetime = date(
@@ -413,7 +431,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td> ATD</td>
+                                                            <td>AOBT | ATD</td>
                                                             <td>
                                                                 @php
 
@@ -430,6 +448,11 @@
                                                                     {{ $flight->atd ? date('d H:i', strtotime($flight->atd)) : '' }}
                                                                 @endif
 
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>ATOT | ABN</td>
+                                                            <td> 14:08
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -464,9 +487,9 @@
                                 <tr>
                                     <th class="table-heading-conf border-bottom text-capitalize pb-1 pt-0 border-dark fw-semibold border-opacity-25"
                                         colspan="6">
-                                        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="20px" class="text-dark me-3 ms-1"
-                                            height="20px" viewBox="0 0 200.000000 200.000000"
-                                            preserveAspectRatio="xMidYMid meet">
+                                        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="20px"
+                                            class="text-dark me-3 ms-1" height="20px"
+                                            viewBox="0 0 200.000000 200.000000" preserveAspectRatio="xMidYMid meet">
 
                                             <g transform="translate(0.000000,200.000000) scale(0.100000,-0.100000)"
                                                 fill="#000000" stroke="none">
@@ -496,7 +519,7 @@
                                     </th>
                                 </tr>
                                 <tr>
-                                    <th></th>
+                                    <th class="pb-3"></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -663,7 +686,7 @@
                                                     (int) ($flight_details['flight']['capacity_s'] ?? '0') +
                                                     (int) ($flight_details['flight']['capacity_w'] ?? '0') +
                                                     (int) ($flight_details['flight']['capacity_m'] ?? '0') +
-                                                    (int) ($flight_details['flight']['capacity_y'] ?? '0')}}
+                                                    (int) ($flight_details['flight']['capacity_y'] ?? '0') }}
                                             </div>
                                         </div>
 
@@ -823,49 +846,12 @@
                                             </td> --}}
                                     @endif
                                 </tr>
-                                <tr>
+                                {{-- <tr>
                                     <td colspan="7">
                                         <hr class="mb-2 mt-0">
                                     </td>
-                                </tr>
-                                @if (!empty($pts->accepted_pax))
-                                    @if (!empty($pts->accepted_pax || !empty($pts->ckin_open) || !empty($pts->ckin_closed)))
-                                        <tr>
-                                            {{-- <td style="">Accepted Pax</td>
-                                            <td class="text-center border-bottom border-5 border-white">
-                                                <div class="d-flex justify-content-center">
-                                                    <div style="background: #edeff5 !important;" class="w-55px">
-                                                        {{ $pts && $pts->accepted_pax ? date('H:i', strtotime($pts->accepted_pax)) : '' }}
-                                                    </div>
-                                                </div>
-                                            </td> --}}
+                                </tr> --}}
 
-                                            @if (!empty($pts->ckin_open))
-                                                <td class="ps-6">CKIN Open</td>
-
-                                                <td class="text-center border-bottom border-5 border-white">
-                                                    <div class="d-flex justify-content-center">
-                                                        <div style="background: #edeff5 !important;" class="w-55px">
-                                                            {{ $pts->ckin_open ? date('H:i', strtotime($pts->ckin_open)) : '' }}
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            @endif
-                                            @if (!empty($pts->ckin_closed))
-                                                <td class="text-center">CKIN Closed</td>
-
-
-                                                <td class="text-center border-bottom border-5 border-white">
-                                                    <div class="d-flex justify-content-center">
-                                                        <div style="background: #edeff5 !important;" class="w-55px">
-                                                            {{ $pts->ckin_closed ? date('H:i', strtotime($pts->ckin_closed)) : '' }}
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            @endif
-                                        </tr>
-                                    @endif
-                                @endif
                             </tbody>
                         </table>
                     </div>
@@ -882,7 +868,7 @@
                                     </th>
                                 </tr>
                                 <tr>
-                                    <th></th>
+                                    <th class="pb-2"></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -899,13 +885,21 @@
                                             </div>
                                             <div class="row">
                                                 <div class="col-1 text-center">PCS</div>
-                                                <div class="col-1 text-center border-end border-dark border-opacity-25 ps-0">WT</div>
+                                                <div
+                                                    class="col-1 text-center border-end border-dark border-opacity-25 ps-0">
+                                                    WT</div>
                                                 <div class="col-1 text-center">PCS</div>
-                                                <div class="col-1 text-center border-end border-dark border-opacity-25 ps-0">WT</div>
+                                                <div
+                                                    class="col-1 text-center border-end border-dark border-opacity-25 ps-0">
+                                                    WT</div>
                                                 <div class="col-1 text-center">PCS</div>
-                                                <div class="col-1 text-center border-end border-dark border-opacity-25 ps-0">WT</div>
+                                                <div
+                                                    class="col-1 text-center border-end border-dark border-opacity-25 ps-0">
+                                                    WT</div>
                                                 <div class="col-1 text-center">PCS</div>
-                                                <div class="col-1 text-center border-end border-dark border-opacity-25 ps-0">WT</div>
+                                                <div
+                                                    class="col-1 text-center border-end border-dark border-opacity-25 ps-0">
+                                                    WT</div>
                                                 <div class="col-1 text-center">PCS</div>
                                                 <div class="col-1 text-center ps-0">WT</div>
                                             </div>
@@ -913,25 +907,29 @@
                                                 <div class="col-1 text-center">
                                                     {{ $flight->cargo_pcs ?? '' }}
                                                 </div>
-                                                <div class="col-1 text-center border-end border-dark border-opacity-25 ps-0">
+                                                <div
+                                                    class="col-1 text-center border-end border-dark border-opacity-25 ps-0">
                                                     {{ $flight->cargo ?? '' }}
                                                 </div>
                                                 <div class="col-1 text-center">
                                                     {{ $flight->baggage_pcs ?? '' }}
                                                 </div>
-                                                <div class="col-1 text-center border-end border-dark border-opacity-25 ps-0">
+                                                <div
+                                                    class="col-1 text-center border-end border-dark border-opacity-25 ps-0">
                                                     {{ $flight->baggage ?? '' }}
                                                 </div>
                                                 <div class="col-1 text-center">
                                                     {{ $flight->mail_pcs ?? '' }}
                                                 </div>
-                                                <div class="col-1 text-center border-end border-dark border-opacity-25 ps-0">
+                                                <div
+                                                    class="col-1 text-center border-end border-dark border-opacity-25 ps-0">
                                                     {{ $flight->mail ?? '' }}
                                                 </div>
                                                 <div class="col-1 text-center">
                                                     {{ $flight->eic_pcs ?? '' }}
                                                 </div>
-                                                <div class="col-1 text-center border-end border-dark border-opacity-25 ps-0">
+                                                <div
+                                                    class="col-1 text-center border-end border-dark border-opacity-25 ps-0">
                                                     {{ $flight->eic ?? '' }}
                                                 </div>
                                                 <div class="col-1 text-center">
@@ -997,7 +995,7 @@
                             </th>
                         </tr>
                         <tr>
-                            <th></th>
+                            <th class="pb-3"></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1092,7 +1090,7 @@
                         </tr>
                         <tr>
                             <td>
-                                <div class="row">
+                                <div class="row pt-3">
                                     @foreach ($staffs as $staff)
                                         @php
                                             $airline_sla = \App\Models\Admin\AirlineSlaService::where(
@@ -1112,6 +1110,12 @@
                                                     return $employee->first_name . ' ' . $employee->last_name;
                                                 });
 
+                                            $employee_count = \App\Models\HRM\RosterServiceClient::where(
+                                                'roster_service_id',
+                                                $staff->id)
+                                                 ->where('is_active', 1)
+                                                ->count();
+
                                         @endphp
                                         <div class="col-lg-2 col-sm-6 mt-2">
                                             <div class="fw-semibold text-start ps-5">
@@ -1120,9 +1124,15 @@
                                         </div>
                                         <div class="col-lg-10 col-sm-6 mt-2">
 
+                                            @if(isset($staff_option) && $staff_option->field_name === "count")
+                                                <div>
+                                                    {{ $employee_count }}
+                                                </div>
+                                            @else
                                             <div class="staffName h-25px">
                                                 {{ $employees->implode(', ') }}
                                             </div>
+                                            @endif
                                         </div>
                                     @endforeach
 
@@ -1140,6 +1150,73 @@
     </div>
     <div class="row">
         <div class="col-lg-5 col-sm-12 mt-4">
+            <div class="tabLowerTrc1 tables-structure mt-8 min-h-300px">
+                <table class=" inline-table w-100">
+                    <thead>
+                        <tr>
+                            <th class="table-heading-conf border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
+                                colspan="2">
+                                <i class="fa-solid fa-clock text-dark me-3 ms-1"></i><b>Oher </b>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th class="pb-3"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        {{-- MBH --}}
+                        @if (!empty($pts->mhb_ahl) || !empty($pts->mhb_ahl) || !empty($pts->mhb_dhr))
+                            <tr>
+                                <td class="d-flex">
+                                    <div class="w-150px fw-semibold ps-6">
+                                        MHB
+                                    </div>
+
+                                    <table>
+                                        <tbody>
+                                            @if (!empty($pts->mhb_ahl))
+                                                <tr>
+                                                    <td class="w-175px">
+                                                        AHL
+                                                    </td>
+                                                    <td class="ps-8 w-75px">
+                                                        {{ $pts->mhb_ahl }}
+                                                    </td>
+                                                </tr>
+                                            @endif
+                                            @if (!empty($pts->mhb_ohd))
+                                                <tr>
+                                                    <td class="w-175px">
+                                                        OHD
+                                                    </td>
+                                                    <td class="ps-8 w-75px">
+                                                        {{ $pts->mhb_ohd }}
+                                                    </td>
+                                                </tr>
+                                            @endif
+
+                                            @if (!empty($pts->mhb_dhr))
+                                                <tr>
+                                                    <td class="w-175px">
+                                                        DPR
+                                                    </td>
+                                                    <td class="ps-8 w-75px">
+                                                        {{ $pts->mhb_dhr }}
+                                                    </td>
+                                                </tr>
+                                            @endif
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        @endif
+                        {{-- MBH End --}}
+
+
+                    </tbody>
+                </table>
+            </div>
             <div class="tabLowerTrc1 tables-structure mt-8 min-h-600px">
                 <table class=" inline-table w-100">
                     <thead>
@@ -1150,7 +1227,7 @@
                             </th>
                         </tr>
                         <tr>
-                            <th></th>
+                            <th class="pb-3"></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1197,36 +1274,6 @@
                                 </td>
                             </tr>
                         @endif
-
-                        <tr>
-                            <td class="d-flex">
-                                <div class="w-150px fw-semibold ps-6">
-                                    Arrival
-                                </div>
-
-                                <table>
-                                    <tbody>
-                                        <tr>
-                                            <td class="w-175px">
-                                                Touchdown
-                                            </td>
-                                            <td class="ps-8 w-75px">
-                                                14:16
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-175px">
-                                            In-Blocks
-                                            </td>
-                                            <td class="ps-8 w-75px">
-                                                14:08
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </td>
-                        </tr>
-
                         {{-- JETWAY --}}
                         @if (
                             !empty($pts->jetway_steps) ||
@@ -1311,7 +1358,7 @@
                                                 </tr>
                                                 <tr>
                                                     <td class="w-175px">
-                                                        Last PAX OFF
+                                                        Last PAX Off
                                                     </td>
                                                     <td class="ps-8 w-75px">
                                                         {{ $pts && $pts->last_pax_off ? date('H:i', strtotime($pts->last_pax_off)) : '' }}
@@ -1489,7 +1536,7 @@
                                             @if (!empty($pts->cabin_bags_at_checkin))
                                                 <tr>
                                                     <td class="w-175px">
-                                                        Cabin Bags At CHECK-IN
+                                                        Cabin Bags At Check-In
                                                     </td>
                                                     <td class="ps-8 w-75px">
                                                         {{ $pts && $pts->cabin_bags_at_checkin ? date('H:i', strtotime($pts->cabin_bags_at_checkin)) : '' }}
@@ -1500,7 +1547,7 @@
                                             @if (!empty($pts->cabin_bags_at_gate))
                                                 <tr>
                                                     <td class="w-175px">
-                                                        Cabin Bags At GATE
+                                                        Cabin Bags At Gate
                                                     </td>
                                                     <td class="ps-8 w-75px">
                                                         {{ $pts && $pts->cabin_bags_at_gate ? date('H:i', strtotime($pts->cabin_bags_at_gate)) : '' }}
@@ -1511,7 +1558,7 @@
                                             @if (!empty($pts->gate_bags_collects_by_loading_team))
                                                 <tr>
                                                     <td class="w-175px">
-                                                        GATE Bage Collect By Loading Team
+                                                        Gate Bage Collect By Loading Team
                                                     </td>
                                                     <td class="ps-8 w-75px">
                                                         {{ $pts && $pts->gate_bags_collects_by_loading_team ? date('H:i', strtotime($pts->gate_bags_collects_by_loading_team)) : '' }}
@@ -1701,7 +1748,7 @@
                                             @if (!empty($pts->mhb_dhr))
                                                 <tr>
                                                     <td class="w-175px">
-                                                        DHR
+                                                        DPR
                                                     </td>
                                                     <td class="ps-8 w-75px">
                                                         {{ $pts->mhb_dhr }}
@@ -1723,22 +1770,99 @@
         <div class="col-lg-7 col-sm-12 mt-4">
             <div class="row">
                 <div class="col-lg-12 col-sm-12 mt-4 ">
-                    <div class="tabLowerTrc1 tables-structure ">
+                    <div class="tabLowerTrc1 tables-structure min-h-300px">
                         <table class=" inline-table w-100">
                             <thead>
                                 <tr>
                                     <th class="table-heading-conf border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                         colspan="4">
-                                        <i class="fa-solid fa-truck-ramp-box text-dark me-3 ms-1"></i><b>Boarding </b>
+                                        <i class="fa-solid fa-truck-ramp-box text-dark me-3 ms-1"></i><b>Check-In Boarding </b>
                                     </th>
                                 </tr>
                                 <tr>
-                                    <td>
+                                    <td class="pb-3">
 
                                     </td>
                                 </tr>
                             </thead>
                             <tbody>
+                                @if (!empty($pts->accepted_pax || !empty($pts->ckin_open) || !empty($pts->ckin_closed)))
+                                <tr>
+                                    <td class="d-flex justify-content-between">
+                                        <div class="w-150px fw-semibold ps-6">
+                                            Check-In
+                                        </div>
+
+                                        <table class="w-100">
+                                            <tbody>
+                                                @if (!empty($pts->ckin_open))
+                                                    <tr>
+                                                        <td class="w-250px">
+                                                            CKIN Open
+                                                        </td>
+                                                        <td class="px-5 text-end">
+                                                            {{ $pts->ckin_open ? date('H:i', strtotime($pts->ckin_open)) : '' }}
+                                                        </td>
+                                                    </tr>
+                                                @endif
+                                                @if (!empty($pts->ckin_closed))
+                                                    <tr>
+                                                        <td class="w-250px">
+                                                            CKIN Closed
+                                                        </td>
+                                                        <td class="px-5 text-end">
+                                                            {{ $pts->ckin_closed ? date('H:i', strtotime($pts->ckin_closed)) : '' }}
+                                                        </td>
+                                                    </tr>
+                                                @endif
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                                @endif
+                                     {{-- GATE --}}
+                                     @if (!empty($pts->gate_open) || !empty($pts->crew_at_gate))
+                                     <tr>
+                                         <td class="d-flex justify-content-between">
+                                             <div class="w-150px fw-semibold ps-6">
+                                                 GATE
+                                             </div>
+
+                                             <table class="w-100">
+                                                 <tbody>
+                                                     @if (!empty($pts->gate_open))
+                                                         <tr>
+                                                             <td class="w-250px">
+                                                                Boarding Gate
+                                                             </td>
+                                                             <td class="px-5 text-end">
+                                                             </td>
+                                                         </tr>
+                                                         <tr>
+                                                             <td class="w-250px">
+                                                                 Gate Open
+                                                             </td>
+                                                             <td class="px-5 text-end">
+                                                                 {{ date('H:i', strtotime($pts->gate_open)) }}
+                                                             </td>
+                                                         </tr>
+                                                     @endif
+                                                     @if (!empty($pts->crew_at_gate))
+                                                         <tr>
+                                                             <td class="w-250px">
+                                                                 Crew At Gate
+                                                             </td>
+                                                             <td class="px-5 text-end">
+                                                                 {{ date('H:i', strtotime($pts->crew_at_gate)) }}
+                                                             </td>
+                                                         </tr>
+                                                     @endif
+                                                 </tbody>
+                                             </table>
+                                         </td>
+                                     </tr>
+                                 @endif
+                                 {{-- GATE End --}}
                                 {{-- Boarding --}}
                                 @if (!empty($pts->boarding_start_time) || !empty($pts->pre_boarding_started))
                                     <tr>
@@ -1789,7 +1913,25 @@
 
                                             <table class="w-100">
                                                 <tbody>
+                                                    @if (!empty($pts->first_pax_boarding_at_gate) || !empty($pts->last_pax_boarding_at_gate))
+                                                    <tr>
+                                                        <td class="w-250px">
+                                                            1st PAX Boarded At Gate
+                                                        </td>
+                                                        <td class="px-5 text-end">
+                                                            {{ $pts && $pts->first_pax_boarding_at_gate ? date('H:i', strtotime($pts->first_pax_boarding_at_gate)) : '' }}
+                                                        </td>
+                                                    </tr>
 
+                                                    <tr>
+                                                        <td class="w-250px">
+                                                            Last PAX Boarded At Gate
+                                                        </td>
+                                                        <td class="px-5 text-end">
+                                                            {{ $pts && $pts->last_pax_boarding_at_gate ? date('H:i', strtotime($pts->last_pax_boarding_at_gate)) : '' }}
+                                                        </td>
+                                                    </tr>
+                                                @endif
                                                     @if (!empty($pts->first_pax_on_board) || !empty($pts->last_pax_on_board))
                                                         <tr>
                                                             <td class="w-250px">
@@ -1809,67 +1951,14 @@
                                                         </tr>
                                                     @endif
 
-                                                    @if (!empty($pts->first_pax_boarding_at_gate) || !empty($pts->last_pax_boarding_at_gate))
-                                                        <tr>
-                                                            <td class="w-250px">
-                                                                1st PAX Boarded At GATE
-                                                            </td>
-                                                            <td class="px-5 text-end">
-                                                                {{ $pts && $pts->first_pax_boarding_at_gate ? date('H:i', strtotime($pts->first_pax_boarding_at_gate)) : '' }}
-                                                            </td>
-                                                        </tr>
 
-                                                        <tr>
-                                                            <td class="w-250px">
-                                                                Last PAX Boarded At GATE
-                                                            </td>
-                                                            <td class="px-5 text-end">
-                                                                {{ $pts && $pts->last_pax_boarding_at_gate ? date('H:i', strtotime($pts->last_pax_boarding_at_gate)) : '' }}
-                                                            </td>
-                                                        </tr>
-                                                    @endif
                                                 </tbody>
                                             </table>
                                         </td>
                                     @endif
                                 </tr>
                                 {{-- PAX End --}}
-                                {{-- GATE --}}
-                                @if (!empty($pts->gate_open) || !empty($pts->crew_at_gate))
-                                    <tr>
-                                        <td class="d-flex justify-content-between">
-                                            <div class="w-150px fw-semibold ps-6">
-                                                GATE
-                                            </div>
 
-                                            <table class="w-100">
-                                                <tbody>
-                                                    @if (!empty($pts->gate_open))
-                                                        <tr>
-                                                            <td class="w-250px">
-                                                                GATE Open
-                                                            </td>
-                                                            <td class="px-5 text-end">
-                                                                {{ date('H:i', strtotime($pts->gate_open)) }}
-                                                            </td>
-                                                        </tr>
-                                                    @endif
-                                                    @if (!empty($pts->crew_at_gate))
-                                                        <tr>
-                                                            <td class="w-250px">
-                                                                CREW At GATE
-                                                            </td>
-                                                            <td class="px-5 text-end">
-                                                                {{ date('H:i', strtotime($pts->crew_at_gate)) }}
-                                                            </td>
-                                                        </tr>
-                                                    @endif
-                                                </tbody>
-                                            </table>
-                                        </td>
-                                    </tr>
-                                @endif
-                                {{-- GATE End --}}
                             </tbody>
                         </table>
                     </div>
@@ -1877,11 +1966,11 @@
                 <div class="col-lg-12 col-sm-12 ">
 
                     <div class="tabLowerTrc1 tables-structure mh-350px">
-                            <div
-                                class="table-heading-conf border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25">
-                                <i class="fa-regular text-dark me-3 ms-1 fa-chart-bar"></i><b>Graph </b>
-                            </div>
-                            <div id="kt_charts_6" class="min-h-300px w-100 ps-4 pe-6"></div>
+                        <div
+                            class="table-heading-conf border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25">
+                            <i class="fa-regular text-dark me-3 ms-1 fa-chart-bar"></i><b>Graph </b>
+                        </div>
+                        <div id="kt_charts_6" class="min-h-300px w-100 ps-4 pe-6"></div>
                     </div>
                 </div>
             </div>
@@ -1895,12 +1984,12 @@
                         <tr>
                             <th class="table-heading-conf border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                 colspan="2">
-                                <i class="fa-solid text-dark me-3 ms-1 fa-plane"></i> <b>Feedback-CHECK-IN/GATE/RAMP
+                                <i class="fa-solid text-dark me-3 ms-1 fa-plane"></i> <b>Feedback-Check-In / Gate / Ramp
                                 </b>
                             </th>
                         </tr>
                         <tr>
-                            <th></th>
+                            <th class="pb-3"></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1967,7 +2056,7 @@
                 chart: {
                     fontFamily: 'inherit',
                     type: 'bar',
-                    height: 350,
+                    height: 340,
                     toolbar: {
                         show: false
                     }
@@ -1979,9 +2068,9 @@
                         vertical: true,
                         distributed: true,
                         barHeight: 50,
-                         startingShape: 'flat',
+                        startingShape: 'flat',
                         dataLabels: {
-                            position: "top",// top, center, bottom
+                            position: "top", // top, center, bottom
                             enabled: true,
                             formatter: function(val) {
                                 var hours = Math.floor(val / 60);

@@ -40,7 +40,7 @@
     .airline-option span.airline-option-icao {width: 27px;}
     .airport-option span {display: inline-block;}
     .airport-option span.airport-option-iata {width: 35px;}
-    .airport-option span.airport-option-icao {width: 35px;}
+    .airport-option span.airport-option-icao {width: 30px;}
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -77,7 +77,7 @@
                             <option value="select-all">Select All</option> 
                             @foreach ($handling as $codes)
                                 <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}" data-iata="{{ $codes->iata_code }}">
-                                    {{ $codes->icao_code }} | {{ $codes->iata_code }}
+                                    {{ $codes->iata_code }} | {{ $codes->icao_code }} 
                                 </option>
                             @endforeach
                         </select>
@@ -371,7 +371,7 @@
                                 <option value="select-all">Select All</option> 
                                 @foreach ($handling as $codes)
                                     <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}" data-iata="{{ $codes->iata_code }}">
-                                        {{ $codes->icao_code }} | {{ $codes->iata_code }}
+                                        {{ $codes->iata_code }} | {{ $codes->icao_code }} 
                                     </option>
                                 @endforeach
                             </select>
@@ -501,8 +501,8 @@
         } else {
             return $(
                 '<div class="airport-option">' +
-                '<span class="airport-option-icao">' + (option.element.dataset.icao || ' ') + '</span> | ' +
-                '<span class="airport-option-iata">' + option.element.dataset.iata + '</span>' +
+                '<span class="airport-option-icao">' + (option.element.dataset.iata|| ' ') + '</span> | ' +
+                '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
                 '</div>'
             );
         }
@@ -564,8 +564,8 @@
         } else {
             return $(
                 '<div class="airport-option">' +
-                '<span class="airport-option-icao">' + (option.element.dataset.icao || ' ') + '</span> | ' +
-                '<span class="airport-option-iata">' + option.element.dataset.iata + '</span>' +
+                '<span class="airport-option-icao">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
                 '</div>'
             );
         }
