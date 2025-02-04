@@ -40,7 +40,7 @@
 
     .airport-option span {display: inline-block;}
     .airport-option span.airport-option-iata {width: 35px;}
-    .airport-option span.airport-option-icao {width: 35px;}
+    .airport-option span.airport-option-icao {width: 30px;}
     </style>
 @endpush
 
@@ -930,8 +930,8 @@
         } else {
             return $(
                 '<div class="airport-option">' +
-                '<span class="airport-option-icao">' + (option.element.dataset.icao || ' ') + '</span> | ' +
-                '<span class="airport-option-iata">' + option.element.dataset.iata + '</span>' +
+                '<span class="airport-option-icao">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
                 '</div>'
             );
         }

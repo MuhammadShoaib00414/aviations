@@ -35,18 +35,12 @@
             font-size: 12px
         }
 
-        .select2-container .select2-selection--single .select2-selection__rendered {
-            margin-top: 2px !important;
-            padding-left: 3px !important;
-        }
-        .ms-options-wrap {
-        display: flex;
-        justify-content: center
-    }
     #tabreports .select2-container--bootstrap5 .select2-selection__clear{
         right: 1rem !important;
     }
-    
+    .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
+    margin-top: 3px;
+}
     .airline-option span {display: inline-block;}
     .airline-option span.airline-option-iata {width: 20px;}
     .airline-option span.airline-option-icao {width: 27px;}
@@ -72,14 +66,7 @@
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
                 <div class="col mx-4 mt-4 ">
-                    <label class="mb-0 w-60px">Airline</label>
-                    {{-- <select class="input rounded h-25px multiselect" id="airline_id" name="airlines_ids[]"
-                            multiple>
-                        @foreach ($airlines as $airline )
-                            <option value="{{ $airline->id }}">
-                                {{$airline->iata}} | {{$airline->icao}} | {{$airline->name}}</option>
-                        @endforeach
-                    </select> --}}
+                    <label class="mb-0 w-60px ms-2">Airline</label>
                     <select autocomplete="off" class="input rounded" name="airlines_ids[]" data-close-on-select="false" data-placeholder="Select Airline" data-allow-clear="true" id="airline_id" multiple="multiple">
                         <option value="select-all" class="airline-option">select all</option>
                         @foreach ($airlines as $airline)
@@ -89,16 +76,9 @@
                 </div>
 
                 <div class="col mx-4 mt-4  ">
-                    <label class="mb-0 w-60px">Airport</label>
-                    {{-- <select class="input  rounded h-25px multiselect" id="airport" name="airport_iata_code[]"
-                            multiple>
-                        @foreach ( $handling as $codes)
-                            <option value="{{$codes->iata_code}}">
-                                {{$codes->icao_code}} | {{$codes->iata_code}}</option>
-                        @endforeach
-                    </select> --}}
+                    <label class="mb-0 w-60px ms-2">Airport</label>
                     <select class="input rounded h-25px" id="airport" name="airport_iata_code[]" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
-                        <option value="select-all">Select All</option> 
+                        <option value="select-all">Select All</option>
                         @foreach ($handling as $codes)
                             <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}" data-iata="{{ $codes->iata_code }}">
                                 {{ $codes->icao_code }} | {{ $codes->iata_code }}
@@ -108,13 +88,9 @@
                 </div>
 
                 <div class="col mx-4 mt-4 ">
-                    <div>
-                        <label class=" fs-7 my-0 ms-lg-9">From</label>
-                    </div>
-                    <div class="d-flex">
+                        <label class="my-0 ms-2">From</label>
                         <input value="{{ old('fromDate') }}" id="fromDate" name="fromDate"
-                               class="datepicker  input  rounded h-25px ms-2  ">
-                    </div>
+                               class="datepicker  input  rounded h-25px">
                 </div>
                 <div class="col mx-4 mt-4   ">
                     <label class="my-0 ms-2">To </label>
@@ -124,7 +100,7 @@
                 <div class="col mx-4 mt-4   ">
                     <div class=" d-flex align-items-center">
                         <input id="includeSSR" type="checkbox" class="h-15px w-17px mt-8">
-                        <label class="bg-transparent fs-3 mt-6">
+                        <label class="bg-transparent fs-3 mt-4">
                             Include SSR </label>
 
                     </div>
@@ -153,7 +129,7 @@
     <div class="row mt-2">
         <div class="col-12 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-6 w-95px" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm  w-95px" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -175,46 +151,6 @@
                     </div>
                     <div class="menu-item px-3">
                         <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                    </div>
-                </div>
-                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-filter fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Filters
-                    </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                         id="kt-toolbar-filter">
-                        <div class="px-7 py-5">
-                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                        </div>
-                        <div class="separator border-gray-200"></div>
-                        <div class="px-7 py-5">
-                            <section class="mb-10">
-                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                            id="filter_status">
-
-                                        <option selected="" value="Y">Online</option>
-                                        <option value="N">Offline</option>&gt;
-                                    </select>
-                                </div>
-                            </section>
-
-                            <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                        data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset
-                                </button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                        data-kt-docs-table-filter="filter">Apply
-                                </button>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -277,20 +213,20 @@
 <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 <script>
     $(document).ready(function () {
-    
+
     $('#airport').select2({
         dropdownAutoWidth: true,
-        templateResult: formatAirportOption, 
+        templateResult: formatAirportOption,
         templateSelection: formatAirportSelection,
-        closeOnSelect: false 
+        closeOnSelect: false
     });
 
     function formatAirportOption(option) {
         if (!option.id) {
-            return option.text; 
+            return option.text;
         }
         if (option.text === "Select All") {
-            return $('<div class="airport-option">Select All</div>'); 
+            return $('<div class="airport-option">Select All</div>');
         } else {
             return $(
                 '<div class="airport-option">' +
@@ -304,16 +240,16 @@
 
     function formatAirportSelection(option) {
         if (!option.id) {
-            return option.text; 
+            return option.text;
         }
         if (option.text === "Select All") {
-            return "Select All"; 
+            return "Select All";
         } else {
             return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
         }
     }
 
- 
+
     $('#airport').on('select2:select', function (e) {
         const selectedValue = e.params.data.id;
         const $select = $(this);
@@ -394,8 +330,8 @@ if (numSelected > 1) {
             placeholder: 'Select',
             search: 'Search'
         },
-        search: true,       
-        selectAll: true     
+        search: true,
+        selectAll: true
     });
     // $(document).ready(function() {
     //     let dataTable;
@@ -509,17 +445,17 @@ if (numSelected > 1) {
         e.preventDefault();
 
 
-        
+
         if ($.fn.DataTable.isDataTable('#monthlyStaticsTable')) {
             dataTable.destroy();
         }
 
-        
+
         initializeDataTable();
 
-        
+
         $('#tableContainer').show();
-        
+
     const isSSRChecked = $('#includeSSR').is(':checked');
     if ($.fn.DataTable.isDataTable('#monthlyStaticsTable')) {
         dataTable.column('ckin_desk_no:name').visible(isSSRChecked);
@@ -527,7 +463,7 @@ if (numSelected > 1) {
     });
 
     $('#reset').on('click', function () {
-        
+
         $('.multiselect').multiselect('deselectAll', false);
         $('#airport').multiselect('reset');
         $('#airline_id').multiselect('reset');

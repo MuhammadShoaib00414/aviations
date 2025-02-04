@@ -10,7 +10,7 @@
     </div>
     <!--end::Header-->
     <!--begin::Card body-->
-    <div class="card-body d-flex  p-0">
+    <div class="card-body d-flex  py-0 px-3">
 
         <div class="row">
             <div class="col px-0">

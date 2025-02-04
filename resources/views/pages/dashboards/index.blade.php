@@ -13,7 +13,7 @@
     <script src="assets/plugins/global/plugins.bundle.js"></script> --}}
     <div class="row g-5 g-xl-3 ">
 
-        <div class="card-toolbar bg-light d-flex px-1">
+        <div class="card-toolbar justify-content-end d-flex px-1">
             <input class="border-0 bg-light fs-8" placeholder="Pick date rage" id="kt_daterangepicker_4"/>
 
             <i class="ki-duotone ki-calendar-8 fs-1 me-0"><span class="path1"></span><span
@@ -203,14 +203,14 @@
     <!--begin::Row-->
     <div class="row g-5 g-xl-3 ">
         <!--begin::Col-->
-        <div class="col-xl-4 mb-md-2 mb-xl-4" id="otpByStation">
+        <div class="col-xl-5 mb-md-2 mb-xl-4" id="otpByStation">
             <!--begin::Chart widget 36-->
             @include('pages.dashboards.partials.otp_by_station')
             <!--end::Chart widget -->
         </div>
         <!--end::Col-->
         <!--begin::Col-->
-        <div class="col-xl-8 mb-md-2 mb-xl-4">
+        <div class="col-xl-7 mb-md-2 mb-xl-4">
             <!--begin::Card widget 17-->
             <div class="card card-flush h-md-100 mb-5 mb-xl-10">
                 <!--begin::Header-->
@@ -222,12 +222,12 @@
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
-                <div class="card-body pt-0">
+                <div class="card-body pt-0 px-3">
 
                     <!-- Nav tabs -->
                     <ul class="nav d-flex justify-content-between mb-3 mx-1">
                         <!--begin::Item-->
-                        <li class="nav-item mb-3 h-40px w-sm-100px w-lg-200px">
+                        <li class="nav-item mb-3 h-40px w-sm-100px w-lg-150px w-xxl-200px">
                             <!--begin::Link-->
                             <a class="nav-link btn flex-center  btn-color-gray-600 rounded-2 p-1 active"
                                data-bs-toggle="tab" id="fltDelayTab1" href="#fltDelayTab" role="tab"
@@ -241,7 +241,7 @@
                         </li>
                         <!--end::Item-->
                         <!--begin::Item-->
-                        <li class="nav-item mb-3 h-40px w-sm-100px w-lg-200px">
+                        <li class="nav-item mb-3 h-40px w-sm-100px w-lg-150px w-xxl-200px">
                             <!--begin::Link-->
                             <a class="nav-link btn flex-center  btn-color-gray-600 rounded-2 p-1" data-bs-toggle="tab"
                                id="fltAvgDelayTab1" href="#fltAvgDelayTab" role="tab" tabindex="-1"
@@ -255,7 +255,7 @@
                         </li>
                         <!--end::Item-->
                         <!--begin::Item-->
-                        <li class="nav-item mb-3 h-40px w-sm-100px w-lg-200px">
+                        <li class="nav-item mb-3 h-40px w-sm-100px w-lg-150px w-xxl-200px">
                             <!--begin::Link-->
                             <a class="nav-link btn flex-center text-center btn-color-gray-600 rounded-2 p-1"
                                data-bs-toggle="tab" id="fltScheduleTab1" role="tab" href="#fltScheduleTab"
@@ -526,7 +526,7 @@
                                 </svg>27 DEC 2023
                             </span>
                         </div>
-                        <a class="btn btn-sm bg-success px-2 py-1">View</a>
+                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
                     </div>
                     <!--end::Item-->
                     <!--begin::Separator-->
@@ -545,7 +545,7 @@
                                 </svg>27 DEC 2023
                             </span>
                         </div>
-                        <a class="btn btn-sm bg-success px-2 py-1">View</a>
+                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
 
                     </div>
                     <!--end::Item-->
@@ -566,7 +566,7 @@
                             </span>
                         </div>
                         {{-- <a class="text-dark fw-bold fs-6 me-2 w-80px">Wednesday</a> --}}
-                        <a class="btn btn-sm bg-success px-2 py-1">View</a>
+                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
                     </div>
                     <!--end::Item-->
                     <!--begin::Separator-->
@@ -620,7 +620,7 @@
                                 adipisicing elit.
                             </a>
                         </div>
-                        <a class="btn btn-sm bg-success px-2 py-1">View</a>
+                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
                     </div>
                     <!--end::Item-->
                     <!--begin::Separator-->
@@ -639,7 +639,7 @@
                                 adipisicing elit.
                             </a>
                         </div>
-                        <a class="btn btn-sm bg-success px-2 py-1">View</a>
+                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
 
                     </div>
                     <!--end::Item-->
@@ -659,7 +659,7 @@
                                 adipisicing elit.
                             </a>
                         </div>
-                        <a class="btn btn-sm bg-success px-2 py-1">View</a>
+                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
                     </div>
                     <!--end::Item-->
                     <!--begin::Separator-->
@@ -790,7 +790,7 @@
                                 <!--end::Info-->
 
                                 <!--begin::Action-->
-                                <a href="#" class="btn btn-sm btn-success px-2 py-1" data-bs-toggle="modal"
+                                <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
@@ -823,7 +823,7 @@
                                 <!--end::Info-->
 
                                 <!--begin::Action-->
-                                <a href="#" class="btn btn-sm btn-success px-2 py-1" data-bs-toggle="modal"
+                                <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
@@ -856,7 +856,7 @@
                                 <!--end::Info-->
 
                                 <!--begin::Action-->
-                                <a href="#" class="btn btn-sm btn-success px-2 py-1" data-bs-toggle="modal"
+                                <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
@@ -893,7 +893,7 @@
                                 <!--end::Info-->
 
                                 <!--begin::Action-->
-                                <a href="#" class="btn btn-sm btn-success px-2 py-1" data-bs-toggle="modal"
+                                <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
@@ -926,7 +926,7 @@
                                 <!--end::Info-->
 
                                 <!--begin::Action-->
-                                <a href="#" class="btn btn-sm btn-success px-2 py-1" data-bs-toggle="modal"
+                                <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
@@ -959,7 +959,7 @@
                                 <!--end::Info-->
 
                                 <!--begin::Action-->
-                                <a href="#" class="btn btn-sm btn-success px-2 py-1" data-bs-toggle="modal"
+                                <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
@@ -997,7 +997,7 @@
                                 <!--end::Info-->
 
                                 <!--begin::Action-->
-                                <a href="#" class="btn btn-sm btn-success px-2 py-1" data-bs-toggle="modal"
+                                <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
@@ -1030,7 +1030,7 @@
                                 <!--end::Info-->
 
                                 <!--begin::Action-->
-                                <a href="#" class="btn btn-sm btn-success px-2 py-1" data-bs-toggle="modal"
+                                <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
@@ -1063,7 +1063,7 @@
                                 <!--end::Info-->
 
                                 <!--begin::Action-->
-                                <a href="#" class="btn btn-sm btn-success px-2 py-1" data-bs-toggle="modal"
+                                <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
@@ -1100,7 +1100,7 @@
                                 <!--end::Info-->
 
                                 <!--begin::Action-->
-                                <a href="#" class="btn btn-sm btn-success px-2 py-1" data-bs-toggle="modal"
+                                <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
@@ -1133,7 +1133,7 @@
                                 <!--end::Info-->
 
                                 <!--begin::Action-->
-                                <a href="#" class="btn btn-sm btn-success px-2 py-1" data-bs-toggle="modal"
+                                <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
@@ -1166,7 +1166,7 @@
                                 <!--end::Info-->
 
                                 <!--begin::Action-->
-                                <a href="#" class="btn btn-sm btn-success px-2 py-1" data-bs-toggle="modal"
+                                <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
@@ -1203,7 +1203,7 @@
                                 <!--end::Info-->
 
                                 <!--begin::Action-->
-                                <a href="#" class="btn btn-sm btn-success px-2 py-1" data-bs-toggle="modal"
+                                <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
@@ -1236,7 +1236,7 @@
                                 <!--end::Info-->
 
                                 <!--begin::Action-->
-                                <a href="#" class="btn btn-sm btn-success px-2 py-1" data-bs-toggle="modal"
+                                <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
@@ -1269,7 +1269,7 @@
                                 <!--end::Info-->
 
                                 <!--begin::Action-->
-                                <a href="#" class="btn btn-sm btn-success px-2 py-1" data-bs-toggle="modal"
+                                <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
