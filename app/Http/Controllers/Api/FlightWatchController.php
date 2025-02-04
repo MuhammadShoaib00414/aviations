@@ -5827,7 +5827,7 @@ class FlightWatchController extends Controller
         if (isset($flight_numbers) && count($flight_numbers) > 0) {
             foreach ($flight_numbers as $key => $flight_number) {
                 $airport_detail = $flight_number->departureAirport?->iata_code ?? null;
-                $airport_detail .= ' - ' . $flight_number->arrivalAirport?->iata_code ?? null;
+                $airport_detail .= '-' . $flight_number->arrivalAirport?->iata_code ?? null;
 
                 $response .= "<option value='" . $flight_number->id . "'>" . $flight_number->flight_info . ' ' . $airport_detail  . "</option>";
             }
