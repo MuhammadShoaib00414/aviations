@@ -4549,7 +4549,6 @@ class FlightCommController extends Controller
         $flight = Flight::select('airline_id')->where('id', $flight_id)->first();
         $lastfhr = Fhr::where('flight_id', $flight_id)->pluck('value', 'name');
 
-
         $airline_fhr_fields = \App\Models\Admin\AirlineFhrField::where('airline_id', $flight->airline_id)->get();
 
         return view('pages.apps.flight-comms.partials.fhr_bottom', compact('airline_fhr_fields', 'lastfhr'));

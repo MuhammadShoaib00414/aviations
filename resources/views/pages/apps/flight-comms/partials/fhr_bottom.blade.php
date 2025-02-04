@@ -1,8 +1,14 @@
 @if(isset($airline_fhr_fields) && count($airline_fhr_fields) > 0)
+{{--     {{dd($airline_fhr_fields)}}--}}
     @foreach($airline_fhr_fields AS $airline_fhr_field)
         @php
-            $us_field_name = preg_replace('/\s+/', '_', $airline_fhr_field->field_name);
+//             dd($lastfhr);
+//            $us_field_name = preg_replace('/\s+/', '_', $airline_fhr_field->field_name);
+            $us_field_name =  $airline_fhr_field->field_name;
+
             $fhr_value = isset($lastfhr[$us_field_name]) ? $lastfhr[$us_field_name] : '';
+
+            
         @endphp
         <div class="">
             <div class="input-group my-5">
@@ -13,6 +19,7 @@
         </div>
     @endforeach
 @else
+{{--    {{dd('no')}}--}}
     <div class="">
         <div class="input-group my-5">
             <textarea type="text" name="MISSED_ARTSG_5_EXPLANATION" autocomplete="off" class="input rounded fhr_fields" rows="3"
