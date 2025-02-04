@@ -16,29 +16,31 @@
                 <li><a href="#">Settings</a></li>
             </ul>
         </div>
+
+    </div>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
+    <div class="row">
         <div class="col-lg-2 col-sm-6">
             @php
                 $id = request('id');
                 $GLOBALS['airline'] = $airline->where('id', $id)->first();
-                $imagePath = $GLOBALS['airline']
-                    ? asset('storage/airline_img/' . $GLOBALS['airline']->picture)
-                    : null;
+                $imagePath = $GLOBALS['airline'] ? asset('storage/airline_img/' . $GLOBALS['airline']->picture) : null;
             @endphp
 
             <div class="my-3 d-flex justify-content-end align-items-center">
                 <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                     @if ($imagePath)
                         <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
-                            onclick="document.getElementById('secondFileInput').click();"
-                            data-bs-toggle="tooltip" data-bs-placement="bottom"
-                            data-bs-custom-class="custom-tooltip" data-bs-title="Click here to upload image"
-                            src="{{ $imagePath }}" alt="Uploaded Image">
+                            onclick="document.getElementById('secondFileInput').click();" data-bs-toggle="tooltip"
+                            data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
+                            data-bs-title="Click here to upload image" src="{{ $imagePath }}" alt="Uploaded Image">
                     @else
                         <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
-                            onclick="document.getElementById('secondFileInput').click();"
-                            data-bs-toggle="tooltip" data-bs-placement="bottom"
-                            data-bs-custom-class="custom-tooltip" data-bs-title="Click here to upload image"
-                            src="/path/to/default-image.png" alt="Default Image">
+                            onclick="document.getElementById('secondFileInput').click();" data-bs-toggle="tooltip"
+                            data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
+                            data-bs-title="Click here to upload image" src="/path/to/default-image.png"
+                            alt="Default Image">
                     @endif
 
                     <input type="file" name="profile" id="secondFileInput" style="display: none;" />
@@ -46,11 +48,9 @@
             </div>
         </div>
     </div>
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
 
-
-    <ul class="nav nav-tabs nav-line-tabs justify-content-between" id="airport-filter" role="tablist" style="border-bottom: none;">
+    <ul class="nav nav-tabs nav-line-tabs justify-content-between" id="airport-filter" role="tablist"
+        style="border-bottom: none;">
         <div class="d-flex w-50">
             @foreach ($handling_airports as $index => $handling_airport)
                 <span role="presentation" class="mr-3 nav-item-inner ms-1">
