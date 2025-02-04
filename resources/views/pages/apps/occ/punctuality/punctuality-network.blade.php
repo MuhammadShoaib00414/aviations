@@ -28,7 +28,7 @@
 
     .airport-option span {display: inline-block;}
     .airport-option span.airport-option-iata {width: 35px;}
-    .airport-option span.airport-option-icao {width: 35px;}
+    .airport-option span.airport-option-icao {width: 30px;}
 </style>
 
     @section('title')
