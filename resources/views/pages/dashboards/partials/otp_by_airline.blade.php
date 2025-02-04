@@ -29,7 +29,7 @@
 
                     <div class="progressBars w-100">
                         @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'above_60_min' => 'bg-pink'] as $key => $color)
-                            <div class="d-flex align-items-center w-100 justify-content-end float-end">
+                            <div class="d-flex align-items-center w-100 float-end">
                             <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                 {{ ucfirst(str_replace('_', ' ', $key)) }}
                             </span>
@@ -86,7 +86,7 @@
 
                     <div class="progressBars w-100">
                         @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'above_60_min' => 'bg-pink'] as $key => $color)
-                            <div class="d-flex align-items-center w-100 justify-content-end float-end">
+                            <div class="d-flex align-items-center w-100 float-end">
                             <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                 {{ ucfirst(str_replace('_', ' ', $key)) }}
                             </span>
