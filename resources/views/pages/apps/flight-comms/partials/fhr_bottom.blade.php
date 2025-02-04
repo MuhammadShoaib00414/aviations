@@ -8,7 +8,7 @@
 
             $fhr_value = isset($lastfhr[$us_field_name]) ? $lastfhr[$us_field_name] : '';
 
-            
+
         @endphp
         <div class="">
             <div class="input-group my-5">
