@@ -4,16 +4,6 @@
 
     <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
 
-    <style>
-        .airline-option span {display: inline-block;}
-        .airline-option span.airline-option-iata {width: 20px;}
-        .airline-option span.airline-option-icao {width: 27px;}
-
-
-    .airport-option span {display: inline-block;}
-    .airport-option span.airport-option-iata {width: 35px;}
-    .airport-option span.airport-option-icao {width: 35px;}
-    </style>
     @section('title')
         Staff Report
     @endsection
@@ -44,10 +34,39 @@
         .card {
             --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
         }
+
         #staffExportRosterTable tr,
-        #staffAllocationTable tr{
+        #staffAllocationTable tr {
             background: white !important
         }
+
+        .airline-option span {
+            display: inline-block;
+        }
+
+        .airline-option span.airline-option-iata {
+            width: 20px;
+        }
+
+        .airline-option span.airline-option-icao {
+            width: 27px;
+        }
+
+
+        .airport-option span {
+            display: inline-block;
+        }
+
+        .airport-option span.airport-option-iata {
+            width: 35px;
+        }
+
+        .airport-option span.airport-option-icao {
+            width: 35px;
+        }
+        .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
+    margin-top: 3px;
+}
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -93,40 +112,29 @@
             <div class="card my-2">
                 <form id="FilterReportForm">
                     <div class="card-body py-3 px-5">
-                        <div class="row justify-content-center">
+                        <div class="row">
                             <h4 class="text-muted">Filter Criteria</h4>
                             <hr class="m-0">
-                            <div class="col-lg-3 col-sm-6 mt-4 ps-lg-10">
+                            <div class="col mt-4">
                                 <label class="mb-0 ms-2">Airline</label>
-{{--                                <select class="input rounded h-25px multiselect" id="airline_id" name="airline_ids[]"--}}
-{{--                                    multiple>--}}
 
-{{--                                    @foreach ($airlines as $airline)--}}
-{{--                                        <option value="{{ $airline->id }}">--}}
-{{--                                            {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}--}}
-{{--                                        </option>--}}
-{{--                                    @endforeach--}}
-{{--                                </select>--}}
-
-                                <select autocomplete="off" class="input rounded" name="airline_ids[]" data-close-on-select="false" data-placeholder="Select Options" data-allow-clear="true" id="airline_id" multiple="multiple">
+                                <select autocomplete="off" class="input rounded" name="airline_ids[]"
+                                    data-close-on-select="false" data-placeholder="Select Options"
+                                    data-allow-clear="true" id="airline_id" multiple="multiple">
                                     <option value="select-all" class="airline-option">select all</option>
                                     @foreach ($airlines as $airline)
-                                        <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}"><span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
+                                        <option value="{{ $airline->id }}" class="airline-option"
+                                            data-icao="{{ $airline->icao }}"
+                                            data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                            <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                            <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
                                     @endforeach
                                 </select>
 
                             </div>
 
-                            <div class="col-lg-2 col-sm-6 mt-4  ">
+                            <div class="col mt-4  ">
                                 <label class="mb-0 ms-2">Airport</label>
-                                {{-- <select class="input rounded h-25px" id="airport_id">
-                                    <option disabled selected>Select Airport</option>
-                                    @foreach ($airports as $airport)
-                                        <option value="{{ $airport->id }}">
-                                            {{ $airport->iata_code }} | {{ $airport->icao_code }}
-                                        </option>
-                                    @endforeach
-                                </select> --}}
                                 <select class="input rounded h-25px" id="airport_id">
                                     <option value="" selected disabled>Select airports</option>
                                     @foreach ($airports as $airport)
@@ -137,7 +145,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-lg-2 col-sm-6 mt-4  ">
+                            <div class="col mt-4  ">
                                 <label class="mb-0 ms-2">SLA</label>
                                 <select class="input rounded h-25px multiselect" id="sla_service_id"
                                     name="sla_service_id[]" multiple>
@@ -150,7 +158,7 @@
                                 </select>
                             </div>
 
-                            <div class="col-lg-3 col-sm-6 mt-4  ">
+                            <div class="col mt-4  ">
                                 <label class="mb-0 ms-2">Department</label>
                                 <select class="input rounded h-25px" data-control="select2" id="department_id">
                                     <option disabled selected>Select Department</option>
@@ -162,7 +170,7 @@
                                 </select>
                             </div>
 
-                            <div class="col-lg-2 col-sm-6 mt-4  ">
+                            <div class="col mt-4  ">
                                 <div>
                                     <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
                                 </div>
@@ -175,13 +183,7 @@
                                     </select>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row justify-content-start">
-                            {{-- <div class="col-lg-2 col-sm-6 mt-2 d-flex justify-content-end align-items-center">
-                                <label class="mt-6 mb-0">Export & Allocation Report</label>
-                                <input type="radio" class="input h-15px w-15px mt-6">
-                            </div> --}}
-                            <div class="col-lg-2 col-sm-6 mt-4 ">
+                            <div class="col mt-4 ">
                                 <div>
                                     <label class=" fs-7 my-0 ms-lg-9">From</label>
                                 </div>
@@ -191,11 +193,13 @@
                                     <input class="datepicker  input  rounded h-25px ms-2" id="from_date">
                                 </div>
                             </div>
-                            <div class="col-lg-2 col-sm-6 mt-4   ">
+                            <div class="col mt-4   ">
                                 <label class="my-0 ms-2">To </label>
                                 <input class="datepicker input  rounded h-25px" id="to_date">
                             </div>
-                            <div class="col-lg-2 col-sm-6 mt-4  ">
+                        </div>
+                        <div class="row">
+                            <div class="col mt-4  ">
                                 <div>
                                     <label class=" fs-7 my-0 ms-lg-9">Year</label>
                                 </div>
@@ -210,13 +214,13 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-lg-2 col-sm-6 mt-4  ">
+                            <div class="col mt-4  ">
                                 <div>
                                     <label class=" fs-7 my-0 ms-2">Month</label>
                                 </div>
                                 <div class="d-flex">
 
-                                    <select class="input  rounded h-25px ms-2  " data-control="select2"
+                                    <select class="input  rounded h-25px   " data-control="select2"
                                         id="month">
                                         <option disabled selected>Select Month</option>
                                         <option value="01">January</option>
@@ -234,26 +238,23 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-lg-2 col-sm-6 mt-4   ">
+                            <div class="col mt-4   ">
                                 <div>
                                     <label class=" fs-7 my-0 ms-2">Period</label>
                                 </div>
                                 <div class="d-flex">
 
-                                    <select class="input  rounded h-25px ms-2" id="period">
+                                    <select class="input  rounded h-25px" id="period">
                                         <option disabled selected>Select</option>
                                         <option value="1-15">1 to 15 Days</option>
                                         <option value="16-30">16 to 30 Days</option>
                                     </select>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
-
-                            <div class="col mx-4"></div>
-                            <div class="col mx-4"></div>
-                            <div class="col mx-4"></div>
-                            <div class="col mx-4"></div>
+                            <div class="col mt-4"></div>
+                            <div class="col mt-4"></div>
+                            <div class="col mt-4"></div>
+                            <div class="col mt-4"></div>
                         </div>
                     </div>
                     <div class="card-footer p-3">
@@ -1276,46 +1277,45 @@
     @push('scripts')
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
+            $(document).ready(function() {
+                $('#airport_id').select2({
+                    minimumResultsForSearch: Infinity, // Hides the search box
+                    maximumSelectionLength: 2,
+                    placeholder: 'Select Airport',
 
-$(document).ready(function() {
-        $('#airport_id').select2({
-            minimumResultsForSearch: Infinity ,// Hides the search box
-            maximumSelectionLength: 2,
-            placeholder: 'Select Airport',
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption, // Customize option appearance
+                    templateSelection: formatSelection // Customize selected item
+                });
 
-            dropdownAutoWidth: true,
-            templateResult: formatOption, // Customize option appearance
-            templateSelection: formatSelection // Customize selected item
-        });
-
-        // Format options with minimized spacing
-        function formatOption(option) {
-            if (!option.id) return option.text; // For placeholder
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
+                // Format options with minimized spacing
+                function formatOption(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
 
 
-            return $(
-                `<div style="display: grid; grid-template-columns: 35px 5px 30px 5px 2fr; gap: 4px;">
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 35px 5px 30px 5px 2fr; gap: 4px;">
                     <span>${icao}</span>
                     <span>|</span>
                     <span>${iata}</span>
 
                 </div>`
-            );
-        }
+                    );
+                }
 
-        // Format the selected option
-        function formatSelection(option) {
-            if (!option.id) return option.text; // For placeholder
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
 
 
-            return `${iata} | ${icao}`;
-        }
+                    return `${iata} | ${icao}`;
+                }
 
-    });
+            });
             $(document).ready(function() {
                 $('.multiselect').multiselect({
                     columns: 1,
@@ -1341,10 +1341,11 @@ $(document).ready(function() {
                     }
                     if (option.text === "select all") {
                         var $option = $('<div class="airline-option">Select All</div>');
-                    }else{
+                    } else {
                         var $option = $(
                             '<div class="airline-option">' +
-                            '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                            '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') +
+                            '</span> | ' +
                             '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
                             option.text.split('|')[2].trim() +
                             '</div>'
@@ -1357,22 +1358,24 @@ $(document).ready(function() {
                     const selectedValue = e.params.data.id;
                     const $select = $(this);
                     if (selectedValue === "select-all") {
-                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
                         $select.trigger('change');
                         $select.select2("close");
                     }
                 });
                 $('#airline_id').on('change', function() {
-const $select = $(this);
-const numSelected = $select.select2('data').length;
-const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
-$select.find('option[value="select-all"]').prop('selected', allSelected);
-if (numSelected > 1) {
-    $select.next('span.select2').find('ul').html(function() {
-        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-    });
-}
-});
+                    const $select = $(this);
+                    const numSelected = $select.select2('data').length;
+                    const allSelected = $select.find('option').not('[value="select-all"]').length ===
+                        numSelected - 1;
+                    $select.find('option[value="select-all"]').prop('selected', allSelected);
+                    if (numSelected > 1) {
+                        $select.next('span.select2').find('ul').html(function() {
+                            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                        });
+                    }
+                });
 
                 // $('#airport_id').select2({
                 //     placeholder: "Select Airport",
@@ -1606,7 +1609,8 @@ if (numSelected > 1) {
                         data: 'airline_logo', // Specify the data source
                         name: 'airline_logo', // Name it accordingly
                         render: function(data, type, row) {
-                            return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' +
+                            return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
+                                .airline_id + '">' +
                                 '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +
                                 '</a>';
 
@@ -1757,7 +1761,7 @@ if (numSelected > 1) {
                     className: 'align-middle',
                     createdCell: function(td, cellData, rowData, row, col) {
                         td.style.setProperty('border', '1px solid #dddd',
-                        'important'); // Apply border with !important
+                            'important'); // Apply border with !important
                     }
                 }]
             });
@@ -1820,7 +1824,7 @@ if (numSelected > 1) {
                     className: 'align-middle',
                     createdCell: function(td, cellData, rowData, row, col) {
                         td.style.setProperty('border', '1px solid #dddd',
-                        'important'); // Apply border with !important
+                            'important'); // Apply border with !important
                     }
                 }]
             });
@@ -2073,7 +2077,8 @@ if (numSelected > 1) {
                         class: 'text-center',
                         title: 'Logo',
                         render: function(data, type, row) {
-                            return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' +
+                            return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
+                                .airline_id + '">' +
                                 '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +
                                 '</a>';
 
