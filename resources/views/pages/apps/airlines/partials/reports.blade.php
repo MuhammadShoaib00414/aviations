@@ -57,7 +57,7 @@
                     <option value="select-all">Select All</option> 
                     @foreach ($airports as $codes)
                         <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}" data-iata="{{ $codes->iata_code }}">
-                            {{ $codes->icao_code }} | {{ $codes->iata_code }}
+                             {{ $codes->iata_code }} | {{ $codes->icao_code }}
                         </option>
                     @endforeach
                 </select>
@@ -281,8 +281,8 @@
         } else {
             return $(
                 '<div class="airport-option">' +
-                '<span class="airport-option-icao">' + (option.element.dataset.icao || ' ') + '</span> | ' +
-                '<span class="airport-option-iata">' + option.element.dataset.iata + '</span>' +
+                '<span class="airport-option-icao">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
                 '</div>'
             );
         }
