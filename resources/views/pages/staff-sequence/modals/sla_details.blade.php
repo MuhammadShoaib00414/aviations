@@ -49,7 +49,7 @@
     display: none;
 }
     </style>
-
+<h3>{{ $userDetail->first_name }} {{ $userDetail->last_name }}</h3>
        <div class="data-table table-responsive align-middle"  id="service_table_view">
         <div class="table-responsive">
             <table class="table mt-2 align-middle table tableStandard" id="kt_table_handling_airline_service_1">
