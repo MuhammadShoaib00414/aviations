@@ -41,9 +41,9 @@
         </tr>
         <tr>
             @foreach ($license_approvals as $licenseApproval)
-                <th nowrap="nowrap">DOI</th>
-                <th nowrap="nowrap">DEX</th>
-                <th nowrap="nowrap">Status</th>
+                <th nowrap="nowrap" class="px-5 align-middle">DOI</th>
+                <th nowrap="nowrap" class="px-5 align-middle">DEX</th>
+                <th nowrap="nowrap" class="px-5 align-middle">Status</th>
             @endforeach
         </tr>
         </thead>

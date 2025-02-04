@@ -82,15 +82,15 @@
             <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
                 <thead class="text-center">
                     <tr>
-                        <th>No</th>
-                        <th>Picture</th>
-                        <th>First Name</th>
-                        <th>Last Name</th>
-                        <th>User Status</th>
-                        <th>Station</th>
-                        <th>License</th>
-                        <th>Expiry Date</th>
-                        <th>Status</th>
+                        <th class="px-5 align-middle">No</th>
+                        <th class="px-5 align-middle">Picture</th>
+                        <th class="px-5 align-middle">First Name</th>
+                        <th class="px-5 align-middle">Last Name</th>
+                        <th class="px-5 align-middle">User Status</th>
+                        <th class="px-5 align-middle">Station</th>
+                        <th class="px-5 align-middle">License</th>
+                        <th class="px-5 align-middle">Expiry Date</th>
+                        <th class="px-5 align-middle">Status</th>
                     </tr>
                 </thead>
                 <tbody>

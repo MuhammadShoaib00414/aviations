@@ -34,7 +34,7 @@
                                     <label class="user-label">Name/Department</label>
                                 </div>
                             </div>
-                            <div class="col-lg-2 col-sm-6">
+                            <div class="col-lg-3 col-sm-6">
                                 <div class="input-group">
                                     <input type="tel" id="phone-{{ $index }}" name="phone_no[]"
                                         value="{{ $contact->phone_no }}" autocomplete="off"
@@ -42,7 +42,7 @@
                                     {{-- <label class="user-label">Phone No</label> --}}
                                 </div>
                             </div>
-                            <div class="col-lg-2 col-sm-6">
+                            <div class="col-lg-3 col-sm-6">
                                 <div class="input-group">
                                     <input type="email" name="email[]" value="{{ $contact->email }}"
                                         autocomplete="off" class="input rounded h-25px">
@@ -184,11 +184,11 @@
                 $(input).intlTelInput("destroy");
             }
 
-            var initialCountry = "de"; 
+            var initialCountry = "de";
             var iti = window.intlTelInput(input, {
                 initialCountry: initialCountry,
                 preferredCountries: ["de", "es"],
-                separateDialCode: true, 
+                separateDialCode: true,
                 utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",
             });
 
@@ -208,7 +208,7 @@
             //     }
             // });
 
-            
+
             input.addEventListener("input", debounce(function() {
                 if (!iti.isValidNumber()) {
                     alert("Invalid phone number for the selected country!");
@@ -216,9 +216,9 @@
                 } else {
                     input.classList.remove("error");
                 }
-            }, 500)); 
+            }, 500));
 
-         
+
             input.addEventListener("input", function() {
                 let formattedNumber = iti.getNumber(intlTelInputUtils.numberFormat.NATIONAL);
                 if (formattedNumber) {
@@ -257,24 +257,24 @@
             e.preventDefault();
             var clonedRow = $('.contact-row').first().clone();
 
-         
+
             clonedRow.find('input').val('');
 
-     
+
             var phoneInput = clonedRow.find('input[type="tel"]');
             var newPhoneId = 'phone-' + contactCounter;
 
             phoneInput.attr('id', newPhoneId);
-            phoneInput.val('').removeAttr('value'); 
-            phoneInput.removeClass('iti'); 
-            phoneInput.siblings('.iti__flag-container').remove(); 
+            phoneInput.val('').removeAttr('value');
+            phoneInput.removeClass('iti');
+            phoneInput.siblings('.iti__flag-container').remove();
 
-     
+
             if (phoneInput.data("iti")) {
                 phoneInput.data("iti").destroy();
             }
 
-         
+
             $('#contact-container').append(clonedRow);
             $('.remove-contact').show();
             contactCounter++;
@@ -282,20 +282,20 @@
 
             var newInput = document.querySelector("#" + newPhoneId);
             var iti = window.intlTelInput(newInput, {
-                initialCountry: "de", 
+                initialCountry: "de",
                 preferredCountries: ["de", "es"],
                 separateDialCode: true,
                 utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",
             });
 
-            $(newInput).data("iti", iti); 
+            $(newInput).data("iti", iti);
 
-            
+
             setTimeout(function() {
-                iti.setNumber(''); 
-                $(newInput).val(''); 
-            }, 100); 
-            
+                iti.setNumber('');
+                $(newInput).val('');
+            }, 100);
+
             newInput.addEventListener("input", function() {
                 let formattedNumber = iti.getNumber(intlTelInputUtils.numberFormat.NATIONAL);
                 if (formattedNumber) {
@@ -311,17 +311,17 @@
             //             }
             //         });
 
-  
-            input.addEventListener("input", debounce(function() {
+
+            newInput.addEventListener("input", debounce(function() {
                 if (!iti.isValidNumber()) {
                     alert("Invalid phone number for the selected country!");
-                    input.classList.add("error");
+                    newInput.classList.add("error");
                 } else {
-                    input.classList.remove("error");
+                    newInput.classList.remove("error");
                 }
-            }, 500)); 
+            }, 500));
 
- 
+
             var airportSelect = clonedRow.find('select[name="airport[]"]');
             var newAirportId = 'airport-' + contactCounter;
 
