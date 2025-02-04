@@ -852,6 +852,7 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
         // For BulkChange
         Route::post('/aircraf/bulk-change', [AircraftController::class, 'applyBulkChange'])->name('bulk-change')->middleware('can:Bulk Change Create');
+        Route::get('/aircraft-bulk-delete', [AircraftController::class, 'aircraftBulkDelete'])->name('bulk-change')->middleware('can:Bulk Change View');
         Route::delete('/aircraft/delete/{id}', [AircraftController::class, 'delete'])->name('aircraft.delete')->middleware('can:Aircraft Registration Delete');
         // Show Flight
         Route::get('/admin/aircraft_registration/show-flight/{id}', [AircraftController::class, 'aircraftShowFlight'])->name('aircraftShowFlight')->middleware('can:Show Flight View');
