@@ -72,39 +72,24 @@ class AirlineSettingController extends Controller
         ]);
     }
 
-    // ye code validation ke sath bilkul perfectly ha 
     // public function saveAirportFields(Request $request)
     // {
-    //     $validatedData = $request->validate([
-    //         'airport_id' => 'integer',
-    //         'airline_id' => 'integer',
-    //         'delay_tolerance' => 'string|max:50',
-    //         'flight_numbers' => 'string|max:255',
-    //         'delay_codes' => 'string|max:50',
-    //         'airline_operations_type' => 'string|max:50',
-    //         'flight_auto_created_by' => 'string|max:255',
-    //     ]);
-    //     // dd( $validatedData);
-
-    //     // Update or create the main airline setting
     //     $airlineSetting = AirlineSetting::updateOrCreate(
     //         [
-    //             'airline_id' => $validatedData['airline_id'],
-    //             'airport_id' => $validatedData['airport_id']
+    //             'airline_id' => $request->airline_id,
+    //             'airport_id' => $request->airport_id
     //         ],
     //         [
-    //             'delay_tol' => $validatedData['delay_tolerance'],
-    //             'flight_numbers' => $validatedData['flight_numbers'],
-    //             'delay_codes' => $validatedData['delay_codes'],
-    //             'airline_operations_type' => $validatedData['airline_operations_type'],
-    //             'flight_auto_created_by' => $validatedData['flight_auto_created_by'],
+    //             'delay_tol' => $request->delay_tolerance,
+    //             'flight_numbers' => $request->flight_numbers,
+    //             'delay_codes' => $request->delay_codes,
+    //             'airline_operations_type' => $request->airline_operations_type,
+    //             'flight_auto_created_by' => $request->flight_auto_created_by,
     //         ]
     //     );
 
-    //     // Clear existing cabins for this airline setting to avoid duplicates
     //     $airlineSetting->cabins()->delete();
 
-    //     // Define cabin types and save non-empty data
     //     $cabinTypes = ['first_class', 'business_class', 'economy_class', 'premium_economy'];
 
     //     foreach ($cabinTypes as $cabinType) {
@@ -112,7 +97,6 @@ class AirlineSettingController extends Controller
     //         $symbols = $request->input("symbol_{$cabinType}", []);
 
     //         foreach ($categories as $index => $category) {
-    //             // Only insert if both category and symbol are provided
     //             if (!empty($category) && isset($symbols[$index])) {
     //                 $airlineSetting->cabins()->create([
     //                     'cabin_type' => ucfirst(str_replace('_', ' ', $cabinType)),
@@ -127,43 +111,50 @@ class AirlineSettingController extends Controller
     //     return response()->json(['success' => true]);
     // }
 
-    // without validation
     public function saveAirportFields(Request $request)
     {
-        $airlineSetting = AirlineSetting::updateOrCreate(
-            [
-                'airline_id' => $request->airline_id,
-                'airport_id' => $request->airport_id
-            ],
-            [
-                'delay_tol' => $request->delay_tolerance,
-                'flight_numbers' => $request->flight_numbers,
-                'delay_codes' => $request->delay_codes,
-                'airline_operations_type' => $request->airline_operations_type,
-                'flight_auto_created_by' => $request->flight_auto_created_by,
-            ]
-        );
+        $selectedAirports = $request->input('selected_airports', []);
+        
+        if (empty($selectedAirports)) {
+            $selectedAirports = [$request->airport_id];
+        }
 
-        $airlineSetting->cabins()->delete();
+        foreach ($selectedAirports as $airportId) {
+            $airlineSetting = AirlineSetting::updateOrCreate(
+                [
+                    'airline_id' => $request->airline_id,
+                    'airport_id' => $airportId
+                ],
+                [
+                    'delay_tol' => $request->delay_tolerance,
+                    'flight_numbers' => $request->flight_numbers,
+                    'delay_codes' => $request->delay_codes,
+                    'airline_operations_type' => $request->airline_operations_type,
+                    'flight_auto_created_by' => $request->flight_auto_created_by,
+                ]
+            );
 
-        $cabinTypes = ['first_class', 'business_class', 'economy_class', 'premium_economy'];
+            $airlineSetting->cabins()->delete();
 
-        foreach ($cabinTypes as $cabinType) {
-            $categories = $request->input("category_{$cabinType}", []);
-            $symbols = $request->input("symbol_{$cabinType}", []);
+            $cabinTypes = ['first_class', 'business_class', 'economy_class', 'premium_economy'];
 
-            foreach ($categories as $index => $category) {
-                if (!empty($category) && isset($symbols[$index])) {
-                    $airlineSetting->cabins()->create([
-                        'cabin_type' => ucfirst(str_replace('_', ' ', $cabinType)),
-                        'category' => $category,
-                        'symbol' => $symbols[$index],
-                    ]);
+            foreach ($cabinTypes as $cabinType) {
+                $categories = $request->input("category_{$cabinType}", []);
+                $symbols = $request->input("symbol_{$cabinType}", []);
+
+                foreach ($categories as $index => $category) {
+                    if (!empty($category) && isset($symbols[$index])) {
+                        $airlineSetting->cabins()->create([
+                            'cabin_type' => ucfirst(str_replace('_', ' ', $cabinType)),
+                            'category' => $category,
+                            'symbol' => $symbols[$index],
+                        ]);
+                    }
                 }
             }
         }
 
-        Flasher::addSuccess('Settings and cabins updated successfully!');
+        Flasher::addSuccess('Settings and cabins updated successfully for selected airports!');
         return response()->json(['success' => true]);
     }
 
