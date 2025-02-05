@@ -319,7 +319,82 @@ class OrganizationController extends Controller
         if (count($positions) == 0) {
             return redirect()->back()->with('error', 'No positions found for the selected department.');
         }
-    
+
+        $data   =   [];
+        function getPositionsHierarchy($airport,&$data,$parentId = 0)
+        {
+            $positions = Position::with('employees')
+                ->where('parent_id', $parentId)
+                ->whereNull('deleted_at')
+                ->get();
+
+
+            foreach ($positions as $position) {
+                if (!empty($position->employees)) {
+                    $employees = $position->employees->where('airport_id',$airport->id);
+                    foreach ($employees as $key => $employee) {
+                        $data[] = [$airport->iata_code,$employee->id];
+                    }
+                }
+                $position->children = getPositionsHierarchy($airport,$data,$position->id);
+            }
+
+            return $positions;
+        }
+
+        $h_airports = Airport::select('id','icao_code','iata_code')->where('handling_airport', 1)->get();
+        foreach ($h_airports as $key => $airport) {
+            $positions = getPositionsHierarchy($airport,$data);
+        }
+        // Usage
+        dd($data);
+        // Airport::where)
+        /*foreach ($positions as $key => $position) {
+            echo $position->name;
+            echo "<br>";
+            if (!empty($position->employees)) {
+                foreach ($position->employees as $key => $employee) {
+                    echo $employee->name;
+                    echo "<br>";
+                }
+            }
+                    echo "=====<br>";
+            $positions2 = Position::with('children', 'employees')
+                ->where('parent_id', $position->id)
+                ->whereNull('deleted_at')
+                ->get();
+
+            foreach ($positions2 as $key => $position2) {
+                echo $position->name.' - '.$position2->name;
+                echo "<br>";
+                if (!empty($position2->employees)) {
+                    foreach ($position2->employees as $key => $employee) {
+                        echo $employee->name;
+                        echo "<br>";
+                    }
+                }
+                    echo "=====<br>";
+
+                $positions3 = Position::with('children', 'employees')
+                    ->where('parent_id', $position2->id)
+                    ->whereNull('deleted_at')
+                    ->get();
+                foreach ($positions3 as $key => $position3) {
+                    echo $position->name.' - '.$position2->name.' - '.$position3->name;
+                    echo "<br>";
+
+                    if (!empty($position3->employees)) {
+                        foreach ($position3->employees as $key => $employee) {
+                            echo $employee->name;
+                            echo "<br>";
+                        }
+                    }
+                    echo "=====<br>";
+                }
+            }
+        }*/
+
+        die();
         $departments = Department::all();
     
         $data = [];
