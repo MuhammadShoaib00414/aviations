@@ -66,8 +66,6 @@ class Employee extends Model
         'emergency_contact_name',
         'emergency_contact_number',
         'bypass_proxy'
-
-
     ];
     public function reportingPosition()
     {

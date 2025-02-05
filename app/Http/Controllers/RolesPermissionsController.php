@@ -272,9 +272,15 @@ class RolesPermissionsController extends Controller
         // dd($request->all());
         $request->validate([
             'name' => 'required|unique:roles,name',
+            'role_level' => 'required',
         ]);
 
-        $role = Role::create(['name' => $request->input('name')]);
+        // $role = Role::create(['name' => $request->input('name' , 'role_level' => $request->input('role_level')]);
+        $role = Role::create([
+            'name' => $request->input('name'),
+            'role_level' => $request->input('role_level')
+        ]);
+        
         $role->syncPermissions($request->input('permissions'));
         if ($role) {
             return redirect()->back()->with('success', 'Role permission assigned successfully');
@@ -414,11 +420,16 @@ class RolesPermissionsController extends Controller
                 'required',
                 'string',
                 Rule::unique('roles')->ignore($id),
+            ],
+            'role_level' => [
+                'required',
+                'integer',
+                'between:1,10',
             ]
         ]);
 
         $role = Role::findOrFail($id);
-        $role->update(['name' => $request->input('name')]);
+        $role->update(['name' => $request->input('name') , 'role_level' => $request->input('role_level')]);
 
         $syncStatus = $role->syncPermissions($request->input('permissions', [])); // Sync permissions
 
