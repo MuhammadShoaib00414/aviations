@@ -58,7 +58,7 @@
     ?>
     <div class="row">
         <div class="col-xl-12 mt-4">
-            @include('pages.apps.hr-module.staff-list.profile.employee-header')
+            {{-- @include('pages.apps.hr-module.staff-list.profile.employee-header') --}}
             <div class="card">
                 <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist" id="useradd-sidenav">
                     <li class="nav-item-inner" role="presentation">

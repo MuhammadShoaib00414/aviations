@@ -198,25 +198,25 @@
                 input.value = formattedNumber;
             }
 
-            // // Validation on blur
-            // input.addEventListener("blur", function() {
-            //     if (!iti.isValidNumber()) {
-            //         alert("Invalid phone number for the selected country!");
-            //         input.classList.add("error");
-            //     } else {
-            //         input.classList.remove("error");
-            //     }
-            // });
-
-
-            input.addEventListener("input", debounce(function() {
+            // Validation on blur
+            input.addEventListener("blur", function() {
                 if (!iti.isValidNumber()) {
                     alert("Invalid phone number for the selected country!");
                     input.classList.add("error");
                 } else {
                     input.classList.remove("error");
                 }
-            }, 500));
+            });
+
+
+            // input.addEventListener("input", debounce(function() {
+            //     if (!iti.isValidNumber()) {
+            //         alert("Invalid phone number for the selected country!");
+            //         input.classList.add("error");
+            //     } else {
+            //         input.classList.remove("error");
+            //     }
+            // }, 500));
 
 
             input.addEventListener("input", function() {
@@ -253,88 +253,6 @@
 
         var contactCounter = {{ $contact_airline->count() }};
 
-        //         $('#addContact').on('click', function(e) {
-        //     e.preventDefault();
-        //     var clonedRow = $('.contact-row').first().clone();
-
-        //     // Clear values for the cloned row inputs
-        //     clonedRow.find('input').val('');
-
-        //     // Create unique phone input
-        //     var phoneInput = clonedRow.find('input[type="tel"]');
-        //     var newPhoneId = 'phone-' + contactCounter;
-
-        //     phoneInput.attr('id', newPhoneId);
-        //     phoneInput.val('').removeAttr('value');
-        //     phoneInput.removeClass('iti');
-        //     phoneInput.siblings('.iti__flag-container').remove();
-
-        //     if (phoneInput.data("iti")) {
-        //         phoneInput.data("iti").destroy();
-        //     }
-
-        //     // Append the cloned row to the container
-        //     $('#contact-container').append(clonedRow);
-
-        //     // Show only the remove button for the newly added row
-        //     clonedRow.find('.remove-contact').show();
-
-        //     // Hide remove button for the first row (if it's the first contact row)
-        //     if (contactCounter === 1) {
-        //         clonedRow.find('.remove-contact').hide();
-        //     }
-
-        //     contactCounter++;
-
-        //     var newInput = document.querySelector("#" + newPhoneId);
-        //     var iti = window.intlTelInput(newInput, {
-        //         initialCountry: "de",
-        //         preferredCountries: ["de", "es"],
-        //         separateDialCode: true,
-        //         utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",
-        //     });
-
-        //     $(newInput).data("iti", iti);
-
-        //     // Reset phone input value
-        //     setTimeout(function() {
-        //         iti.setNumber('');
-        //         $(newInput).val('');
-        //     }, 100);
-
-        //     newInput.addEventListener("input", function() {
-        //         let formattedNumber = iti.getNumber(intlTelInputUtils.numberFormat.NATIONAL);
-        //         if (formattedNumber) {
-        //             newInput.value = formattedNumber;
-        //         }
-        //     });
-
-        //     newInput.addEventListener("input", debounce(function() {
-        //         if (!iti.isValidNumber()) {
-        //             alert("Invalid phone number for the selected country!");
-        //             newInput.classList.add("error");
-        //         } else {
-        //             newInput.classList.remove("error");
-        //         }
-        //     }, 500));
-
-        //     // Initialize select2 for airport dropdown
-        //     var airportSelect = clonedRow.find('select[name="airport[]"]');
-        //     var newAirportId = 'airport-' + contactCounter;
-
-        //     airportSelect.attr('id', newAirportId);
-        //     airportSelect.val('');
-        //     airportSelect.next('.select2-container').remove(); // Remove previous select2 instance
-
-        //     $('#' + newAirportId).select2({
-        //         minimumResultsForSearch: Infinity,
-        //         maximumSelectionLength: 2,
-        //         placeholder: 'Select Airport',
-        //         dropdownAutoWidth: true,
-        //         templateResult: formatOption,
-        //         templateSelection: formatSelection
-        //     });
-        // });
 
         $('#addContact').on('click', function(e) {
             e.preventDefault();
@@ -362,13 +280,7 @@
 
             clonedRow.find('.remove-contact').show();
 
-
-            if (contactCounter === 1) {
-                clonedRow.find('.remove-contact').hide();
-            }
-
             contactCounter++;
-
 
             var newInput = document.querySelector("#" + newPhoneId);
             var iti = window.intlTelInput(newInput, {

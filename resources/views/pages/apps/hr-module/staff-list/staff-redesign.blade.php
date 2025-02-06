@@ -45,7 +45,7 @@
 
 
                             <div class="table-responsive ">
-                                <table class="table tableStandard" id="pc-dt-simple">
+                                <table class="table tableStandard fixed" id="pc-dt-simple">
                                     <thead class="">
                                     <tr>
 
@@ -102,7 +102,7 @@
                                                 @if($read->viewed_at)
                                                     {{date('d-M-Y', strtotime($read->viewed_at))}}
                                                 @else
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"--}}
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                                          fill="currentColor" class="bi bi-x-lg text-danger w-15px h-16px"
                                                          viewBox="0 0 16 16">
                                                         <path
