@@ -1092,8 +1092,8 @@ class RosterController extends Controller
                     ]);
                 }
 
-                $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $flight_id)->pluck('id');
-                RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
+                // $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $flight_id)->pluck('id');
+                // RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
 
                 if ($employee_id) {
 
