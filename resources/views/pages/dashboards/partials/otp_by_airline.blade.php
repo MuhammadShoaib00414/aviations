@@ -10,7 +10,7 @@
             </h3>
             <!--end::Title-->
         </div>
-        <div class="card-body px-5 pt-1 mb-3 arilinePunctualityCol mh-275px overflow-auto">
+        <div class="card-body px-xxl-5 px-lg-0 t-1 mb-3 arilinePunctualityCol mh-275px overflow-auto">
 
 
             @foreach ($arrivalAirlineData as $airlineId => $data)
@@ -18,7 +18,7 @@
                  $airline = \App\Models\Admin\Airline::find($airlineId);
                 @endphp
                 <div class="d-flex flex-stack">
-                    <div class="d-flex flex-column align-items-center me-3">
+                    <div class="d-flex flex-column align-items-center me-0">
                         <img class="ops-airline-logo w-80px"
                              src="{{ asset('storage/airline_img/' .$airline->picture) }}">
                         <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">
@@ -68,14 +68,14 @@
             </h3>
         </div>
 
-        <div class="card-body px-5 pt-1 mb-3 arilinePunctualityCol mh-275px overflow-auto">
+        <div class="card-body px-xxl-5 px-lg-0 t-1 mb-3 arilinePunctualityCol mh-275px overflow-auto">
 
             @foreach ($departureAirlineData as $airlineId => $data)
                 @php
                     $airline = \App\Models\Admin\Airline::find($airlineId);
                 @endphp
                 <div class="d-flex flex-stack">
-                    <div class="d-flex flex-column align-items-center me-3">
+                    <div class="d-flex flex-column align-items-center me-0">
                         <img class="ops-airline-logo w-80px"
                              src="{{ asset('storage/airline_img/' .$airline->picture) }}">
                         <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">

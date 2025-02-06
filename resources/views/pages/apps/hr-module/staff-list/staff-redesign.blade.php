@@ -19,15 +19,15 @@
             </ul>
         </div>
     </div>
-
-
-
     <style>
         .cursor-pointer {
             cursor: pointer;
         }
         .form-check-input[type=checkbox] {
     border-radius: 0.25em;
+}
+#pc-dt-simple tr{
+    background-color: white !important
 }
     </style>
 
@@ -45,18 +45,18 @@
 
 
                             <div class="table-responsive ">
-                                <table class="table tableStandard" id="pc-dt-simple">
+                                <table class="table tableStandard fixed" id="pc-dt-simple">
                                     <thead class="">
                                     <tr>
 
-                                        <th class="px-4 py-1">{{ __('No') }}</th>
-                                        <th class="px-4 py-1">{{ __('Name') }}</th>
-                                        <th class="px-4 py-1">{{ __('Airline') }}</th>
-                                        <th class="px-4 py-1">{{ __('Created') }}</th>
-                                        <th class="px-4 py-1" nowrap="nowrap">{{ __('Last Viewed') }}</th>
-                                        <th class="px-4 py-1">{{ __('Actions') }}</th>
-                                        <th class="px-4 py-1" nowrap="nowrap">{{ __('Viewed & Signed') }}</th>
-                                        <th class="px-4 py-1"></th>
+                                        <th class="px-4 py-1 align-middle">{{ __('No') }}</th>
+                                        <th class="px-4 py-1 align-middle">{{ __('Name') }}</th>
+                                        <th class="px-4 py-1 align-middle">{{ __('Airline') }}</th>
+                                        <th class="px-4 py-1 align-middle">{{ __('Created') }}</th>
+                                        <th class="px-4 py-1 align-middle" nowrap="nowrap">{{ __('Last Viewed') }}</th>
+                                        <th class="px-4 py-1 align-middle">{{ __('Actions') }}</th>
+                                        <th class="px-4 py-1 align-middle" nowrap="nowrap">{{ __('Viewed & Signed') }}</th>
+                                        <th class="px-4 py-1 align-middle"></th>
 
                                     </tr>
                                     </thead>
@@ -94,15 +94,15 @@
 
                                         @endphp
                                         <tr>
-                                            <td>{{ $loop->iteration }}</td>
-                                            <td class="text-nowrap text-start">{{$read->library->name ?? '-'}} </td>
-                                            <td class="text-nowrap text-start">{{$airlineName}} </td>
-                                            <td class="text-nowrap">{{date('d-M-Y h:i', strtotime($read->created_at))}}</td>
-                                            <td>
+                                            <td style="border: 1px solid #ddd !important;">{{ $loop->iteration }}</td>
+                                            <td style="border: 1px solid #ddd !important;" class="text-nowrap text-start">{{$read->library->name ?? '-'}} </td>
+                                            <td style="border: 1px solid #ddd !important;" class="text-nowrap text-start">{{$airlineName}} </td>
+                                            <td style="border: 1px solid #ddd !important;" class="text-nowrap">{{date('d-M-Y h:i', strtotime($read->created_at))}}</td>
+                                            <td style="border: 1px solid #ddd !important;" class="text-center">
                                                 @if($read->viewed_at)
                                                     {{date('d-M-Y', strtotime($read->viewed_at))}}
                                                 @else
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"--}}
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                                          fill="currentColor" class="bi bi-x-lg text-danger w-15px h-16px"
                                                          viewBox="0 0 16 16">
                                                         <path
@@ -111,7 +111,7 @@
                                                     </svg>
                                                 @endif
                                             </td>
-                                            <td>
+                                            <td style="border: 1px solid #ddd !important;">
 
                                                 <div class="btn-group btn-group-sx p-0" role="group"
                                                      aria-label="Basic example">
@@ -128,9 +128,9 @@
                                             </td>
 
                                             @if($read->signed_at)
-                                                <td>{{date('d-M-Y', strtotime($read->signed_at))}}</td>
+                                                <td style="border: 1px solid #ddd !important;">{{date('d-M-Y', strtotime($read->signed_at))}}</td>
                                             @else
-                                                <td><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                <td style="border: 1px solid #ddd !important;"  class="text-center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                                          fill="currentColor" class="bi bi-x-lg text-danger w-15px h-16px"
                                                          viewBox="0 0 16 16">
                                                         <path
@@ -138,7 +138,7 @@
                                                         </path>
                                                     </svg>
                                                 </td>
-                                                <td class="text-start">
+                                                <td style="border: 1px solid #ddd !important;" class="text-start">
                                                     <div class="text-danger text-nowrap">
                                                         Please view or download the document and then sign it.
                                                     </div>
@@ -147,7 +147,7 @@
                                                         <span class="ms-2">Check here to indicate that you have read and signed the document</span>
                                                     </div>
                                                     <div class="btn-group confirmBtn btn-group-sx p-0" role="group" aria-label="Basic example">
-                                                        <button type="button" class="greenBtn confirmBtn rounded-start" data-id="{{ $read->id }}">Confirm</button>
+                                                        <button type="button" class="greenBtn confirmBtn rounded" data-id="{{ $read->id }}">Confirm</button>
                                                     </div>
                                                 </td>
                                             @endif
