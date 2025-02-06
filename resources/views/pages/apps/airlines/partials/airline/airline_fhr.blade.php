@@ -46,8 +46,8 @@
     .airline-option span.airline-option-icao {width: 27px;}
 
     .airport-option span {display: inline-block;}
-    .airport-option span.airport-option-iata {width: 35px;}
-    .airport-option span.airport-option-icao {width: 35px;}
+    .airport-option span.airport-option-iata {width: 30px;}
+    .airport-option span.airport-option-icao {width: 30px;}
 </style>
 <div class="add-button px-1 col-12 col-lg-12 text-center text-md-start desk">
     <div class="card my-2">
@@ -498,8 +498,8 @@
         } else {
             return $(
                 '<div class="airport-option">' +
-                '<span class="airport-option-icao">' + (option.element.dataset.icao || ' ') + '</span> | ' +
-                '<span class="airport-option-iata">' + option.element.dataset.iata + '</span>' +
+                '<span class="airport-option-icao">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
                 '</div>'
             );
         }
