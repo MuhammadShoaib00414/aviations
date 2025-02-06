@@ -48,19 +48,20 @@
                     </div>
                 </div>
             </div>
-            <div class=" col-lg-1 col-xl-1 my-2 col-sm-6 ">
-                {{-- <div class="input-group">
+            {{-- <div class=" col-lg-2 col-xl-2 my-2 col-sm-6 ">
+                <div class="input-group">
                     <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="group_id" multiple="multiple">
                         @foreach ($departments as $department)
                             <option value="{{ $department->id }}" class="group-option" >{{ $department->name }}</option>
                         @endforeach
                     </select>
                     <label class="user-label">Department</label>
-                </div> --}}
-                <button id="resetDraff" type="submit" class="submitButton h-30px submitButton-red d-flex justify-content-between ms-0 align-items-center  float-end me-0">Reset<i class="fa-save fa-solid"></i></button>
-            </div>
-            <div class=" col-lg-1 col-xl-1 px-0 my-2 col-sm-6">
-            <button id="saveDraff" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center  float-end me-0">Save<i class="fa-save fa-solid"></i></button>
+                </div> 
+            </div> --}}
+            <div class=" col-lg-3 col-xl-3 px-0 my-2 col-sm-6">
+                <button id="resetDraff" type="submit" class="submitButton h-30px submitButton-red d-flex justify-content-between  align-items-center  float-end ">Reset<i class="fa-save fa-solid"></i></button>
+                <button id="saveDraff" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Save<i class="fa-save fa-solid"></i></button>
+                <button id="publishData" type="submit" class="submitButton h-30px submitButton-blue d-flex justify-content-between  align-items-center  float-end ">Publish<i class="fa-save fa-solid"></i></button>
                 {{-- <div class="input-group">
                     <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
                         @foreach ($airlines as $airline)
@@ -260,6 +261,31 @@
                     });
                 }
             });
+
+            jQuery('#publishData').on('click', function() {
+                let airport_id = $('#airport').find(":selected").val();
+                let date = $('.dateFilter').val();
+                if(airport_id){
+                    $('#loader').show()
+                    $.ajax({
+                        url: '{{ route('admin.staffSequencePublishData') }}',
+                        method: 'post',
+                        data: {
+                            'airport_id': airport_id,
+                            'date': date,
+                        },
+                        success: function (data) {
+                            $('#loader').hide();
+                        },
+                        error: function (xhr, status, error) {
+                            $('#loader').hide();
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add draff ";
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
+                    });
+                }
+            });
+            
             
             jQuery('#resetDraff').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();

@@ -32,6 +32,7 @@
             padding: 0.25rem 0.25rem 0.1rem 0.25rem;
             font-size: 0.75rem;
         }
+
         /* .select2-results__option {
             font-size: 12px
         } */
@@ -40,14 +41,24 @@
             margin-top: 2px !important;
             padding-left: 3px !important;
         }
+
         .ms-options-wrap {
-        display: flex;
-        justify-content: center
-    }
-            .airline-option span {display: inline-block;}
-            .airline-option span.airline-option-iata {width: 20px;}
-            .airline-option span.airline-option-icao {width: 27px;}
-    
+            display: flex;
+            justify-content: center
+        }
+
+        .airline-option span {
+            display: inline-block;
+        }
+
+        .airline-option span.airline-option-iata {
+            width: 20px;
+        }
+
+        .airline-option span.airline-option-icao {
+            width: 27px;
+        }
+
     </style>
     @section('title')
         Aircraft Registration
@@ -77,22 +88,23 @@
 
         <li class="nav-item-inner px-0" role="presentation">
             <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                role="tab" aria-selected="false" href="#certificates" data-bs-toggle="tab" tabindex="-1">
+                    role="tab" aria-selected="false" href="#certificates" data-bs-toggle="tab" tabindex="-1">
                 Certificates
             </button>
         </li>
         @can('Engine View')
-        <li class="nav-item-inner px-0" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                role="tab" aria-selected="false" href="#engine" data-bs-toggle="tab" tabindex="-1">
-                Engine
-            </button>
-        </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <button
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    role="tab" aria-selected="false" href="#engine" data-bs-toggle="tab" tabindex="-1">
+                    Engine
+                </button>
+            </li>
         @endcan
     </ul>
 
     <div class="modal fade" id="addNewaircraftreg" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
+         aria-hidden="true">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-content bg-light">
@@ -102,7 +114,7 @@
                             Add Aircraft Registration
                         </h5>
                         <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
+                                aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -117,7 +129,7 @@
                                         <label class=" w-325px">Name</label>
                                         <div class="input-group ">
                                             <input type="text" id="name" name="text" autocomplete="off"
-                                                class="input rounded w-200px" value="">
+                                                   class="input rounded w-200px" value="">
                                         </div>
 
                                     </div>
@@ -126,7 +138,7 @@
                                         <label class=" w-325px">MVT Name</label>
                                         <div class="input-group ">
                                             <input type="text" id="mvt_name" name="text" autocomplete="off"
-                                                class="input rounded w-200px" value="">
+                                                   class="input rounded w-200px" value="">
                                         </div>
 
                                     </div>
@@ -135,26 +147,37 @@
                                         <label class=" w-325px">HEX Code</label>
                                         <div class="input-group ">
                                             <input type="Email" id="hex_code" name="text" autocomplete="off"
-                                                class="input rounded w-200px" value="">
+                                                   class="input rounded w-200px" value="">
                                         </div>
 
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
-                                        <label class=" w-325px">Airline</label>
+                                        <label class=" w-325px">Owner Operator</label>
                                         <div class="input-group">
-                                            {{-- <select type="text" class="input rounded w-200px" data-control="select2"
-                                                id="airline_id">
-                                                <option value="" selected="" disabled="">Select Airline</option>
+                                            <select class="input rounded w-200px" id="owner_operator_id"
+                                                    data-control="select2" data-placeholder="Select Owner Operator">
+                                                <option value=""></option>
                                                 @foreach ($airlines as $airline)
-                                                    <option value="{{ $airline->id }}">
-                                                        {{ $airline->iata . ' - ' . $airline->icao . ' - ' . $airline->name }}
+                                                    <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                                            data-icao="{{ $airline->icao }}"
+                                                            data-name="{{ $airline->name }}">
+                                                        {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
                                                     </option>
                                                 @endforeach
-                                            </select> --}}
-                                            <select class="input rounded w-200px" id="airline_id" data-control="select2" data-placeholder="Select airline">
-                                                <option value=""></option> 
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-10 d-flex mt-4">
+                                        <label class=" w-325px">Airline</label>
+                                        <div class="input-group">
+                                            <select class="input rounded w-200px" id="airline_id" data-control="select2"
+                                                    data-placeholder="Select airline">
+                                                <option value=""></option>
                                                 @foreach ($airlines as $airline)
-                                                    <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}" data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                                    <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                                            data-icao="{{ $airline->icao }}"
+                                                            data-name="{{ $airline->name }}">
                                                         {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
                                                     </option>
                                                 @endforeach
@@ -165,7 +188,7 @@
                                         <label class="w-325px">Type</label>
                                         <div class="input-group">
                                             <select id="aircraft_type" class="input rounded w-200px"
-                                                data-control="select2">
+                                                    data-control="select2">
                                                 <option value="" selected disabled="">Select Type</option>
                                             </select>
                                         </div>
@@ -175,7 +198,7 @@
                                         <label class=" w-325px">Engine</label>
                                         <div class="input-group">
                                             <select type="text" class="input rounded w-200px"
-                                                data-control="select2" id="engine_id">
+                                                    data-control="select2" id="engine_id">
                                                 <option value="" selected="" disabled="">Select Engine
                                                 </option>
                                                 @foreach ($engines as $engine)
@@ -191,15 +214,16 @@
                                         <label class=" w-325px">Delivery Date</label>
                                         <div class="input-group ">
                                             <input type="text" id="delivery_date" name="text"
-                                                autocomplete="off" class="input rounded w-200px datepicker" value="">
+                                                   autocomplete="off" class="input rounded w-200px datepicker" value="">
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
 
                                         <label class=" w-325px">Description</label>
                                         <div class="input-group ">
-                                            <textarea type="text area" id="description" name="text" autocomplete="off" class="input rounded w-200px"
-                                                value=""></textarea>
+                                            <textarea type="text area" id="description" name="text" autocomplete="off"
+                                                      class="input rounded w-200px"
+                                                      value=""></textarea>
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
@@ -207,7 +231,7 @@
                                         <label class=" w-325px">Construction Number MSN</label>
                                         <div class="input-group ">
                                             <input type="text" id="msn" name="text" autocomplete="off"
-                                                class="input rounded w-200px" value="">
+                                                   class="input rounded w-200px" value="">
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
@@ -215,21 +239,21 @@
                                         <label class=" w-325px">Line Number</label>
                                         <div class="input-group">
                                             <input type="text" id="line_number" name="text" autocomplete="off"
-                                                class="input rounded w-200px" value="">
+                                                   class="input rounded w-200px" value="">
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
                                         <label class=" w-325px">First Flight</label>
                                         <div class="input-group">
                                             <input type="text" id="first_flight" name="text"
-                                                autocomplete="off" class="input rounded w-200px datepicker" value="">
+                                                   autocomplete="off" class="input rounded w-200px datepicker" value="">
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
                                         <label class=" w-325px">Airline Status</label>
                                         <div class="input-group">
                                             <select id="status_select" data-control="select2" type="text"
-                                                class="input rounded w-200px">
+                                                    class="input rounded w-200px">
                                                 <option value="" selected="" disabled="">Select Status
                                                 </option>
 
@@ -240,7 +264,7 @@
                                         <label class=" w-325px">Noise Category</label>
                                         <div class="input-group ">
                                             <input type="text" id="noise_category" name="text"
-                                                autocomplete="off" class="input rounded w-200px" value="">
+                                                   autocomplete="off" class="input rounded w-200px" value="">
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
@@ -248,7 +272,7 @@
                                         </label>
                                         <div class="input-group ">
                                             <input type="text" id="cargo_compartments" name="text"
-                                                autocomplete="off" class="input rounded w-200px" value="">
+                                                   autocomplete="off" class="input rounded w-200px" value="">
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
@@ -256,7 +280,7 @@
                                         </label>
                                         <div class="input-group ">
                                             <input type="text" id="cargo_volume" name="text"
-                                                autocomplete="off" class="input rounded w-200px" value="">
+                                                   autocomplete="off" class="input rounded w-200px" value="">
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
@@ -264,15 +288,16 @@
                                         </label>
                                         <div class="input-group ">
                                             <input type="text" id="hourly_fuel_consumption" name="text"
-                                                autocomplete="off" class="input rounded w-200px" value="">
+                                                   autocomplete="off" class="input rounded w-200px" value="">
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
                                         <label class=" w-325px">Email Recipients
                                         </label>
                                         <div class="input-group ">
-                                            <textarea type="text area" id="email_recipients" name="text" autocomplete="off" class="input rounded w-200px"
-                                                value=""></textarea>
+                                            <textarea type="text area" id="email_recipients" name="text"
+                                                      autocomplete="off" class="input rounded w-200px"
+                                                      value=""></textarea>
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
@@ -280,7 +305,7 @@
                                         <div class="input-group">
                                             <span class="d-flex">
                                                 <input type="checkbox" id="stop_emails" name="text"
-                                                    class="input rounded w-20px h-20px">
+                                                       class="input rounded w-20px h-20px">
                                             </span>
                                         </div>
                                     </div>
@@ -290,32 +315,32 @@
                                 <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="true" href="#firstclass"
-                                            data-bs-toggle="tab"
-                                            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active">
+                                           data-bs-toggle="tab"
+                                           class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active">
                                             First Class (F)
                                             <span class="underline"></span>
                                         </a>
                                     </li>
                                     <li class="nav-item-inner ms-2" role="presentation">
                                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                                            role="tab" aria-selected="false" href="#businessclass"
-                                            data-bs-toggle="tab" tabindex="-1">
+                                           role="tab" aria-selected="false" href="#businessclass"
+                                           data-bs-toggle="tab" tabindex="-1">
                                             Business Class (B)
                                             <span class="underline"></span>
                                         </a>
                                     </li>
                                     <li class="nav-item-inner ms-2" role="presentation">
                                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                                            role="tab" aria-selected="false" href="#premiumeconomyclass"
-                                            data-bs-toggle="tab" tabindex="-1">
+                                           role="tab" aria-selected="false" href="#premiumeconomyclass"
+                                           data-bs-toggle="tab" tabindex="-1">
                                             Premium Economy Class (W)
                                             <span class="underline"></span>
                                         </a>
                                     </li>
                                     <li class="nav-item-inner ms-0" role="presentation">
                                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                                            role="tab" aria-selected="false" href="#economyclass"
-                                            data-bs-toggle="tab" tabindex="-1">
+                                           role="tab" aria-selected="false" href="#economyclass"
+                                           data-bs-toggle="tab" tabindex="-1">
                                             Economy Class (Y)
                                             <span class="underline"></span>
                                         </a>
@@ -325,7 +350,7 @@
 
                                 <div class="tab-content">
                                     <div class="tab-pane fade show active" id="firstclass" role="tabpanel"
-                                        aria-labelledby="flightsTab-tab">
+                                         aria-labelledby="flightsTab-tab">
 
                                         <div class="row">
 
@@ -334,8 +359,8 @@
                                                 <label class=" w-375px">Capactiy</label>
                                                 <div class="input-group ">
                                                     <input type="text" name="text" id="f_capacity"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
 
                                             </div>
@@ -343,8 +368,8 @@
                                                 <label class=" w-375px">Row Starts</label>
                                                 <div class="input-group ">
                                                     <input type="text" name="text" id="f_row_starts"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
 
                                             </div>
@@ -352,8 +377,8 @@
                                                 <label class=" w-375px">Row End</label>
                                                 <div class="input-group ">
                                                     <input type="text" name="text" id="f_row_end"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
 
                                             </div>
@@ -363,18 +388,18 @@
                                                 <div class="d-flex align-items-center">
                                                     <div class="input-group w-80px">
                                                         <input type="text" name="text" id="f_seat_letters"
-                                                            autocomplete="off" class="input rounded h-25px w-40px"
-                                                            value="">
+                                                               autocomplete="off" class="input rounded h-25px w-40px"
+                                                               value="">
                                                     </div>
                                                     <div class="input-group w-80px">
                                                         <input type="text" name="text" id="f_seat_letters_2"
-                                                            autocomplete="off" class="input rounded h-25px w-40px"
-                                                            value="">
+                                                               autocomplete="off" class="input rounded h-25px w-40px"
+                                                               value="">
                                                     </div>
                                                     <div class="input-group w-80px">
                                                         <input type="text" name="text" id="f_seat_letters_3"
-                                                            autocomplete="off" class="input rounded h-25px w-40px"
-                                                            value="">
+                                                               autocomplete="off" class="input rounded h-25px w-40px"
+                                                               value="">
                                                     </div>
                                                 </div>
                                             </div>
@@ -385,8 +410,8 @@
                                                 </label>
                                                 <div class="input-group ">
                                                     <input type="text" name="text" id="f_empty_rows"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
 
                                             </div>
@@ -395,8 +420,8 @@
                                                 </label>
                                                 <div class="input-group ">
                                                     <input type="text" name="text" id="f_empty_seats"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
 
                                             </div>
@@ -405,8 +430,8 @@
                                                 </label>
                                                 <div class="input-group ">
                                                     <input type="text" name="text" id="f-extra_seat"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
 
                                             </div>
@@ -416,7 +441,7 @@
                                                 </label>
                                                 <div class="form-check form-switch">
                                                     <input class="form-check-input " id="flexi_config"
-                                                        type="checkbox" role="switch" id="flexSwitchCheckDefault">
+                                                           type="checkbox" role="switch" id="flexSwitchCheckDefault">
                                                 </div>
 
                                             </div>
@@ -425,8 +450,8 @@
                                                 </label>
                                                 <div class="input-group ">
                                                     <input type="text" name="text" id="f_number_decks"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
 
                                             </div>
@@ -436,7 +461,7 @@
                                                     <span class="d-flex">
 
                                                         <input type="checkbox" id="f_default_configuration"
-                                                            name="text" class="input rounded w-20px h-20px">
+                                                               name="text" class="input rounded w-20px h-20px">
 
                                                     </span>
                                                 </div>
@@ -450,31 +475,31 @@
 
                                 <div class="tab-content">
                                     <div class="tab-pane fade" id="businessclass" role="tabpanel"
-                                        aria-labelledby="flightsTab-tab">
+                                         aria-labelledby="flightsTab-tab">
                                         <div class="row">
                                             <input type="hidden" id="bussiness_class" value="bussiness_class">
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Capacity</label>
                                                 <div class="input-group">
                                                     <input type="text" id="b_capacity" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Row Starts</label>
                                                 <div class="input-group">
                                                     <input type="text" id="b_row_starts" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Row End</label>
                                                 <div class="input-group">
                                                     <input type="text" id="b_row_end" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
@@ -482,18 +507,18 @@
                                                 <div class="d-flex align-items-center">
                                                     <div class="input-group w-80px">
                                                         <input type="text" id="b_seat_letters_1" name="text"
-                                                            autocomplete="off" class="input rounded h-25px w-40px"
-                                                            value="">
+                                                               autocomplete="off" class="input rounded h-25px w-40px"
+                                                               value="">
                                                     </div>
                                                     <div class="input-group w-80px">
                                                         <input type="text" id="b_seat_letters_2" name="text"
-                                                            autocomplete="off" class="input rounded h-25px w-40px"
-                                                            value="">
+                                                               autocomplete="off" class="input rounded h-25px w-40px"
+                                                               value="">
                                                     </div>
                                                     <div class="input-group w-80px">
                                                         <input type="text" id="b_seat_letters_3" name="text"
-                                                            autocomplete="off" class="input rounded h-25px w-40px"
-                                                            value="">
+                                                               autocomplete="off" class="input rounded h-25px w-40px"
+                                                               value="">
                                                     </div>
                                                 </div>
                                             </div>
@@ -501,46 +526,46 @@
                                                 <label class="w-375px">Empty Rows</label>
                                                 <div class="input-group">
                                                     <input type="text" id="b_empty_rows" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Empty Seats</label>
                                                 <div class="input-group">
                                                     <input type="text" id="b_empty_seats" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Extra Space</label>
                                                 <div class="input-group">
                                                     <input type="text" id="b_extra_seat" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-225px">Flexi Config</label>
                                                 <div class="form-check form-switch">
                                                     <input class="form-check-input" id="b_flexi_config"
-                                                        type="checkbox" role="switch">
+                                                           type="checkbox" role="switch">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Number Of Decks</label>
                                                 <div class="input-group">
                                                     <input type="text" id="b_number_decks" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Set As Aircraft Default Configuration</label>
                                                 <div class="input-group">
                                                     <input type="checkbox" id="b_default_configuration"
-                                                        name="text" class="input rounded w-20px h-20px">
+                                                           name="text" class="input rounded w-20px h-20px">
                                                 </div>
                                             </div>
                                         </div>
@@ -549,30 +574,30 @@
 
                                 <div class="tab-content">
                                     <div class="tab-pane fade" id="premiumeconomyclass" role="tabpanel"
-                                        aria-labelledby="flightsTab-tab">
+                                         aria-labelledby="flightsTab-tab">
                                         <div class="row">
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Capacity</label>
                                                 <div class="input-group">
                                                     <input type="text" id="p_capacity" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Row Starts</label>
                                                 <div class="input-group">
                                                     <input type="text" id="p_row_starts" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Row End</label>
                                                 <div class="input-group">
                                                     <input type="text" id="p_row_end" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
@@ -580,18 +605,18 @@
                                                 <div class="d-flex align-items-center">
                                                     <div class="input-group w-80px">
                                                         <input type="text" id="p_seat_letters_1" name="text"
-                                                            autocomplete="off" class="input rounded h-25px w-40px"
-                                                            value="">
+                                                               autocomplete="off" class="input rounded h-25px w-40px"
+                                                               value="">
                                                     </div>
                                                     <div class="input-group w-80px">
                                                         <input type="text" id="p_seat_letters_2" name="text"
-                                                            autocomplete="off" class="input rounded h-25px w-40px"
-                                                            value="">
+                                                               autocomplete="off" class="input rounded h-25px w-40px"
+                                                               value="">
                                                     </div>
                                                     <div class="input-group w-80px">
                                                         <input type="text" id="p_seat_letters_3" name="text"
-                                                            autocomplete="off" class="input rounded h-25px w-40px"
-                                                            value="">
+                                                               autocomplete="off" class="input rounded h-25px w-40px"
+                                                               value="">
                                                     </div>
                                                 </div>
                                             </div>
@@ -599,46 +624,46 @@
                                                 <label class="w-375px">Empty Rows</label>
                                                 <div class="input-group">
                                                     <input type="text" id="p_empty_rows" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Empty Seats</label>
                                                 <div class="input-group">
                                                     <input type="text" id="p_empty_seats" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Extra Space</label>
                                                 <div class="input-group">
                                                     <input type="text" id="p_extra_seat" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-225px">Flexi Config</label>
                                                 <div class="form-check form-switch">
                                                     <input class="form-check-input" id="p_flexi_config"
-                                                        type="checkbox" role="switch">
+                                                           type="checkbox" role="switch">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Number Of Decks</label>
                                                 <div class="input-group">
                                                     <input type="text" id="p_number_decks" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Set As Aircraft Default Configuration</label>
                                                 <div class="input-group">
                                                     <input type="checkbox" id="p_default_configuration"
-                                                        name="text" class="input rounded w-20px h-20px">
+                                                           name="text" class="input rounded w-20px h-20px">
                                                 </div>
                                             </div>
                                         </div>
@@ -647,30 +672,30 @@
 
                                 <div class="tab-content">
                                     <div class="tab-pane fade" id="economyclass" role="tabpanel"
-                                        aria-labelledby="flightsTab-tab">
+                                         aria-labelledby="flightsTab-tab">
                                         <div class="row">
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Capacity</label>
                                                 <div class="input-group">
                                                     <input type="text" id="e_capacity" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Row Starts</label>
                                                 <div class="input-group">
                                                     <input type="text" id="e_row_starts" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Row End</label>
                                                 <div class="input-group">
                                                     <input type="text" id="e_row_end" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
@@ -678,18 +703,18 @@
                                                 <div class="d-flex align-items-center">
                                                     <div class="input-group w-80px">
                                                         <input type="text" id="e_seat_letters_1" name="text"
-                                                            autocomplete="off" class="input rounded h-25px w-40px"
-                                                            value="">
+                                                               autocomplete="off" class="input rounded h-25px w-40px"
+                                                               value="">
                                                     </div>
                                                     <div class="input-group w-80px">
                                                         <input type="text" id="e_seat_letters_2" name="text"
-                                                            autocomplete="off" class="input rounded h-25px w-40px"
-                                                            value="">
+                                                               autocomplete="off" class="input rounded h-25px w-40px"
+                                                               value="">
                                                     </div>
                                                     <div class="input-group w-80px">
                                                         <input type="text" id="e_seat_letters_3" name="text"
-                                                            autocomplete="off" class="input rounded h-25px w-40px"
-                                                            value="">
+                                                               autocomplete="off" class="input rounded h-25px w-40px"
+                                                               value="">
                                                     </div>
                                                 </div>
                                             </div>
@@ -697,46 +722,46 @@
                                                 <label class="w-375px">Empty Rows</label>
                                                 <div class="input-group">
                                                     <input type="text" id="e_empty_rows" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Empty Seats</label>
                                                 <div class="input-group">
                                                     <input type="text" id="e_empty_seats" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Extra Space</label>
                                                 <div class="input-group">
                                                     <input type="text" id="e_extra_seat" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-225px">Flexi Config</label>
                                                 <div class="form-check form-switch">
                                                     <input class="form-check-input" id="e_flexi_config"
-                                                        type="checkbox" role="switch">
+                                                           type="checkbox" role="switch">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Number Of Decks</label>
                                                 <div class="input-group">
                                                     <input type="text" id="e_number_decks" name="text"
-                                                        autocomplete="off" class="input rounded w-200px"
-                                                        value="">
+                                                           autocomplete="off" class="input rounded w-200px"
+                                                           value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-10 d-flex mt-4">
                                                 <label class="w-375px">Set As Aircraft Default Configuration</label>
                                                 <div class="input-group">
                                                     <input type="checkbox" id="e_default_configuration"
-                                                        name="text" class="input rounded w-20px h-20px">
+                                                           name="text" class="input rounded w-20px h-20px">
                                                 </div>
                                             </div>
                                         </div>
@@ -752,7 +777,8 @@
                 <div class="modal-footer pt-0">
                     <div class="col-sm-8 d-flex mt-4 justify-content-end">
                         <button type="button" onclick="Aircraftreg_save()"
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">
+                            Save
                             Change<i class="fa-save fa-solid"></i></button>
                     </div>
 
@@ -762,7 +788,7 @@
     </div>
 
     <div class="modal fade" id="quickeditaircraft" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
+         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-content bg-light">
@@ -772,7 +798,7 @@
                             Bulk Change
                         </h5>
                         <button type="button" class="close w-30px rounded-circle closebulk deleteBtn"
-                            data-bs-dismiss="modal" aria-label="Close">
+                                data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -784,19 +810,12 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-150px">Airline</label>
                                 <div class="input-group ms-6">
-                                    {{-- <select type="text" class="input rounded" data-control="select2"
-                                        id="airlineID">
-                                        <option value="" selected disabled>Airline</option>
-                                        @foreach ($airlines as $airline)
-                                            <option value="{{ $airline->id }}">
-                                                {{ $airline->iata . ' - ' . $airline->icao . ' - ' . $airline->name }}
-                                            </option>
-                                        @endforeach
-                                    </select> --}}
-                                    <select class="input rounded h-25px" id="airlineID" data-allow-clear="true" data-placeholder="Select airline">
+                                    <select class="input rounded h-25px" id="airlineID" data-allow-clear="true"
+                                            data-placeholder="Select airline">
                                         <option value=""></option>
                                         @foreach ($airlines as $airline)
-                                            <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}" data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                            <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                                    data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
                                                 {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
                                             </option>
                                         @endforeach
@@ -808,6 +827,21 @@
                                 <div class="input-group ms-6" id="type">
                                     <select id="aircraftType" data-control="select2" class="input rounded">
                                         <option value="" selected disabled>Select Type</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-150px">Owner Operator</label>
+                                <div class="input-group ms-6">
+                                    <select class="input rounded h-25px" id="owner_operator_ID" data-allow-clear="true"
+                                            data-placeholder="Select Owner Operator">
+                                        <option value=""></option>
+                                        @foreach ($airlines as $airline)
+                                            <option value="{{ $airline->id }}">
+                                                {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                                            </option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -837,7 +871,7 @@
                                 </label>
                                 <div class="form-check form-switch ms-4">
                                     <input class="form-check-input " id="f_flexi_config" type="checkbox"
-                                        role="switch" id="flexSwitchCheckDefault">
+                                           role="switch" id="flexSwitchCheckDefault">
                                 </div>
                             </div>
                         </div>
@@ -847,7 +881,8 @@
                 <div class="modal-footer pt-0">
                     <div class=" d-flex ">
                         <button
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                            class="bulk_save  submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
+                            Save
                             <i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
@@ -857,17 +892,17 @@
 
     <!-- Modal for Engine Model -->
     <div class="modal fade" id="engineModel" tabindex="-1" role="dialog" aria-labelledby="engineModelLabel"
-        aria-hidden="true">
+         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-ligh" id="engineModelLabel">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px"
-                            alt="Icon">
+                             alt="Icon">
                         Add Engine
                     </h5>
                     <button type="button" class="close w-30px rounded-circle  deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                            aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -887,7 +922,8 @@
                 <div class="modal-footer pt-0">
                     <div class="d-flex">
                         <button
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center addEngine">Save
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center addEngine">
+                            Save
                             <i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
@@ -896,157 +932,14 @@
     </div>
 
 
-
     {{-- Aircraft Registration --}}
     <div class="tab-content">
         @can('Aircraft Registration')
-        <div class="tab-pane fade show active " id="aircraft_reg" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="row mt-2">
-                
-           @can('Aircraft Registration Create')
-           <div class="add-button px-0 col-sm-6 ms-0 col-lg-4 text-md-start">
-               <!-- <a href="{{ url('/add-aircraft_reg') }}"> -->
-               <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                   data-bs-target="#addNewaircraftreg">
-                   <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                   Add New Aircraft
-               </button>
-               <!-- </a> -->
-           </div>
-          @endcan
-                <div class="col-lg-8 col-sm-6 mt-1 m-t-1">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm me-3" id="bulk-change-btn">
-                            <i class="ki-duotone ki-pencil fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Bulk Change
-                        </button>
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
+            <div class="tab-pane fade show active " id="aircraft_reg" role="tabpanel" aria-labelledby="flightsTab-tab">
 
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                    clipboard</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                    Excel</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                    CSV</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                    PDF</a>
-                            </div>
-                        </div>
+               @include('pages.apps.aircraft_registration.partials.aicraft_registration')
 
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset
-                                        </button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
-            <div class="data-table table-responsive  ">
-                <div class="scroll-buttons">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollLeft">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollRight">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
-                <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
-                    id="kt_table_aircraft_registration">
-                    <thead class="text-center">
-                        <tr>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sel</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">No</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">AC Reg</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">MVT</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">HEX Code</th>
-                            <th colspan="3" class="px-5 align-middle" nowrap="nowrap">Type</th>
-                            <th colspan="3" class="px-5 align-middle" nowrap="nowrap">Airline</th>
-                            <th colspan="4" class="px-5 align-middle" nowrap="nowrap">Configuration</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Config</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Engine</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Delivered</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">MSN</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Line Number</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">First Flight</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Status</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Email Forwarding</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
-
-
-                        </tr>
-                        <tr>
-                            <th nowrap="nowrap" class="px-5">IATA</th>
-                            <th nowrap="nowrap" class="px-5">ICAO</th>
-                            <th nowrap="nowrap" class="px-5">Subfleet</th>
-                            <th nowrap="nowrap" class="px-5">Name</th>
-                            <th nowrap="nowrap" class="px-5">IATA</th>
-                            <th nowrap="nowrap" class="px-5">ICAO</th>
-                            <th nowrap="nowrap" class="px-5">F</th>
-                            <th nowrap="nowrap" class="px-5">C</th>
-                            <th nowrap="nowrap" class="px-5">W</th>
-                            <th nowrap="nowrap" class="px-5">Y</th>
-                        </tr>
-                    </thead>
-
-                </table>
-            </div>
-
-        </div>
         @endcan
         <div class="tab-pane fade" id="certificates" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="container mt-3">
@@ -1058,141 +951,7 @@
 
         {{-- Enging Tab --}}
         <div class="tab-pane fade" id="engine" role="tabpanel" aria-labelledby="engine-tab">
-            <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
-                @can('Engine Create')
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                        data-bs-target="#engineModel">
-                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                        Add Engine
-                    </button>
-                @endcan
-            </div>
-
-            <div class="row mt-2 mb-4">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <i  >
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                             class="input rounded py-2 w-250px ps-4" placeholder="Search Engine">
-                    </div>
-                </div>
-                <div class="col-sm-5 mt-1 m-t-1">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                    clipboard</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                    Excel</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                    CSV</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                    PDF</a>
-                            </div>
-                        </div>
-
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset
-                                        </button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="table-responsive">
-                <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="engineTable">
-                    <thead class="text-center">
-                        <tr>
-                            <th rowspan="2" class="px-5 align-middle">Id</th>
-                            <th rowspan="2" class="px-5 align-middle">Name</th>
-                            <th rowspan="2" class="px-5 align-middle">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($engines as $engine)
-                            <tr>
-                                <td class="text-nowrap">{{ $loop->iteration }}</td>
-                                <td class="text-nowrap">{{ $engine->name }}</td>
-                                <td class="text-nowrap">
-                                    @can('Engine Edit')
-                                    <a href="#" class="editBtn"
-                                        onclick="editEngine({{ $engine->id }})">Edit</a>
-                                    @endcan
-
-                                    @can('Engine Delete')
-                                    <a href="#" class="deleteBtn deleteEngineBtn"
-                                        data-id="{{ $engine->id }}">Delete</a>
-                                    @endcanany
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="col-lg-12 col-md-12 col-12">
-                <nav aria-label="Page navigation">
-                    <ul class="pagination justify-content-start mb-2">
-                        {{ $engines->links('pagination::bootstrap-5') }}
-                    </ul>
-                </nav>
-            </div>
-
+            @include('pages.apps.aircraft_registration.partials.engine')
         </div>
 
     </div>
@@ -1200,87 +959,99 @@
 
     @push('scripts')
         <script>
-             $(document).ready(function() {
-        $('#airline_id').select2({
-            dropdownParent: $('#addNewaircraftreg'),
-            dropdownAutoWidth: true,
-            templateResult: formatOption,
-            templateSelection: formatSelection 
-        });
+            $(document).ready(function () {
+                $('#airline_id').select2({
+                    dropdownParent: $('#addNewaircraftreg'),
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption,
+                    templateSelection: formatSelection
+                });
 
-       
-        function formatOption(option) {
-            if (!option.id) return option.text; 
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
-            const name = $(option.element).data('name');
+                $('#owner_operator_id').select2({
+                    dropdownParent: $('#addNewaircraftreg'),
+                    dropdownAutoWidth: true,
 
-            return $(
-                `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                });
+
+                $('#owner_operator_ID').select2({
+                    dropdownParent: $('#bulkChanges'),
+                    dropdownAutoWidth: true,
+
+                });
+
+                function formatOption(option) {
+                    if (!option.id) return option.text;
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
+
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
                     <span>${iata}</span>
                     <span>|</span>
                     <span>${icao}</span>
                     <span>|</span>
                     <span>${name}</span>
                 </div>`
-            );
-        }
+                    );
+                }
 
-        // Format the selected option
-        function formatSelection(option) {
-            if (!option.id) return option.text; // For placeholder
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
-            const name = $(option.element).data('name');
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
 
-            return `${iata} | ${icao} | ${name}`;
-        }
-    });
-    $(document).ready(function() {
-        $('#airlineID').select2({
-            dropdownParent: $('#bulkChanges'),
-            dropdownAutoWidth: true,
-            templateResult: formatOption,
-            templateSelection: formatSelection 
-        });
+                    return `${iata} | ${icao} | ${name}`;
+                }
+            });
+            $(document).ready(function () {
+                $('#airlineID').select2({
+                    dropdownParent: $('#bulkChanges'),
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption,
+                    templateSelection: formatSelection
+                });
 
-       
-        function formatOption(option) {
-            if (!option.id) return option.text; 
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
-            const name = $(option.element).data('name');
 
-            return $(
-                `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+
+                function formatOption(option) {
+                    if (!option.id) return option.text;
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
+
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
                     <span>${iata}</span>
                     <span>|</span>
                     <span>${icao}</span>
                     <span>|</span>
                     <span>${name}</span>
                 </div>`
-            );
-        }
+                    );
+                }
 
-        // Format the selected option
-        function formatSelection(option) {
-            if (!option.id) return option.text; // For placeholder
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
-            const name = $(option.element).data('name');
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
 
-            return `${iata} | ${icao} | ${name}`;
-        }
-    });
-            $(document).ready(function() {
-                $('#addNewaircraftreg').on('hide.bs.modal', function() {
+                    return `${iata} | ${icao} | ${name}`;
+                }
+            });
+            $(document).ready(function () {
+                $('#addNewaircraftreg').on('hide.bs.modal', function () {
                     $("#aircraftRegForm")[0].reset();
                     $('#airline_id').val(null).trigger('change');
                     $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>').trigger(
                         'change');
                 });
 
-                $('#quickeditaircraft').on('hide.bs.modal', function() {
+                $('#quickeditaircraft').on('hide.bs.modal', function () {
                     $("#bulkchangeForm")[0].reset();
                     $('#airlineID').val(null).trigger('change');
                     $('#aircraftType').html('<option value="" selected disabled>Select Type</option>').trigger(
@@ -1307,15 +1078,15 @@
                         leftColumns: 3,
                     },
                     "columns": [{
-                            "data": null,
-                            "orderable": false,
-                            "searchable": false,
-                            "class": "text-center",
-                            "render": function(data, type, row) {
-                                return '<input type="checkbox" class="row-select" data-id="' + row.id +
-                                    '">';
-                            }
-                        },
+                        "data": null,
+                        "orderable": false,
+                        "searchable": false,
+                        "class": "text-center",
+                        "render": function (data, type, row) {
+                            return '<input type="checkbox" class="row-select" data-id="' + row.id +
+                                '">';
+                        }
+                    },
 
                         {
                             "data": "id"
@@ -1323,28 +1094,28 @@
                         {
                             "data": "name",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             "data": "mvt_name",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             "data": "hex_code",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             "data": "type_iata_code",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
                         },
@@ -1352,35 +1123,57 @@
                             "data": "type_icao_code",
 
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             "data": "type_subfleet",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
+                            "data": "owner_operator_name",
+                            "class": "text-nowrap px-5 align-middle",
+                            "render": function (data, type, row) {
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.owner_operator_id + '">' + data + '</a>';
+                            }
+                        },
+                        {
+                            "data": "owner_operator_iata",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.owner_operator_id + '">' + data + '</a>';
+                            }
+                        },
+                        {
+                            "data": "owner_operator_icao",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.owner_operator_id + '">' + data + '</a>';
+                            }
+                        },
+
+                        {
                             "data": "airline_name",
                             "class": "text-nowrap px-5 align-middle",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
                             }
                         },
                         {
                             "data": "airline_iata",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
                             }
                         },
                         {
                             "data": "airline_icao",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
                             }
                         },
@@ -1388,35 +1181,35 @@
                         {
                             "data": "config_a",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             "data": "config_c",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             "data": "config_w",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             "data": "config_y",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             "data": "flexi_config",
                             class: "text-nowrap px-5",
-                            render: function(data, type, row) {
+                            render: function (data, type, row) {
                                 if (data === 1) {
                                     return '<span class="badge badge-light-success">Yes</span>';
                                 } else {
@@ -1427,42 +1220,42 @@
                         {
                             "data": "engine_name",
                             class: "text-nowrap px-5",
-                            render: function(data, type, row) {
+                            render: function (data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             "data": "delivery_date",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             "data": "msn",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             "data": "line_number",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             "data": "first_flight",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             "data": "airframe_status",
                             "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 if (data === 1) {
                                     return '<span class="badge badge-light-success">Active</span>';
                                 } else {
@@ -1472,7 +1265,7 @@
                         },
                         {
                             "data": "stop_emails",
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 if (data === null || data === 0) {
                                     return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg text-danger w-15px h-16px" viewBox="0 0 16 16">' +
                                         '<path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"></path>' +
@@ -1489,7 +1282,7 @@
                             "class": "text-nowrap px-5",
                             "orderable": false,
                             "searchable": false,
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
                                 var editBtnId = 'editBtn_' + row.id;
                                 var deleteBtnId = 'deleteBtn_' + row.id;
 
@@ -1497,10 +1290,10 @@
 
                                 var canEdit = @json(auth()->user()->can('Aircraft Registration Edit'));
                                 var canDelete = @json(auth()->user()->can('Aircraft Registration Delete'));
-                                var showFlight= @json(auth()->user()->can('Show Flight View'));
+                                var showFlight = @json(auth()->user()->can('Show Flight View'));
                                 var view = @json(auth()->user()->can('Aircraft Registration View'));
 
-                                if(showFlight){
+                                if (showFlight) {
                                     action += '<a href="/admin/aircraft_registration/show-flight/' + row.id +
                                         '" class="blueBtn rounded-start">Show Flight</a>';
                                 }
@@ -1511,7 +1304,7 @@
                                         ')">Edit</button>';
                                 }
 
-                                if(view){
+                                if (view) {
                                     action += '<button type="button" class="greenBtn w-50px">View</button>';
                                 }
 
@@ -1537,9 +1330,9 @@
                 //     AT_REGtable.search(searchText).draw();
                 // });
 
-                $('#bulk-change-btn').on('click', function() {
+                $('#bulk-change-btn').on('click', function () {
                     var selectedIds = [];
-                    $('.row-select:checked').each(function() {
+                    $('.row-select:checked').each(function () {
                         selectedIds.push($(this).data('id'));
                     });
 
@@ -1551,17 +1344,52 @@
                     }
                 });
 
+                // For Bulk Delete
+                $('#bulk-delete-btn').on('click', function () {
+                    var selectedIds = [];
+                    $('.row-select:checked').each(function () {
+                        selectedIds.push($(this).data('id'));
+                    });
+
+                    if (selectedIds.length > 0) {
+                        if (confirm('Are you sure you want to delete the selected records?')) {
+                            $.ajax({
+                                url: '/aircraft-bulk-delete',
+                                type: "GET",
+                                data: {
+                                    ids: selectedIds // Send selected IDs
+                                },
+                                success: function (response) {
+                                    if (response.success) {
+                                        $('#kt_table_aircraft_registration').DataTable().ajax.reload();
+                                        $('#flash-message-container').html(response.flasher);
+                                    } else {
+                                        alert("Failed to delete records.");
+                                    }
+                                },
+                                error: function (xhr) {
+                                    alert("An error occurred: " + xhr.responseText);
+                                }
+                            });
+                        }
+                    } else {
+                        alert('No rows selected for deletion.');
+                    }
+
+                });
+
+
             });
 
 
-            $('#airline_id').on('change', function() {
+            $('#airline_id').on('change', function () {
                 var airlineId = $(this).val();
 
                 if (airlineId) {
                     $.ajax({
                         url: '/aircraft/types/' + airlineId,
                         method: 'GET',
-                        success: function(data) {
+                        success: function (data) {
                             var $typeSelect = $('#aircraft_type');
                             var $statusSelect = $('#status_select');
 
@@ -1569,7 +1397,7 @@
                             $statusSelect.empty();
 
                             $typeSelect.append();
-                            $.each(data.types, function(index, type) {
+                            $.each(data.types, function (index, type) {
                                 $typeSelect.append('<option value="' + type.id + '">' + type.name +
                                     '</option>');
                             });
@@ -1581,7 +1409,7 @@
                                 $statusSelect.append('<option value="N">Inactive</option>');
                             }
                         },
-                        error: function(xhr) {
+                        error: function (xhr) {
                             console.error('Failed to fetch aircraft types and airline status', xhr);
                         }
                     });
@@ -1592,24 +1420,24 @@
             });
 
             // Select Aircraft Data For Bulk Change
-            $('#airlineID').on('change', function() {
+            $('#airlineID').on('change', function () {
                 var airlineId = $(this).val();
                 if (airlineId) {
                     $.ajax({
                         url: '/airline/types/' + airlineId,
                         method: 'GET',
-                        success: function(data) {
+                        success: function (data) {
                             var $typeSelect = $('#aircraftType');
                             $typeSelect.empty(); // Clear previous options
 
                             $typeSelect.append();
 
-                            $.each(data, function(index, type) {
+                            $.each(data, function (index, type) {
                                 $typeSelect.append('<option value="' + type.id + '">' + type.name +
                                     '</option>');
                             });
                         },
-                        error: function(xhr) {
+                        error: function (xhr) {
                             console.error('Failed to fetch aircraft types', xhr);
                         }
                     });
@@ -1624,6 +1452,7 @@
                 const name = document.getElementById('name').value;
                 const mvt_name = document.getElementById('mvt_name').value;
                 const hex_code = document.getElementById('hex_code').value;
+                const owner_operator_id = document.getElementById('owner_operator_id').value;
                 const airline_id = document.getElementById('airline_id').value;
                 const type_select = document.getElementById('aircraft_type').value;
                 const engine_id = document.getElementById('engine_id').value;
@@ -1703,6 +1532,7 @@
                     name: name,
                     mvt_name: mvt_name,
                     hex_code: hex_code,
+                    owner_operator_id: owner_operator_id,
                     airline_id: airline_id,
                     engine_id: engine_id,
                     type_select: type_select,
@@ -1782,7 +1612,7 @@
                     },
                     data: JSON.stringify(payload),
                     contentType: 'application/json',
-                    success: function(response) {
+                    success: function (response) {
                         if (response.success) {
                             $("#aircraftRegForm")[0].reset();
                             $('#airline_id').val(null).trigger('change');
@@ -1794,7 +1624,7 @@
                         }
 
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
 
                     }
                 });
@@ -1806,7 +1636,7 @@
             function populateairlineDatalistdelay(datalist, airlines) {
                 $(datalist).empty();
 
-                $.each(airlines, function(index, airline) {
+                $.each(airlines, function (index, airline) {
                     var optionText = airline.icao + ' | ' + airline.iata + ' | ' + airline.name;
                     $(datalist).append('<option data-id="' + airline.id + '">' + optionText + '</option>');
                 });
@@ -1816,7 +1646,7 @@
                 $.ajax({
                     url: '/aircraft_registration/edit/' + id,
                     type: 'GET',
-                    success: function(response) {
+                    success: function (response) {
                         var aircraftreg = response.aircraftreg;
                         var aircraftClasses = response.aircraftClass;
 
@@ -1826,7 +1656,18 @@
                         $('#mvt_name').val(aircraftreg.mvt_name);
                         $('#hex_code').val(aircraftreg.hex_code);
                         $('#aircraft_type').val(aircraftreg.type_select);
-                        $('#airline_id').val(aircraftreg.airline_id);
+
+                        var selectedValue = aircraftreg.owner_operator_id;
+                        if (selectedValue) {
+                            $('#owner_operator_id').val(selectedValue).trigger('change');
+                        }
+
+                        var airline_value = aircraftreg.airline_id;
+                        if (airline_value) {
+                            $('#airline_id').val(airline_value).trigger('change');
+                        }
+
+                        // $('#airline_id').val(aircraftreg.airline_id);
                         $('#engine_id').val(aircraftreg.engine_id);
                         $('#delivery_date').val(aircraftreg.delivery_date);
                         $('#description').val(aircraftreg.description);
@@ -1842,7 +1683,7 @@
                         $('#stop_emails').val(aircraftreg.stop_emails);
 
                         // Populate class-specific fields
-                        aircraftClasses.forEach(function(aircraftClass) {
+                        aircraftClasses.forEach(function (aircraftClass) {
                             if (aircraftClass.class_type === 'First Class') {
                                 $('#f_capacity').val(aircraftClass.capacity);
                                 $('#f_row_starts').val(aircraftClass.row_starts);
@@ -1924,24 +1765,25 @@
                         // Show the modal for editing
                         $('#addNewaircraftreg').modal('show');
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                         console.error('Error fetching aircraft registration:', error);
                     }
                 });
             }
 
             // Store Bulk Change Data
-            $('.submitButton').on('click', function() {
+            $('.bulk_save').on('click', function () {
 
                 event.preventDefault();
 
                 var selectedIds = [];
-                $('.row-select:checked').each(function() {
+                $('.row-select:checked').each(function () {
                     selectedIds.push($(this).data('id'));
                 });
 
                 var airlineId = $('#airlineID').val();
                 var aircraftType = $('#aircraftType').val();
+                var owner_operator_id = $('#owner_operator_ID').val();
                 var fInput = $('#fInput').val();
                 var cInput = $('#cInput').val();
                 var wInput = $('#wInput').val();
@@ -1957,27 +1799,33 @@
                         ids: selectedIds,
                         airline_id: airlineId,
                         aircraft_type: aircraftType,
+                        owner_operator_id: owner_operator_id,
                         f_input: fInput,
                         c_input: cInput,
                         w_input: wInput,
                         y_input: yInput,
                         flexi_config: flexiConfig
                     },
-                    success: function(response) {
-                        $('#quickeditaircraft').modal('hide');
-                        $('#bulkchangeForm')[0].reset();
-                        $('#airline_id').val(null).trigger('change');
-                        $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>')
-                            .trigger('change');
-                        $('#kt_table_aircraft_registration').DataTable().ajax.reload();
-
+                      success: function (response) {
+                        if (response.success) {
+                            $('#flash-message-container').html(response.flasher);
+                            $('#kt_table_aircraft_registration').DataTable().ajax.reload();
+                            $('#quickeditaircraft').modal('hide');
+                            $('#bulkchangeForm')[0].reset();
+                            $('#owner_operator_ID').val(null).trigger('change');
+                            $('#airline_id').val(null).trigger('change');
+                            $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>')
+                                .trigger('change');
+                        } else {
+                            alert("Failed to update records.");
+                        }
                     },
-                    error: function(xhr) {
+                    error: function (xhr) {
                         console.error('Failed to apply bulk changes', xhr);
                     }
                 });
             });
-            $('#kt_table_aircraft_registration').on('click', '.deleteBtn', function() {
+            $('#kt_table_aircraft_registration').on('click', '.deleteBtn', function () {
                 if (confirm('Are you sure you want to delete aircraft registration?')) {
                     var id = $(this).data('id');
                     $.ajax({
@@ -1989,13 +1837,13 @@
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        success: function(response) {
+                        success: function (response) {
                             // Operatortables.ajax.reload();
-                            setTimeout(function() {
+                            setTimeout(function () {
                                 location.reload();
                             }, 1000);
                         },
-                        error: function(xhr, status, error) {
+                        error: function (xhr, status, error) {
                             console.error('Error deleting aircraft registration:', error);
                             toastr.error("Failed to delete aircraft registration.");
                         }
@@ -2050,7 +1898,7 @@
             // });
 
             // Store Engine
-            $('.addEngine').on('click', function(event) {
+            $('.addEngine').on('click', function (event) {
                 event.preventDefault();
                 var id = $('#engineId').val();
 
@@ -2075,7 +1923,7 @@
                         _token: $('meta[name="csrf-token"]').attr('content'), // CSRF token for Laravel
                         name: name
                     },
-                    success: function(response) {
+                    success: function (response) {
                         Swal.fire({
                             icon: 'success',
                             title: 'Success',
@@ -2088,7 +1936,7 @@
                         window.location.reload();
 
                     },
-                    error: function(xhr) {
+                    error: function (xhr) {
                         console.error('Failed to add engine model', xhr);
                         alert('An error occurred while adding the engine model.');
                     }
@@ -2099,7 +1947,7 @@
                 $.ajax({
                     url: '/engine/edit/' + id, // Fetch engine data using the engine ID
                     type: 'GET',
-                    success: function(response) {
+                    success: function (response) {
                         var engine = response.engine;
 
                         $('#engineId').val(engine.id);
@@ -2108,13 +1956,13 @@
                         // Show the modal
                         $('#engineModel').modal('show');
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                         console.error('Failed to fetch engine data', xhr);
                     }
                 });
             }
 
-            $('.deleteEngineBtn').on('click', function(event) {
+            $('.deleteEngineBtn').on('click', function (event) {
                 var id = $(this).data('id');
 
                 // Show a confirmation dialog
@@ -2135,7 +1983,7 @@
                             headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
-                            success: function(response) {
+                            success: function (response) {
                                 // Show a success message
                                 Swal.fire({
                                     icon: 'success',
@@ -2147,7 +1995,7 @@
 
                                 window.location.reload();
                             },
-                            error: function(xhr, status, error) {
+                            error: function (xhr, status, error) {
                                 Swal.fire({
                                     icon: 'error',
                                     title: 'Error',
@@ -2159,12 +2007,12 @@
                 });
             });
 
-            $('#scrollLeft').click(function() {
+            $('#scrollLeft').click(function () {
                 var container = $('.data-table .table-responsive');
                 container.scrollLeft(container.scrollLeft() - 100);
             });
 
-            $('#scrollRight').click(function() {
+            $('#scrollRight').click(function () {
                 var container = $('.data-table .table-responsive');
                 container.scrollLeft(container.scrollLeft() + 100);
             });
