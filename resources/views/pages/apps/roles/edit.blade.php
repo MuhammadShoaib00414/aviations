@@ -60,6 +60,18 @@
             <div class="col-1 mt-4">Role Name:</div>
             <div class="col-3 mt-4"><input type="text" name="name" class="input rounded"
                     value="{{ $role->name ?? old('name') }}"></div>
+                    <div class="col-1 mt-4">Role Level</div>
+        <div class="col-3 mt-4">
+            <select name="role_level" id="" class="form-control" required>
+                <option value="">Select an option</option>
+                @foreach(range(1, 10) as $level)
+                    <option value="{{ $level }}" {{ $role->role_level == $level ? 'selected' : '' }}>
+                        {{ $level }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
 
             <div class="col-8 d-flex justify-content-end mt-2">
                 <button type="reset"

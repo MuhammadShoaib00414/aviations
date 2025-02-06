@@ -315,37 +315,6 @@ class UserController extends Controller
         //        $id = $employee['id'];
         $userDetail = \Auth::user();
         $employeeUser = User::find($employee->user_id);
-
-
-        // if ($request->hasFile('profile') && $request->user_profile_image == 'profile_image') {
-
-        //     $employeeUsers = auth()->user();
-        //     $dir = 'uploads/avatar';
-
-        //     // Get the current avatar path
-        //     $oldImagePath = public_path($dir . '/' . $employeeUsers->avatar);
-
-        //     // Delete old file if it exists
-        //     if (File::exists($oldImagePath)) {
-        //         File::delete($oldImagePath);
-        //     }
-
-        //     $file = $request->file('profile');
-        //     $filenameWithExt = $file->getClientOriginalName();
-        //     $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
-        //     $extension = $file->getClientOriginalExtension();
-        //     $fileNameToStore = $filename . '_' . time() . '.' . $extension;
-        //     $path = public_path($dir . '/' . $fileNameToStore);
-
-        //     // Move the file to the specified directory
-        //     $file->move(public_path($dir), $fileNameToStore);
-        //     if (!empty($request->profile)) {
-        //         $employeeUser->avatar = $fileNameToStore;
-        //     }
-        //     $employeeUser->save();
-        //     return response()->json(['is_success' => true], 200);
-        // }
-
         $previousUrl = URL::previous();
 
         $name = $request->input('first_name') . ' ' . $request->input('last_name');
@@ -422,6 +391,7 @@ class UserController extends Controller
             $user = User::find($employee->user_id);
             $user->update([
                 'airport_id' => $request->airports_id,
+                'type' => $request->position_role
             ]);
             return redirect($previousUrl)->with('success', 'Profile successfully updated.');
         } elseif ($employee && $request->user_profile == 'profile_detail') {

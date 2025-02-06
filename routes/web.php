@@ -348,6 +348,7 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
             Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Add New Staff');
             Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store');
             Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
+            Route::get('/get-position-role/{position}', [StaffController::class, 'getRole']);
             Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff List');
             Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List');
             Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index')->middleware('can:Departments');
@@ -373,6 +374,8 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::post('/update-actual-times', [StaffController::class, 'updateActualTimes'])->name('update.actual.times');
 
         Route::get('/hr/getPositions', [StaffController::class, 'getPositions'])->name('getPositions');
+        Route::get('/hr/getRoleForPosition', [StaffController::class, 'getRoleForPosition'])->name('getRoleForPosition');
+
         Route::get('/hr/selecedPositions', [StaffController::class, 'selecedPositions'])->name('selecedPositions');
 
         Route::get('/admin/impersonate/{user}', [StaffController::class, 'impersonate'])->name('user.admin.impersonate');
@@ -852,6 +855,7 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
         // For BulkChange
         Route::post('/aircraf/bulk-change', [AircraftController::class, 'applyBulkChange'])->name('bulk-change')->middleware('can:Bulk Change Create');
+        Route::get('/aircraft-bulk-delete', [AircraftController::class, 'aircraftBulkDelete'])->name('bulk-change')->middleware('can:Bulk Change View');
         Route::delete('/aircraft/delete/{id}', [AircraftController::class, 'delete'])->name('aircraft.delete')->middleware('can:Aircraft Registration Delete');
         // Show Flight
         Route::get('/admin/aircraft_registration/show-flight/{id}', [AircraftController::class, 'aircraftShowFlight'])->name('aircraftShowFlight')->middleware('can:Show Flight View');

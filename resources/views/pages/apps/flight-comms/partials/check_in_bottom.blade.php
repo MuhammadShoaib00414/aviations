@@ -3222,7 +3222,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 $payload_total = 0;
                             @endphp
                             <td class="fs-9 text-dark text-nowrap border-">
-                                -{{ $flight_details['arrival_airport']['iata_code'] }}
+                                {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}
                             </td>
 
                             <td class="text-center">

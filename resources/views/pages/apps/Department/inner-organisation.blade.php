@@ -27,7 +27,7 @@
 
         div#organizational_chart {
 
-            width:62350px;
+            width:72350px;
             /* border: 1px solid black;
             overflow-x: scroll;
             white-space: nowrap; */
@@ -110,14 +110,14 @@
                 type: 'organization',
                 name: 'Highsoft',
                 keys: ['from', 'to'],
-                data: @json($data['data']),
-                levels: @json($data['levels']),
-                nodes: @json($data['nodes']),
-                colorByPoint: @json($data['colorByPoint']),
-                color: @json($data['color']),
-                dataLabels: @json($data['dataLabels']),
-                borderColor: @json($data['borderColor']),
-                nodeWidth: @json($data['nodeWidth'])
+                data: @json($chartData['data']),
+                levels: @json($chartData['levels']),
+                nodes: @json($chartData['nodes']),
+                colorByPoint: @json($chartData['colorByPoint']),
+                color: @json($chartData['color']),
+                dataLabels: @json($chartData['dataLabels']),
+                borderColor: @json($chartData['borderColor']),
+                nodeWidth: @json($chartData['nodeWidth'])
             }],
             tooltip: {
                 outside: true
