@@ -1035,7 +1035,7 @@
                                         </td>
                                     @endif
 
-                                    <td colspan="2" class="text-center fw-semibold">
+                                    <td colspan="2" class="text-center fw-semibold ps-4">
                                         Total
                                     </td>
                                 </tr>
@@ -1074,7 +1074,7 @@
                                             WT
                                         </td>
                                     @endif
-                                    <td class="text-center ps-0" colspan="2">
+                                    <td class="text-center ps-4" colspan="2">
                                         WT
                                     </td>
                                 </tr>
@@ -1115,7 +1115,7 @@
                                             {{ $flight->transit ?? '' }}
                                         </td>
                                     @endif
-                                    <td class="text-center">
+                                    <td class="text-center ps-4">
                                         @php
                                             $cargo_pcs = $flight->cargo ?? '';
                                             $cargo = $flight->cargo ?? '';
