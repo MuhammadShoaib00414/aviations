@@ -1049,6 +1049,26 @@ class RosterController extends Controller
 
 
 
+            $removeData = StaffSequence::where('airport_id', $airport_id)
+                                            ->where('date', $date)
+                                            ->where('employee_id', '!=', null)
+                                            ->select('flight_id')
+                                            ->groupBy('flight_id')
+                                            ->get();
+            $roster = Roster::whereDate('from', $date)
+                            ->whereDate('to', $date)
+                            ->where('airport_id', $airport_id)
+                            ->first();                            
+            foreach ($removeData as $key => $remove) {
+                $remove_flight_id    = $remove->flight_id;
+
+                if ($roster) {
+                    $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $remove_flight_id)->pluck('id');
+                    RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
+                }  
+            }
+            
+
             $staffSequences = StaffSequence::where('airport_id', $airport_id)
                                             ->where('date', $date)
                                             ->where('employee_id', '!=', null)
@@ -1066,10 +1086,10 @@ class RosterController extends Controller
                 $startTimeSla      = $staffSequence->sla_time_in;
                 $releaseTimeSla    = $staffSequence->sla_time_out;
 
-                $roster = Roster::whereDate('from', $date)
-                                ->whereDate('to', $date)
-                                ->where('airport_id', $airport_id)
-                                ->first();
+                // $roster = Roster::whereDate('from', $date)
+                //                 ->whereDate('to', $date)
+                //                 ->where('airport_id', $airport_id)
+                //                 ->first();
 
                 if ($roster) {
                     $airline_ids = json_decode($roster['airline_id'], true);
@@ -1092,8 +1112,8 @@ class RosterController extends Controller
                     ]);
                 }
 
-                $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $flight_id)->pluck('id');
-                RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
+                // $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $flight_id)->pluck('id');
+                // RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
 
                 if ($employee_id) {
 
