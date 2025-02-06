@@ -59,7 +59,7 @@
                                                 {{ $codes->iata_code }} | {{ $codes->icao_code }}</option>
                                         @endforeach
                                     </select>
-                                    <label class="user-label">Airport</label>
+                                    <label class="user-label" style="z-index:9999">Airport</label>
                                 </div>
                             </div>
                             <div class="col-lg-2 col-sm-6 d-flex">
@@ -90,7 +90,7 @@
                                 <label class="user-label">Name/Department</label>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-sm-6">
+                        <div class="col-lg-3 col-sm-6">
                             <div class="input-group">
                                 <input type="tel" id="phone-new" name="phone_no[]" autocomplete="off"
                                     class="input rounded h-25px">
@@ -99,7 +99,7 @@
                                 {{-- <label class="user-label">Phone No</label> --}}
                             </div>
                         </div>
-                        <div class="col-lg-2 col-sm-6">
+                        <div class="col-lg-3 col-sm-6">
                             <div class="input-group">
                                 <input type="email" name="email[]" autocomplete="off" class="input rounded h-25px">
                                 <label class="user-label">Email</label>
@@ -114,7 +114,7 @@
                                             {{ $codes->iata_code }} | {{ $codes->icao_code }}</option>
                                     @endforeach
                                 </select>
-                                <label class="user-label">Airport</label>
+                                <label class="user-label" style="z-index:9999">Airport</label>
                             </div>
                         </div>
                         <div class="col-lg-2 col-sm-6 d-flex">

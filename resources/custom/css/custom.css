@@ -779,7 +779,13 @@ input[type="file"]::file-selector-button {
     .menu-heading {
     color: #ffff !important;
 }
-
+:root,
+[data-bs-theme="light"] {
+    --bs-border-radius: 0.275rem;
+}
+.table > :not(caption) > * > * {
+    padding: 0.25rem;
+}
 .rounded {
     border-radius: 0.3rem !important;
 }

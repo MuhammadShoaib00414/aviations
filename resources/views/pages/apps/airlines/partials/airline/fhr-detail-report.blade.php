@@ -117,310 +117,318 @@
 
                         <tr>
                             @if (!empty($airline_operation_type))
-                               
-                                @if($airline_operation_type === "hub_operations")
-                                    <th class="text-center fs-xxl-6 fs-lg-8">Hub Operation</th>
-                                @elseif($airline_operation_type === "turnaround")
-                                    <th class="text-center fs-xxl-6 fs-lg-8">Turnaround</th>
+
+                                @if ($airline_operation_type === 'hub_operations')
+                                    <th class="text-center fs-xxl-6 fs-lg-8 pb-2">Hub Operation</th>
+                                @elseif($airline_operation_type === 'turnaround')
+                                    <th class="text-center fs-xxl-6 fs-lg-8 pb-2">Turnaround</th>
                                 @endif
+                            @else
+                                <th class="text-center fs-xxl-6 fs-lg-8 pb-2">Turnaround</th>
 
                             @endif
 
                         </tr>
                         <tr>
                             <td>
-                                <div class="row justify-content-between mx-5">
+                                <div class="row justify-content-between mx-6">
                                     <div class="col-6">
-                                            @if (!empty($inbound_pairing_flight))
-                                                @php
+                                        @if (!empty($inbound_pairing_flight))
+                                            @php
 
-                                                    $aircraft = \App\Models\Admin\Aircraft::where(
-                                                        'id',
-                                                        $inbound_pairing_flight->aircraft_id,
-                                                    )
-                                                        ->select('icao_code')
-                                                        ->first();
+                                                $aircraft = \App\Models\Admin\Aircraft::where(
+                                                    'id',
+                                                    $inbound_pairing_flight->aircraft_id,
+                                                )
+                                                    ->select('icao_code')
+                                                    ->first();
+
+                                                $depature_airport = \App\Models\Admin\Airport::where(
+                                                    'id',
+                                                    $inbound_pairing_flight->departure_airport_id,
+                                                )->value('iata_code');
+
+                                                $arrival_airport = \App\Models\Admin\Airport::where(
+                                                    'id',
+                                                    $inbound_pairing_flight->arrival_airport_id,
+                                                )->value('iata_code');
+
+                                                $aircraftType = \App\Models\Admin\AircraftType::where(
+                                                    'id',
+                                                    $inbound_pairing_flight->aircraft_type_id,
+                                                )
+                                                    ->select('icao')
+                                                    ->first();
+                                                $flight_inbound = \App\Models\Admin\Flight::find(
+                                                    $inbound_pairing_flight->flight_id,
+                                                );
+
+                                                $delay_codes = \App\Models\Admin\FlightDelays::where(
+                                                    'flight_id',
+                                                    $inbound_pairing_flight->flight_id,
+                                                )->get();
+                                                $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
+                                                $totalDelayFormatted =
+                                                    $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
+                                            @endphp
+                                            <table>
+
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8 w-100px"><b>Inbound</b></td>
+                                                    <td class="fs-xxl-7 fs-lg-8 text-nowrap">
+                                                        {{ $depature_airport }}-{{ $arrival_airport }}</td>
+
+                                                </tr>
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8"> Flight No</td>
+                                                    <td class="fs-xxl-7 fs-lg-8">
+                                                        {{ $inbound_pairing_flight->flight_info }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8">A/C Type</td>
+                                                    <td class="fs-xxl-7 fs-lg-8">{{ $aircraftType->icao }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8"> A/C Reg</td>
+                                                    <td class="fs-xxl-7 fs-lg-8">
+                                                        {{ $aircraft ? $aircraft->icao_code : '' }}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8 d-flex">
+                                                        <p class="mb-0 w-35px">SIBT</p>| STA
+                                                    </td>
+                                                    <td class="fs-xxl-7 fs-lg-8">
+                                                        @php
+                                                            $flight_datetime = date(
+                                                                'Y-m-d',
+                                                                strtotime($flight_inbound->flight_datetime),
+                                                            );
+                                                            $sta = $flight_inbound->sta
+                                                                ? date('Y-m-d', strtotime($flight_inbound->sta))
+                                                                : '';
+
+                                                        @endphp
+
+                                                        @if ($flight_datetime == $sta)
+                                                            {{ $flight_inbound->sta ? date('H:i', strtotime($flight_inbound->sta)) : '' }}
+                                                        @else
+                                                            {{ $flight_inbound->sta ? date('d H:i', strtotime($flight_inbound->sta)) : '' }}
+                                                        @endif
+
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8 d-flex">
+                                                        <p class="mb-0 w-35px">ALDT</p>| TDN
+                                                    </td>
+                                                    <td class="fs-xxl-7 fs-lg-8">
+                                                        {{ $flight_inbound->tdn ? date('H:i', strtotime($flight_inbound->tdn)) : '' }}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8 d-flex">
+                                                        <p class="mb-0 w-35px">AIBT</p>| ATA
+                                                    </td>
+                                                    <td class="fs-xxl-7 fs-lg-8">
+                                                        @php
+
+                                                            $flight_datetime = date(
+                                                                'Y-m-d',
+                                                                strtotime($flight_inbound->flight_datetime),
+                                                            );
+                                                            $ata = $flight_inbound->ata
+                                                                ? date('Y-m-d', strtotime($flight_inbound->ata))
+                                                                : '';
+
+                                                        @endphp
+                                                        @if ($flight_datetime == $ata)
+                                                            {{ $flight_inbound->ata ? date('H:i', strtotime($flight_inbound->ata)) : '' }}
+                                                        @else
+                                                            {{ $flight_inbound->ata ? date('d H:i', strtotime($flight_inbound->ata)) : '' }}
+                                                        @endif
+
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8 w-100px"> Arrival Delay</td>
+                                                    <td class="fs-xxl-7 fs-lg-8">{{ $totalDelayFormatted }}</td>
+                                                </tr>
+                                            </table>
+                                        @else
+                                            <table>
+                                                @php
+                                                    $delay_codes = \App\Models\Admin\FlightDelays::where(
+                                                        'flight_id',
+                                                        $flight->id,
+                                                    )->get();
 
                                                     $depature_airport = \App\Models\Admin\Airport::where(
                                                         'id',
-                                                        $inbound_pairing_flight->departure_airport_id,
+                                                        $flight->departure_airport_id,
                                                     )->value('iata_code');
 
                                                     $arrival_airport = \App\Models\Admin\Airport::where(
                                                         'id',
-                                                        $inbound_pairing_flight->arrival_airport_id,
+                                                        $flight->arrival_airport_id,
                                                     )->value('iata_code');
 
-                                                    $aircraftType = \App\Models\Admin\AircraftType::where(
-                                                        'id',
-                                                        $inbound_pairing_flight->aircraft_type_id,
-                                                    )
-                                                        ->select('icao')
-                                                        ->first();
-                                                    $flight_inbound = \App\Models\Admin\Flight::find(
-                                                        $inbound_pairing_flight->flight_id,
-                                                    );
-
-                                                    $delay_codes = \App\Models\Admin\FlightDelays::where(
-                                                        'flight_id',
-                                                        $inbound_pairing_flight->flight_id,
-                                                    )->get();
                                                     $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
                                                     $totalDelayFormatted =
-                                                        $totalDelaySeconds > 0
-                                                            ? gmdate('H:i', $totalDelaySeconds)
-                                                            : '';
+                                                        $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
                                                 @endphp
-                                                <table>
-
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"><b>Inbound</b></td>
-                                                        <td class="fs-xxl-6 fs-lg-8 text-nowrap">{{ $depature_airport }}-{{ $arrival_airport }}</td>
-
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"> Flight No</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">{{ $inbound_pairing_flight->flight_info }}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8">A/C Type</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">{{ $aircraftType->icao }}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"> A/C Reg</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">{{ $aircraft ? $aircraft->icao_code : '' }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8 d-flex">
-                                                            <p class="mb-0 w-40px">SIBT</p>| STA
-                                                        </td>
-                                                        <td class="fs-xxl-6 fs-lg-8">
-                                                            @php
-                                                                $flight_datetime = date(
-                                                                    'Y-m-d',
-                                                                    strtotime($flight_inbound->flight_datetime),
-                                                                );
-                                                                $sta = $flight_inbound->sta
-                                                                    ? date('Y-m-d', strtotime($flight_inbound->sta))
-                                                                    : '';
-
-                                                            @endphp
-
-                                                            @if ($flight_datetime == $sta)
-                                                                {{ $flight_inbound->sta ? date('H:i', strtotime($flight_inbound->sta)) : '' }}
-                                                            @else
-                                                                {{ $flight_inbound->sta ? date('d H:i', strtotime($flight_inbound->sta)) : '' }}
-                                                            @endif
-
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8 d-flex">
-                                                            <p class="mb-0 w-40px">ALDT</p>| TDN
-                                                        </td>
-                                                        <td class="fs-xxl-6 fs-lg-8">
-                                                            {{ $flight_inbound->tdn ? date('H:i', strtotime($flight_inbound->tdn)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8 d-flex">
-                                                            <p class="mb-0 w-40px">AIBT</p>| ATA
-                                                        </td>
-                                                        <td class="fs-xxl-6 fs-lg-8">
-                                                            @php
-
-                                                                $flight_datetime = date(
-                                                                    'Y-m-d',
-                                                                    strtotime($flight_inbound->flight_datetime),
-                                                                );
-                                                                $ata = $flight_inbound->ata
-                                                                    ? date('Y-m-d', strtotime($flight_inbound->ata))
-                                                                    : '';
-
-                                                            @endphp
-                                                            @if ($flight_datetime == $ata)
-                                                                {{ $flight_inbound->ata ? date('H:i', strtotime($flight_inbound->ata)) : '' }}
-                                                            @else
-                                                                {{ $flight_inbound->ata ? date('d H:i', strtotime($flight_inbound->ata)) : '' }}
-                                                            @endif
-
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8 w-100px"> Arrival Delay</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">{{ $totalDelayFormatted }}</td>
-                                                    </tr>
-                                                </table>
-                                            @else
-                                                <table>
-                                                    @php
-                                                        $delay_codes = \App\Models\Admin\FlightDelays::where(
-                                                            'flight_id',
-                                                            $flight->id,
-                                                        )->get();
-
-
-                                                        $depature_airport = \App\Models\Admin\Airport::where('id',$flight->departure_airport_id,)
-                                                            ->value('iata_code');
-
-                                                        $arrival_airport = \App\Models\Admin\Airport::where('id',$flight->arrival_airport_id,)
-                                                        ->value('iata_code');
-
-                                                        $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
-                                                        $totalDelayFormatted =
-                                                            $totalDelaySeconds > 0
-                                                                ? gmdate('H:i', $totalDelaySeconds)
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8 w-100px"><b> Inbound</b></td>
+                                                    <td class="fs-xxl-7 fs-lg-8 text-nowrap">
+                                                        {{ $depature_airport }}-{{ $arrival_airport }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8"> Flight No</td>
+                                                    <td class="fs-xxl-7 fs-lg-8">{{ $flight->flight_info }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8">A/C Type</td>
+                                                    <td class="fs-xxl-7 fs-lg-8">{{ $flight->aircraftType->icao }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8"> A/C Reg</td>
+                                                    <td class="fs-xxl-7 fs-lg-8">
+                                                        @if ($flight->aircraft)
+                                                            {{ $flight->aircraft->icao_code }}
+                                                        @else
+                                                        @endif
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8 d-flex">
+                                                        <p class="mb-0 w-35px">SIBT</p>| STA
+                                                    </td>
+                                                    <td class="fs-xxl-7 fs-lg-8">
+                                                        @php
+                                                            $flight_datetime = date(
+                                                                'Y-m-d',
+                                                                strtotime($flight->flight_datetime),
+                                                            );
+                                                            $sta = $flight->sta
+                                                                ? date('Y-m-d', strtotime($flight->sta))
                                                                 : '';
-                                                    @endphp
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"><b> Inbound</b></td>
-                                                        <td class="fs-xxl-6 fs-lg-8 text-nowrap">{{ $depature_airport }}-{{ $arrival_airport }}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"> Flight No</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">{{ $flight->flight_info }}
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8">A/C Type</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">{{ $flight->aircraftType->icao }}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"> A/C Reg</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">
-                                                            @if ($flight->aircraft)
-                                                                {{ $flight->aircraft->icao_code }}
-                                                            @else
-                                                            @endif
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8 d-flex">
-                                                            <p class="mb-0 w-40px">SIBT</p>| STA
-                                                        </td>
-                                                        <td class="fs-xxl-6 fs-lg-8">
-                                                            @php
-                                                                $flight_datetime = date(
-                                                                    'Y-m-d',
-                                                                    strtotime($flight->flight_datetime),
-                                                                );
-                                                                $sta = $flight->sta
-                                                                    ? date('Y-m-d', strtotime($flight->sta))
-                                                                    : '';
 
-                                                            @endphp
+                                                        @endphp
 
-                                                            @if ($flight_datetime == $sta)
-                                                                {{ $flight->sta ? date('H:i', strtotime($flight->sta)) : '' }}
-                                                            @else
-                                                                {{ $flight->sta ? date('d H:i', strtotime($flight->sta)) : '' }}
-                                                            @endif
+                                                        @if ($flight_datetime == $sta)
+                                                            {{ $flight->sta ? date('H:i', strtotime($flight->sta)) : '' }}
+                                                        @else
+                                                            {{ $flight->sta ? date('d H:i', strtotime($flight->sta)) : '' }}
+                                                        @endif
 
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8 d-flex">
-                                                            <p class="mb-0 w-40px">ALDT</p> | TDN
-                                                        </td>
-                                                        <td class="fs-xxl-6 fs-lg-8">
-                                                            {{ $flight->tdn ? date('H:i', strtotime($flight->tdn)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8 d-flex">
-                                                            <p class="mb-0 w-40px">AIBT</p>| ATA
-                                                        </td>
-                                                        <td class="fs-xxl-6 fs-lg-8">
-                                                            @php
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8 d-flex">
+                                                        <p class="mb-0 w-35px">ALDT</p> | TDN
+                                                    </td>
+                                                    <td class="fs-xxl-7 fs-lg-8">
+                                                        {{ $flight->tdn ? date('H:i', strtotime($flight->tdn)) : '' }}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8 d-flex">
+                                                        <p class="mb-0 w-35px">AIBT</p>| ATA
+                                                    </td>
+                                                    <td class="fs-xxl-7 fs-lg-8">
+                                                        @php
 
-                                                                $flight_datetime = date(
-                                                                    'Y-m-d',
-                                                                    strtotime($flight->flight_datetime),
-                                                                );
-                                                                $ata = $flight->ata
-                                                                    ? date('Y-m-d', strtotime($flight->ata))
-                                                                    : '';
+                                                            $flight_datetime = date(
+                                                                'Y-m-d',
+                                                                strtotime($flight->flight_datetime),
+                                                            );
+                                                            $ata = $flight->ata
+                                                                ? date('Y-m-d', strtotime($flight->ata))
+                                                                : '';
 
-                                                            @endphp
-                                                            @if ($flight_datetime == $ata)
-                                                                {{ $flight->ata ? date('H:i', strtotime($flight->ata)) : '' }}
-                                                            @else
-                                                                {{ $flight->ata ? date('d H:i', strtotime($flight->ata)) : '' }}
-                                                            @endif
+                                                        @endphp
+                                                        @if ($flight_datetime == $ata)
+                                                            {{ $flight->ata ? date('H:i', strtotime($flight->ata)) : '' }}
+                                                        @else
+                                                            {{ $flight->ata ? date('d H:i', strtotime($flight->ata)) : '' }}
+                                                        @endif
 
-                                                        </td>
+                                                    </td>
 
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"> Arrival Delay</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">{{ $totalDelayFormatted }}</td>
-                                                    </tr>
-                                                </table>
-                                            @endif
+                                                </tr>
+                                                <tr>
+                                                    <td class="fs-xxl-7 fs-lg-8"> Arrival Delay</td>
+                                                    <td class="fs-xxl-7 fs-lg-8">{{ $totalDelayFormatted }}</td>
+                                                </tr>
+                                            </table>
+                                        @endif
                                     </div>
                                     <div class="col-6">
                                         <div class="d-flex justify-content-end">
                                             @if (!empty($outbound_pairing_flight))
                                                 @php
 
-                                                    $depature_airport = \App\Models\Admin\Airport::where('id',
-                                                       $outbound_pairing_flight->departure_airport_id)->value('iata_code');
+                                                    $depature_airport = \App\Models\Admin\Airport::where(
+                                                        'id',
+                                                        $outbound_pairing_flight->departure_airport_id,
+                                                    )->value('iata_code');
 
-                                                   $arrival_airport = \App\Models\Admin\Airport::where('id',
-                                                       $outbound_pairing_flight->arrival_airport_id)->value('iata_code');
+                                                    $arrival_airport = \App\Models\Admin\Airport::where(
+                                                        'id',
+                                                        $outbound_pairing_flight->arrival_airport_id,
+                                                    )->value('iata_code');
 
+                                                    $aircraft = \App\Models\Admin\Aircraft::where(
+                                                        'id',
+                                                        $outbound_pairing_flight->aircraft_id,
+                                                    )
+                                                        ->select('icao_code')
+                                                        ->first();
+                                                    $aircraftType = \App\Models\Admin\AircraftType::where(
+                                                        'id',
+                                                        $outbound_pairing_flight->aircraft_type_id,
+                                                    )
+                                                        ->select('icao')
+                                                        ->first();
+                                                    $flight_outbound = \App\Models\Admin\Flight::find(
+                                                        $outbound_pairing_flight->flight_id,
+                                                    );
+                                                    $delay_codes = \App\Models\Admin\FlightDelays::where(
+                                                        'flight_id',
+                                                        $outbound_pairing_flight->flight_id,
+                                                    )->get();
+                                                    $dlCodeDisplay = $delay_codes
+                                                        ->map(function ($item) {
+                                                            return $item->delay_type . '' . $item->delay_code;
+                                                        })
+                                                        ->implode('/');
 
-                                                   $aircraft = \App\Models\Admin\Aircraft::where(
-                                                       'id',
-                                                       $outbound_pairing_flight->aircraft_id,
-                                                   )
-                                                       ->select('icao_code')
-                                                       ->first();
-                                                   $aircraftType = \App\Models\Admin\AircraftType::where(
-                                                       'id',
-                                                       $outbound_pairing_flight->aircraft_type_id,
-                                                   )
-                                                       ->select('icao')
-                                                       ->first();
-                                                   $flight_outbound = \App\Models\Admin\Flight::find(
-                                                       $outbound_pairing_flight->flight_id,
-                                                   );
-                                                   $delay_codes = \App\Models\Admin\FlightDelays::where(
-                                                       'flight_id',
-                                                       $outbound_pairing_flight->flight_id,
-                                                   )->get();
-                                                   $dlCodeDisplay = $delay_codes
-                                                       ->map(function ($item) {
-                                                           return $item->delay_type . '' . $item->delay_code;
-                                                       })
-                                                       ->implode('/');
-
-                                                   $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
-                                                   $totalDelayFormatted =
-                                                       $totalDelaySeconds > 0
-                                                           ? gmdate('H:i', $totalDelaySeconds)
-                                                           : '';
+                                                    $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
+                                                    $totalDelayFormatted =
+                                                        $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
                                                 @endphp
                                                 <table>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"><b> Outbound</b></td>
-                                                        <td class="fs-xxl-6 fs-lg-8 text-nowrap">{{ $depature_airport }}-{{ $arrival_airport }}</td>
+                                                        <td class="fs-xxl-7 fs-lg-8"><b> Outbound</b></td>
+                                                        <td class="fs-xxl-7 fs-lg-8 text-nowrap">
+                                                            {{ $depature_airport }}-{{ $arrival_airport }}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"> Flight No</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">{{ $flight_outbound->flight_info }}</td>
+                                                        <td class="fs-xxl-7 fs-lg-8"> Flight No</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">
+                                                            {{ $flight_outbound->flight_info }}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"> A/C Type</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">{{ $aircraftType->icao }}</td>
+                                                        <td class="fs-xxl-7 fs-lg-8"> A/C Type</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">{{ $aircraftType->icao }}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"> A/C Reg</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">{{ $aircraft->icao_code }}</td>
+                                                        <td class="fs-xxl-7 fs-lg-8"> A/C Reg</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">{{ $aircraft->icao_code }}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8">SOBT | STD</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">
+                                                        <td class="fs-xxl-7 fs-lg-8">SOBT | STD</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">
                                                             @php
                                                                 $flight_datetime = date(
                                                                     'Y-m-d',
@@ -442,8 +450,8 @@
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8">AOBT | ATD</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">
+                                                        <td class="fs-xxl-7 fs-lg-8">AOBT | ATD</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">
                                                             @php
 
                                                                 $flight_datetime = date(
@@ -463,20 +471,22 @@
 
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8">ATOT | ABN</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">
+                                                        <td class="fs-xxl-7 fs-lg-8">ATOT | ABN</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">
                                                             {{ $flight_outbound->abn ? date('H:i', strtotime($flight_outbound->abn)) : '' }}
 
                                                         </td>
                                                     </tr>
 
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"> DL CODE</td>
-                                                        <td class="fs-xxl-6 fs-lg-8 text-danger"> {{ $dlCodeDisplay }}</td>
+                                                        <td class="fs-xxl-7 fs-lg-8"> DL CODE</td>
+                                                        <td class="fs-xxl-7 fs-lg-8 text-danger"> {{ $dlCodeDisplay }}
+                                                        </td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"> DL TIME</td>
-                                                        <td class="fs-xxl-6 fs-lg-8 text-danger"> {{ $totalDelayFormatted }}</td>
+                                                        <td class="fs-xxl-7 fs-lg-8"> DL TIME</td>
+                                                        <td class="fs-xxl-7 fs-lg-8 text-danger">
+                                                            {{ $totalDelayFormatted }}</td>
                                                     </tr>
                                                 </table>
                                             @else
@@ -504,27 +514,27 @@
 
                                                     $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
                                                     $totalDelayFormatted =
-                                                        $totalDelaySeconds > 0
-                                                            ? gmdate('H:i', $totalDelaySeconds)
-                                                            : '';
+                                                        $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
 
                                                 @endphp
                                                 <table>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"><b> Outbound</b></td>
-                                                        <td class="fs-xxl-6 fs-lg-8 text-nowrap">{{ $depature_airport }}-{{ $arrival_airport }}</td>
+                                                        <td class="fs-xxl-7 fs-lg-8"><b> Outbound</b></td>
+                                                        <td class="fs-xxl-7 fs-lg-8 text-nowrap">
+                                                            {{ $depature_airport }}-{{ $arrival_airport }}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"> Flight No</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">{{ $flight->flight_info }}</td>
+                                                        <td class="fs-xxl-7 fs-lg-8"> Flight No</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">{{ $flight->flight_info }}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8">A/C Type</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">{{ $flight->aircraftType->icao }}</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">A/C Type</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">{{ $flight->aircraftType->icao }}
+                                                        </td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8">A/C Reg</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">
+                                                        <td class="fs-xxl-7 fs-lg-8">A/C Reg</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">
                                                             @if ($flight->aircraft)
                                                                 {{ $flight->aircraft->icao_code }}
                                                             @else
@@ -532,8 +542,8 @@
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8">SOBT | STD</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">
+                                                        <td class="fs-xxl-7 fs-lg-8">SOBT | STD</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">
                                                             @php
                                                                 $flight_datetime = date(
                                                                     'Y-m-d',
@@ -555,8 +565,8 @@
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8">AOBT | ATD</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">
+                                                        <td class="fs-xxl-7 fs-lg-8">AOBT | ATD</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">
                                                             @php
 
                                                                 $flight_datetime = date(
@@ -575,18 +585,20 @@
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8">ATOT | ABN</td>
-                                                        <td class="fs-xxl-6 fs-lg-8">
+                                                        <td class="fs-xxl-7 fs-lg-8">ATOT | ABN</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">
                                                             {{ $flight->abn ? date('H:i', strtotime($flight->abn)) : '' }}
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8"> DL CODE</td>
-                                                        <td class="fs-xxl-6 fs-lg-8 text-danger">{{ $dlCodeDisplay }}</td>
+                                                        <td class="fs-xxl-7 fs-lg-8"> DL CODE</td>
+                                                        <td class="fs-xxl-7 fs-lg-8 text-danger">{{ $dlCodeDisplay }}
+                                                        </td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-6 fs-lg-8 w-100px"> DL TIME</td>
-                                                        <td class="fs-xxl-6 fs-lg-8 text-danger ">{{ $totalDelayFormatted }}</td>
+                                                        <td class="fs-xxl-7 fs-lg-8 w-100px"> DL TIME</td>
+                                                        <td class="fs-xxl-7 fs-lg-8 text-danger ">
+                                                            {{ $totalDelayFormatted }}</td>
                                                     </tr>
                                                 </table>
                                             @endif
@@ -611,8 +623,8 @@
                                     <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pb-1 pt-0 border-dark fw-semibold border-opacity-25"
                                         colspan="6">
                                         <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="20px"
-                                            class="text-dark mx-1" height="20px"
-                                            viewBox="0 0 200.000000 200.000000" preserveAspectRatio="xMidYMid meet">
+                                            class="text-dark mx-1" height="20px" viewBox="0 0 200.000000 200.000000"
+                                            preserveAspectRatio="xMidYMid meet">
 
                                             <g transform="translate(0.000000,200.000000) scale(0.100000,-0.100000)"
                                                 fill="#000000" stroke="none">
@@ -986,7 +998,7 @@
                     </div>
                 </div>
                 <div class="col-lg-12 col-sm-12">
-                    <div class="tabLowerTrc1 tables-structure pt-0 min-h-75px ">
+                    <div class="tabLowerTrc1 tables-structure pt-0 min-h-125px ">
                         <table class=" inline-table w-100">
                             <thead>
                                 <tr>
@@ -1003,22 +1015,23 @@
                             <tbody>
                                 <tr>
                                     <td colspan="2" class="text-center fw-semibold">
-                                        Cargo
+
+                                       <u>Cargo</u>
                                     </td>
                                     <td colspan="2" class="text-center fw-semibold">
-                                        Baggage
+                                        <u>Baggage</u>
                                     </td>
                                     <td colspan="2" class="text-center fw-semibold">
-                                        Mail
+                                        <u>Mail</u>
                                     </td>
                                     @if (!empty($flight->eic_pcs) || !empty($flight->eic))
                                         <td colspan="2" class="text-center fw-semibold">
-                                            EIC
+                                            <u>EIC</u>
                                         </td>
                                     @endif
                                     @if (!empty($flight->transit_pcs) || !empty($flight->transit))
                                         <td colspan="2" class="text-center fw-semibold">
-                                            Transit
+                                            <u>Transit</u>
                                         </td>
                                     @endif
 
@@ -1027,82 +1040,78 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="text-center">
+                                    <td class="text-center ps-4">
                                         PCS
                                     </td>
-                                    <td class="text-center border-end border-dark border-opacity-25 ps-0">
+                                    <td class="text-center border-end border-dark border-opacity-25 pe-4">
                                         WT
                                     </td>
-                                    <td class="text-center">
+                                    <td class="text-center ps-4">
                                         PCS
                                     </td>
-                                    <td class="text-center border-end border-dark border-opacity-25 ps-0">
+                                    <td class="text-center border-end border-dark border-opacity-25 pe-4">
                                         WT
                                     </td>
-                                    <td class="text-center">
+                                    <td class="text-center ps-4">
                                         PCS
                                     </td>
-                                    <td class="text-center border-end border-dark border-opacity-25 ps-0">
+                                    <td class="text-center border-end border-dark border-opacity-25 pe-4">
                                         WT
                                     </td>
                                     @if (!empty($flight->eic_pcs) || !empty($flight->eic))
-                                        <td class="text-center">
+                                        <td class="text-center ps-4">
                                             PCS
                                         </td>
-                                        <td class="text-center border-end border-dark border-opacity-25 ps-0">
+                                        <td class="text-center border-end border-dark border-opacity-25 pe-4">
                                             WT
                                         </td>
                                     @endif
                                     @if (!empty($flight->transit_pcs) || !empty($flight->transit))
-                                        <td class="text-center">
+                                        <td class="text-center ps-4">
                                             PCS
                                         </td>
-                                        <td class="text-center border-end border-dark border-opacity-25 ps-0">
+                                        <td class="text-center border-end border-dark border-opacity-25 pe-4">
                                             WT
                                         </td>
                                     @endif
-                                    <td class="text-center ps-0"
-                                        colspan="2">
+                                    <td class="text-center ps-0" colspan="2">
                                         WT
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="text-center">
+                                    <td class="text-center ps-4">
                                         {{ $flight->cargo_pcs ?? '' }}
                                     </td>
-                                    <td class="text-center border-end border-dark border-opacity-25 ps-0">
+                                    <td class="text-center border-end border-dark border-opacity-25 pe-4">
                                         {{ $flight->cargo ?? '' }}
                                     </td>
-                                    <td class="text-center">
+                                    <td class="text-center ps-4">
                                         {{ $flight->baggage_pcs ?? '' }}
                                     </td>
-                                    <td
-                                        class="text-center border-end border-dark border-opacity-25 ps-0">
+                                    <td class="text-center border-end border-dark border-opacity-25 pe-4">
                                         {{ $flight->baggage ?? '' }}
                                     </td>
-                                    <td class="text-center">
+                                    <td class="text-center ps-4">
                                         {{ $flight->mail_pcs ?? '' }}
                                     </td>
-                                    <td
-                                        class="text-center border-end border-dark border-opacity-25 ps-0">
+                                    <td class="text-center border-end border-dark border-opacity-25 pe-4">
                                         {{ $flight->mail ?? '' }}
                                     </td>
                                     @if (!empty($flight->eic_pcs) || !empty($flight->eic))
-                                        <td class="text-center">
+                                        <td class="text-center ps-4">
                                             {{ $flight->eic_pcs ?? '' }}
                                         </td>
 
-                                        <td
-                                            class="text-center border-end border-dark border-opacity-25 ps-0">
+                                        <td class="text-center border-end border-dark border-opacity-25 pe-4">
                                             {{ $flight->eic ?? '' }}
                                         </td>
                                     @endif
 
                                     @if (!empty($flight->transit_pcs) || !empty($flight->transit))
-                                        <td class="text-center">
+                                        <td class="text-center ps-4">
                                             {{ $flight->transit_pcs ?? '' }}
                                         </td>
-                                        <td class="text-center border-end border-dark border-opacity-25 ps-0">
+                                        <td class="text-center border-end border-dark border-opacity-25 pe-4">
                                             {{ $flight->transit ?? '' }}
                                         </td>
                                     @endif
@@ -1465,7 +1474,7 @@
                         {{-- MBH --}}
                         @if (!empty($pts->mhb_ahl) || !empty($pts->mhb_ahl) || !empty($pts->mhb_dhr))
                             <tr>
-                                <td class="d-flex">
+                                <td class="d-flex justify-content-between">
                                     <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
                                         MHB
                                     </div>
@@ -1530,7 +1539,7 @@
                     <tbody>
                         @if (!empty($trc->before_arrival) || !empty($trc->before_departure) || !empty($trc->after_departure))
                             <tr>
-                                <td class="d-flex">
+                                <td class="d-flex justify-content-between">
                                     <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
                                         F.O.D.
                                     </div>
@@ -1578,7 +1587,7 @@
                                 !empty($pts->back_steps_used) ||
                                 !empty($pts->jetway_steps_off))
                             <tr>
-                                <td class="d-flex">
+                                <td class="d-flex justify-content-between">
                                     <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
                                         Jetway
                                     </div>
@@ -1637,7 +1646,7 @@
                         {{-- PAX --}}
                         <tr>
                             @if (!empty($pts->first_pax_off) || !empty($pts->last_pax_off))
-                                <td class="d-flex">
+                                <td class="d-flex justify-content-between">
                                     <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
                                         PAX
                                     </div>
@@ -1672,7 +1681,7 @@
                         {{-- Cleaning --}}
                         @if (!empty($pts->clearners_on_board) || !empty($pts->clearners_off_board))
                             <tr>
-                                <td class="d-flex">
+                                <td class="d-flex justify-content-between">
                                     <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
                                         Cleaning
                                     </div>
@@ -1709,7 +1718,7 @@
                         {{-- Fueling --}}
                         @if (!empty($pts->fueling_start) || !empty($pts->fueling_completed))
                             <tr>
-                                <td class="d-flex">
+                                <td class="d-flex justify-content-between">
                                     <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
                                         Fueling
                                     </div>
@@ -1757,7 +1766,7 @@
                                 !empty($pts->gate_bags_collects_by_loading_team))
 
                             <tr>
-                                <td class="d-flex">
+                                <td class="d-flex justify-content-between">
                                     <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
                                         Baggage
                                     </div>
@@ -1877,7 +1886,7 @@
                         {{-- CATERING --}}
                         @if (!empty($pts->catering_start) || !empty($pts->catering_end))
                             <tr>
-                                <td class="d-flex">
+                                <td class="d-flex justify-content-between">
                                     <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
                                         Catering
                                     </div>
@@ -1923,7 +1932,7 @@
                                 !empty($pts->loadsheet_on_board))
 
                             <tr>
-                                <td class="d-flex">
+                                <td class="d-flex justify-content-between">
                                     <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
                                         Other
                                     </div>
@@ -2012,9 +2021,9 @@
                         {{-- OTHER --}}
 
                         {{-- MBH --}}
-                        @if (!empty($pts->mhb_ahl) || !empty($pts->mhb_ahl) || !empty($pts->mhb_dhr))
+                        {{-- @if (!empty($pts->mhb_ahl) || !empty($pts->mhb_ahl) || !empty($pts->mhb_dhr))
                             <tr>
-                                <td class="d-flex">
+                                <td class="d-flex justify-content-between">
                                     <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
                                         MHB
                                     </div>
@@ -2056,7 +2065,7 @@
                                     </table>
                                 </td>
                             </tr>
-                        @endif
+                        @endif --}}
                         {{-- MBH End --}}
 
 
@@ -2395,7 +2404,7 @@
                     labels: {
                         style: {
                             colors: [labelColor],
-                            fontSize: '14px',
+                            fontSize: '11px',
                             fontWeight: '600',
                             align: 'left'
                         }
