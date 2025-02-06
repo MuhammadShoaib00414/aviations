@@ -23,19 +23,19 @@
     <div class="table-responsive mt-4">
         <table class="table tableStandard">
             <thead>
-            <th class="text-nowrap align-middle+">
+            <th class="text-nowrap align-middle">
                 Data Type
             </th>
-            <th class="text-nowrap align-middle+">
+            <th class="text-nowrap align-middle">
                 Previous Values
             </th>
-            <th class="text-nowrap align-middle+">
+            <th class="text-nowrap align-middle">
                 New Values
             </th>
-            <th class="text-nowrap align-middle+">
+            <th class="text-nowrap align-middle">
                 Created / Updated By
             </th>
-            <th class="text-nowrap align-middle+">
+            <th class="text-nowrap align-middle">
                 Date </th>
             </thead>
             <tbody>
