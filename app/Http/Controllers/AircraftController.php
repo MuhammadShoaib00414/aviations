@@ -166,11 +166,22 @@ class AircraftController extends Controller
                     $aircraft->save();
                 }
             }
-            return response()->json(['message' => 'Aircraft type updated successfully'], 200);
+
+            Flasher::addSuccess('Aircraft successfully updated!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
         }
         catch
             (\Exception $e) {
-                return response()->json(['error' => 'Internal server error'], 500);
+               Flasher::addError('Failed to update aircraft!');
+                $response = [
+                     'flasher' => Flasher::render(),
+                     'success' => false,
+                ];
+                return response()->json($response);
             }
 
     }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Models\Admin\AirlineStaffOption;
+use App\Models\AirlineSetting;
 use Carbon\Carbon;
 use App\Models\Fhr;
 use App\Models\Pts;
@@ -207,6 +208,10 @@ class FhrController extends Controller
         // Show staff Option Name & Count
         $staff_option = AirlineStaffOption::where('airline_id', $flight->airline_id)->first();
 
+        // Airline Operation Type
+        $airline_operation_type = AirlineSetting::where('airline_id', $flight->airline_id)->value('airline_operations_type');
+
+
 
         // Calculate Total Time on Land
         $on_land = strtotime($flight->atd ?? '00:00:00');
@@ -257,7 +262,7 @@ class FhrController extends Controller
             ,'totalTimeOnLand','totalFuelingTime','totalLoadingTime','totalUnloadingTime',
             'totalCateringTime','totalLandMinute','totalCleaningMinute','totalBoardingMinute',
             'totalFuelingMinute','totalLoadingMinute','totalUnloadingMinute','trc','staffs',
-             'flight_details','staff_option','h_airports'));
+             'flight_details','staff_option','airline_operation_type'));
     }
 
     public function fhrReportExport($id, Request $request){
