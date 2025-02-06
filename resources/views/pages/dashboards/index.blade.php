@@ -1301,28 +1301,28 @@
         <!--begin::Col-->
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
             <!--begin::List widget 26-->
-            <div class="card card-flush h-lg-100">
+            <div class="card card-flush h-lg-100 max-height-scrool">
                 <!--begin::Header-->
-                <div class="card-header pt-3 px-5 min-h-20px">
+                <div class="card-header px-5 align-items-center">
                     <!--begin::Title-->
-                    <h3 class="card-title text-gray-800 fw-bold h-20px">Attendence</h3>
+                    <h3 class="card-title text-gray-800 fw-bold">Attendence</h3>
 
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
                 <div class="card-body pt-0 px-3">
-                    <table class="table p-2">
+                    <table class="table p-2 border-0">
                         <thead>
-                        <th class="fw-bold text-center oceanBg text-light ps-2">
+                        <th class="fw-bold text-center px-2 pt-0">
                             CHECK-IN
                         </th>
-                        <th class="fw-bold text-center oceanBg text-light">
+                        <th class="fw-bold text-center px-2 pt-0">
                             CHECK-OUT
                         </th>
-                        <th class="fw-bold text-center oceanBg text-light">
+                        <th class="fw-bold text-center px-2 pt-0">
                             Total
                         </th>
-                        <th class="fw-bold text-center oceanBg text-light">
+                        <th class="fw-bold text-center px-2 pt-0">
                             Date
                         </th>
                         </thead>
@@ -1345,16 +1345,16 @@
                                     $totalTime = sprintf('%02d:%02d', $hours, $minutes); // Format as HH:MM
                                 @endphp
                                 <tr>
-                                    <td class="px-2 border text-center">
+                                    <td class="px-2 border-top border-dark border-opacity-25 text-center">
                                         {{ $timeIn }}
                                     </td>
-                                    <td class="px-2 border text-center">
+                                    <td class="px-2 border-top border-dark border-opacity-25 text-center">
                                         {{ $timeOut }}
                                     </td>
-                                    <td class="px-2 border text-center">
+                                    <td class="px-2 border-top border-dark border-opacity-25 text-center">
                                         {{ $totalTime }}
                                     </td>
-                                    <td class="px-2 border text-center">
+                                    <td class="px-2 border-top border-dark border-opacity-25 text-center">
                                         {{ $attendance->date }}
                                     </td>
                                 </tr>
