@@ -1806,14 +1806,19 @@
                         y_input: yInput,
                         flexi_config: flexiConfig
                     },
-                    success: function (response) {
-                        $('#quickeditaircraft').modal('hide');
-                        $('#bulkchangeForm')[0].reset();
-                        $('#airline_id').val(null).trigger('change');
-                        $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>')
-                            .trigger('change');
-                        $('#kt_table_aircraft_registration').DataTable().ajax.reload();
-
+                      success: function (response) {
+                        if (response.success) {
+                            $('#flash-message-container').html(response.flasher);
+                            $('#kt_table_aircraft_registration').DataTable().ajax.reload();
+                            $('#quickeditaircraft').modal('hide');
+                            $('#bulkchangeForm')[0].reset();
+                            $('#owner_operator_ID').val(null).trigger('change');
+                            $('#airline_id').val(null).trigger('change');
+                            $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>')
+                                .trigger('change');
+                        } else {
+                            alert("Failed to update records.");
+                        }
                     },
                     error: function (xhr) {
                         console.error('Failed to apply bulk changes', xhr);
