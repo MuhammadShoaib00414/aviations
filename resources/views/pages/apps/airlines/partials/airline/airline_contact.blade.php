@@ -59,7 +59,7 @@
                                                 {{ $codes->iata_code }} | {{ $codes->icao_code }}</option>
                                         @endforeach
                                     </select>
-                                    <label class="user-label">Airport</label>
+                                    <label class="user-label" style="z-index:9999">Airport</label>
                                 </div>
                             </div>
                             <div class="col-lg-2 col-sm-6 d-flex">
@@ -114,7 +114,7 @@
                                             {{ $codes->iata_code }} | {{ $codes->icao_code }}</option>
                                     @endforeach
                                 </select>
-                                <label class="user-label">Airport</label>
+                                <label class="user-label" style="z-index:9999">Airport</label>
                             </div>
                         </div>
                         <div class="col-lg-2 col-sm-6 d-flex">
