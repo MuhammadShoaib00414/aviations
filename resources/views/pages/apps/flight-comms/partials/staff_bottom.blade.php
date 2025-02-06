@@ -288,7 +288,19 @@
 
 <script>
     $(document).ready(function() {
+        $('.staff_employees').prop('disabled', true).multiselect('reload');
 
+        $('.service-checkbox').on('change', function () {
+            var serviceId = $(this).data('service_id');
+            var staffDropdown = $('.staff_' + serviceId);
+            alert('Staff Dropdown: ' + staffDropdown); // Alert for testing
+
+            if ($(this).is(':checked')) {
+                staffDropdown.prop('disabled', false).multiselect('reload'); // Enable multiselect
+            } else {
+                staffDropdown.prop('disabled', true).val([]).multiselect('reload'); // Disable and clear selections
+            }
+        });
 
 
         $('.service-checkbox').on('change', function() {
