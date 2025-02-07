@@ -137,8 +137,8 @@
                         <tr>
                             <td>
                                 <div class="row justify-content-between mx-6">
-                                    <div class="col-6">
-                                        @if (!empty($inbound_pairing_flight))
+                                    @if (!empty($inbound_pairing_flight))
+                                        <div class="col-6">
                                             @php
 
                                                 $aircraft = \App\Models\Admin\Aircraft::where(
@@ -260,52 +260,53 @@
                                                     <td class="fs-xxl-7 fs-lg-8">{{ $totalDelayFormatted }}</td>
                                                 </tr>
                                             </table>
-                                        @endif
-                                    </div>
-                                    <div class="col-6">
-                                        <div class="d-flex justify-content-end">
-                                            @if (!empty($outbound_pairing_flight))
-                                                @php
+                                        </div>
+                                    @endif
+                                    @if (!empty($outbound_pairing_flight))
+                                        @php
 
-                                                    $depature_airport = \App\Models\Admin\Airport::where(
-                                                        'id',
-                                                        $outbound_pairing_flight->departure_airport_id,
-                                                    )->value('iata_code');
+                                            $depature_airport = \App\Models\Admin\Airport::where(
+                                                'id',
+                                                $outbound_pairing_flight->departure_airport_id,
+                                            )->value('iata_code');
 
-                                                    $arrival_airport = \App\Models\Admin\Airport::where(
-                                                        'id',
-                                                        $outbound_pairing_flight->arrival_airport_id,
-                                                    )->value('iata_code');
+                                            $arrival_airport = \App\Models\Admin\Airport::where(
+                                                'id',
+                                                $outbound_pairing_flight->arrival_airport_id,
+                                            )->value('iata_code');
 
-                                                    $aircraft = \App\Models\Admin\Aircraft::where(
-                                                        'id',
-                                                        $outbound_pairing_flight->aircraft_id,
-                                                    )
-                                                        ->select('icao_code')
-                                                        ->first();
-                                                    $aircraftType = \App\Models\Admin\AircraftType::where(
-                                                        'id',
-                                                        $outbound_pairing_flight->aircraft_type_id,
-                                                    )
-                                                        ->select('icao')
-                                                        ->first();
-                                                    $flight_outbound = \App\Models\Admin\Flight::find(
-                                                        $outbound_pairing_flight->flight_id,
-                                                    );
-                                                    $delay_codes = \App\Models\Admin\FlightDelays::where(
-                                                        'flight_id',
-                                                        $outbound_pairing_flight->flight_id,
-                                                    )->get();
-                                                    $dlCodeDisplay = $delay_codes
-                                                        ->map(function ($item) {
-                                                            return $item->delay_type . '' . $item->delay_code;
-                                                        })
-                                                        ->implode('/');
+                                            $aircraft = \App\Models\Admin\Aircraft::where(
+                                                'id',
+                                                $outbound_pairing_flight->aircraft_id,
+                                            )
+                                                ->select('icao_code')
+                                                ->first();
+                                            $aircraftType = \App\Models\Admin\AircraftType::where(
+                                                'id',
+                                                $outbound_pairing_flight->aircraft_type_id,
+                                            )
+                                                ->select('icao')
+                                                ->first();
+                                            $flight_outbound = \App\Models\Admin\Flight::find(
+                                                $outbound_pairing_flight->flight_id,
+                                            );
+                                            $delay_codes = \App\Models\Admin\FlightDelays::where(
+                                                'flight_id',
+                                                $outbound_pairing_flight->flight_id,
+                                            )->get();
+                                            $dlCodeDisplay = $delay_codes
+                                                ->map(function ($item) {
+                                                    return $item->delay_type . '' . $item->delay_code;
+                                                })
+                                                ->implode('/');
 
-                                                    $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
-                                                    $totalDelayFormatted =
-                                                        $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
-                                                @endphp
+                                            $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
+                                            $totalDelayFormatted =
+                                                $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
+                                        @endphp
+                                        <div class="col-6">
+                                            <div class="d-flex justify-content-end">
+
                                                 <table>
                                                     <tr>
                                                         <td class="fs-xxl-7 fs-lg-8"><b> Outbound</b></td>
@@ -388,35 +389,38 @@
                                                             {{ $totalDelayFormatted }}</td>
                                                     </tr>
                                                 </table>
-                                            @else
-                                                @php
-                                                    $delay_codes = \App\Models\Admin\FlightDelays::where(
-                                                        'flight_id',
-                                                        $flight->id,
-                                                    )->get();
+                                            </div>
+                                        </div>
+                                    @else
+                                        @php
+                                            $delay_codes = \App\Models\Admin\FlightDelays::where(
+                                                'flight_id',
+                                                $flight->id,
+                                            )->get();
 
-                                                    $depature_airport = \App\Models\Admin\Airport::where(
-                                                        'id',
-                                                        $flight->departure_airport_id,
-                                                    )->value('iata_code');
+                                            $depature_airport = \App\Models\Admin\Airport::where(
+                                                'id',
+                                                $flight->departure_airport_id,
+                                            )->value('iata_code');
 
-                                                    $arrival_airport = \App\Models\Admin\Airport::where(
-                                                        'id',
-                                                        $flight->arrival_airport_id,
-                                                    )->value('iata_code');
+                                            $arrival_airport = \App\Models\Admin\Airport::where(
+                                                'id',
+                                                $flight->arrival_airport_id,
+                                            )->value('iata_code');
 
-                                                    $dlCodeDisplay = $delay_codes
-                                                        ->map(function ($item) {
-                                                            return $item->delay_type . '' . $item->delay_code;
-                                                        })
-                                                        ->implode('/');
+                                            $dlCodeDisplay = $delay_codes
+                                                ->map(function ($item) {
+                                                    return $item->delay_type . '' . $item->delay_code;
+                                                })
+                                                ->implode('/');
 
-                                                    $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
-                                                    $totalDelayFormatted =
-                                                        $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
+                                            $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
+                                            $totalDelayFormatted =
+                                                $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
 
-                                                @endphp
-
+                                        @endphp
+                                        <div class="col-6">
+                                            <div class="d-flex justify-content-end">
                                                 <table>
                                                     <tr>
                                                         <td class="fs-xxl-7 fs-lg-8"><b> Outbound</b></td>
@@ -501,10 +505,10 @@
                                                             {{ $totalDelayFormatted }}</td>
                                                     </tr>
                                                 </table>
-                                            @endif
+                                            </div>
                                         </div>
+                                    @endif
 
-                                    </div>
                                 </div>
 
                             </td>
@@ -521,7 +525,7 @@
                             <thead>
                                 <tr>
                                     <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pb-1 pt-0 border-dark fw-semibold border-opacity-25"
-                                        colspan="6">
+                                        colspan="10">
                                         <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="20px"
                                             class="text-dark mx-1" height="20px" viewBox="0 0 200.000000 200.000000"
                                             preserveAspectRatio="xMidYMid meet">
@@ -633,7 +637,6 @@
                                             </td>
                                         @endif
                                     @endif
-
                                 </tr>
                                 <tr>
                                     <td class="ps-xxl-8 ps-lg-8 ps-md-3">Configuration</td>
@@ -743,6 +746,7 @@
                                             !empty($flight->capacity_w) ||
                                             !empty($flight->capacity_m) ||
                                             !empty($flight->capacity_y) ||
+                                            !empty($flight->pax_jmp_actual) ||
                                             !empty($flight_details['airline']['flag_mvt_ldm']))
                                         @if ($flight->capacity_f != null)
                                             <td class=" text-center border-bottom border-5 border-white">
@@ -804,11 +808,13 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="text-center border-bottom border-5 border-light">
-                                            <div style="background: #edeff5 !important;" class="w-55px">
+                                        @if ($flight->pax_jmp_actual != null)
+                                            <td class="text-center border-bottom border-5 border-light">
+                                                <div style="background: #edeff5 !important;" class="w-55px">
 
-                                            </div>
-                                        </td>
+                                                </div>
+                                            </td>
+                                        @endif
                                     @endif
                                 </tr>
 
@@ -822,6 +828,7 @@
                                             !empty($flight->capacity_w) ||
                                             !empty($flight->capacity_m) ||
                                             !empty($flight->capacity_y) ||
+                                            !empty($flight->pax_jmp_actual) ||
                                             !empty($flight_details['airline']['flag_mvt_ldm']))
 
                                         @if ($flight->capacity_f != null)
@@ -882,11 +889,13 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="text-center border-bottom border-5 border-light">
-                                            <div style="background: #edeff5 !important;" class="w-55px">
-                                                {{ $flight->pax_jmp_actual ?? '' }}
-                                            </div>
-                                        </td>
+                                        @if ($flight->pax_jmp_actual != null)
+                                            <td class="text-center border-bottom border-5 border-light">
+                                                <div style="background: #edeff5 !important;" class="w-55px">
+                                                    {{ $flight->pax_jmp_actual ?? '' }}
+                                                </div>
+                                            </td>
+                                        @endif
                                     @endif
                                 </tr>
                                 {{-- <tr>
@@ -1050,7 +1059,7 @@
                                         {{ $formatted_total }}
                                     </td>
 
-                            </tr>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
