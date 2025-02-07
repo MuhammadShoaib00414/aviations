@@ -429,10 +429,11 @@ class StaffWatchController extends Controller
                             ->select('rosters.id')
                             ->first();
 
-        $employees = Employee::with('user.staffAirlineServices')
+        $employees = Employee::with(['leaves', 'notAvailable', 'user.staffAirlineServices'])
                                 ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
                                     $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
                                 })
+                                ->where('is_active', 1)
                             ->orderBy('first_name')
                             ->get();
 
