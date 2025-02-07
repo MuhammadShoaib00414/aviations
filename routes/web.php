@@ -373,6 +373,7 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::post('/update-actual-times', [StaffController::class, 'updateActualTimes'])->name('update.actual.times');
 
         Route::get('/hr/getPositions', [StaffController::class, 'getPositions'])->name('getPositions');
+        Route::get('/hr/getRoleForPosition', [StaffController::class, 'getRoleForPosition'])->name('getRoleForPosition');
         Route::get('/hr/selecedPositions', [StaffController::class, 'selecedPositions'])->name('selecedPositions');
 
         Route::get('/admin/impersonate/{user}', [StaffController::class, 'impersonate'])->name('user.admin.impersonate');

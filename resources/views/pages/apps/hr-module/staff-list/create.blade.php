@@ -767,7 +767,7 @@
     // Function to initialize intlTelInput for a given input element and hidden input
     function initializeIntlTelInput(inputElement, hiddenInputElement) {
         let itiInstance = window.intlTelInput(inputElement, {
-            initialCountry: "auto",
+            initialCountry: "de",
             separateDialCode: true,
             preferredCountries: ["DE", "ES"],
             utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",
