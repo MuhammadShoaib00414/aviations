@@ -526,8 +526,11 @@ $('#designation_id').on('change', function() {
     $(document).ready(function() {
         // Function to initialize intlTelInput for a given input element and hidden input
         function initializeIntlTelInput(inputElement, hiddenInputElement) {
+            var initialCountry = "de";
+
             let itiInstance = window.intlTelInput(inputElement, {
-                initialCountry: "auto",
+                initialCountry: initialCountry,
+                preferredCountries: ["de", "es"],
                 separateDialCode: true,
                 utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",
             });

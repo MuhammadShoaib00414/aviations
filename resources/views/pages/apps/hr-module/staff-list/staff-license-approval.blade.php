@@ -1,4 +1,4 @@
-<x-default-layout>
+{{-- <x-default-layout> --}}
 
     @php
         // $profile = asset(Storage::url('uploads/avatar/'));
@@ -38,13 +38,13 @@
     <div class="row">
         <div class="col-xl-12">
 
-        @if(\Auth::user()->type === 'user')
+        {{-- @if(\Auth::user()->type === 'user')
                     @include('pages.apps.hr-module.staff-list.user-profile.employee-header')
                 @elseif(\Auth::user()->type === 'roaster')
                     @include('pages.apps.hr-module.staff-list.roaster-profile.employee-header')
                 @else
                      @include('pages.apps.hr-module.staff-list.profile.employee-header')
-                 @endif
+                 @endif --}}
             <div class="card p-1">
 
                 <div class="row">
@@ -253,7 +253,7 @@
         </div>
     </div>
 
-</x-default-layout>
+{{-- </x-default-layout> --}}
 <script type="text/javascript">
     $(document).ready(function () {
         $('.dmyDatepicker').datetimepicker({

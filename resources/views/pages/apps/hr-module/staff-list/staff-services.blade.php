@@ -1,4 +1,4 @@
-<x-default-layout>
+{{-- <x-default-layout> --}}
     <div id="flash-message-container"></div>
     @push('styles')
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -108,13 +108,13 @@
     {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
     @csrf
 
-    @if(\Auth::user()->type === 'user')
+    {{-- @if(\Auth::user()->type === 'user')
         @include('pages.apps.hr-module.staff-list.user-profile.employee-header')
     @elseif(\Auth::user()->type === 'roaster')
         @include('pages.apps.hr-module.staff-list.roaster-profile.employee-header')
     @else
         @include('pages.apps.hr-module.staff-list.profile.employee-header')
-    @endif
+    @endif --}}
     {{ Form::close() }}
 
     @php
@@ -404,7 +404,7 @@
     </div>
 
 
-</x-default-layout>
+{{-- </x-default-layout> --}}
 
 
 <script type="text/javascript">

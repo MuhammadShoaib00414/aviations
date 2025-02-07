@@ -27,7 +27,7 @@ class StaffModulePermissionController extends Controller
 
     public function index($id)
     {
-        $id = Crypt::decrypt($id);
+        // $id = Crypt::decrypt($id);
         // dd($id);
         $user = Employee::where('id', $id)->select('user_id')->first();
 
@@ -74,8 +74,8 @@ class StaffModulePermissionController extends Controller
         $airports = DB::table('airports')->where('handling_airport', 1)->get();
         $airlines = Airline::all();
 
-        return view('pages.apps.hr-module.staff-list.module-permissions', compact('employeeAirlineAirport', 'employee', 'airports', 'airlines', 'employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
-
+        // return view('pages.apps.hr-module.staff-list.module-permissions', compact('employeeAirlineAirport', 'employee', 'airports', 'airlines', 'employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+        return  compact('employeeAirlineAirport', 'employee', 'airports', 'airlines', 'employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employeesId', 'branches', 'departments', 'designations', 'documents');
     }
     /**
      * Display a listing of the resource.

@@ -2,68 +2,69 @@
 
 namespace App\Http\Controllers\HRM;
 
-use App\Models\HRM\Attendance;
-use App\Models\HRM\Condition;
-use App\Models\HRM\Leave;
-use App\Models\HRM\Roster;
-use App\Models\HRM\Shift;
-use App\Models\LeaveApproval;
-use App\Models\StaffAirport;
 use File;
+use Carbon\Carbon;
 use App\Models\NOC;
 use App\Models\User;
-use App\Models\HRM\Asset;
 use App\Models\Branch;
+use App\Mail\UserCreate;
+use App\Models\HRM\Plan;
+use App\Models\Position;
+use App\Models\HRM\Asset;
+use App\Models\HRM\Leave;
+use App\Models\HRM\Shift;
+use App\Models\Department;
+use App\Models\HRM\Roster;
+use App\Models\Designation;
 use App\Models\HRM\Airline;
 use App\Models\HRM\Company;
 use App\Models\HRM\PaySlip;
 use App\Models\HRM\Service;
 use App\Models\HRM\Setting;
 use App\Models\HRM\Utility;
-use App\Mail\UserCreate;
-use App\Models\HRM\Contract;
-use App\Models\HRM\Document;
-use App\Models\HRM\Plan;
-use App\Models\HRM\Employee;
-use App\Models\HRM\LeaveType;
-use App\Models\Department;
-use App\Models\Designation;
-use App\Models\Position;
 use App\Models\LoginDetail;
 use App\Models\Termination;
+use App\Imports\StaffImport;
+use App\Models\HRM\Contract;
+use App\Models\HRM\Document;
+use App\Models\HRM\Employee;
+use App\Models\StaffAirport;
 use Illuminate\Http\Request;
+use App\Models\Admin\Airport;
+use App\Models\HRM\Condition;
+use App\Models\HRM\LeaveType;
 use App\Models\JoiningLetter;
-use App\Models\HRM\StaffAirlineSla;
+use App\Models\LeaveApproval;
+use App\Models\Admin\Aircraft;
+use App\Models\EmployeeOffDay;
+use App\Models\HRM\Attendance;
+use App\Models\HRM\StaffBreak;
 use Illuminate\Validation\Rule;
 use App\Exports\EmployeesExport;
 use App\Imports\EmployeesImport;
-use App\Models\HRM\EmployeeDocument;
+use App\Models\Admin\ReadAndSign;
+use App\Models\HRM\AttachLicense;
 use Illuminate\Support\Facades\DB;
-use App\Models\HRM\Leave as LocalLeave;
+use App\Models\HRM\StaffAirlineSla;
+use Flasher\Laravel\Facade\Flasher;
+use App\Http\Controllers\Controller;
+use App\Models\HRM\EmployeeDocument;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Maatwebsite\Excel\Facades\Excel;
+use App\Models\Admin\LicenseApproval;
 use App\Models\ExperienceCertificate;
 use Illuminate\Support\Facades\Crypt;
-use App\Models\HRM\EmployeeNotAvailability;
-use Yajra\DataTables\Facades\DataTables;
-use App\Models\Admin\Airport;
-use App\Models\Admin\Aircraft;
-use App\Http\Controllers\Controller;
-use App\Models\HRM\AttachLicense;
-use App\Models\HRM\AttachLicenseHistory;
-use App\Models\Admin\ReadAndSign;
-use App\Models\HRM\RosterServiceClient;
-use App\Models\Admin\LicenseApproval;
-use App\Imports\StaffImport;
 use App\Models\Admin\AirlineSlaService;
-use App\Models\Admin\ClientAirportAirlineMapping;
-use App\Models\EmployeeOffDay;
+use App\Models\HRM\Leave as LocalLeave;
+use App\Models\HRM\RosterServiceClient;
+use App\Models\HRM\AttachLicenseHistory;
+use Yajra\DataTables\Facades\DataTables;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
-use App\Models\HRM\StaffBreak;
-use Carbon\Carbon;
-use Flasher\Laravel\Facade\Flasher;
+use App\Models\HRM\EmployeeNotAvailability;
+use App\Models\Admin\ClientAirportAirlineMapping;
+use App\Http\Controllers\StaffModulePermissionController;
 
 class StaffController extends Controller
 {
@@ -720,7 +721,7 @@ class StaffController extends Controller
 
     public function edit($id)
     {
-        $id = Crypt::decrypt($id);
+        // $id = Crypt::decrypt($id);
 
         // if (\Auth::user()->can('Edit Employee')) {
         $documents = Document::where('created_by', \Auth::user()->id)->get();
@@ -1238,7 +1239,7 @@ class StaffController extends Controller
     public function staffservice($id)
     {
 
-        $id = Crypt::decrypt($id);
+        // $id = Crypt::decrypt($id);
 
         // if (\Auth::user()->can('Edit Employee')) {
         $documents = Document::where('created_by', \Auth::user()->creatorId())->get();
@@ -1346,9 +1347,10 @@ class StaffController extends Controller
        
 
 
+        return compact('staffAirlineSlaIds', 'staffapproservices', 'employees_airports', 'employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents');
 
         // return view('assets.index', compact('assets'));
-        return view('pages.apps.hr-module.staff-list.staff-services', compact('staffAirlineSlaIds', 'staffapproservices', 'employees_airports', 'employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+        // return view('pages.apps.hr-module.staff-list.staff-services', compact('staffAirlineSlaIds', 'staffapproservices', 'employees_airports', 'employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
@@ -2201,6 +2203,335 @@ class StaffController extends Controller
         // }
     }
 
+    public function profiles($id)
+    {
+
+
+        // if (\Auth::user()->can('Edit Employee')) {
+            $documents = Document::where('created_by', \Auth::user()->id)->get();
+            $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+            $departments = Department::get()->pluck('name', 'id');
+            $positionName = Department::get()->pluck('name', 'id');
+            //$designations = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+            $employee = Employee::find($id);
+    
+            $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
+            $assets = Asset::where('employee_id', '=', $id)->get();
+            $userDetail = Employee::with('user', 'airports')->find($id);
+            // Employee Leave Request
+            $user = \Auth::user();
+    
+            $pendingLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('leave_approved_by', $user->id)
+                    ->orWhere('leave_override', $user->id);
+            })
+                ->where('status', 'Pending')
+                ->where('level', 1)
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+            $pendingApprovalDeclineLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('final_approver', $user->id);
+            })
+                ->where(function ($query) {
+                    $query->where('status', 'Approved')
+                        ->orWhere('status', 'Declined');
+                })
+                ->where('level', 1)
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+    
+            $reviewOverridenLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('leave_approved_by', $user->id)
+                    ->orWhere('final_approver', $user->id)
+                    ->orWhere('leave_override', $user->id);
+            })
+                ->where('level', 3)
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+    
+            $inlineLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('final_approver', $user->id);
+            })
+                ->where('status', 'Pending')
+                ->where('level', 1)
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+    
+            $approvedLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('leave_approved_by', $user->id)
+                    ->orWhere('final_approver', $user->id)
+                    ->orWhere('leave_override', $user->id);
+            })
+                ->where('status', 'Approved')
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+    
+            $finalApprovalApprovedLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('final_approver', $user->id);
+            })
+                ->where('status', 'Approved')
+                ->where('level', 2)
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+    
+            $declinedLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('leave_approved_by', $user->id)
+                    ->orWhere('final_approver', $user->id)
+                    ->orWhere('leave_override', $user->id);
+            })
+                ->where('status', 'Declined')
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+    
+            $finalApprovalDeclinedLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('final_approver', $user->id);
+            })
+                ->where('status', 'Declined')
+                ->where('level', 2)
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+    
+            $voidLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('leave_approved_by', $user->id)
+                    ->orWhere('final_approver', $user->id)
+                    ->orWhere('leave_override', $user->id);
+            })
+                ->where('status', 'Cancelled')
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+            $allLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('leave_approved_by', $user->id)
+                    ->orWhere('final_approver', $user->id)
+                    ->orWhere('leave_override', $user->id);
+            })
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+    
+            // End Employee Leave Request
+    
+            // Show Attandanc
+    //            $attendances = Attendance::where('employee_id', $id)
+    //                ->with(['employee']) // Load related data
+    //                ->get();
+    
+    
+            $designations = Position::get()->pluck('name', 'id');
+            // dd($designations);
+            $reportto = Employee::with('user')->where('id', $userDetail->report_id)->first();
+    
+            $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '=', null)
+                ->where('to_date_time', '=', null)
+                ->orderByRaw("FIELD(days, 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')")
+                ->orderBy('time_index')
+                ->get();
+    
+            $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '!=', null)
+                ->orwhere('to_date_time', '!=', null)
+                ->orderBy('time_index')
+                ->get();
+            //     dd($employeenotavailabilityDate,$id);
+            $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)
+                ->where(function ($query) {
+                    $query->where('from_date_time', '!=', null)
+                        ->orWhere('to_date_time', '!=', null);
+                })
+                ->orderBy('time_index')
+                ->get();
+            // dd($employeenotavailabilityDate,$id);
+            $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
+    
+            $allLeaveQuery = LocalLeave::query()
+                ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+                ->where('hrm_leaves.employee_id', $id)
+                ->select('hrm_leaves.*', \DB::raw('MAX(leave_approvals.leave_approved_by) as leave_approved_by')) // Using MAX to handle the non-aggregated column
+                ->withTrashed()
+                ->groupBy('hrm_leaves.id'); // Group by hrm_leaves.id to ensure unique results
+    
+            $allLeave = $allLeaveQuery->get(); // Execute the query and retrieve the results
+    
+            $airports = DB::table('airports')->where('handling_airport', 1)->get();
+            $companies = Company::where('status', 1)->get();
+    
+            $employees_airport = Employee::whereHas('airports', function ($query) {
+                $query->where('handling_airport', 1);
+            })->with('airports')->get();
+    
+            $allAirports = Airport::where('handling_airport', 1)
+                ->orwhere('handling_airport', 2)->get();
+            $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
+            $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
+    
+            $reportToPositionId = $userDetail->report_id;
+    
+            //   Fetch employees reporting to these positions
+            $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)
+                // ->where('user_id','!=',$id)
+                ->first();
+            $leavetypes = LeaveType::get();
+            $day_off = EmployeeOffDay::where('employee_id', $id)->first();
+            $user = \Auth::user();
+    
+            $readAndSigns = ReadAndSign::with('library')->where('employee_id', $employee->id)->get();
+
+
+            $data = $this->staffservice($id);
+
+   
+    $staffserviceData = [
+        'staffAirlineSlaIds' => $data['staffAirlineSlaIds'],
+        'staffapproservices' => $data['staffapproservices'],
+        'employees_airports' => $data['employees_airports'],
+        'airlineData' => $data['airlineData'],
+        'services' => $data['services'],
+        'instance' => $data['instance'],
+        'userDetail' => $data['userDetail'],
+    ];
+
+    $lcdata = $this->hrLicenseApprovals($id);
+
+    $lcAproval = [
+        'licenseApprovals' => $lcdata['licenseApprovals'],
+        'attachLicenses' => $lcdata['attachLicenses'],
+    ];
+    $staffmodules = new StaffModulePermissionController();
+    $staffmodulesData = $staffmodules->index($id);
+
+    $staffmoduledata = [
+        'employeeAirlineAirport' => $staffmodulesData['employeeAirlineAirport'],
+        'airlines' => $staffmodulesData['airlines'],
+        'airlineData' => $staffmodulesData['airlineData'],
+        'services' => $staffmodulesData['services'],
+        // 'instance' => $staffmodulesData['instance'],
+    ];
+
+    $staffroster = $this->staffRosterHour($id);
+    $staffrosterdata = [
+        'rosterEmployees' => $staffroster['rosterEmployees'],
+    ];
+    // dd([ $staffserviceData,
+    // $lcAproval,
+    // $staffmoduledata]);
+    $handlingairports = DB::table('airports')->where('handling_airport', 1)->get();
+
+            if ($user->type === 'user') {
+                return view('pages.apps.hr-module.staff-list.user-profile.user-view-profile', compact(
+                    'positionName',
+                    'allLeave',
+                    'employeesReportingTo',
+                    'employeeassets',
+                    'users',
+                    'allAirports',
+                    'employees_airport',
+                    'companies',
+                    'reportto',
+                    'airports',
+                    'leaves',
+                    'employeenotavailability',
+                    'employeenotavailabilityDate',
+                    'userDetail',
+                    'assets',
+                    'employee',
+                    'employeesId',
+                    'branches',
+                    'departments',
+                    'designations',
+                    'documents',
+                    'leavetypes',
+                    'pendingLeaves',
+                    'pendingApprovalDeclineLeaves',
+                    'reviewOverridenLeaves',
+                    'inlineLeaves',
+                    'approvedLeaves',
+                    'declinedLeaves',
+                    'voidLeaves',
+                    'allLeaves',
+                    'finalApprovalApprovedLeaves',
+                    'finalApprovalDeclinedLeaves',
+                    'day_off'
+                ));
+            } elseif ($user->type === 'roaster') {
+                return view('pages.apps.hr-module.staff-list.roaster-profile.roaster-view-profile', compact(
+                    'positionName',
+                    'allLeave',
+                    'employeesReportingTo',
+                    'employeeassets',
+                    'users',
+                    'allAirports',
+                    'employees_airport',
+                    'companies',
+                    'reportto',
+                    'airports',
+                    'leaves',
+                    'employeenotavailability',
+                    'employeenotavailabilityDate',
+                    'userDetail',
+                    'assets',
+                    'employee',
+                    'employeesId',
+                    'branches',
+                    'departments',
+                    'designations',
+                    'documents',
+                    'leavetypes',
+                    'pendingLeaves',
+                    'pendingApprovalDeclineLeaves',
+                    'reviewOverridenLeaves',
+                    'inlineLeaves',
+                    'approvedLeaves',
+                    'declinedLeaves',
+                    'voidLeaves',
+                    'allLeaves',
+                    'finalApprovalApprovedLeaves',
+                    'finalApprovalDeclinedLeaves',
+                    'day_off'
+                ));
+            } else {
+                return view('pages.apps.hr-module.staff-list.staffprofile', array_merge( compact(
+                    'positionName',
+                    'allLeave',
+                    'employeesReportingTo',
+                    'employeeassets',
+                    'users',
+                    'allAirports',
+                    'employees_airport',
+                    'companies',
+                    'reportto',
+                    'airports',
+                    'leaves',
+                    'employeenotavailability',
+                    'employeenotavailabilityDate',
+                    'userDetail',
+                    'assets',
+                    'employee',
+                    'employeesId',
+                    'branches',
+                    'departments',
+                    'designations',
+                    'documents',
+                    'leavetypes',
+                    'pendingLeaves',
+                    'pendingApprovalDeclineLeaves',
+                    'reviewOverridenLeaves',
+                    'inlineLeaves',
+                    'approvedLeaves',
+                    'declinedLeaves',
+                    'voidLeaves',
+                    'allLeaves',
+                    'finalApprovalApprovedLeaves',
+                    'finalApprovalDeclinedLeaves',
+                    'day_off',
+                    'readAndSigns',
+                    'handlingairports'
+                ),
+                    $staffserviceData,
+                    $lcAproval,
+                    $staffmoduledata,
+                    $staffrosterdata
+                ));
+            }
+        // return view('pages.apps.hr-module.staff-list.staffprofile', compact('userDetail', 'employee', 'employeesId', 'employeesReportingTo', 'readAndSigns'));
+    }
+
     public function updateLastViewedReadSign(Request $request)
     {
         $readAndSign = ReadAndSign::find($request->read_id);
@@ -2220,7 +2551,7 @@ class StaffController extends Controller
     public function hrLicenseApprovals($id)
     {
 
-        $id = Crypt::decrypt($id);
+        // $id = Crypt::decrypt($id);
 
         // if (\Auth::user()->can('Edit Employee')) {
         $employee = Employee::find($id);
@@ -2235,8 +2566,7 @@ class StaffController extends Controller
         // Show License Attachments
         $attachLicenses = AttachLicense::where('employee_id', $id)->get();
 
-        return view(
-            'pages.apps.hr-module.staff-list.staff-license-approval',
+        return
             compact(
                 'userDetail',
                 'employeesReportingTo',
@@ -2244,8 +2574,19 @@ class StaffController extends Controller
                 'employeesId',
                 'licenseApprovals',
                 'attachLicenses'
-            )
-        );
+            );
+        
+        // return view(
+        //     'pages.apps.hr-module.staff-list.staff-license-approval',
+        //     compact(
+        //         'userDetail',
+        //         'employeesReportingTo',
+        //         'employee',
+        //         'employeesId',
+        //         'licenseApprovals',
+        //         'attachLicenses'
+        //     )
+        // );
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
@@ -2388,7 +2729,7 @@ class StaffController extends Controller
 
     public function staffRosterHour($id)
     {
-        $id = Crypt::decrypt($id);
+        // $id = Crypt::decrypt($id);
 
         // if (\Auth::user()->can('Edit Employee')) {
         $employee = Employee::find($id);
