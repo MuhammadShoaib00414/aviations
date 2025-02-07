@@ -404,7 +404,7 @@
             </div>
         </div>
         <div class="table-responsive">
-            <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_aircraft_registration"> 
+            <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_aircraft_registration">
                 <thead class="text-center">
                     <tr>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">No</th>
@@ -412,6 +412,7 @@
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MVT</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">HEX Code</th>
                         <th colspan="3" class="text-center align-middle px-5 text-nowrap">Type</th>
+                        <th colspan="3" class="text-center align-middle px-5 text-nowrap">Owner Operator</th>
                         <th colspan="3" class="text-center align-middle px-5 text-nowrap">Airline</th>
                         <th colspan="4" class="text-center align-middle px-5 text-nowrap">Configuration</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Flexi Config</th>
@@ -428,6 +429,9 @@
                         <th class="text-center align-middle px-5 text-nowrap">IATA</th>
                         <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
                         <th class="text-center align-middle px-5 text-nowrap">Subfleet</th>
+                        <th class="text-center align-middle px-5 text-nowrap">Name</th>
+                        <th class="text-center align-middle px-5 text-nowrap">IATA</th>
+                        <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
                         <th class="text-center align-middle px-5 text-nowrap">Name</th>
                         <th class="text-center align-middle px-5 text-nowrap">IATA</th>
                         <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
@@ -624,6 +628,7 @@
             }
             var aircraftRegTable = $('#kt_table_handling_aircraft_registration').DataTable({
                 processing: true,
+                searching : true,
                 serverSide: false,
                 paging: true,
                 pageLength: 500,
@@ -633,9 +638,9 @@
                 dom: 'lfrtip',
 
                 // autoWidth: false,
-                // fixedColumns: {
-                //     leftColumns: 2
-                // },
+                fixedColumns: {
+                    leftColumns: 4
+                },
 
                 ajax: "{{ route('admin.airport-aircraft_registration.index', ['id' => $id]) }}",
                 columns: [
@@ -665,7 +670,28 @@
                             return data ? data : "-";
                         }
                     },
-                    
+                    {
+                        "data": "owner_operator_name",
+                        "class": "text-nowrap px-5 align-middle",
+                        "render": function (data, type, row) {
+                            return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.owner_operator_id + '">' + data + '</a>';
+                        }
+                    },
+                    {
+                        "data": "owner_operator_iata",
+                        "class": "text-nowrap px-5",
+                        "render": function (data, type, row) {
+                            return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.owner_operator_id + '">' + data + '</a>';
+                        }
+                    },
+                    {
+                        "data": "owner_operator_icao",
+                        "class": "text-nowrap px-5",
+                        "render": function (data, type, row) {
+                            return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.owner_operator_id + '">' + data + '</a>';
+                        }
+                    },
+
                     {
                         data: "airline_name",
                         "class": "text-nowrap px-5",
@@ -778,9 +804,9 @@
 
                     // { data: 'actions' },
                 ],
-                order: [[1, 'ASC']]
+                // order: [[1, 'ASC']]
             });
-            
+
             // $('[data-kt-filter="search"]').on('keyup', function () {
             //     var searchText = $(this).val();
             //     aircraftRegTable.search(searchText).draw();
