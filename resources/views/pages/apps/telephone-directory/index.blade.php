@@ -750,7 +750,7 @@
                         {
                             data: 'airport_name',
                             name: 'airport_name'
-                        }, // Airport name
+                        }, // name
                         {
                             data: 'airport_iata',
                             name: 'airport_iata'
@@ -786,11 +786,6 @@
                     $('#addAirportNumberForms').attr('action', '/directory/airports/store');
                     $("input[name='_method']").remove(); // Remove the _method field
                 });
-
-                $("addairportNumButton").click(function() {
-                    $('#addAirportNumberForms')[0].reset();
-                });
-
 
                 $('#airportTelephoneTable').on('click', '.editAirportTelephone', function() {
                     var AirportNumber_id = $(this).data('id'); // Fetch ID from button's data attribute
