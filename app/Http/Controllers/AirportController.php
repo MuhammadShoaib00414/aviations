@@ -1160,4 +1160,25 @@ class AirportController extends Controller
         }
     }
 
+    public function searchAirport(Request $request)
+    {
+        $query = $request->query('query');
+
+        // Search for airport by ICAO or IATA code
+        $airport = Airport::where('icao_code', strtoupper($query))
+            ->orWhere('iata_code', strtoupper($query))
+            ->first();
+
+        if ($airport) {
+            return response()->json([
+                'id' => $airport->id,
+                'icao_code' => $airport->icao_code,
+                'iata_code' => $airport->iata_code
+            ]);
+        } else {
+            return response()->json(null);
+        }
+    }
+
+
 }

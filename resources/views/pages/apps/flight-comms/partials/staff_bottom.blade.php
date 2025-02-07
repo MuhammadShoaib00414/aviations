@@ -293,7 +293,6 @@
         $('.service-checkbox').on('change', function () {
             var serviceId = $(this).data('service_id');
             var staffDropdown = $('.staff_' + serviceId);
-            alert('Staff Dropdown: ' + staffDropdown); // Alert for testing
 
             if ($(this).is(':checked')) {
                 staffDropdown.prop('disabled', false).multiselect('reload'); // Enable multiselect

@@ -825,6 +825,8 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
 
 
+        //Get Airport in Flight Watch in flight no modal
+        Route::get('/search-airport', [AirportController::class, 'searchAirport']);
 
 
 
