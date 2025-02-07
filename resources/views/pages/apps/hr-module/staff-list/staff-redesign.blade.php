@@ -1,4 +1,4 @@
-<x-default-layout>
+{{-- <x-default-layout> --}}
     @php
         // $profile = asset(Storage::url('uploads/avatar/'));
         $profile = \App\Models\Utility::get_file('uploads/avatar/');
@@ -35,7 +35,7 @@
         <div class="col-xl-12">
             {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
             @csrf
-            @include('pages.apps.hr-module.staff-list.profile.employee-header')
+            {{-- @include('pages.apps.hr-module.staff-list.profile.employee-header') --}}
 
             <div class="card-body">
                 <div class="row">
@@ -234,5 +234,5 @@
 
         </script>
     @endpush
-</x-default-layout>
+{{-- </x-default-layout> --}}
 

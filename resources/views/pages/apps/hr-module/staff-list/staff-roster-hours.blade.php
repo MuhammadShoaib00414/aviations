@@ -1,4 +1,4 @@
-<x-default-layout>
+{{-- <x-default-layout> --}}
 
     @php
         // $profile = asset(Storage::url('uploads/avatar/'));
@@ -46,7 +46,7 @@
     <div class="row">
         <div class="col-xl-12">
 
-            @include('pages.apps.hr-module.staff-list.profile.employee-header')
+            {{-- @include('pages.apps.hr-module.staff-list.profile.employee-header') --}}
             <div class="card p-5 pt-0">
                 <form id="dateRangeForm">
                     <div class="row align-items-center mt-4">
@@ -477,7 +477,7 @@
         </div>
     </div>
 
-</x-default-layout>
+{{-- </x-default-layout> --}}
 <script type="text/javascript">
     $(document).ready(function() {
         $('#dateRangeForm').submit(function(e) {

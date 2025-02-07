@@ -1,4 +1,4 @@
-<x-default-layout>
+{{-- <x-default-layout> --}}
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="{{ asset('public/assets/css/custom-staff.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -546,7 +546,7 @@
             </div>
         </div>
     </div>
-</x-default-layout>
+{{-- </x-default-layout> --}}
 @push('script-page')
     <script type="text/javascript"></script>
 @endpush
