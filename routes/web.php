@@ -406,7 +406,7 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
         // Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
 
-        Route::get('/hr/profileview/{id}', [StaffController::class, 'profiles'])->name('readsign');
+        Route::get('/hr/profileview/{id}', [StaffController::class, 'profiles'])->name('profile.user');
 
         Route::post('hr/read&sign-update-last-viewed', [StaffController::class, 'updateLastViewedReadSign']);
         Route::post('hr/read&sign-update-sign-at', [StaffController::class, 'updateSignReadSign']);
