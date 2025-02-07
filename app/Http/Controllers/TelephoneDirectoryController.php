@@ -35,11 +35,6 @@ class TelephoneDirectoryController extends Controller
             return response()->json(['error' => 'Airline Number not found'], 404);
         }
     }
-    public function showAirline($id)
-    {
-        $TelephoneDirectory = TelephoneDirectory::findOrFail($id);
-        return response()->json($TelephoneDirectory);
-    }
     public function store(Request $request)
     {
         try {
@@ -140,7 +135,7 @@ class TelephoneDirectoryController extends Controller
             'flasher' => $flasher
         ]);
     }
-    public function edit($id)
+    public function showdata($id)
     {
         $TelephoneDirectory = TelephoneDirectory::findOrFail($id);
 
@@ -192,11 +187,6 @@ class TelephoneDirectoryController extends Controller
             return response()->json(['error' => 'Airport Number not found'], 404);
         }
     }
-    public function showAirport($id)
-    {
-        $TelephoneDirectory = TelephoneDirectory::findOrFail($id); // Adjust the model name if different
-        return response()->json($TelephoneDirectory);
-    }
     public function storeAirports(Request $request)
     {
         try {
@@ -236,7 +226,7 @@ class TelephoneDirectoryController extends Controller
         if ($request->ajax()) {
             try {
                 $instance = TelephoneDirectory::query()
-                    ->with(['airport', 'department'])
+                    ->with(['airport'])
                     ->where('type', 'Airport') // Added this condition
                     ->orderBy('id', 'desc');
                 return DataTables::of($instance)
