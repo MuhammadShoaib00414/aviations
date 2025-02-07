@@ -320,34 +320,107 @@ class OrganizationController extends Controller
             return redirect()->back()->with('error', 'No positions found for the selected department.');
         }
 
-        $data   =   [];
-        function getPositionsHierarchy($airport,&$data,$parentId = 0)
-        {
-            $positions = Position::with('employees')
-                ->where('parent_id', $parentId)
-                ->whereNull('deleted_at')
-                ->get();
+        // $data   =   [];
+        // function getPositionsHierarchy($airport,&$data,$parentId = 0)
+        // {
+        //     $positions = Position::with('employees')
+        //         ->where('parent_id', $parentId)
+        //         ->whereNull('deleted_at')
+        //         ->get();
 
 
-            foreach ($positions as $position) {
-                if (!empty($position->employees)) {
-                    $employees = $position->employees->where('airport_id',$airport->id);
-                    foreach ($employees as $key => $employee) {
-                        $data[] = [$airport->iata_code,$employee->id];
-                    }
+        //     foreach ($positions as $position) {
+        //         if (!empty($position->employees)) {
+        //             $employees = $position->employees->where('airport_id',$airport->id);
+        //             foreach ($employees as $key => $employee) {
+        //                 $data[] = [$airport->iata_code,$employee->id];
+        //             }
+        //         }
+        //         $position->children = getPositionsHierarchy($airport,$data,$position->id);
+        //     }
+
+        //     return $positions;
+        // }
+
+        // $h_airports = Airport::select('id','icao_code','iata_code')->where('handling_airport', 1)->get();
+        // foreach ($h_airports as $key => $airport) {
+        //     $positions = getPositionsHierarchy($airport,$data);
+        // }
+
+        $data = [];
+$nodes = [];
+
+function getPositionsHierarchy($airport, &$data, &$nodes, $parentId = 0, &$column)
+{
+    $positions = Position::with('employees')
+        ->where('parent_id', $parentId)
+        ->whereNull('deleted_at')
+        ->get();
+
+    foreach ($positions as $position) {
+        if (!empty($position->employees)) {
+            foreach ($position->employees as $k => $employee) {
+                $data[] = [(string) $airport->id, (string)$column];
+                if ($k == 0 && $column == 0) {
+                    $nodes[] = [
+                        'id' => (string) $airport->id,
+                        'title' => $employee->name, // Assuming designation exists
+                        'name' => "{$position->name}, {$employee->name}",
+                        'column' => "0"
+                    ];
+                } else {
+                    $p = ($column - 1);
+                    $nodes[] = [
+                        'id' => (string) $p,
+                        'title' => $employee->name, // Assuming designation exists
+                        'name' => "{$position->name}, {$employee->name}",
+                        'column' => $column
+                    ];
                 }
-                $position->children = getPositionsHierarchy($airport,$data,$position->id);
+                $column = ($column + 1);
+                if ($column > 10) {
+                    return;
+                }
             }
-
-            return $positions;
+            // $column++;
         }
 
-        $h_airports = Airport::select('id','icao_code','iata_code')->where('handling_airport', 1)->get();
-        foreach ($h_airports as $key => $airport) {
-            $positions = getPositionsHierarchy($airport,$data);
+        if ($column > 10) {
+            return;
         }
+
+        // Recursive call to get child positions
+        getPositionsHierarchy($airport, $data, $nodes, $position->id, $column);
+    }
+}
+
+// Fetch all handling airports
+$h_airports = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
+
+foreach ($h_airports as $airport) {
+    $parentId   =   0;
+    $column     =   0;
+    getPositionsHierarchy($airport, $data, $nodes,$parentId,$column);
+}
+
+// echo "<pre>";
+// print_r($data);
+// die;
         // Usage
-        dd($data);
+        // dd($data);
+        $chartData = [
+            'data' => $data,
+            // 'levels' => $levels??[],
+            'nodes' => $nodes??[],
+            'colorByPoint' => true,
+            'color' => '#007ad0',
+            'dataLabels' => ['color' => 'white'],
+            'borderColor' => 'white',
+            'nodeWidth' => 60
+        ];
+        $departments = Department::all();
+        
+        return view('pages.apps.Department.inner-organisation', compact('departments', 'id', 'chartData'));
         // Airport::where)
         /*foreach ($positions as $key => $position) {
             echo $position->name;
