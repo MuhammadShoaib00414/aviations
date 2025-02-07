@@ -32,7 +32,7 @@
                     </div>
                     <div class="d-flex">
                         <div class="input-group">
-                            <select autocomplete="off" class="form-select fs-8 h-25px input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" name="airline_id" id="airline_id">
+                            <select autocomplete="off" class="form-select fs-8 h-25px input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" name="airline_id" id="airline_id" data-control="select2">
                                 @foreach ($airlines as $airline)
                                     <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
                                         <span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}

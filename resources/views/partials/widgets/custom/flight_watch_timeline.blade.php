@@ -143,7 +143,8 @@
     <script type="text/javascript">
         $.ajaxSetup({headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}});
         var flight_with_icao = null;
-
+        // var currentAjaxRequest = null;
+        var currentAjaxRequests = [];
         $(function() {
             //Flight Information Begin
                 $(document).on('click','#addAircraftTypeFI',function(){
@@ -420,14 +421,16 @@
                 var airlines = jQuery(this).val();
                 // var airports = jQuery(this).val();
                 var airports = $('#airport').val();
-                customMethod(inputDate, airlines, airports)
+                let rangeChange = true
+                customMethod(inputDate, airlines, airports,rangeChange);
             });
 
             jQuery('#airport').on('change', function() {
                 var inputDate = $(".dateFilter").val();
                 var airlines = $("#airline").val();
                 var airports = jQuery(this).val();
-                customMethod(inputDate, airlines, airports)
+                let rangeChange = true
+                customMethod(inputDate, airlines, airports,rangeChange)
             });
 
             jQuery('#go_to_date_form').on('submit', function(e) {
@@ -455,23 +458,28 @@
                             if(timelineData[formatedDate]['tableMessages'] != undefined){
                                 loadMessagesTable(timelineData[formatedDate]['tableMessages']);
                             }
+
+                            clearFlightInformationForm();
                         }
                     } else {
-                        customMethod(formatedDate)
+                        let rangeChange = true;
+                        customMethod(formatedDate,[],[],rangeChange)
                     }
                 } else {
-                    customMethod(formatedDate)
+                    let rangeChange = true;
+                    customMethod(formatedDate,[],[],rangeChange)
                 }
             });
 
             jQuery('.custom_date_selector').on('click', function(e) {
                 e.preventDefault();
+                    startInterval();
+                clearAjaxRequests();
                 let selected_date = jQuery(this).attr('id');
                 var currentDate = new Date(selected_date);
                 formatedDate = formatDate(currentDate);
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
                 if(!intervalId){
-                    startInterval();
                 }
                 if (getTimelineData()) {
                     var timelineData = getTimelineData();
@@ -491,12 +499,16 @@
                             if(timelineData[formatedDate]['tableMessages'] != undefined){
                                 loadMessagesTable(timelineData[formatedDate]['tableMessages']);
                             }
+
+                            clearFlightInformationForm();
                         }
                     } else {
-                        customMethod(formatedDate)
+                        let rangeChange = true;
+                        customMethod(formatedDate,[],[],rangeChange)
                     }
                 } else {
-                    customMethod(formatedDate)
+                    let rangeChange = true;
+                    customMethod(formatedDate,[],[],rangeChange)
                 }
             });
 
@@ -527,12 +539,16 @@
                             if(timelineData[formatedDate]['tableMessages'] != undefined){
                                 loadMessagesTable(timelineData[formatedDate]['tableMessages']);
                             }
+
+                            clearFlightInformationForm();
                         }
                     } else {
-                        customMethod(formatedDate)
+                        let rangeChange = true;
+                        customMethod(formatedDate,[],[],rangeChange)
                     }
                 } else {
-                    customMethod(formatedDate)
+                    let rangeChange = true;
+                    customMethod(formatedDate,[],[],rangeChange)
                 }
             });
 
@@ -560,6 +576,8 @@
                             if(timelineData[formatedDate]['tableMessages'] != undefined){
                                 loadMessagesTable(timelineData[formatedDate]['tableMessages']);
                             }
+
+                            clearFlightInformationForm();
                         }
                     } else {
                         customMethod(formatedDate)
@@ -570,6 +588,18 @@
             });
 
         });
+
+        function clearAjaxRequests(){
+            currentAjaxRequests.forEach(req => req.abort());
+            currentAjaxRequests = []; // Reset the array
+        }
+
+        function clearFlightInformationForm(){
+            $("#flightMessagesTab-tab_1").click();
+            jQuery('.flighInfoHtmlContent').empty();
+            jQuery('.flighInfoHtmlContent2').show();
+            $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
+        }
 
         function openModal(flightId) {
             jQuery(".popupHtmlContent").empty();
@@ -750,8 +780,11 @@
                 });
             }, 20000);// 3 minutes interval 120000
         }*/
+        let isCustomMethodRunning = false;
+        async function customMethod(date, airline = [], airport = [],rangeChange = false) {
+            if (isCustomMethodRunning) return; // Prevent overlapping calls
+            isCustomMethodRunning = true; // Set the flag
 
-        async function customMethod(date, airline = [], airport = []) {
             if(!intervalId){
                 startInterval();
             }
@@ -784,8 +817,8 @@
 
             let formattedStartDate = formatDateString(start_date);
             let formattedEndDate = formatDateString(end_date);
-            timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
-            timeline.redraw();
+            // timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
+            // timeline.redraw();
 
 
             var request, loading = $("#loading-fleetwatch-data");
@@ -802,8 +835,15 @@
             };
             loading.show();
 
+            // Abort previous AJAX requests
+            currentAjaxRequests.forEach(req => req.abort());
+            currentAjaxRequests = [];
+            
             try {
-                const data = await $.ajax(requestData);
+                let currentAjaxRequest = $.ajax(requestData);
+                currentAjaxRequests.push(currentAjaxRequest);
+                const data = await currentAjaxRequest;
+                // const data = await $.ajax(requestData);
 
                 if (typeof data.success !== "undefined") {
                     var jsonData = data.jsonData,
@@ -811,49 +851,30 @@
 
                     if (flights.length) {
                         timeline.setData(flights);
+                        timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
                         timeline.redraw();
                     }
                 } else {
                     toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
                 }
 
-                jQuery('.flighInfoHtmlContent').empty();
-                jQuery('.flighInfoHtmlContent2').show();
-                $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
-
-            } catch (error) {
-                toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
-            } finally {
-                loading.hide();
-                loadFlights();  // This is always called after request completes
-            }
-
-            /*
-            request = $.ajax(requestData);
-            request.done(function(data) {
-                if (typeof data.success !== "undefined") {
-                    var flights = [],
-                        flightItem, maintenanceItem, flt, jsonData = data.jsonData,
-                        // flight_message = data.flight_messages,
-                        // departure = data.flightTables.DEPARTURE,
-                        // arrival = data.flightTables.ARRIVAL,
-                        // all_flight = data.flightTables.ALL;
-
-                    flights = prepareDataForTimeline(jsonData, true);
-                    timeline.setData(flights);
-                    timeline.redraw();
-                    // updateFlightTracker(data);
+                if(rangeChange){
+                    $("#flightMessagesTab-tab_1").click();
                     jQuery('.flighInfoHtmlContent').empty();
                     jQuery('.flighInfoHtmlContent2').show();
                     $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
                 }
-            });
-            request.fail(function(jqXHR, textStatus) {
-                showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
-            });
-            request.always(function() {
-                loading.delay(100).fadeOut(500);
-            });*/
+
+            } catch (error) {
+                if (error.statusText !== "abort") { 
+                    toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
+                    isCustomMethodRunning = false;
+                }
+            } finally {
+                loading.hide();
+                isCustomMethodRunning = false;
+                loadFlights();  // This is always called after request completes
+            }
         }
 
         async function loadFlights() {
@@ -880,7 +901,10 @@
                     }
                 };
 
-                const data = await $.ajax(requestData);
+                let currentAjaxRequest = $.ajax(requestData);
+                currentAjaxRequests.push(currentAjaxRequest);
+                const data = await currentAjaxRequest;
+                // const data = await $.ajax(requestData);
 
                 if (typeof data.success !== "undefined") {
                     loadFlightTables(data.flightTables)
@@ -888,14 +912,15 @@
                     toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
                 }
             } catch (error) {
-                toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
+                if (error.statusText !== "abort") { 
+                    toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
+                }
             } finally {
                 my_method();
                 const data = sessionStorage.getItem('timelineData');
                 if (data == null) {
                     loadiTimelineToCache();
                 }
-                // loadFlights(requestData.data.start_date,requestData.data.end_date);  // This is always called after request completes
             }
         }
 
@@ -1166,7 +1191,10 @@
                 }
             };
 
+
             request = $.ajax(requestData);
+            
+            currentAjaxRequests.push(request);
 
             request.done(function(responseData) {
                 loadMessagesTable(responseData);
