@@ -30,7 +30,6 @@
         }
 
         .select2-container .select2-selection--single .select2-selection__rendered {
-            margin-top: 2px !important;
             padding-left: 3px !important;
         }
         .ms-options-wrap {
@@ -165,7 +164,7 @@
                                     <option value="{{ $year }}" {{ $year == $currentYear ? 'selected' : '' }}>{{ $year }}</option>
                                     @endfor --}}
 
-                                
+
                                 <option value="{{ $currentYear }}">{{ $currentYear }}</option>
                                 <option value="{{ $lastYear }}">{{ $lastYear }}</option>
                                 </select>
