@@ -62,6 +62,7 @@
         @endphp
 
 
+        <a href="{{ route('hr.profile.user', $employee->id) }}" class="menu-link px-5">My Profile</a>
 
         {{-- <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}" class="menu-link px-5">My Profile</a> --}}
     </div>
