@@ -136,7 +136,7 @@
                         </td>
                         <td class="fs-8 pe-0 text-end ps-3 w-lg-70px w-md-25px">Captain</td>
                         <td colspan="3" class="fs-8 text-end border-bottom border-white border-4">
-                            <div class="greysmallFeild ps-2">
+                            <div class="greysmallFeild ps-2 text-center">
                                 {{ $flight_details['flight']['trcs']['captain'] }}
                             </div>
                         </td>
@@ -162,7 +162,7 @@
                         </td>
                         <td class="fs-8 pe-0 text-end ps-3 w-lg-70px w-md-25px">RTOW</td>
                         <td class="fs-8 text-end border-bottom border-white border-4">
-                            <div class="greysmallFeild w-lg-65px">
+                            <div class="greysmallFeild w-lg-65px text-center">
                                 {{ $flight_details['flight']['trcs']['rtow'] }}
                             </div>
                         </td>

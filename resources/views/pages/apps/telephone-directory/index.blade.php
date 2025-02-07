@@ -224,21 +224,18 @@
                                     </select>
                                 </div>
                             </div>
+
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Location</label>
-                                <input required type="text" name="location" class="input rounded">
+                                <label class="w-175px">Name</label>
+                                <input required type="text" name="contact_name" class="input rounded"
+                                    id="contact_name">
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Department</label>
-                                <select name="department_id" class="input rounded h-25px" id="departments">
-                                    <option></option>
-                                    @foreach ($departments as $department)
-                                        <option value="{{ $department->id }}">
-                                            {{ $department->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
+                                <input required type="text" name="department_id" class="input rounded"
+                                    id="departments">
                             </div>
+
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Phone</label>
                                 <input required type="text" name="phone_number" class="input rounded">
@@ -246,6 +243,24 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Email</label>
                                 <input required type="email" name="email" class="input rounded">
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Airport</label>
+                                <select autocomplete="off" class="input rounded h-25px" data-close-on-select="true"
+                                    data-placeholder="Select airport" data-allow-clear="true" id="airport_ids"
+                                    name="airport_id">
+                                    <option></option> <!-- Placeholder for "select one" behavior -->
+                                    @foreach ($airports as $airport)
+                                        <option value="{{ $airport->id }}" class="airport-option"
+                                            data-iata="{{ $airport->iata_code ?? 'X' }}">
+                                            {{ $airport->iata_code ?? 'X' }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Sita</label>
+                                <input required type="text" name="sita" class="input rounded">
                             </div>
                         </div>
                     </div>
@@ -302,18 +317,13 @@
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Department</label>
-                                <select name="department_id" class="input rounded h-25px" id="department_id">
-                                    <option></option>
-                                    @foreach ($departments as $department)
-                                        <option value="{{ $department->id }}">
-                                            {{ $department->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
+                                <input required type="text" name="department_id" class="input rounded"
+                                    id="department_id">
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Phone</label>
-                                <input required type="text" name="phone_number" class="input rounded" id="phone_number">
+                                <input required type="text" name="phone_number" class="input rounded"
+                                    id="phone_number">
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Email</label>
@@ -471,12 +481,6 @@
                     templateSelection: formatAirlineOption
                 });
 
-                $('#departments').select2({
-                    dropdownParent: $('#addairlineNum'),
-                    placeholder: "Select Department",
-                    allowClear: true
-                });
-
                 $('#airport_id').select2({
                     dropdownParent: $('#addairportNum'),
                     placeholder: "Select Airport",
@@ -484,11 +488,12 @@
                     templateResult: formatAirportOption,
                     templateSelection: formatAirportOption
                 });
-                $('#department_id').select2({
-                    dropdownParent: $('#addairportNum'),
-                    placeholder: "Select Department",
+                $('#airport_ids').select2({
+                    dropdownParent: $('#addairlineNum'),
+                    placeholder: "Select Airport",
                     allowClear: true
                 });
+
 
                 function formatAirlineOption(option) {
                     if (!option.id) {
@@ -533,7 +538,7 @@
                     if (AirlineNumId) {
                         formData.append('_method', 'PUT');
                     }
-
+                    console.log(airportFormData);
                     $.ajax({
                         url: url,
                         type: 'POST',
@@ -625,9 +630,9 @@
                 });
 
                 $('#airlineTelephoneTable').on('click', '.editAirlineTelephone', function() {
-                    var AirlineNumId = $(this).data('id'); // Fetch ID from button's data attribute
+                    var AirlineNumId = $(this).data('id');
                     $.ajax({
-                        url: `directory/airlines/${AirlineNumId}`, // Replace with your actual route
+                        url: `directory/airlines/${AirlineNumId}`,
                         type: 'GET',
                         success: function(response) {
                             $("#btnSubmit").prop("disabled", false);
@@ -638,8 +643,7 @@
                             $('#AirlineNumId').val(response.id); // Populate hidden input
                             $('select[name="airline_id"]').val(response.airline_id).trigger(
                                 'change');
-                            $('select[name="department_id"]').val(response.department_id).trigger(
-                                'change');
+                            $('input[name="department_id"]').val(response.department_id)
                             $('input[name="location"]').val(response.location);
                             $('input[name="phone_number"]').val(response.phone_number);
                             $('input[name="email"]').val(response.email);
@@ -681,41 +685,43 @@
                     event.preventDefault();
 
                     var form = $("#addAirportNumberForm")[0];
-                    var airportFormData = new FormData(form); // Corrected this line
+                    var airportFormData = new FormData(form);
+
 
                     $("#airportSubmitButton").prop("disabled", true);
 
                     const AirportNumber_id = $('#AirportNumber_id').val();
                     const url = AirportNumber_id ?
-                        `directory/airports/${AirportNumber_id}` :
-                        'directory/airports/store';
+                        `directory/airports/${AirportNumber_id}`:'directory/airports/store'; // If creating a new entry
 
                     const method = AirportNumber_id ? 'PUT' : 'POST';
 
                     if (AirportNumber_id) {
                         airportFormData.append('_method', 'PUT');
                     }
-                    console.log([...airportFormData]); // Log the form data to check what is being sent
 
                     $.ajax({
                         url: url,
-                        type: 'POST', // Use the dynamic method here
+                        type: method,
                         data: airportFormData,
                         processData: false,
                         contentType: false,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
                         success: function(response) {
                             $('#flash-message-container').html(response.flasher);
                             $('#addairportNum').modal('hide');
                             $('#airportTelephoneTable').DataTable().ajax.reload(null, false);
                             $("#airportSubmitButton").prop("disabled", false);
-                            $('#addAirportNumberForm')[0].reset();
+                            $('#addAirportNumberForm')[0]
+                        .reset(); // Reset form after successful submission
                         },
                         error: function(xhr) {
                             console.error(xhr);
                         }
                     });
                 });
-
 
                 $('#airportTelephoneTable').DataTable({
                     serverSide: false,
@@ -744,7 +750,7 @@
                         {
                             data: 'airport_name',
                             name: 'airport_name'
-                        }, // Airport name
+                        }, // name
                         {
                             data: 'airport_iata',
                             name: 'airport_iata'
@@ -781,11 +787,6 @@
                     $("input[name='_method']").remove(); // Remove the _method field
                 });
 
-                $("addairportNumButton").click(function() {
-                    $('#addAirportNumberForms')[0].reset();
-                });
-
-
                 $('#airportTelephoneTable').on('click', '.editAirportTelephone', function() {
                     var AirportNumber_id = $(this).data('id'); // Fetch ID from button's data attribute
                     var airportFormData = $(this).serialize();
@@ -801,8 +802,7 @@
                             $('#AirportNumber_id').val(response.id); // Populate hidden input
                             $('select[name="airport_id"]').val(response.airport_id).trigger(
                                 'change');
-                            $('select[name="department_id"]').val(response.department_id).trigger(
-                                'change');
+                            $('input[name="department_id"]').val(response.department_id)
                             $('input[name="location"]').val(response.location);
                             $('input[name="phone_number"]').val(response.phone_number);
                             $('input[name="email"]').val(response.email);

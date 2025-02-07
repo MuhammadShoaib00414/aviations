@@ -244,14 +244,14 @@
             fixedColumns: {
                 leftColumns: 3
             },
-            columnDefs: [
-                {
-                    targets: [3, 4, 5], // Columns: "Leave Approved by", "Final Approver", "Leave Override"
-                    render: function (data, type, row, meta) {
-                        return $(data).find('span').text().trim(); // Extracts the text from the <span>
-                    }
-                }
-            ]
+            // columnDefs: [
+            //     {
+            //         targets: [3, 4, 5], // Columns: "Leave Approved by", "Final Approver", "Leave Override"
+            //         render: function (data, type, row, meta) {
+            //             return $(data).find('span').text().trim(); // Extracts the text from the <span>
+            //         }
+            //     }
+            // ]
         });
 
         var now = new Date();

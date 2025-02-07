@@ -347,8 +347,7 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
             // ->middleware('can:Staff List Create');
             Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Add New Staff');
             Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store');
-            Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
-            Route::get('/get-position-role/{position}', [StaffController::class, 'getRole']);
+            // Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
             Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff List');
             Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List');
             Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index')->middleware('can:Departments');
@@ -375,7 +374,6 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
         Route::get('/hr/getPositions', [StaffController::class, 'getPositions'])->name('getPositions');
         Route::get('/hr/getRoleForPosition', [StaffController::class, 'getRoleForPosition'])->name('getRoleForPosition');
-
         Route::get('/hr/selecedPositions', [StaffController::class, 'selecedPositions'])->name('selecedPositions');
 
         Route::get('/admin/impersonate/{user}', [StaffController::class, 'impersonate'])->name('user.admin.impersonate');
@@ -406,8 +404,9 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
         Route::post('/hr/delete-employee-airline', [StaffController::class, 'deleteEmployeeAirline'])->name('deleteEmployeeAirline');
 
-        Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
+        // Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
 
+        Route::get('/hr/profileview/{id}', [StaffController::class, 'profiles'])->name('profile.user');
 
         Route::post('hr/read&sign-update-last-viewed', [StaffController::class, 'updateLastViewedReadSign']);
         Route::post('hr/read&sign-update-sign-at', [StaffController::class, 'updateSignReadSign']);
@@ -857,7 +856,6 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
         // For BulkChange
         Route::post('/aircraf/bulk-change', [AircraftController::class, 'applyBulkChange'])->name('bulk-change')->middleware('can:Bulk Change Create');
-        Route::get('/aircraft-bulk-delete', [AircraftController::class, 'aircraftBulkDelete'])->name('bulk-change')->middleware('can:Bulk Change View');
         Route::delete('/aircraft/delete/{id}', [AircraftController::class, 'delete'])->name('aircraft.delete')->middleware('can:Aircraft Registration Delete');
         // Show Flight
         Route::get('/admin/aircraft_registration/show-flight/{id}', [AircraftController::class, 'aircraftShowFlight'])->name('aircraftShowFlight')->middleware('can:Show Flight View');
@@ -933,7 +931,6 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::post('/assign-service-employee', [RosterController::class, 'assignServiceEmployee'])->name('assignServiceEmployee');
         Route::post('/remove-employee-service', [RosterController::class, 'removeEmployeeService'])->name('removeEmployeeService');
 
-        Route::post('/staff-sequence-publish-data', [RosterController::class, 'staffSequencePublishData'])->name('staffSequencePublishData');
 
         Route::post('/update-status', [RosterController::class, 'updateStatus'])->name('updateStatus');
         Route::get('/fetch-available-employees', [RosterController::class, 'fetchAvailableEmployees'])->name('fetch.available.employees');
@@ -1041,16 +1038,16 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
             Route::get('/', [TelephoneDirectoryController::class, 'indexMain'])->name('telephone-directory');
             Route::post('airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
             Route::get('/airlines/show', [TelephoneDirectoryController::class, 'index'])->name('telephone-directory.index');
-            Route::get('/airlines/{id}', [TelephoneDirectoryController::class, 'showAirline'])->name('telephone-directory.show');
-            Route::get('/airlines/{id}/edit', [TelephoneDirectoryController::class, 'editAirline'])->name('telephone-directory.edit');
-            Route::put('/airports/{id}', [TelephoneDirectoryController::class, 'updateAirports'])->name('telephone-directory.update-airport');
+            Route::get('/airlines/{id}', [TelephoneDirectoryController::class, 'showdata'])->name('telephone-directory.show');
+            Route::get('/airlines/{id}/edit', [TelephoneDirectoryController::class, 'showdata'])->name('telephone-directory.edit');
+            Route::put('/airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline'])->name('telephone-directory.update-airline');
            Route::delete('/airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline'])->name('telephone-directory.delete-airline');
 
             // Airport Routes
             Route::post('/airports/store', [TelephoneDirectoryController::class, 'storeAirports'])->name('telephone-directory.store-airport');
             Route::get('/airports/show', [TelephoneDirectoryController::class, 'indexAirport'])->name('telephone-directory.index-airport');
-            Route::get('/airports/{id}', [TelephoneDirectoryController::class, 'showAirports'])->name('telephone-directory.show-airport');
-            Route::get('/airports/{id}/edit', [TelephoneDirectoryController::class, 'editAirports'])->name('telephone-directory.edit-airport');
+            Route::get('/airports/{id}', [TelephoneDirectoryController::class, 'showdata'])->name('telephone-directory.show-airport');
+            Route::get('/airports/{id}/edit', [TelephoneDirectoryController::class, 'showdata'])->name('telephone-directory.edit-airport');
             Route::put('/airports/{id}', [TelephoneDirectoryController::class, 'updateAirports'])->name('telephone-directory.update-airport');
             Route::delete('/airports/{id}', [TelephoneDirectoryController::class, 'destroyAirports'])->name('telephone-directory.delete-airport');
         });

@@ -1,268 +1,231 @@
-<x-default-layout>
+{{-- <x-default-layout> --}}
 
-    @php
-        // $profile = asset(Storage::url('uploads/avatar/'));
-        $profile = \App\Models\Utility::get_file('uploads/avatar/');
+@php
+    // $profile = asset(Storage::url('uploads/avatar/'));
+    $profile = \App\Models\Utility::get_file('uploads/avatar/');
 
-    @endphp
-    @push('script-page')
-        <script>
-            var scrollSpy = new bootstrap.ScrollSpy(document.body, {
-                target: '#useradd-sidenav',
-                offset: 300
-            })
-        </script>
-    @endpush
-    <style>
+@endphp
+@push('script-page')
+    <script>
+        var scrollSpy = new bootstrap.ScrollSpy(document.body, {
+            target: '#useradd-sidenav',
+            offset: 300
+        })
+    </script>
+@endpush
 
-    </style>
-    @section('title')
-        Edit Staff
-    @endsection
 
-    <div class=" d-flex align-items-start">
-        <div aria-label="Breadcrumb" class="steps rounded">
-            <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Home</a></li>
-                <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#">Create Staff</a></li>
-            </ul>
-        </div>
-    </div>
-    <style>
-        .cursor-pointer {
-            cursor: pointer;
-        }
-    </style>
-
-    <div class="row">
-        <div class="col-xl-12">
-
-        @if(\Auth::user()->type === 'user')
-                    @include('pages.apps.hr-module.staff-list.user-profile.employee-header')
-                @elseif(\Auth::user()->type === 'roaster')
-                    @include('pages.apps.hr-module.staff-list.roaster-profile.employee-header')
-                @else
-                     @include('pages.apps.hr-module.staff-list.profile.employee-header')
-                 @endif
-            <div class="card p-1">
-
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card p-5">
+            @if (\Auth::user()->type === 'admin')
                 <div class="row">
-                    <div class="col-12">
-                        <div class="">
-                        <!-- card-header card-body table-border-style p-1 -->
+                    <div class="col">
+                        <button class="submitButton w-175px" id="attachLicenseBtn">Attach License Approval
+                        </button>
+                    </div>
+                </div>
+            @endif
+            <div class="data-table table-responsive  ">
+                <table class="table tableStandard table-bordered border-dark mt-2 align-middle">
+                    <thead class="text-center">
+                        <tr>
+                            <th class="align-middle px-5">No</th>
+                            <th class="align-middle px-5 text-nowrap">License Approvals</th>
+                            <th class="align-middle px-5">Abbr</th>
+                            <th class="align-middle px-5">DOI</th>
+                            <th class="align-middle px-5">DEX</th>
                             @if (\Auth::user()->type === 'admin')
-                            <div class="row">
-                                <div class="col">
-                                    <button class="submitButton w-175px" id="attachLicenseBtn">Attach License Approval
-                                    </button>
-                                </div>
-                            </div>
+                                <th class="align-middle px-5">Remove</th>
                             @endif
+                            <th class="align-middle px-5">Status</th>
+                            @if (\Auth::user()->type === 'admin')
+                                <th class="align-middle px-5">Actions</th>
+                            @endif
+                            <th class="align-middle px-5">Upload</th>
+                            <th class="align-middle px-5">Created</th>
+                            <th class="align-middle px-5">Updated</th>
+                            <th class="align-middle px-5">History</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($attachLicenses as $attachLicense)
+                            @php
+                                $doi = \Carbon\Carbon::parse($attachLicense->doi);
+                                $dex = $attachLicense->dex ? \Carbon\Carbon::parse($attachLicense->dex) : null;
 
-                            <br>
-                            <div class="data-table table-responsive  ">
-                                <table class="table tableStandard table-bordered border-dark mt-2 align-middle">
-                                    <thead class="text-center">
-                                    <tr>
-                                        <th class="align-middle px-5">No</th>
-                                        <th class="align-middle px-5 text-nowrap">License Approvals</th>
-                                        <th class="align-middle px-5">Abbr</th>
-                                        <th class="align-middle px-5">DOI</th>
-                                        <th class="align-middle px-5">DEX</th>
-                                        @if (\Auth::user()->type === 'admin')
-                                            <th class="align-middle px-5">Remove</th>
-                                        @endif
-                                        <th class="align-middle px-5">Status</th>
-                                        @if (\Auth::user()->type === 'admin')
-                                            <th class="align-middle px-5">Actions</th>
-                                        @endif
-                                        <th class="align-middle px-5">Upload</th>
-                                        <th class="align-middle px-5">Created</th>
-                                        <th class="align-middle px-5">Updated</th>
-                                        <th class="align-middle px-5">History</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    @foreach($attachLicenses as $attachLicense)
-                                        @php
-                                            $doi = \Carbon\Carbon::parse($attachLicense->doi);
-                                            $dex = $attachLicense->dex ? \Carbon\Carbon::parse($attachLicense->dex) : null;
+                                $today = \Carbon\Carbon::now();
+                                $status = 'Expired'; // Default to Invalid
 
-                                            $today = \Carbon\Carbon::now();
-                                            $status = 'Expired'; // Default to Invalid
+                                // Logic for determining status
+                                if ($dex && $dex->isFuture()) {
+                                    $status = 'Valid';
+                                } elseif (!$dex && $doi->isPast()) {
+                                    $status = 'Valid';
+                                }
+                            @endphp
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                <td class="text-nowrap text-start">{{ $attachLicense->license->name }}</td>
+                                <td>{{ $attachLicense->license->abbr }}</td>
+                                <td class="text-primary text-nowrap">{{ date('d-M-Y', strtotime($attachLicense->doi)) }}
+                                </td>
+                                <td class="text-primary text-nowrap">
+                                    @if ($attachLicense->dex)
+                                        {{ date('d-M-Y', strtotime($attachLicense->dex)) }}
+                                    @else
+                                        --
+                                    @endif
+                                </td>
+                                @if (\Auth::user()->type === 'admin')
+                                    <td>
+                                        <button type="button" class="deleteBtn delAttachLicense rounded"
+                                            data-id="{{ $attachLicense->id }}">Delete
+                                        </button>
+                                    </td>
+                                @endif
+                                <td>
+                                    <button type="button"
+                                        class="{{ $status == 'Valid' ? 'greenBtn' : 'deleteBtn' }} rounded">
+                                        {{ $status }}
+                                    </button>
+                                </td>
+                                @if (\Auth::user()->type === 'admin')
+                                    <td>
 
-                                            // Logic for determining status
-                                            if ($dex && $dex->isFuture()) {
-                                                $status = 'Valid';
-                                            } elseif (!$dex && $doi->isPast()) {
-                                                $status = 'Valid';
-                                            }
-                                        @endphp
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td class="text-nowrap text-start">{{$attachLicense->license->name}}</td>
-                                            <td>{{$attachLicense->license->abbr}}</td>
-                                            <td class="text-primary text-nowrap">{{ date('d-M-Y', strtotime($attachLicense->doi)) }}</td>
-                                            <td class="text-primary text-nowrap">
-                                                @if($attachLicense->dex)
-                                                    {{ date('d-M-Y', strtotime($attachLicense->dex)) }}
-                                                @else
-                                                    --
-                                                @endif
-                                            </td>
-                                            @if (\Auth::user()->type === 'admin')
-                                            <td>
-                                                <button type="button" class="deleteBtn delAttachLicense rounded"
-                                                        data-id="{{ $attachLicense->id }}">Delete
+                                        @if ($attachLicense->document)
+                                            <!-- If document exists, show View, Download, Remove -->
+                                            <div class="btn-group btn-group-sx" role="group"
+                                                aria-label="Basic example">
+                                                <button type="button" class="editBtn rounded-start"
+                                                    onclick="viewDocument('{{ asset('uploads/attach-license-document/' . $attachLicense->document) }}')">
+                                                    View
                                                 </button>
-                                            </td>
-                                            @endif
-                                            <td>
-                                                <button type="button"
-                                                        class="{{ $status == 'Valid' ? 'greenBtn' : 'deleteBtn' }} rounded">
-                                                    {{ $status }}
+                                                <button type="button" class="blueBtn"
+                                                    onclick="downloadDocument('{{ asset('uploads/attach-license-document/' . $attachLicense->document) }}')">
+                                                    Download
                                                 </button>
-                                            </td>
-                                            @if (\Auth::user()->type === 'admin')
-                                            <td>
-
-                                                @if ($attachLicense->document)
-                                                    <!-- If document exists, show View, Download, Remove -->
-                                                    <div class="btn-group btn-group-sx" role="group"
-                                                         aria-label="Basic example">
-                                                        <button type="button" class="editBtn rounded-start"
-                                                                onclick="viewDocument('{{ asset('uploads/attach-license-document/' . $attachLicense->document) }}')">
-                                                            View
-                                                        </button>
-                                                        <button type="button" class="blueBtn"
-                                                                onclick="downloadDocument('{{ asset('uploads/attach-license-document/' . $attachLicense->document) }}')">
-                                                            Download
-                                                        </button>
-                                                        <button type="button" class="deleteBtn"
-                                                                onclick="removeDocument({{ $attachLicense->id }})">
-                                                            Remove
-                                                        </button>
-                                                        <button type="button" class="greenBtn rounded"
-                                                                onclick="triggerFileUpload({{ $attachLicense->id }})">
-                                                            Upload
-                                                        </button>
-                                                    </div>
-                                                @else
-                                                    <button type="button" class="greenBtn rounded"
-                                                            onclick="triggerFileUpload({{ $attachLicense->id }})">Upload
-                                                    </button>
-                                                @endif
-                                            </td>
-                                            @endif
-                                            <td class="text-nowrap">
-                                                @if ($attachLicense->document)
-                                                    {{$attachLicense->document}}
-                                                @else
-                                                    --
-                                                @endif
-                                            </td>
-                                            <td class="text-nowrap">{{date('d-M-Y H:i', strtotime($attachLicense->created_at))}}</td>
-                                            <td class="text-nowrap">{{date('d-M-Y H:i', strtotime($attachLicense->updated_at))}}</td>
-                                            <td>
-                                                <a class="text-danger text-nowrap"
-                                                   href="{{ url('hr/attach-licenses/history', $attachLicense->id) }}">Show
-                                                    History</a>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-
-                                    <input type="file" id="filedocumentInput" style="display: none;">
-                                    <input type="hidden" id="attachLicenseId" value="">
-
-                                    </tbody>
-                                </table>
-                            </div>
-
-                            <div class="modal fade" id="attachLicenseApproval" tabindex="-1" role="dialog"
-                                 aria-labelledby="toddlersLabel" aria-hidden="true">
-                                <div class="modal-dialog" role="document">
-                                    <div class="modal-content bg-light">
-                                        <div class="modal-header darkbluebg text-white px-2 py-0">
-                                            <h5 class="modal-title fs-6 text-white fw-ligh"
-                                                id="editEmailGroupLabel">
-                                                <img class="py-2 px-1"
-                                                     src="{{ asset('assets/media/modal-icon.png') }}"
-                                                     height="35px">
-                                                Attach License Approval
-                                            </h5>
-                                            <button type="button"
-                                                    class="close w-30px rounded-circle deleteBtn"
-                                                    data-bs-dismiss="modal" aria-label="Close">
-                                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                            </button>
-                                        </div>
-                                        <div class="modal-body py-2">
-                                            <form id="approvalLicenceForm">
-                                                <div class="row">
-                                                    <div class="col-sm-12 d-flex mt-4">
-                                                        <label class=" w-175px">Satff</label>
-                                                        <div class="input-group">
-                                                            {{$employee->name}}
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-12 d-flex mt-4">
-                                                        <label class=" w-150px">License</label>
-                                                        <div class="input-group ms-6">
-                                                            <select class="input rounded h-25px" data-control="select2"
-                                                                    id="license" name="license">
-                                                                <option value="" selected disabled>Select Type</option>
-                                                                @foreach($licenseApprovals as $licenseApproval)
-                                                                    <option
-                                                                        value="{{$licenseApproval->id}}">{{$licenseApproval->name}}</option>
-                                                                @endforeach
-
-                                                            </select>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-12 d-flex mt-4">
-                                                        <label class="w-175px">DOI</label>
-                                                        <div class="input-group">
-                                                            <input type="text" class="rounded input dmyDatepicker" id="doi"
-                                                                   value="{{ $from_date ?? '' }}">
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-12 d-flex mt-4">
-                                                        <label class="w-175px">DEX</label>
-                                                        <div class="input-group">
-                                                            <input type="text" class="rounded input dmyDatepicker" id="dex"
-                                                                   value="{{ $to_date ?? '' }}">
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </form>
-                                        </div>
-                                        <div class="modal-footer pt-0">
-                                            <div class=" d-flex mt-4">
-                                                <button class="submitButton" id="attachBtn">Attach</button>
+                                                <button type="button" class="deleteBtn"
+                                                    onclick="removeDocument({{ $attachLicense->id }})">
+                                                    Remove
+                                                </button>
+                                                <button type="button" class="greenBtn rounded"
+                                                    onclick="triggerFileUpload({{ $attachLicense->id }})">
+                                                    Upload
+                                                </button>
                                             </div>
+                                        @else
+                                            <button type="button" class="greenBtn rounded"
+                                                onclick="triggerFileUpload({{ $attachLicense->id }})">Upload
+                                            </button>
+                                        @endif
+                                    </td>
+                                @endif
+                                <td class="text-nowrap">
+                                    @if ($attachLicense->document)
+                                        {{ $attachLicense->document }}
+                                    @else
+                                        --
+                                    @endif
+                                </td>
+                                <td class="text-nowrap">{{ date('d-M-Y H:i', strtotime($attachLicense->created_at)) }}
+                                </td>
+                                <td class="text-nowrap">{{ date('d-M-Y H:i', strtotime($attachLicense->updated_at)) }}
+                                </td>
+                                <td>
+                                    <a class="text-danger text-nowrap"
+                                        href="{{ url('hr/attach-licenses/history', $attachLicense->id) }}">Show
+                                        History</a>
+                                </td>
+                            </tr>
+                        @endforeach
+
+                        <input type="file" id="filedocumentInput" style="display: none;">
+                        <input type="hidden" id="attachLicenseId" value="">
+
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="modal fade" id="attachLicenseApproval" tabindex="-1" role="dialog"
+                aria-labelledby="toddlersLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content bg-light">
+                        <div class="modal-header darkbluebg text-white px-2 py-0">
+                            <h5 class="modal-title fs-6 text-white fw-ligh" id="editEmailGroupLabel">
+                                <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                                Attach License Approval
+                            </h5>
+                            <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                                aria-label="Close">
+                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                            </button>
+                        </div>
+                        <div class="modal-body py-2">
+                            <form id="approvalLicenceForm">
+                                <div class="row">
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class=" w-175px">Satff</label>
+                                        <div class="input-group">
+                                            {{ $employee->name }}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class=" w-150px">License</label>
+                                        <div class="input-group ms-6">
+                                            <select class="input rounded h-25px" data-control="select2" id="license"
+                                                name="license">
+                                                <option value="" selected disabled>Select Type</option>
+                                                @foreach ($licenseApprovals as $licenseApproval)
+                                                    <option value="{{ $licenseApproval->id }}">
+                                                        {{ $licenseApproval->name }}</option>
+                                                @endforeach
+
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-175px">DOI</label>
+                                        <div class="input-group">
+                                            <input type="text" class="rounded input dmyDatepicker" id="doi"
+                                                value="{{ $from_date ?? '' }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-175px">DEX</label>
+                                        <div class="input-group">
+                                            <input type="text" class="rounded input dmyDatepicker" id="dex"
+                                                value="{{ $to_date ?? '' }}">
                                         </div>
                                     </div>
                                 </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer pt-0">
+                            <div class=" d-flex mt-4">
+                                <button class="submitButton" id="attachBtn">Attach</button>
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
+
+
         </div>
     </div>
+</div>
 
-</x-default-layout>
+{{-- </x-default-layout> --}}
 <script type="text/javascript">
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('.dmyDatepicker').datetimepicker({
             format: 'd-M-Y',
             timepicker: false
         });
         // Set today's date for DOI field
         var now = new Date();
-        var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+        var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now
+        .getDate()).slice(-2);
         $('#doi').val(today);
 
         // Date picker for DOI and DEX
@@ -270,7 +233,7 @@
             changeYear: true,
             yearRange: "1900:2030",
             dateFormat: "yy-mm-dd",
-            onSelect: function (dateText, inst) {
+            onSelect: function(dateText, inst) {
                 if (inst.id === "doi") {
                     var startDate = $(this).val();
                     $("#dex").datepicker("option", "minDate", startDate); // Set min date for DEX
@@ -304,22 +267,23 @@
         }
 
         // Event listener to recalculate total days on DOI/DEX change
-        $('#doi, #dex').on('change', function () {
+        $('#doi, #dex').on('change', function() {
             calculateTotalDays();
         });
 
 
-        $(document).on('click', '#attachLicenseBtn', function () {
+        $(document).on('click', '#attachLicenseBtn', function() {
             // Show the modal
             $("#attachLicenseApproval").modal("show");
 
             // Initialize Select2 with search enabled (default behavior)
             $('#license').select2({
-                dropdownParent: $('#attachLicenseApproval') // Make sure this matches the modal's ID
+                dropdownParent: $(
+                    '#attachLicenseApproval') // Make sure this matches the modal's ID
             });
 
             // Attach license
-            $('#attachBtn').on('click', function (event) {
+            $('#attachBtn').on('click', function(event) {
 
                 event.preventDefault();
                 var formData = {
@@ -334,7 +298,7 @@
                     url: '/hr/attach-license',
                     type: 'POST',
                     data: formData,
-                    success: function (response) {
+                    success: function(response) {
 
                         $("#attachLicenseApproval").modal('hide');
                         location.reload();
@@ -344,7 +308,7 @@
             });
         });
 
-        $(document).on('click', '.delAttachLicense', function () {
+        $(document).on('click', '.delAttachLicense', function() {
             let attachlicenseId = $(this).data('id');
 
             var result = confirm("Are you sure you want to delete?");
@@ -370,7 +334,7 @@
 
 
         // Get Date Calendar for DOI and DEX
-        $(document).ready(function () {
+        $(document).ready(function() {
             var now = new Date();
             var month = (now.getMonth() + 1);
             var day = now.getDate();
@@ -384,10 +348,11 @@
                 changeYear: true,
                 yearRange: "1900:2030",
                 dateFormat: "yy-mm-dd",
-                onSelect: function (dateText, inst) {
+                onSelect: function(dateText, inst) {
                     if (inst.id === "doi") {
                         var startDate = $(this).val();
-                        $("#dex").datepicker("option", "minDate", startDate); // Set min date for DEX
+                        $("#dex").datepicker("option", "minDate",
+                        startDate); // Set min date for DEX
                         calculateTotalDays();
                     } else if (inst.id === "dex") {
                         calculateTotalDays();
@@ -419,7 +384,7 @@
                 }
             }
 
-            $('#doi, #dex').on('change', function () {
+            $('#doi, #dex').on('change', function() {
                 calculateTotalDays();
             });
         });
@@ -433,7 +398,7 @@
         document.getElementById('filedocumentInput').click();
     }
 
-    document.getElementById('filedocumentInput').addEventListener('change', function (event) {
+    document.getElementById('filedocumentInput').addEventListener('change', function(event) {
         let file = event.target.files[0];
         let attachLicenseId = document.getElementById('attachLicenseId').value;
         if (file && attachLicenseId) {
@@ -447,7 +412,7 @@
                 body: formData
             })
         }
-            // location.reload();
+        // location.reload();
     });
 
     //Remove attach license Document
@@ -459,7 +424,9 @@
                     'Content-Type': 'application/json',
                     'X-CSRF-TOKEN': '{{ csrf_token() }}' // Add CSRF token
                 },
-                body: JSON.stringify({attach_license_id: attachLicenseId})
+                body: JSON.stringify({
+                    attach_license_id: attachLicenseId
+                })
             })
             location.reload();
         }
@@ -487,8 +454,4 @@
         // Remove the link from the body
         document.body.removeChild(link);
     }
-
-
 </script>
-
-
