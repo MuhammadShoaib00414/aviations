@@ -318,7 +318,7 @@
 
                 </div>
             </div>
-            <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+            {{-- <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a href="/hr/staff/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}/edit#useradd-Readnsign"
                         class="{{ request()->is('hr/staff/*/edit*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
@@ -377,7 +377,94 @@
                     </li>
                 @endcan
 
+            </ul> --}}
+            <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link active" data-bs-toggle="tab" href="#general-info" role="tab">
+                        {{ __('General Info') }}
+                    </a>
+                </li>
+            
+                @can('Staff List Read & Sign')
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link" data-bs-toggle="tab" href="#read-sign" role="tab">
+                        {{ __('Read & Sign') }}
+                    </a>
+                </li>
+                @endcan
+            
+                @can('Staff List Service')
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link" data-bs-toggle="tab" href="#services" role="tab">
+                        {{ __('Services') }}
+                    </a>
+                </li>
+                @endcan
+            
+                @can('Staff List License Approvals')
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link" data-bs-toggle="tab" href="#license-approvals" role="tab">
+                        {{ __('License Approvals') }}
+                    </a>
+                </li>
+                @endcan
+            
+                @can('Staff List License Approvals')
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link" data-bs-toggle="tab" href="#modules-permissions" role="tab">
+                        {{ __('Modules Permissions') }}
+                    </a>
+                </li>
+                @endcan
+            
+                @can('Staff List Rosters / Hours')
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link" data-bs-toggle="tab" href="#rosters-hours" role="tab">
+                        {{ __('Rosters / Hours') }}
+                    </a>
+                </li>
+                @endcan
             </ul>
+            
+            <!-- Tab Content -->
+            <div class="tab-content mt-3">
+                <div class="tab-pane fade show active" id="general-info" role="tabpanel">
+                    @include('pages.apps.hr-module.staff-list.edit')
+                </div>
+            
+                @can('Staff List Read & Sign')
+                <div class="tab-pane fade" id="read-sign" role="tabpanel">
+                    @include('pages.apps.hr-module.staff-list.staff-redesign')
+                </div>
+                @endcan
+            
+                @can('Staff List Service')
+                <div class="tab-pane fade" id="services" role="tabpanel">
+                    @include('pages.apps.hr-module.staff-list.staff-services')
+                </div>
+                @endcan
+            
+                @can('Staff List License Approvals')
+                <div class="tab-pane fade" id="license-approvals" role="tabpanel">
+                    @include('pages.apps.hr-module.staff-list.staff-license-approval')
+
+                </div>
+                @endcan
+            
+                @can('Staff List License Approvals')
+                <div class="tab-pane fade" id="modules-permissions" role="tabpanel">
+                    @include('pages.apps.hr-module.staff-list.module-permissions')
+                </div>
+                @endcan
+            
+                @can('Staff List Rosters / Hours')
+                <div class="tab-pane fade" id="rosters-hours" role="tabpanel">
+                    <h3>Rosters / Hours</h3>
+                    <p>Content for Rosters / Hours goes here...</p>
+                    @include('pages.apps.hr-module.staff-list.staff-roster-hours')
+                </div>
+                @endcan
+            </div>
         </div>
 
         {{Form::close()}}
