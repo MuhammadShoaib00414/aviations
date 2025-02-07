@@ -1,7 +1,4 @@
-{{-- <x-default-layout> --}}
-
-    @php
-        // $profile = asset(Storage::url('uploads/avatar/'));
+@php
         $profile = \App\Models\Utility::get_file('uploads/avatar/');
 
     @endphp
@@ -14,42 +11,19 @@
         </script>
     @endpush
     <style>
-        /* Light green for Day Off rows */
         .day-off {
             background-color: lightgreen !important;
         }
-
-        /* Light pink for On Leave rows */
         .on-leave {
             background-color: lightpink !important;
         }
     </style>
-    @section('title')
-        Edit Staff
-    @endsection
-
-    <div class=" d-flex align-items-start">
-        <div aria-label="Breadcrumb" class="steps rounded">
-            <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Home</a></li>
-                <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#">Create Staff</a></li>
-            </ul>
-        </div>
-    </div>
-    <style>
-        .cursor-pointer {
-            cursor: pointer;
-        }
-    </style>
-
     <div class="row">
         <div class="col-xl-12">
 
-            {{-- @include('pages.apps.hr-module.staff-list.profile.employee-header') --}}
-            <div class="card p-5 pt-0">
+            <div class="card p-5">
                 <form id="dateRangeForm">
-                    <div class="row align-items-center mt-4">
+                    <div class="row align-items-center">
                         <div class="col-lg-2 col-sm-6">
                             <label class="ps-2 mb-0 w-60px">Period</label>
                             <select id="period" class="input rounded h-25px">
@@ -472,12 +446,9 @@
                         Yearly
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
-
-{{-- </x-default-layout> --}}
 <script type="text/javascript">
     $(document).ready(function() {
         $('#dateRangeForm').submit(function(e) {

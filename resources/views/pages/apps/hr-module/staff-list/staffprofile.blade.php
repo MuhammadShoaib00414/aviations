@@ -10,6 +10,18 @@
     @php
         $profile = \App\Models\Utility::get_file('uploads/avatar/');
     @endphp
+        @section('title')
+        Edit Staff
+        @endsection
+
+        <div class=" d-flex align-items-start">
+            <div aria-label="Breadcrumb" class="steps rounded">
+                <ul class="d-flex mb-0 list-style-none ps-0">
+                    <li><a href="#" >HR</a></li>
+                    <li><a href="#" class="secondStep">Edit Staff</a></li>
+                </ul>
+            </div>
+        </div>
 @include('pages.apps.hr-module.staff-list.profile.employee-header')
 {{-- @include('pages.apps.hr-module.staff-list.edit') --}}
 

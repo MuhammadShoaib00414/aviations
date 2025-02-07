@@ -27,50 +27,10 @@
         })
     </script>
 @endpush
-@section('title')
-    Edit Staff
-@endsection
-<style>
-    .cursor-pointer {
-        cursor: pointer;
-    }
-
-    /* div#kt_table_handling_airline_service_01_length {
-    position: absolute !important;
-    right: 0 !important;
-} */
-    div.dataTables_wrapper div.dataTables_filter {
-        text-align: left !important;
-    }
-
-    div#kt_table_handling_airline_service_01_length {
-        position: absolute;
-        right: 0;
-    }
-</style>
-<?php
-?>
-<div class=" d-flex align-items-start">
-    <div aria-label="Breadcrumb" class="steps rounded">
-        <ul class="d-flex mb-0 list-style-none ps-0">
-            <li><a href="#">Home</a></li>
-            <li><a href="#" aria-current="page">HR</a></li>
-            <li><a href="#">Staff Module </a></li>
-        </ul>
-    </div>
-</div>
 <div class="row">
     <div class="col-xl-12">
         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
         @csrf
-        {{-- 
-            @if (\Auth::user()->type === 'user')
-                @include('pages.apps.hr-module.staff-list.user-profile.employee-header')
-            @elseif(\Auth::user()->type === 'roaster')
-                @include('pages.apps.hr-module.staff-list.roaster-profile.employee-header')
-            @else
-                @include('pages.apps.hr-module.staff-list.profile.employee-header')
-            @endif --}}
         <div class="card p-5">
             <div class="card-body p-0">
                 <div class="row justify-content-center pb-3">
@@ -164,9 +124,6 @@
 
     </div>
 </div>
-</div>
-
-
 @push('scripts')
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
@@ -229,42 +186,6 @@
         });
 
 
-
-        // $(document).ready(function () {
-        //     if (!$.fn.DataTable.isDataTable('#kt_table_handling_airline_service_01')) {
-        //         var staffList = $('#kt_table_handling_airline_service_01').DataTable({
-        //             processing: true,
-        //             searching: true,
-        //             paging: true,
-        //             pageLength: 500,
-        //             lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-        //             dom: 'lfrtip',
-        //             fixedHeader: true,
-        //             scrollX: true,
-        //             fixedColumns: {
-        //                 leftColumns: 5
-        //             },
-        //             language: {
-        //                 info: "_TOTAL_ entries"
-        //             }
-        //         });
-
-        //         // Add search input functionality
-        //         $('#search-input').on('keyup', function () {
-        //             staffList.search($(this).val()).draw();
-        //         });
-
-        //         // Adjust column sizing on table initialization and window resize
-        //         staffList.columns.adjust();
-
-        //         // Ensure proper alignment on window resize
-        //         $(window).on('resize', function () {
-        //             staffList.columns.adjust();
-        //         });
-        //     }
-        // });
-
-
         $(document).ready(function() {
             // Initialize the first table
             if (!$.fn.DataTable.isDataTable('#kt_table_handling_airline_service_01')) {
@@ -279,7 +200,6 @@
                     ],
                     dom: 'lfrtip',
                     fixedHeader: true,
-                    scrollX: true, // Enable horizontal scrolling
                     fixedColumns: {
                         leftColumns: 5 // Freeze the first three columns
                     },
@@ -293,21 +213,8 @@
                 });
             }
 
-            // Initialize the second table
 
-            // Adjust DataTable layout when showing the edit table
-            // $('#editButton').on('click', function () {
-            //     // $('#approvedstaff_table').hide(); // Hide the first table
-            //     // $('#approvedstaff_tables_edit').show(); // Show the edit table
-
-            //     // Ensure proper column alignment for the edit table
-            //     var table = $('#kt_table_handling_airline_service_2').DataTable();
-            //     table.columns.adjust().fixedColumns().relayout();
-            // });
         });
-    </script>
-
-    <script>
         $(document).ready(function() {
             $('#submitSelection').on('click', function() {
                 const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs as an array
