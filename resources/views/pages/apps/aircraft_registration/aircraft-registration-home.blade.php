@@ -1063,7 +1063,7 @@
                     "ajax": "{{ route('admin.Aircraft_reg_index') }}",
                     processing: true,
                     serverSide: false,
-                    searching: true,
+                    // searching: true,
                     enableExport: true,
                     paging: true,
                     pageLength: 500,
@@ -1071,7 +1071,7 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
-                    dom: 'lfrtip',
+                    // dom: 'lfrtip',
                     fixedHeader: true,
                     scrollX: true,
                     fixedColumns: {
@@ -1323,12 +1323,12 @@
 
                 });
                 AT_REGtable.fixedHeader.adjust();
-                // $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
+                $('#aircraftSearch').on('keyup', function() {
 
-                //     var searchText = $(this).val();
+                    var searchText = $(this).val();
 
-                //     AT_REGtable.search(searchText).draw();
-                // });
+                    AT_REGtable.search(searchText).draw();
+                });
 
                 $('#bulk-change-btn').on('click', function () {
                     var selectedIds = [];

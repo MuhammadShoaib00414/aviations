@@ -12,7 +12,18 @@
             <!-- </a> -->
         </div>
     @endcan
-    <div class="col-lg-8 col-sm-6 mt-1 m-t-1">
+        <div class="row mt-2">
+             <div class="col searchCol">
+            <div class="d-flex align-items-center position-relative my-1">
+                <i  >
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                </i>
+                <input type="text" data-kt-docs-table-filter="search" id="aircraftSearch" name="datatables-search"  class="input rounded py-2 w-250px ps-4" >
+            </div>
+        </div>
+
+             <div class="col-lg-8 col-sm-6 mt-1 m-t-1">
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm me-3" id="bulk-delete-btn">
                 <i class="ki-duotone ki-pencil fs-2">
@@ -101,6 +112,7 @@
             </div>
         </div>
     </div>
+        </div>
 </div>
 <div class="data-table table-responsive  ">
     <div class="scroll-buttons">

@@ -1044,7 +1044,7 @@
 
                                     {{ $formatted_total }}
                                 </td>
-                                
+
                             </tr>
                             </tbody>
                         </table>
