@@ -8,6 +8,9 @@
         background-color: #fdd;
         /* Light red background */
     }
+    .input2{
+        border: 1px solid #032e66 !important
+    }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
 
@@ -51,7 +54,7 @@
                             </div>
                             <div class="col-lg-2 col-sm-6">
                                 <div class="input-group">
-                                    <select name="airport[]" id="airport-{{ $index ?? 'new' }}" class="input rounded">
+                                    <select name="airport[]" id="airport-{{ $index ?? 'new' }}" class="input2 rounded h-25px">
                                         @foreach ($handling_airports as $codes)
                                             <option value="{{ $codes->id }}" data-iata="{{ $codes->iata_code }}"
                                                 data-icao="{{ $codes->icao_code }}"
@@ -59,7 +62,7 @@
                                                 {{ $codes->iata_code }} | {{ $codes->icao_code }}</option>
                                         @endforeach
                                     </select>
-                                    <label class="user-label">Airport</label>
+                                    <label class="user-label" style="z-index:9999">Airport</label>
                                 </div>
                             </div>
                             <div class="col-lg-2 col-sm-6 d-flex">
@@ -90,7 +93,7 @@
                                 <label class="user-label">Name/Department</label>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-sm-6">
+                        <div class="col-lg-3 col-sm-6">
                             <div class="input-group">
                                 <input type="tel" id="phone-new" name="phone_no[]" autocomplete="off"
                                     class="input rounded h-25px">
@@ -99,7 +102,7 @@
                                 {{-- <label class="user-label">Phone No</label> --}}
                             </div>
                         </div>
-                        <div class="col-lg-2 col-sm-6">
+                        <div class="col-lg-3 col-sm-6">
                             <div class="input-group">
                                 <input type="email" name="email[]" autocomplete="off" class="input rounded h-25px">
                                 <label class="user-label">Email</label>
@@ -114,7 +117,7 @@
                                             {{ $codes->iata_code }} | {{ $codes->icao_code }}</option>
                                     @endforeach
                                 </select>
-                                <label class="user-label">Airport</label>
+                                <label class="user-label" style="z-index:9999">Airport</label>
                             </div>
                         </div>
                         <div class="col-lg-2 col-sm-6 d-flex">

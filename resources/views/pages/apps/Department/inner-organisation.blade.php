@@ -18,20 +18,7 @@
         </div>
     </div>
     <style>
-        div#org_chart {
-            width: 3550px;
-            /* border: 1px solid black; */
-            overflow-y: scroll !important;
-            white-space: nowrap;
-        }
-
-        div#organizational_chart {
-
-            width:72350px;
-            /* border: 1px solid black;
-            overflow-x: scroll;
-            white-space: nowrap; */
-        }
+        
     </style>
     <div class="row">
         <div class="col-sm-5 d-flex mt-4">
@@ -100,25 +87,37 @@
     document.addEventListener('DOMContentLoaded', function () {
         Highcharts.chart('organizational_chart', {
             chart: {
-                height: 600,
+                height: 1000,
                 inverted: true
             },
             title: {
                 text: 'Highcharts Org Chart'
             },
+            accessibility: {
+                point: {
+                  descriptionFormatter: function (point) {
+                    var nodeName = point.toNode.name,
+                      nodeId = point.toNode.id,
+                      nodeDesc = nodeName === nodeId ? nodeName : nodeName + ', ' + nodeId,
+                      parentDesc = point.fromNode.id;
+                    return point.index + '. ' + nodeDesc + ', reports to ' + parentDesc + '.';
+                  }
+                }
+            },
             series: [{
                 type: 'organization',
                 name: 'Highsoft',
                 keys: ['from', 'to'],
-                data: @json($chartData['data']),
-                levels: @json($chartData['levels']),
-                nodes: @json($chartData['nodes']),
-                colorByPoint: @json($chartData['colorByPoint']),
-                color: @json($chartData['color']),
-                dataLabels: @json($chartData['dataLabels']),
-                borderColor: @json($chartData['borderColor']),
-                nodeWidth: @json($chartData['nodeWidth'])
+                data: @json($chartData['data']??[]),
+                // levels: @json($chartData['levels']??[]),
+                nodes: @json($chartData['nodes']??[]),
+                colorByPoint: @json($chartData['colorByPoint']??[]),
+                color: @json($chartData['color']??[]),
+                dataLabels: @json($chartData['dataLabels']??[]),
+                borderColor: @json($chartData['borderColor']??[]),
+                nodeWidth: @json($chartData['nodeWidth']??[])
             }],
+    
             tooltip: {
                 outside: true
             },

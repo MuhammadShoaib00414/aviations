@@ -3,18 +3,18 @@
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
             <thead class="text-center">
             <tr>
-                <th class="text-nowrap">No</th>
-                <th class="text-nowrap px-5">Date</th>
-                <th class="text-nowrap px-5">Station</th>
-                <th class="text-nowrap px-5">Service</th>
-                <th class="text-nowrap px-2">PLN Start Time</th>
-                <th class="text-nowrap px-2">ACT Start Time</th>
-                <th class="text-nowrap px-2">PLN End Time</th>
-                <th class="text-nowrap px-2">ACT End Time</th>
-                <th class="text-nowrap px-2">PLN Duration</th>
-                <th class="text-nowrap px-2">ACT Duration</th>
-                <th class="text-nowrap px-5">Time In</th>
-                <th class="text-nowrap px-5">Time Out</th>
+                <th class="text-nowrap align-middle">No</th>
+                <th class="text-nowrap align-middle px-5">Date</th>
+                <th class="text-nowrap align-middle px-5">Station</th>
+                <th class="text-nowrap align-middle px-5">Service</th>
+                <th class="text-nowrap align-middle px-2">PLN Start Time</th>
+                <th class="text-nowrap align-middle px-2">ACT Start Time</th>
+                <th class="text-nowrap align-middle px-2">PLN End Time</th>
+                <th class="text-nowrap align-middle px-2">ACT End Time</th>
+                <th class="text-nowrap align-middle px-2">PLN Duration</th>
+                <th class="text-nowrap align-middle px-2">ACT Duration</th>
+                <th class="text-nowrap align-middle px-5">Time In</th>
+                <th class="text-nowrap align-middle px-5">Time Out</th>
             </tr>
             </thead>
             <tbody>

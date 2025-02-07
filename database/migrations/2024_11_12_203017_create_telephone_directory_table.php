@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('airline_id')->nullable();
             $table->unsignedBigInteger('airport_id')->nullable();
-            $table->unsignedBigInteger('department_id')->nullable();
+            $table->string('department_id');
             // $table->string('name');
             $table->string('phone_number');
             $table->string('email');
@@ -24,7 +24,6 @@ return new class extends Migration
             $table->timestamps();
 
             // Foreign keys
-            $table->foreign('department_id')->references('id')->on('departments')->onDelete('cascade');
             $table->foreign('airline_id')->references('id')->on('airline')->onDelete('cascade');
             $table->foreign('airport_id')->references('id')->on('airports')->onDelete('cascade');
         });

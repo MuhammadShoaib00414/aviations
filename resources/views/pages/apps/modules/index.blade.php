@@ -254,8 +254,8 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td>Dashboard</td>
-                                            <td>
+                                            <td class="w-75">Dashboard</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -264,8 +264,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Airline</td>
-                                            <td>
+                                            <td class="w-75">Airline</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -274,8 +274,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Aircraft</td>
-                                            <td>
+                                            <td class="w-75">Aircraft</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -284,8 +284,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Aircraft Registration</td>
-                                            <td>
+                                            <td class="w-75">Aircraft Registration</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -294,8 +294,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Aircraft Type</td>
-                                            <td>
+                                            <td class="w-75">Aircraft Type</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -304,8 +304,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Delay Codes</td>
-                                            <td>
+                                            <td class="w-75">Delay Codes</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -314,8 +314,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Airline Library</td>
-                                            <td>
+                                            <td class="w-75">Airline Library</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -324,8 +324,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Modules</td>
-                                            <td>
+                                            <td class="w-75">Modules</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -334,8 +334,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Airport</td>
-                                            <td>
+                                            <td class="w-75">Airport</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -344,8 +344,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Department</td>
-                                            <td>
+                                            <td class="w-75">Department</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -354,8 +354,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>License Approval</td>
-                                            <td>
+                                            <td class="w-75">License Approval</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -364,8 +364,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Organisation</td>
-                                            <td>
+                                            <td class="w-75">Organisation</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -374,8 +374,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>User Admin</td>
-                                            <td>
+                                            <td class="w-75">User Admin</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -384,8 +384,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>User Modules</td>
-                                            <td>
+                                            <td class="w-75">User Modules</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -414,8 +414,8 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td>Billing Report</td>
-                                            <td>
+                                            <td class="w-75">Billing Report</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -444,8 +444,8 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td>Aircraft Utilization</td>
-                                            <td>
+                                            <td class="w-75">Aircraft Utilization</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -454,8 +454,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Flight Comms</td>
-                                            <td>
+                                            <td class="w-75">Flight Comms</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -464,8 +464,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Flight Schedule</td>
-                                            <td>
+                                            <td class="w-75">Flight Schedule</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -474,8 +474,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Flight Schedule Upload</td>
-                                            <td>
+                                            <td class="w-75">Flight Schedule Upload</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -484,8 +484,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Flight Tracker</td>
-                                            <td>
+                                            <td class="w-75">Flight Tracker</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -494,8 +494,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Flight Watch</td>
-                                            <td>
+                                            <td class="w-75">Flight Watch</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -504,8 +504,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Monthly Statics</td>
-                                            <td>
+                                            <td class="w-75">Monthly Statics</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"

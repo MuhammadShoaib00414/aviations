@@ -96,6 +96,8 @@ class StaffController extends Controller
         $employee = Employee::with('user.role')
         ->where('user_id', Auth::user()->id)
         ->first();
+
+        // dd($employee);
     
         if (!$employee || !$employee->user || !$employee->user->role) {
             return response()->json(['error' => 'Role not found'], 403);
@@ -118,18 +120,34 @@ class StaffController extends Controller
         // }
         if ($roleLevel == 1 || $roleLevel == 2) {
             $employees = Employee::with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])->get();
-        } else {
-            $employees = Employee::whereHas('user.role', function ($query) use ($roleLevel) {
-                    $query->where('role_level', '>=', $roleLevel); 
+        } 
+        // else {
+        //     $employees = Employee::whereHas('user.role', function ($query) use ($roleLevel) {
+        //             $query->where('role_level', '>=', $roleLevel); 
+        //         })
+        //         ->orWhereHas('user.role', function ($query) use ($roleLevel) {
+        //             $query->where('role_level', '<', $roleLevel); 
+        //         })
+        //         ->whereHas('user', function ($query) use ($airportId) {
+        //             $query->where('airport_id', $airportId);
+        //         })
+        //         ->with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])
+        //         ->get();
+        // }
+        else {
+            $employees = Employee::where(function ($query) use ($roleLevel) {
+                $query->whereHas('user.role', function ($subQuery) use ($roleLevel) {
+                    $subQuery->where('role_level', '>=', $roleLevel);
                 })
-                ->orWhereHas('user.role', function ($query) use ($roleLevel) {
-                    $query->where('role_level', '<', $roleLevel); 
-                })
-                ->whereHas('user', function ($query) use ($airportId) {
-                    $query->where('airport_id', $airportId);
-                })
-                ->with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])
-                ->get();
+                ->orWhereHas('user.role', function ($subQuery) use ($roleLevel) {
+                    $subQuery->where('role_level', '<', $roleLevel);
+                });
+            })
+            ->whereHas('user', function ($query) use ($airportId) {
+                $query->where('airport_id', $airportId);
+            })
+            ->with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])
+            ->get();
         }
         
         // dd($employees);
