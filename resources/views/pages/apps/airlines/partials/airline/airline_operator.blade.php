@@ -210,22 +210,7 @@
             $('.copyToClipboard').on('click', function() {
                 Operatortables.button('.buttons-copy').trigger();
             });
-            // $.fn.dataTable.ext.order['alt-text'] = function(settings, colIndex) {
-            //     return this.api()
-            //         .column(colIndex, {
-            //             order: 'applied'
-            //         })
-            //         .nodes()
-            //         .map(function(td, i) {
-            //             return $(td).find('img').attr('alt') || ''; // Extract alt text
-            //         });
-            // };
-
-
-
-            // $('#airlineOperatorSearch').on('keyup', function() {
-            //     Operatortables.search($('#airlineOperatorSearch').val()).draw();
-            // });
+    
 
             $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
                 const btn = $(e.currentTarget);

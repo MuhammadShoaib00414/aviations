@@ -280,10 +280,9 @@
                     </div>
                 </div>
                 <div class="tab-content" id="myTabContent">
-                    <br>
                     <div class="row">
                         <div class="col searchCol">
-                            <div class="d-flex align-items-center position-relative my-1">
+                            <div class="d-flex align-items-center position-relative m-2">
                                 <i>
                                     <span class="path1"></span>
                                     <span class="path2"></span>
