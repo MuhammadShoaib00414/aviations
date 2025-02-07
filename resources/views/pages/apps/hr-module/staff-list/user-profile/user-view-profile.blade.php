@@ -28,29 +28,6 @@
             border-color: #bf0707 !important;
         }
     </style>
-    @section('title')
-    Edit Staff
-    @endsection
-
-    <div class=" d-flex align-items-start">
-        <div aria-label="Breadcrumb" class="steps rounded">
-            <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#" >HR</a></li>
-                <li><a href="#" class="secondStep">Edit Staff</a></li>
-            </ul>
-        </div>
-    </div>
-
-
-
-    <style>
-        .cursor-pointer {
-            cursor: pointer;
-        }
-    </style>
-    <?php
-
-      ?>
     <div class="row">
         <div class="col-xl-12 mt-4">
             @include('pages.apps.hr-module.staff-list.user-profile.employee-header')
