@@ -19,24 +19,6 @@ use Yajra\DataTables\Facades\DataTables;
 class AircraftController extends Controller
 {
 
-    public function index(Request $request)
-    {
-        dd($request->all());
-    }
-
-
-    public function Aircraft_save(Request $request)
-    {
-//        dd($request->all());
-
-    }
-
-    public function Fleet_save(Request $request)
-    {
-        dd($request->all());
-    }
-
-
     public function Aircraft_reg_index(Request $request)
     {
         addJavascriptFile('assets/js/custom/lodash.min.js');
@@ -47,6 +29,7 @@ class AircraftController extends Controller
 
 
         if ($request->ajax()) {
+
             $data = Aircraft::with(['airline', 'aircraft_type.sub_fleet', 'engine'])
                 ->orderBy('id', 'desc') // Replace 'id' with the column you want to sort by
                 ->get();
@@ -54,6 +37,24 @@ class AircraftController extends Controller
 
             return DataTables::of($data)
                 ->addIndexColumn()
+                ->addColumn('owner_operator_name', function ($row) {
+                    $owner_operator_name =  "-";
+                    if ($row->owner_operator_id) {
+                        $airline_name = Airline::where('id', $row->owner_operator_id)->value('name');
+                        $owner_operator_name = $airline_name;
+                        $link = route('admin.airline-list.index', ['id' => $row->owner_operator_id]);
+
+                    }
+                    return $owner_operator_name;
+                })
+                ->addColumn('owner_operator_iata', function ($row) {
+                    $airline_iata = Airline::where('id', $row->owner_operator_id)->value('iata');
+                    return $airline_iata ? $airline_iata : '';
+                })
+                ->addColumn('owner_operator_icao', function ($row) {
+                    $airline_icao = Airline::where('id', $row->owner_operator_id)->value('icao');
+                    return $airline_icao ? $airline_icao : '';
+                })
                 ->addColumn('airline_name', function ($row) {
                     $airline_name =  "-";
                     if ($row->airline) {
@@ -124,6 +125,7 @@ class AircraftController extends Controller
             $ids = $request->input('ids');
             $airlineId = $request->input('airline_id');
             $aircraftType = $request->input('aircraft_type');
+            $owner_operator_id = $request->input('owner_operator_id');
             $fInput = $request->input('f_input');
             $cInput = $request->input('c_input');
             $wInput = $request->input('w_input');
@@ -139,6 +141,9 @@ class AircraftController extends Controller
                     }
                     if($aircraftType !=null) {
                         $aircraft->aircraft_type_id = $aircraftType;
+                    }
+                    if($owner_operator_id !=null) {
+                        $aircraft->owner_operator_id = $owner_operator_id;
                     }
                     if($fInput !=null) {
                         $aircraft->config_a = $fInput;
@@ -161,13 +166,42 @@ class AircraftController extends Controller
                     $aircraft->save();
                 }
             }
-            return response()->json(['message' => 'Aircraft type updated successfully'], 200);
+
+            Flasher::addSuccess('Aircraft successfully updated!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
         }
         catch
             (\Exception $e) {
-                return response()->json(['error' => 'Internal server error'], 500);
+               Flasher::addError('Failed to update aircraft!');
+                $response = [
+                     'flasher' => Flasher::render(),
+                     'success' => false,
+                ];
+                return response()->json($response);
             }
 
+    }
+
+
+    public function aircraftBulkDelete(Request $request)
+    {
+
+        if ($request->has('ids')) {
+
+            Aircraft::whereIn('id', $request->ids)->delete();
+            Flasher::addSuccess('Aircraft successfully deleted!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+        }
+
+        return response()->json(['error' => 'No aircraft selected'], 500);
     }
 
     public function Aircraftreg_save(Request $request)
@@ -186,6 +220,7 @@ class AircraftController extends Controller
             $aircraft->name = $request->name;
             $aircraft->mvt_name = $request->mvt_name;
             $aircraft->hex_code = $request->hex_code;
+            $aircraft->owner_operator_id = $request->owner_operator_id;
             $aircraft->airline_id = $request->airline_id;
             $aircraft->aircraft_type_id = $request->type_select;
             $aircraft->engine_id = $request->engine_id;
@@ -305,6 +340,7 @@ class AircraftController extends Controller
             $aircraft->name = $request->name;
             $aircraft->mvt_name = $request->mvt_name;
             $aircraft->hex_code = $request->hex_code;
+            $aircraft->owner_operator_id = $request->owner_operator_id;
             if($request->airline_id != null) {
                 $aircraft->airline_id = $request->airline_id;
             }

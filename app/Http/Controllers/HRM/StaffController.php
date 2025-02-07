@@ -91,12 +91,73 @@ class StaffController extends Controller
     public function getEmployeeData(Request $request)
     {
 
-        $employees = Employee::with('staffcompany')->with(['branch', 'department', 'designation', 'user'])->orderBy('name', 'ASC')->get();
 
+        $employee = Employee::with('user.role')
+        ->where('user_id', Auth::user()->id)
+        ->first();
 
-        $data = $employees->map(function ($employee, $key) use ($request) {
-            // Edit Url
+        // dd($employee);
+    
+        if (!$employee || !$employee->user || !$employee->user->role) {
+            return response()->json(['error' => 'Role not found'], 403);
+        }
+        
+        $roleLevel = $employee->user->role->role_level;
+        $airportId = $employee->user->airport_id; 
+        
+        // if ($roleLevel == 1 || $roleLevel == 2) {
+        //     $employees = Employee::with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])->get();
+        // } else {
+        //     $employees = Employee::whereHas('user.role', function ($query) use ($roleLevel) {
+        //         $query->where('role_level', '<=', $roleLevel); 
+        //     })
+        //     ->whereHas('user', function ($query) use ($airportId) {
+        //         $query->where('airport_id', $airportId); 
+        //     })
+        //     ->with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])
+        //     ->get();
+        // }
+        if ($roleLevel == 1 || $roleLevel == 2) {
+            $employees = Employee::with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])->get();
+        } 
+        // else {
+        //     $employees = Employee::whereHas('user.role', function ($query) use ($roleLevel) {
+        //             $query->where('role_level', '>=', $roleLevel); 
+        //         })
+        //         ->orWhereHas('user.role', function ($query) use ($roleLevel) {
+        //             $query->where('role_level', '<', $roleLevel); 
+        //         })
+        //         ->whereHas('user', function ($query) use ($airportId) {
+        //             $query->where('airport_id', $airportId);
+        //         })
+        //         ->with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])
+        //         ->get();
+        // }
+        else {
+            $employees = Employee::where(function ($query) use ($roleLevel) {
+                $query->whereHas('user.role', function ($subQuery) use ($roleLevel) {
+                    $subQuery->where('role_level', '>=', $roleLevel);
+                })
+                ->orWhereHas('user.role', function ($subQuery) use ($roleLevel) {
+                    $subQuery->where('role_level', '<', $roleLevel);
+                });
+            })
+            ->whereHas('user', function ($query) use ($airportId) {
+                $query->where('airport_id', $airportId);
+            })
+            ->with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])
+            ->get();
+        }
+        
+        // dd($employees);
+
+        $data = $employees->map(function ($employee, $key) use ($request , $roleLevel ) {
+
             $editUrl = route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id));
+
+            if ($employee->user && $employee->user->role && $employee->user->role->role_level < $roleLevel) {
+                $editUrl = '#'; 
+            }
 
             //login as User url
             $impersonateUrl = route('hr.user.admin.impersonate', $employee->user_id);
@@ -243,6 +304,7 @@ class StaffController extends Controller
 
     public function store(Request $request)
     {
+        // dd($request->all());
         // dd(\Auth::user()->can('Staff List Create'));
         // if (\Auth::user()->can('Staff List Create')) {
         $validator = \Validator::make(
@@ -326,6 +388,7 @@ class StaffController extends Controller
                 'min_hours' => $request['min_hours'],
                 'max_hours' => $request['max_hours'],
                 'airport_id' => $request['airports_id'],
+                'type' => $request['role_name'],
             ]
         );
         $user->save();
@@ -459,6 +522,13 @@ class StaffController extends Controller
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
+    }
+
+    public function getRole(Position $position)
+    {
+        return response()->json([
+            'role' => $position->role
+        ]);
     }
 
     public function hrLeaveDetails($id)
@@ -1411,7 +1481,7 @@ class StaffController extends Controller
     public function update(Request $request, $id)
     {
 
-
+        
         // if (\Auth::user()->can('Edit Employee')) {
         $validator = \Validator::make(
             $request->all(),
@@ -1757,9 +1827,30 @@ class StaffController extends Controller
     public function getPositions(Request $request)
     {
 
-        $selectedPosition = Position::where('department_id', $request->department_id)->get();
+        // $selectedPosition = Position::where('department_id', $request->department_id)->get();
+        $selectedPosition = Position::with('role')  
+        ->where('department_id', $request->department_id)
+        ->get();
         return response()->json($selectedPosition);
     }
+
+    public function getRoleForPosition(Request $request)
+    {
+        $request->validate([
+            'position_id' => 'required|exists:positions,id', 
+        ]);
+
+        $position = Position::with('role')->find($request->position_id);
+
+        if ($position && $position->role) {
+            return response()->json([
+                'role' => $position->role
+            ]);
+        }
+
+        return response()->json(['role' => null]);
+    }
+
 
 
     public function profile(Request $request)
