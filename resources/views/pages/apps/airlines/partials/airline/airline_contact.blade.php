@@ -34,7 +34,16 @@
                                     <input type="text" name="name_department[]"
                                         value="{{ $contact->name_department }}" autocomplete="off"
                                         class="input rounded h-25px">
-                                    <label class="user-label">Name/Department</label>
+                                    <label class="user-label">Name</label>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-2 col-sm-6">
+                                <div class="input-group">
+                                    <input type="text" name="department[]"
+                                        value="{{ $contact->department ?? '-'}}" autocomplete="off"
+                                        class="input rounded h-25px">
+                                    <label class="user-label">Department</label>
                                 </div>
                             </div>
                             <div class="col-lg-3 col-sm-6">
@@ -90,7 +99,7 @@
                             <div class="input-group">
                                 <input type="text" name="name_department[]" autocomplete="off"
                                     class="input rounded h-25px">
-                                <label class="user-label">Name/Department</label>
+                                <label class="user-label">Name</label>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6">

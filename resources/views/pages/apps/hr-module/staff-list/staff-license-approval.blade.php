@@ -1,10 +1,4 @@
-{{-- <x-default-layout> --}}
 
-@php
-    // $profile = asset(Storage::url('uploads/avatar/'));
-    $profile = \App\Models\Utility::get_file('uploads/avatar/');
-
-@endphp
 @push('script-page')
     <script>
         var scrollSpy = new bootstrap.ScrollSpy(document.body, {

@@ -32,7 +32,15 @@
         .airport-option span.airport-option-icao {
             width: 27px;
         }
+
+        input.error {
+            border: 2px solid red;
+            /* Red border */
+            background-color: #fdd;
+            /* Light red background */
+        }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
 
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -95,9 +103,11 @@
                             <th class="text-center align-middle text-nowrap px-5">Airline </th>
                             <th class="text-center align-middle text-nowrap px-2 w-25px">IATA</th>
                             <th class="text-center align-middle text-nowrap px-5">Location</th>
+                            <th class="text-center align-middle text-nowrap px-5">Name</th>
                             <th class="text-center align-middle text-nowrap px-5">Department</th>
                             <th class="text-center align-middle text-nowrap px-5">Phone</th>
                             <th class="text-center align-middle text-nowrap px-5">Email</th>
+                            <th class="text-center align-middle text-nowrap px-5">Sita</th>
                             <th class="text-center align-middle text-nowrap px-5">Action</th>
                         </tr>
                     </thead>
@@ -184,8 +194,7 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="addairlineNum" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
+    <div class="modal fade" id="addairlineNum" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -236,10 +245,16 @@
                                     id="departments">
                             </div>
 
+                            {{-- <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Phone</label>
+                                <input required type="tel" name="phone_number" class="input rounded">
+                            </div> --}}
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Phone</label>
-                                <input required type="text" name="phone_number" class="input rounded">
+                                <input required type="tel" name="phone_number" id="phone"
+                                    class="input rounded">
                             </div>
+
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Email</label>
                                 <input required type="email" name="email" class="input rounded">
@@ -248,7 +263,7 @@
                                 <label class="w-175px">Airport</label>
                                 <select autocomplete="off" class="input rounded h-25px" data-close-on-select="true"
                                     data-placeholder="Select airport" data-allow-clear="true" id="airport_ids"
-                                    name="airport_id">
+                                    name="location">
                                     <option></option> <!-- Placeholder for "select one" behavior -->
                                     @foreach ($airports as $airport)
                                         <option value="{{ $airport->id }}" class="airport-option"
@@ -322,7 +337,7 @@
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Phone</label>
-                                <input required type="text" name="phone_number" class="input rounded"
+                                <input required type="text" name="phone_number" class="input rounded phonenew"
                                     id="phone_number">
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -469,8 +484,44 @@
             </div>
         </div>
     </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js"></script>
 
     @push('scripts')
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                var phoneInput = document.querySelector("#phone");
+
+                var iti = window.intlTelInput(phoneInput, {
+                    initialCountry: "de",
+                    preferredCountries: ["de", "es"],
+                    separateDialCode: true,
+                    utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/utils.js"
+                });
+                $(phoneInput).data("iti", iti);
+
+                phoneInput.addEventListener("input", function() {
+                    let formattedNumber = iti.getNumber(intlTelInputUtils.numberFormat.NATIONAL);
+                    if (formattedNumber) {
+                        input.value = formattedNumber;
+                    }
+                });
+                phoneInput.addEventListener("blur", function() {
+                    if (!iti.isValidNumber()) {
+                        alert("Invalid phone number for the selected country!");
+                        phoneInput.classList.add("error");
+                    } else {
+                        phoneInput.classList.remove("error");
+                    }
+                });
+                // Format phone number before form submission
+                document.querySelector("#addAirlineNumberForms").addEventListener("submit", function(event) {
+                    var phoneNumber = iti.getNumber();
+                    phoneInput.value = phoneNumber; // Set the formatted number before submitting
+                });
+            });
+        </script>
         <script>
             $(document).ready(function() {
                 $('#airline_id').select2({
@@ -521,49 +572,127 @@
                     );
                     return $option;
                 }
-                // AirlineCode
-                $("#addAirlineNumberForms").submit(function(event) {
-                    event.preventDefault();
 
-                    var form = $("#addAirlineNumberForms")[0];
-                    var formData = new FormData(form);
-
-                    $("#btnSubmit").prop("disabled", true);
-
-                    const AirlineNumId = $('#AirlineNumId').val();
+                $('#addAirlineNumberForms').on('submit', function(e) {
+                    e.preventDefault();
+                    var AirlineNumId = $('#AirlineNumId').val();
                     const url = AirlineNumId ? `directory/airlines/${AirlineNumId}` :
-                        'directory/airlines/store';
+                        '/telephone/directory/airlines/store';
                     const method = AirlineNumId ? 'PUT' : 'POST';
 
-                    if (AirlineNumId) {
-                        formData.append('_method', 'PUT');
-                    }
-                    console.log(airportFormData);
+                    //     if (AirlineNumId) {
+                    //         formData.append('_method', 'PUT');
+                    //     }
+                    var formData = $(this).serialize();
+
                     $.ajax({
-                        url: url,
-                        type: 'POST',
+                        url: "/telephone/directory/airlines/store",
+                        method: method,
                         data: formData,
-                        processData: false,
-                        contentType: false,
                         success: function(response) {
-                            $('#flash-message-container').html(response.flasher);
-                            $('#addairlineNum').modal('hide');
-                            $('#airlineTelephoneTable').DataTable().ajax.reload(null, false);
-                            $('#AirlineNum').val(response.id);
-                            $('#airline_id').val(response.airline_id);
-                            $('#departments').val(response.department_id);
-                            $('#phone_number').val(response.phone_number);
-                            $('#email').val(response.email);
-                            $('#location').val(response.location);
-                            $("#btnSubmit").prop("disabled", false);
-                            $('#addAirlineNumberForms')[0].reset();
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                // $('input[type="tel"]').each(function() {
+                                //     var id = $(this).attr('id');
+                                //     initializeIntlTelInput(id);
+                                // });
+                                $('#addAirlineNumberForms').trigger('reset');
+                                $('#airlineTelephoneTable').DataTable().ajax.reload(null, false);
+
+                                $('#addairlineNum').modal('hide');
+
+                            } else {
+                                alert('Error saving contacts.');
+                            }
                         },
                         error: function(xhr) {
-                            console.error(xhr);
+                            console.log('AJAX error:', xhr);
+                            $('#flash-message-container').html(
+                                'An error occurred. Please try again.');
+                            alert('An error occurred. Please try again.');
                         }
                     });
-
                 });
+
+
+
+                // $('#contactForm').on('submit', function(e) {
+                //     e.preventDefault();
+
+
+
+
+                //     var formData = $(this).serialize();
+
+                //     $.ajax({
+                //         url: '{{ route('admin.save.contacts') }}',
+                //         method: 'POST',
+                //         data: formData,
+                //         headers: {
+                //             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                //         },
+                //         success: function(response) {
+                //             if (response.success) {
+                //                 $('#flash-message-container').html(response.flasher);
+                //                 $('input[type="tel"]').each(function() {
+                //                     var id = $(this).attr('id');
+                //                     initializeIntlTelInput(id);
+                //                 });
+                //             } else {
+                //                 alert('Error saving contacts.');
+                //             }
+                //         },
+                //         error: function(xhr) {
+                //             console.log('AJAX error:', xhr);
+                //             $('#flash-message-container').html(
+                //                 'An error occurred. Please try again.');
+                //             alert('An error occurred. Please try again.');
+                //         }
+                //     });
+                // });
+                // AirlineCode
+                // $("#addAirlineNumberForms").submit(function(event) {
+                //     event.preventDefault();
+
+                //     var form = $("#addAirlineNumberForms")[0];
+                //     var formData = new FormData(form);
+                //     console.log('form',formData);
+                //     $("#btnSubmit").prop("disabled", true);
+
+                //     const AirlineNumId = $('#AirlineNumId').val();
+                //     const url = AirlineNumId ? `directory/airlines/${AirlineNumId}` :
+                //         'directory/airlines/store';
+                //     const method = AirlineNumId ? 'PUT' : 'POST';
+
+                //     if (AirlineNumId) {
+                //         formData.append('_method', 'PUT');
+                //     }
+                //     // console.log(airportFormData);
+                //     $.ajax({
+                //         url: url,
+                //         type: AirlineNumId,
+                //         data: formData,
+                //         processData: false,
+                //         contentType: false,
+                //         success: function(response) {
+                //             $('#flash-message-container').html(response.flasher);
+                //             $('#addairlineNum').modal('hide');
+                //             $('#airlineTelephoneTable').DataTable().ajax.reload(null, false);
+                //             $('#AirlineNum').val(response.id);
+                //             $('#airline_id').val(response.airline_id);
+                //             $('#departments').val(response.department_id);
+                //             $('#phone_number').val(response.phone_number);
+                //             $('#email').val(response.email);
+                //             $('#location').val(response.location);
+                //             $("#btnSubmit").prop("disabled", false);
+                //             $('#addAirlineNumberForms')[0].reset();
+                //         },
+                //         error: function(xhr) {
+                //             console.error(xhr);
+                //         }
+                //     });
+
+                // });
 
                 $('#airlineTelephoneTable').DataTable({
                     serverSide: false,
@@ -602,6 +731,10 @@
                             name: 'location'
                         },
                         {
+                            data: 'name',
+                            name: 'name'
+                        },
+                        {
                             data: 'department_name',
                             name: 'department_name'
                         },
@@ -612,6 +745,10 @@
                         {
                             data: 'email',
                             name: 'email'
+                        },
+                        {
+                            data: 'sita',
+                            name: 'sita'
                         },
                         {
                             data: 'actions',
@@ -635,6 +772,7 @@
                         url: `directory/airlines/${AirlineNumId}`,
                         type: 'GET',
                         success: function(response) {
+                            console.log(response)
                             $("#btnSubmit").prop("disabled", false);
                             $('#airlineTelephoneTable').DataTable().ajax.reload(null, false);
                             if (response.flasher) {
@@ -643,10 +781,13 @@
                             $('#AirlineNumId').val(response.id); // Populate hidden input
                             $('select[name="airline_id"]').val(response.airline_id).trigger(
                                 'change');
-                            $('input[name="department_id"]').val(response.department_id)
-                            $('input[name="location"]').val(response.location);
-                            $('input[name="phone_number"]').val(response.phone_number);
+                            $('input[name="contact_name"]').val(response.name_department)
+                            $('input[name="department_id"]').val(response.department)
+                            $('select[name="location"]').val(response.airport_id).trigger(
+                                'change');
+                            $('input[name="phone_number"]').val(response.phone_no);
                             $('input[name="email"]').val(response.email);
+                            $('input[name="sita"]').val(response.sita);
                             $('#addEditModalTitle').text('Edit Airline Number');
                         },
                         error: function(xhr) {
@@ -684,15 +825,14 @@
                 $("#addAirportNumberForm").submit(function(event) {
                     event.preventDefault();
 
-                    var form = $("#addAirportNumberForm")[0];
-                    var airportFormData = new FormData(form);
+                    var airportForm = $("#addAirportNumberForm")[0];
+                    var airportFormData = new FormData(airportForm);
 
 
                     $("#airportSubmitButton").prop("disabled", true);
 
                     const AirportNumber_id = $('#AirportNumber_id').val();
-                    const url = AirportNumber_id ?
-                        `directory/airports/${AirportNumber_id}`:'directory/airports/store'; // If creating a new entry
+                    const url = AirportNumber_id ? `directory/airports/${AirportNumber_id}`:'directory/airports/store';
 
                     const method = AirportNumber_id ? 'PUT' : 'POST';
 
@@ -702,7 +842,7 @@
 
                     $.ajax({
                         url: url,
-                        type: method,
+                        type: 'POST',
                         data: airportFormData,
                         processData: false,
                         contentType: false,
@@ -715,7 +855,7 @@
                             $('#airportTelephoneTable').DataTable().ajax.reload(null, false);
                             $("#airportSubmitButton").prop("disabled", false);
                             $('#addAirportNumberForm')[0]
-                        .reset(); // Reset form after successful submission
+                                .reset(); // Reset form after successful submission
                         },
                         error: function(xhr) {
                             console.error(xhr);
@@ -788,8 +928,7 @@
                 });
 
                 $('#airportTelephoneTable').on('click', '.editAirportTelephone', function() {
-                    var AirportNumber_id = $(this).data('id'); // Fetch ID from button's data attribute
-                    var airportFormData = $(this).serialize();
+                    var AirportNumber_id = $(this).data('id');
                     $.ajax({
                         url: `directory/airports/${AirportNumber_id}`,
                         type: 'GET',
