@@ -248,7 +248,7 @@
                                 <label class="w-175px">Airport</label>
                                 <select autocomplete="off" class="input rounded h-25px" data-close-on-select="true"
                                     data-placeholder="Select airport" data-allow-clear="true" id="airport_ids"
-                                    name="airport_id">
+                                    name="location">
                                     <option></option> <!-- Placeholder for "select one" behavior -->
                                     @foreach ($airports as $airport)
                                         <option value="{{ $airport->id }}" class="airport-option"
@@ -538,7 +538,7 @@
                     if (AirlineNumId) {
                         formData.append('_method', 'PUT');
                     }
-                    console.log(airportFormData);
+                    // console.log(airportFormData);
                     $.ajax({
                         url: url,
                         type: 'POST',
@@ -684,15 +684,14 @@
                 $("#addAirportNumberForm").submit(function(event) {
                     event.preventDefault();
 
-                    var form = $("#addAirportNumberForm")[0];
-                    var airportFormData = new FormData(form);
+                    var airportForm = $("#addAirportNumberForm")[0];
+                    var airportFormData = new FormData(airportForm);
 
 
                     $("#airportSubmitButton").prop("disabled", true);
 
                     const AirportNumber_id = $('#AirportNumber_id').val();
-                    const url = AirportNumber_id ?
-                        `directory/airports/${AirportNumber_id}`:'directory/airports/store'; // If creating a new entry
+                    const url = AirportNumber_id ? `directory/airports/${AirportNumber_id}`:'directory/airports/store';
 
                     const method = AirportNumber_id ? 'PUT' : 'POST';
 
@@ -702,7 +701,7 @@
 
                     $.ajax({
                         url: url,
-                        type: method,
+                        type: 'POST',
                         data: airportFormData,
                         processData: false,
                         contentType: false,
@@ -788,8 +787,7 @@
                 });
 
                 $('#airportTelephoneTable').on('click', '.editAirportTelephone', function() {
-                    var AirportNumber_id = $(this).data('id'); // Fetch ID from button's data attribute
-                    var airportFormData = $(this).serialize();
+                    var AirportNumber_id = $(this).data('id');
                     $.ajax({
                         url: `directory/airports/${AirportNumber_id}`,
                         type: 'GET',

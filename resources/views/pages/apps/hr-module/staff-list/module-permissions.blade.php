@@ -1,24 +1,6 @@
 {{-- <x-default-layout> --}}
 <div id="flash-message-container"></div>
-@push('styles')
-    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-    <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
-@endpush
-<link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/custom-staff.css') }}">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
-<link rel="stylesheet" href="{{ asset('hrm/assets/css/plugins/datepicker-bs5.min.css') }}">
 
-
-<!-- Include intl-tel-input JS and utils.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js"></script>
-
-@php
-    $profile = \App\Models\Utility::get_file('uploads/avatar/');
-
-@endphp
 @push('script-page')
     <script>
         var scrollSpy = new bootstrap.ScrollSpy(document.body, {
@@ -29,8 +11,6 @@
 @endpush
 <div class="row">
     <div class="col-xl-12">
-        {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
-        @csrf
         <div class="card p-5">
             <div class="card-body p-0">
                 <div class="row justify-content-center pb-3">
@@ -245,17 +225,6 @@
                             airlineBadgesContainer.empty(); // Clear current airline badges
                             airportBadgesContainer.empty(); // Clear current airport badges
 
-                            // response.airports.forEach(item => {
-                            //     airlineBadgesContainer.append(
-                            //         `<span class="me-1">${item.airline_name}</span>`
-                            //     );
-
-                            //     item.airports.forEach(airport => {
-                            //         airportBadgesContainer.append(
-                            //             `<span class="me-1">${airport}</span>`
-                            //         );
-                            //     });
-                            // });
                             $.get('/get-flash-message', function(flasherHtml) {
                                 $('#flash-message-container').html(flasherHtml);
                             });
@@ -361,17 +330,6 @@
                 })
                 .catch(error => console.error('Error fetching airports:', error));
         }
-
-        // $(document).ready(function () {
-        //     $('#airline-select').select2({
-        //         placeholder: "Select an airline",
-        //         allowClear: true,
-        //     });
-        // });
-
-        // Function to fetch airports based on selected airlines
-
-        // Function to fetch airlines based on selected airports
         function fetchAirlinesByAirports() {
             console.log('fetchAirlinesByAirports() - START');
             const selectedAirports = $('#airport-select').val(); // Get selected airport IDs

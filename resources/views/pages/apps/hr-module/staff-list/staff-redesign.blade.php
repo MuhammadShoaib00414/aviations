@@ -1,6 +1,4 @@
-{{-- <x-default-layout> --}}
 @php
-    // $profile = asset(Storage::url('uploads/avatar/'));
     $profile = \App\Models\Utility::get_file('uploads/avatar/');
 
 @endphp
@@ -21,10 +19,6 @@
 
 <div class="row">
     <div class="col-xl-12">
-        {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
-        @csrf
-        {{-- @include('pages.apps.hr-module.staff-list.profile.employee-header') --}}
-
         <div class="row">
             <div class="col-xl-12">
                 <div class="card p-5">

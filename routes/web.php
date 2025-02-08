@@ -793,6 +793,8 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::view('/add-aircraft', 'pages.apps.aircraft.add-aircraft');
         Route::view('/add-fleet', 'pages.apps.aircraft.add-fleet');
         Route::view('/add-sub-fleet', 'pages.apps.aircraft.add-sub-fleet');
+        Route::view('/Admin-setting', 'pages.apps.settings.index');
+        Route::view('/create-setting', 'pages.apps.settings.create');
 
 
 
