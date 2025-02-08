@@ -10,6 +10,7 @@ use App\Models\Admin\Airline;
 use App\Models\Admin\Flight;
 use App\Models\Admin\IMAPMsgs;
 use App\Models\Admin\Messages;
+use App\Models\Admin\OtherOperator;
 use App\Models\Catering;
 use App\Models\FlightSectorLdm;
 use App\Models\ZoneSeating;
@@ -4163,10 +4164,10 @@ class FlightWatchController extends Controller
 
     public function add_airline(Request $request)
     {
-        $airline = new Airline;
-        $airline->name = $request->input('airline_name');
-        $airline->save();
-        return response()->json(['message' => 'Airline added successfully'], 200);
+        $operator= new OtherOperator();
+        $operator->name = $request->input('airline_name');
+        $operator->save();
+        return response()->json(['message' => 'Operator added successfully'], 200);
         // return response()->json('message', 'Airline added successfully');
     }
 

@@ -8,6 +8,18 @@
         <div class="col-lg-8 col-sm-6 mt-1 m-t-1 pe-0">
             <div class="d-flex justify-content-end exportBtns">
 
+                <button type="button" class="submitButton mt-0 submitButton-red me-3" id="bulk-delete-btn">
+                    Delete
+                </button>
+                <button type="button" class="btn btn-primary btn-sm w-95px"
+                        data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-up fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Export
+                </button>
 
                 <div id="kt_datatable_export_menu"
                      class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -62,6 +74,7 @@
             <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">First Flight</th>
             <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Status</th>
             <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Email Forwarding</th>
+            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
 
 
         </tr>

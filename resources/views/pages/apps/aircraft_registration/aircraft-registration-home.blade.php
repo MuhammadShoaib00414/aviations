@@ -104,14 +104,6 @@
             </li>
         @endcan
 
-{{--        <li class="nav-item-inner px-0" role="presentation">--}}
-{{--            <button--}}
-{{--                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"--}}
-{{--                role="tab" aria-selected="false" id="other_operator" href="#other_operator_tab" data-bs-toggle="tab"--}}
-{{--                tabindex="-1">--}}
-{{--                Other Operators--}}
-{{--            </button>--}}
-{{--        </li>--}}
     </ul>
 
     <div class="modal fade" id="addNewaircraftreg" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
@@ -168,11 +160,9 @@
                                             <select class="input rounded w-200px" id="owner_operator_id"
                                                     data-control="select2" data-placeholder="Select Owner Operator">
                                                 <option value=""></option>
-                                                @foreach ($airlines as $airline)
-                                                    <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
-                                                            data-icao="{{ $airline->icao }}"
-                                                            data-name="{{ $airline->name }}">
-                                                        {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                                                @foreach ($other_operators as $operator)
+                                                    <option value="{{ $operator->id }}">
+                                                        {{ $operator->iata }}|{{ $operator->icao }}|{{ $operator->name }}
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -964,11 +954,6 @@
         <div class="tab-pane fade" id="engine" role="tabpanel" aria-labelledby="engine-tab">
             @include('pages.apps.aircraft_registration.partials.engine')
         </div>
-
-        {{-- Other Operator--}}
-{{--        <div class="tab-pane fade" id="other_operator_tab" role="tabpanel" aria-labelledby="other_operator">--}}
-{{--            @include('pages.apps.aircraft_registration.partials.aircraft_other_operator')--}}
-{{--        </div>--}}
 
     </div>
 
@@ -2165,6 +2150,47 @@
                                 }
                             }
                         },
+                        {
+                            "data": null,
+                            "class": "text-nowrap px-5",
+                            "orderable": false,
+                            "searchable": false,
+                            "render": function (data, type, row) {
+                                var editBtnId = 'editBtn_' + row.id;
+                                var deleteBtnId = 'deleteBtn_' + row.id;
+
+                                var action = '';
+
+                                var canEdit = @json(auth()->user()->can('Aircraft Registration Edit'));
+                                var canDelete = @json(auth()->user()->can('Aircraft Registration Delete'));
+                                var showFlight = @json(auth()->user()->can('Show Flight View'));
+                                var view = @json(auth()->user()->can('Aircraft Registration View'));
+
+                                if (showFlight) {
+                                    action += '<a href="/admin/aircraft_registration/show-flight/' + row.id +
+                                        '" class="blueBtn rounded-start">Show Flight</a>';
+                                }
+
+                                if (canEdit) {
+                                    action += '<button id="' + editBtnId +
+                                        '" class="editBtn w-50px" onclick="editAircraftreg(' + row.id +
+                                        ')">Edit</button>';
+                                }
+
+                                if (view) {
+                                    action += '<button type="button" class="greenBtn w-50px">View</button>';
+                                }
+
+                                if (canDelete) {
+                                    action += '<button id="' + deleteBtnId +
+                                        '" class="deleteBtn rounded-end" data-id="' + row.id +
+                                        '">Remove</button>';
+                                }
+
+                                return action;
+
+                            }
+                        }
 
                     ],
 
