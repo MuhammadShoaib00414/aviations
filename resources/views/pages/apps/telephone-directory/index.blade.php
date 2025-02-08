@@ -825,16 +825,14 @@
                 $("#addAirportNumberForm").submit(function(event) {
                     event.preventDefault();
 
-                    var form = $("#addAirportNumberForm")[0];
-                    var airportFormData = new FormData(form);
+                    var airportForm = $("#addAirportNumberForm")[0];
+                    var airportFormData = new FormData(airportForm);
 
 
                     $("#airportSubmitButton").prop("disabled", true);
 
                     const AirportNumber_id = $('#AirportNumber_id').val();
-                    const url = AirportNumber_id ?
-                        `directory/airports/${AirportNumber_id}` :
-                        'directory/airports/store'; // If creating a new entry
+                    const url = AirportNumber_id ? `directory/airports/${AirportNumber_id}`:'directory/airports/store';
 
                     const method = AirportNumber_id ? 'PUT' : 'POST';
 
@@ -844,7 +842,7 @@
 
                     $.ajax({
                         url: url,
-                        type: method,
+                        type: 'POST',
                         data: airportFormData,
                         processData: false,
                         contentType: false,
@@ -930,8 +928,7 @@
                 });
 
                 $('#airportTelephoneTable').on('click', '.editAirportTelephone', function() {
-                    var AirportNumber_id = $(this).data('id'); // Fetch ID from button's data attribute
-                    var airportFormData = $(this).serialize();
+                    var AirportNumber_id = $(this).data('id');
                     $.ajax({
                         url: `directory/airports/${AirportNumber_id}`,
                         type: 'GET',
