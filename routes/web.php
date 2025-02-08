@@ -358,6 +358,7 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
             Route::resource('department-positions', PositionController::class)->middleware('can:Positions');
             Route::resource('leave-hierarchy', LeaveHierarchyController::class)->middleware('can:Leave Hierarchy');
 
+            Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Public Holiday');
 
             Route::get('/hr/staff/service', [StaffController::class, 'StaffServices'])->name('staff-service.index');
             Route::post('/public-holiday-store', [PublicHolidayController::class, 'store'])->name('public-holiday.store');
@@ -531,6 +532,7 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::delete('/query-delete/{id}', [RosterController::class, 'deleteQueryData'])->name('query.delete');
 
 
+        Route::get('/organisation-department/{id}', [OrganizationController::class, 'SeprateOrganisation'])->name('organisation');
 
 
 
@@ -911,7 +913,6 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
 
         // publicholiday
-        Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Public Holiday');
 
         //leave
 
@@ -954,7 +955,6 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
         // department-Organization
 
-        Route::get('/organisation-department/{id}', [OrganizationController::class, 'SeprateOrganisation']);
 
 
         // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
@@ -1036,6 +1036,7 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::prefix('telephone/directory')->middleware('auth')->group(function () {
             // Airline Routes
             Route::get('/', [TelephoneDirectoryController::class, 'indexMain'])->name('telephone-directory');
+            // Route::post('airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
             Route::post('airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
             Route::get('/airlines/show', [TelephoneDirectoryController::class, 'index'])->name('telephone-directory.index');
             Route::get('/airlines/{id}', [TelephoneDirectoryController::class, 'showdata'])->name('telephone-directory.show');
