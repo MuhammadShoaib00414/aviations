@@ -131,6 +131,8 @@ class DashboardController extends Controller
         $startDate = Carbon::parse($request->start_date)->startOfDay();
         $endDate = Carbon::parse($request->end_date)->endOfDay();
 
+//       dd($startDate, $endDate);
+
         $handlingAirports = Airport::where('handling_airport', 1)
             ->get(['id', 'iata_code'])
             ->keyBy('id');
@@ -154,7 +156,7 @@ class DashboardController extends Controller
             ->whereBetween('flight_datetime', [$startDate, $endDate])
             ->where(fn($query) => $query
                 ->whereIn('departure_airport_id', $handlingAirportIds)
-                ->orWhereIn('arrival_airport_id', $handlingAirportIds)
+//                ->orWhereIn('arrival_airport_id', $handlingAirportIds)
             )
             ->get(['departure_airport_id', 'arrival_airport_id','airline_id', 'atd', 'std','ata','sta']);
 
@@ -180,17 +182,18 @@ class DashboardController extends Controller
                 $airportData[$departureAirportId]['total_flights']++;
             }
 
-            if (in_array($arrivalAirportId, $handlingAirportIds)) {
-                $this->calculateTimeCategories(
-                    $actualTime = Carbon::parse($flight->ata),
-                    $scheduledTime = Carbon::parse($flight->sta),
-                    $airportData[$arrivalAirportId]['on_time'],
-                    $airportData[$arrivalAirportId]['within_15_mins'],
-                    $airportData[$arrivalAirportId]['within_30_mins'],
-                    $airportData[$arrivalAirportId]['above_60_mins']
-                );
-                $airportData[$arrivalAirportId]['total_flights']++;
-            }
+//            if (in_array($arrivalAirportId, $handlingAirportIds)) {
+//                $this->calculateTimeCategories(
+//                    $actualTime = Carbon::parse($flight->ata),
+//                    $scheduledTime = Carbon::parse($flight->sta),
+//                    $airportData[$arrivalAirportId]['on_time'],
+//                    $airportData[$arrivalAirportId]['within_15_mins'],
+//                    $airportData[$arrivalAirportId]['within_30_mins'],
+//                    $airportData[$arrivalAirportId]['above_60_mins']
+//                );
+//                $airportData[$arrivalAirportId]['total_flights']++;
+//            }
+//
         }
 
         $airportLabels = array_column($airportData, 'airport_iata');

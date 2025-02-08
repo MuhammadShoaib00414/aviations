@@ -40,6 +40,7 @@ use App\Http\Controllers\OTPNetworkController;
 use App\Http\Controllers\HRM\CompanyController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
 use App\Http\Controllers\AircraftTypeController;
+use App\Http\Controllers\Admin\OtherOperatorController;
 
 use App\Http\Controllers\FlightNumberController;
 use App\Http\Controllers\HRM\DocumentController;
@@ -610,6 +611,15 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::match(['get', 'post'], 'admin/airline/list/{id}', [GeneralController::class, 'update'])->name('airline.general');
         Route::get('/admin/airline/service', [AirlineController::class, 'airline_service'])->name('airline-service.index');
 
+       // Other Operator
+        Route::get('/other-operators/list', [OtherOperatorController::class, 'index'])->name('operators.list');
+        Route::post('/operators/store', [OtherOperatorController::class, 'store'])->name('operators.store');
+        Route::get('/operators/delete/{id}', [OtherOperatorController::class, 'delete'])->name('operators.delete');
+        Route::get('/operators/{id}/edit', [OtherOperatorController::class, 'edit']);
+        Route::post('/operators/update', [OtherOperatorController::class, 'update']);
+
+
+
         //Airline Fhr
         //        Route::get('/admin/airline/fhr/{id}', [MonthlyStaticsController::class, 'getAirlineFhrData'])->name('airline-fhr.index');
         Route::get('/airline-fhr-data/{id}', [MonthlyStaticsController::class, 'getAirlineFHRData'])->name('airlineFHR.data');
@@ -872,6 +882,9 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         //Fetch Aircraft-Types
         Route::get('/aircraft/types/{airlineId}', [AircraftController::class, 'getTypesByAirline']);
         Route::get('/airline/types/{airlineId}', [AircraftController::class, 'getAircraftTypes']);
+
+        // Aircaft Other Operators
+        Route::get('/aircraft/operators', [AircraftController::class, 'aircraftOtherOperator'])->name('aircraft.operators.list');
 
 
         //Airline-Library
