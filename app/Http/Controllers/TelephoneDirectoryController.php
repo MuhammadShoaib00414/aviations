@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use Flasher\Laravel\Facade\Flasher;
-
 use App\Models\Department;
+
+use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
+use App\Models\AirlineContact;
 use App\Models\TelephoneDirectory;
-use Illuminate\Http\Request;
-use Yajra\DataTables\Facades\DataTables;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Log;
+use Yajra\DataTables\Facades\DataTables;
 
 
 class TelephoneDirectoryController extends Controller
@@ -29,7 +30,7 @@ class TelephoneDirectoryController extends Controller
     public function show($id)
     {
         try {
-            $TelephoneDirectory = TelephoneDirectory::findOrFail($id);
+            $TelephoneDirectory = AirlineContact::findOrFail($id);
             return response()->json($TelephoneDirectory);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Airline Number not found'], 404);
@@ -37,6 +38,7 @@ class TelephoneDirectoryController extends Controller
     }
     public function store(Request $request)
     {
+// dd($request->all());
         try {
             $request->validate([
                 'airline_id' => 'required|string',
@@ -45,14 +47,14 @@ class TelephoneDirectoryController extends Controller
                 'email' => 'required|string',
                 'location' => 'required|string'
             ]);
-            $TelephoneDirectory = TelephoneDirectory::create([
+            AirlineContact::create([
                 'airline_id' => $request->input('airline_id'),
-                'department_id' => $request->input('department_id'),
-                'phone_number' => $request->input('phone_number'),
+                'name_department' => $request->input('contact_name'),
+                'phone_no' => $request->input('phone_number'),
                 'email' => $request->input('email'),
-                'location' => $request->input('location'),
-                'type' => 'Airline'
-
+                'airport_id' => $request->input('location'),
+                'sita' => $request->input('sita'),
+                'department' => $request->input('department_id')
             ]);
             Flasher::addSuccess('Airline Number successfully added!');
             return response()->json([
@@ -73,9 +75,7 @@ class TelephoneDirectoryController extends Controller
     {
         if ($request->ajax()) {
             try {
-                $instance = TelephoneDirectory::query()
-                    ->with(['airline', 'department'])
-                    ->where('type', 'Airline')
+                $instance = AirlineContact::query()
                     ->orderBy('id', 'desc');
                 return DataTables::of($instance)
                     ->addIndexColumn()
@@ -86,16 +86,22 @@ class TelephoneDirectoryController extends Controller
                         return $row->airline->iata ?? '--';
                     })
                     ->addColumn('location', function ($row) {
-                        return $row->location ?? '--';
+                        return $row->airport->iata_code ?? '--';
+                    })
+                    ->addColumn('name', function ($row) {
+                        return $row->name_department ?? '--';
                     })
                     ->addColumn('department_name', function ($row) {
-                        return $row->department->name ?? '--';
+                        return $row->department?? '--';
                     })
                     ->addColumn('phone_number', function ($row) {
-                        return $row->phone_number ?? '--';
+                        return $row->phone_no ?? '--';
                     })
                     ->addColumn('email', function ($row) {
                         return $row->email ?? '--';
+                    })
+                    ->addColumn('sita', function ($row) {
+                        return $row->sita ?? '--';
                     })
                     ->addColumn('actions', function ($row) {
                         $actions = '<div class="btn-group btn-group-sm" role="group">
@@ -114,7 +120,7 @@ class TelephoneDirectoryController extends Controller
     }
     public function destroyAirline($id)
     {
-        $TelephoneDirectory = TelephoneDirectory::where('id', $id)->first();
+        $TelephoneDirectory = AirlineContact::where('id', $id)->first();
 
         if (!$TelephoneDirectory) {
             Flasher::addError('Airline Number not found!');
@@ -137,13 +143,13 @@ class TelephoneDirectoryController extends Controller
     }
     public function showdata($id)
     {
-        $TelephoneDirectory = TelephoneDirectory::findOrFail($id);
+        $TelephoneDirectory = AirlineContact::findOrFail($id);
 
         return response()->json($TelephoneDirectory);
     }
-    public function updateAirline(Request $request, $id)
-
+    public function updateAirline(Request $request)
     {
+
         try {
             $request->validate([
                 'airline_id' => 'required|string',
@@ -153,13 +159,15 @@ class TelephoneDirectoryController extends Controller
                 'location' => 'required|string'
             ]);
 
-            $TelephoneDirectory = TelephoneDirectory::findOrFail($id);
+            $TelephoneDirectory = AirlineContact::findOrFail($request->AirlineNum_Id);
             $TelephoneDirectory->update([
                 'airline_id' => $request->airline_id,
-                'department_id' => $request->department_id,
-                'phone_number' => $request->phone_number,
+                'name_department' => $request->contact_name,
+                'department' => $request->department_id,
+                'phone_no' => $request->phone_number,
                 'email' => $request->email,
-                'location' => $request->location,
+                'airport_id' => $request->location,
+                'sita' => $request->sita,
             ]);
 
             Flasher::addSuccess('Airline Number successfully updated!');
