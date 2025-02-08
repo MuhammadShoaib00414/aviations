@@ -6204,6 +6204,7 @@ class AirlineController extends Controller
                 ['id' => $request->id[$index] ?? null], 
                 [
                     'name_department' => $name,
+                    'department' => $request->department[$index] ?? null,
                     'phone_no' => $request->phone_no[$index] ?? null,
                     'email' => $request->email[$index] ?? null,
                     'airport_id' => $request->airport[$index],
