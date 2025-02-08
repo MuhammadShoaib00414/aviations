@@ -72,6 +72,8 @@
                 <li><a href="#">Admin</a></li>
                 <li><a href="#" class="secondStep w-225px">Aircraft Registration</a></li>
             </ul>
+
+
         </div>
     </div>
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
@@ -101,6 +103,15 @@
                 </button>
             </li>
         @endcan
+
+{{--        <li class="nav-item-inner px-0" role="presentation">--}}
+{{--            <button--}}
+{{--                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"--}}
+{{--                role="tab" aria-selected="false" id="other_operator" href="#other_operator_tab" data-bs-toggle="tab"--}}
+{{--                tabindex="-1">--}}
+{{--                Other Operators--}}
+{{--            </button>--}}
+{{--        </li>--}}
     </ul>
 
     <div class="modal fade" id="addNewaircraftreg" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
@@ -837,9 +848,9 @@
                                     <select class="input rounded h-25px" id="owner_operator_ID" data-allow-clear="true"
                                             data-placeholder="Select Owner Operator">
                                         <option value=""></option>
-                                        @foreach ($airlines as $airline)
-                                            <option value="{{ $airline->id }}">
-                                                {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                                        @foreach ($other_operators as $operator)
+                                            <option value="{{ $operator->id }}">
+                                                {{ $operator->iata }}|{{ $operator->icao }}|{{ $operator->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -937,7 +948,7 @@
         @can('Aircraft Registration')
             <div class="tab-pane fade show active " id="aircraft_reg" role="tabpanel" aria-labelledby="flightsTab-tab">
 
-               @include('pages.apps.aircraft_registration.partials.aicraft_registration')
+                @include('pages.apps.aircraft_registration.partials.aicraft_registration')
 
             </div>
         @endcan
@@ -953,6 +964,11 @@
         <div class="tab-pane fade" id="engine" role="tabpanel" aria-labelledby="engine-tab">
             @include('pages.apps.aircraft_registration.partials.engine')
         </div>
+
+        {{-- Other Operator--}}
+{{--        <div class="tab-pane fade" id="other_operator_tab" role="tabpanel" aria-labelledby="other_operator">--}}
+{{--            @include('pages.apps.aircraft_registration.partials.aircraft_other_operator')--}}
+{{--        </div>--}}
 
     </div>
 
@@ -1013,7 +1029,6 @@
                     templateResult: formatOption,
                     templateSelection: formatSelection
                 });
-
 
 
                 function formatOption(option) {
@@ -1134,27 +1149,7 @@
                                 return data ? data : "-";
                             }
                         },
-                        {
-                            "data": "owner_operator_name",
-                            "class": "text-nowrap px-5 align-middle",
-                            "render": function (data, type, row) {
-                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.owner_operator_id + '">' + data + '</a>';
-                            }
-                        },
-                        {
-                            "data": "owner_operator_iata",
-                            "class": "text-nowrap px-5",
-                            "render": function (data, type, row) {
-                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.owner_operator_id + '">' + data + '</a>';
-                            }
-                        },
-                        {
-                            "data": "owner_operator_icao",
-                            "class": "text-nowrap px-5",
-                            "render": function (data, type, row) {
-                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.owner_operator_id + '">' + data + '</a>';
-                            }
-                        },
+
 
                         {
                             "data": "airline_name",
@@ -1323,7 +1318,7 @@
 
                 });
                 AT_REGtable.fixedHeader.adjust();
-                $('#aircraftSearch').on('keyup', function() {
+                $('#aircraftSearch').on('keyup', function () {
 
                     var searchText = $(this).val();
 
@@ -1792,10 +1787,10 @@
 
 
                 $.ajax({
-                    url: '/aircraf/bulk-change', // Endpoint to handle bulk change
+                    url: '/aircraf/bulk-change',
                     method: 'POST',
                     data: {
-                        _token: $('meta[name="csrf-token"]').attr('content'), // CSRF token for Laravel
+                        _token: $('meta[name="csrf-token"]').attr('content'),
                         ids: selectedIds,
                         airline_id: airlineId,
                         aircraft_type: aircraftType,
@@ -1806,7 +1801,7 @@
                         y_input: yInput,
                         flexi_config: flexiConfig
                     },
-                      success: function (response) {
+                    success: function (response) {
                         if (response.success) {
                             $('#flash-message-container').html(response.flasher);
                             $('#kt_table_aircraft_registration').DataTable().ajax.reload();
@@ -1851,51 +1846,7 @@
                 }
             });
             // Delete Aircraft
-            // $('#kt_table_aircraft_registration').on('click', '.deleteBtn', function() {
-            //     var id = $(this).data('id');
 
-            //     // Show a confirmation dialog
-            //     Swal.fire({
-            //         title: 'Are you sure?',
-            //         text: 'You are about to delete this record.',
-            //         icon: 'warning',
-            //         showCancelButton: true,
-            //         confirmButtonColor: '#3085d6',
-            //         cancelButtonColor: '#d33',
-            //         confirmButtonText: 'Yes, delete it!',
-            //         cancelButtonText: 'Cancel'
-            //     }).then((result) => {
-            //         if (result.isConfirmed) {
-            //             $.ajax({
-            //                 url: '/aircraft/delete/' + id,
-            //                 type: 'DELETE',
-            //                 headers: {
-            //                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            //                 },
-            //                 success: function(response) {
-            //                     // Show a success message
-            //                     Swal.fire({
-            //                         icon: 'success',
-            //                         title: 'Success',
-            //                         text: 'Aircraft deleted successfully.',
-            //                         showConfirmButton: false,
-            //                         timer: 1500
-            //                     });
-
-            //                     $('#kt_table_aircraft_registration').DataTable().ajax.reload();
-            //                 },
-            //                 error: function(xhr, status, error) {
-
-            //                     Swal.fire({
-            //                         icon: 'error',
-            //                         title: 'Error',
-            //                         text: 'Failed to delete record: ' + xhr.responseText
-            //                     });
-            //                 }
-            //             });
-            //         }
-            //     });
-            // });
 
             // Store Engine
             $('.addEngine').on('click', function (event) {
@@ -2007,15 +1958,237 @@
                 });
             });
 
-            $('#scrollLeft').click(function () {
-                var container = $('.data-table .table-responsive');
-                container.scrollLeft(container.scrollLeft() - 100);
+            // Other Opeartor List
+            $('#other_operator').on('click', function () {
+
+
+                if ($.fn.DataTable.isDataTable('#kt_table_other_operator')) {
+
+                    $('#kt_table_other_operator').DataTable().destroy();
+                }
+
+                var AT_REGtableOtherOperator = $('#kt_table_other_operator').DataTable({
+                    "ajax": "{{ route('admin.aircraft.operators.list') }}",
+                    processing: true,
+                    serverSide: false,
+                    // searching: true,
+                    enableExport: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 3,
+                    },
+                    "columns": [{
+                        "data": null,
+                        "orderable": false,
+                        "searchable": false,
+                        "class": "text-center",
+                        "render": function (data, type, row) {
+                            return '<input type="checkbox" class="row-select" data-id="' + row.id +
+                                '">';
+                        }
+                    },
+
+                        {
+                            "data": "id"
+                        },
+                        {
+                            "data": "name",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "mvt_name",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "hex_code",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "type_iata_code",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "type_icao_code",
+
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "type_subfleet",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+
+
+                        {
+                            "data": "owner_operator_name",
+                            "class": "text-nowrap px-5 align-middle",
+                            "render": function (data, type, row) {
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.owner_operator_id + '">' + data + '</a>';
+                            }
+                        },
+                        {
+                            "data": "owner_operator_iata",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.owner_operator_id + '">' + data + '</a>';
+                            }
+                        },
+                        {
+                            "data": "owner_operator_icao",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.owner_operator_id + '">' + data + '</a>';
+                            }
+                        },
+
+                        {
+                            "data": "config_a",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "config_c",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "config_w",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "config_y",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "flexi_config",
+                            class: "text-nowrap px-5",
+                            render: function (data, type, row) {
+                                if (data === 1) {
+                                    return '<span class="badge badge-light-success">Yes</span>';
+                                } else {
+                                    return '<span class="badge badge-light-danger">No</span>';
+                                }
+                            }
+                        },
+                        {
+                            "data": "engine_name",
+                            class: "text-nowrap px-5",
+                            render: function (data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "delivery_date",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "msn",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "line_number",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "first_flight",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "airframe_status",
+                            "class": "text-nowrap px-5",
+                            "render": function (data, type, row) {
+                                if (data === 1) {
+                                    return '<span class="badge badge-light-success">Active</span>';
+                                } else {
+                                    return '<span class="badge badge-light-danger">Inactive</span>';
+                                }
+                            }
+                        },
+                        {
+                            "data": "stop_emails",
+                            "render": function (data, type, row) {
+                                if (data === null || data === 0) {
+                                    return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg text-danger w-15px h-16px" viewBox="0 0 16 16">' +
+                                        '<path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"></path>' +
+                                        '</svg>';
+                                } else {
+                                    return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-lg text-success w-15px h-16px" viewBox="0 0 16 16">' +
+                                        '<path d="M6.61 11.22a.75.75 0 0 0 1.08 0l5.5-5.5a.75.75 0 0 0-1.06-1.06L7.5 9.44 5.97 7.91a.75.75 0 0 0-1.06 1.06l2.5 2.5z"></path>' +
+                                        '</svg>';
+                                }
+                            }
+                        },
+
+                    ],
+
+
+                });
+                AT_REGtableOtherOperator.fixedHeader.adjust();
+
+
+
+
             });
 
-            $('#scrollRight').click(function () {
-                var container = $('.data-table .table-responsive');
-                container.scrollLeft(container.scrollLeft() + 100);
-            });
+
+            // $('#scrollLeft').click(function () {
+            //     var container = $('.data-table .table-responsive');
+            //     container.scrollLeft(container.scrollLeft() - 100);
+            // });
+            //
+            // $('#scrollRight').click(function () {
+            //     var container = $('.data-table .table-responsive');
+            //     container.scrollLeft(container.scrollLeft() + 100);
+            // });
+
+
         </script>
     @endpush
 </x-default-layout>

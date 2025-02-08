@@ -2,6 +2,9 @@
     @section('title')
         Airlines
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+    </div>
 
     @push('styles')
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -89,7 +92,15 @@
                     </button>
                 </li>
                 @endCan
-              
+
+                <li class="nav-item-inner px-0" role="presentation">
+                    <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                            data-bs-toggle="tab" id="other_operator" href="#other_operator_tab" aria-selected="false" role="tab" tabindex="-1">
+                        Other Operators
+                    </button>
+                </li>
+
+
             </ul>
         </div>
 
@@ -105,8 +116,13 @@
             <div class="tab-pane fade tableStandard" id="tabreports" role="tabpanel" aria-labelledby="flightsTab-tab">
                 @include('pages.apps.airlines.partials.reports')
             </div>
+
+            <div class="tab-pane fade tableStandard" id="other_operator_tab" role="tabpanel" aria-labelledby="other_operator">
+                @include('pages.apps.airlines.partials.other_operator')
+            </div>
+
         </div>
-@push('script') 
+@push('script')
         <script>
             document.getElementById("showService").addEventListener("click", function() {
                 var serviceContent = document.getElementById("serviceContent");
