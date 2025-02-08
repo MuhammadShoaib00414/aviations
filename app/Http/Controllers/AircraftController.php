@@ -207,7 +207,10 @@ class AircraftController extends Controller
             $aircraft->name = $request->name;
             $aircraft->mvt_name = $request->mvt_name;
             $aircraft->hex_code = $request->hex_code;
-            $aircraft->owner_operator_id = $request->owner_operator_id;
+            if($request->owner_operator_id != null) {
+                $aircraft->owner_operator_id = $request->owner_operator_id;
+                $aircraft->type = 'operator';
+            }
             $aircraft->airline_id = $request->airline_id;
             $aircraft->aircraft_type_id = $request->type_select;
             $aircraft->engine_id = $request->engine_id;

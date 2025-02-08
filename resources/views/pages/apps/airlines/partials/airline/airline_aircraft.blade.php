@@ -421,8 +421,6 @@
                                     <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MVT</th>
                                     <th rowspan="2" class="text-center align-middle px-5 text-nowrap">HEX Code</th>
                                     <th colspan="3" class="text-center align-middle px-5 text-nowrap">Type</th>
-                                    <th colspan="3" class="text-center align-middle px-5 text-nowrap">Owner
-                                        Operator</th>
                                     <th colspan="3" class="text-center align-middle px-5 text-nowrap">Airline</th>
                                     <th colspan="4" class="text-center align-middle px-5 text-nowrap">Configuration
                                     </th>
@@ -445,9 +443,6 @@
                                     <th class="text-center align-middle px-5 text-nowrap">IATA</th>
                                     <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
                                     <th class="text-center align-middle px-5 text-nowrap">Subfleet</th>
-                                    <th class="text-center align-middle px-5 text-nowrap">Name</th>
-                                    <th class="text-center align-middle px-5 text-nowrap">IATA</th>
-                                    <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
                                     <th class="text-center align-middle px-5 text-nowrap">Name</th>
                                     <th class="text-center align-middle px-5 text-nowrap">IATA</th>
                                     <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
@@ -464,49 +459,45 @@
                 <div class="tab-pane fade" id="other_operator_tab" role="tabpanel" aria-labelledby="other_operator">
                     <div class="table-responsive">
                         <table class="table mt-4 align-middle tableStandard"
-                            id="kt_table_handling_aircraft_registration">
+                               id="kt_table_other_operator">
                             <thead class="text-center">
-                                <tr>
-                                    <th rowspan="2" class="text-center align-middle px-5 text-nowrap">No</th>
-                                    <th rowspan="2" class="text-center align-middle px-5 text-nowrap">AC Reg</th>
-                                    <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MVT</th>
-                                    <th rowspan="2" class="text-center align-middle px-5 text-nowrap">HEX Code</th>
-                                    <th colspan="3" class="text-center align-middle px-5 text-nowrap">Type</th>
-                                    <th colspan="3" class="text-center align-middle px-5 text-nowrap">Owner
-                                        Operator</th>
-                                    <th colspan="3" class="text-center align-middle px-5 text-nowrap">Airline</th>
-                                    <th colspan="4" class="text-center align-middle px-5 text-nowrap">Configuration
-                                    </th>
-                                    <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Flexi Config
-                                    </th>
-                                    <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Engine</th>
-                                    <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Delivered
-                                    </th>
-                                    <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MSN</th>
-                                    <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Line Number
-                                    </th>
-                                    <th rowspan="2" class="text-center align-middle px-5 text-nowrap">First Flight
-                                    </th>
-                                    <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Status</th>
-                                    <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Email
-                                        Forwarding</th>
-                                    {{-- <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th> --}}
-                                </tr>
-                                <tr>
-                                    <th class="text-center align-middle px-5 text-nowrap">IATA</th>
-                                    <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
-                                    <th class="text-center align-middle px-5 text-nowrap">Subfleet</th>
-                                    <th class="text-center align-middle px-5 text-nowrap">Name</th>
-                                    <th class="text-center align-middle px-5 text-nowrap">IATA</th>
-                                    <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
-                                    <th class="text-center align-middle px-5 text-nowrap">Name</th>
-                                    <th class="text-center align-middle px-5 text-nowrap">IATA</th>
-                                    <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
-                                    <th class="text-center align-middle px-5 text-nowrap">F</th>
-                                    <th class="text-center align-middle px-5 text-nowrap">C</th>
-                                    <th class="text-center align-middle px-5 text-nowrap">W</th>
-                                    <th class="text-center align-middle px-5 text-nowrap">Y</th>
-                                </tr>
+                            <tr>
+                                <th rowspan="2" class="text-center align-middle px-5 text-nowrap">No</th>
+                                <th rowspan="2" class="text-center align-middle px-5 text-nowrap">AC Reg</th>
+                                <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MVT</th>
+                                <th rowspan="2" class="text-center align-middle px-5 text-nowrap">HEX Code</th>
+                                <th colspan="3" class="text-center align-middle px-5 text-nowrap">Type</th>
+                                <th colspan="3" class="text-center align-middle px-5 text-nowrap">Owner
+                                    Operator</th>
+                                <th colspan="4" class="text-center align-middle px-5 text-nowrap">Configuration
+                                </th>
+                                <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Flexi Config
+                                </th>
+                                <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Engine</th>
+                                <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Delivered
+                                </th>
+                                <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MSN</th>
+                                <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Line Number
+                                </th>
+                                <th rowspan="2" class="text-center align-middle px-5 text-nowrap">First Flight
+                                </th>
+                                <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Status</th>
+                                <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Email
+                                    Forwarding</th>
+                                {{-- <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th> --}}
+                            </tr>
+                            <tr>
+                                <th class="text-center align-middle px-5 text-nowrap">IATA</th>
+                                <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
+                                <th class="text-center align-middle px-5 text-nowrap">Subfleet</th>
+                                <th class="text-center align-middle px-5 text-nowrap">Name</th>
+                                <th class="text-center align-middle px-5 text-nowrap">IATA</th>
+                                <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
+                                <th class="text-center align-middle px-5 text-nowrap">F</th>
+                                <th class="text-center align-middle px-5 text-nowrap">C</th>
+                                <th class="text-center align-middle px-5 text-nowrap">W</th>
+                                <th class="text-center align-middle px-5 text-nowrap">Y</th>
+                            </tr>
                             </thead>
                         </table>
                     </div>
@@ -796,30 +787,6 @@
                                 return data ? data : "-";
                             }
                         },
-                        {
-                            "data": "owner_operator_name",
-                            "class": "text-nowrap px-5 align-middle",
-                            "render": function(data, type, row) {
-                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
-                                    .owner_operator_id + '">' + data + '</a>';
-                            }
-                        },
-                        {
-                            "data": "owner_operator_iata",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
-                                    .owner_operator_id + '">' + data + '</a>';
-                            }
-                        },
-                        {
-                            "data": "owner_operator_icao",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
-                                    .owner_operator_id + '">' + data + '</a>';
-                            }
-                        },
 
                         {
                             data: "airline_name",
@@ -948,6 +915,208 @@
                 aircraftRegTable.fixedHeader.adjust();
             }
 
+            function loadOtherOperators() {
+                if ($.fn.DataTable.isDataTable('#kt_table_other_operator')) {
+                    $('#kt_table_other_operator').DataTable().destroy();
+                }
+                var aircraftRegTable = $('#kt_table_other_operator').DataTable({
+                    processing: true,
+                    searching: true,
+                    serverSide: false,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    fixedHeader: true,
+                    scrollX: true,
+                    dom: 'lfrtip',
+
+                    // autoWidth: false,
+                    fixedColumns: {
+                        leftColumns: 4
+                    },
+
+                    ajax: "{{ route('admin.airport-aircraft_operator.index', ['id' => $id]) }}",
+                    columns: [{
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        orderable: false,
+                        class: 'fw-bold'
+                    },
+
+                        {
+                            data: 'name',
+                            "class": "text-nowrap px-5"
+                        },
+                        {
+                            data: "mvt_name",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            data: "hex_code",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            data: 'icao'
+                        },
+                        {
+                            data: 'iata'
+                        },
+                        {
+                            data: "type_subfleet",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "owner_operator_name",
+                            "class": "text-nowrap px-5 align-middle",
+                            "render": function(data, type, row) {
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
+                                    .owner_operator_id + '">' + data + '</a>';
+                            }
+                        },
+                        {
+                            "data": "owner_operator_iata",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
+                                    .owner_operator_id + '">' + data + '</a>';
+                            }
+                        },
+                        {
+                            "data": "owner_operator_icao",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
+                                    .owner_operator_id + '">' + data + '</a>';
+                            }
+                        },
+
+                        {
+                            data: "config_a",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            data: "config_c",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            data: "config_w",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            data: "config_y",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            data: "flexi_config",
+                            class: "text-nowrap px-5",
+                            render: function(data, type, row) {
+                                if (data === 1) {
+                                    return '<span class="badge badge-light-success">Yes</span>';
+                                } else {
+                                    return '<span class="badge badge-light-danger">No</span>';
+                                }
+                            }
+                        },
+                        {
+                            data: "engine_name",
+                            class: "text-nowrap px-5",
+                            render: function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            data: "delivery_date",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            data: "msn",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            data: "line_number",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            data: "first_flight",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            data: "airframe_status",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                if (data === 1) {
+                                    return '<span class="badge badge-light-success">Active</span>';
+                                } else {
+                                    return '<span class="badge badge-light-danger">Inactive</span>';
+                                }
+                            }
+                        },
+                        {
+                            data: "stop_emails",
+                            "render": function(data, type, row) {
+                                if (data === null || data === 0) {
+                                    return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg text-danger w-15px h-16px" viewBox="0 0 16 16">' +
+                                        '<path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"></path>' +
+                                        '</svg>';
+                                } else {
+                                    return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-lg text-success w-15px h-16px" viewBox="0 0 16 16">' +
+                                        '<path d="M6.61 11.22a.75.75 0 0 0 1.08 0l5.5-5.5a.75.75 0 0 0-1.06-1.06L7.5 9.44 5.97 7.91a.75.75 0 0 0-1.06 1.06l2.5 2.5z"></path>' +
+                                        '</svg>';
+                                }
+                            }
+                        },
+
+                        // { data: 'actions' },
+                    ],
+                    // order: [[1, 'ASC']]
+                });
+
+                // $('[data-kt-filter="search"]').on('keyup', function () {
+                //     var searchText = $(this).val();
+                //     aircraftRegTable.search(searchText).draw();
+                // });
+                // $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
+                aircraftRegTable.fixedHeader.adjust();
+            }
+
+
+
             $(document).ready(function() {
                 $(document).on("click", "#aircraft", function() {
                     loadAircraftTypes();
@@ -963,6 +1132,10 @@
 
                 $(document).on("click", "#subTabRegistration", function() {
                     loadAircraftRegistration();
+                });
+
+                $(document).on("click", "#other_operator", function() {
+                    loadOtherOperators();
                 });
             });
         </script>
