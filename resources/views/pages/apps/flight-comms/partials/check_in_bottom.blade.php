@@ -3827,7 +3827,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
 
         $('#spvr').select2({
             tags: true,
-            placeholder: "Select or Add SPVR staff",
+            placeholder: "Select or Add SPVR",
             tokenSeparators: [','], // Allow separating tags with commas or spaces
             width: '100%' // Make it responsive
         });
