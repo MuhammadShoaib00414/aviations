@@ -149,6 +149,8 @@ class DashboardController extends Controller
             ]
         ])->toArray();
 
+
+
         // Fetch active flights within the date range
         $flightData = Flight::where('status', 'Active')
             ->whereNotNull('airline_id')
@@ -159,6 +161,7 @@ class DashboardController extends Controller
 //                ->orWhereIn('arrival_airport_id', $handlingAirportIds)
             )
             ->get(['departure_airport_id', 'arrival_airport_id','airline_id', 'atd', 'std','ata','sta']);
+
 
 
         $flight_count = $flightData->count();
@@ -172,6 +175,8 @@ class DashboardController extends Controller
             if (in_array($departureAirportId, $handlingAirportIds)) {
 
                 $this->calculateTimeCategories(
+//                    $actualTime = $flight->atd ? Carbon::parse($flight->atd) : 0,
+//                    $scheduledTime = $flight->std ? Carbon::parse($flight->std) : 0,
                     $actualTime = Carbon::parse($flight->atd),
                     $scheduledTime = Carbon::parse($flight->std),
                     $airportData[$departureAirportId]['on_time'],
@@ -372,6 +377,8 @@ class DashboardController extends Controller
     private function calculateTimeCategories($actualTime, $scheduledTime, &$onTimeCount, &$within15MinsCount, &$within30MinsCount, &$above60MinsCount)
     {
         $differenceInMinutes = $actualTime->diffInMinutes($scheduledTime, false);
+
+//        dd($differenceInMinutes);
 
         if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
             $onTimeCount++;
