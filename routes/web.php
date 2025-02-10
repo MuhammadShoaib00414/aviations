@@ -40,6 +40,7 @@ use App\Http\Controllers\OTPNetworkController;
 use App\Http\Controllers\HRM\CompanyController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
 use App\Http\Controllers\AircraftTypeController;
+use App\Http\Controllers\Admin\OtherOperatorController;
 
 use App\Http\Controllers\FlightNumberController;
 use App\Http\Controllers\HRM\DocumentController;
@@ -576,6 +577,7 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::get('/admin/airport/aircraft/{id}', [AirportController::class, 'aircraft'])->name('airport-aircraft.index');
         Route::get('/admin/airport/subfleet/{id}', [AirportController::class, 'subFleet'])->name('airport-subfleet.index');
         Route::get('/admin/airport/aircraft_registration/{id}', [AirportController::class, 'aircraftRegistration'])->name('airport-aircraft_registration.index');
+        Route::get('/admin/airport/aircraft_operator/{id}', [AirportController::class, 'aircraftOtherOperator'])->name('airport-aircraft_operator.index');
 
         Route::get('/admin/airport/terminals/{id}', [AirportController::class, 'allAirportTerminals'])->name('airport.allAirportTerminals');
         Route::post('/admin/airport/terminal/store', [AirportController::class, 'airportTerminalStore'])->name('airport.terminal.store');
@@ -609,6 +611,15 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::get('/admin/airline/muc', [AirlineController::class, 'muc'])->name('airline-muc.index');
         Route::match(['get', 'post'], 'admin/airline/list/{id}', [GeneralController::class, 'update'])->name('airline.general');
         Route::get('/admin/airline/service', [AirlineController::class, 'airline_service'])->name('airline-service.index');
+
+       // Other Operator
+        Route::get('/other-operators/list', [OtherOperatorController::class, 'index'])->name('operators.list');
+        Route::post('/operators/store', [OtherOperatorController::class, 'store'])->name('operators.store');
+        Route::get('/operators/delete/{id}', [OtherOperatorController::class, 'delete'])->name('operators.delete');
+        Route::get('/operators/{id}/edit', [OtherOperatorController::class, 'edit']);
+        Route::post('/operators/update', [OtherOperatorController::class, 'update']);
+
+
 
         //Airline Fhr
         //        Route::get('/admin/airline/fhr/{id}', [MonthlyStaticsController::class, 'getAirlineFhrData'])->name('airline-fhr.index');
@@ -795,6 +806,8 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::view('/add-aircraft', 'pages.apps.aircraft.add-aircraft');
         Route::view('/add-fleet', 'pages.apps.aircraft.add-fleet');
         Route::view('/add-sub-fleet', 'pages.apps.aircraft.add-sub-fleet');
+        Route::view('/Admin-setting', 'pages.apps.settings.index');
+        Route::view('/create-setting', 'pages.apps.settings.create');
 
 
 
@@ -870,6 +883,9 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         //Fetch Aircraft-Types
         Route::get('/aircraft/types/{airlineId}', [AircraftController::class, 'getTypesByAirline']);
         Route::get('/airline/types/{airlineId}', [AircraftController::class, 'getAircraftTypes']);
+
+        // Aircaft Other Operators
+        Route::get('/aircraft/operators', [AircraftController::class, 'aircraftOtherOperator'])->name('aircraft.operators.list');
 
 
         //Airline-Library

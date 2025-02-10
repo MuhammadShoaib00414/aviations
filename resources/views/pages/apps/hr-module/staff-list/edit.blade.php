@@ -1,12 +1,4 @@
-{{-- <x-default-layout> --}}
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    <link rel="stylesheet" href="{{ asset('public/assets/css/custom-staff.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
-    <link rel="stylesheet" href="{{ asset('hrm/assets/css/plugins/datepicker-bs5.min.css') }}">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js"></script>
     @php
         $profile = \App\Models\Utility::get_file('uploads/avatar/');
 
@@ -521,7 +513,4 @@
             </div>
         </div>
     </div>
-{{-- </x-default-layout> --}}
-@push('script-page')
-    <script type="text/javascript"></script>
-@endpush
+h
