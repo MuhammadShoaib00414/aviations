@@ -147,6 +147,12 @@ class TelephoneDirectoryController extends Controller
 
         return response()->json($TelephoneDirectory);
     }
+    public function showAirport($id)
+    {
+        $TelephoneDirectory = TelephoneDirectory::findOrFail($id);
+
+        return response()->json($TelephoneDirectory);
+    }
     public function updateAirline(Request $request)
     {
 
@@ -261,11 +267,11 @@ class TelephoneDirectoryController extends Controller
                         return '<div class="btn-group btn-group-sm" role="group">
                                     <button type="button" data-id="' . $row->id . '"
                                         data-href="' . route('admin.telephone-directory.edit-airport', $row->id) . '"
-                                        class="editBtn editAirportTelephone rounded-start">
+                                        class="editBtn editAirportTelephone w-45px rounded-start">
                                         Edit
                                     </button>
                                     <button type="button"
-                                        class="deleteBtn deleteAirportTelephone rounded-end"
+                                        class="deleteBtn deleteAirportTelephone w-45px rounded-end"
                                         data-url="' . route('admin.telephone-directory.delete-airport', $row->id) . '"
                                         data-id="' . $row->id . '">
                                         Delete

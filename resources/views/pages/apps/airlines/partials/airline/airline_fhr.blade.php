@@ -1141,7 +1141,7 @@ $(document).ready(function () {
             });
 
             $('#reset_fhr').on('click', function() {
-                $('#airport_field').multiselect('reset');
+                $('#airport_field').val('').trigger('change');
                 $('#yearSelect').multiselect('reset');
                 $('#monthSelect').multiselect('reset');
                 $('#fromDate').val('');
@@ -1303,12 +1303,31 @@ $(document).ready(function () {
             });
             $(document).ready(function() {
                 $('#yearSelect, #monthSelect').multiselect();
-
-
+                
                 $('#periodSelect').on('change', function() {
                     $('#yearSelect, #monthSelect').multiselect('reset');
                     $('#fromDate, #toDate ').val('');
                 });
+                $('#yearSelect').on('change', function(){
+                    $('#yearlyButtonContainer')
+                    .addClass('d-none');
+                    $('#periodSelect').val('');
+                });
+                $('#monthSelect').on('change', function(){
+                    $('#monthButtonContainer')
+                    .addClass('d-none');
+                    $('#periodSelect').val('');
+                });
+                $('#fromDate').on('click', function(){
+                    $('#yearlyButtonContainer')
+                    .addClass('d-none');
+                    $('#periodSelect').val('');
+                });
+                $('#toDate').on('click', function(){
+                    $('#yearlyButtonContainer')
+                    .addClass('d-none');
+                    $('#periodSelect').val('');
+                })
                 $('#datepickerRadio').on('change', function() {
                     $('#yearSelect, #monthSelect').multiselect('reset');
                 });

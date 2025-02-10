@@ -1063,8 +1063,8 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
             // Airport Routes
             Route::post('/airports/store', [TelephoneDirectoryController::class, 'storeAirports'])->name('telephone-directory.store-airport');
             Route::get('/airports/show', [TelephoneDirectoryController::class, 'indexAirport'])->name('telephone-directory.index-airport');
-            Route::get('/airports/{id}', [TelephoneDirectoryController::class, 'showdata'])->name('telephone-directory.show-airport');
-            Route::get('/airports/{id}/edit', [TelephoneDirectoryController::class, 'showdata'])->name('telephone-directory.edit-airport');
+            Route::get('/airports/{id}', [TelephoneDirectoryController::class, 'showAirport'])->name('telephone-directory.show-airport');
+            Route::get('/airports/{id}/edit', [TelephoneDirectoryController::class, 'showAirport'])->name('telephone-directory.edit-airport');
             Route::put('/airports/{id}', [TelephoneDirectoryController::class, 'updateAirports'])->name('telephone-directory.update-airport');
             Route::delete('/airports/{id}', [TelephoneDirectoryController::class, 'destroyAirports'])->name('telephone-directory.delete-airport');
         });

@@ -35,7 +35,6 @@
                             date                            : $('.dateFilter').val(),
                         },
                         success: function (response) {
-
                             // Handle success
                             $('#loader').hide();
 
@@ -44,7 +43,7 @@
                                 var airlines    = '';
                                 var airport     = jQuery('#airport').val();
                                 customMethod(inputDate, airlines, airport);
-                                toastr.success("Success", "Roster created successfully.", 'Success');
+                                toastr.success("Success", response.message, 'Success');
                         },
                         error: function (xhr) {
                             $('#loader').hide();

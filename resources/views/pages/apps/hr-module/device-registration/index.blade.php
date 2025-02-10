@@ -5,7 +5,7 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">OCC</a></li>
+                <li><a href="#">Admin</a></li>
                 <li><a href="#" class="secondStep w-225px">Device Registration</a></li>
             </ul>
         </div>
@@ -136,7 +136,7 @@
                             <td class="d-flex justify-content-center align-items-center"><p
                                 class="label-warning-PlnStaff text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">Active</p>
                             </td>
-                            <td class="">
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sm" role="group">
                                 @can('Shifts Edit')
                                     <button class="editBtn rounded-start w-45px h-20px">Edit</button>
@@ -249,7 +249,7 @@
                             <td class="d-flex justify-content-center align-items-center"><p
                                     class="label-warning-PlnStaff text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">Active</p>
                             </td>
-                            <td class="">
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sm" role="group">
                                     <button class="editBtn rounded-start h-20px">Edit</button>
                                     <button class="deleteBtn rounded-end h-20px">Delete</button>
@@ -264,7 +264,7 @@
                             <td class="">IOS</td>
                             <td class="d-flex justify-content-center align-items-center"><p
                                     class="label-red text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">Inactive</p></td>
-                            <td class="">
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sm" role="group">
                                     <button class="blueBtn rounded h-20px">
                                         Register

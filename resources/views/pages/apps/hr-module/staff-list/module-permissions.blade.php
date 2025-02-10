@@ -1,4 +1,6 @@
 {{-- <x-default-layout> --}}
+    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
+
 <div id="flash-message-container"></div>
 
 @push('script-page')
