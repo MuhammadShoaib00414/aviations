@@ -257,7 +257,17 @@ class MonthlyStaticsController extends Controller
 
     public function getAirlineFHRData(Request $request, $id)
     {
-// dd($request->all());
+        $filters = [
+            'fromDate' => $request->fromDate,
+            'toDate' => $request->toDate,
+            'year' => $request->year,
+            'month' => $request->month,
+            'yearly' => $request->yearly,
+            'monthly' => $request->monthly,
+            'quarterly' => $request->quarterly,
+            'weekly' => $request->weekly,
+            'daily' => $request->daily,
+        ];
         $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
         $flights = Flight::query()
@@ -292,7 +302,9 @@ class MonthlyStaticsController extends Controller
 
         if ($request->has('fromDate') && !empty($request->fromDate)) {
             $flights->where('flight_datetime', '>=', $request->fromDate);
-        }else {
+        }
+        
+        if (empty(array_filter($filters))) {
             // If no filter is applied, show only yesterday's data
             $yesterday = date('Y-m-d 00:00:00', strtotime('-1 day'));
             $today = date('Y-m-d 23:59:59', strtotime('-1 day'));
