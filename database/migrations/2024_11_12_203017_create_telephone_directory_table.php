@@ -17,10 +17,13 @@ return new class extends Migration
             $table->unsignedBigInteger('airport_id')->nullable();
             $table->string('department_id');
             // $table->string('name');
+            $table->string('staff');
+            $table->string('supplier');
+            $table->string('supplier_name');
             $table->string('phone_number');
             $table->string('email');
             $table->string('location');
-            $table->enum('type', ['Airline', 'Airport']);
+            $table->enum('type', ['Airline', 'Airport','Staff', 'Supplier']);
             $table->timestamps();
 
             // Foreign keys

@@ -1205,6 +1205,7 @@ button.disabled {
     background: #3b557c;
     position: relative;
     line-height: 40px;
+    height: 40px;
     text-align: center;
     margin-right: 23px;
     min-width: 165px;
@@ -1256,7 +1257,7 @@ button.disabled {
     border: 0 solid #3b557c;
     border-width: 20px 16px;
     width: 0;
-    height: 0;
+    height: 40px;
 }
 .steps.rounded li a:before {
     left: -16px;

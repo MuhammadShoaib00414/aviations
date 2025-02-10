@@ -110,7 +110,8 @@
                         <tr>
                             <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pb-1 pt-0 border-dark fw-semibold border-opacity-25"
                                 colspan="2">
-                                <i class="fa-solid text-dark mx-1 fa-plane"></i> <b>Flights Information </b>
+                                <i class="fa-solid text-dark mx-1 fa-plane"></i>
+                                <b>Flights Information </b>
                             </th>
                         </tr>
                         <tr>
@@ -257,8 +258,8 @@
                                                 </tr>
                                                 <tr>
                                                     @if (!empty($totalDelayFormatted))
-                                                    <td class="fs-xxl-7 fs-lg-8 w-100px"> Arrival Delay</td>
-                                                    <td class="fs-xxl-7 fs-lg-8">{{ $totalDelayFormatted }}</td>
+                                                        <td class="fs-xxl-7 fs-lg-8 w-100px"> Arrival Delay</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">{{ $totalDelayFormatted }}</td>
                                                     @endif
                                                 </tr>
                                             </table>
@@ -528,37 +529,7 @@
                                 <tr>
                                     <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pb-1 pt-0 border-dark fw-semibold border-opacity-25"
                                         colspan="10">
-                                        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="20px"
-                                            class="text-dark mx-1" height="20px" viewBox="0 0 200.000000 200.000000"
-                                            preserveAspectRatio="xMidYMid meet">
-
-                                            <g transform="translate(0.000000,200.000000) scale(0.100000,-0.100000)"
-                                                fill="#000000" stroke="none">
-                                                <path d="M166 1789 c-48 -37 -56 -67 -56 -199 0 -136 10 -168 63 -200 31 -19
-                                                56 -20 827 -20 771 0 796 1 827 20 53 32 63 64 63 200 0 132 -8 162 -56 199
-                                                -27 21 -30 21 -834 21 -804 0 -807 0 -834 -21z" />
-                                                <path d="M180 1167 c-13 -7 -35 -28 -47 -46 -23 -34 -23 -34 -23 -438 0 -446
-                                                -1 -443 63 -482 33 -20 45 -21 453 -21 387 0 422 1 453 18 71 38 71 40 71 480
-                                                0 435 -1 445 -62 482 -32 19 -49 20 -458 20 -320 0 -431 -3 -450 -13z m526
-                                                -281 c40 -40 45 -83 15 -132 -57 -94 -201 -52 -201 59 1 66 43 106 114 107 30
-                                                0 45 -7 72 -34z m75 -284 c46 -28 69 -70 69 -125 0 -73 -12 -77 -220 -77 -208
-                                                0 -220 4 -220 76 0 114 66 157 236 151 81 -3 108 -8 135 -25z" />
-                                                <path
-                                                    d="M1316 1164 c-21 -21 -20 -57 2 -77 16 -15 51 -17 279 -17 239 0 261
-                                                1 276 18 22 24 21 55 -1 75 -16 15 -51 17 -280 17 -224 0 -263 -2 -276 -16z" />
-                                                <path
-                                                    d="M1317 942 c-21 -23 -22 -56 -1 -76 13 -14 53 -16 278 -16 242 0 264
-                                                1 279 18 22 24 21 55 -1 75 -16 15 -51 17 -279 17 -239 0 -261 -1 -276 -18z" />
-                                                <path d="M1322 724 c-24 -17 -30 -62 -10 -82 9 -9 86 -12 285 -12 259 0 273 1
-                                                283 19 16 31 12 59 -12 75 -33 24 -513 24 -546 0z" />
-                                                <path
-                                                    d="M1312 498 c-20 -20 -14 -65 10 -82 19 -14 63 -16 275 -16 240 0 254
-                                                1 273 20 24 24 26 53 4 74 -13 14 -53 16 -283 16 -194 0 -270 -3 -279 -12z" />
-                                                <path
-                                                    d="M1316 274 c-21 -21 -20 -57 2 -77 16 -15 51 -17 279 -17 239 0 261 1
-                                                276 18 22 24 21 55 -1 75 -16 15 -51 17 -280 17 -224 0 -263 -2 -276 -16z" />
-                                            </g>
-                                        </svg>
+                                        <i class="fa-solid fa-users fa-regular text-dark mx-1"></i>
                                         <b>PAX
                                         </b>
                                     </th>
@@ -753,7 +724,8 @@
                                         @if ($flight->capacity_f != null)
                                             <td class=" text-center border-bottom border-5 border-white">
                                                 <div class="d-flex justify-content-center">
-                                                    <div style="background: #edeff5 !important;" class="w-55px h-20px">
+                                                    <div style="background: #edeff5 !important;"
+                                                        class="w-55px h-20px">
                                                         {{ $flight->pax_a_booked ?? '' }}
                                                     </div>
                                                 </div>
@@ -764,7 +736,8 @@
                                             <td class="text-center border-bottom border-5 border-white">
                                                 <div class="d-flex justify-content-center">
                                                     <div class="d-flex justify-content-center">
-                                                        <div style="background: #edeff5 !important;" class="w-55px h-20px">
+                                                        <div style="background: #edeff5 !important;"
+                                                            class="w-55px h-20px">
                                                             {{ $flight->pax_c_booked ?? '' }}
                                                         </div>
                                                     </div>
@@ -775,7 +748,8 @@
                                         @if (!empty($flight->capacity_s) || !empty($flight->capacity_w))
                                             <td class=" text-center border-bottom border-5 border-white">
                                                 <div class="d-flex justify-content-center">
-                                                    <div style="background: #edeff5 !important;" class="w-55px h-20px">
+                                                    <div style="background: #edeff5 !important;"
+                                                        class="w-55px h-20px">
                                                         {{ $flight->pax_w_booked ?? '' }}
                                                     </div>
                                                 </div>
@@ -786,7 +760,8 @@
                                         @if (!empty($flight->capacity_m) || !empty($flight->capacity_y) || !empty($flight_details['airline']['flag_mvt_ldm']))
                                             <td class=" text-center border-bottom border-5 border-white">
                                                 <div class="d-flex justify-content-center">
-                                                    <div style="background: #edeff5 !important;" class="w-55px h-20px">
+                                                    <div style="background: #edeff5 !important;"
+                                                        class="w-55px h-20px">
                                                         {{ $flight->pax_y_booked ?? '' }}
                                                     </div>
                                                 </div>
@@ -836,7 +811,8 @@
                                         @if ($flight->capacity_f != null)
                                             <td class="text-center border-bottom border-5 border-white">
                                                 <div class="d-flex justify-content-center">
-                                                    <div style="background: #edeff5 !important;" class="w-55px h-20px">
+                                                    <div style="background: #edeff5 !important;"
+                                                        class="w-55px h-20px">
                                                         {{ $flight->pax_a_actual ?? '' }}
                                                     </div>
                                                 </div>
@@ -846,7 +822,8 @@
                                         @if (!empty($flight->capacity_j) || !empty($flight->capacity_c))
                                             <td class="text-center border-bottom border-5 border-white">
                                                 <div class="d-flex justify-content-center">
-                                                    <div style="background: #edeff5 !important;" class="w-55px h-20px">
+                                                    <div style="background: #edeff5 !important;"
+                                                        class="w-55px h-20px">
                                                         {{ $flight->pax_c_actual ?? '' }}
                                                     </div>
                                                 </div>
@@ -856,7 +833,8 @@
                                         @if (!empty($flight->capacity_s) || !empty($flight->capacity_w))
                                             <td class="text-center border-bottom border-5 border-white">
                                                 <div class="d-flex justify-content-center">
-                                                    <div style="background: #edeff5 !important;" class="w-55px h-20px">
+                                                    <div style="background: #edeff5 !important;"
+                                                        class="w-55px h-20px">
                                                         {{ $flight->pax_w_actual ?? '' }}
                                                     </div>
                                                 </div>
@@ -866,7 +844,8 @@
                                         @if (!empty($flight->capacity_m) || !empty($flight->capacity_y) || !empty($flight_details['airline']['flag_mvt_ldm']))
                                             <td class="text-center border-bottom border-5 border-white">
                                                 <div class="d-flex justify-content-center">
-                                                    <div style="background: #edeff5 !important;" class="w-55px h-20px">
+                                                    <div style="background: #edeff5 !important;"
+                                                        class="w-55px h-20px">
                                                         {{ $flight->pax_y_actual ?? '' }}
                                                     </div>
                                                 </div>
@@ -915,9 +894,10 @@
                         <table class=" inline-table w-100">
                             <thead>
                                 <tr>
-                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-2 pb-1 border-dark fw-semibold border-opacity-25"
+                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-1 pb-0 border-dark fw-semibold border-opacity-25"
                                         colspan="12">
-                                        <i class="fa-solid text-dark mx-1 fa-briefcase"></i> <b>Payload
+                                        <img src="{{asset('storage/uploads/sample/ICons/Payload.png')}}">
+                                        <b>Payload
                                         </b>
                                     </th>
                                 </tr>
@@ -975,7 +955,8 @@
                                         <td class="text-center fs-7 pt-2 ps-4">
                                             PCS
                                         </td>
-                                        <td class="text-center fs-7 pt-2 border-end border-dark border-opacity-25 pe-4">
+                                        <td
+                                            class="text-center fs-7 pt-2 border-end border-dark border-opacity-25 pe-4">
                                             WT
                                         </td>
                                     @endif
@@ -983,7 +964,8 @@
                                         <td class="text-center fs-7 pt-2 ps-4">
                                             PCS
                                         </td>
-                                        <td class="text-center fs-7 pt-2 border-end border-dark border-opacity-25 pe-4">
+                                        <td
+                                            class="text-center fs-7 pt-2 border-end border-dark border-opacity-25 pe-4">
                                             WT
                                         </td>
                                     @endif
@@ -1078,7 +1060,8 @@
                         <tr>
                             <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                 colspan="6">
-                                <i class="fa-solid text-dark mx-1 fa-chart-simple"></i> <b>PTS </b>
+                                <img src="{{asset('storage/uploads/sample/ICons/PTS.png')}}" height="25px">
+                                <b>PTS </b>
                             </th>
                         </tr>
                         <tr>
@@ -1172,7 +1155,8 @@
                         <tr>
                             <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                 colspan="4">
-                                <i class="fa-solid text-dark mx-1 fa-user-plus"></i> <b>Staff </b>
+                                <img src="{{ asset('storage/uploads/sample/ICons/Staff.png') }}" height="25px">
+                                <b>Staff </b>
                             </th>
                         </tr>
                         <tr>
@@ -1255,7 +1239,8 @@
                         <tr>
                             <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                 colspan="2">
-                                <i class="fa-solid fa-clock text-dark mx-1"></i><b>Other </b>
+                                <img src="{{asset('storage/uploads/sample/ICons/other.png')}}" height="20px">
+                                <b>Other </b>
                             </th>
                         </tr>
                         <tr>
@@ -1322,7 +1307,8 @@
                         <tr>
                             <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                 colspan="2">
-                                <i class="fa-solid fa-clock text-dark mx-1"></i><b>RAMP </b>
+                                <img src="{{asset('storage/uploads/sample/ICons/Ramp.png')}}" height="25px" >
+                                <b>RAMP </b>
                             </th>
                         </tr>
                         <tr>
@@ -1875,7 +1861,8 @@
                                 <tr>
                                     <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                         colspan="4">
-                                        <i class="fa-solid fa-truck-ramp-box text-dark mx-1"></i><b>Check-In /
+                                        <img src="{{asset('storage/uploads/sample/ICons/Check-in-Boarding.png')}}" height="20px">
+                                        <b>Check-In /
                                             Boarding </b>
                                     </th>
                                 </tr>
@@ -2069,7 +2056,8 @@
                     <div class="tabLowerTrc1 tables-structure min-h-350px pb-0">
                         <div
                             class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25">
-                            <i class="fa-regular text-dark mx-1 fa-chart-bar"></i><b>Graph </b>
+                            <i class="fa-regular text-dark mx-1 fa-chart-bar"></i>
+                            <b>Graph </b>
                         </div>
                         <div id="kt_charts_6" class="min-h-300px w-100 ps-4 pe-6"></div>
                     </div>
@@ -2085,7 +2073,8 @@
                         <tr>
                             <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                 colspan="2">
-                                <i class="fa-solid text-dark mx-1 fa-plane"></i> <b>Feedback - Check-In / Gate /
+                                <img src="{{asset('storage/uploads/sample/ICons/fedback.png')}}">
+                                <b>Feedback - Check-In / Gate /
                                     Ramp / Other
                                 </b>
                             </th>
