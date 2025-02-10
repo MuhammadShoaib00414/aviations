@@ -22,7 +22,7 @@
         }
 
         .airline-option span.airline-option-icao {
-            width: 27px;
+            width: 30px;
         }
 
         .airport-option span.airport-option-iata {
@@ -30,7 +30,7 @@
         }
 
         .airport-option span.airport-option-icao {
-            width: 27px;
+            width: 30px;
         }
 
         input.error {
@@ -38,6 +38,10 @@
             /* Red border */
             background-color: #fdd;
             /* Light red background */
+        }
+
+        .iti {
+            width: 100%;
         }
     </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
@@ -194,7 +198,8 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="addairlineNum" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel">
+    <div class="modal fade" id="addairlineNum" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -337,7 +342,7 @@
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Phone</label>
-                                <input required type="text" name="phone_number" class="input rounded phonenew"
+                                <input required type="tel" name="phone_number" class="input rounded phonenew"
                                     id="phone_number">
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -490,40 +495,49 @@
 
     @push('scripts')
         <script>
-            document.addEventListener("DOMContentLoaded", function() {
-                var phoneInput = document.querySelector("#phone");
-
-                var iti = window.intlTelInput(phoneInput, {
-                    initialCountry: "de",
-                    preferredCountries: ["de", "es"],
-                    separateDialCode: true,
-                    utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/utils.js"
-                });
-                $(phoneInput).data("iti", iti);
-
-                phoneInput.addEventListener("input", function() {
-                    let formattedNumber = iti.getNumber(intlTelInputUtils.numberFormat.NATIONAL);
-                    if (formattedNumber) {
-                        input.value = formattedNumber;
-                    }
-                });
-                phoneInput.addEventListener("blur", function() {
-                    if (!iti.isValidNumber()) {
-                        alert("Invalid phone number for the selected country!");
-                        phoneInput.classList.add("error");
-                    } else {
-                        phoneInput.classList.remove("error");
-                    }
-                });
-                // Format phone number before form submission
-                document.querySelector("#addAirlineNumberForms").addEventListener("submit", function(event) {
-                    var phoneNumber = iti.getNumber();
-                    phoneInput.value = phoneNumber; // Set the formatted number before submitting
-                });
-            });
-        </script>
-        <script>
             $(document).ready(function() {
+                $('input[type="tel"]').each(function() {
+                    var id = $(this).attr('id');
+                    initializeIntlTelInput(id);
+                });
+
+                function initializeIntlTelInput(id = '') {
+                    var input = document.querySelector("#" + id);
+                    if (input) {
+                        if ($(input).hasClass("iti")) {
+                            $(input).intlTelInput("destroy");
+                        }
+
+                        var initialCountry = "de";
+                        var iti = window.intlTelInput(input, {
+                            initialCountry: initialCountry,
+                            preferredCountries: ["de", "es"],
+                            separateDialCode: true,
+                            utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",
+                        });
+
+                        // Validation on blur
+                        input.addEventListener("blur", function() {
+                            if (!iti.isValidNumber()) {
+                                alert("Invalid phone number for the selected country!");
+                                input.classList.add("error");
+                            } else {
+                                input.classList.remove("error");
+                            }
+                        });
+
+                        input.addEventListener("input", function() {
+                            let formattedNumber = iti.getNumber(intlTelInputUtils.numberFormat.NATIONAL);
+                            if (formattedNumber) {
+                                input.value = formattedNumber;
+                            }
+                        });
+
+                        $(input).data("iti", iti);
+                    } else {
+                        console.error("Phone input field (#" + id + ") not found in DOM.");
+                    }
+                }
                 $('#airline_id').select2({
                     dropdownParent: $('#addairlineNum'),
                     placeholder: "Select Airline",
@@ -579,10 +593,6 @@
                     const url = AirlineNumId ? `directory/airlines/${AirlineNumId}` :
                         '/telephone/directory/airlines/store';
                     const method = AirlineNumId ? 'PUT' : 'POST';
-
-                    //     if (AirlineNumId) {
-                    //         formData.append('_method', 'PUT');
-                    //     }
                     var formData = $(this).serialize();
 
                     $.ajax({
@@ -592,13 +602,8 @@
                         success: function(response) {
                             if (response.success) {
                                 $('#flash-message-container').html(response.flasher);
-                                // $('input[type="tel"]').each(function() {
-                                //     var id = $(this).attr('id');
-                                //     initializeIntlTelInput(id);
-                                // });
                                 $('#addAirlineNumberForms').trigger('reset');
                                 $('#airlineTelephoneTable').DataTable().ajax.reload(null, false);
-
                                 $('#addairlineNum').modal('hide');
 
                             } else {
@@ -613,86 +618,6 @@
                         }
                     });
                 });
-
-
-
-                // $('#contactForm').on('submit', function(e) {
-                //     e.preventDefault();
-
-
-
-
-                //     var formData = $(this).serialize();
-
-                //     $.ajax({
-                //         url: '{{ route('admin.save.contacts') }}',
-                //         method: 'POST',
-                //         data: formData,
-                //         headers: {
-                //             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                //         },
-                //         success: function(response) {
-                //             if (response.success) {
-                //                 $('#flash-message-container').html(response.flasher);
-                //                 $('input[type="tel"]').each(function() {
-                //                     var id = $(this).attr('id');
-                //                     initializeIntlTelInput(id);
-                //                 });
-                //             } else {
-                //                 alert('Error saving contacts.');
-                //             }
-                //         },
-                //         error: function(xhr) {
-                //             console.log('AJAX error:', xhr);
-                //             $('#flash-message-container').html(
-                //                 'An error occurred. Please try again.');
-                //             alert('An error occurred. Please try again.');
-                //         }
-                //     });
-                // });
-                // AirlineCode
-                // $("#addAirlineNumberForms").submit(function(event) {
-                //     event.preventDefault();
-
-                //     var form = $("#addAirlineNumberForms")[0];
-                //     var formData = new FormData(form);
-                //     console.log('form',formData);
-                //     $("#btnSubmit").prop("disabled", true);
-
-                //     const AirlineNumId = $('#AirlineNumId').val();
-                //     const url = AirlineNumId ? `directory/airlines/${AirlineNumId}` :
-                //         'directory/airlines/store';
-                //     const method = AirlineNumId ? 'PUT' : 'POST';
-
-                //     if (AirlineNumId) {
-                //         formData.append('_method', 'PUT');
-                //     }
-                //     // console.log(airportFormData);
-                //     $.ajax({
-                //         url: url,
-                //         type: AirlineNumId,
-                //         data: formData,
-                //         processData: false,
-                //         contentType: false,
-                //         success: function(response) {
-                //             $('#flash-message-container').html(response.flasher);
-                //             $('#addairlineNum').modal('hide');
-                //             $('#airlineTelephoneTable').DataTable().ajax.reload(null, false);
-                //             $('#AirlineNum').val(response.id);
-                //             $('#airline_id').val(response.airline_id);
-                //             $('#departments').val(response.department_id);
-                //             $('#phone_number').val(response.phone_number);
-                //             $('#email').val(response.email);
-                //             $('#location').val(response.location);
-                //             $("#btnSubmit").prop("disabled", false);
-                //             $('#addAirlineNumberForms')[0].reset();
-                //         },
-                //         error: function(xhr) {
-                //             console.error(xhr);
-                //         }
-                //     });
-
-                // });
 
                 $('#airlineTelephoneTable').DataTable({
                     serverSide: false,
@@ -828,16 +753,19 @@
                     var airportForm = $("#addAirportNumberForm")[0];
                     var airportFormData = new FormData(airportForm);
 
-
                     $("#airportSubmitButton").prop("disabled", true);
 
-                    const AirportNumber_id = $('#AirportNumber_id').val();
-                    const url = AirportNumber_id ? `directory/airports/${AirportNumber_id}`:'directory/airports/store';
+                    const AirportNumber_id = $('#AirportNumber_id').val(); // Get the hidden field value
 
-                    const method = AirportNumber_id ? 'PUT' : 'POST';
+                    let url, method;
 
-                    if (AirportNumber_id) {
+                    if (AirportNumber_id) { // If ID exists, update
+                        url = `directory/airports/${AirportNumber_id}`;
+                        method = 'PUT';
                         airportFormData.append('_method', 'PUT');
+                    } else { // If ID does not exist, create new
+                        url = 'directory/airports/store';
+                        method = 'POST';
                     }
 
                     $.ajax({
@@ -854,8 +782,10 @@
                             $('#addairportNum').modal('hide');
                             $('#airportTelephoneTable').DataTable().ajax.reload(null, false);
                             $("#airportSubmitButton").prop("disabled", false);
-                            $('#addAirportNumberForm')[0]
-                                .reset(); // Reset form after successful submission
+
+                            // Reset form and AirportNumber_id field to avoid overwriting
+                            $('#addAirportNumberForm').trigger('reset');
+                            $('#AirportNumber_id').val('');
                         },
                         error: function(xhr) {
                             console.error(xhr);
@@ -920,11 +850,13 @@
                     ]
                 });
 
-                $('#addairportNum').on('hidden.bs.modal', function() {
+                $('#addairportNumButton').on('click', function() {
+                    $('#addAirportNumberForm')[0].reset();
+                    $('#addAirportNumberForm').attr('action', '/directory/airports/store');
+                    $("input[name='_method']").remove();
                     $('#addEditModalTitleAirport').text('Add Airport Number');
-                    $('#addAirportNumberForms')[0].reset();
-                    $('#addAirportNumberForms').attr('action', '/directory/airports/store');
-                    $("input[name='_method']").remove(); // Remove the _method field
+                    $('#airport_id').val('').trigger('change.select2');
+
                 });
 
                 $('#airportTelephoneTable').on('click', '.editAirportTelephone', function() {
