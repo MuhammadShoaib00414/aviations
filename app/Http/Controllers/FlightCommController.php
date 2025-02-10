@@ -931,7 +931,7 @@ class FlightCommController extends Controller
 
     public function check_in_save(Request $request)
     {
-        //        return $request->all();
+//                return $request->all();
 
         $ckin_staff_ids = [];
         $ckin_staff_names = [];
@@ -954,6 +954,19 @@ class FlightCommController extends Controller
                 $gate_staff_names[] = $gate_staff['name'];
             }
         }
+
+        $gate_spvr_ids =[];
+        $gate_spvr_staff_names =[];
+        $gate_spvrs = $request->gate_spvr;
+
+        if (!empty($gate_spvrs)) {
+            $gate_spvrs = json_decode($gate_spvrs, true);
+            foreach ($gate_spvrs as $key => $gate_spvr) {
+                $gate_spvr_ids[] = $gate_spvr['id'];
+                $gate_spvr_staff_names[] = $gate_spvr['name'];
+            }
+        }
+
 
         $spvr_ids = [];
         $spvr_names = [];
@@ -991,6 +1004,8 @@ class FlightCommController extends Controller
             'ckin_staff_names' => count($ckin_staff_names) > 0 ? json_encode($ckin_staff_names) : null,
             'gate_staff' => count($gate_staff_ids) > 0 ? json_encode($gate_staff_ids) : null,
             'gate_staff_names' => count($gate_staff_names) > 0 ? json_encode($gate_staff_names) : null,
+            'gate_spvr_staff' => count($gate_spvr_ids) > 0 ? json_encode($gate_spvr_ids) : null,
+            'gate_spvr_staff_names' => count($gate_spvr_staff_names) > 0 ? json_encode($gate_spvr_staff_names) : null,
             'spvr' => count($spvr_ids) > 0 ? json_encode($spvr_ids) : null,
             'spvr_names' => count($spvr_names) > 0 ? json_encode($spvr_names) : null,
             'spvr_remark' => $request->spvr_remarks,
@@ -1313,7 +1328,8 @@ class FlightCommController extends Controller
 
             if ($flight_details['flight']['capacity_m'] != null) {
                 $second_group .= '<td>M</td>';
-            } elseif ($flight_details['flight']['capacity_y'] != null) {
+            }
+            elseif ($flight_details['flight']['capacity_y'] != null) {
                 $second_group .= '<td>Y</td>';
             } elseif ($flight_details['airline']['flag_mvt_ldm'] == 1) {
                 $second_group .= '<td>Y</td>';
@@ -1492,7 +1508,7 @@ class FlightCommController extends Controller
         $spvr_remarks = $request->spvr_remarks ?? null;
 
         $group_4 = "";
-        if (count($ckin_staff_names) > 0 || count($gate_staff_names) || count($spvr_names) || !empty($spvr_remarks)) {
+        if (count($ckin_staff_names) > 0 || count($gate_staff_names)  || count($gate_spvr_staff_names)  || count($spvr_names) || !empty($spvr_remarks)) {
 
             $ckin_staff_names = count($ckin_staff_names) > 0 ? $ckin_staff_names : $ckin_exist->ckin_staff_names ?? '';
             $ckin_staff_names_str = "";
@@ -1513,6 +1529,17 @@ class FlightCommController extends Controller
                 }
                 foreach ($gate_staff_names as $key => $gate_staff_name) {
                     $gate_staff_names_str .= $gate_staff_name . ', ';
+                }
+            }
+
+            $gate_spvr_staff_names = count($gate_spvr_staff_names) > 0 ? $gate_spvr_staff_names : $ckin_exist->gate_spvr_staff_names ?? '';
+            $gate_spvr_staff_names_str = "";
+            if(!empty($gate_spvr_staff_names)){
+                if (gettype($gate_spvr_staff_names) === 'string') {
+                    $gate_spvr_staff_names = json_decode($gate_spvr_staff_names);
+                }
+                foreach ($gate_spvr_staff_names as $key => $gate_spvr_staff_name) {
+                    $gate_spvr_staff_names_str .= $gate_spvr_staff_name . ', ';
                 }
             }
 
@@ -1542,6 +1569,13 @@ class FlightCommController extends Controller
                 $group_4 .= '<tr>
                             <td>GATE:</td>
                             <td>' . $gate_staff_names_str . '</td>
+                        </tr>';
+            }
+
+            if (!empty($gate_spvr_staff_names_str)) {
+                $group_4 .= '<tr>
+                            <td>GATE SPVR:</td>
+                            <td>' . $gate_spvr_staff_names_str . '</td>
                         </tr>';
             }
 
