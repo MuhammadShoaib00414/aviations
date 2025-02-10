@@ -2,11 +2,42 @@
     @section('title')
         Delay Codes
     @endsection
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/css/select2.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/js/select2.min.js"></script>
+
     <div id="flash-message-container">
         {!! Flasher::render() !!}
         <!-- Initial message rendering if available -->
     </div>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+  <style>
+           
+           .select2-results__option {
+            font-size: 12px
+        }
+
+        .select2-container .select2-selection--single .select2-selection__rendered {
+            padding-left: 3px !important;
+        }
+        .ms-options-wrap {
+        display: flex;
+        justify-content: center
+    }
+    #tabreports .select2-container--bootstrap5 .select2-selection__clear{
+        right: 1rem !important;
+    }
+
+    .airline-option span {display: inline-block;}
+    .airline-option span.airline-option-iata {width: 20px;}
+    .airline-option span.airline-option-icao {width: 27px;}
+    .airport-option span {display: inline-block;}
+    .airport-option span.airport-option-iata {width: 35px;}
+    .airport-option span.airport-option-icao {width: 30px;}
+    .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
+    margin-top: 5px;
+}
+  </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -219,7 +250,7 @@
                         <div class="col-sm-12 d-flex mt-2">
                             <label class=" w-200px">Airline</label>
                             <div class="input-group">
-                                <input list="airlineDatalistdelay" name="airlines_delay" id="airlines_delay"
+                                {{-- <input list="airlineDatalistdelay" name="airlines_delay" id="airlines_delay"
                                     class="input rounded" placeholder="Select Airline" />
                                 <datalist id="airlineDatalistdelay">
                                     @foreach ($airlines as $airline)
@@ -227,8 +258,16 @@
                                             {{ $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name }}
                                         </option>
                                     @endforeach
-                                </datalist>
-
+                                </datalist> --}}
+                                <select class="input rounded h-25px" id="airlines_delay" name="airlines_delay">
+                                    <option value="" selected disabled>Select airline</option>
+                                    @foreach ($airlines as $airline)
+                                        <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                            data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                            {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
                         <!-- <div class="col-sm-12 d-flex mt-2">
@@ -376,14 +415,23 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-200px">Airline</label>
                             <div class="input-group" class="input rounded h-25px">
-                                <input list="airlineDatalistdelay2" name="airlines_delay2" id="airlines_delay2"
+                                {{-- <input list="airlineDatalistdelay2" name="airlines_delay2" id="airlines_delay2"
                                     class="input rounded" placeholder="Select Airline">
                                 <datalist id="airlineDatalistdelay2">
                                     @foreach ($airlines as $airline)
                                         <option data-id="{{ $airline->id }}">{{ $airline->iata }} |
                                             {{ $airline->icao }} | {{ $airline->name }}</option>
                                     @endforeach
-                                </datalist>
+                                </datalist> --}}
+                                <select class="input rounded h-25px" id="airlines_delay2" name="airlines_delay2">
+                                    <option value="" selected disabled>Select airline</option>
+                                    @foreach ($airlines as $airline)
+                                        <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                            data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                            {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
 
@@ -472,6 +520,78 @@
         {{-- <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
         <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script> --}}
         <script>
+               $(document).ready(function() {
+        $('#airlines_delay').select2({
+            minimumResultsForSearch: Infinity,
+            dropdownAutoWidth: true,
+            templateResult: formatOption, // Customize option appearance
+            templateSelection: formatSelection // Customize selected item
+        });
+
+        // Format options with minimized spacing
+        function formatOption(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+
+            return $(
+                `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                    <span>|</span>
+                    <span>${name}</span>
+                </div>`
+            );
+        }
+
+        // Format the selected option
+        function formatSelection(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+
+            return `${iata} | ${icao} | ${name}`;
+        }
+
+
+        $('#airlines_delay2').select2({
+            minimumResultsForSearch: Infinity,
+            dropdownAutoWidth: true,
+            templateResult: formatOption, // Customize option appearance
+            templateSelection: formatSelection // Customize selected item
+        });
+
+        // Format options with minimized spacing
+        function formatOption(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+
+            return $(
+                `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                    <span>|</span>
+                    <span>${name}</span>
+                </div>`
+            );
+        }
+
+        // Format the selected option
+        function formatSelection(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+
+            return `${iata} | ${icao} | ${name}`;
+        }
+    });
             $(document).ready(function() {
                 $('#editnewGroup').prop('disabled', true);
 
@@ -525,7 +645,7 @@
                 });
 
                 $('#addNewDelayButton').on('click', function() {
-                    autofillActiveAirline();
+                    // autofillActiveAirline();
                     clearFormFields();
                 });
 
@@ -674,23 +794,24 @@
                     var descriptionLocal = $('input[name="description_local"]').val();
                     var explanation = $('input[name="explanation"]').val();
                     var explanationLocal = $('input[name="explanation_local"]').val();
-                    var airlineInput = $('input[name="airlines_delay"]');
-                    var selectedAirlineId = getSelectedAirlineId(airlineInput, '#airlineDatalistdelay');
+                    var airlineInput = $('select[name="airlines_delay"]');
+                    // console.log(airlineInput.val())
+                    // var selectedAirlineId = getSelectedAirlineId(airlineInput, '#airlineDatalistdelay');
 
-                    function getSelectedAirlineId(inputElement, datalistId) {
-                        var enteredValue = inputElement.val().trim().toLowerCase();
-                        var matchingOption = $(datalistId + ' option').filter(function() {
-                            return $(this).val().trim().toLowerCase() === enteredValue;
-                        });
+                    // function getSelectedAirlineId(inputElement, datalistId) {
+                    //     var enteredValue = inputElement.val().trim().toLowerCase();
+                    //     var matchingOption = $(datalistId + ' option').filter(function() {
+                    //         return $(this).val().trim().toLowerCase() === enteredValue;
+                    //     });
 
-                        if (matchingOption.length > 0) {
-                            var selectedAirlineId = matchingOption.data('id');
-                            console.log("Selected Airline ID: " + selectedAirlineId);
-                            return selectedAirlineId;
-                        } else {
-                            return null;
-                        }
-                    }
+                    //     if (matchingOption.length > 0) {
+                    //         var selectedAirlineId = matchingOption.data('id');
+                    //         console.log("Selected Airline ID: " + selectedAirlineId);
+                    //         return selectedAirlineId;
+                    //     } else {
+                    //         return null;
+                    //     }
+                    // }
 
                     var selectedGroup = $('#delayCodeGroupsDropdown').val();
                     var newGroup = $('input[name="new_group"]').val();
@@ -707,7 +828,7 @@
                             description_local: descriptionLocal,
                             explanation: explanation,
                             explanation_local: explanationLocal,
-                            airline: selectedAirlineId,
+                            airline: airlineInput.val(),
                             group: groupValue,
                             group_local: newGroupLocal,
                             email_notification_group_id: emailNotificationGroupId,
@@ -744,7 +865,7 @@
 
                 $(document).on('click', '#edit-delay', function() {
                     var airlines_delay2 = {!! json_encode($airlines) !!};
-
+                    // console.log(airlines_delay2);
 
                     // function populateairlineDatalistdelay(datalist, airlines) {
                     //     $(datalist).empty();
@@ -756,14 +877,14 @@
                     //     });
                     // }
 
-                    function populateairlineDatalistdelay(datalist, airlines) {
-                        $(datalist).empty();
-                        $.each(airlines, function(index, airline) {
-                            var optionText = airline.icao + '|' + airline.iata + '|' + airline.name;
-                            $(datalist).append('<option data-id="' + airline.id + '">' + optionText +
-                                '</option>');
-                        });
-                    }
+                    // function populateairlineDatalistdelay(datalist, airlines) {
+                    //     $(datalist).empty();
+                    //     $.each(airlines, function(index, airline) {
+                    //         var optionText = airline.icao + '|' + airline.iata + '|' + airline.name;
+                    //         $(datalist).append('<option data-id="' + airline.id + '">' + optionText +
+                    //             '</option>');
+                    //     });
+                    // }
 
                     var editId = $(this).data('id');
 
@@ -783,15 +904,17 @@
                             $('#editexplanationLocal').val(data.explanation_local);
 
 
-                            $('#airlineDatalistdelay2 option').each(function() {
-                                if ($(this).data('id') == data.airline) {
-                                    $('#airlines_delay2').val($(this).text());
-                                    return false;
-                                }
-                            });
+                            // $('#airlineDatalistdelay2 option').each(function() {
+                            //     if ($(this).data('id') == data.airline) {
+                            //         $('#airlines_delay2').val($(this).text());
+                            //         return false;
+                            //     }
+                            // });
 
-                            populateairlineDatalistdelay('#airlineDatalistdelay2', airlines_delay2);
-                            $('#airlines_delay2').attr('list', 'airlineDatalistdelay2');
+                            // populateairlineDatalistdelay('#airlineDatalistdelay2', airlines_delay2);
+                            // $('#airlines_delay2').attr('list', 'airlineDatalistdelay2');
+                            $('#airlines_delay2').val(data.airline).trigger(
+                                'change');
                             $('#editdelayCodeGroupsDropdown').val(data.delay_code_group_id).trigger(
                                 'change');
                             $('#editnewGroupLocal').val(data.group_local);
@@ -819,23 +942,23 @@
                     var newGroup = $('#editnewGroup').val();
                     var groupValue = selectedGroup !== '' ? selectedGroup : newGroup;
 
-                    var airlineInput = $('input[name="airlines_delay2"]');
-                    var selectedAirlineId = getSelectedAirlineId(airlineInput, '#airlineDatalistdelay2');
+                    var airlineInput = $('select[name="airlines_delay2"]').val();
+                    // var selectedAirlineId = getSelectedAirlineId(airlineInput, '#airlineDatalistdelay2');
 
-                    function getSelectedAirlineId(inputElement, datalistId) {
-                        var enteredValue = inputElement.val().trim().toLowerCase();
-                        var matchingOption = $(datalistId + ' option').filter(function() {
-                            return $(this).val().trim().toLowerCase() === enteredValue;
-                        });
+                    // function getSelectedAirlineId(inputElement, datalistId) {
+                    //     var enteredValue = inputElement.val().trim().toLowerCase();
+                    //     var matchingOption = $(datalistId + ' option').filter(function() {
+                    //         return $(this).val().trim().toLowerCase() === enteredValue;
+                    //     });
 
-                        if (matchingOption.length > 0) {
-                            var selectedAirlineId = matchingOption.data('id');
-                            console.log("Selected Airline ID: " + selectedAirlineId);
-                            return selectedAirlineId;
-                        } else {
-                            return null;
-                        }
-                    }
+                    //     if (matchingOption.length > 0) {
+                    //         var selectedAirlineId = matchingOption.data('id');
+                    //         console.log("Selected Airline ID: " + selectedAirlineId);
+                    //         return selectedAirlineId;
+                    //     } else {
+                    //         return null;
+                    //     }
+                    // }
 
                     $.ajax({
                         url: "{{ route('admin.airline.delaycodes.update', ['id' => ':id']) }}".replace(
@@ -849,7 +972,7 @@
                             editdescription_local: $('#editdescriptionLocal').val(),
                             editexplanation: $('#editexplanation').val(),
                             editexplanation_local: $('#editexplanationLocal').val(),
-                            editairline: selectedAirlineId,
+                            editairline: airlineInput,
                             editgroup: groupValue,
                             editnew_group_local: $('#editnewGroupLocal').val(),
                             editemail_notification_group_id: $('#editemailNotificationGroupsDropdown')

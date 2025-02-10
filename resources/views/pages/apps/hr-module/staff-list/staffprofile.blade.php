@@ -4,6 +4,7 @@
     <link rel="stylesheet" href="{{ asset('hrm/assets/css/plugins/datepicker-bs5.min.css') }}">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js"></script>
+    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
     @php
         $profile = \App\Models\Utility::get_file('uploads/avatar/');
     @endphp

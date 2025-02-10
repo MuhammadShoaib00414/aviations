@@ -348,7 +348,7 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
             // ->middleware('can:Staff List Create');
             Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Add New Staff');
             Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store');
-            // Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
+            Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
             Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff List');
             Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List');
             Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index')->middleware('can:Departments');
