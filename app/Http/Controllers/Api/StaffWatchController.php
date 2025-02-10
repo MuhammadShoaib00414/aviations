@@ -1629,7 +1629,23 @@ class StaffWatchController extends Controller
 
         }else{
             if($rowData[0]=='emp'){
-                StaffSequence::where('id', $id)->update(['employee_id' => $rowData[1], 'row' => 0]);
+
+                $staffSequence = StaffSequence::where('id', $id)->first();
+                $airline_id    = $staffSequence->airline_id;
+                $employee = Employee::with('user.staffAirlineServices')
+                                    ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+                                        $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
+                                    })
+                    ->where('is_active', 1)
+                    ->where('id', $rowData[1])
+                    ->first();
+
+                if (isset($employee) && $employee->user->staffAirlineServices()->where('service_id', $staffSequence->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()) {
+                    StaffSequence::where('id', $id)->update(['employee_id' => $rowData[1], 'row' => 0]);
+                }else{
+                    return response()->json(['success' => false, 'message' => 'Not Allowed. ']);
+                }
+                //StaffSequence::where('id', $id)->update(['employee_id' => $rowData[1], 'row' => 0]);
             }else{
                 StaffSequence::where('id', $id)->update(['row' => $rowData[1], 'employee_id' => 0]);
             }
