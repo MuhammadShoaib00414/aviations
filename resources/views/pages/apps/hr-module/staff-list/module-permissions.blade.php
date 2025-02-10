@@ -20,7 +20,7 @@
                         <div class="d-flex">
                             <!-- onchange="fetchAirportsByAirlines()" -->
                             <div class="input-group justify-content-center">
-                                <select name="airline_id[]" onchange="fetchAirportsByAirlines()"
+                                {{-- <select name="airline_id[]" onchange="fetchAirportsByAirlines()"
                                     class="form-select rounded multi-select multiselect" multiple id="airline-select">
                                     <!-- <option value="">Select Airline</option> -->
                                     @foreach ($airlines as $airline)
@@ -28,7 +28,14 @@
                                             {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
                                         </option>
                                     @endforeach
+                                </select> --}}
+                                <select autocomplete="off" class="input rounded" onchange="fetchAirportsByAirlines()" name="airline_id[]" data-close-on-select="false" data-placeholder="Select Options" data-allow-clear="true" id="airline-select" multiple="multiple">
+                                    <option value="select-all" class="airline-option">select all</option>
+                                    @foreach ($airlines as $airline)
+                                    <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}"><span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
+                                    @endforeach
                                 </select>
+
                             </div>
                         </div>
                     </div>
@@ -108,6 +115,53 @@
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script>
+            $('#airline-select').select2({
+
+dropdownAutoWidth: true,
+templateResult: formatAirlineOption,
+templateSelection: formatAirlineOption,
+//closeOnSelect: false // Allow multiple selections without closing the dropdown
+});
+
+function formatAirlineOption(option) {
+if (!option.id) {
+    return option.text;
+}
+if (option.text === "select all") {
+    var $option = $('<div class="airline-option">Select All</div>');
+}else{
+    var $option = $(
+        '<div class="airline-option">' +
+        '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+        '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+        option.text.split('|')[2].trim() +
+        '</div>'
+    );
+}
+return $option;
+}
+
+$('#airline-select').on('select2:select', function(e) {
+const selectedValue = e.params.data.id;
+const $select = $(this);
+if (selectedValue === "select-all") {
+    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
+    $select.trigger('change');
+    $select.select2("close");
+}
+});
+
+$('#airline-select').on('change', function() {
+const $select = $(this);
+const numSelected = $select.select2('data').length;
+const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
+$select.find('option[value="select-all"]').prop('selected', allSelected);
+if (numSelected > 0) {
+    $select.next('span.select2').find('ul').html(function() {
+        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+    });
+}
+});
         function initializeMultiSelect() {
             $('.multiselect').multiselect({
                 columns: 1,
@@ -120,13 +174,14 @@
             });
         }
 
-        $(document).ready(function() {
-            $('.select2').select2();
-            $('#designation_id').select2();
-            $('#report_id').select2();
-            $('#department_id').select2();
-            $('#branch_id').select2();
-        });
+        // $(document).ready(function() {
+        //     $('#airline-select').select2();
+        //     $('.select2').select2();
+        //     $('#designation_id').select2();
+        //     $('#report_id').select2();
+        //     $('#department_id').select2();
+        //     $('#branch_id').select2();
+        // });
 
         function initDateTimePicker() {
             $(".datetimepicker-input").datetimepicker({
