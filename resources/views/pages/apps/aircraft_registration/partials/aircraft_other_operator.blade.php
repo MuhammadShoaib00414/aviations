@@ -1,11 +1,10 @@
 
 
-<div class="row mt-2">
 
-    <div class="row mt-2 pe-0">
+    <div class="row mt-2">
 
 
-        <div class="col-lg-8 col-sm-6 mt-1 m-t-1 pe-0">
+        <div class="col-lg-12 col-sm-6 mt-1 m-t-1 ">
             <div class="d-flex justify-content-end exportBtns">
 
                 <button type="button" class="submitButton mt-0 submitButton-red me-3" id="bulk-delete-btn">
@@ -44,7 +43,6 @@
             </div>
         </div>
     </div>
-</div>
 <div class="data-table table-responsive  ">
     <div class="scroll-buttons">
         <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollLeft">

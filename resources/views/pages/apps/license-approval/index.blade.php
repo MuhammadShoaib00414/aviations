@@ -511,7 +511,7 @@
                         },
                         {
                             "data": "notification",
-                            class: "text-nowrap px-5",
+                            class: "text-nowrap px-5 text-center",
                             render: function(data, type, row) {
                                 if (data === 1) {
                                     return '<span class="badge badge-light-success">Yes</span>';
@@ -614,7 +614,7 @@
                         },
                         {
                             "data": "notification",
-                            class: "text-nowrap px-5",
+                            class: "text-nowrap px-5 text-center",
                             render: function(data, type, row) {
                                 if (data === 1) {
                                     return '<span class="badge badge-light-success">Yes</span>';
@@ -718,7 +718,7 @@
                         },
                         {
                             "data": "notification",
-                            class: "text-nowrap px-5",
+                            class: "text-nowrap px-5 text-center",
                             render: function(data, type, row) {
                                 if (data === 1) {
                                     return '<span class="badge badge-light-success">Yes</span>';
@@ -822,7 +822,7 @@
                         },
                         {
                             "data": "notification",
-                            class: "text-nowrap px-5",
+                            class: "text-nowrap px-5 text-center",
                             render: function(data, type, row) {
                                 if (data === 1) {
                                     return '<span class="badge badge-light-success">Yes</span>';
@@ -834,7 +834,7 @@
 
                         {
                             "data": null,
-                            "class": "text-nowrap",
+                            "class": "text-nowrap text-center",
                             "orderable": false,
                             "searchable": false,
 
@@ -924,7 +924,7 @@
                         },
                         {
                             "data": "notification",
-                            class: "text-nowrap px-5",
+                            class: "text-nowrap px-5 text-center",
                             render: function(data, type, row) {
                                 return data === 1 ?
                                     '<span class="badge badge-light-success">Yes</span>' :
@@ -933,7 +933,7 @@
                         },
                         {
                             "data": null,
-                            "class": "text-nowrap",
+                            "class": "text-nowrap text-center",
                             "orderable": false,
                             "searchable": false,
 
