@@ -84,9 +84,9 @@
                     </div>
 
 
-                    <div class="progressBars w-100">
+                    <div class="progressBars w-100 ms-2">
                         @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'above_60_min' => 'bg-pink'] as $key => $color)
-                            <div class="d-flex align-items-center w-100 float-end">
+                            <div class="d-flex align-items-center w-100 float-end justify-content-between">
                             <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                 {{ ucfirst(str_replace('_', ' ', $key)) }}
                             </span>
@@ -98,9 +98,11 @@
                                         </div>
                                     </div>
                                 </div>
-                                <span class="text-gray-500 fw-semibold ms-3">
-                                {{ $data[$key] }}
-                            </span>
+                                <div class="w-35px">
+                                    <span class="text-gray-500 fw-semibold ms-3">
+                                    {{ $data[$key] }}
+                                </span>
+                                </div>
                             </div>
                         @endforeach
                     </div>
