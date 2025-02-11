@@ -382,18 +382,6 @@
                 background: #016064d6 !important
             }
 
-            #loader {
-                text-align: center;
-                background: rgb(0 0 0 / 31%);
-                position: fixed;
-                z-index: 100000;
-                height: 100vh;
-                width: 100%;
-                top: 0px;
-                backdrop-filter: blur(3px);
-                left: 0;
-                display: none;
-            }
             .w-190{
                 width: 190px;
             }
