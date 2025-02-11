@@ -407,7 +407,8 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
         Route::post('/hr/delete-employee-airline', [StaffController::class, 'deleteEmployeeAirline'])->name('deleteEmployeeAirline');
 
-        // Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
+        Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
+        Route::get('/hr/read-sign/{id}/change', [StaffController::class, 'getReadAndSignsData'])->name('readsign.data');
 
         Route::get('/hr/profileview/{id}', [StaffController::class, 'profiles'])->name('profile.user');
 
