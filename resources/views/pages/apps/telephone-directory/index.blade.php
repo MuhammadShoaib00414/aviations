@@ -22,7 +22,7 @@
         }
 
         .airline-option span.airline-option-icao {
-            width: 27px;
+            width: 30px;
         }
 
         .airport-option span.airport-option-iata {
@@ -30,9 +30,21 @@
         }
 
         .airport-option span.airport-option-icao {
-            width: 27px;
+            width: 30px;
+        }
+
+        input.error {
+            border: 2px solid red;
+            /* Red border */
+            background-color: #fdd;
+            /* Light red background */
+        }
+
+        .iti {
+            width: 100%;
         }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
 
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -95,9 +107,11 @@
                             <th class="text-center align-middle text-nowrap px-5">Airline </th>
                             <th class="text-center align-middle text-nowrap px-2 w-25px">IATA</th>
                             <th class="text-center align-middle text-nowrap px-5">Location</th>
+                            <th class="text-center align-middle text-nowrap px-5">Name</th>
                             <th class="text-center align-middle text-nowrap px-5">Department</th>
                             <th class="text-center align-middle text-nowrap px-5">Phone</th>
                             <th class="text-center align-middle text-nowrap px-5">Email</th>
+                            <th class="text-center align-middle text-nowrap px-5">Sita</th>
                             <th class="text-center align-middle text-nowrap px-5">Action</th>
                         </tr>
                     </thead>
@@ -110,7 +124,7 @@
         <div class="tab-pane fade tableStandard" id="AirportTab" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="add-button  col-lg-3 col-sm-6 text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#addairportNum" fdprocessedid="595jpq" id="addairportNumButton">
+                    data-bs-target="#addairportNum" id="addairportNumButton">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add Airport Number
                 </button>
@@ -122,7 +136,7 @@
                             <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
                             <th class="text-center align-middle text-nowrap px-5">Name</th>
                             <th class="text-center align-middle text-nowrap px-2 w-25px">IATA</th>
-                            <th class="text-center align-middle text-nowrap px-5">Location</th>
+                            <th class="text-center align-middle text-nowrap px-5">Airport</th>
                             <th class="text-center align-middle text-nowrap px-5">Department</th>
                             <th class="text-center align-middle text-nowrap px-5">Phone</th>
                             <th class="text-center align-middle text-nowrap px-5">Email</th>
@@ -137,13 +151,13 @@
         <div class="tab-pane fade tableStandard" id="VendorsTAb" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="add-button  col-lg-3 col-sm-6 text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#addsupplier" fdprocessedid="595jpq">
+                    data-bs-target="#addsupplier" id="addSupplierNumButton">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add Supplier Number
                 </button>
             </div>
             <div class="data-table table-responsive  ">
-                <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
+                <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="supplierTelephoneTable">
                     <thead>
                         <tr>
                             <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
@@ -224,28 +238,49 @@
                                     </select>
                                 </div>
                             </div>
+
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Location</label>
-                                <input required type="text" name="location" class="input rounded">
+                                <label class="w-175px">Name</label>
+                                <input required type="text" name="contact_name" class="input rounded"
+                                    id="contact_name">
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Department</label>
-                                <select name="department_id" class="input rounded h-25px" id="departments">
-                                    <option></option>
-                                    @foreach ($departments as $department)
-                                        <option value="{{ $department->id }}">
-                                            {{ $department->name }}
+                                <input required type="text" name="department_id" class="input rounded"
+                                    id="departments">
+                            </div>
+
+                            {{-- <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Phone</label>
+                                <input required type="tel" name="phone_number" class="input rounded">
+                            </div> --}}
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Phone</label>
+                                <input required type="tel" name="phone_number" id="phone"
+                                    class="input rounded">
+                            </div>
+
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Email</label>
+                                <input required type="email" name="email" class="input rounded">
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Airport</label>
+                                <select autocomplete="off" class="input rounded h-25px" data-close-on-select="true"
+                                    data-placeholder="Select airport" data-allow-clear="true" id="airport_ids"
+                                    name="location">
+                                    <option></option> <!-- Placeholder for "select one" behavior -->
+                                    @foreach ($airports as $airport)
+                                        <option value="{{ $airport->id }}" class="airport-option"
+                                            data-iata="{{ $airport->iata_code ?? 'X' }}">
+                                            {{ $airport->iata_code ?? 'X' }}
                                         </option>
                                     @endforeach
                                 </select>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Phone</label>
-                                <input required type="text" name="phone_number" class="input rounded">
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Email</label>
-                                <input required type="email" name="email" class="input rounded">
+                                <label class="w-175px">Sita</label>
+                                <input required type="text" name="sita" class="input rounded">
                             </div>
                         </div>
                     </div>
@@ -302,18 +337,13 @@
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Department</label>
-                                <select name="department_id" class="input rounded h-25px" id="department_id">
-                                    <option></option>
-                                    @foreach ($departments as $department)
-                                        <option value="{{ $department->id }}">
-                                            {{ $department->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
+                                <input required type="text" name="department_id" class="input rounded"
+                                    id="department_id">
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Phone</label>
-                                <input required type="text" name="phone_number" class="input rounded" id="phone_number">
+                                <input required type="tel" name="phone_number" class="input rounded phonenew"
+                                    id="phone_number">
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Email</label>
@@ -335,9 +365,83 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitleSupplier">
+                            Add Supplier / Vendor Number
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <form id="addSupplierNumberForm">
+                    @csrf
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <div class="col-sm-12 d-flex  mt-4">
+                                <input type="hidden" name="SupplierNum_Id" id="SupplierNumber_id">
+                                <label class="w-175px">Company Name</label>
+                                <div class="input-group">
+                                    <input required="" type="text" name="supplier" autocomplete="off"
+                                        class="input rounded" value="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex  mt-4">
+                                <label class="w-175px">Name</label>
+                                <div class="input-group">
+                                    <input required="" type="text" name="supplier_name" autocomplete="off"
+                                        class="input rounded" value="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex  mt-4">
+                                <label class="w-175px">Location</label>
+                                <div class="input-group">
+                                    <input required="" type="text" name="location" autocomplete="off"
+                                        class="input rounded" value="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex  mt-4">
+                                <label class="w-175px">Department</label>
+                                <div class="input-group">
+                                    <input required="" type="text" name="department_id" autocomplete="off"
+                                        class="input rounded" value="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex  mt-4">
+                                <label class="w-175px">Phone</label>
+                                <div class="input-group">
+                                    <input required="" type="tel" name="phone_number" autocomplete="off" id="suuplierPhone"
+                                        class="input rounded" value="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex  mt-4">
+                                <label class="w-175px">Email</label>
+                                <div class="input-group">
+                                    <input required="" type="text" name="email" autocomplete="off"
+                                        class="input rounded" value="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer pt-0">
+                        <button
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center"
+                            id="supplierSubmitButton">Save<i class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="addstaffNum" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add Supplier/Vendor Number
+                        Add Staff Number
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -346,13 +450,6 @@
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
-                        <div class="col-sm-12 d-flex  mt-4">
-                            <label class="w-175px">Company Name</label>
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded" value="">
-                            </div>
-                        </div>
                         <div class="col-sm-12 d-flex  mt-4">
                             <label class="w-175px">Name</label>
                             <div class="input-group">
@@ -398,83 +495,66 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="addstaffNum" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add Staff Number
-                    </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body py-2">
-                    <div class="row">
-                        <div class="col-sm-12 d-flex  mt-4">
-                            <label class="w-175px">Name</label>
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded" value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex  mt-4">
-                            <label class="w-175px">Loaction</label>
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded" value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex  mt-4">
-                            <label class="w-175px">Department</label>
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded" value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex  mt-4">
-                            <label class="w-175px">Phone</label>
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded" value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex  mt-4">
-                            <label class="w-175px">Email</label>
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded" value="">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer pt-0">
-                    <button
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
-                            class="fa-save fa-solid"></i></button>
-                </div>
-            </div>
-        </div>
-    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js"></script>
 
     @push('scripts')
         <script>
             $(document).ready(function() {
+                $('input[type="tel"]').each(function() {
+                    var id = $(this).attr('id');
+                    if (id) { // Ensure ID is not empty or undefined
+                        initializeIntlTelInput(id);
+                    } else {
+                        console.error("Telephone input field is missing an ID.");
+                    }
+                });
+
+                function initializeIntlTelInput(id) {
+                    var input = document.querySelector("#" + id);
+                    if (input) {
+                        if ($(input).hasClass("iti")) {
+                            $(input).intlTelInput("destroy");
+                        }
+
+                        var initialCountry = "de";
+                        var iti = window.intlTelInput(input, {
+                            initialCountry: initialCountry,
+                            preferredCountries: ["de", "es"],
+                            separateDialCode: true,
+                            utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",
+                        });
+
+                        // Validation on blur
+                        input.addEventListener("blur", function() {
+                            if (!iti.isValidNumber()) {
+                                alert("Invalid phone number for the selected country!");
+                                input.classList.add("error");
+                            } else {
+                                input.classList.remove("error");
+                            }
+                        });
+
+                        input.addEventListener("input", function() {
+                            let formattedNumber = iti.getNumber(intlTelInputUtils.numberFormat.NATIONAL);
+                            if (formattedNumber) {
+                                input.value = formattedNumber;
+                            }
+                        });
+
+                        $(input).data("iti", iti);
+                    } else {
+                        console.error("Phone input field with ID '" + id + "' not found in DOM.");
+                    }
+                }
+
                 $('#airline_id').select2({
                     dropdownParent: $('#addairlineNum'),
                     placeholder: "Select Airline",
                     allowClear: true,
                     templateResult: formatAirlineOption,
                     templateSelection: formatAirlineOption
-                });
-
-                $('#departments').select2({
-                    dropdownParent: $('#addairlineNum'),
-                    placeholder: "Select Department",
-                    allowClear: true
                 });
 
                 $('#airport_id').select2({
@@ -484,11 +564,12 @@
                     templateResult: formatAirportOption,
                     templateSelection: formatAirportOption
                 });
-                $('#department_id').select2({
-                    dropdownParent: $('#addairportNum'),
-                    placeholder: "Select Department",
+                $('#airport_ids').select2({
+                    dropdownParent: $('#addairlineNum'),
+                    placeholder: "Select Airport",
                     allowClear: true
                 });
+
 
                 function formatAirlineOption(option) {
                     if (!option.id) {
@@ -516,48 +597,37 @@
                     );
                     return $option;
                 }
-                // AirlineCode
-                $("#addAirlineNumberForms").submit(function(event) {
-                    event.preventDefault();
 
-                    var form = $("#addAirlineNumberForms")[0];
-                    var formData = new FormData(form);
-
-                    $("#btnSubmit").prop("disabled", true);
-
-                    const AirlineNumId = $('#AirlineNumId').val();
+                $('#addAirlineNumberForms').on('submit', function(e) {
+                    e.preventDefault();
+                    var AirlineNumId = $('#AirlineNumId').val();
                     const url = AirlineNumId ? `directory/airlines/${AirlineNumId}` :
-                        'directory/airlines/store';
+                        '/telephone/directory/airlines/store';
                     const method = AirlineNumId ? 'PUT' : 'POST';
-
-                    if (AirlineNumId) {
-                        formData.append('_method', 'PUT');
-                    }
+                    var formData = $(this).serialize();
 
                     $.ajax({
-                        url: url,
-                        type: 'POST',
+                        url: "/telephone/directory/airlines/store",
+                        method: method,
                         data: formData,
-                        processData: false,
-                        contentType: false,
                         success: function(response) {
-                            $('#flash-message-container').html(response.flasher);
-                            $('#addairlineNum').modal('hide');
-                            $('#airlineTelephoneTable').DataTable().ajax.reload(null, false);
-                            $('#AirlineNum').val(response.id);
-                            $('#airline_id').val(response.airline_id);
-                            $('#departments').val(response.department_id);
-                            $('#phone_number').val(response.phone_number);
-                            $('#email').val(response.email);
-                            $('#location').val(response.location);
-                            $("#btnSubmit").prop("disabled", false);
-                            $('#addAirlineNumberForms')[0].reset();
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                $('#addAirlineNumberForms').trigger('reset');
+                                $('#airlineTelephoneTable').DataTable().ajax.reload(null, false);
+                                $('#addairlineNum').modal('hide');
+
+                            } else {
+                                alert('Error saving contacts.');
+                            }
                         },
                         error: function(xhr) {
-                            console.error(xhr);
+                            console.log('AJAX error:', xhr);
+                            $('#flash-message-container').html(
+                                'An error occurred. Please try again.');
+                            alert('An error occurred. Please try again.');
                         }
                     });
-
                 });
 
                 $('#airlineTelephoneTable').DataTable({
@@ -597,6 +667,10 @@
                             name: 'location'
                         },
                         {
+                            data: 'name',
+                            name: 'name'
+                        },
+                        {
                             data: 'department_name',
                             name: 'department_name'
                         },
@@ -609,8 +683,13 @@
                             name: 'email'
                         },
                         {
+                            data: 'sita',
+                            name: 'sita'
+                        },
+                        {
                             data: 'actions',
                             name: 'actions',
+                            class: 'text-center',
                             orderable: false,
                             searchable: false
                         }
@@ -625,11 +704,12 @@
                 });
 
                 $('#airlineTelephoneTable').on('click', '.editAirlineTelephone', function() {
-                    var AirlineNumId = $(this).data('id'); // Fetch ID from button's data attribute
+                    var AirlineNumId = $(this).data('id');
                     $.ajax({
-                        url: `directory/airlines/${AirlineNumId}`, // Replace with your actual route
+                        url: `directory/airlines/${AirlineNumId}`,
                         type: 'GET',
                         success: function(response) {
+                            console.log(response)
                             $("#btnSubmit").prop("disabled", false);
                             $('#airlineTelephoneTable').DataTable().ajax.reload(null, false);
                             if (response.flasher) {
@@ -638,11 +718,13 @@
                             $('#AirlineNumId').val(response.id); // Populate hidden input
                             $('select[name="airline_id"]').val(response.airline_id).trigger(
                                 'change');
-                            $('select[name="department_id"]').val(response.department_id).trigger(
+                            $('input[name="contact_name"]').val(response.name_department)
+                            $('input[name="department_id"]').val(response.department)
+                            $('select[name="location"]').val(response.airport_id).trigger(
                                 'change');
-                            $('input[name="location"]').val(response.location);
-                            $('input[name="phone_number"]').val(response.phone_number);
+                            $('input[name="phone_number"]').val(response.phone_no);
                             $('input[name="email"]').val(response.email);
+                            $('input[name="sita"]').val(response.sita);
                             $('#addEditModalTitle').text('Edit Airline Number');
                         },
                         error: function(xhr) {
@@ -680,42 +762,48 @@
                 $("#addAirportNumberForm").submit(function(event) {
                     event.preventDefault();
 
-                    var form = $("#addAirportNumberForm")[0];
-                    var airportFormData = new FormData(form); // Corrected this line
+                    var airportForm = $("#addAirportNumberForm")[0];
+                    var airportFormData = new FormData(airportForm);
 
                     $("#airportSubmitButton").prop("disabled", true);
 
-                    const AirportNumber_id = $('#AirportNumber_id').val();
-                    const url = AirportNumber_id ?
-                        `directory/airports/${AirportNumber_id}` :
-                        'directory/airports/store';
+                    const AirportNumber_id = $('#AirportNumber_id').val(); // Get the hidden field value
 
-                    const method = AirportNumber_id ? 'PUT' : 'POST';
+                    let url, method;
 
-                    if (AirportNumber_id) {
+                    if (AirportNumber_id) { // If ID exists, update
+                        url = `directory/airports/${AirportNumber_id}`;
+                        method = 'PUT';
                         airportFormData.append('_method', 'PUT');
+                    } else { // If ID does not exist, create new
+                        url = 'directory/airports/store';
+                        method = 'POST';
                     }
-                    console.log([...airportFormData]); // Log the form data to check what is being sent
 
                     $.ajax({
                         url: url,
-                        type: 'POST', // Use the dynamic method here
+                        type: 'POST',
                         data: airportFormData,
                         processData: false,
                         contentType: false,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
                         success: function(response) {
                             $('#flash-message-container').html(response.flasher);
                             $('#addairportNum').modal('hide');
                             $('#airportTelephoneTable').DataTable().ajax.reload(null, false);
                             $("#airportSubmitButton").prop("disabled", false);
-                            $('#addAirportNumberForm')[0].reset();
+
+                            // Reset form and AirportNumber_id field to avoid overwriting
+                            $('#addAirportNumberForm').trigger('reset');
+                            $('#AirportNumber_id').val('');
                         },
                         error: function(xhr) {
                             console.error(xhr);
                         }
                     });
                 });
-
 
                 $('#airportTelephoneTable').DataTable({
                     serverSide: false,
@@ -744,7 +832,7 @@
                         {
                             data: 'airport_name',
                             name: 'airport_name'
-                        }, // Airport name
+                        }, // name
                         {
                             data: 'airport_iata',
                             name: 'airport_iata'
@@ -768,27 +856,24 @@
                         {
                             data: 'actions',
                             name: 'actions',
+                            class: 'text-center',
                             orderable: false,
                             searchable: false
                         }
                     ]
                 });
 
-                $('#addairportNum').on('hidden.bs.modal', function() {
+                $('#addairportNumButton').on('click', function() {
+                    $('#addAirportNumberForm')[0].reset();
+                    $('#addAirportNumberForm').attr('action', '/directory/airports/store');
+                    $("input[name='_method']").remove();
                     $('#addEditModalTitleAirport').text('Add Airport Number');
-                    $('#addAirportNumberForms')[0].reset();
-                    $('#addAirportNumberForms').attr('action', '/directory/airports/store');
-                    $("input[name='_method']").remove(); // Remove the _method field
-                });
+                    $('#airport_id').val('').trigger('change.select2');
 
-                $("addairportNumButton").click(function() {
-                    $('#addAirportNumberForms')[0].reset();
                 });
-
 
                 $('#airportTelephoneTable').on('click', '.editAirportTelephone', function() {
-                    var AirportNumber_id = $(this).data('id'); // Fetch ID from button's data attribute
-                    var airportFormData = $(this).serialize();
+                    var AirportNumber_id = $(this).data('id');
                     $.ajax({
                         url: `directory/airports/${AirportNumber_id}`,
                         type: 'GET',
@@ -801,8 +886,7 @@
                             $('#AirportNumber_id').val(response.id); // Populate hidden input
                             $('select[name="airport_id"]').val(response.airport_id).trigger(
                                 'change');
-                            $('select[name="department_id"]').val(response.department_id).trigger(
-                                'change');
+                            $('input[name="department_id"]').val(response.department_id)
                             $('input[name="location"]').val(response.location);
                             $('input[name="phone_number"]').val(response.phone_number);
                             $('input[name="email"]').val(response.email);
@@ -845,6 +929,172 @@
                         });
                     }
                 });
+
+
+                // Supllier
+                $("#addSupplierNumberForm").submit(function(event) {
+                    event.preventDefault();
+
+                    var supplierForm = $("#addSupplierNumberForm")[0];
+                    var supplierFormData = new FormData(supplierForm);
+
+                    $("#supplierSubmitButton").prop("disabled", true);
+
+                    const SupplierNumber_id = $('#SupplierNumber_id').val(); // Get the hidden field value
+
+                    let url, method;
+
+                    if (SupplierNumber_id) { // If ID exists, update
+                        url = `directory/supplier/${SupplierNumber_id}`;
+                        method = 'PUT';
+                        supplierFormData.append('_method', 'PUT');
+                    } else { // If ID does not exist, create new
+                        url = 'directory/supplier/store';
+                        method = 'POST';
+                    }
+
+                    $.ajax({
+                        url: url,
+                        type: 'POST',
+                        data: supplierFormData,
+                        processData: false,
+                        contentType: false,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            $('#flash-message-container').html(response.flasher);
+                            $('#addsupplier').modal('hide');
+                            $('#supplierTelephoneTable').DataTable().ajax.reload(null, false);
+                            $("#supplierSubmitButton").prop("disabled", false);
+
+                            // Reset form and SupplierNumber_id field to avoid overwriting
+                            $('#addSupplierNumberForm').trigger('reset');
+                            $('#SupplierNumber_id').val('');
+                        },
+                        error: function(xhr) {
+                            console.error(xhr);
+                        }
+                    });
+                });
+
+                $('#supplierTelephoneTable').DataTable({
+                    serverSide: false,
+                    processing: true,
+                    searching: true,
+                    enableExport: true,
+                    // scrollX: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    ajax: {
+                        url: '/telephone/directory/supplier/show',
+                        type: 'GET',
+                    },
+                    columns: [{
+                            data: 'DT_RowIndex',
+                            name: 'DT_RowIndex',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'supplier',
+                            name: 'supplier'
+                        }, // name
+                        {
+                            data: 'supplier_name',
+                            name: 'supplier_name'
+                        }, // IATA code
+                        {
+                            data: 'location_supplier',
+                            name: 'location_supplier'
+                        },
+                        {
+                            data: 'department_name_supplier',
+                            name: 'department_name_supplier'
+                        },
+                        {
+                            data: 'phone_number_supplier',
+                            name: 'phone_number_supplier'
+                        },
+                        {
+                            data: 'email_supplier',
+                            name: 'email_supplier'
+                        },
+                        {
+                            data: 'actions',
+                            name: 'actions',
+                            class: 'text-center',
+                            orderable: false,
+                            searchable: false
+                        }
+                    ]
+                });
+
+                $('#addSupplierNumButton').on('click', function() {
+                    $('#addSupplierNumberForm').attr('action', '/directory/supplier/store');
+                    $('#addSupplierNumberForm')[0].reset();
+                    $("input[name='_method']").remove();
+                    $('#addEditModalTitleSupplier').text('Add Supplier Number');
+
+                });
+
+                $('#supplierTelephoneTable').on('click', '.editSupplierTelephone', function() {
+                    var SupplierNumber_id = $(this).data('id');
+                    $.ajax({
+                        url: `directory/supplier/${SupplierNumber_id}`,
+                        type: 'GET',
+                        success: function(response) {
+                            $("#supplierSubmitButton").prop("disabled", false);
+                            $('#airlineTelephoneTable').DataTable().ajax.reload(null, false);
+                            if (response.flasher) {
+                                $('#flash-message-container').html(response.flasher);
+                            }
+                            $('#SupplierNumber_id').val(response.id);
+                            $('input[name="supplier"]').val(response.department_id)
+                            $('input[name="supplier_name"]').val(response.department_id)
+                            $('input[name="department_id"]').val(response.department_id)
+                            $('input[name="location"]').val(response.location);
+                            $('input[name="phone_number"]').val(response.phone_number);
+                            $('input[name="email"]').val(response.email);
+                            $('#addEditModalTitleSupplier').text('Edit Supplier Number');
+                        },
+                        error: function(xhr) {
+                            console.error('Error fetching details:', xhr);
+                        }
+                    });
+                    $('#addsupplier').modal('show');
+                });
+
+                $(document).on('click', '.deleteSupplierTelephone', function() {
+                    var id = $(this).attr('data-id');
+                    var url = $(this).attr('data-url');
+                    var result = confirm("Are you sure you want to delete?");
+
+                    if (result) {
+                        $.ajax({
+                            url: url,
+                            type: 'DELETE',
+                            data: {
+                                _token: $('meta[name="csrf-token"]').attr('content')
+                            },
+                            success: function(response) {
+                                $('#flash-message-container').html(response.flasher);
+                                $('#supplierTelephoneTable').DataTable().ajax.reload(null, false);
+                            },
+                            error: function(xhr, status, error) {
+                                console.error(xhr.responseJSON.message || error);
+                                alert('Failed to delete. Please try again.');
+                            }
+                        });
+                    }
+                });
+
             })
         </script>
     @endpush

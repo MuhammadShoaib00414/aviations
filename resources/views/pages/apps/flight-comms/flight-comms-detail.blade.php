@@ -1848,6 +1848,25 @@
             }
         });
 
+        $(document).on("change", "#gate_spvr", function() {
+            const gateStaffArray = Array.from(this.selectedOptions);
+            const gate_spvr = gateStaffArray.map(option => ({
+                id: option.value,
+                name: option.text
+            }));
+
+            const existingIndex = checkInFieldsArray.findIndex(field => field.name === 'gate_spvr');
+
+            if (existingIndex !== -1) {
+                checkInFieldsArray[existingIndex].value = JSON.stringify(gate_spvr);
+            } else {
+                checkInFieldsArray.push({
+                    name: 'gate_spvr',
+                    value: JSON.stringify(gate_spvr)
+                });
+            }
+        });
+
         $(document).on("change", "#spvr", function() {
             const spvrArray = Array.from(this.selectedOptions);
             const spvr = spvrArray.map(option => ({

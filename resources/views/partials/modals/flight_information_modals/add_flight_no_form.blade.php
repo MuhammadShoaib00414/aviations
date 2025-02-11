@@ -24,22 +24,15 @@
                             <div class="text-danger" id="error_flight_info"></div>
                         </div>
                     </div>
+
+
                     <div class="col-sm-12 d-flex mt-2">
-                        <label class=" w-200px">From <span class="text-danger">*</span></label>
+                        <label class="w-200px">From <span class="text-danger">*</span></label>
                         <div class="input-group">
-                            <select class="input rounded h-25px fs-8 required" data-control="select2"
-                                data-close-on-select="true"
-                                style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; "
-                                data-placeholder="Select Airport" 
-                                id="departure_airport_id" name="departure_airport_id">
-                                <option value=""></option>
-                                @if(isset($airport) && count($airport) > 0)
-                                    @foreach ($airport as $item)
-                                        <option value="{{ $item->id }}">{{ $item->icao_code }} |
-                                            {{ $item->iata_code }}</option>
-                                    @endforeach
-                                @endif
-                            </select>
+                            <input type="text" class="input rounded h-25px fs-8 required"
+                                   id="departure_airport"
+                                   placeholder="Enter ICAO or IATA code">
+                            <input type="hidden" id="departure_id" name="departure_airport_id">
                             <div class="text-danger" id="error_departure_airport_id"></div>
                         </div>
                     </div>
@@ -47,24 +40,14 @@
                     <div class="col-sm-12 d-flex mt-2">
                         <label class=" w-200px">To <span class="text-danger">*</span></label>
                         <div class="input-group">
-
-                            <select class="input rounded h-25px fs-8 required" data-control="select2"
-                                data-close-on-select="true"
-                                style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; "
-                                data-placeholder="Select Airport"
-                                id="arrival_airport_id" name="arrival_airport_id">
-                                <option value=""></option>
-                                @if(isset($airport) && count($airport) > 0)
-                                    @foreach ($airport as $item)
-                                        <option value="{{ $item->id }}">{{ $item->icao_code }} |
-                                            {{ $item->iata_code }}</option>
-                                    @endforeach
-                                @endif
-                            </select>
-
+                            <input type="text" class="input rounded h-25px fs-8 required"
+                                   id="arrival_airport"
+                                   placeholder="Enter ICAO or IATA code">
+                            <input type="hidden" id="arrival_id" name="arrival_airport_id">
                             <div class="text-danger" id="error_arrival_airport_id"></div>
                         </div>
                     </div>
+
                 </div>
             </div>
             <div class="modal-footer py-1">
@@ -75,3 +58,65 @@
                 </div>
             </div>
         </form>
+
+        <script>
+
+            $(document).ready(function () {
+                $('#departure_airport').on('change', function () {
+                    var query = $(this).val().trim(); // Get input value
+
+                    if (query === '') {
+                        return; // Stop if input is empty
+                    }
+
+                    $.ajax({
+                        url: '/search-airport', // API Route
+                        type: 'GET',
+                        data: { query: query },
+                        success: function (response) {
+                            if (response && response.icao_code && response.iata_code) {
+                                $('#departure_airport').val(response.icao_code + " | " + response.iata_code);
+                                $('#departure_id').val(response.id); // Assign ID to hidden field
+                            } else {
+                                alert('Airport Not Found');
+                                $('#departure_airport').val(''); // Clear input field
+                                $('#departure_id').val(''); // Clear hidden field
+                            }
+                        },
+                        error: function () {
+                            alert('Error fetching airport data');
+                        }
+                    });
+                });
+
+                $('#arrival_airport').on('change', function () {
+                    var query = $(this).val().trim(); // Get input value
+
+                    if (query === '') {
+                        return; // Stop if input is empty
+                    }
+
+                    $.ajax({
+                        url: '/search-airport', // API Route
+                        type: 'GET',
+                        data: { query: query },
+                        success: function (response) {
+                            if (response && response.icao_code && response.iata_code) {
+                                $('#arrival_airport').val(response.icao_code + " | " + response.iata_code);
+                                $('#arrival_id').val(response.id); // Assign ID to hidden field
+                            } else {
+                                alert('Airport Not Found');
+                                $('#arrival_airport').val(''); // Clear input field
+                                $('#arrival_id').val(''); // Clear hidden field
+                            }
+                        },
+                        error: function () {
+                            alert('Error fetching airport data');
+                        }
+                    });
+                });
+            });
+
+
+
+        </script>

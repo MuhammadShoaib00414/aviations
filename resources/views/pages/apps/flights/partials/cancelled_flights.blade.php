@@ -21,23 +21,21 @@
                     Export
                 </button>
                 <div id="kt_datatable_export_menu"
-                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                    data-kt-menu="true">
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                            clipboard</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                            Excel</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                    </div>
+                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                data-kt-menu="true">
+                <div class="menu-item px-3">
+                    <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to Clipboard</button>
                 </div>
+                <div class="menu-item px-3">
+                    <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
+                </div>
+                <div class="menu-item px-3">
+                    <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
+                </div>
+                <div class="menu-item px-3">
+                    <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
+                </div>
+            </div>
                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                 <div data-kt-docs-table-toolbar="base">
                     <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
@@ -194,6 +192,42 @@
                     d.search = $("#cancel-flight-search").val();
                 }
             },
+            buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Cancelled Flights",
+                        filename: 'Cancelled_Flights_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Cancelled Flights"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Cancelled Flights",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
             columns: [
                 { data: 'sel', searchable: false, sortable: false },
                 { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold' },
@@ -225,7 +259,25 @@
                 { data: 'created_at',class:'text-nowrap py-1' },
             ]
         });
+          // Export to CSV
+          $('.exportCsv2').on('click', function() {
+                DataTables.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
 
+            // Export to Excel
+            $('.exportExcel2').on('click', function() {
+                DataTables.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdf2').on('click', function() {
+                DataTables.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard2').on('click', function() {
+                DataTables.button('.buttons-copy').trigger();
+            });
         $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
             const btn = $(e.currentTarget);
             const filter_status = $('[name="filter_status"]');

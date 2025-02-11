@@ -6,6 +6,7 @@ use App\Models\Admin\AircraftType;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\Delay;
+use App\Models\Admin\OtherOperator;
 use App\Models\AirportTerminal;
 use App\Models\TimeZone;
 use App\Models\Admin\Airline;
@@ -976,6 +977,7 @@ class AirportController extends Controller
         if ($request->ajax()) {
             $instance = Aircraft::where('airline_id', $id)
                 ->with('aircraft_type.sub_fleet','engine')
+                ->whereNull('type')
                 ->get();
 
             return DataTables::of($instance)
@@ -1003,24 +1005,6 @@ class AirportController extends Controller
                         ? $row->aircraft_type->sub_fleet->name
                         : '-';
                 })
-                ->addColumn('owner_operator_name', function ($row) {
-                    $owner_operator_name =  "-";
-                    if ($row->owner_operator_id) {
-                        $airline_name = Airline::where('id', $row->owner_operator_id)->value('name');
-                        $owner_operator_name = $airline_name;
-                        $link = route('admin.airline-list.index', ['id' => $row->owner_operator_id]);
-
-                    }
-                    return $owner_operator_name;
-                })
-                ->addColumn('owner_operator_iata', function ($row) {
-                    $airline_iata = Airline::where('id', $row->owner_operator_id)->value('iata');
-                    return $airline_iata ? $airline_iata : '';
-                })
-                ->addColumn('owner_operator_icao', function ($row) {
-                    $airline_icao = Airline::where('id', $row->owner_operator_id)->value('icao');
-                    return $airline_icao ? $airline_icao : '';
-                })
 
                 ->editColumn('airline_name', function ($row){
                     return $row->airline->name  ?: '--';
@@ -1034,6 +1018,66 @@ class AirportController extends Controller
                 ->addColumn('engine_name', function ($row) {
                     return $row->engine ? $row->engine->name : '';
                 })
+
+                ->rawColumns(['id','actions'])
+                ->make();
+
+        }
+    }
+
+    public function aircraftOtherOperator(Request $request,$id)
+    {
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+
+        if ($request->ajax()) {
+            $instance = Aircraft::where('airline_id', $id)
+                ->with('aircraft_type.sub_fleet','engine')->
+               where('type', 'operator')->get();
+
+            return DataTables::of($instance)
+                ->addIndexColumn()
+
+                ->editColumn('name', function ($row){
+                    return $row->name ?: '-';
+                })
+                ->editColumn('icao', function ($row){
+                    if ($row->aircraft_type) {
+                        return $row->aircraft_type->icao;
+                    } else {
+                        return '-';
+                    }
+                })
+                ->editColumn('iata', function ($row){
+                    if ($row->aircraft_type) {
+                        return $row->aircraft_type->iata_name;
+                    } else {
+                        return '-';
+                    }
+                })
+                ->addColumn('type_subfleet', function ($row) {
+                    return $row->aircraft_type && $row->aircraft_type->sub_fleet
+                        ? $row->aircraft_type->sub_fleet->name
+                        : '-';
+                })
+
+                ->addColumn('owner_operator_name', function ($row) {
+                    $owner_operator_name =  "";
+                    if ($row->owner_operator_id) {
+                        $name = OtherOperator::where('id', $row->owner_operator_id)->value('name');
+                        $owner_operator_name = $name;
+                    }
+                    return $owner_operator_name;
+                })
+                ->addColumn('owner_operator_iata', function ($row) {
+                    $iata = OtherOperator::where('id', $row->owner_operator_id)->value('iata');
+                    return $iata ? $iata : '';
+                })
+                ->addColumn('owner_operator_icao', function ($row) {
+                    $airline_icao = OtherOperator::where('id', $row->owner_operator_id)->value('icao');
+                    return $airline_icao ? $airline_icao : '';
+                })
+
 
                 ->rawColumns(['id','actions'])
                 ->make();
@@ -1159,5 +1203,26 @@ class AirportController extends Controller
             return response()->json(['message' => 'An Error Occurred! Please try again.']);
         }
     }
+
+    public function searchAirport(Request $request)
+    {
+        $query = $request->query('query');
+
+        // Search for airport by ICAO or IATA code
+        $airport = Airport::where('icao_code', strtoupper($query))
+            ->orWhere('iata_code', strtoupper($query))
+            ->first();
+
+        if ($airport) {
+            return response()->json([
+                'id' => $airport->id,
+                'icao_code' => $airport->icao_code,
+                'iata_code' => $airport->iata_code
+            ]);
+        } else {
+            return response()->json(null);
+        }
+    }
+
 
 }

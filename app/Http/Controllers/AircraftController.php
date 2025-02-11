@@ -8,6 +8,7 @@ use App\Models\Admin\AircraftType;
 use App\Models\Admin\Flight;
 use App\Models\Admin\AircraftDimension;
 use App\Models\Admin\MasterAircraftType;
+use App\Models\Admin\OtherOperator;
 use App\Models\Admin\SubFleet;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
@@ -26,35 +27,19 @@ class AircraftController extends Controller
 
         $airlines = Airline::all();
         $engines = Engine::paginate(10);
+        $other_operators = OtherOperator::all();
 
 
         if ($request->ajax()) {
 
             $data = Aircraft::with(['airline', 'aircraft_type.sub_fleet', 'engine'])
-                ->orderBy('id', 'desc') // Replace 'id' with the column you want to sort by
+                ->whereNull('type')
+                ->orderBy('id', 'desc')
                 ->get();
 
 
             return DataTables::of($data)
                 ->addIndexColumn()
-                ->addColumn('owner_operator_name', function ($row) {
-                    $owner_operator_name =  "-";
-                    if ($row->owner_operator_id) {
-                        $airline_name = Airline::where('id', $row->owner_operator_id)->value('name');
-                        $owner_operator_name = $airline_name;
-                        $link = route('admin.airline-list.index', ['id' => $row->owner_operator_id]);
-
-                    }
-                    return $owner_operator_name;
-                })
-                ->addColumn('owner_operator_iata', function ($row) {
-                    $airline_iata = Airline::where('id', $row->owner_operator_id)->value('iata');
-                    return $airline_iata ? $airline_iata : '';
-                })
-                ->addColumn('owner_operator_icao', function ($row) {
-                    $airline_icao = Airline::where('id', $row->owner_operator_id)->value('icao');
-                    return $airline_icao ? $airline_icao : '';
-                })
                 ->addColumn('airline_name', function ($row) {
                     $airline_name =  "-";
                     if ($row->airline) {
@@ -89,7 +74,8 @@ class AircraftController extends Controller
                 ->make(true);
         }
 
-        return view('pages.apps.aircraft_registration.aircraft-registration-home', compact('airlines', 'engines'));
+        return view('pages.apps.aircraft_registration.aircraft-registration-home',
+            compact('airlines', 'engines','other_operators'));
     }
 
 
@@ -144,6 +130,7 @@ class AircraftController extends Controller
                     }
                     if($owner_operator_id !=null) {
                         $aircraft->owner_operator_id = $owner_operator_id;
+                        $aircraft->type = 'operator';
                     }
                     if($fInput !=null) {
                         $aircraft->config_a = $fInput;
@@ -220,7 +207,10 @@ class AircraftController extends Controller
             $aircraft->name = $request->name;
             $aircraft->mvt_name = $request->mvt_name;
             $aircraft->hex_code = $request->hex_code;
-            $aircraft->owner_operator_id = $request->owner_operator_id;
+            if($request->owner_operator_id != null) {
+                $aircraft->owner_operator_id = $request->owner_operator_id;
+                $aircraft->type = 'operator';
+            }
             $aircraft->airline_id = $request->airline_id;
             $aircraft->aircraft_type_id = $request->type_select;
             $aircraft->engine_id = $request->engine_id;
@@ -582,6 +572,64 @@ class AircraftController extends Controller
     }
 
 
+    public function aircraftOtherOperator(Request $request)
+    {
+
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+
+
+        if ($request->ajax()) {
+
+            $data = Aircraft::with(['airline', 'aircraft_type.sub_fleet', 'engine'])->where('type', 'operator')->get();
+
+
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->addColumn('airline_name', function ($row) {
+                    $airline_name =  "-";
+                    if ($row->airline) {
+                        $airline_name = $row->airline->name;
+                        $link = route('admin.airline-list.index', ['id' => $row->airline->id]);
+
+                    }
+                    return $airline_name;
+                })
+                ->addColumn('owner_operator_name', function ($row) {
+                    $owner_operator_name =  "";
+                    if ($row->owner_operator_id) {
+                        $name = OtherOperator::where('id', $row->owner_operator_id)->value('name');
+                        $owner_operator_name = $name;
+                    }
+                    return $owner_operator_name;
+                })
+                ->addColumn('owner_operator_iata', function ($row) {
+                    $iata = OtherOperator::where('id', $row->owner_operator_id)->value('iata');
+                    return $iata ? $iata : '';
+                })
+                ->addColumn('owner_operator_icao', function ($row) {
+                    $airline_icao = OtherOperator::where('id', $row->owner_operator_id)->value('icao');
+                    return $airline_icao ? $airline_icao : '';
+                })
+                ->addColumn('type_iata_code', function ($row) {
+                    return $row->aircraft_type ? $row->aircraft_type->iata_name : '';
+                })
+                ->addColumn('type_icao_code', function ($row) {
+                    return $row->aircraft_type ? $row->aircraft_type->icao : '';
+                })
+
+                ->addColumn('type_subfleet', function ($row) {
+                    return $row->aircraft_type && $row->aircraft_type->sub_fleet
+                        ? $row->aircraft_type->sub_fleet->name
+                        : '';
+                })
+
+                ->addColumn('engine_name', function ($row) {
+                    return $row->engine ? $row->engine->name : '';
+                })
+                ->make(true);
+        }
+    }
 
 
 

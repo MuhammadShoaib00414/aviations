@@ -8,6 +8,9 @@
         background-color: #fdd;
         /* Light red background */
     }
+    .input2{
+        border: 1px solid #032e66 !important
+    }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
 
@@ -22,47 +25,53 @@
                 @if (count($contact_airline) > 0)
                     @foreach ($contact_airline as $index => $contact)
                         <input type="hidden" name="id[]" value="{{ $contact->id ?? '' }}">
-                        <div class="row mt-2 contact-row">
+                        <div class="row  contact-row">
                             <input type="hidden" name="contact_id[]" value="{{ $contact->id ?? '' }}"
                                 class="contact-id">
 
-                            <div class="col-lg-2 col-sm-6">
+                            <div class="col-lg-2 col-sm-6 mt-2">
                                 <div class="input-group">
                                     <input type="text" name="name_department[]"
                                         value="{{ $contact->name_department }}" autocomplete="off"
                                         class="input rounded h-25px">
-                                    <label class="user-label">Name/Department</label>
+                                    <label class="user-label">Name</label>
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-sm-6">
+                            <div class="col-lg-2 col-sm-6 mt-2">
+                                <div class="input-group">
+                                    <input type="text" name="department[]"
+                                        value="{{ $contact->department ?? '-'}}" autocomplete="off"
+                                        class="input rounded h-25px">
+                                    <label class="user-label">Department</label>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6 mt-2">
                                 <div class="input-group">
                                     <input type="tel" id="phone-{{ $index }}" name="phone_no[]"
                                         value="{{ $contact->phone_no }}" autocomplete="off"
                                         class="input rounded h-25px">
-                                    {{-- <label class="user-label">Phone No</label> --}}
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-sm-6">
+                            <div class="col-lg-2 col-sm-6 mt-2">
                                 <div class="input-group">
                                     <input type="email" name="email[]" value="{{ $contact->email }}"
                                         autocomplete="off" class="input rounded h-25px">
                                     <label class="user-label">Email</label>
                                 </div>
                             </div>
-                            <div class="col-lg-2 col-sm-6">
+                            <div class="col-lg-1 col-sm-6 mt-2">
                                 <div class="input-group">
-                                    <select name="airport[]" id="airport-{{ $index ?? 'new' }}" class="input rounded">
+                                    <select name="airport[]" id="airport-{{ $index ?? 'new' }}" class="input2 rounded h-25px">
                                         @foreach ($handling_airports as $codes)
                                             <option value="{{ $codes->id }}" data-iata="{{ $codes->iata_code }}"
-                                                data-icao="{{ $codes->icao_code }}"
                                                 {{ $contact->airport_id === $codes->id ? 'selected' : '' }}>
-                                                {{ $codes->iata_code }} | {{ $codes->icao_code }}</option>
+                                                {{ $codes->iata_code }}</option>
                                         @endforeach
                                     </select>
                                     <label class="user-label" style="z-index:9999">Airport</label>
                                 </div>
                             </div>
-                            <div class="col-lg-2 col-sm-6 d-flex">
+                            <div class="col-lg-2 col-sm-6 mt-2 d-flex">
                                 <div class="input-group">
                                     <input type="text" name="sita[]" value="{{ $contact->sita }}"
                                         autocomplete="off" class="input rounded h-25px">
@@ -80,44 +89,47 @@
                         </div>
                     @endforeach
                 @else
-                    <div class="row mt-2 contact-row">
+                    <div class="row contact-row">
                         <input type="hidden" name="contact_id[]" value="{{ $contact->id ?? '' }}" class="contact-id">
 
-                        <div class="col-lg-2 col-sm-6">
+                        <div class="col-lg-2 col-sm-6 mt-2">
                             <div class="input-group">
-                                <input type="text" name="name_department[]" autocomplete="off"
+                                <input type="text" name="name_department[]"
                                     class="input rounded h-25px">
-                                <label class="user-label">Name/Department</label>
+                                <label class="user-label">Name</label>
                             </div>
                         </div>
-                        <div class="col-lg-3 col-sm-6">
+                        <div class="col-lg-2 col-sm-6 mt-2">
+                            <div class="input-group">
+                                <input type="text" name="department[]"
+                                    class="input rounded h-25px">
+                                <label class="user-label">Department</label>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 mt-2">
                             <div class="input-group">
                                 <input type="tel" id="phone-new" name="phone_no[]" autocomplete="off"
                                     class="input rounded h-25px">
-
-                                {{-- <input type="number" name="phone_no[]" autocomplete="off" class="input rounded h-25px"> --}}
-                                {{-- <label class="user-label">Phone No</label> --}}
                             </div>
                         </div>
-                        <div class="col-lg-3 col-sm-6">
+                        <div class="col-lg-2 col-sm-6 mt-2">
                             <div class="input-group">
                                 <input type="email" name="email[]" autocomplete="off" class="input rounded h-25px">
                                 <label class="user-label">Email</label>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-sm-6">
+                        <div class="col-lg-1 col-sm-6 mt-2">
                             <div class="input-group">
                                 <select name="airport[]" id="airport-{{ $index ?? 'new' }}" class="input rounded">
                                     @foreach ($handling_airports as $codes)
-                                        <option value="{{ $codes->id }}" data-iata="{{ $codes->iata_code }}"
-                                            data-icao="{{ $codes->icao_code }}">
-                                            {{ $codes->iata_code }} | {{ $codes->icao_code }}</option>
+                                        <option value="{{ $codes->id }}" data-iata="{{ $codes->iata_code }}">
+                                            {{ $codes->iata_code }}</option>
                                     @endforeach
                                 </select>
                                 <label class="user-label" style="z-index:9999">Airport</label>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-sm-6 d-flex">
+                        <div class="col-lg-2 col-sm-6 mt-2 d-flex">
                             <div class="input-group">
                                 <input type="text" name="sita[]" autocomplete="off"
                                     class="input rounded h-25px">
@@ -208,17 +220,6 @@
                 }
             });
 
-
-            // input.addEventListener("input", debounce(function() {
-            //     if (!iti.isValidNumber()) {
-            //         alert("Invalid phone number for the selected country!");
-            //         input.classList.add("error");
-            //     } else {
-            //         input.classList.remove("error");
-            //     }
-            // }, 500));
-
-
             input.addEventListener("input", function() {
                 let formattedNumber = iti.getNumber(intlTelInputUtils.numberFormat.NATIONAL);
                 if (formattedNumber) {
@@ -244,7 +245,7 @@
             $(this).select2({
                 minimumResultsForSearch: Infinity,
                 maximumSelectionLength: 2,
-                placeholder: 'Select Airport',
+                placeholder: 'Select',
                 dropdownAutoWidth: true,
                 templateResult: formatOption,
                 templateSelection: formatSelection
@@ -333,7 +334,7 @@
             $('#' + newAirportId).select2({
                 minimumResultsForSearch: Infinity,
                 maximumSelectionLength: 2,
-                placeholder: 'Select Airport',
+                placeholder: 'Select',
                 dropdownAutoWidth: true,
                 templateResult: formatOption,
                 templateSelection: formatSelection
@@ -345,7 +346,7 @@
                     $(this).select2({
                         minimumResultsForSearch: Infinity,
                         maximumSelectionLength: 2,
-                        placeholder: 'Select Airport',
+                        placeholder: 'Select',
                         dropdownAutoWidth: true,
                         templateResult: formatOption,
                         templateSelection: formatSelection
@@ -357,10 +358,7 @@
         function formatOption(option) {
             if (!option.id) return option.text;
             const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
             return $(`<div style="display: grid; grid-template-columns: 35px 5px 30px 5px 2fr; gap: 4px;">
-                    <span>${icao}</span>
-                    <span>|</span>
                     <span>${iata}</span>
                 </div>`);
         }
@@ -369,8 +367,7 @@
         function formatSelection(option) {
             if (!option.id) return option.text;
             const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
-            return `${iata} | ${icao}`;
+            return `${iata}`;
         }
     });
 

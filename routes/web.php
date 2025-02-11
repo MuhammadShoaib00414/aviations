@@ -40,6 +40,7 @@ use App\Http\Controllers\OTPNetworkController;
 use App\Http\Controllers\HRM\CompanyController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
 use App\Http\Controllers\AircraftTypeController;
+use App\Http\Controllers\Admin\OtherOperatorController;
 
 use App\Http\Controllers\FlightNumberController;
 use App\Http\Controllers\HRM\DocumentController;
@@ -348,8 +349,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             // ->middleware('can:Staff List Create');
             Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Add New Staff');
             Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store');
-            Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
             Route::get('/get-position-role/{position}', [StaffController::class, 'getRole']);
+            Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
             Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff List');
             Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List');
             Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index')->middleware('can:Departments');
@@ -360,6 +361,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::resource('department-positions', PositionController::class)->middleware('can:Positions');
             Route::resource('leave-hierarchy', LeaveHierarchyController::class)->middleware('can:Leave Hierarchy');
 
+            Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Public Holiday');
 
             Route::get('/hr/staff/service', [StaffController::class, 'StaffServices'])->name('staff-service.index');
             Route::post('/public-holiday-store', [PublicHolidayController::class, 'store'])->name('public-holiday.store');
@@ -376,7 +378,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::get('/hr/getPositions', [StaffController::class, 'getPositions'])->name('getPositions');
         Route::get('/hr/getRoleForPosition', [StaffController::class, 'getRoleForPosition'])->name('getRoleForPosition');
-
         Route::get('/hr/selecedPositions', [StaffController::class, 'selecedPositions'])->name('selecedPositions');
 
         Route::get('/admin/impersonate/{user}', [StaffController::class, 'impersonate'])->name('user.admin.impersonate');
@@ -408,7 +409,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/hr/delete-employee-airline', [StaffController::class, 'deleteEmployeeAirline'])->name('deleteEmployeeAirline');
 
         Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
+        Route::get('/hr/read-sign/{id}/change', [StaffController::class, 'getReadAndSignsData'])->name('readsign.data');
 
+        Route::get('/hr/profileview/{id}', [StaffController::class, 'profiles'])->name('profile.user');
 
         Route::post('hr/read&sign-update-last-viewed', [StaffController::class, 'updateLastViewedReadSign']);
         Route::post('hr/read&sign-update-sign-at', [StaffController::class, 'updateSignReadSign']);
@@ -533,6 +536,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/query-delete/{id}', [RosterController::class, 'deleteQueryData'])->name('query.delete');
 
 
+        Route::get('/organisation-department/{id}', [OrganizationController::class, 'SeprateOrganisation'])->name('organisation');
 
 
 
@@ -576,6 +580,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/admin/airport/aircraft/{id}', [AirportController::class, 'aircraft'])->name('airport-aircraft.index');
         Route::get('/admin/airport/subfleet/{id}', [AirportController::class, 'subFleet'])->name('airport-subfleet.index');
         Route::get('/admin/airport/aircraft_registration/{id}', [AirportController::class, 'aircraftRegistration'])->name('airport-aircraft_registration.index');
+        Route::get('/admin/airport/aircraft_operator/{id}', [AirportController::class, 'aircraftOtherOperator'])->name('airport-aircraft_operator.index');
 
         Route::get('/admin/airport/terminals/{id}', [AirportController::class, 'allAirportTerminals'])->name('airport.allAirportTerminals');
         Route::post('/admin/airport/terminal/store', [AirportController::class, 'airportTerminalStore'])->name('airport.terminal.store');
@@ -609,6 +614,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/admin/airline/muc', [AirlineController::class, 'muc'])->name('airline-muc.index');
         Route::match(['get', 'post'], 'admin/airline/list/{id}', [GeneralController::class, 'update'])->name('airline.general');
         Route::get('/admin/airline/service', [AirlineController::class, 'airline_service'])->name('airline-service.index');
+
+       // Other Operator
+        Route::get('/other-operators/list', [OtherOperatorController::class, 'index'])->name('operators.list');
+        Route::post('/operators/store', [OtherOperatorController::class, 'store'])->name('operators.store');
+        Route::get('/operators/delete/{id}', [OtherOperatorController::class, 'delete'])->name('operators.delete');
+        Route::get('/operators/{id}/edit', [OtherOperatorController::class, 'edit']);
+        Route::post('/operators/update', [OtherOperatorController::class, 'update']);
+
+
 
         //Airline Fhr
         //        Route::get('/admin/airline/fhr/{id}', [MonthlyStaticsController::class, 'getAirlineFhrData'])->name('airline-fhr.index');
@@ -796,6 +810,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/add-aircraft', 'pages.apps.aircraft.add-aircraft');
         Route::view('/add-fleet', 'pages.apps.aircraft.add-fleet');
         Route::view('/add-sub-fleet', 'pages.apps.aircraft.add-sub-fleet');
+        Route::view('/Admin-setting', 'pages.apps.settings.index');
+        Route::view('/create-setting', 'pages.apps.settings.create');
 
 
 
@@ -828,6 +844,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
 
+        //Get Airport in Flight Watch in flight no modal
+        Route::get('/search-airport', [AirportController::class, 'searchAirport']);
 
 
 
@@ -871,6 +889,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/aircraft/types/{airlineId}', [AircraftController::class, 'getTypesByAirline']);
         Route::get('/airline/types/{airlineId}', [AircraftController::class, 'getAircraftTypes']);
 
+        // Aircaft Other Operators
+        Route::get('/aircraft/operators', [AircraftController::class, 'aircraftOtherOperator'])->name('aircraft.operators.list');
+
 
         //Airline-Library
         Route::get('admin/airline/library/index', [AirlineLibraryController::class, 'index'])->name('airline.library.index');
@@ -913,8 +934,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         // publicholiday
-        Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Public Holiday');
-
+        Route::post('/staff-sequence-publish-data', [RosterController::class, 'staffSequencePublishData'])->name('staffSequencePublishData');
         //leave
 
         Route::resource('staff-roster', RosterController::class);
@@ -932,8 +952,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/assign-employee', [RosterController::class, 'assignEmployee'])->name('assignEmployee');
         Route::post('/assign-service-employee', [RosterController::class, 'assignServiceEmployee'])->name('assignServiceEmployee');
         Route::post('/remove-employee-service', [RosterController::class, 'removeEmployeeService'])->name('removeEmployeeService');
-
-        Route::post('/staff-sequence-publish-data', [RosterController::class, 'staffSequencePublishData'])->name('staffSequencePublishData');
 
         Route::post('/update-status', [RosterController::class, 'updateStatus'])->name('updateStatus');
         Route::get('/fetch-available-employees', [RosterController::class, 'fetchAvailableEmployees'])->name('fetch.available.employees');
@@ -957,7 +975,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // department-Organization
 
-        Route::get('/organisation-department/{id}', [OrganizationController::class, 'SeprateOrganisation']);
 
 
         // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
@@ -1039,20 +1056,28 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::prefix('telephone/directory')->middleware('auth')->group(function () {
             // Airline Routes
             Route::get('/', [TelephoneDirectoryController::class, 'indexMain'])->name('telephone-directory');
+            // Route::post('airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
             Route::post('airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
             Route::get('/airlines/show', [TelephoneDirectoryController::class, 'index'])->name('telephone-directory.index');
-            Route::get('/airlines/{id}', [TelephoneDirectoryController::class, 'showAirline'])->name('telephone-directory.show');
-            Route::get('/airlines/{id}/edit', [TelephoneDirectoryController::class, 'editAirline'])->name('telephone-directory.edit');
-            Route::put('/airports/{id}', [TelephoneDirectoryController::class, 'updateAirports'])->name('telephone-directory.update-airport');
-            Route::delete('/airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline'])->name('telephone-directory.delete-airline');
+            Route::get('/airlines/{id}', [TelephoneDirectoryController::class, 'showdata'])->name('telephone-directory.show');
+            Route::get('/airlines/{id}/edit', [TelephoneDirectoryController::class, 'showdata'])->name('telephone-directory.edit');
+            Route::put('/airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline'])->name('telephone-directory.update-airline');
+           Route::delete('/airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline'])->name('telephone-directory.delete-airline');
 
             // Airport Routes
             Route::post('/airports/store', [TelephoneDirectoryController::class, 'storeAirports'])->name('telephone-directory.store-airport');
             Route::get('/airports/show', [TelephoneDirectoryController::class, 'indexAirport'])->name('telephone-directory.index-airport');
-            Route::get('/airports/{id}', [TelephoneDirectoryController::class, 'showAirports'])->name('telephone-directory.show-airport');
-            Route::get('/airports/{id}/edit', [TelephoneDirectoryController::class, 'editAirports'])->name('telephone-directory.edit-airport');
+            Route::get('/airports/{id}', [TelephoneDirectoryController::class, 'showDirectory'])->name('telephone-directory.show-airport');
+            Route::get('/airports/{id}/edit', [TelephoneDirectoryController::class, 'showDirectory'])->name('telephone-directory.edit-airport');
             Route::put('/airports/{id}', [TelephoneDirectoryController::class, 'updateAirports'])->name('telephone-directory.update-airport');
             Route::delete('/airports/{id}', [TelephoneDirectoryController::class, 'destroyAirports'])->name('telephone-directory.delete-airport');
+            // Supplier Routes
+            Route::post('/supplier/store', [TelephoneDirectoryController::class, 'storeSupplier'])->name('telephone-directory.store-Supplier');
+            Route::get('/supplier/show', [TelephoneDirectoryController::class, 'indexSupplier'])->name('telephone-directory.index-Supplier');
+            Route::get('/supplier/{id}', [TelephoneDirectoryController::class, 'showDirectory'])->name('telephone-directory.show-Supplier');
+            Route::get('/supplier/{id}/edit', [TelephoneDirectoryController::class, 'showDirectory'])->name('telephone-directory.edit-Supplier');
+            Route::put('/supplier/{id}', [TelephoneDirectoryController::class, 'updateSupplier'])->name('telephone-directory.update-Supplier');
+            Route::delete('/supplier/{id}', [TelephoneDirectoryController::class, 'destroySupplier'])->name('telephone-directory.delete-Supplier');
         });
 
         Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
