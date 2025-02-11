@@ -6,13 +6,6 @@
     #tabreports .select2-container--bootstrap5 .select2-selection__clear{
         right: 1rem !important;
     }
-
-    .airline-option span {display: inline-block;}
-    .airline-option span.airline-option-iata {width: 20px;}
-    .airline-option span.airline-option-icao {width: 27px;}
-    .airport-option span {display: inline-block;}
-    .airport-option span.airport-option-iata {width: 35px;}
-    .airport-option span.airport-option-icao {width: 35px;}
 </style>
 
 <div class="card my-2">
@@ -54,7 +47,7 @@
                     @endforeach
                 </select> --}}
                 <select class="input rounded h-25px" id="airport_field" name="airport[]" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
-                    <option value="select-all">Select All</option> 
+                    <option value="select-all">Select All</option>
                     @foreach ($airports as $codes)
                         <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}" data-iata="{{ $codes->iata_code }}">
                              {{ $codes->iata_code }} | {{ $codes->icao_code }}
@@ -264,20 +257,20 @@
     <link rel="stylesheet" href="{{ asset('multiselect/jquery.multiselect.css') }}">
     <script>
        $(document).ready(function () {
-    
+
     $('#airport_field').select2({
         dropdownAutoWidth: true,
-        templateResult: formatAirportOption, 
+        templateResult: formatAirportOption,
         templateSelection: formatAirportSelection,
-        closeOnSelect: false 
+        closeOnSelect: false
     });
 
     function formatAirportOption(option) {
         if (!option.id) {
-            return option.text; 
+            return option.text;
         }
         if (option.text === "Select All") {
-            return $('<div class="airport-option">Select All</div>'); 
+            return $('<div class="airport-option">Select All</div>');
         } else {
             return $(
                 '<div class="airport-option">' +
@@ -291,16 +284,16 @@
 
     function formatAirportSelection(option) {
         if (!option.id) {
-            return option.text; 
+            return option.text;
         }
         if (option.text === "Select All") {
-            return "Select All"; 
+            return "Select All";
         } else {
             return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
         }
     }
 
- 
+
     $('#airport_field').on('select2:select', function (e) {
         const selectedValue = e.params.data.id;
         const $select = $(this);

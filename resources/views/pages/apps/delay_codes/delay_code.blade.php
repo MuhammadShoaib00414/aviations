@@ -11,33 +11,24 @@
         <!-- Initial message rendering if available -->
     </div>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-  <style>
-           
-           .select2-results__option {
+    <style>
+        .select2-results__option {
             font-size: 12px
         }
 
         .select2-container .select2-selection--single .select2-selection__rendered {
             padding-left: 3px !important;
         }
-        .ms-options-wrap {
-        display: flex;
-        justify-content: center
-    }
-    #tabreports .select2-container--bootstrap5 .select2-selection__clear{
-        right: 1rem !important;
-    }
 
-    .airline-option span {display: inline-block;}
-    .airline-option span.airline-option-iata {width: 20px;}
-    .airline-option span.airline-option-icao {width: 27px;}
-    .airport-option span {display: inline-block;}
-    .airport-option span.airport-option-iata {width: 35px;}
-    .airport-option span.airport-option-icao {width: 30px;}
-    .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
-    margin-top: 5px;
-}
-  </style>
+        .ms-options-wrap {
+            display: flex;
+            justify-content: center
+        }
+
+        #tabreports .select2-container--bootstrap5 .select2-selection__clear {
+            right: 1rem !important;
+        }
+    </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -520,78 +511,78 @@
         {{-- <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
         <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script> --}}
         <script>
-               $(document).ready(function() {
-        $('#airlines_delay').select2({
-            minimumResultsForSearch: Infinity,
-            dropdownAutoWidth: true,
-            templateResult: formatOption, // Customize option appearance
-            templateSelection: formatSelection // Customize selected item
-        });
+            $(document).ready(function() {
+                $('#airlines_delay').select2({
+                    minimumResultsForSearch: Infinity,
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption, // Customize option appearance
+                    templateSelection: formatSelection // Customize selected item
+                });
 
-        // Format options with minimized spacing
-        function formatOption(option) {
-            if (!option.id) return option.text; // For placeholder
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
-            const name = $(option.element).data('name');
+                // Format options with minimized spacing
+                function formatOption(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
 
-            return $(
-                `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
                     <span>${iata}</span>
                     <span>|</span>
                     <span>${icao}</span>
                     <span>|</span>
                     <span>${name}</span>
                 </div>`
-            );
-        }
+                    );
+                }
 
-        // Format the selected option
-        function formatSelection(option) {
-            if (!option.id) return option.text; // For placeholder
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
-            const name = $(option.element).data('name');
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
 
-            return `${iata} | ${icao} | ${name}`;
-        }
+                    return `${iata} | ${icao} | ${name}`;
+                }
 
 
-        $('#airlines_delay2').select2({
-            minimumResultsForSearch: Infinity,
-            dropdownAutoWidth: true,
-            templateResult: formatOption, // Customize option appearance
-            templateSelection: formatSelection // Customize selected item
-        });
+                $('#airlines_delay2').select2({
+                    minimumResultsForSearch: Infinity,
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption, // Customize option appearance
+                    templateSelection: formatSelection // Customize selected item
+                });
 
-        // Format options with minimized spacing
-        function formatOption(option) {
-            if (!option.id) return option.text; // For placeholder
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
-            const name = $(option.element).data('name');
+                // Format options with minimized spacing
+                function formatOption(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
 
-            return $(
-                `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
                     <span>${iata}</span>
                     <span>|</span>
                     <span>${icao}</span>
                     <span>|</span>
                     <span>${name}</span>
                 </div>`
-            );
-        }
+                    );
+                }
 
-        // Format the selected option
-        function formatSelection(option) {
-            if (!option.id) return option.text; // For placeholder
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
-            const name = $(option.element).data('name');
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
 
-            return `${iata} | ${icao} | ${name}`;
-        }
-    });
+                    return `${iata} | ${icao} | ${name}`;
+                }
+            });
             $(document).ready(function() {
                 $('#editnewGroup').prop('disabled', true);
 

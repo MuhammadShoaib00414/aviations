@@ -39,34 +39,6 @@
         #tabreports .select2-container--bootstrap5 .select2-selection__clear {
             right: 1rem !important;
         }
-
-        .airline-option span {
-            display: inline-block;
-        }
-
-        .airline-option span.airline-option-iata {
-            width: 20px;
-        }
-
-        .airline-option span.airline-option-icao {
-            width: 27px;
-        }
-
-        .airport-option span {
-            display: inline-block;
-        }
-
-        .airport-option span.airport-option-iata {
-            width: 35px;
-        }
-
-        .airport-option span.airport-option-icao {
-            width: 30px;
-        }
-
-        .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
-            margin-top: 5px;
-        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -405,7 +377,8 @@
                                         data-icao="{{ $airline->icao }}"
                                         data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
                                         <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
-                                        <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
+                                        <span>{{ $airline->icao }}</span> | {{ $airline->name }}
+                                    </option>
                                 @endforeach
                             </select>
                         </div>

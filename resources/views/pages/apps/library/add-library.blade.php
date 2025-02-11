@@ -3,10 +3,10 @@
     @section('title')
         Add Library
     @endsection
-        <div id="flash-message-container">
-            {!! Flasher::render() !!}
-            <!-- Initial message rendering if available -->
-        </div>
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
     @push('styles')
         <style>
             .input:focus~label,
@@ -21,28 +21,22 @@
             }
 
             .select2-results__option {
-            font-size: 12px
-        }
+                font-size: 12px
+            }
 
-        .select2-container .select2-selection--single .select2-selection__rendered {
-            margin-top: 2px !important;
-            padding-left: 3px !important;
-        }
-        .ms-options-wrap {
-        display: flex;
-        justify-content: center
-    }
-    #tabreports .select2-container--bootstrap5 .select2-selection__clear{
-        right: 1rem !important;
-    }
+            .select2-container .select2-selection--single .select2-selection__rendered {
+                margin-top: 2px !important;
+                padding-left: 3px !important;
+            }
 
-    .airline-option span {display: inline-block;}
-    .airline-option span.airline-option-iata {width: 20px;}
-    .airline-option span.airline-option-icao {width: 27px;}
+            .ms-options-wrap {
+                display: flex;
+                justify-content: center
+            }
 
-    .airport-option span {display: inline-block;}
-    .airport-option span.airport-option-iata {width: 30px;}
-    .airport-option span.airport-option-icao {width: 30px;}
+            #tabreports .select2-container--bootstrap5 .select2-selection__clear {
+                right: 1rem !important;
+            }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
     @endpush
@@ -70,10 +64,13 @@
                                         class=" mb-0 w-30px ms-2"> {{ $location->icao_code }}</span></option>
                             @endforeach
                         </select> --}}
-                        <select class="input rounded h-25px" id="locations" name="locations[]" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
+                        <select class="input rounded h-25px" id="locations" name="locations[]"
+                            data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
+                            multiple="multiple">
                             <option value="select-all">Select All</option>
                             @foreach ($locations as $codes)
-                                <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}" data-iata="{{ $codes->iata_code }}">
+                                <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
+                                    data-iata="{{ $codes->iata_code }}">
                                     {{ $codes->iata_code }} | {{ $codes->icao_code }}
                                 </option>
                             @endforeach
@@ -91,32 +88,34 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4" id="nameDiv">
                     <label class="w-150px">Name</label>
                     <div class="input-group w-200px">
-                        <input  type="text" name="text" autocomplete="off"
-                            class="input rounded w-200px" value="" id="name">
+                        <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
+                            value="" id="name">
                     </div>
                 </div>
 
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Abbr</label>
                     <div class="input-group w-200px">
-                        <input  type="text" name="text" autocomplete="off"
-                            class="input rounded w-200px" value="" id="abbr">
+                        <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
+                            value="" id="abbr">
                     </div>
 
                 </div>
                 <div class="col-sm-12 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Folder</label>
                     <div class="input-group me-6 w-200px">
-                        <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id" name="folder_id">
+                        <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id"
+                            name="folder_id">
                             <option value="" selected>Select Folder</option>
-                            @foreach($folders as $folder)
-                                @if($folder->parent_id === null)
+                            @foreach ($folders as $folder)
+                                @if ($folder->parent_id === null)
                                     <option value="{{ $folder->id }}">{{ $folder->name }}</option>
                                     @foreach ($folder->subfolders as $subfolder)
                                         <option value="{{ $subfolder->id }}">-- {{ $subfolder->name }}</option>
 
                                         @foreach ($subfolder->subfolders as $subsubfolder)
-                                            <option value="{{ $subsubfolder->id }}">---{{ $subsubfolder->name }}</option>
+                                            <option value="{{ $subsubfolder->id }}">---{{ $subsubfolder->name }}
+                                            </option>
                                         @endforeach
                                     @endforeach
                                 @endif
@@ -125,16 +124,16 @@
                     </div>
                     <label class=" w-150px">New Folder</label>
                     <div class="input-group w-200px">
-                        <input  type="text" name="text" autocomplete="off"
-                            class="input rounded w-200px" value="" id="new_folder">
+                        <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
+                            value="" id="new_folder">
                     </div>
                 </div>
 
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Type</label>
                     <div class="input-group w-200px">
-                        <input  type="text" name="text" autocomplete="off"
-                            class="input rounded w-200px" value="" id="type">
+                        <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
+                            value="" id="type">
                     </div>
 
                 </div>
@@ -142,8 +141,8 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Issue Date</label>
                     <div class="input-group w-200px">
-                        <input  type="text" name="text" autocomplete="off"
-                            class="input rounded w-200px datepicker" value="" id="issue_date">
+                        <input type="text" name="text" autocomplete="off" class="input rounded w-200px datepicker"
+                            value="" id="issue_date">
                     </div>
 
                 </div>
@@ -151,15 +150,15 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Effective Date</label>
                     <div class="input-group w-200px">
-                        <input  type="text" name="text" autocomplete="off"
-                            class="input rounded w-200px datepicker" value="" id="effective_date">
+                        <input type="text" name="text" autocomplete="off" class="input rounded w-200px datepicker"
+                            value="" id="effective_date">
                     </div>
 
                 </div>
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Read & Sign</label>
                     <div class="input-group ms-1 w-25px">
-                        <input  type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
+                        <input type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
                             class="input rounded w-20px h-20px" value="">
                     </div>
 
@@ -167,8 +166,8 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Edition No</label>
                     <div class="input-group w-200px">
-                        <input  type="text" name="text" autocomplete="off"
-                            class="input rounded w-200px" value="" id="edition">
+                        <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
+                            value="" id="edition">
                     </div>
 
                 </div>
@@ -176,7 +175,7 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Details / Notes</label>
                     <div class="input-group w-200px">
-                        <textarea  name="text" autocomplete="off" class="input rounded w-200px" id="details"></textarea>
+                        <textarea name="text" autocomplete="off" class="input rounded w-200px" id="details"></textarea>
                     </div>
 
                 </div>
@@ -225,7 +224,7 @@
                             <div class="col-12 d-flex mt-3">
                                 <label for="timeLimit"class="w-150px">Time Limit:</label>
                                 <input class="input rounded target-time-limit" id="timeLimit">
-{{--                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit">--}}
+                                {{--                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit"> --}}
                             </div>
                         </div>
                         <div class="modal-footer pt-0">
@@ -243,69 +242,72 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
         <script>
-                    $(document).ready(function () {
+            $(document).ready(function() {
 
-$('#locations').select2({
-    dropdownAutoWidth: true,
-    templateResult: formatAirportOption,
-    templateSelection: formatAirportSelection,
-    closeOnSelect: false
-});
+                $('#locations').select2({
+                    dropdownAutoWidth: true,
+                    templateResult: formatAirportOption,
+                    templateSelection: formatAirportSelection,
+                    closeOnSelect: false
+                });
 
-function formatAirportOption(option) {
-    if (!option.id) {
-        return option.text;
-    }
-    if (option.text === "Select All") {
-        return $('<div class="airport-option">Select All</div>');
-    } else {
-        return $(
-            '<div class="airport-option">' +
-            '<span class="airport-option-icao">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-            '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
-            '</div>'
-        );
-    }
-}
-
-
-function formatAirportSelection(option) {
-    if (!option.id) {
-        return option.text;
-    }
-    if (option.text === "Select All") {
-        return "Select All";
-    } else {
-        return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
-    }
-}
+                function formatAirportOption(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "Select All") {
+                        return $('<div class="airport-option">Select All</div>');
+                    } else {
+                        return $(
+                            '<div class="airport-option">' +
+                            '<span class="airport-option-icao">' + (option.element.dataset.iata || ' ') +
+                            '</span> | ' +
+                            '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
+                            '</div>'
+                        );
+                    }
+                }
 
 
-$('#locations').on('select2:select', function (e) {
-    const selectedValue = e.params.data.id;
-    const $select = $(this);
-    if (selectedValue === "select-all") {
+                function formatAirportSelection(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "Select All") {
+                        return "Select All";
+                    } else {
+                        return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
+                    }
+                }
 
-        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
-        $select.trigger('change');
-        $select.select2("close");
-    }
-});
 
-$('#locations').on('change', function () {
-    const $select = $(this);
-    const numSelected = $select.select2('data').length;
-    const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
+                $('#locations').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
 
-    $select.find('option[value="select-all"]').prop('selected', allSelected);
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
 
-    if (numSelected > 1) {
-        $select.next('span.select2').find('ul').html(function () {
-            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-        });
-    }
-});
-});
+                $('#locations').on('change', function() {
+                    const $select = $(this);
+                    const numSelected = $select.select2('data').length;
+                    const allSelected = $select.find('option').not('[value="select-all"]').length ===
+                        numSelected - 1;
+
+                    $select.find('option[value="select-all"]').prop('selected', allSelected);
+
+                    if (numSelected > 1) {
+                        $select.next('span.select2').find('ul').html(function() {
+                            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                        });
+                    }
+                });
+            });
 
 
             $('#toggleInputButton').change(function() {
@@ -402,7 +404,7 @@ $('#locations').on('change', function () {
                         // console.log(response);
                         // $('#readAndsignModal').modal('hide');
                         // resetForm();
-                        {{--window.location.href = "{{ url('/Library') }}";--}}
+                        {{-- window.location.href = "{{ url('/Library') }}"; --}}
                     },
                     error: function() {
                         // Swal.fire({
