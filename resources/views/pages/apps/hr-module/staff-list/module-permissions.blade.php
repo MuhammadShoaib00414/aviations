@@ -124,67 +124,8 @@
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script>
                     $(document).ready(function () {
+                        formatselection();
 
-$('#airport-select').select2({
-    dropdownAutoWidth: true,
-    templateResult: formatAirportOption,
-    templateSelection: formatAirportSelection,
-    closeOnSelect: false
-});
-
-function formatAirportOption(option) {
-    if (!option.id) {
-        return option.text;
-    }
-    if (option.text === "Select All") {
-        return $('<div class="airport-option">Select All</div>');
-    } else {
-        return $(
-            '<div class="airport-option">' +
-            '<span class="airport-option-icao">' + (option.element.dataset.iata|| ' ') + '</span> | ' +
-            '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
-            '</div>'
-        );
-    }
-}
-
-
-function formatAirportSelection(option) {
-    if (!option.id) {
-        return option.text;
-    }
-    if (option.text === "Select All") {
-        return "Select All";
-    } else {
-        return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
-    }
-}
-
-
-$('#airport-select').on('select2:select', function (e) {
-    const selectedValue = e.params.data.id;
-    const $select = $(this);
-    if (selectedValue === "select-all") {
-
-        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
-        $select.trigger('change');
-        $select.select2("close");
-    }
-});
-
-$('#airport-select').on('change', function () {
-    const $select = $(this);
-    const numSelected = $select.select2('data').length;
-    const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
-
-    $select.find('option[value="select-all"]').prop('selected', allSelected);
-
-    if (numSelected > 1) {
-        $select.next('span.select2').find('ul').html(function () {
-            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-        });
-    }
-});
 });
             $('#airline-select').select2({
 
@@ -376,13 +317,16 @@ if (numSelected > 0) {
         function fetchAirportsByAirlines() {
     console.log('fetchAirportsByAirlines() - START');
     const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs
-    // $('.airport-dropdown-hide').addClass('d-none');
+    const airportDropdownContainer = $('.airport-dropdown'); // Target container
 
-    // If no airline is selected, clear the airport dropdown
+    $('.airport-dropdown-hide').addClass('d-none');
+
+    // If no airline is selected, clear the airport dropdown container
     if (!selectedAirlines || selectedAirlines.length === 0) {
         console.log('No airline selected, clearing dropdown.');
-        $('#airport-select').html('<option value="">Select Airport</option>').trigger('change');
-        // $('.airport-dropdown-hide').removeClass('d-none');
+        airportDropdownContainer.html(''); // Clear existing dropdown
+        $('.airport-dropdown-hide').removeClass('d-none');
+        formatselection();
         return;
     }
 
@@ -397,27 +341,39 @@ if (numSelected > 0) {
         dataType: 'json',
         success: function(response) {
             console.log('AJAX response received:', response);
-            const airportDropdown = $('#airport-select');
 
-            // Clear and repopulate dropdown
-            airportDropdown.empty();
-            airportDropdown.append('<option value="select-all">Select All</option>');
+            // Clear and create a new select element
+            airportDropdownContainer.html(''); // Clear old dropdown
+            const dropdown = $(`
+                <select class="input rounded h-25px" id="airport-select" name="airport_id[]"  
+                        data-close-on-select="false" data-placeholder="Select Airport" 
+                        data-allow-clear="true" multiple="multiple">
+                </select>
+            `);
 
+            // Append "Select All" option
+            dropdown.append('<option value="select-all">Select All</option>');
+
+            // Populate airport options if available
             if (response.airports && response.airports.length > 0) {
-                console.log('Populating airport dropdown.');
                 response.airports.forEach(airport => {
-                    airportDropdown.append(`<option value="${airport.id}" 
-                                                 data-icao="${airport.icao_code}" 
-                                                 data-iata="${airport.iata_code || ''}">
-                                                 ${airport.iata_code || ''} | ${airport.icao_code}
-                                            </option>`);
+                    dropdown.append(`<option value="${airport.id}" 
+                                            data-icao="${airport.icao_code}" 
+                                            data-iata="${airport.iata_code || ''}">
+                                            ${airport.iata_code || ''} | ${airport.icao_code}
+                                     </option>`);
                 });
             } else {
                 console.warn('No airports found for the selected airline(s).');
+                airportDropdownContainer.html('<p>No airports available</p>');
+                return;
             }
 
-            // Reinitialize Select2 for updated dropdown
-            airportDropdown.select2();
+            // Append the dynamically created dropdown to the container
+            airportDropdownContainer.append(dropdown);
+
+            formatselection();
+            console.log('Dropdown populated and Select2 initialized.');
         },
         error: function(xhr, status, error) {
             console.error('Error fetching airports:', error);
@@ -427,6 +383,71 @@ if (numSelected > 0) {
         }
     });
 }
+
+function formatselection() {
+$('#airport-select').select2({
+    dropdownAutoWidth: true,
+    templateResult: formatAirportOption,
+    templateSelection: formatAirportSelection,
+    closeOnSelect: false
+});
+
+function formatAirportOption(option) {
+    if (!option.id) {
+        return option.text;
+    }
+    if (option.text === "Select All") {
+        return $('<div class="airport-option">Select All</div>');
+    } else {
+        return $(
+            '<div class="airport-option">' +
+            '<span class="airport-option-icao">' + (option.element.dataset.iata|| ' ') + '</span> | ' +
+            '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
+            '</div>'
+        );
+    }
+}
+
+
+function formatAirportSelection(option) {
+    if (!option.id) {
+        return option.text;
+    }
+    if (option.text === "Select All") {
+        return "Select All";
+    } else {
+        return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
+    }
+}
+
+
+$('#airport-select').on('select2:select', function (e) {
+    const selectedValue = e.params.data.id;
+    const $select = $(this);
+    if (selectedValue === "select-all") {
+
+        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
+        $select.trigger('change');
+        $select.select2("close");
+    }
+});
+
+$('#airport-select').on('change', function () {
+    const $select = $(this);
+    const numSelected = $select.select2('data').length;
+    const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
+
+    $select.find('option[value="select-all"]').prop('selected', allSelected);
+
+    if (numSelected > 1) {
+        $select.next('span.select2').find('ul').html(function () {
+            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+        });
+    }
+});
+}
+
+
         // function fetchAirportsByAirlines() {
         //     const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs
         //     $('.airport-dropdown-hide').addClass('d-none');

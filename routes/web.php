@@ -950,7 +950,6 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::post('/assign-service-employee', [RosterController::class, 'assignServiceEmployee'])->name('assignServiceEmployee');
         Route::post('/remove-employee-service', [RosterController::class, 'removeEmployeeService'])->name('removeEmployeeService');
 
-
         Route::post('/update-status', [RosterController::class, 'updateStatus'])->name('updateStatus');
         Route::get('/fetch-available-employees', [RosterController::class, 'fetchAvailableEmployees'])->name('fetch.available.employees');
 
