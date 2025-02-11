@@ -20,7 +20,7 @@
         </div>
     </div>
 
-    <div class="row">
+    <div class="row align-items-center">
         <div class="col-lg-3 col-sm-6 mt-3">
             <div class="d-flex">
                 <label class="w-115px text-end pe-3">Template Name</label>
@@ -32,6 +32,12 @@
                 <label class="w-100px text-end pe-3">Select Role</label>
                 <select type="text" class="input rounded w-150px"></select>
 
+            </div>
+        </div>
+        <div class="col-lg-6 col-sm-6 mt-3">
+            <div class="d-flex justify-content-end">
+                <button type="submit"
+                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center px-1">Save<i class="fa-save fa-solid"></i></button>
             </div>
         </div>
     </div>

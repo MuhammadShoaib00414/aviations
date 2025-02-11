@@ -378,7 +378,7 @@ td {
     border: none;
 }
 .redTime {
-    color: #ff0400;
+    color: #ff0400 !important;
 }
 .turnTableIcon {
     font-size: 21px !important;
