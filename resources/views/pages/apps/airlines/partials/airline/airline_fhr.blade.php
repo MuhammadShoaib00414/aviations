@@ -316,8 +316,8 @@
                 <th colspan="4" class="text-nowrap px-5">PAX</th>
                 <th rowspan="2" class="text-nowrap px-5">FHR</th>
             <tr>
-                <th class="px-5">Code</th>
-                <th class="px-5">Time</th>
+                <th class="px-5" style="color:black !important">Code</th>
+                <th class="px-5" style="color:black !important">Time</th>
                 <th class="px-5">IN </th>
                 <th class="px-5">INF</th>
                 <th class="px-5"> OUT</th>
@@ -1078,11 +1078,13 @@
                                 }
                                 return data || ' ';
                             },
-                            name: 'delay_type'
+                            name: 'delay_type',
+                            class:'redTime'
                         },
                         {
                             data: 'delay_time_combined',
                             name: 'delay_time',
+                            class:'redTime',
                             render: function(data, type, row) {
                                 if (data && data.length === 4) {
                                     return `${data.substring(0, 2)}:${data.substring(2, 4)}`; // Format to 00:28
