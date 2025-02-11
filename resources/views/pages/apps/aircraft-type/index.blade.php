@@ -2,25 +2,22 @@
     @push('styles')
         <style>
             .scroll-buttons {
-                /* display: none; */
-                /* Temporarily commented out */
                 position: fixed;
                 bottom: 10px;
                 left: 50%;
                 transform: translateX(-50%);
                 z-index: 1000;
             }
+
             .select2-container .select2-selection--single .select2-selection__rendered {
-            margin-top: 2px !important;
-            padding-left: 3px !important;
-        }
-        .ms-options-wrap {
-        display: flex;
-        justify-content: center
-    }
-            .airline-option span {display: inline-block;}
-            .airline-option span.airline-option-iata {width: 20px;}
-            .airline-option span.airline-option-icao {width: 27px;}
+                margin-top: 2px !important;
+                padding-left: 3px !important;
+            }
+
+            .ms-options-wrap {
+                display: flex;
+                justify-content: center
+            }
         </style>
     @endpush
     @section('title')
@@ -208,10 +205,12 @@
                                             </option>
                                         @endforeach
                                     </select> --}}
-                                    <select class="input rounded h-25px" id="airline_id" name="airline_id" data-allow-clear="true" data-placeholder="Select airline">
+                                    <select class="input rounded h-25px" id="airline_id" name="airline_id"
+                                        data-allow-clear="true" data-placeholder="Select airline">
                                         <option value=""></option>
                                         @foreach ($airlines as $airline)
-                                            <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}" data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                            <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                                data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
                                                 {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
                                             </option>
                                         @endforeach
@@ -241,23 +240,28 @@
                                             </option>
                                         @endforeach
                                     </select> --}}
-                                    <select class="input rounded h-25px" data-control="select2" data-close-on-select="true"
-                                    data-placeholder="Select Master Aircraft Type" data-allow-clear="true" id="aircraft_type_master_id"
-                                    name="aircraft_type_master_id">
-                                    <option value=""></option>
-                                    @foreach ($master_aircraft_types as $master_aircraft_type)
-                                        @php
-                                            $name = $master_aircraft_type->name;
-                                            /*if (strlen($name) > 2) {
+                                    <select class="input rounded h-25px" data-control="select2"
+                                        data-close-on-select="true" data-placeholder="Select Master Aircraft Type"
+                                        data-allow-clear="true" id="aircraft_type_master_id"
+                                        name="aircraft_type_master_id">
+                                        <option value=""></option>
+                                        @foreach ($master_aircraft_types as $master_aircraft_type)
+                                            @php
+                                                $name = $master_aircraft_type->name;
+                                                /*if (strlen($name) > 2) {
                                                 $name = substr($name, 0, 10) . '...';
                                             }*/
-                                        @endphp
-                                        <option value="{{ $master_aircraft_type->id }}" data-icao="{{ $master_aircraft_type->icao }}"
-                                            data-iata="{{ $master_aircraft_type->iata }}" data-name="{{ $name }}">
-                                            {{ $master_aircraft_type->icao }} | {{ empty($master_aircraft_type->iata) ? ' ' : $master_aircraft_type->iata }} | {{ $name }}
-                                        </option>
-                                    @endforeach
-                                </select>
+                                            @endphp
+                                            <option value="{{ $master_aircraft_type->id }}"
+                                                data-icao="{{ $master_aircraft_type->icao }}"
+                                                data-iata="{{ $master_aircraft_type->iata }}"
+                                                data-name="{{ $name }}">
+                                                {{ $master_aircraft_type->icao }} |
+                                                {{ empty($master_aircraft_type->iata) ? ' ' : $master_aircraft_type->iata }}
+                                                | {{ $name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
 
@@ -433,81 +437,81 @@
 
     @push('scripts')
         <script>
-     $(document).ready(function() {
-        $('#airline_id').select2({
-            dropdownParent: $('#addAircraftTypeModal'),
-            dropdownAutoWidth: true,
-            placeholder: 'Select airline',
-            allowClear: true, 
-            templateResult: formatOption, 
-            templateSelection: formatSelection 
-        });
+            $(document).ready(function() {
+                $('#airline_id').select2({
+                    dropdownParent: $('#addAircraftTypeModal'),
+                    dropdownAutoWidth: true,
+                    placeholder: 'Select airline',
+                    allowClear: true,
+                    templateResult: formatOption,
+                    templateSelection: formatSelection
+                });
 
 
-        function formatOption(option) {
-            if (!option.id) return option.text; 
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
-            const name = $(option.element).data('name');
+                function formatOption(option) {
+                    if (!option.id) return option.text;
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
 
-            return $(
-                `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
                     <span>${iata}</span>
                     <span>|</span>
                     <span>${icao}</span>
                     <span>|</span>
                     <span>${name}</span>
                 </div>`
-            );
-        }
+                    );
+                }
 
-        // Format the selected option
-        function formatSelection(option) {
-            if (!option.id) return option.text; 
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
-            const name = $(option.element).data('name');
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text;
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
 
-            return `${iata} | ${icao} | ${name}`;
-        }
-        
-    });
-    $(document).ready(function () {
-    $('#aircraft_type_master_id').select2({
-        dropdownParent: $('#addAircraftTypeModal'),
-        dropdownAutoWidth: true,
-        templateResult: formatAircraftOption, // Customize option appearance
-        templateSelection: formatAircraftSelection // Customize selected item
-    });
+                    return `${iata} | ${icao} | ${name}`;
+                }
 
-    // Format options with minimized spacing
-    function formatAircraftOption(option) {
-        if (!option.id) return option.text; // For placeholder
-        const icao = $(option.element).data('icao');
-        const iata = $(option.element).data('iata');
-        const name = $(option.element).data('name');
+            });
+            $(document).ready(function() {
+                $('#aircraft_type_master_id').select2({
+                    dropdownParent: $('#addAircraftTypeModal'),
+                    dropdownAutoWidth: true,
+                    templateResult: formatAircraftOption, // Customize option appearance
+                    templateSelection: formatAircraftSelection // Customize selected item
+                });
 
-        return $(
-            `<div style="display: grid; grid-template-columns: 40px 5px 30px 5px 2fr; gap: 3px;">
+                // Format options with minimized spacing
+                function formatAircraftOption(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const icao = $(option.element).data('icao');
+                    const iata = $(option.element).data('iata');
+                    const name = $(option.element).data('name');
+
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 40px 5px 30px 5px 2fr; gap: 3px;">
                 <span>${icao}</span>
                 <span>|</span>
                 <span>${iata}</span>
                 <span>|</span>
                 <span>${name}</span>
             </div>`
-        );
-    }
+                    );
+                }
 
-    // Format the selected option
-    function formatAircraftSelection(option) {
-        if (!option.id) return option.text; // For placeholder
-        const icao = $(option.element).data('icao');
-        const iata = $(option.element).data('iata');
-        const name = $(option.element).data('name');
+                // Format the selected option
+                function formatAircraftSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const icao = $(option.element).data('icao');
+                    const iata = $(option.element).data('iata');
+                    const name = $(option.element).data('name');
 
-        return `${icao} | ${iata} | ${name}`;
-    }
-});
+                    return `${icao} | ${iata} | ${name}`;
+                }
+            });
 
             $(document).ready(function() {
                 $('#addAircraftTypeModal').on('hide.bs.modal', function() {
@@ -540,7 +544,7 @@
                     },
                     fixedHeader: {
                         header: true,
-                        headerOffset: 0  // Set to your header height if needed
+                        headerOffset: 0 // Set to your header height if needed
                     },
                     scrollX: true,
                     autoWidth: false,
@@ -646,9 +650,9 @@
                         this.api().columns.adjust();
                     }
                 });
-                
 
-             
+
+
                 // ATtable.fixedHeader.adjust();
 
                 // $(window).on('resize', function() {
@@ -658,7 +662,7 @@
                 // $(window).on('scroll', function() {
                 //     if (ATtable) {
                 //          ATtable.fixedHeader.adjust();
-        
+
                 //         if (ATtable.fixedColumns) {
                 //             ATtable.columns.adjust();  // This is the correct way to adjust columns
                 //         }

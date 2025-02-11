@@ -131,7 +131,6 @@
                                 @endif
                             @elseif (!empty($inbound_pairing_flight) || !empty($outbound_pairing_flight))
                                 <th class="text-center fs-xxl-6 fs-lg-8 pb-2">Turnaround</th>
-
                             @else
                                 <th class="text-center fs-xxl-6 fs-lg-8 pb-2">Departure</th>
                             @endif
@@ -779,7 +778,7 @@
                                                         ($flight->pax_y_booked ?? 0);
                                                 @endphp
                                                 <div class="d-flex justify-content-center">
-                                                    <div style="background: #edeff5 !important;" class="w-55px">
+                                                    <div style="background: #edeff5 !important;" class="w-55px h-20px">
                                                         {{ $totalPax === 0 ? null : $totalPax }}
                                                     </div>
                                                 </div>
@@ -795,8 +794,11 @@
                                         </td>
                                         @if ($flight->pax_jmp_actual != null)
                                             <td class="text-center border-bottom border-5 border-light">
-                                                <div style="background: #edeff5 !important;" class="w-55px h-20px">
+                                                <div class="d-flex justify-content-center">
+                                                    <div style="background: #edeff5 !important;"
+                                                        class="w-55px h-20px">
 
+                                                    </div>
                                                 </div>
                                             </td>
                                         @endif
@@ -861,27 +863,33 @@
                                         @endif
 
                                         <td class="text-center border-bottom border-5 border-white">
-                                            @php
-                                                $totalPaxActual = (int)($flight->pax_a_actual ?? 0) +
-                                                                  (int)($flight->pax_c_actual ?? 0) +
-                                                                  (int)($flight->pax_w_actual ?? 0) +
-                                                                  (int)($flight->pax_y_actual ?? 0);
-                                            @endphp
-                                            <div style="background: #edeff5 !important;" class="w-55px">
-                                                {{ $totalPaxActual === 0 ? null : $totalPaxActual }}
+                                            <div class="d-flex justify-content-center">
+                                                @php
+                                                    $totalPaxActual =
+                                                        (int) ($flight->pax_a_actual ?? 0) +
+                                                        (int) ($flight->pax_c_actual ?? 0) +
+                                                        (int) ($flight->pax_w_actual ?? 0) +
+                                                        (int) ($flight->pax_y_actual ?? 0);
+                                                @endphp
+                                                <div style="background: #edeff5 !important;" class="w-55px h-20px">
+                                                    {{ $totalPaxActual === 0 ? null : $totalPaxActual }}
+                                                </div>
                                             </div>
                                         </td>
                                         <td class="text-center border-bottom border-5 border-white">
                                             <div class="d-flex justify-content-center">
-                                                <div style="background: #edeff5 !important;" class="w-55px">
+                                                <div style="background: #edeff5 !important;" class="w-55px h-20px">
                                                     {{ $flight->pax_inf_actual == 0 ? '-' : $flight->pax_inf_actual }}
                                                 </div>
                                             </div>
                                         </td>
                                         @if ($flight->pax_jmp_actual != null)
                                             <td class="text-center border-bottom border-5 border-light">
-                                                <div style="background: #edeff5 !important;" class="w-55px h-20px">
-                                                    {{ $flight->pax_jmp_actual ?? '' }}
+                                                <div class="d-flex justify-content-center">
+                                                    <div style="background: #edeff5 !important;"
+                                                        class="w-55px h-20px">
+                                                        {{ $flight->pax_jmp_actual ?? '' }}
+                                                    </div>
                                                 </div>
                                             </td>
                                         @endif
@@ -904,7 +912,7 @@
                                 <tr>
                                     <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-1 pb-0 border-dark fw-semibold border-opacity-25"
                                         colspan="12">
-                                        <img src="{{asset('storage/uploads/sample/ICons/Payload.png')}}">
+                                        <img src="{{ asset('storage/uploads/sample/ICons/Payload.png') }}">
                                         <b>Payload
                                         </b>
                                     </th>
@@ -1030,7 +1038,6 @@
 
                                             // Calculate total
                                             $total =
-
                                                 (float) str_replace(',', '', $cargo) +
                                                 (float) str_replace(',', '', $baggage) +
                                                 (float) str_replace(',', '', $mail) +
@@ -1061,7 +1068,7 @@
                         <tr>
                             <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                 colspan="6">
-                                <img src="{{asset('storage/uploads/sample/ICons/PTS.png')}}" height="25px">
+                                <img src="{{ asset('storage/uploads/sample/ICons/PTS.png') }}" height="25px">
                                 <b>PTS </b>
                             </th>
                         </tr>
@@ -1240,7 +1247,7 @@
                         <tr>
                             <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                 colspan="2">
-                                <img src="{{asset('storage/uploads/sample/ICons/other.png')}}" height="20px">
+                                <img src="{{ asset('storage/uploads/sample/ICons/other.png') }}" height="20px">
                                 <b>Other </b>
                             </th>
                         </tr>
@@ -1308,7 +1315,7 @@
                         <tr>
                             <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                 colspan="2">
-                                <img src="{{asset('storage/uploads/sample/ICons/Ramp.png')}}" height="25px" >
+                                <img src="{{ asset('storage/uploads/sample/ICons/Ramp.png') }}" height="25px">
                                 <b>RAMP </b>
                             </th>
                         </tr>
@@ -1862,7 +1869,8 @@
                                 <tr>
                                     <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                         colspan="4">
-                                        <img src="{{asset('storage/uploads/sample/ICons/Check-in-Boarding.png')}}" height="20px">
+                                        <img src="{{ asset('storage/uploads/sample/ICons/Check-in-Boarding.png') }}"
+                                            height="20px">
                                         <b>Check-In /
                                             Boarding </b>
                                     </th>
@@ -2074,7 +2082,7 @@
                         <tr>
                             <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                 colspan="2">
-                                <img src="{{asset('storage/uploads/sample/ICons/fedback.png')}}">
+                                <img src="{{ asset('storage/uploads/sample/ICons/fedback.png') }}">
                                 <b>Feedback - Check-In / Gate /
                                     Ramp / Other
                                 </b>
@@ -2122,7 +2130,7 @@
             {{ $totalCateringMinute }}
         ];
 
-       console.log(chartDataMinutes);
+        console.log(chartDataMinutes);
 
         // Convert minutes to H:i format
         var chartData = chartDataMinutes.map(function(minutes) {
