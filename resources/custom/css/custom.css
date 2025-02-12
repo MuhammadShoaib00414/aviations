@@ -1319,8 +1319,8 @@ div.dataTables_wrapper div.dataTables_filter label {
 .airline-option span.airline-option-icao {width: 27px;}
 
 .airport-option span {display: inline-block;}
-.airport-option span.airport-option-iata {width: 35px;}
-.airport-option span.airport-option-icao {width: 30px;}
+.airport-option span.airport-option-iata {width: 30px;}
+.airport-option span.airport-option-icao {width: 35px;}
 .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
 margin-top: 5px;
 }

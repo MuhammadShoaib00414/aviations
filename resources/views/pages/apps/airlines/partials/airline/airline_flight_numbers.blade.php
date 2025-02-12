@@ -1,13 +1,13 @@
-
 @push('styles')
-<style>
-    .w-12 {
-        width:12px !important;
-    }
-    .select2-container .select2-selection--single .select2-selection__rendered {
-    padding-left: 5px !important;
-}
-</style>
+    <style>
+        .w-12 {
+            width: 12px !important;
+        }
+
+        .select2-container .select2-selection--single .select2-selection__rendered {
+            padding-left: 5px !important;
+        }
+    </style>
 @endpush
 
 <div class="col ms-0 searchCol">
@@ -25,90 +25,52 @@
     @endCan
 </div>
 
-    @can('Airline Detail Flight Numbers Delete')
-        @if ($mode === 'edit')
-            <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
-                <div class="w-100 d-flex ">
-                    <div class="col-sm-1 w-90px ps-1 d-flex">
-                        <input class="border border-1 border-black mt-6 me-0 select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
-                        <label class="mt-6" for="selectAllFNCheckbox">Select All</label>
-                    </div>
-                    <div class="col-sm-4 ps-1 mt-4">
-                        <button type="button" class="deleteBtn rounded fs-7 py-1" id="deleteAllCheckedFN">Delete selected flight numbers</button>
-                    </div>
-                    <div class="col-7 mt-1 m-t-1">
-                        <div class="d-flex justify-content-end exportBtns">
-                            <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-exit-up fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                            Export
-                            </button>
-                            <div id="kt_datatable_export_menu"
-                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                data-kt-menu="true">
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                        clipboard</a>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                        Excel</a>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                        CSV</a>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                        PDF</a>
-                                </div>
+@can('Airline Detail Flight Numbers Delete')
+    @if ($mode === 'edit')
+        <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
+            <div class="w-100 d-flex ">
+                <div class="col-sm-1 w-90px ps-1 d-flex">
+                    <input class="border border-1 border-black mt-6 me-0 select-all-checkbox h-15px w-15px" flight-for="Live"
+                        type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
+                    <label class="mt-6" for="selectAllFNCheckbox">Select All</label>
+                </div>
+                <div class="col-sm-4 ps-1 mt-4">
+                    <button type="button" class="deleteBtn rounded fs-7 py-1" id="deleteAllCheckedFN">Delete selected
+                        flight numbers</button>
+                </div>
+                <div class="col-7 mt-1 m-t-1">
+                    <div class="d-flex justify-content-end exportBtns">
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-exit-up fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                            Export
+                        </button>
+                        <div id="kt_datatable_export_menu"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns copyToClipboardFlight">Copy to
+                                    Clipboard</button>
                             </div>
-                            <div id="kt_datatable_export_buttons" class="d-none"></div>
-                            <div data-kt-docs-table-toolbar="base">
-                                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                    data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-filter fs-2">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
-                                    Filters
-                                </button>
-                                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                    id="kt-toolbar-filter">
-                                    <div class="px-7 py-5">
-                                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                    </div>
-                                    <div class="separator border-gray-200"></div>
-                                    <div class="px-7 py-5">
-                                        <section class="mb-10">
-                                            <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                            <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                                    id="filter_status">
-                                                    <option selected="" value="Y">Online</option>
-                                                    <option value="N">Offline</option>&gt;
-                                                </select>
-                                            </div>
-                                        </section>
-
-                                        <div class="d-flex justify-content-end">
-                                            <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                            <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                                data-kt-docs-table-filter="filter">Apply</button>
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportExcelFlight">Export to Excel</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportCsvFlight">Export to CSV</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportPdfFlight">Export to PDF</button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        @endif
-    @endCan
+        </div>
+    @endif
+@endCan
 <div class="table-responsive">
     <table class="table mt-4 align-middle" id="kt_table_flightNum">
         <thead class="text-center">
@@ -152,10 +114,15 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="airline_id">Airline</label>
                             <div class="input-group">
-                                <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="airline_id" name="airline_id">
-                                    @foreach($airlines ?? [] as $airline)
-                                        @if($airline->id == $id)
-                                        <option value="{{ $airline->id }}">{{!empty($airline->iata) ? $airline->iata : ""}} | {{!empty($airline->icao) ? $airline->icao : ""}} | {{ $airline->name }}</option>
+                                <select class="fs-8 h-25px input rounded" data-control="select2"
+                                    data-close-on-select="true" data-placeholder="Select" id="airline_id"
+                                    name="airline_id">
+                                    @foreach ($airlines ?? [] as $airline)
+                                        @if ($airline->id == $id)
+                                            <option value="{{ $airline->id }}">
+                                                {{ !empty($airline->iata) ? $airline->iata : '' }} |
+                                                {{ !empty($airline->icao) ? $airline->icao : '' }} |
+                                                {{ $airline->name }}</option>
                                         @endif
                                     @endforeach
                                 </select>
@@ -184,7 +151,9 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="departure_airport">Departure Airport</label>
                             <div class="input-group">
-                                <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="departure_airport" name="departure_airport"></select>
+                                <select class="fs-8 h-25px input rounded" data-control="select2"
+                                    data-close-on-select="true" data-placeholder="Select" id="departure_airport"
+                                    name="departure_airport"></select>
                             </div>
                         </div>
 
@@ -192,7 +161,9 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="arrival_airport">Arrival Airport</label>
                             <div class="input-group">
-                                <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="arrival_airport" name="arrival_airport"></select>
+                                <select class="fs-8 h-25px input rounded" data-control="select2"
+                                    data-close-on-select="true" data-placeholder="Select" id="arrival_airport"
+                                    name="arrival_airport"></select>
                             </div>
                         </div>
 
@@ -206,9 +177,11 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="flight_type_id">Flight Type</label>
                             <div class="input-group ">
-                                <select class=" fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="flight_type_id" name="flight_type_id">
+                                <select class=" fs-8 h-25px input rounded" data-control="select2"
+                                    data-close-on-select="true" data-placeholder="Select" id="flight_type_id"
+                                    name="flight_type_id">
                                     <option value="">Select</option>
-                                    @foreach($flighttypes ?? [] as $flighttype)
+                                    @foreach ($flighttypes ?? [] as $flighttype)
                                         <option value="{{ $flighttype->id }}"> {{ $flighttype->name }}</option>
                                     @endforeach
                                 </select>
@@ -224,7 +197,9 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
+                    <button type="submit"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                        <i class="fa-save fa-solid"></i></button>
                 </div>
             </form>
         </div>
@@ -237,9 +212,11 @@
         <div class="modal-content">
             <div class="modal-header darkbluebg text-white py-0 px-2">
                 <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
-                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">Edit Flight Number
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">Edit
+                    Flight Number
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -256,27 +233,27 @@
 </div>
 
 @php
-$h_airports = $handling_airports->pluck('id')->toArray();
-$non_handling_airports = $airports->filter(function ($records) use ($h_airports) {
-                    return !in_array($records->id, $h_airports);
-                });
+    $h_airports = $handling_airports->pluck('id')->toArray();
+    $non_handling_airports = $airports->filter(function ($records) use ($h_airports) {
+        return !in_array($records->id, $h_airports);
+    });
 @endphp
 
 @push('scripts')
     <script>
         $(document).ready(function() {
-            $(document).on('click',".addFlightType",function(){
-                $(".flight_type_fields").css("display","block");
+            $(document).on('click', ".addFlightType", function() {
+                $(".flight_type_fields").css("display", "block");
             });
 
             var airlineId = window.location.pathname.split('/').pop();
             var FlightNumberTable;
 
-            function initializeFlightNumberDataTable(){
+            function initializeFlightNumberDataTable() {
                 if ($.fn.DataTable.isDataTable('#kt_table_flightNum')) {
                     $('#kt_table_flightNum').DataTable().destroy();
                 }
-                FlightNumberTable= $('#kt_table_flightNum').DataTable({
+                FlightNumberTable = $('#kt_table_flightNum').DataTable({
                     fixedColumns: {
                         leftColumns: 3,
                         rightColumns: 1
@@ -291,6 +268,42 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     dom: 'lfrtip',
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Flight-Number",
+                            filename: 'Flight-Number_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Flight-Number"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Flight-Number",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     fixedHeader: true,
                     scrollX: true,
                     ajax: {
@@ -306,7 +319,12 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                     },
                     columns: [
 
-                        { data: 'sel',class:'w-1', searchable: false, sortable: false },
+                        {
+                            data: 'sel',
+                            class: 'w-1',
+                            searchable: false,
+                            sortable: false
+                        },
                         {
                             data: 'DT_RowIndex',
                             searchable: false,
@@ -350,29 +368,47 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                             data: 'distance',
                             class: 'text-nowrap'
                         },
-                            @if($mode == 'edit')
-                        {
-                            data: 'actions',
-                            class: 'text-nowrap'
-                        }
-                            @elseif($mode == 'view')
-                        {
-                            data: 'actions',
-                            visible: false
-                        }
+                        @if ($mode == 'edit')
+                            {
+                                data: 'actions',
+                                class: 'text-nowrap'
+                            }
+                        @elseif ($mode == 'view') {
+                                data: 'actions',
+                                visible: false
+                            }
                         @endif
 
                     ],
                 });
 
                 FlightNumberTable.fixedHeader.adjust();
+                // Export to CSV
+                $('.exportCsvFlight').on('click', function() {
+                    FlightNumberTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.exportExcelFlight').on('click', function() {
+                    FlightNumberTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdfFlight').on('click', function() {
+                    FlightNumberTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboardFlight').on('click', function() {
+                    FlightNumberTable.button('.buttons-copy').trigger();
+                });
             }
 
             $('#AirlineSearchFlightNumber').on('keyup', function() {
                 FlightNumberTable.search($('#AirlineSearchFlightNumber').val()).draw();
             });
 
-            $('#flnum').on('click', function () {
+            $('#flnum').on('click', function() {
                 initializeFlightNumberDataTable();
             });
 
@@ -398,7 +434,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                 });
 
                 if (selectedIds.length === 0) {
-                    toastr.error("","Please select items to delete.", '');
+                    toastr.error("", "Please select items to delete.", '');
                     return;
                 }
 
@@ -432,34 +468,34 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                 var Id = $(this).attr('data-id');
                 var result = confirm("Are you sure you want to delete this flight number?");
 
-                    if (result) {
-                        $.ajax({
-                            url: "{{ route('admin.airline.flight-number.delete', ['id' => ':Id']) }}"
-                                .replace(':Id', Id),
-                            type: 'DELETE',
-                            headers: {
-                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                            },
-                            success: function(response) {
-                                if (response.success) {
-                                    $('#flash-message-container').html(response.flasher);
-                                    FlightNumberTable.ajax.reload();
-                                }
-                            },
-                            error: function(xhr, status, error) {
-                                $('#flash-message-container').html(xhr.responseJSON.flasher);
+                if (result) {
+                    $.ajax({
+                        url: "{{ route('admin.airline.flight-number.delete', ['id' => ':Id']) }}"
+                            .replace(':Id', Id),
+                        type: 'DELETE',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                FlightNumberTable.ajax.reload();
                             }
+                        },
+                        error: function(xhr, status, error) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
+                        }
 
-                        });
-                    }
+                    });
+                }
 
             });
 
-            $(document).on('click','#addFlightNumberButton',function(){
+            $(document).on('click', '#addFlightNumberButton', function() {
                 $("#addFlightNumberModal").modal("show");
             });
 
-            $(document).on('change','#direction',function(){
+            $(document).on('change', '#direction', function() {
                 var direction = $(this).val();
                 var handling_airports = @json($handling_airports);
                 var airports = @json($non_handling_airports);
@@ -468,38 +504,49 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
 
                 $("#departure_airport").append('<option value="">Select</option>');
                 $("#arrival_airport").append('<option value="">Select</option>');
-                if(direction == "In Bound"){
+                if (direction == "In Bound") {
                     $.each(airports, function(index, airport) {
-                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
-                        $("#departure_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
+                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                            airport.name;
+                        $("#departure_airport").append('<option value="' + airport.id + '">' +
+                            airport_opt + '</option>');
                     });
 
                     $.each(handling_airports, function(index, airport) {
-                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
-                        $("#arrival_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
+                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                            airport.name;
+                        $("#arrival_airport").append('<option value="' + airport.id + '">' +
+                            airport_opt + '</option>');
                     });
                 } else {
                     $.each(handling_airports, function(index, airport) {
-                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
-                        $("#departure_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
+                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                            airport.name;
+                        $("#departure_airport").append('<option value="' + airport.id + '">' +
+                            airport_opt + '</option>');
                     });
 
                     $.each(airports, function(index, airport) {
-                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
-                        $("#arrival_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
+                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                            airport.name;
+                        $("#arrival_airport").append('<option value="' + airport.id + '">' +
+                            airport_opt + '</option>');
                     });
                 }
 
-                $('#addFlightNumberForm [data-control="select2"]').select2({ dropdownParent: "#addFlightNumberModal" });
+                $('#addFlightNumberForm [data-control="select2"]').select2({
+                    dropdownParent: "#addFlightNumberModal"
+                });
             });
 
-            $(document).on("change","#departure_airport,#arrival_airport",function(){
+            $(document).on("change", "#departure_airport,#arrival_airport", function() {
                 var departure_airport = $("#departure_airport").val();
                 var arrival_airport = $("#arrival_airport").val();
                 var airports = @json($airports);
                 // Filter airports for matching departure airport ID
                 var dep_air = airports.filter(function(airport) {
-                    return airport.id == departure_airport; // Match departure_airport with airport id
+                    return airport.id ==
+                    departure_airport; // Match departure_airport with airport id
                 });
 
                 // Filter airports for matching arrival airport ID
@@ -507,13 +554,13 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                     return airport.id == arrival_airport; // Match arrival_airport with airport id
                 });
 
-                if(dep_air.length > 0 && arr_air.length > 0){
-                    var dep_lat     =   dep_air[0].latitude;
-                    var dep_long    =   dep_air[0].longitude;
+                if (dep_air.length > 0 && arr_air.length > 0) {
+                    var dep_lat = dep_air[0].latitude;
+                    var dep_long = dep_air[0].longitude;
 
-                    var arr_lat     =   arr_air[0].latitude;
-                    var arr_long    =   arr_air[0].longitude;
-                    var distance = calculateDistance(dep_lat,dep_long,arr_lat,arr_long);
+                    var arr_lat = arr_air[0].latitude;
+                    var arr_long = arr_air[0].longitude;
+                    var distance = calculateDistance(dep_lat, dep_long, arr_lat, arr_long);
                     $("#distance").val(distance);
                 }
             });
@@ -533,12 +580,12 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                 return distance;
             }
 
-            $(document).on("submit","#addFlightNumberForm",function(e){
+            $(document).on("submit", "#addFlightNumberForm", function(e) {
                 e.preventDefault();
                 var flag = true;
                 var flight_type_id = $("#flight_type_id").val();
-                var flight_type_name = $("#flight_type_name").val()??"";
-                var flight_type_code = $("#flight_type_code").val()??"";
+                var flight_type_name = $("#flight_type_name").val() ?? "";
+                var flight_type_code = $("#flight_type_code").val() ?? "";
                 var airline_id = $("#airline_id").val();
                 var flight_number = $("#flight_number").val();
                 var direction = $("#direction").val();
@@ -571,7 +618,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                     toastr.error("", "Arrival airport is required.", '');
                 }
 
-                if(flag == true){
+                if (flag == true) {
                     var requestData = {
                         airline_id: airline_id,
                         departure_airport_id: departure_airport,
@@ -585,7 +632,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                         _token: "{{ csrf_token() }}",
                     };
                     $.ajax({
-                        url: "{{route('admin.airline.flightnum-add')}}",
+                        url: "{{ route('admin.airline.flightnum-add') }}",
                         method: 'POST',
                         data: requestData,
                         // success: function(data) {
@@ -620,159 +667,173 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
             });
 
             //Edit Code Begin
-                $(document).on("click",".editFlightNumber",function(){
-                    var id = $(this).data("id");
-                    var editRoute = "{{ route('admin.airline-flight-number.edit', ['id' => ':id']) }}".replace(':id', id);
-                    $.ajax({
-                        url: editRoute,
-                        type: "GET",
+            $(document).on("click", ".editFlightNumber", function() {
+                var id = $(this).data("id");
+                var editRoute = "{{ route('admin.airline-flight-number.edit', ['id' => ':id']) }}".replace(
+                    ':id', id);
+                $.ajax({
+                    url: editRoute,
+                    type: "GET",
 
-                        success: function(data) {
-                            $("#editFlightNumberForm").html(data);
-                            $('#updateFlightNumberForm [data-control="select2"]').select2({ dropdownParent: "#editFlightNumberModal" });
-                            $("#editFlightNumberModal").modal("show");
+                    success: function(data) {
+                        $("#editFlightNumberForm").html(data);
+                        $('#updateFlightNumberForm [data-control="select2"]').select2({
+                            dropdownParent: "#editFlightNumberModal"
+                        });
+                        $("#editFlightNumberModal").modal("show");
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(xhr.responseText);
+                        alert(
+                            'An error occurred while fetching data. Please check the console for more details.'
+                        );
+                    }
+                });
+            });
+
+            $(document).on('change', '#e_direction', function() {
+                var direction = $(this).val();
+                var handling_airports = @json($handling_airports);
+                var airports = @json($non_handling_airports);
+                $("#e_departure_airport").empty();
+                $("#e_arrival_airport").empty();
+                $("#e_distance").val("");
+
+                $("#e_departure_airport").append('<option value="">Select</option>');
+                $("#e_arrival_airport").append('<option value="">Select</option>');
+                if (direction == "In Bound") {
+                    $.each(airports, function(index, airport) {
+                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                            airport.name;
+                        $("#e_departure_airport").append('<option value="' + airport.id + '">' +
+                            airport_opt + '</option>');
+                    });
+
+                    $.each(handling_airports, function(index, airport) {
+                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                            airport.name;
+                        $("#e_arrival_airport").append('<option value="' + airport.id + '">' +
+                            airport_opt + '</option>');
+                    });
+                } else {
+                    $.each(handling_airports, function(index, airport) {
+                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                            airport.name;
+                        $("#e_departure_airport").append('<option value="' + airport.id + '">' +
+                            airport_opt + '</option>');
+                    });
+
+                    $.each(airports, function(index, airport) {
+                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                            airport.name;
+                        $("#e_arrival_airport").append('<option value="' + airport.id + '">' +
+                            airport_opt + '</option>');
+                    });
+                }
+
+                $('#updateFlightNumberForm [data-control="select2"]').select2({
+                    dropdownParent: "#editFlightNumberModal"
+                });
+            });
+
+            $(document).on("change", "#e_departure_airport,#e_arrival_airport", function() {
+                var departure_airport = $("#e_departure_airport").val();
+                var arrival_airport = $("#e_arrival_airport").val();
+                var airports = @json($airports);
+                // Filter airports for matching departure airport ID
+                var dep_air = airports.filter(function(airport) {
+                    return airport.id ==
+                    departure_airport; // Match departure_airport with airport id
+                });
+
+                // Filter airports for matching arrival airport ID
+                var arr_air = airports.filter(function(airport) {
+                    return airport.id == arrival_airport; // Match arrival_airport with airport id
+                });
+
+                if (dep_air.length > 0 && arr_air.length > 0) {
+                    var dep_lat = dep_air[0].latitude;
+                    var dep_long = dep_air[0].longitude;
+
+                    var arr_lat = arr_air[0].latitude;
+                    var arr_long = arr_air[0].longitude;
+                    var distance = calculateDistance(dep_lat, dep_long, arr_lat, arr_long);
+                    $("#e_distance").val(distance);
+                }
+            });
+
+            $(document).on("submit", "#updateFlightNumberForm", function(e) {
+                e.preventDefault();
+                var flag = true;
+                var id = $("#e_id").val();
+                var flight_type_id = $("#e_flight_type_id").val();
+                var flight_type_name = $("#e_flight_type_name").val() ?? "";
+                var flight_type_code = $("#e_flight_type_code").val() ?? "";
+                var airline_id = $("#e_airline_id").val();
+                var flight_number = $("#e_flight_number").val();
+                var direction = $("#e_direction").val();
+                var departure_airport = $("#e_departure_airport").val();
+                var arrival_airport = $("#e_arrival_airport").val();
+                var distance = $("#e_distance").val();
+
+                if (airline_id == "") {
+                    flag = false;
+                    toastr.error("", "Airline is required.", '');
+                }
+
+                if (flight_number == "") {
+                    flag = false;
+                    toastr.error("", "Flight number is required.", '');
+                }
+
+                if (direction == "") {
+                    flag = false;
+                    toastr.error("", "Direction is required.", '');
+                }
+
+                if (departure_airport == "") {
+                    flag = false;
+                    toastr.error("", "Departure airport is required.", '');
+                }
+
+                if (arrival_airport == "") {
+                    flag = false;
+                    toastr.error("", "Arrival airport is required.", '');
+                }
+
+                if (flag == true) {
+                    var requestData = {
+                        id: id,
+                        airline_id: airline_id,
+                        departure_airport_id: departure_airport,
+                        arrival_airport_id: arrival_airport,
+                        flight_type_id: flight_type_id,
+                        flight_type_name: flight_type_name,
+                        flight_type_code: flight_type_code,
+                        bound: direction,
+                        flight_number: flight_number,
+                        distance: distance,
+                        _token: "{{ csrf_token() }}",
+                    };
+                    $.ajax({
+                        url: "{{ route('admin.airline-flight-number.update') }}",
+                        method: 'POST',
+                        data: requestData,
+                        success: function(response) {
+                            if (response.success) {
+
+                                $("#editFlightNumberModal").modal('hide');
+                                $("#updateFlightNumberForm")[0].reset();
+                                $('#flash-message-container').html(response.flasher);
+                                FlightNumberTable.ajax.reload();
+                            }
                         },
                         error: function(xhr, status, error) {
-                            console.error(xhr.responseText);
-                            alert(
-                                'An error occurred while fetching data. Please check the console for more details.'
-                            );
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
                         }
                     });
-                });
-
-                $(document).on('change','#e_direction',function(){
-                    var direction = $(this).val();
-                    var handling_airports = @json($handling_airports);
-                    var airports = @json($non_handling_airports);
-                    $("#e_departure_airport").empty();
-                    $("#e_arrival_airport").empty();
-                    $("#e_distance").val("");
-
-                    $("#e_departure_airport").append('<option value="">Select</option>');
-                    $("#e_arrival_airport").append('<option value="">Select</option>');
-                    if(direction == "In Bound"){
-                        $.each(airports, function(index, airport) {
-                            var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
-                            $("#e_departure_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
-                        });
-
-                        $.each(handling_airports, function(index, airport) {
-                            var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
-                            $("#e_arrival_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
-                        });
-                    } else {
-                        $.each(handling_airports, function(index, airport) {
-                            var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
-                            $("#e_departure_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
-                        });
-
-                        $.each(airports, function(index, airport) {
-                            var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
-                            $("#e_arrival_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
-                        });
-                    }
-
-                    $('#updateFlightNumberForm [data-control="select2"]').select2({ dropdownParent: "#editFlightNumberModal" });
-                });
-
-                $(document).on("change","#e_departure_airport,#e_arrival_airport",function(){
-                    var departure_airport = $("#e_departure_airport").val();
-                    var arrival_airport = $("#e_arrival_airport").val();
-                    var airports = @json($airports);
-                    // Filter airports for matching departure airport ID
-                    var dep_air = airports.filter(function(airport) {
-                        return airport.id == departure_airport; // Match departure_airport with airport id
-                    });
-
-                    // Filter airports for matching arrival airport ID
-                    var arr_air = airports.filter(function(airport) {
-                        return airport.id == arrival_airport; // Match arrival_airport with airport id
-                    });
-
-                    if(dep_air.length > 0 && arr_air.length > 0){
-                        var dep_lat     =   dep_air[0].latitude;
-                        var dep_long    =   dep_air[0].longitude;
-
-                        var arr_lat     =   arr_air[0].latitude;
-                        var arr_long    =   arr_air[0].longitude;
-                        var distance = calculateDistance(dep_lat,dep_long,arr_lat,arr_long);
-                        $("#e_distance").val(distance);
-                    }
-                });
-
-                $(document).on("submit","#updateFlightNumberForm",function(e){
-                    e.preventDefault();
-                    var flag = true;
-                    var id = $("#e_id").val();
-                    var flight_type_id = $("#e_flight_type_id").val();
-                    var flight_type_name = $("#e_flight_type_name").val()??"";
-                    var flight_type_code = $("#e_flight_type_code").val()??"";
-                    var airline_id = $("#e_airline_id").val();
-                    var flight_number = $("#e_flight_number").val();
-                    var direction = $("#e_direction").val();
-                    var departure_airport = $("#e_departure_airport").val();
-                    var arrival_airport = $("#e_arrival_airport").val();
-                    var distance = $("#e_distance").val();
-
-                    if (airline_id == "") {
-                        flag = false;
-                        toastr.error("", "Airline is required.", '');
-                    }
-
-                    if (flight_number == "") {
-                        flag = false;
-                        toastr.error("", "Flight number is required.", '');
-                    }
-
-                    if (direction == "") {
-                        flag = false;
-                        toastr.error("", "Direction is required.", '');
-                    }
-
-                    if (departure_airport == "") {
-                        flag = false;
-                        toastr.error("", "Departure airport is required.", '');
-                    }
-
-                    if (arrival_airport == "") {
-                        flag = false;
-                        toastr.error("", "Arrival airport is required.", '');
-                    }
-
-                    if(flag == true){
-                        var requestData = {
-                            id: id,
-                            airline_id: airline_id,
-                            departure_airport_id: departure_airport,
-                            arrival_airport_id: arrival_airport,
-                            flight_type_id: flight_type_id,
-                            flight_type_name: flight_type_name,
-                            flight_type_code: flight_type_code,
-                            bound: direction,
-                            flight_number: flight_number,
-                            distance: distance,
-                            _token: "{{ csrf_token() }}",
-                        };
-                        $.ajax({
-                            url: "{{route('admin.airline-flight-number.update')}}",
-                            method: 'POST',
-                            data: requestData,
-                            success: function(response) {
-                                if (response.success) {
-
-                                    $("#editFlightNumberModal").modal('hide');
-                                    $("#updateFlightNumberForm")[0].reset();
-                                    $('#flash-message-container').html(response.flasher);
-                                    FlightNumberTable.ajax.reload();
-                                }
-                            },
-                            error: function(xhr, status, error) {
-                                $('#flash-message-container').html(xhr.responseJSON.flasher);
-                            }
-                        });
-                    }
-                });
+                }
+            });
             //Edit Code End
         });
 
@@ -1023,7 +1084,5 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                 });
             });*/
         });
-
-
     </script>
 @endpush

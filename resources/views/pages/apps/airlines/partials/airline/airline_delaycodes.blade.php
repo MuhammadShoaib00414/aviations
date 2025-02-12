@@ -29,20 +29,16 @@
                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                 data-kt-menu="true">
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                        clipboard</a>
+                    <button class="menu-link px-3 tableExportBtns copyToClipboardDelay">Copy to Clipboard</button>
                 </div>
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                        Excel</a>
+                    <button class="menu-link px-3 tableExportBtns exportExcelDelay">Export to Excel</button>
                 </div>
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                        CSV</a>
+                    <button class="menu-link px-3 tableExportBtns exportCsvDelay">Export to CSV</button>
                 </div>
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                        PDF</a>
+                    <button class="menu-link px-3 tableExportBtns exportPdfDelay">Export to PDF</button>
                 </div>
             </div>
         </div>
@@ -432,132 +428,169 @@
         }
 
         $(document).ready(function() {
-            $('#editdelayCodeGroupsDropdown, #editnewGroup').prop('disabled', false);
+                $('#editdelayCodeGroupsDropdown, #editnewGroup').prop('disabled', false);
 
-            $('#editdelayCodeGroupsDropdown').on('change', function() {
-                var editselectedGroup = $(this).val();
-                $('#editnewGroup').prop('disabled', editselectedGroup !== '');
-            });
+                $('#editdelayCodeGroupsDropdown').on('change', function() {
+                    var editselectedGroup = $(this).val();
+                    $('#editnewGroup').prop('disabled', editselectedGroup !== '');
+                });
 
-            $('#editnewGroup').on('input', function() {
-                var newGroupValue = $(this).val();
-                $('#editdelayCodeGroupsDropdown').prop('disabled', newGroupValue !== '');
-            });
+                $('#editnewGroup').on('input', function() {
+                    var newGroupValue = $(this).val();
+                    $('#editdelayCodeGroupsDropdown').prop('disabled', newGroupValue !== '');
+                });
 
-            $('#addNewDelayButton').on('click', function() {
-                autofillActiveAirline();
-                clearFormFields();
-            });
+                $('#addNewDelayButton').on('click', function() {
+                    autofillActiveAirline();
+                    clearFormFields();
+                });
 
-            var airlineId = window.location.pathname.split('/').pop();
-            var delayTable;
-            function initializeDelayCodeDataTable(){
-                if ($.fn.DataTable.isDataTable('#kt_table_deley1')) {
-                    $('#kt_table_deley1').DataTable().destroy();
-                }
-             delayTable = $('#kt_table_deley1').DataTable({
-                processing: true,
-                serverSide: true,
-                searching: true,
-                enableExport: true,
-                paging: true,
-                pageLength: 500,
-                lengthMenu: [
-                    [10, 25, 50, 100, 500, -1],
-                    [10, 25, 50, 100, 500, "All"]
-                ],
-                dom: 'lfrtip',
-                fixedHeader: true,
-                scrollX: true,
-                fixedColumns: {
-                    leftColumns: 3,
-                },
-                ajax: {
-                    url: "{{ route('admin.airline.delaycodes.index') }}",
-                    data: {
-                        airline_id: airlineId
-                    },
-                    data1: function(d) {
-                        d.airline_id = airlineId;
+                var airlineId = window.location.pathname.split('/').pop();
+                var delayTable;
 
-                    },
-                    type: "GET",
-                },
-                    columns: [{
-                            data: 'sel',
-                            name: 'sel',
-                            orderable: false,
-                            searchable: false,
-                            className: 'text-center',
-                            render: function(data, type, full, meta) {
-                                return '<input type="checkbox" class="select-checkbox" data-id="' +
-                                    data + '';
-                            }
-                        },
-                        {
-                            data: 'DT_RowIndex',
-                            name: 'DT_RowIndex',
-                            orderable: false,
-                            searchable: false,
-                            className: 'text-center'
-                        },
-                        {
-                            data: 'group',
-                            name: 'group',
-                            class: 'text-nowrap',
-                            render: function(data, type, row) {
-                                return data !== '' ? data : '-';
-                            }
-                        },
-                        {
-                            data: 'group_local',
-                            name: 'group_local',
-                            class: 'text-nowrap'
-                        },
-                        {
-                            data: 'airline',
-                            name: 'airline',
-                            class: 'text-nowrap',
-                            defaultContent: '-'
-                        },
-                        {
-                            data: 'numeric_code',
-                            name: 'numeric_code',
-                            defaultContent: '-'
-                        },
-                        {
-                            data: 'alpha_code',
-                            name: 'alpha_code',
-                            class: 'text-nowrap',
-                            defaultContent: '-'
-                        },
-                        {
-                            data: 'email_notification_group',
-                            name: 'email_notification_group',
-                        },
-                        {
-                            data: 'description',
-                            class: 'text-nowrap',
-                            name: 'description',
-                            defaultContent: '-'
-                        },
-                        {
-                            data: 'description_local',
-                            name: 'description_local',
-                            defaultContent: '-'
-                        },
-                        {
-                            data: 'explanation',
-                            name: 'explanation',
-                            class: 'text-nowrap',
-                            defaultContent: '-'
-                        },
-                        {
-                            data: 'explanation_local',
-                            name: 'explanation_local',
-                            defaultContent: '-'
-                        },
-                        @if ($mode == 'edit') {
+                function initializeDelayCodeDataTable() {
+                    if ($.fn.DataTable.isDataTable('#kt_table_deley1')) {
+                        $('#kt_table_deley1').DataTable().destroy();
+                    }
+                    delayTable = $('#kt_table_deley1').DataTable({
+                                processing: true,
+                                serverSide: true,
+                                searching: true,
+                                enableExport: true,
+                                paging: true,
+                                pageLength: 500,
+                                lengthMenu: [
+                                    [10, 25, 50, 100, 500, -1],
+                                    [10, 25, 50, 100, 500, "All"]
+                                ],
+                                dom: 'lfrtip',
+                                buttons: [{
+                                        extend: 'excelHtml5',
+                                        title: () => "Airline-Delay_code",
+                                        filename: 'Airline-Delay_code_' + new Date().toISOString().slice(0, 10),
+                                        exportOptions: {
+                                            columns: ':visible' // Export only visible columns
+                                        }
+                                    },
+                                    {
+                                        extend: 'csvHtml5',
+                                        text: 'CSV',
+                                        title: () => "Airline-Delay_code"
+                                    },
+                                    {
+                                        extend: 'pdfHtml5',
+                                        title: () => "Airline-Delay_code",
+                                        orientation: 'landscape',
+                                        pageSize: 'A2',
+                                        customize: (doc) => {
+                                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                            doc.content[1].layout = {
+                                                hLineWidth: () => 0.5,
+                                                vLineWidth: () => 0.1,
+                                                paddingLeft: () => 4,
+                                                paddingRight: () => 4
+                                            };
+                                        }
+                                    },
+                                    {
+                                        extend: 'copyHtml5', // Add Copy Button
+                                        text: 'Copy to Clipboard', // Customize button text
+                                        exportOptions: {
+                                            columns: ':visible' // Export only visible columns
+                                        }
+                                    }
+                                ],
+                                fixedHeader: true,
+                                scrollX: true,
+                                fixedColumns: {
+                                    leftColumns: 3,
+                                },
+                                ajax: {
+                                    url: "{{ route('admin.airline.delaycodes.index') }}",
+                                    data: {
+                                        airline_id: airlineId
+                                    },
+                                    data1: function(d) {
+                                        d.airline_id = airlineId;
+
+                                    },
+                                    type: "GET",
+                                },
+                                columns: [{
+                                        data: 'sel',
+                                        name: 'sel',
+                                        orderable: false,
+                                        searchable: false,
+                                        className: 'text-center',
+                                        render: function(data, type, full, meta) {
+                                            return '<input type="checkbox" class="select-checkbox" data-id="' +
+                                                data + '';
+                                        }
+                                    },
+                                    {
+                                        data: 'DT_RowIndex',
+                                        name: 'DT_RowIndex',
+                                        orderable: false,
+                                        searchable: false,
+                                        className: 'text-center'
+                                    },
+                                    {
+                                        data: 'group',
+                                        name: 'group',
+                                        class: 'text-nowrap',
+                                        render: function(data, type, row) {
+                                            return data !== '' ? data : '-';
+                                        }
+                                    },
+                                    {
+                                        data: 'group_local',
+                                        name: 'group_local',
+                                        class: 'text-nowrap'
+                                    },
+                                    {
+                                        data: 'airline',
+                                        name: 'airline',
+                                        class: 'text-nowrap',
+                                        defaultContent: '-'
+                                    },
+                                    {
+                                        data: 'numeric_code',
+                                        name: 'numeric_code',
+                                        defaultContent: '-'
+                                    },
+                                    {
+                                        data: 'alpha_code',
+                                        name: 'alpha_code',
+                                        class: 'text-nowrap',
+                                        defaultContent: '-'
+                                    },
+                                    {
+                                        data: 'email_notification_group',
+                                        name: 'email_notification_group',
+                                    },
+                                    {
+                                        data: 'description',
+                                        class: 'text-nowrap',
+                                        name: 'description',
+                                        defaultContent: '-'
+                                    },
+                                    {
+                                        data: 'description_local',
+                                        name: 'description_local',
+                                        defaultContent: '-'
+                                    },
+                                    {
+                                        data: 'explanation',
+                                        name: 'explanation',
+                                        class: 'text-nowrap',
+                                        defaultContent: '-'
+                                    },
+                                    {
+                                        data: 'explanation_local',
+                                        name: 'explanation_local',
+                                        defaultContent: '-'
+                                    },
+                                    @if ($mode == 'edit') {
                             data: null,
                             name: 'Actions',
                             class: 'text-nowrap',
@@ -569,37 +602,55 @@
                                 actions +=
                                     '<button  class="editBtn rounded-start w-45px" id="edit-delay" data-toggle="modal" data-target="#Editnewdelaymodal" data-id="' +
                                     row.id + '">Edit</button>'; @endif
-                                @if (auth()->user()->can('Airline Detail Delay Codes Delete')) actions += '<button id="delaydlt-btn_' + row.id +
+                                    @if (auth()->user()->can('Airline Detail Delay Codes Delete')) actions += '<button id="delaydlt-btn_' + row.id +
                                         '" class="deleteBtn rounded-end w-45px" data-id="' + row.id +
                                         '">Delete</button>'; @endif
-                                return actions;
+                                    return actions;
+                                }
                             }
-                        }
-                        @elseif($mode == 'view') {
-                            data: null,
-                            name: 'Actions',
-                            render: function() {
-                                return '';
+                            @elseif($mode == 'view') {
+                                data: null,
+                                name: 'Actions',
+                                render: function() {
+                                    return '';
+                                },
+                                visible: false
                             },
-                            visible: false
+                            @endif
+
+
+                        ],
+                        // select: {
+                        //     style: 'single',
+                        // },
+                        createdRow: function(row, data, dataIndex) {
+                            $('td:eq(1)', row).html(dataIndex + 1);
                         },
-                        @endif
+                });
+            // Export to CSV
+            $('.exportCsvDelay').on('click', function() {
+                delayTable.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
 
+            // Export to Excel
+            $('.exportExcelDelay').on('click', function() {
+                delayTable.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
 
-            ],
-            // select: {
-            //     style: 'single',
-            // },
-            createdRow: function(row, data, dataIndex) {
-                $('td:eq(1)', row).html(dataIndex + 1);
-            },
-        });
-            delayTable.fixedHeader.adjust();
-            }
+            // Export to PDF
+            $('.exportPdfDelay').on('click', function() {
+                delayTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
 
-            $(document).on('click','#delcode',function(){
-                initializeDelayCodeDataTable();
-            })
+            // Trigger Copy to Clipboard
+            $('.copyToClipboardDelay').on('click', function() {
+                delayTable.button('.buttons-copy').trigger();
+            }); delayTable.fixedHeader.adjust();
+        }
+
+        $(document).on('click', '#delcode', function() {
+            initializeDelayCodeDataTable();
+        })
 
         $(document).on('click', '#add-btn', function() {
             var airlineId = window.location.pathname.split('/').pop(); // Extract airline ID from URL
