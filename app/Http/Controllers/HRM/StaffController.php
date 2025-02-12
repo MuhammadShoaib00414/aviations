@@ -2238,8 +2238,8 @@ class StaffController extends Controller
                 'actions' => $library && $library->document
                     ? '<button onclick="viewDocument(\''. asset('storage/attachment/' . $library->document) .'\')">View</button>'
                     : 'N/A',
-                'viewed_signed' => $read->signed_at ? date('d-M-Y', strtotime($read->signed_at)) : '❌',
-                "read_id" => $read->id
+                    "viewed_signed" => $read->signed_at ? date('d-M-Y', strtotime($read->signed_at)) : null,
+                    "read_id" => $read->id // Needed for checkbox & button actions
 
             ];
         });
