@@ -5,6 +5,9 @@
     @section('breadcrumbs')
         {{ Breadcrumbs::render('dashboard') }}
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+    </div>
     <!--begin::Row-->
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
 
@@ -1474,8 +1477,48 @@
             <!--end::Chart widget 24-->
         </div>
         <!--end::Col-->
-
     </div>
+
+
+        {{-- Time In  Model--}}
+        <div class="modal fade" id="timeInModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content bg-light">
+                    <form id="timeInForm">
+                        @csrf
+                        <div class="modal-header darkbluebg text-white px-2 py-0">
+                            <h5 class="modal-title fs-6 text-white fw-bold">
+                                <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                                Time In
+                            </h5>
+
+                            <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                            </button>
+                        </div>
+
+                        <div class="modal-body py-2">
+                            <div class="row">
+                                <input type="hidden" name="time_in" id="time_in"  value="{{ date('H:i') }}">
+                                <div class="col-sm-12 my-5">
+                                    <p class="text-start">You are not clocked in!</p>
+                                    <p class="text-start">Please clock in now.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer pt-0">
+                            <button type="button" id="submitTimeIn" class="submitButton operatorBtn h-30px submitButton-green d-flex justify-content-between align-items-center">
+                                Time In <i class="fa-save fa-solid"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {{-- Time Out Model --}}
+
+
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-daterangepicker/3.0.5/daterangepicker.min.js"
@@ -1771,7 +1814,62 @@
             $('.item-delete').css('display', 'none');
         });
     </script>
+
+
+
 </x-default-layout>
+
+<script>
+    $(document).ready(function () {
+
+        $.ajax({
+            url: "{{ route('hr.timein.check') }}",
+            type: "GET",
+            success: function (response) {
+                if (!response.time_in_exists) {
+                    $('#timeInModal').modal('show'); // Show modal only if Time In does NOT exist
+                }
+            },
+            error: function (xhr) {
+                console.error("Error checking Time In:", xhr.responseText);
+            }
+        });
+
+
+
+        $("#submitTimeIn").click(function (e) {
+            e.preventDefault();
+
+            let timeIn = $("#time_in").val();
+
+
+            if (timeIn) {
+                $.ajax({
+                    url: "{{ route('hr.timein.store') }}", // Laravel route
+                    type: "POST",
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        time_in: timeIn
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            $('#flash-message-container').html(response.flasher);
+                            $('#timeInModal').modal('hide'); // Close the modal
+                            location.reload(); // Reload the page
+                        }else{
+                                alert('something went wrong');
+                        }
+                    },
+                    error: function (xhr) {
+                        alert("Error: " + xhr.responseJSON.message);
+                    }
+                });
+            } else {
+                alert("Please enter Time In.");
+            }
+        });
+    });
+</script>
 <style>
     .max-height-scrool {
         height: 325px !important;

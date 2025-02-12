@@ -82,6 +82,7 @@ use App\Http\Controllers\StaffModulePermissionController;
 
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
+use App\Http\Controllers\Admin\AttendaceController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -471,8 +472,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::put('/Shifts/{id}/update', [MainDepartmentController::class, 'shift_update'])->name('shift.update');
 
         // Attendance TimeIn & TimeOut
-        Route::post('/time-in', [StaffController::class, 'timeIn'])->name('time.in');
-        Route::post('/time-out', [StaffController::class, 'timeOut'])->name('time.out');
+        Route::post('/time-in', [AttendaceController::class, 'timeIn'])->name('time.in');
+        Route::post('/time-out', [AttendaceController::class, 'timeOut'])->name('time.out');
+
+        Route::post('/store-time-in', [AttendaceController::class, 'storeTimeIn'])->name('timein.store');
+        Route::get('/timein/check', [AttendaceController::class, 'checkTimeIn'])->name('timein.check');
+
+
 
         Route::resource('/hr/working-hours', WorkinghourConroller::class);
 
