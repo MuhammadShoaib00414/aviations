@@ -190,6 +190,14 @@
                             </div>
 
                             <div class="row mt-4">
+                                <div class="col-lg-2 col-sm-6">Thursday</div>
+                                <div class="col-1">
+                                    <input type="checkbox" name="days[]" value="Thursday" class="h-15px w-15px"
+                                        {{ in_array('Thursday', $offDays) ? 'checked' : '' }}>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
                                 <div class="col-lg-2 col-sm-6">Friday</div>
                                 <div class="col-1">
                                     <input type="checkbox" name="days[]" value="Friday" class="h-15px w-15px"
@@ -342,7 +350,7 @@
                                             <td class="">REG12345TG</td>
                                             <td class="">2023-01-15</td>
                                             <td class="">Abdul Rehman Lodhi</td>
-                                            <td><button class="greenBtn rounded">View</button></td>
+                                            <td class="text-center"><button class="greenBtn rounded">View</button></td>
                                             <td class="">2024-11-01</td>
                                             <td class="">Quarterly</td>
                                             <td class="">Good</td>
@@ -366,7 +374,7 @@
                                             <td class="">ALD22344G</td>
                                             <td class="">2022-08-10</td>
                                             <td class="">Abdul Rehman Lodhi</td>
-                                            <td><button class="greenBtn rounded">View</button></td>
+                                            <td class="text-center"><button class="greenBtn rounded">View</button></td>
                                             <td class="">2024-07-30</td>
                                             <td class="">Annually</td>
                                             <td class="">Excellent</td>
@@ -513,4 +521,3 @@
             </div>
         </div>
     </div>
-h

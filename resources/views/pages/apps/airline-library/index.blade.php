@@ -13,7 +13,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep">Airline Settings</a></li>
+                <li><a href="#" class="secondStep w-175px">Airline Settings</a></li>
             </ul>
         </div>
     </div>
@@ -175,7 +175,7 @@
         <div class="tab-pane fade show active" id="taball" role="tabpanel" aria-labelledby="flightsTab-tab">
 
             <div class="data-table table-responsive  ">
-                <table class="table align-middle" id="kt_table_library">
+                <table class="table align-middle tableStandard" id="kt_table_library">
                     <thead class="text-center">
                         <tr class="align-middle">
 
@@ -216,6 +216,9 @@
                             </th>
                         </tr>
                     </thead>
+                    <tbody>
+                        
+                    </tbody>
                 </table>
             </div>
         </div>
