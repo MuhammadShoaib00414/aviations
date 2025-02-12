@@ -217,6 +217,11 @@
         $('#attachLicensesTable').DataTable({
             processing: true,
             serverSide: true,
+            dom: 'lfrtip',
+                fixedHeader: true,
+                fixedColumns: {
+                    leftColumns: 2,
+                },
             ajax: "/hr/attach-licenses/data/{{ Crypt::encrypt($employee->id) }}",
             columns: [
                 { data: 'no', name: 'no' },
