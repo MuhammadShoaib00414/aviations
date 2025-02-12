@@ -23,10 +23,9 @@
             <div class="col-xl-12">
                 <div class="card p-5">
                     <div class="table-responsive ">
-                        <table class="table tableStandard fixed" id="pc-dt-simple">
+                        <table class="table tableStandard fixed" id="readandsign">
                             <thead class="">
                                 <tr>
-
                                     <th class="px-4 py-1 align-middle">{{ __('No') }}</th>
                                     <th class="px-4 py-1 align-middle">{{ __('Name') }}</th>
                                     <th class="px-4 py-1 align-middle">{{ __('Airline') }}</th>
@@ -35,12 +34,18 @@
                                     <th class="px-4 py-1 align-middle">{{ __('Actions') }}</th>
                                     <th class="px-4 py-1 align-middle" nowrap="nowrap">{{ __('Viewed & Signed') }}</th>
                                     <th class="px-4 py-1 align-middle"></th>
-
                                 </tr>
                             </thead>
-
                             <tbody>
-                                @foreach ($readAndSigns as $read)
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+                                {{-- @foreach ($readAndSigns as $read)
                                     @php
 
                                         //                                                dd($read->library->airline_id == null);
@@ -137,19 +142,117 @@
                                             </td>
                                         @endif
                                     </tr>
-                                @endforeach
-                            </tbody>
-
-                        </table>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
+                                @endforeach --}}
 </div>
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+<!-- DataTables JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 @push('scripts')
+<script>
+$(document).ready(function () {
+    let employeeId = "{{ $employee->id }}"; // Get employee ID from Blade
+
+    const assetTypeTable = $('#readandsign').DataTable({
+        processing: true,
+        serverSide: false,
+        ajax: {
+            url: "/hr/read-sign/" + employeeId + "/change",
+            type: 'GET',
+            dataSrc: function (json) {
+                console.log("AJAX Response:", json); // Debugging
+                return json.data;
+            },
+            error: function (xhr) {
+                console.log("AJAX Error:", xhr.responseText);
+                alert("Error loading data. Check console.");
+            }
+        },
+        columns: [
+            { "data": "no" },
+            { "data": "name" },
+            { "data": "airline" },
+            { "data": "created" },
+            { "data": "last_viewed" },
+            { "data": "actions", "orderable": false, "searchable": false },
+            {
+                "data": "viewed_signed",
+                "render": function (data, type, row) {
+                    if (row.viewed_signed) {
+                        return `<td style="border: 1px solid #ddd !important;">${row.viewed_signed}</td>`;
+                    } else {
+                        return `
+                            <td style="border: 1px solid #ddd !important;" class="text-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                    class="bi bi-x-lg text-danger w-15px h-16px" viewBox="0 0 16 16">
+                                    <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"></path>
+                                </svg>
+                            </td>
+                        `;
+                    }
+                }
+            },
+            {
+                "data": "read_id",
+                "orderable": false,
+                "searchable": false,
+                "render": function (data, type, row) {
+                    if (!row.viewed_signed) {
+                        return `
+                            <td style="border: 1px solid #ddd !important;" class="text-start">
+                                <div class="text-danger text-nowrap">
+                                    Please view or download the document and then sign it.
+                                </div>
+                                <div class="my-2 d-flex">
+                                    <input class="form-check-input h-15px w-15px view-sign-checkbox" type="checkbox" data-id="${row.read_id}">
+                                    <span class="ms-2">Check here to indicate that you have read and signed the document</span>
+                                </div>
+                                <div class="btn-group btn-group-sx p-0" role="group">
+                                    <button type="button" class="greenBtn confirmBtn rounded" data-id="${row.read_id}">Confirm</button>
+                                </div>
+                            </td>`;
+                    } else {
+                        return `<td style="border: 1px solid #ddd !important;">✔ Signed</td>`;
+                    }
+                }
+            }
+        ],
+        drawCallback: function () {
+            bindConfirmButtonEvents(); // Rebind event listeners after table redraw
+        }
+    });
+
+    function bindConfirmButtonEvents() {
+        $('.confirmBtn').off('click').on('click', function () {
+            let row = $(this).closest('tr');
+            let readId = $(this).data('id');
+            let checkbox = row.find('.view-sign-checkbox');
+
+            if (checkbox.is(':checked')) {
+                $.ajax({
+                    url: '/hr/read&sign-update-sign-at',
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        read_id: readId,
+                    },
+                    success: function (response) {
+                        console.log("Updated successfully", response);
+                        location.reload(); // Reload DataTable to show updated status
+                    },
+                    error: function (xhr) {
+                        console.log("Error:", xhr.responseText);
+                        alert("Something went wrong. Check console.");
+                    }
+                });
+            } else {
+                alert("Please check the box before confirming.");
+            }
+        });
+    }
+});
+</script>
     <script>
         var scrollSpy = new bootstrap.ScrollSpy(document.body, {
             target: '#useradd-sidenav',
