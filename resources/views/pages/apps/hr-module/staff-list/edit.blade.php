@@ -190,6 +190,14 @@
                             </div>
 
                             <div class="row mt-4">
+                                <div class="col-lg-2 col-sm-6">Thursday</div>
+                                <div class="col-1">
+                                    <input type="checkbox" name="days[]" value="Thursday" class="h-15px w-15px"
+                                        {{ in_array('Thursday', $offDays) ? 'checked' : '' }}>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
                                 <div class="col-lg-2 col-sm-6">Friday</div>
                                 <div class="col-1">
                                     <input type="checkbox" name="days[]" value="Friday" class="h-15px w-15px"
