@@ -855,17 +855,16 @@
                                             </option>
                                         @endforeach
                                     </select> --}}
-                                    <select class="input rounded w-200px" id="owner_operator_ID" data-control="select2"
-                                    data-placeholder="Select Owner Operator">
-                                <option value=""></option>
-                                @foreach ($other_operators as $airline)
-                                    <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
-                                            data-icao="{{ $airline->icao }}"
-                                            data-name="{{ $airline->name }}">
-                                        {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
-                                    </option>
-                                @endforeach
-                            </select>
+                                    <select class="input rounded w-200px" id="owner_operator_ID"
+                                        data-control="select2" data-placeholder="Select Owner Operator">
+                                        <option value=""></option>
+                                        @foreach ($other_operators as $airline)
+                                            <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                                data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                                {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -1067,7 +1066,7 @@
                     return `${iata} | ${icao} | ${name}`;
                 }
             });
-           
+
             $(document).ready(function() {
                 $('#addNewaircraftreg').on('hide.bs.modal', function() {
                     $("#aircraftRegForm")[0].reset();
@@ -1098,6 +1097,42 @@
                     ],
                     // dom: 'lfrtip',
                     fixedHeader: true,
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Aircraft-Registration",
+                            filename: 'Aircraft-Registration_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Aircraft-Registration"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Aircraft-Registration",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     scrollX: true,
                     fixedColumns: {
                         leftColumns: 3,
@@ -1331,6 +1366,25 @@
                     ],
 
 
+                });
+                // Export to CSV
+                $('.1exportCsv').on('click', function() {
+                    AT_REGtable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.1exportExcel').on('click', function() {
+                    AT_REGtable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.1exportPdf').on('click', function() {
+                    AT_REGtable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.1copyToClipboard').on('click', function() {
+                    AT_REGtable.button('.buttons-copy').trigger();
                 });
                 AT_REGtable.fixedHeader.adjust();
                 $('#aircraftSearch').on('keyup', function() {
@@ -1998,6 +2052,42 @@
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     dom: 'lfrtip',
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Aircraft-Other-Operator",
+                            filename: 'Aircraft-Other-Operator_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Aircraft-Other-Operator"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Aircraft-Other-Operator",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     fixedHeader: true,
                     scrollX: true,
                     fixedColumns: {
@@ -2233,6 +2323,25 @@
                     ],
 
 
+                });
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    AT_REGtableOtherOperator.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    AT_REGtableOtherOperator.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    AT_REGtableOtherOperator.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    AT_REGtableOtherOperator.button('.buttons-copy').trigger();
                 });
                 AT_REGtableOtherOperator.fixedHeader.adjust();
 

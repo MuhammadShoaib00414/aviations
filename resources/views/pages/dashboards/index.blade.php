@@ -307,7 +307,7 @@
         <!--begin::Col-->
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 ">
             <!--begin::Chart Widget 35-->
-            <div class="card card-flush max-height-scrool h-md-100 ">
+            <div class="card card-flush  h-md-100 ">
                 <!--begin::Header-->
                 <div class="card-header pt-0">
                     <!--begin::Title-->
@@ -319,7 +319,7 @@
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
-                <div class="card-body px-10 py-1">
+                <div class="card-body px-10 py-1 max-height-scrool">
                     <span class=" fw-semibold text-dark me-0 fs-7">Updated : Dec 22, 2023</span><br>
                     <span class="card-label fw-bold text-dark me-0 fs-5 my-10">Boeing delivers first Dreamliner to
                         China
@@ -334,10 +334,102 @@
             <!--end::Chart Widget 35-->
         </div>
         <!--end::Col-->
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
+            <div class="card card-flush  h-md-100">
+                <!--begin::Header-->
+                <div class="card-header flex-nowrap pt-0">
+                    <!--begin::Title-->
+                    <h3 class="card-title align-items-start flex-column">
+                        <span class="card-label fw-bold fs-4 text-gray-800">Today's Announcement</span>
+                        {{-- <span class="mt-1 fw-semibold fs-7" style="color: ">0.12,045 USD for 1 DOGE</span> --}}
+                    </h3>
+                    <!--end::Title-->
+                </div>
+                <!--end::Header-->
+
+                <!--begin::Body-->
+                <div class="card-body pt-0 max-height-scrool">
+                    <!--begin::Item-->
+                    <div class="d-flex justify-content-between align-item-center">
+                        <!--begin::Section-->
+                        <a class="text-dark fw-bold fs-6 me-2">No.</a>
+                        {{-- <a class="text-dark fw-bold fs-6 me-2">Subject</a> --}}
+                        <a class="text-dark fw-bold fs-6 me-2">Message</a>
+                        <a class="text-dark fw-bold fs-6 me-2">Detail</a>
+                        <!--end::Section-->
+                    </div>
+                    <!--end::Item-->
+                    <!--begin::Separator-->
+                    <div class="separator separator-dashed my-3"></div>
+                    <!--end::Separator-->
+                    <!--begin::Item-->
+                    <div class="d-flex flex-stack">
+                        <a class="text-dark fw-bold fs-6 w-30px">1.</a>
+                        {{-- <a class="text-dark fw-bold fs-6 me-2 w-100px">01 JAN, 2024</a> --}}
+                        <div class="d-flex flex-column">
+                            <div class="d-flex">
+                                <a class="text-dark fw-bold fs-5 me-2 ">Title </a>
+                                <span class="text-gray-600 fw-semibold w-100 mt-1 pe-3 text-end">06:30
+                                </span>
+                            </div>
+                            <a class="text-dark fw-semibold fs-6 me-2 w-250px">Lorem, ipsum dolor sit amet consect
+                                adipisicing elit.
+                            </a>
+                        </div>
+                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
+                    </div>
+                    <!--end::Item-->
+                    <!--begin::Separator-->
+                    <div class="separator separator-dashed my-3"></div>
+                    <!--end::Separator-->
+                    <!--begin::Item-->
+                    <div class="d-flex flex-stack">
+                        <a class="text-dark fw-bold fs-6  w-30px">2.</a>
+                        <div class="d-flex flex-column">
+                            <div class="d-flex">
+                                <a class="text-dark fw-bold fs-5 me-2 ">Title </a>
+                                <span class="text-gray-600 fw-semibold w-100 mt-1 pe-3 text-end">06:30
+                                </span>
+                            </div>
+                            <a class="text-dark fw-semibold fs-6 me-2 w-250px">Lorem, ipsum dolor sit amet consect
+                                adipisicing elit.
+                            </a>
+                        </div>
+                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
+
+                    </div>
+                    <!--end::Item-->
+                    <!--begin::Separator-->
+                    <div class="separator separator-dashed my-3"></div>
+                    <!--end::Separator-->
+                    <!--begin::Item-->
+                    <div class="d-flex flex-stack">
+                        <a class="text-dark fw-bold fs-6  w-30px">3.</a>
+                        <div class="d-flex flex-column">
+                            <div class="d-flex">
+                                <a class="text-dark fw-bold fs-5 me-2 ">Title </a>
+                                <span class="text-gray-600 fw-semibold w-100 mt-1 pe-3 text-end">06:30
+                                </span>
+                            </div>
+                            <a class="text-dark fw-semibold fs-6 me-2 w-250px">Lorem, ipsum dolor sit amet consect
+                                adipisicing elit.
+                            </a>
+                        </div>
+                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
+                    </div>
+                    <!--end::Item-->
+                    <!--begin::Separator-->
+
+                    <!--end::Item-->
+                </div>
+                <!--end::Body-->
+            </div>
+
+        </div>
         <!--begin::Col-->
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 ">
             <!--begin::Chart Widget 35-->
-            <div class="card card-flush max-height-scrool h-md-100 ">
+            <div class="card card-flush  h-md-100 ">
                 <!--begin::Header-->
                 <div class="card-header pt-0">
                     <!--begin::Title-->
@@ -348,7 +440,7 @@
                     <!--end::Title-->
                 </div>
                 <!--end::Header-->
-                <div class="card-body px-5 py-1">
+                <div class="card-body px-5 py-1 max-height-scrool">
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
                         <!--begin::Section-->
@@ -539,96 +631,75 @@
             <!--begin::Col-->
         </div>
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
-            <div class="card card-flush  h-md-100" style="background-color: #ebeff0">
+            <!--begin::List widget 26-->
+            <div class="card card-flush max-height-scrool h-lg-100">
                 <!--begin::Header-->
-                <div class="card-header flex-nowrap pt-0">
+                <div class="card-header px-5 align-items-center">
                     <!--begin::Title-->
-                    <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold fs-4 text-gray-800">Today's Announcement</span>
-                        {{-- <span class="mt-1 fw-semibold fs-7" style="color: ">0.12,045 USD for 1 DOGE</span> --}}
-                    </h3>
+                    <h3 class="card-title text-gray-800 fw-bold">My Leaves</h3>
+                    <button data-url="" data-title="{{ __('Apply for Leave') }}" class="submitButton"
+                            data-size="lg" data-bs-toggle="modal" data-bs-target="#applyLeave"
+                            data-bs-toggle="tooltip" data-bs-original-title="{{ __('Apply for Leave') }}"
+                            style="width: 10rem">
+                        Apply For Leave
+                    </button>
                     <!--end::Title-->
                 </div>
                 <!--end::Header-->
-
                 <!--begin::Body-->
-                <div class="card-body pt-0 max-height-scrool">
-                    <!--begin::Item-->
-                    <div class="d-flex justify-content-between align-item-center">
+                <div class="card-body pt-0 px-3">
+                    <div class="d-flex justify-content-around align-item-center">
                         <!--begin::Section-->
-                        <a class="text-dark fw-bold fs-6 me-2">No.</a>
-                        {{-- <a class="text-dark fw-bold fs-6 me-2">Subject</a> --}}
-                        <a class="text-dark fw-bold fs-6 me-2">Message</a>
-                        <a class="text-dark fw-bold fs-6 me-2">Detail</a>
+                        <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Leave Type</a>
+                        <a class="text-dark text-center w-80px fw-bold fs-6 me-2">Entitlement (Days)</a>
+                        <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Used (Days)</a>
+                        <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Balance (Days)</a>
                         <!--end::Section-->
                     </div>
-                    <!--end::Item-->
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
-                    <!--end::Separator-->
-                    <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <a class="text-dark fw-bold fs-6 w-30px">1.</a>
-                        {{-- <a class="text-dark fw-bold fs-6 me-2 w-100px">01 JAN, 2024</a> --}}
-                        <div class="d-flex flex-column">
-                            <div class="d-flex">
-                                <a class="text-dark fw-bold fs-5 me-2 ">Title </a>
-                                <span class="text-gray-600 fw-semibold w-100 mt-1 pe-3 text-end">06:30
-                                </span>
-                            </div>
-                            <a class="text-dark fw-semibold fs-6 me-2 w-250px">Lorem, ipsum dolor sit amet consect
-                                adipisicing elit.
-                            </a>
-                        </div>
-                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
-                    </div>
-                    <!--end::Item-->
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
-                    <!--end::Separator-->
-                    <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <a class="text-dark fw-bold fs-6  w-30px">2.</a>
-                        <div class="d-flex flex-column">
-                            <div class="d-flex">
-                                <a class="text-dark fw-bold fs-5 me-2 ">Title </a>
-                                <span class="text-gray-600 fw-semibold w-100 mt-1 pe-3 text-end">06:30
-                                </span>
-                            </div>
-                            <a class="text-dark fw-semibold fs-6 me-2 w-250px">Lorem, ipsum dolor sit amet consect
-                                adipisicing elit.
-                            </a>
-                        </div>
-                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
 
-                    </div>
-                    <!--end::Item-->
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
-                    <!--end::Separator-->
-                    <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <a class="text-dark fw-bold fs-6  w-30px">3.</a>
-                        <div class="d-flex flex-column">
-                            <div class="d-flex">
-                                <a class="text-dark fw-bold fs-5 me-2 ">Title </a>
-                                <span class="text-gray-600 fw-semibold w-100 mt-1 pe-3 text-end">06:30
-                                </span>
+                    @if ($leaves && $leaves->isNotEmpty())
+                        <div class="separator separator-dashed my-3"></div>
+                        @foreach ($leaves as $leave)
+                            <!--begin::Item-->
+                            <div class="d-flex flex-stack">
+                                <a href="#"
+                                   class="text-dark text-center w-75px fw-semibold fs-6 me-2">{{ $leave->leaveType->title }}</a>
+                                <a href="#"
+                                   class="text-dark text-center w-80px fw-semibold fs-6 me-2">{{ $leave->leaveType->days }}</a>
+                                <a href="#" class="text-dark text-center w-75px fw-semibold fs-6 me-2">
+                                    @if ($leave->status == 'Approved')
+                                        <td>{{ $leave->total_leave_days }}</td>
+                                    @else
+                                        <td>0</td>
+                                    @endif
+                                </a>
+                                <a href="#" class="text-dark text-center w-75px fw-semibold fs-6 me-2">
+                                    @if ($leave->status == 'Approved')
+                                        {{ $leave->leaveType->days - $leave->total_leave_days }}
+                                    @else
+                                        {{ $leave->leaveType->days }}
+                                    @endif
+                                </a>
+
                             </div>
-                            <a class="text-dark fw-semibold fs-6 me-2 w-250px">Lorem, ipsum dolor sit amet consect
-                                adipisicing elit.
-                            </a>
+                            <!--end::Item-->
+
+                            <!--begin::Separator-->
+                            <div class="separator separator-dashed my-3"></div>
+                            <!--end::Separator-->
+                        @endforeach
+                    @else
+                        <!-- Display message if no records are available -->
+                        <div class="d-flex justify-content-center">
+                            <span class="text-dark fw-bold fs-6">No records available</span>
                         </div>
-                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
-                    </div>
-                    <!--end::Item-->
-                    <!--begin::Separator-->
+                    @endif
 
                     <!--end::Item-->
                 </div>
                 <!--end::Body-->
             </div>
-
+            <!--end::LIst widget 26-->
         </div>
         <!--begin::Col-->
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
@@ -1261,77 +1332,7 @@
         <!--begin::Col-->
 
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
-            <!--begin::List widget 26-->
-            <div class="card card-flush max-height-scrool h-lg-100">
-                <!--begin::Header-->
-                <div class="card-header px-5 align-items-center">
-                    <!--begin::Title-->
-                    <h3 class="card-title text-gray-800 fw-bold">My Leaves</h3>
-                    <button data-url="" data-title="{{ __('Apply for Leave') }}" class="submitButton"
-                            data-size="lg" data-bs-toggle="modal" data-bs-target="#applyLeave"
-                            data-bs-toggle="tooltip" data-bs-original-title="{{ __('Apply for Leave') }}"
-                            style="width: 10rem">
-                        Apply For Leave
-                    </button>
-                    <!--end::Title-->
-                </div>
-                <!--end::Header-->
-                <!--begin::Body-->
-                <div class="card-body pt-0 px-3">
-                    <div class="d-flex justify-content-around align-item-center">
-                        <!--begin::Section-->
-                        <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Leave Type</a>
-                        <a class="text-dark text-center w-80px fw-bold fs-6 me-2">Entitlement (Days)</a>
-                        <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Used (Days)</a>
-                        <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Balance (Days)</a>
-                        <!--end::Section-->
-                    </div>
 
-                    @if ($leaves && $leaves->isNotEmpty())
-                        <div class="separator separator-dashed my-3"></div>
-                        @foreach ($leaves as $leave)
-                            <!--begin::Item-->
-                            <div class="d-flex flex-stack">
-                                <a href="#"
-                                   class="text-dark text-center w-75px fw-semibold fs-6 me-2">{{ $leave->leaveType->title }}</a>
-                                <a href="#"
-                                   class="text-dark text-center w-80px fw-semibold fs-6 me-2">{{ $leave->leaveType->days }}</a>
-                                <a href="#" class="text-dark text-center w-75px fw-semibold fs-6 me-2">
-                                    @if ($leave->status == 'Approved')
-                                        <td>{{ $leave->total_leave_days }}</td>
-                                    @else
-                                        <td>0</td>
-                                    @endif
-                                </a>
-                                <a href="#" class="text-dark text-center w-75px fw-semibold fs-6 me-2">
-                                    @if ($leave->status == 'Approved')
-                                        {{ $leave->leaveType->days - $leave->total_leave_days }}
-                                    @else
-                                        {{ $leave->leaveType->days }}
-                                    @endif
-                                </a>
-
-                            </div>
-                            <!--end::Item-->
-
-                            <!--begin::Separator-->
-                            <div class="separator separator-dashed my-3"></div>
-                            <!--end::Separator-->
-                        @endforeach
-                    @else
-                        <!-- Display message if no records are available -->
-                        <div class="d-flex justify-content-center">
-                            <span class="text-dark fw-bold fs-6">No records available</span>
-                        </div>
-                    @endif
-
-                    <!--end::Item-->
-                </div>
-                <!--end::Body-->
-            </div>
-            <!--end::LIst widget 26-->
-        </div>
         <!--end::Col-->
         <div class="modal fade" id="applyLeave" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
              aria-hidden="true">
@@ -1600,7 +1601,7 @@
                     bar: {
                         horizontal: false,
                         columnWidth: ['28%'],
-                        borderRadius: 5,
+                        borderRadius: 0,
                         dataLabels: {
                             position: "top" // top, center, bottom
                         },

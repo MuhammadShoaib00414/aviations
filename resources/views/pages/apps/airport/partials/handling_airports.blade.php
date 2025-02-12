@@ -1,10 +1,10 @@
 @push('styles')
-<style>
-    table.terminalsTable tr td {
-        white-space: nowrap;
-        padding: 8px;
-    }
-</style>
+    <style>
+        table.terminalsTable tr td {
+            white-space: nowrap;
+            padding: 8px;
+        }
+    </style>
 @endpush
 <div class="row mt-2">
     <div class="add-button col-sm-6 col-lg-2  text-md-start">
@@ -15,7 +15,7 @@
     </div>
     <div class="col-sm-6 col-lg-10">
         <div class="d-flex justify-content-end exportBtns">
-            <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
                 <i class="ki-duotone ki-exit-up fs-2">
                     <span class="path1"></span>
@@ -27,54 +27,16 @@
                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                 data-kt-menu="true">
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                    <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                 </div>
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                    <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
                 </div>
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                    <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
                 </div>
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                </div>
-            </div>
-            <div id="kt_datatable_export_buttons" class="d-none"></div>
-            <div data-kt-docs-table-toolbar="base">
-                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                    data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-filter fs-2">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
-                    Filters
-                </button>
-                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                    id="kt-toolbar-filter">
-                    <div class="px-7 py-5">
-                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                    </div>
-                    <div class="separator border-gray-200"></div>
-                    <div class="px-7 py-5">
-                        <section class="mb-10">
-                            <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                            <div class="d-flex flex-column flex-wrap fw-semibold">
-                                <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                    id="filter_status">
-
-                                    <option selected="" value="Y">Online</option>
-                                    <option value="N">Offline</option>&gt;
-                                </select>
-                            </div>
-                        </section>
-
-                        <div class="d-flex justify-content-end">
-                            <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                            <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                data-kt-docs-table-filter="filter">Apply</button>
-                        </div>
-                    </div>
+                    <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                 </div>
             </div>
         </div>
@@ -106,7 +68,7 @@
 <div class="modal fade" id="addTerminalModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
-        <form action="{{route('admin.airport.terminal.store')}}" id="submitAirportTerminal">
+        <form action="{{ route('admin.airport.terminal.store') }}" id="submitAirportTerminal">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold" id="editEmailGroupLabel">
@@ -125,26 +87,35 @@
 
                             <label class="w-100px">Terminal:</label>
                             <div class="input-group">
-                                <input type="text" name="terminals[]" autocomplete="off" class="input rounded terminals" value="">
+                                <input type="text" name="terminals[]" autocomplete="off"
+                                    class="input rounded terminals" value="">
                             </div>
-                            <button class="button border-0 bg-transparent px-0 removeTerminal ps-2" fdprocessedid="mxun6">
+                            <button class="button border-0 bg-transparent px-0 removeTerminal ps-2"
+                                fdprocessedid="mxun6">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
                                 </svg>
                             </button>
 
                         </div>
                     </div>
-                    <a href="javascript:void(0)" class="button border-0 bg-transparent addMoreTerminal float-end h-25px w-25px" fdprocessedid="r7bcqs" style="padding-left: 0.05g rem">
+                    <a href="javascript:void(0)"
+                        class="button border-0 bg-transparent addMoreTerminal float-end h-25px w-25px"
+                        fdprocessedid="r7bcqs" style="padding-left: 0.05g rem">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                            <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                            <path
+                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                stroke-width="1.5"></path>
                             <path d="M8 12H16" stroke-width="1.5"></path>
                             <path d="M12 16V8" stroke-width="1.5"></path>
                         </svg>
                     </a>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i class="fa-save fa-solid"></i></button>
+                    <button type="submit"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                            class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </form>
@@ -155,7 +126,7 @@
     <script>
         $(window).on('load', function() {
 
-           handlingAirportTable = $('#kt_table_handling_airports').DataTable({
+            handlingAirportTable = $('#kt_table_handling_airports').DataTable({
                 processing: true,
                 serverSide: false,
                 searching: true,
@@ -163,22 +134,57 @@
                 paging: true,
                 reportName: "Export Handling Airports",
                 pageLength: 500,
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
-                    dom: 'lfrtip',
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
                 fixedHeader: true,
+                buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Handling-Airports",
+                            filename: 'Handling-Airports_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Handling-Airports"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Handling-Airports",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                 scrollX: true,
                 fixedColumns: {
-                    leftColumns:4,
+                    leftColumns: 4,
                 },
                 ajax: {
                     type: "GET",
                     url: "{{ route('admin.airports.index') }}",
                 },
-                columns: [
-                    {
+                columns: [{
                         data: 'DT_RowIndex',
                         searchable: false,
                         sortable: true,
@@ -236,7 +242,25 @@
                 ],
             });
 
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    handlingAirportTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    handlingAirportTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    handlingAirportTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    handlingAirportTable.button('.buttons-copy').trigger();
+                });
             $('#handlingAirportSearch').on('keyup', function() {
                 handlingAirportTable.search($('#handlingAirportSearch').val()).draw();
             });
@@ -256,30 +280,31 @@
         });
 
 
-        $(document).ready(function(){
+        $(document).ready(function() {
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
 
-            $(document).on('click','.airportTerminal',function(){
+            $(document).on('click', '.airportTerminal', function() {
                 var airport_id = $(this).attr('data-id');
                 var airport_name = $(this).attr('airport-name');
 
                 $.ajax({
-                    url: "{{url('admin/airport/terminals/')}}/"+airport_id, // Route to handle the form submission
+                    url: "{{ url('admin/airport/terminals/') }}/" +
+                    airport_id, // Route to handle the form submission
                     type: 'GET',
                     success: function(response) {
                         $("#oldAirportTerminals").empty();
                         $("#oldAirportTerminals").html(response);
-                        if($('.terminals').length > 1){
-                            $('.removeTerminal').css('display','block');
+                        if ($('.terminals').length > 1) {
+                            $('.removeTerminal').css('display', 'block');
                         }
                         $("#terminal_airport_id").val(airport_id);
                         $('.newAirports').not(':first').remove();
                         $('.newAirports input').val('');
-                        $("#addTerminalTitle").text(airport_name+" Terminal");
+                        $("#addTerminalTitle").text(airport_name + " Terminal");
                         $("#addTerminalModal").modal('show');
                     },
                     error: function(xhr, status, error) {
@@ -292,23 +317,25 @@
 
             });
 
-            $(document).on('click','.addMoreTerminal',function(){
+            $(document).on('click', '.addMoreTerminal', function() {
                 var row = $(this).closest('.modal-body').find('.row').last();
                 var row_clone = row.clone();
                 row_clone.find('input').val('');
                 row.after(row_clone);
-                if($('.terminals').length > 1){
-                    $('.removeTerminal').css('display','block');
+                if ($('.terminals').length > 1) {
+                    $('.removeTerminal').css('display', 'block');
                 }
             });
 
-            $(document).on('click','.removeTerminal',function(){
+            $(document).on('click', '.removeTerminal', function() {
                 var id = $(this).attr('data-id');
-                if(id != undefined){
+                if (id != undefined) {
                     $.ajax({
-                        url: "{{route('admin.airport.terminal.airportTerminalDelete')}}",
+                        url: "{{ route('admin.airport.terminal.airportTerminalDelete') }}",
                         type: 'POST',
-                        data: {id:id},
+                        data: {
+                            id: id
+                        },
                         success: function(response) {
                             console.log(response);
                             handlingAirportTable.ajax.reload();
@@ -321,12 +348,12 @@
                     });
                 }
                 $(this).closest('.row').remove();
-                if($('.terminals').length < 2){
-                    $('.removeTerminal').css('display','none');
+                if ($('.terminals').length < 2) {
+                    $('.removeTerminal').css('display', 'none');
                 }
             });
 
-            $("#submitAirportTerminal").submit(function(e){
+            $("#submitAirportTerminal").submit(function(e) {
                 e.preventDefault();
                 var url = $(this).attr('action');
                 var form_data = $(this).serialize();
@@ -334,13 +361,13 @@
                     url: url, // Route to handle the form submission
                     type: 'POST',
                     data: form_data, // Serialize the form data
-                    success: function (response) {
+                    success: function(response) {
                         if (response.success) {
                             $("#addTerminalModal").modal('hide');
                             $('#flash-message-container').html(response.flasher);
                             handlingAirportTable.ajax.reload();
 
-                        }else{
+                        } else {
                             $('#flash-message-container').html(response.flasher);
                         }
                     },
@@ -350,15 +377,17 @@
                 });
             });
 
-            $(document).on('click','.removeHandlingAirport',function(){
-                var id  =   $(this).attr('data-id');
-                var url =   $(this).attr('data-url');
-                if(confirm('Are you sure you to remove?')){
+            $(document).on('click', '.removeHandlingAirport', function() {
+                var id = $(this).attr('data-id');
+                var url = $(this).attr('data-url');
+                if (confirm('Are you sure you to remove?')) {
                     $.ajax({
                         url: url, // Route to handle the form submission
                         type: 'POST',
-                        data: {id:id}, // Serialize the form data
-                        success: function (response) {
+                        data: {
+                            id: id
+                        }, // Serialize the form data
+                        success: function(response) {
                             if (response.success) {
                                 $("#addTerminalModal").modal('hide');
                                 $('#flash-message-container').html(response.flasher);
