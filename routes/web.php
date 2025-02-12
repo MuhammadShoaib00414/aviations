@@ -420,6 +420,7 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
 
         //Attach License
+        Route::get('/hr/attach-licenses/data/{id}', [StaffController::class, 'getAttachLicensesData'])->name('attach-licenses.data');
         Route::get('/hr/license-approvals/{id}', [StaffController::class, 'hrLicenseApprovals'])->name('hr-licenseapprovals');
         Route::post('/hr/attach-license', [StaffController::class, 'hrAttachLicense'])->name('hrattachLicense');
         Route::post('/hr/licenses/upload', [StaffController::class, 'uploadDocument']);

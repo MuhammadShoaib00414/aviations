@@ -154,7 +154,8 @@ class StaffController extends Controller
 
         $data = $employees->map(function ($employee, $key) use ($request, $roleLevel) {
 
-            $editUrl = route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id));
+            // $editUrl = route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id));
+            $editUrl = route('hr.profile.user', \Illuminate\Support\Facades\Crypt::encrypt($employee->id));
 
             if ($employee->user && $employee->user->role && $employee->user->role->role_level < $roleLevel) {
                 $editUrl = '#';
@@ -2236,8 +2237,8 @@ class StaffController extends Controller
                 'created' => $read->created_at ? date('d-M-Y h:i A', strtotime($read->created_at)) : '-',
                 'last_viewed' => $read->viewed_at ? date('d-M-Y', strtotime($read->viewed_at)) : '❌',
                 'actions' => $library && $library->document
-                    ? '<button onclick="viewDocument(\''. asset('storage/attachment/' . $library->document) .'\')">View</button>'
-                    : 'N/A',
+                    ?  $library->document
+                    : null,
                     "viewed_signed" => $read->signed_at ? date('d-M-Y', strtotime($read->signed_at)) : null,
                     "read_id" => $read->id // Needed for checkbox & button actions
 
@@ -2591,7 +2592,49 @@ class StaffController extends Controller
         $readAndSign->save();
         return redirect()->back()->with('success', 'Signed document successfully');
     }
-
+    
+    public function getAttachLicensesData($id)
+    {
+        $id = Crypt::decrypt($id);
+    
+        $attachLicenses = AttachLicense::where('employee_id', $id)->get();
+        
+        $mappedData = $attachLicenses->map(function ($attachLicense, $index) {
+            $license = LicenseApproval::find($attachLicense->license_id);
+            $doi = \Carbon\Carbon::parse($attachLicense->doi);
+            $dex = $attachLicense->dex ? \Carbon\Carbon::parse($attachLicense->dex) : null;
+            $today = \Carbon\Carbon::now();
+            
+            // Determine status
+            $status = 'Expired';
+            if ($dex && $dex->isFuture()) {
+                $status = 'Valid';
+            } elseif (!$dex && $doi->isPast()) {
+                $status = 'Valid';
+            }
+    
+            return [
+                'no' => $index + 1,
+                'license_name' => $license ? $license->name : '-',
+                'abbr' => $license ? $license->abbr : '-',
+                'doi' => $doi->format('d-M-Y'),
+                'dex' => $dex ? $dex->format('d-M-Y') : '--',
+                'status' => $status,
+                'remove' => auth()->user()->type === 'admin' ? $attachLicense->id : null,
+                'actions' => $attachLicense->document ? $attachLicense->document : null,
+                'document' => $attachLicense->document ?: '--',
+                'created_at' => $attachLicense->created_at->format('d-M-Y H:i'),
+                'updated_at' => $attachLicense->updated_at->format('d-M-Y H:i'),
+                'history' => url('hr/attach-licenses/history', $attachLicense->id),
+            ];
+        });
+    
+        return response()->json([
+            'data' => $mappedData,
+            "recordsTotal" => count($mappedData),  // ✅ Fix total records
+            "recordsFiltered" => count($mappedData), // ✅ Fix filtered records
+        ]);
+    }
     // Staff License Approval
     public function hrLicenseApprovals($id)
     {
@@ -2701,7 +2744,7 @@ class StaffController extends Controller
             $history->date = now();
             $history->save();
 
-            return redirect()->back()->with('success', 'Document uploaded successfully');
+            return response()->json(['success' => 'Document uploaded successfully.']);
         }
 
         return redirect()->back()->with('error', 'No file selected or invalid file');
@@ -2733,7 +2776,7 @@ class StaffController extends Controller
             $history->date = now();
             $history->save();
 
-            return redirect()->back()->with('success', 'Document removed successfully');
+            return response()->json(['message' => 'Document removed successfully.']);
         }
 
         return redirect()->back()->with('error', 'Document not found');
