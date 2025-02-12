@@ -392,14 +392,7 @@
                 top: 0px;
                 backdrop-filter: blur(3px);
                 left: 0;
-                display: none;
-
-
-
-
-
-
-                
+                display: none;                
             }
             .w-190{
                 width: 190px;

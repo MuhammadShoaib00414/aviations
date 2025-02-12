@@ -150,13 +150,14 @@ Route::get('/get-flash-message', function () {
 Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/read-pdf', [PDFController::class, 'processPDF']);
-Route::get('/test-read-pdf', [PDFController::class, 'testReadPdf']);
+    Route::get('/test-read-pdf', [PDFController::class, 'testReadPdf']);
 
 
-Route::get('/upload-pdf', [PDFController::class, 'index'])->name('upload-pdf.index');
-Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.upload');
+    Route::get('/upload-pdf', [PDFController::class, 'index'])->name('upload-pdf.index');
+    Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.upload');
 
 
+    Route::get('/parse-psm-data', [PDFController::class, 'parsePSMData']);
     Route::view('/choose-panel', 'pages.dashboards.choose_panel');
 
     Route::prefix('occ')->group(function () {
@@ -193,15 +194,15 @@ Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.u
     Route::view('/Scm-report', 'pages.apps.occ.scm-report')->name('occ.Scm-report');
     Route::view('/Uld-report', 'pages.apps.occ.uld-report')->name('occ.Uld-report');
 
-Route::name('Operations.')->group(function() {
-    Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction3');
-});
-Route::get('security-dashboard', [SystemSecurityController::class, 'index'])->name('settings.security-dashboard.index');
+    Route::name('Operations.')->group(function () {
+        Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction3');
+    });
+    Route::get('security-dashboard', [SystemSecurityController::class, 'index'])->name('settings.security-dashboard.index');
 
-Route::view('/login-history', 'pages.apps.security.login-history')->name('settings.login-history');
-Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings.live-traffic');
+    Route::view('/login-history', 'pages.apps.security.login-history')->name('settings.login-history');
+    Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings.live-traffic');
 
-// Route::name('Irops.')->group(function() {
+    // Route::name('Irops.')->group(function() {
 //     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction');
 //     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction1');
 //     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction2');
@@ -407,7 +408,8 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
 
         Route::post('/hr/delete-employee-airline', [StaffController::class, 'deleteEmployeeAirline'])->name('deleteEmployeeAirline');
 
-        // Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
+        Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
+        Route::get('/hr/read-sign/{id}/change', [StaffController::class, 'getReadAndSignsData'])->name('readsign.data');
 
         Route::get('/hr/profileview/{id}', [StaffController::class, 'profiles'])->name('profile.user');
 
@@ -713,7 +715,8 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::get('/admin/services/create', [ServiceController::class, 'create'])->name('services.create')->middleware('can:Services Create');
         Route::post('admin/airline/service/add', [ServiceController::class, 'store'])->name('services.store');
         Route::get('/admin/services/edit/{id}', [ServiceController::class, 'edit'])->name('services.edit');
-        Route::delete('/admin/airline/service/delete/{id}', [ServiceController::class, 'delete'])->name('airline-service.delete')->middleware('can:Services Delete');;
+        Route::delete('/admin/airline/service/delete/{id}', [ServiceController::class, 'delete'])->name('airline-service.delete')->middleware('can:Services Delete');
+        ;
         Route::get('/admin/airline/service/edit/{id}', [ServiceController::class, 'edit'])->name('airline-service.edit')->middleware('can:Services Edit');
 
         //SLA-Crud Operation
@@ -1155,7 +1158,7 @@ Route::get('/update-sequence/{date}', function ($date) {
 
 Route::get('/get-flight-by-aircraft-reg', function () {
     //30467
-    $h_airports =   \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
+    $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
     $flight = \App\Models\Admin\Flight::where('is_processed', 0)
         ->select('id', 'flight_info', 'flight_datetime')
         ->whereNotNull('airline_id')
@@ -1804,14 +1807,14 @@ Route::get('assign-role-to-user/{id}', function ($id) {
     }
 });
 
-Route::get('lir',function(){
-    $new_message = \App\Models\Admin\IMAPMsgs::where('id',435617)->first();
+Route::get('lir', function () {
+    $new_message = \App\Models\Admin\IMAPMsgs::where('id', 435617)->first();
     createFlightSchedule($new_message);
 });
 
 Route::get('test/{date}', function ($date) {
 
-    $flight_sequences =  App\Models\Admin\FlightSequences::whereDate('flight_date', $date)->get();
+    $flight_sequences = App\Models\Admin\FlightSequences::whereDate('flight_date', $date)->get();
     foreach ($flight_sequences as $key => $flight_sequence) {
         $flight = App\Models\Admin\Flight::where('id', $flight_sequence->flight_id)->first();
         if (empty($flight)) {
