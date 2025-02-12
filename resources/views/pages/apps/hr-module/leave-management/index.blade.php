@@ -1512,35 +1512,35 @@
     @push('scripts')
 
         <script>
-            $(document).ready(function () {
-                $('#leaveHeirarchy').DataTable({
-                    processing: true,
-                    searching: true, // Enable search
-                    paging: true, // Enable pagination
-                    pageLength: 50, // Default page length
-                    lengthMenu: [
-                        [10, 25, 50, 100, -1],
-                        [10, 25, 50, 100, "All"]
-                    ],
-                    dom: 'lfrtip',
-                    fixedHeader: true,
-                    scrollX: true, // Enable horizontal scrolling
-                    fixedColumns: {
-                        leftColumns: 3
-                    },
-                    columnDefs: [
-                        {
-                            targets: [1], // Picture column
-                            searchable: false, // Prevent searching by image
-                            orderable: false  // Disable sorting for images
-                        },
-                        {
-                            targets: [8, 9, 10, 11, 12], // Columns that may contain numeric values
-                            type: "num" // Ensure numeric sorting
-                        }
-                    ]
-                });
-            });
+            // $(document).ready(function () {
+            //     $('#leaveHeirarchy').DataTable({
+            //         processing: true,
+            //         searching: true, // Enable search
+            //         paging: true, // Enable pagination
+            //         pageLength: 50, // Default page length
+            //         lengthMenu: [
+            //             [10, 25, 50, 100, -1],
+            //             [10, 25, 50, 100, "All"]
+            //         ],
+            //         dom: 'lfrtip',
+            //         fixedHeader: true,
+            //         scrollX: true, // Enable horizontal scrolling
+            //         fixedColumns: {
+            //             leftColumns: 3
+            //         },
+            //         columnDefs: [
+            //             {
+            //                 targets: [1], // Picture column
+            //                 searchable: false, // Prevent searching by image
+            //                 orderable: false  // Disable sorting for images
+            //             },
+            //             {
+            //                 targets: [8, 9, 10, 11, 12], // Columns that may contain numeric values
+            //                 type: "num" // Ensure numeric sorting
+            //             }
+            //         ]
+            //     });
+            // });
 
         </script>
     @endpush

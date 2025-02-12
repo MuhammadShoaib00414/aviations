@@ -110,10 +110,10 @@ class StaffController extends Controller
         //     $employees = Employee::with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])->get();
         // } else {
         //     $employees = Employee::whereHas('user.role', function ($query) use ($roleLevel) {
-        //         $query->where('role_level', '<=', $roleLevel); 
+        //         $query->where('role_level', '<=', $roleLevel);
         //     })
         //     ->whereHas('user', function ($query) use ($airportId) {
-        //         $query->where('airport_id', $airportId); 
+        //         $query->where('airport_id', $airportId);
         //     })
         //     ->with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])
         //     ->get();
@@ -123,10 +123,10 @@ class StaffController extends Controller
         }
         // else {
         //     $employees = Employee::whereHas('user.role', function ($query) use ($roleLevel) {
-        //             $query->where('role_level', '>=', $roleLevel); 
+        //             $query->where('role_level', '>=', $roleLevel);
         //         })
         //         ->orWhereHas('user.role', function ($query) use ($roleLevel) {
-        //             $query->where('role_level', '<', $roleLevel); 
+        //             $query->where('role_level', '<', $roleLevel);
         //         })
         //         ->whereHas('user', function ($query) use ($airportId) {
         //             $query->where('airport_id', $airportId);
@@ -2222,17 +2222,17 @@ class StaffController extends Controller
     public function getReadAndSignsData($id)
     {
         // $id = Crypt::decrypt($id);
-    
+
         $readAndSigns = ReadAndSign::with('library')->where('employee_id', $id)->get();
-    
+
         $mappedData = $readAndSigns->map(function ($read, $index) {
             $library = $read->library; // Avoid multiple calls
-    
+
             return [
                 'no' => $index + 1,
                 'name' => $library ? $library->name : '-',
-                'airline' => ($library && $library->airline_id) 
-                    ? (Airline::find($library->airline_id)->name ?? 'N/A') 
+                'airline' => ($library && $library->airline_id)
+                    ? (Airline::find($library->airline_id)->name ?? 'N/A')
                     : 'N/A',
                 'created' => $read->created_at ? date('d-M-Y h:i A', strtotime($read->created_at)) : '-',
                 'last_viewed' => $read->viewed_at ? date('d-M-Y', strtotime($read->viewed_at)) : '❌',
@@ -2244,7 +2244,7 @@ class StaffController extends Controller
 
             ];
         });
-        
+
         return response()->json(['data' => $mappedData]);
     }
 
@@ -3443,37 +3443,7 @@ class StaffController extends Controller
         return redirect()->back()->with('success', 'Record updated successfully');
     }
 
-    // Attendance Time In
-    public function timeIn(Request $request)
-    {
-        //        dd($request->all());
 
-        $user = Auth::user();
-        $employee = Employee::where('user_id', $user->id)->first();
-
-        $attendance = new Attendance();
-        $attendance->employee_id = $employee->id;
-        $attendance->date = now()->format('Y-m-d');
-        $attendance->time_in = now();
-        $attendance->save();
-        return redirect()->back()->with('success', 'Time In recorded successfully.');
-    }
-
-    public function timeOut(Request $request)
-    {
-        $user = Auth::user();
-        $employee = Employee::where('user_id', $user->id)->first();
-
-        // Find today's attendance record
-        $attendance = Attendance::where('employee_id', $employee->id)
-            ->where('date', now()->format('Y-m-d')) // Format today's date to match stored format
-            ->first();
-
-        $attendance->time_out = now();
-        $attendance->save();
-
-        return redirect()->back()->with('success', 'Time Out recorded successfully.');
-    }
 
     // Upload Staff
 

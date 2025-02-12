@@ -317,7 +317,8 @@ class DashboardController extends Controller
             $airline = \App\Models\Admin\Airline::find($airlineId);
             $data['airline_name'] = $airline ? $airline->name : '-';
             return $data;
-        })->sortBy('airline_name')->toArray();
+        })->sortByDesc('total_flights')->toArray();
+
 
 
         return view('pages.dashboards.partials.otp_by_airline', compact(
