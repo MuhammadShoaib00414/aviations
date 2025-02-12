@@ -45,7 +45,7 @@
             </div>
         </div>
     </div>
-                                {{-- @foreach ($readAndSigns as $read)
+    {{-- @foreach ($readAndSigns as $read)
                                     @php
 
                                         //                                                dd($read->library->airline_id == null);
@@ -144,45 +144,89 @@
                                     </tr>
                                 @endforeach --}}
 </div>
-<!-- DataTables CSS -->
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
-<!-- DataTables JS -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 @push('scripts')
-<script>
-$(document).ready(function () {
-    let employeeId = "{{ $employee->id }}"; // Get employee ID from Blade
+    <script>
+        function downloadReadDocument(url) {
+            let link = document.createElement("a");
+            link.href = url;
+            link.download = url.substring(url.lastIndexOf('/') + 1); 
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
 
-    const assetTypeTable = $('#readandsign').DataTable({
-        processing: true,
-        serverSide: false,
-        ajax: {
-            url: "/hr/read-sign/" + employeeId + "/change",
-            type: 'GET',
-            dataSrc: function (json) {
-                console.log("AJAX Response:", json); // Debugging
-                return json.data;
-            },
-            error: function (xhr) {
-                console.log("AJAX Error:", xhr.responseText);
-                alert("Error loading data. Check console.");
-            }
-        },
-        columns: [
-            { "data": "no" },
-            { "data": "name" },
-            { "data": "airline" },
-            { "data": "created" },
-            { "data": "last_viewed" },
-            { "data": "actions", "orderable": false, "searchable": false },
-            {
-                "data": "viewed_signed",
-                "render": function (data, type, row) {
-                    if (row.viewed_signed) {
-                        return `<td style="border: 1px solid #ddd !important;">${row.viewed_signed}</td>`;
-                    } else {
-                        return `
+        // Ensure this function is defined globally
+        function viewDocument(url, id) {
+            window.open(url, '_blank');
+            console.log("Viewed document ID:", id);
+        }
+
+        $(document).ready(function() {
+            let employeeId = "{{ $employee->id }}"; 
+
+            const assetTypeTable = $('#readandsign').DataTable({
+                processing: true,
+                serverSide: false,
+                ajax: {
+                    url: "/hr/read-sign/" + employeeId + "/change",
+                    type: 'GET',
+                    dataSrc: function(json) {
+                        console.log("AJAX Response:", json); 
+                        return json.data;
+                    },
+                    error: function(xhr) {
+                        console.log("AJAX Error:", xhr.responseText);
+                        alert("Error loading data. Check console.");
+                    }
+                },
+                columns: [{
+                        "data": "no"
+                    },
+                    {
+                        "data": "name"
+                    },
+                    {
+                        "data": "airline"
+                    },
+                    {
+                        "data": "created"
+                    },
+                    {
+                        "data": "last_viewed"
+                    },
+                    {
+                        "data": "actions",
+                        "orderable": false,
+                        "searchable": false,
+                        "render": function(data, type, row) {
+                            if (row.actions) {
+                                return `
+                <td style="border: 1px solid #ddd !important;">
+                    <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
+                        <button type="button" class="editBtn viewBtn rounded-start"
+                            onclick="viewDocument('/storage/attachment/${row.actions}', '${row.read_id}')">
+                            View
+                        </button>
+                        <button type="button" class="blueBtn rounded-end"
+                            onclick="downloadReadDocument('/storage/attachment/${row.actions}')">
+                            Download
+                        </button>
+                    </div>
+                </td>
+            `;
+                            } else {
+                                return `<td style="border: 1px solid #ddd !important;">No Document Available</td>`;
+                            }
+                        }
+                    },
+                    {
+                        "data": "viewed_signed",
+                        "render": function(data, type, row) {
+                            if (row.viewed_signed) {
+                                return `<td style="border: 1px solid #ddd !important;">${row.viewed_signed}</td>`;
+                            } else {
+                                return `
                             <td style="border: 1px solid #ddd !important;" class="text-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                     class="bi bi-x-lg text-danger w-15px h-16px" viewBox="0 0 16 16">
@@ -190,16 +234,16 @@ $(document).ready(function () {
                                 </svg>
                             </td>
                         `;
-                    }
-                }
-            },
-            {
-                "data": "read_id",
-                "orderable": false,
-                "searchable": false,
-                "render": function (data, type, row) {
-                    if (!row.viewed_signed) {
-                        return `
+                            }
+                        }
+                    },
+                    {
+                        "data": "read_id",
+                        "orderable": false,
+                        "searchable": false,
+                        "render": function(data, type, row) {
+                            if (!row.viewed_signed) {
+                                return `
                             <td style="border: 1px solid #ddd !important;" class="text-start">
                                 <div class="text-danger text-nowrap">
                                     Please view or download the document and then sign it.
@@ -212,54 +256,55 @@ $(document).ready(function () {
                                     <button type="button" class="greenBtn confirmBtn rounded" data-id="${row.read_id}">Confirm</button>
                                 </div>
                             </td>`;
-                    } else {
-                        return `<td style="border: 1px solid #ddd !important;">✔ Signed</td>`;
+                            } else {
+                                return `<td style="border: 1px solid #ddd !important;">✔ Signed</td>`;
+                            }
+                        }
                     }
+                ],
+                drawCallback: function() {
+                    bindConfirmButtonEvents();
                 }
-            }
-        ],
-        drawCallback: function () {
-            bindConfirmButtonEvents(); // Rebind event listeners after table redraw
-        }
-    });
+            });
 
-    function bindConfirmButtonEvents() {
-        $('.confirmBtn').off('click').on('click', function () {
-            let row = $(this).closest('tr');
-            let readId = $(this).data('id');
-            let checkbox = row.find('.view-sign-checkbox');
+            function bindConfirmButtonEvents() {
+                $('.confirmBtn').off('click').on('click', function() {
+                    let row = $(this).closest('tr');
+                    let readId = $(this).data('id');
+                    let checkbox = row.find('.view-sign-checkbox');
 
-            if (checkbox.is(':checked')) {
-                $.ajax({
-                    url: '/hr/read&sign-update-sign-at',
-                    method: 'POST',
-                    data: {
-                        _token: '{{ csrf_token() }}',
-                        read_id: readId,
-                    },
-                    success: function (response) {
-                        console.log("Updated successfully", response);
-                        location.reload(); // Reload DataTable to show updated status
-                    },
-                    error: function (xhr) {
-                        console.log("Error:", xhr.responseText);
-                        alert("Something went wrong. Check console.");
+                    if (checkbox.is(':checked')) {
+                        $.ajax({
+                            url: '/hr/read&sign-update-sign-at',
+                            method: 'POST',
+                            data: {
+                                _token: '{{ csrf_token() }}',
+                                read_id: readId,
+                            },
+                            success: function(response) {
+                                console.log("Updated successfully", response);
+                                $('#readandsign').DataTable().ajax.reload(null, false);
+                            },
+                            error: function(xhr) {
+                                console.log("Error:", xhr.responseText);
+                                alert("Something went wrong. Check console.");
+                            }
+                        });
+                    } else {
+                        alert("Please check the box before confirming.");
                     }
                 });
-            } else {
-                alert("Please check the box before confirming.");
             }
+
         });
-    }
-});
-</script>
+    </script>
     <script>
         var scrollSpy = new bootstrap.ScrollSpy(document.body, {
             target: '#useradd-sidenav',
             offset: 300
         })
     </script>
-    <script type="text/javascript">
+    {{-- <script type="text/javascript">
         // View Document
         function viewDocument(fileUrl, readId) {
 
@@ -312,6 +357,6 @@ $(document).ready(function () {
                 }
             });
         });
-    </script>
+    </script> --}}
 @endpush
 {{-- </x-default-layout> --}}

@@ -21,7 +21,7 @@
                 </div>
             @endif
             <div class="data-table table-responsive  ">
-                <table class="table tableStandard table-bordered border-dark mt-2 align-middle">
+                <table class="table tableStandard table-bordered border-dark mt-2 align-middle" id="attachLicensesTable">
                     <thead class="text-center">
                         <tr>
                             <th class="align-middle px-5">No</th>
@@ -43,103 +43,105 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach ($attachLicenses as $attachLicense)
-                            @php
-                                $doi = \Carbon\Carbon::parse($attachLicense->doi);
-                                $dex = $attachLicense->dex ? \Carbon\Carbon::parse($attachLicense->dex) : null;
-
-                                $today = \Carbon\Carbon::now();
-                                $status = 'Expired'; // Default to Invalid
-
-                                // Logic for determining status
-                                if ($dex && $dex->isFuture()) {
-                                    $status = 'Valid';
-                                } elseif (!$dex && $doi->isPast()) {
-                                    $status = 'Valid';
-                                }
-                            @endphp
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td class="text-nowrap text-start">{{ $attachLicense->license->name }}</td>
-                                <td>{{ $attachLicense->license->abbr }}</td>
-                                <td class="text-primary text-nowrap">{{ date('d-M-Y', strtotime($attachLicense->doi)) }}
-                                </td>
-                                <td class="text-primary text-nowrap">
-                                    @if ($attachLicense->dex)
-                                        {{ date('d-M-Y', strtotime($attachLicense->dex)) }}
-                                    @else
-                                        --
-                                    @endif
-                                </td>
-                                @if (\Auth::user()->type === 'admin')
-                                    <td>
-                                        <button type="button" class="deleteBtn delAttachLicense rounded"
-                                            data-id="{{ $attachLicense->id }}">Delete
-                                        </button>
-                                    </td>
-                                @endif
-                                <td>
-                                    <button type="button"
-                                        class="{{ $status == 'Valid' ? 'greenBtn' : 'deleteBtn' }} rounded">
-                                        {{ $status }}
-                                    </button>
-                                </td>
-                                @if (\Auth::user()->type === 'admin')
-                                    <td>
-
-                                        @if ($attachLicense->document)
-                                            <!-- If document exists, show View, Download, Remove -->
-                                            <div class="btn-group btn-group-sx" role="group"
-                                                aria-label="Basic example">
-                                                <button type="button" class="editBtn rounded-start"
-                                                    onclick="viewDocument('{{ asset('uploads/attach-license-document/' . $attachLicense->document) }}')">
-                                                    View
-                                                </button>
-                                                <button type="button" class="blueBtn"
-                                                    onclick="downloadDocument('{{ asset('uploads/attach-license-document/' . $attachLicense->document) }}')">
-                                                    Download
-                                                </button>
-                                                <button type="button" class="deleteBtn"
-                                                    onclick="removeDocument({{ $attachLicense->id }})">
-                                                    Remove
-                                                </button>
-                                                <button type="button" class="greenBtn rounded"
-                                                    onclick="triggerFileUpload({{ $attachLicense->id }})">
-                                                    Upload
-                                                </button>
-                                            </div>
-                                        @else
-                                            <button type="button" class="greenBtn rounded"
-                                                onclick="triggerFileUpload({{ $attachLicense->id }})">Upload
-                                            </button>
-                                        @endif
-                                    </td>
-                                @endif
-                                <td class="text-nowrap">
-                                    @if ($attachLicense->document)
-                                        {{ $attachLicense->document }}
-                                    @else
-                                        --
-                                    @endif
-                                </td>
-                                <td class="text-nowrap">{{ date('d-M-Y H:i', strtotime($attachLicense->created_at)) }}
-                                </td>
-                                <td class="text-nowrap">{{ date('d-M-Y H:i', strtotime($attachLicense->updated_at)) }}
-                                </td>
-                                <td>
-                                    <a class="text-danger text-nowrap"
-                                        href="{{ url('hr/attach-licenses/history', $attachLicense->id) }}">Show
-                                        History</a>
-                                </td>
-                            </tr>
-                        @endforeach
-
-                        <input type="file" id="filedocumentInput" style="display: none;">
-                        <input type="hidden" id="attachLicenseId" value="">
-
                     </tbody>
                 </table>
             </div>
+            <input type="hidden" id="attachLicenseId" value="">
+            <input type="file" id="filedocumentInput" style="display: none;">
+
+            {{-- @foreach ($attachLicenses as $attachLicense)
+            @php
+                $doi = \Carbon\Carbon::parse($attachLicense->doi);
+                $dex = $attachLicense->dex ? \Carbon\Carbon::parse($attachLicense->dex) : null;
+
+                $today = \Carbon\Carbon::now();
+                $status = 'Expired'; // Default to Invalid
+
+                // Logic for determining status
+                if ($dex && $dex->isFuture()) {
+                    $status = 'Valid';
+                } elseif (!$dex && $doi->isPast()) {
+                    $status = 'Valid';
+                }
+            @endphp
+            <tr>
+                <td>{{ $loop->iteration }}</td>
+                <td class="text-nowrap text-start">{{ $attachLicense->license->name }}</td>
+                <td>{{ $attachLicense->license->abbr }}</td>
+                <td class="text-primary text-nowrap">{{ date('d-M-Y', strtotime($attachLicense->doi)) }}
+                </td>
+                <td class="text-primary text-nowrap">
+                    @if ($attachLicense->dex)
+                        {{ date('d-M-Y', strtotime($attachLicense->dex)) }}
+                    @else
+                        --
+                    @endif
+                </td>
+                @if (\Auth::user()->type === 'admin')
+                    <td>
+                        <button type="button" class="deleteBtn delAttachLicense rounded"
+                            data-id="{{ $attachLicense->id }}">Delete
+                        </button>
+                    </td>
+                @endif
+                <td>
+                    <button type="button"
+                        class="{{ $status == 'Valid' ? 'greenBtn' : 'deleteBtn' }} rounded">
+                        {{ $status }}
+                    </button>
+                </td>
+                @if (\Auth::user()->type === 'admin')
+                    <td>
+
+                        @if ($attachLicense->document)
+                            <!-- If document exists, show View, Download, Remove -->
+                            <div class="btn-group btn-group-sx" role="group"
+                                aria-label="Basic example">
+                                <button type="button" class="editBtn rounded-start"
+                                    onclick="viewDocument('{{ asset('uploads/attach-license-document/' . $attachLicense->document) }}')">
+                                    View
+                                </button>
+                                <button type="button" class="blueBtn"
+                                    onclick="downloadDocument('{{ asset('uploads/attach-license-document/' . $attachLicense->document) }}')">
+                                    Download
+                                </button>
+                                <button type="button" class="deleteBtn"
+                                    onclick="removeDocument({{ $attachLicense->id }})">
+                                    Remove
+                                </button>
+                                <button type="button" class="greenBtn rounded"
+                                    onclick="triggerFileUpload({{ $attachLicense->id }})">
+                                    Upload
+                                </button>
+                            </div>
+                        @else
+                            <button type="button" class="greenBtn rounded"
+                                onclick="triggerFileUpload({{ $attachLicense->id }})">Upload
+                            </button>
+                        @endif
+                    </td>
+                @endif
+                <td class="text-nowrap">
+                    @if ($attachLicense->document)
+                        {{ $attachLicense->document }}
+                    @else
+                        --
+                    @endif
+                </td>
+                <td class="text-nowrap">{{ date('d-M-Y H:i', strtotime($attachLicense->created_at)) }}
+                </td>
+                <td class="text-nowrap">{{ date('d-M-Y H:i', strtotime($attachLicense->updated_at)) }}
+                </td>
+                <td>
+                    <a class="text-danger text-nowrap"
+                        href="{{ url('hr/attach-licenses/history', $attachLicense->id) }}">Show
+                        History</a>
+                </td>
+            </tr>
+        @endforeach
+
+        <input type="file" id="filedocumentInput" style="display: none;">
+        <input type="hidden" id="attachLicenseId" value=""> --}}
 
             <div class="modal fade" id="attachLicenseApproval" tabindex="-1" role="dialog"
                 aria-labelledby="toddlersLabel" aria-hidden="true">
@@ -208,7 +210,66 @@
         </div>
     </div>
 </div>
+<script>
+    $(document).ready(function() {
+        let employeeId = "{{ $employee->id }}"; // Get employee ID from Blade variable
 
+        $('#attachLicensesTable').DataTable({
+            processing: true,
+            serverSide: true,
+            ajax: "/hr/attach-licenses/data/{{ Crypt::encrypt($employee->id) }}",
+            columns: [
+                { data: 'no', name: 'no' },
+                { data: 'license_name', name: 'license_name' },
+                { data: 'abbr', name: 'abbr' },
+                { data: 'doi', name: 'doi' },
+                { data: 'dex', name: 'dex' },
+                @if (\Auth::user()->type === 'admin')
+                    {
+                        data: 'remove', name: 'remove', orderable: false, searchable: false,
+                        render: function(data, type, row) {
+                            return data ? `<button class="deleteBtn delAttachLicense rounded" data-id="${data}">Delete</button>` : '';
+                        }
+                    },
+                @endif
+                {
+                    data: 'status', name: 'status',
+                    render: function(data, type, row) {
+                        let statusClass = data === 'Valid' ? 'greenBtn' : 'deleteBtn';
+                        return `<button class="${statusClass} rounded">${data}</button>`;
+                    }
+                },
+                @if (\Auth::user()->type === 'admin')
+                    {
+                        data: 'actions', name: 'actions', orderable: false, searchable: false,
+                        render: function(data, type, row) {
+                            if (data) {
+                                return `
+                                    <div class="btn-group btn-group-sx" role="group">
+                                        <button class="editBtn rounded-start" onclick="viewDocument('/uploads/attach-license-document/${data}')">View</button>
+                                        <button class="blueBtn" onclick="downloadDocument('/uploads/attach-license-document/${data}')">Download</button>
+                                        <button class="deleteBtn" onclick="removeDocument(${row.remove})">Remove</button>
+                                        <button class="greenBtn rounded" onclick="triggerFileUpload(${row.remove})">Upload</button>
+                                    </div>
+                                `;
+                            }
+                            return `<button class="greenBtn rounded" onclick="triggerFileUpload(${row.remove})">Upload</button>`;
+                        }
+                    },
+                @endif
+                { data: 'document', name: 'document' },
+                { data: 'created_at', name: 'created_at' },
+                { data: 'updated_at', name: 'updated_at' },
+                {
+                    data: 'history', name: 'history',
+                    render: function(data, type, row) {
+                        return `<a class="text-danger text-nowrap" href="${data}">Show History</a>`;
+                    }
+                }
+            ]
+        });
+    });
+</script>
 {{-- </x-default-layout> --}}
 <script type="text/javascript">
     $(document).ready(function() {
@@ -316,7 +377,7 @@
                         _token: $('meta[name="csrf-token"]').attr('content'),
                     },
                     success: function(response) {
-                        location.reload();
+                        $('#attachLicensesTable').DataTable().ajax.reload(null, false); // Reload DataTable
                     },
                     error: function(xhr, status, error) {
                         alert('Error deleting the attachment: ' + error);
@@ -386,46 +447,104 @@
 
     });
 
+    // // Upload document for license
+    // function triggerFileUpload(attachLicenseId) {
+    //     // console.log('triger',attachLicenseId);
+    //     document.getElementById('attachLicenseId').value = attachLicenseId;
+    //     document.getElementById('filedocumentInput').click();
+    // }
+
+    // document.getElementById('filedocumentInput').addEventListener('change', function(event) {
+    //     let file = event.target.files[0];
+    //     let attachLicenseId = document.getElementById('attachLicenseId').value;
+    //     if (file && attachLicenseId) {
+    //         let formData = new FormData();
+    //         formData.append('document', file);
+    //         formData.append('attach_license_id', attachLicenseId);
+    //         formData.append('_token', '{{ csrf_token() }}'); // Add CSRF token
+
+    //         fetch('{{ url('/hr/licenses/upload') }}', {
+    //             method: 'POST',
+    //             body: formData
+    //         });
+    //         $('#attachLicensesTable').DataTable().ajax.reload(null, false);
+
+    //     }
+    // });
+
+    // //Remove attach license Document
+    // function removeDocument(attachLicenseId) {
+    //     if (confirm('Are you sure you want to remove this document?')) {
+    //         fetch('{{ url('/hr/licenses/remove') }}', {
+    //             method: 'POST',
+    //             headers: {
+    //                 'Content-Type': 'application/json',
+    //                 'X-CSRF-TOKEN': '{{ csrf_token() }}' // Add CSRF token
+    //             },
+    //             body: JSON.stringify({
+    //                 attach_license_id: attachLicenseId
+    //             })
+    //         });
+    //         $('#attachLicensesTable').DataTable().ajax.reload(null, false);
+    //     }
+    // }
+
     // Upload document for license
-    function triggerFileUpload(attachLicenseId) {
-        document.getElementById('attachLicenseId').value = attachLicenseId;
-        document.getElementById('filedocumentInput').click();
+function triggerFileUpload(attachLicenseId) {
+    let attachLicenseInput = document.getElementById('attachLicenseId');
+    let fileInput = document.getElementById('filedocumentInput');
+
+    if (!attachLicenseInput || !fileInput) {
+        console.error("Error: Required input fields not found.");
+        return;
     }
 
-    document.getElementById('filedocumentInput').addEventListener('change', function(event) {
-        let file = event.target.files[0];
-        let attachLicenseId = document.getElementById('attachLicenseId').value;
-        if (file && attachLicenseId) {
-            let formData = new FormData();
-            formData.append('document', file);
-            formData.append('attach_license_id', attachLicenseId);
-            formData.append('_token', '{{ csrf_token() }}'); // Add CSRF token
+    attachLicenseInput.value = attachLicenseId;
+    fileInput.click();
+}
 
-            fetch('{{ url('/hr/licenses/upload') }}', {
-                method: 'POST',
-                body: formData
-            })
-        }
-        // location.reload();
-    });
+document.getElementById('filedocumentInput').addEventListener('change', function(event) {
+    let file = event.target.files[0];
+    let attachLicenseId = document.getElementById('attachLicenseId').value;
 
-    //Remove attach license Document
-    function removeDocument(attachLicenseId) {
-        if (confirm('Are you sure you want to remove this document?')) {
-            fetch('{{ url('/hr/licenses/remove') }}', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}' // Add CSRF token
-                },
-                body: JSON.stringify({
-                    attach_license_id: attachLicenseId
-                })
-            })
-            location.reload();
-        }
+    if (file && attachLicenseId) {
+        let formData = new FormData();
+        formData.append('document', file);
+        formData.append('attach_license_id', attachLicenseId);
+        formData.append('_token', '{{ csrf_token() }}'); // CSRF token
+
+        fetch('{{ url('/hr/licenses/upload') }}', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json()) // Convert response to JSON
+        .then(data => {
+            console.log("Upload Success:", data);
+            $('#attachLicensesTable').DataTable().ajax.reload(null, false); // Reload DataTable
+        })
+        .catch(error => console.error("Upload Error:", error));
     }
+});
 
+// Remove attach license document
+function removeDocument(attachLicenseId) {
+    if (confirm('Are you sure you want to remove this document?')) {
+        fetch('{{ url('/hr/licenses/remove') }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}' // CSRF token
+            },
+            body: JSON.stringify({ attach_license_id: attachLicenseId })
+        })
+        .then(response => response.json()) // Convert response to JSON
+        .then(data => {
+            console.log("Remove Success:", data);
+            $('#attachLicensesTable').DataTable().ajax.reload(null, false); // Reload DataTable
+        })
+        .catch(error => console.error("Remove Error:", error));
+    }
+}
     // View Document
     function viewDocument(fileUrl) {
         // Open the file in a new tab
