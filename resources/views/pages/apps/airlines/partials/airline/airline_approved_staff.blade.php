@@ -83,7 +83,7 @@
                 </div>
 
                 <div class="col-lg-7 col-sm-6 pe-0 d-flex justify-content-end">
-                    <div>
+                    <div class="mt-3">
                         <label class="form-check-label fw-medium" for="approvedStaffSwitch"
                             style="color: var(--bs-body-color)">Edit </label>
                         <input class="form-check-input" style="margin-bottom: 7px;" type="checkbox" role="switch"
