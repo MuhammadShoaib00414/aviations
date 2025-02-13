@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Admin\Airport;
 use App\Models\Admin\ReadAndSign;
 use App\Models\Admin\Flight;
+use App\Models\Admin\StaffAttendance;
 use App\Models\HRM\AttachLicense;
 use App\Models\HRM\Attendance;
 use App\Models\HRM\Employee;
@@ -35,7 +36,8 @@ class DashboardController extends Controller
             $userDetail = Employee::with('user', 'airports')->find($employee->id);
 
 
-            $attendances = Attendance::where('employee_id', $employee->id)->get();
+//            $attendances = Attendance::where('employee_id', $employee->id)->get();
+             $attendances = StaffAttendance::where('employee_id', $employee->id)->get();
 
             $read_and_sign = ReadAndSign::with('library')->where('employee_id', $employee->id)->get();
             $read_and_sign_count = ReadAndSign::with('library')->where('employee_id', $employee->id)->where('signed_at', '=', null)->count();
