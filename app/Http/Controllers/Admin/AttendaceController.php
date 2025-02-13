@@ -24,7 +24,6 @@ class AttendaceController extends Controller
         $date = now()->format('Y-m-d');
 
 //        $userIp = $request->ip();
-//        dd($userIp);
 //        $isVpn = $this->checkVpnUsage($userIp);
 
         StaffAttendance::create([
