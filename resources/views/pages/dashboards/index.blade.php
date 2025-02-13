@@ -352,18 +352,6 @@
 
                 <!--begin::Body-->
                 <div class="card-body pt-0 max-height-scrool">
-                    <!--begin::Item-->
-                    <div class="d-flex justify-content-between align-item-center">
-                        <!--begin::Section-->
-                        <a class="text-dark fw-bold fs-6 me-2">No.</a>
-                        {{-- <a class="text-dark fw-bold fs-6 me-2">Subject</a> --}}
-                        <a class="text-dark fw-bold fs-6 me-2">Message</a>
-                        <a class="text-dark fw-bold fs-6 me-2">Detail</a>
-                        <!--end::Section-->
-                    </div>
-                    <!--end::Item-->
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
                     <!--end::Separator-->
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
@@ -379,7 +367,6 @@
                                 adipisicing elit.
                             </a>
                         </div>
-                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
                     </div>
                     <!--end::Item-->
                     <!--begin::Separator-->
@@ -398,7 +385,6 @@
                                 adipisicing elit.
                             </a>
                         </div>
-                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
 
                     </div>
                     <!--end::Item-->
@@ -418,7 +404,6 @@
                                 adipisicing elit.
                             </a>
                         </div>
-                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
                     </div>
                     <!--end::Item-->
                     <!--begin::Separator-->
@@ -635,7 +620,7 @@
         </div>
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
             <!--begin::List widget 26-->
-            <div class="card card-flush max-height-scrool h-lg-100">
+            <div class="card card-flush  h-lg-100">
                 <!--begin::Header-->
                 <div class="card-header px-5 align-items-center">
                     <!--begin::Title-->
@@ -650,7 +635,7 @@
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
-                <div class="card-body pt-0 px-3">
+                <div class="card-body pt-0 px-3 max-height-scrool">
                     <div class="d-flex justify-content-around align-item-center">
                         <!--begin::Section-->
                         <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Leave Type</a>

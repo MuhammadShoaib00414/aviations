@@ -40,7 +40,6 @@
     <div class="row">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
 
                     @can('Delay Codes Create')
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
@@ -49,7 +48,6 @@
                             Add New Delay
                         </button>
                     @endcan
-                </div>
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
@@ -60,7 +58,7 @@
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
-                    Export Report
+                    Export
                 </button>
                 <div id="kt_datatable_export_menu"
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -85,7 +83,7 @@
     <div class="delete-data fw-medium fs-5 dc-desk row">
         @can('Delay Codes Delete')
             <div class="col-sm-7 d-flex ps-4 align-items-center mt-1">
-                <input class=" border border-1 border-black mt-1 me-2 select-all-checkbox h-15px w-15px " type="checkbox"
+                <input class=" border border-1 border-black me-2 select-all-checkbox h-15px w-15px " type="checkbox"
                     id="selectAllCheckbox" aria-label="Select All">
                 <p class="mb-0">Select All</p>
                 <button type="button" class="deleteBtn rounded fs-7 py-1 ms-2 h-25px">Delete selected Delay Codes

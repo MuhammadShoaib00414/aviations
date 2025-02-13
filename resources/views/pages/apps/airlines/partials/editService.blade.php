@@ -23,7 +23,7 @@
                         element.value = element.value.toUpperCase();
                     }
                 </script>
-                <div class="row mt-5 mb-3">
+                <div class="row mb-3 align-items-center">
                     <div class="col-2 no-left-padding">
                         <div class="input-group">
                             <input type="text" name="abbr" autocomplete="off" class="input rounded"
@@ -31,16 +31,13 @@
                             <label class="user-label">Abbrivation*</label>
                         </div>
                     </div>
-                    <div class="col-2 no-left-padding">
+                    <div class="col-3 no-left-padding">
                         <div class="input-group">
                             <input type="text" name="name" autocomplete="off" class="input rounded"
                                 value="{{ $service->name }}" required="" oninput="capitalizeInput(this)">
                             <label class="user-label">Name*</label>
                         </div>
                     </div>
-                </div>
-
-                <div class="row border-bottom border-dark pb-3 justify-content-between">
                     <div class="col d-flex align-items-center pt-2">
                         <label class="text-danger ps-2">Include all Station</label>
                         <div class="form-check form-check-inline h-20px ms-5 mt-1">
@@ -63,7 +60,7 @@
                     </div>
                 </div>
 
-                <div class="row tabLowerTrc1 rounded mt-5 mb-3 p-3">
+                <div class="row tabLowerTrc1 rounded mt-5 mb-3 p-1">
                     <div class="col no-left-padding">
                         <div class="serviceHead d-flex mb-2">
                             <div class="w-150px">
@@ -109,21 +106,21 @@
                                         </svg>
                                     </a>
                                 </div>
-                                <div class="optionss mt-2">
-                                    <div class="form-check form-check-inline h-20px ms-1 mt-2">
+                                <div class="optionss mt-2 d-flex align-items-center">
+                                    <div class="form-check form-check-inline h-20px ms-1 d-flex ps-8 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                             name="arr_report_type"
                                             {{ $service->arr_report_type == 'Before Arrival' ? 'checked' : '' }}
                                             id="arr_report_type_ba" value="Before Arrival">
-                                        <label class="form-check-label serviceLabel w-150px mt-2"
+                                        <label class="fform-check-label serviceLabel w-100px text-nowrap"
                                             for="arr_report_type_ba">Before Arrival</label>
                                     </div>
-                                    <div class="form-check form-check-inline h-20px ms-1 mt-1">
+                                    <div class="form-check form-check-inline h-20px ms-1 d-flex ps-8 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                             name="arr_report_type"
                                             {{ $service->arr_report_type == 'After Arrival' ? 'checked' : '' }}
                                             id="arr_report_type_aa" value="After Arrival">
-                                        <label class="form-check-label serviceLabel w-150px mt-2"
+                                        <label class="fform-check-label serviceLabel w-100px text-nowrap"
                                             for="arr_report_type_aa">After Arrival</label>
                                     </div>
                                 </div>
@@ -148,21 +145,21 @@
                                         </svg>
                                     </a>
                                 </div>
-                                <div class="optionss mt-2">
-                                    <div class="form-check form-check-inline h-20px ms-1 mt-2">
+                                <div class="optionss mt-2 d-flex align-items-center">
+                                    <div class="form-check form-check-inline h-20px ms-1 d-flex ps-8 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                             name="arr_release_type"
                                             {{ $service->arr_release_type == 'Before Arrival' ? 'checked' : '' }}
                                             id="arr_release_type_ba" value="Before Arrival">
-                                        <label class="form-check-label serviceLabel w-150px mt-2"
+                                        <label class="fform-check-label serviceLabel w-100px text-nowrap"
                                             for="arr_release_type_ba">Before Arrival</label>
                                     </div>
-                                    <div class="form-check form-check-inline h-20px ms-1 mt-1">
+                                    <div class="form-check form-check-inline h-20px ms-1 d-flex ps-8 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                             name="arr_release_type"
                                             {{ $service->arr_release_type == 'After Arrival' ? 'checked' : '' }}
                                             id="arr_release_type_aa" value="After Arrival">
-                                        <label class="form-check-label serviceLabel w-150px mt-2"
+                                        <label class="fform-check-label serviceLabel w-100px text-nowrap"
                                             for="arr_release_type_aa">After Arrival</label>
                                     </div>
                                 </div>
@@ -171,7 +168,7 @@
                     </div>
                 </div>
 
-                <div class="row tabLowerTrc1 rounded mt-5 mb-3 p-3">
+                <div class="row tabLowerTrc1 rounded mt-5 mb-3 p-1">
                     <div class="col no-left-padding">
                         <div class="serviceHead d-flex mb-2">
                             <div class="w-150px">
@@ -217,21 +214,21 @@
                                         </svg>
                                     </a>
                                 </div>
-                                <div class="optionss mt-2">
-                                    <div class="form-check form-check-inline h-20px ms-1 mt-2">
+                                <div class="optionss mt-2 d-flex align-items-center">
+                                    <div class="form-check form-check-inline h-20px ms-1 d-flex ps-8 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                             name="turn_report_type"
                                             {{ $service->turn_report_type == 'Before Arrival' ? 'checked' : '' }}
                                             id="turn_report_type_ba" value="Before Arrival">
-                                        <label class="form-check-label serviceLabel w-150px mt-2"
+                                        <label class="fform-check-label serviceLabel w-100px text-nowrap"
                                             for="turn_report_type_ba">Before Arrival</label>
                                     </div>
-                                    <div class="form-check form-check-inline h-20px ms-1 mt-1">
+                                    <div class="form-check form-check-inline h-20px ms-1 d-flex ps-8 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                             name="turn_report_type"
                                             {{ $service->turn_report_type == 'After Arrival' ? 'checked' : '' }}
                                             id="turn_report_type_aa" value="After Arrival">
-                                        <label class="form-check-label serviceLabel w-150px mt-2"
+                                        <label class="fform-check-label serviceLabel w-100px text-nowrap"
                                             for="turn_report_type_aa">After Arrival</label>
                                     </div>
                                 </div>
@@ -256,21 +253,21 @@
                                         </svg>
                                     </a>
                                 </div>
-                                <div class="optionss mt-2">
-                                    <div class="form-check form-check-inline h-20px ms-1 mt-2">
+                                <div class="optionss mt-2 d-flex align-items-center">
+                                    <div class="form-check form-check-inline h-20px ms-1 d-flex ps-8 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                             name="turn_release_type"
                                             {{ $service->turn_release_type == 'Before Departure' ? 'checked' : '' }}
                                             id="turn_release_type_bd" value="Before Departure">
-                                        <label class="form-check-label serviceLabel w-150px mt-2"
+                                        <label class="fform-check-label serviceLabel w-100px text-nowrap"
                                             for="turn_release_type_bd">Before Departure</label>
                                     </div>
-                                    <div class="form-check form-check-inline h-20px ms-1 mt-1">
+                                    <div class="form-check form-check-inline h-20px ms-1 d-flex ps-8 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                             name="turn_release_type"
                                             {{ $service->turn_release_type == 'After Departure' ? 'checked' : '' }}
                                             id="turn_release_type_ad" value="After Departure">
-                                        <label class="form-check-label serviceLabel w-150px mt-2"
+                                        <label class="fform-check-label serviceLabel w-100px text-nowrap"
                                             for="turn_release_type_ad">After Departure</label>
                                     </div>
                                 </div>
@@ -279,7 +276,7 @@
                     </div>
                 </div>
 
-                <div class="row tabLowerTrc1 rounded mt-5 mb-3 p-3">
+                <div class="row tabLowerTrc1 rounded mt-5 mb-3 p-1">
                     <div class="col no-left-padding">
                         <div class="serviceHead d-flex mb-2">
                             <div class="w-150px">
@@ -324,21 +321,21 @@
                                         </svg>
                                     </a>
                                 </div>
-                                <div class="optionss mt-2">
-                                    <div class="form-check form-check-inline h-20px ms-1 mt-2">
+                                <div class="optionss mt-2 d-flex align-items-center">
+                                    <div class="form-check form-check-inline h-20px ms-1 d-flex ps-8 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                             name="dep_report_type"
                                             {{ $service->dep_report_type == 'Before Departure' ? 'checked' : '' }}
                                             id="dep_report_type_bd" value="Before Departure">
-                                        <label class="form-check-label serviceLabel w-150px mt-2"
+                                        <label class="fform-check-label serviceLabel w-100px text-nowrap"
                                             for="dep_report_type_bd">Before Departure</label>
                                     </div>
-                                    <div class="form-check form-check-inline h-20px ms-1 mt-1">
+                                    <div class="form-check form-check-inline h-20px ms-1 d-flex ps-8 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                             name="dep_report_type"
                                             {{ $service->dep_report_type == 'After Departure' ? 'checked' : '' }}
                                             id="dep_report_type_ad" value="After Departure">
-                                        <label class="form-check-label serviceLabel w-150px mt-2"
+                                        <label class="fform-check-label serviceLabel w-100px text-nowrap"
                                             for="dep_report_type_ad">After Departure</label>
                                     </div>
                                 </div>
@@ -363,21 +360,21 @@
                                         </svg>
                                     </a>
                                 </div>
-                                <div class="optionss mt-2">
-                                    <div class="form-check form-check-inline h-20px ms-1 mt-2">
+                                <div class="optionss mt-2 d-flex align-items-center">
+                                    <div class="form-check form-check-inline h-20px ms-1 d-flex ps-8 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                             name="dep_release_type"
                                             {{ $service->dep_release_type == 'Before Departure' ? 'checked' : '' }}
                                             id="dep_release_type_bd" value="Before Departure">
-                                        <label class="form-check-label serviceLabel w-150px mt-2"
+                                        <label class="fform-check-label serviceLabel w-100px text-nowrap"
                                             for="dep_release_type_bd">Before Departure</label>
                                     </div>
-                                    <div class="form-check form-check-inline h-20px ms-1 mt-1">
+                                    <div class="form-check form-check-inline h-20px ms-1 d-flex ps-8 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                             name="dep_release_type"
                                             {{ $service->dep_release_type == 'After Departure' ? 'checked' : '' }}
                                             id="dep_release_type_ad" value="After Departure">
-                                        <label class="form-check-label serviceLabel w-150px mt-2"
+                                        <label class="fform-check-label serviceLabel w-100px text-nowrap"
                                             for="dep_release_type_ad">After Departure</label>
                                     </div>
                                 </div>
