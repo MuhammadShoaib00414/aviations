@@ -132,6 +132,16 @@
                         d.filter_status = $('[name="filter_status"]').val();
                     }
                 },
+                initComplete: function(settings) {
+                    var api = this.api();
+                    
+                    // Check if table width is greater than its container
+                    if (api.table().header().offsetWidth > api.table().container().offsetWidth) {
+                        // Enable horizontal scrolling
+                        api.table().context[0].oInit.scrollX = true;
+                        api.draw();
+                    }
+                },
                 columns: [{
                         data: null,
                         searchable: false,

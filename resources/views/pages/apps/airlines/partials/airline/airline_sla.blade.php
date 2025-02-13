@@ -1006,7 +1006,7 @@
                 $('#kt_table_handling_airline_sla').DataTable().destroy();
             }
             Slatables = $('#kt_table_handling_airline_sla').DataTable({
-                // processing: true,
+                processing: true,
                 // serverSide: true,
                 searching: true,
                 enableExport: true,
@@ -1018,7 +1018,16 @@
                 ],
                 dom: 'lfrtip',
                 fixedHeader: true,
-                scrollX: true,
+                initComplete: function(settings) {
+            var api = this.api();
+            
+            // Check if table width is greater than its container
+            if (api.table().header().offsetWidth > api.table().container().offsetWidth) {
+                // Enable horizontal scrolling
+                api.table().context[0].oInit.scrollX = true;
+                api.draw();
+            }
+        }
                 fixedColumns: {
                     leftColumns: 2
                 },
