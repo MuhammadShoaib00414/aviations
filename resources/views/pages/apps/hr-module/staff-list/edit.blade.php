@@ -1,12 +1,4 @@
-<x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    <link rel="stylesheet" href="{{ asset('public/assets/css/custom-staff.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
-    <link rel="stylesheet" href="{{ asset('hrm/assets/css/plugins/datepicker-bs5.min.css') }}">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js"></script>
     @php
         $profile = \App\Models\Utility::get_file('uploads/avatar/');
 
@@ -28,37 +20,12 @@
             border-color: #bf0707 !important;
         }
     </style>
-    @section('title')
-        Edit Staff
-    @endsection
-
     <div id="flash-message-container">
         {!! Flasher::render() !!}
-        <!-- Initial message rendering if available -->
     </div>
 
-    <div class=" d-flex align-items-start">
-        <div aria-label="Breadcrumb" class="steps rounded">
-            <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">HR</a></li>
-                <li><a href="#" class="secondStep">Edit Staff</a></li>
-            </ul>
-        </div>
-    </div>
-
-
-
-    <style>
-        .cursor-pointer {
-            cursor: pointer;
-        }
-    </style>
-    <?php
-
-    ?>
     <div class="row">
-        <div class="col-xl-12 mt-4">
-            @include('pages.apps.hr-module.staff-list.profile.employee-header')
+        <div class="col-xl-12">
             <div class="card">
                 <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist" id="useradd-sidenav">
                     <li class="nav-item-inner" role="presentation">
@@ -223,6 +190,14 @@
                             </div>
 
                             <div class="row mt-4">
+                                <div class="col-lg-2 col-sm-6">Thursday</div>
+                                <div class="col-1">
+                                    <input type="checkbox" name="days[]" value="Thursday" class="h-15px w-15px"
+                                        {{ in_array('Thursday', $offDays) ? 'checked' : '' }}>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
                                 <div class="col-lg-2 col-sm-6">Friday</div>
                                 <div class="col-1">
                                     <input type="checkbox" name="days[]" value="Friday" class="h-15px w-15px"
@@ -375,7 +350,7 @@
                                             <td class="">REG12345TG</td>
                                             <td class="">2023-01-15</td>
                                             <td class="">Abdul Rehman Lodhi</td>
-                                            <td><button class="greenBtn rounded">View</button></td>
+                                            <td class="text-center"><button class="greenBtn rounded">View</button></td>
                                             <td class="">2024-11-01</td>
                                             <td class="">Quarterly</td>
                                             <td class="">Good</td>
@@ -399,7 +374,7 @@
                                             <td class="">ALD22344G</td>
                                             <td class="">2022-08-10</td>
                                             <td class="">Abdul Rehman Lodhi</td>
-                                            <td><button class="greenBtn rounded">View</button></td>
+                                            <td class="text-center"><button class="greenBtn rounded">View</button></td>
                                             <td class="">2024-07-30</td>
                                             <td class="">Annually</td>
                                             <td class="">Excellent</td>
@@ -546,7 +521,3 @@
             </div>
         </div>
     </div>
-</x-default-layout>
-@push('script-page')
-    <script type="text/javascript"></script>
-@endpush

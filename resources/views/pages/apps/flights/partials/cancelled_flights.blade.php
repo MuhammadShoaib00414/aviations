@@ -12,7 +12,7 @@
         </div>
         <div class="col-sm-6 mt-1 m-t-1 pe-0">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -24,55 +24,16 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                            clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                            Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                    </div>
-                </div>
-                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-filter fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Filters
-                    </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                        id="kt-toolbar-filter">
-                        <div class="px-7 py-5">
-                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                        </div>
-                        <div class="separator border-gray-200"></div>
-                        <div class="px-7 py-5">
-                            <section class="mb-10">
-                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                        id="filter_status">
-                                        <option selected="" value="Y">Online</option>
-                                        <option value="N">Offline</option>&gt;
-                                    </select>
-                                </div>
-                            </section>
-
-                            <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                    data-kt-docs-table-filter="filter">Apply</button>
-                            </div>
-                        </div>
+                        <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
                     </div>
                 </div>
             </div>
@@ -151,19 +112,19 @@
 </div>
 
 @push('scripts')
-<script>
-    $(document).on('click','#cancelFlightsTab',function(){
-        $(".selectAllCheckbox").prop('checked', false);
-        loadCancelFlights();
-    });
+    <script>
+        $(document).on('click', '#cancelFlightsTab', function() {
+            $(".selectAllCheckbox").prop('checked', false);
+            loadCancelFlights();
+        });
 
-    function loadCancelFlights(){
-        if ($.fn.DataTable.isDataTable('#kt_table_cancel_flights')) {
-            $('#kt_table_cancel_flights').DataTable().destroy();
-        }
+        function loadCancelFlights() {
+            if ($.fn.DataTable.isDataTable('#kt_table_cancel_flights')) {
+                $('#kt_table_cancel_flights').DataTable().destroy();
+            }
 
-        DataTables = $('#kt_table_cancel_flights').DataTable({
-            processing: true,
+            DataTables = $('#kt_table_cancel_flights').DataTable({
+                processing: true,
                 serverSide: false,
                 searching: true,
                 enableExport: true,
@@ -176,89 +137,217 @@
                 ],
                 dom: 'lfrtip',
                 fixedHeader: true,
-            scrollX: true,
-            fixedColumns: {
-                leftColumns:4,
-            },
-            ajax: {
-                url: "{{ route('flights.index') }}",
-                type: "GET",
-                data: function (d) {
-                    d.flightsFor    =   "Cancel";
-                    // d.filter_status = $('[name="filter_status"]').val();
-                    d.airline_id = $('[name="airline_id"]').val();
-                    d.airport_id = $('[name="airport_id"]').val();
-                    d.from_date = $('[name="from_date"]').val();
-                    d.to_date = $('[name="to_date"]').val();
-                    d.flight = $('[name="flight"]').val();
-                    d.search = $("#cancel-flight-search").val();
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 4,
+                },
+                ajax: {
+                    url: "{{ route('flights.index') }}",
+                    type: "GET",
+                    data: function(d) {
+                        d.flightsFor = "Cancel";
+                        // d.filter_status = $('[name="filter_status"]').val();
+                        d.airline_id = $('[name="airline_id"]').val();
+                        d.airport_id = $('[name="airport_id"]').val();
+                        d.from_date = $('[name="from_date"]').val();
+                        d.to_date = $('[name="to_date"]').val();
+                        d.flight = $('[name="flight"]').val();
+                        d.search = $("#cancel-flight-search").val();
+                    }
+                },
+                buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Cancelled Flights",
+                        filename: 'Cancelled_Flights_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Cancelled Flights"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Cancelled Flights",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
+                columns: [{
+                        data: 'sel',
+                        searchable: false,
+                        sortable: false
+                    },
+                    {
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        sortable: false,
+                        class: 'fw-bold'
+                    },
+                    {
+                        data: 'actions',
+                        searchable: false,
+                        sortable: false
+                    },
+                    {
+                        data: 'flight',
+                        class: 'text-start text-nowrap'
+                    },
+                    {
+                        data: 'call_sign',
+                        class: 'text-start text-nowrap'
+                    },
+                    {
+                        data: 'staff_assigned'
+                    },
+                    {
+                        data: 'departure'
+                    },
+                    {
+                        data: 'arrival'
+                    },
+                    {
+                        data: 'aircraft_type'
+                    },
+                    {
+                        data: 'aircraft'
+                    },
+                    {
+                        data: 'svc_type'
+                    },
+                    {
+                        data: 'std',
+                        class: 'text-nowrap'
+                    },
+                    // { data: 'ptd',class: 'text-nowrap' },
+                    {
+                        data: 'etd',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'atd',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'abn',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'sta',
+                        class: 'text-nowrap'
+                    },
+                    // { data: 'pta',class: 'text-nowrap' },
+                    {
+                        data: 'eta',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'tdn',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'ata',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'messages',
+                        class: 'text-start text-nowrap'
+                    },
+                    {
+                        data: 'notes',
+                        class: 'text-start text-nowrap py-1'
+                    },
+                    {
+                        data: 'last_updated_user',
+                        class: 'text-nowrap py-1'
+                    },
+                    {
+                        data: 'last_updated_at',
+                        class: 'text-nowrap py-1'
+                    },
+                    {
+                        data: 'schedule',
+                        class: 'text-nowrap py-1'
+                    },
+                    {
+                        data: 'created_by_user',
+                        class: 'text-nowrap py-1'
+                    },
+                    {
+                        data: 'created_at',
+                        class: 'text-nowrap py-1'
+                    },
+                ]
+            });
+            // Export to CSV
+            $('.exportCsv2').on('click', function() {
+                DataTables.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
+
+            // Export to Excel
+            $('.exportExcel2').on('click', function() {
+                DataTables.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdf2').on('click', function() {
+                DataTables.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard2').on('click', function() {
+                DataTables.button('.buttons-copy').trigger();
+            });
+            $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
+                const btn = $(e.currentTarget);
+                const filter_status = $('[name="filter_status"]');
+
+                if (btn.is('.btn-filter-apply')) {
+                    DataTables.settings()[0].ajax.data.filter_status = filter_status.val();
                 }
-            },
-            columns: [
-                { data: 'sel', searchable: false, sortable: false },
-                { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold' },
-                { data: 'actions',searchable: false, sortable: false },
-                { data: 'flight',class:'text-start text-nowrap' },
-                { data: 'call_sign',class:'text-start text-nowrap' },
-                { data: 'staff_assigned' },
-                { data: 'departure' },
-                { data: 'arrival' },
-                { data: 'aircraft_type' },
-                { data: 'aircraft' },
-                { data: 'svc_type' },
-                { data: 'std',class: 'text-nowrap' },
-                // { data: 'ptd',class: 'text-nowrap' },
-                { data: 'etd',class: 'text-nowrap' },
-                { data: 'atd',class: 'text-nowrap' },
-                { data: 'abn',class: 'text-nowrap' },
-                { data: 'sta',class: 'text-nowrap' },
-                // { data: 'pta',class: 'text-nowrap' },
-                { data: 'eta',class: 'text-nowrap' },
-                { data: 'tdn',class: 'text-nowrap' },
-                { data: 'ata',class: 'text-nowrap' },
-                { data: 'messages',class:'text-start text-nowrap' },
-                { data: 'notes',class:'text-start text-nowrap py-1' },
-                { data: 'last_updated_user',class:'text-nowrap py-1' },
-                { data: 'last_updated_at',class:'text-nowrap py-1' },
-                { data: 'schedule',class:'text-nowrap py-1' },
-                { data: 'created_by_user',class:'text-nowrap py-1' },
-                { data: 'created_at',class:'text-nowrap py-1' },
-            ]
-        });
 
-        $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
-            const btn = $(e.currentTarget);
-            const filter_status = $('[name="filter_status"]');
+                if (btn.is('.btn-filter-reset')) {
+                    DataTables.settings()[0].ajax.data.filter_status = 'Y';
+                    filter_status.eq(1).prop('selected', true);
+                }
 
-            if (btn.is('.btn-filter-apply')) {
-                DataTables.settings()[0].ajax.data.filter_status = filter_status.val();
-            }
-
-            if (btn.is('.btn-filter-reset')) {
-                DataTables.settings()[0].ajax.data.filter_status = 'Y';
-                filter_status.eq(1).prop('selected', true);
-            }
-
-            DataTables.ajax.reload();
-        });
-
-        $('#cancel-flight-search').on('input', function () {
-            DataTables.ajax.reload();
-        });
-
-        $(document).on('submit','#searchForm',function(){
-            if ($("#cancelFlightsTab").hasClass("active")) {
                 DataTables.ajax.reload();
-            }
-        });
+            });
 
-        $(document).on('click','.resetSearchForm',function(){
-            $("#searchForm")[0].reset();
-            if ($("#cancelFlightsTab").hasClass("active")) {
+            $('#cancel-flight-search').on('input', function() {
                 DataTables.ajax.reload();
-            }
-        });
-    }
+            });
 
-</script>
+            $(document).on('submit', '#searchForm', function() {
+                if ($("#cancelFlightsTab").hasClass("active")) {
+                    DataTables.ajax.reload();
+                }
+            });
+
+            $(document).on('click', '.resetSearchForm', function() {
+                $("#searchForm")[0].reset();
+                if ($("#cancelFlightsTab").hasClass("active")) {
+                    DataTables.ajax.reload();
+                }
+            });
+        }
+    </script>
 @endpush

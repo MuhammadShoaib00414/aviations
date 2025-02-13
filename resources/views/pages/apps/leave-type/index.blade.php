@@ -2,7 +2,7 @@
     @section('title')
         Department
     @endsection
-    @includeIf('inner-navbar');
+    @includeIf('inner-navbar')
     @include('pages.apps.inner-navbar')
     <div class="tab-content">
         <div class="tab-pane fade show active tableStandard" id="Department" role="tabpanel"

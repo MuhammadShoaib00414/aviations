@@ -438,6 +438,21 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <input type="hidden" id="role_name" name="role_name" value="">
+
+                                    <!-- <div class="col-md-12 px-6 mt-6">
+                                        <div class="row">
+                                            <div class="col-lg-5 col-sm-12">
+                                                {{ Form::label('designation_id', __('Position Role'), ['class' => 'text-dark']) }}
+                                            </div>
+                                            <div class="col-lg-7 col-sm-12 px-0">
+                                                <div class="form-icon-user">
+                                                <div id="role_display">Role will appear here</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div> -->
+                                    
 
                                     <div class="col-md-12 px-6 mt-6">
                                         <div class="row">
@@ -752,7 +767,7 @@
     // Function to initialize intlTelInput for a given input element and hidden input
     function initializeIntlTelInput(inputElement, hiddenInputElement) {
         let itiInstance = window.intlTelInput(inputElement, {
-            initialCountry: "auto",
+            initialCountry: "de",
             separateDialCode: true,
             preferredCountries: ["DE", "ES"],
             utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",
@@ -869,7 +884,6 @@
                             .name + '</option>');
                     });
                 } else {
-                    // Clear the "Reports To" and "Alternate Reports To" if no positions are available
                     $('#report_id').empty().append('<option value="">{{ __('N/A') }}</option>');
                     $('#alternate_report_to').empty().append(
                         '<option value="">{{ __('N/A') }}</option>');
@@ -880,6 +894,34 @@
             }
         });
     }
+
+
+    $('#designation_id').change(function() {
+    var positionId = $(this).val();
+
+    if (positionId) {
+        $.ajax({
+            url: '{{ route('hr.getRoleForPosition') }}', // Adjust the route as needed
+            type: 'GET',
+            data: {
+                "position_id": positionId,
+                "_token": "{{ csrf_token() }}",
+            },
+            success: function(data) {
+                if (data && data.role) {
+                    // Set the role name in the hidden input field instead of role_id
+                    $('#role_name').val(data.role.name); // Set the role name here
+                } else {
+                    $('#role_name').val(''); // Clear if no role is found
+                }
+            }
+        });
+    }
+});
+
+
+
+
 
     function getReportsto(did) {
         if (did) {

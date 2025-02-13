@@ -2,11 +2,33 @@
     @section('title')
         Delay Codes
     @endsection
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/css/select2.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/js/select2.min.js"></script>
+
     <div id="flash-message-container">
         {!! Flasher::render() !!}
         <!-- Initial message rendering if available -->
     </div>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    <style>
+        .select2-results__option {
+            font-size: 12px
+        }
+
+        .select2-container .select2-selection--single .select2-selection__rendered {
+            padding-left: 3px !important;
+        }
+
+        .ms-options-wrap {
+            display: flex;
+            justify-content: center
+        }
+
+        #tabreports .select2-container--bootstrap5 .select2-selection__clear {
+            right: 1rem !important;
+        }
+    </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -32,7 +54,7 @@
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
@@ -44,59 +66,16 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                            clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                            Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                            CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                            PDF</a>
-                    </div>
-                </div>
-                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-filter fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Filters
-                    </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                        id="kt-toolbar-filter">
-                        <div class="px-7 py-5">
-                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                        </div>
-                        <div class="separator border-gray-200"></div>
-                        <div class="px-7 py-5">
-                            <section class="mb-10">
-                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                        id="filter_status">
-                                        <option selected="" value="Y">Online</option>
-                                        <option value="N">Offline</option>&gt;
-                                    </select>
-                                </div>
-                            </section>
-
-                            <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset
-                                </button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                    data-kt-docs-table-filter="filter">Apply
-                                </button>
-                            </div>
-                        </div>
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                     </div>
                 </div>
             </div>
@@ -219,7 +198,7 @@
                         <div class="col-sm-12 d-flex mt-2">
                             <label class=" w-200px">Airline</label>
                             <div class="input-group">
-                                <input list="airlineDatalistdelay" name="airlines_delay" id="airlines_delay"
+                                {{-- <input list="airlineDatalistdelay" name="airlines_delay" id="airlines_delay"
                                     class="input rounded" placeholder="Select Airline" />
                                 <datalist id="airlineDatalistdelay">
                                     @foreach ($airlines as $airline)
@@ -227,8 +206,16 @@
                                             {{ $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name }}
                                         </option>
                                     @endforeach
-                                </datalist>
-
+                                </datalist> --}}
+                                <select class="input rounded h-25px" id="airlines_delay" name="airlines_delay">
+                                    <option value="" selected disabled>Select airline</option>
+                                    @foreach ($airlines as $airline)
+                                        <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                            data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                            {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
                         <!-- <div class="col-sm-12 d-flex mt-2">
@@ -376,14 +363,23 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-200px">Airline</label>
                             <div class="input-group" class="input rounded h-25px">
-                                <input list="airlineDatalistdelay2" name="airlines_delay2" id="airlines_delay2"
+                                {{-- <input list="airlineDatalistdelay2" name="airlines_delay2" id="airlines_delay2"
                                     class="input rounded" placeholder="Select Airline">
                                 <datalist id="airlineDatalistdelay2">
                                     @foreach ($airlines as $airline)
                                         <option data-id="{{ $airline->id }}">{{ $airline->iata }} |
                                             {{ $airline->icao }} | {{ $airline->name }}</option>
                                     @endforeach
-                                </datalist>
+                                </datalist> --}}
+                                <select class="input rounded h-25px" id="airlines_delay2" name="airlines_delay2">
+                                    <option value="" selected disabled>Select airline</option>
+                                    @foreach ($airlines as $airline)
+                                        <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                            data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                            {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
 
@@ -473,6 +469,78 @@
         <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script> --}}
         <script>
             $(document).ready(function() {
+                $('#airlines_delay').select2({
+                    minimumResultsForSearch: Infinity,
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption, // Customize option appearance
+                    templateSelection: formatSelection // Customize selected item
+                });
+
+                // Format options with minimized spacing
+                function formatOption(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
+
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                    <span>|</span>
+                    <span>${name}</span>
+                </div>`
+                    );
+                }
+
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
+
+                    return `${iata} | ${icao} | ${name}`;
+                }
+
+
+                $('#airlines_delay2').select2({
+                    minimumResultsForSearch: Infinity,
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption, // Customize option appearance
+                    templateSelection: formatSelection // Customize selected item
+                });
+
+                // Format options with minimized spacing
+                function formatOption(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
+
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                    <span>|</span>
+                    <span>${name}</span>
+                </div>`
+                    );
+                }
+
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
+
+                    return `${iata} | ${icao} | ${name}`;
+                }
+            });
+            $(document).ready(function() {
                 $('#editnewGroup').prop('disabled', true);
 
                 $('#editdelayCodeGroupsDropdown').change(function() {
@@ -525,7 +593,7 @@
                 });
 
                 $('#addNewDelayButton').on('click', function() {
-                    autofillActiveAirline();
+                    // autofillActiveAirline();
                     clearFormFields();
                 });
 
@@ -537,7 +605,42 @@
                     searching: true,
                     enableExport: true,
                     paging: true,
-                    reportName: "Export Airline Handling Airports",
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Delay-Codes",
+                            filename: 'Delay-Codes_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Delay-Codes"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Delay-Codes",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     pageLength: 500,
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
@@ -666,6 +769,26 @@
                         $('td:eq(1)', row).html(dataIndex + 1);
                     },
                 });
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    delayTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    delayTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    delayTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    delayTable.button('.buttons-copy').trigger();
+                });
+
                 $(document).on('click', '#add-btn', function() {
 
                     var numericCode = $('input[name="numeric_code"]').val();
@@ -674,23 +797,24 @@
                     var descriptionLocal = $('input[name="description_local"]').val();
                     var explanation = $('input[name="explanation"]').val();
                     var explanationLocal = $('input[name="explanation_local"]').val();
-                    var airlineInput = $('input[name="airlines_delay"]');
-                    var selectedAirlineId = getSelectedAirlineId(airlineInput, '#airlineDatalistdelay');
+                    var airlineInput = $('select[name="airlines_delay"]');
+                    // console.log(airlineInput.val())
+                    // var selectedAirlineId = getSelectedAirlineId(airlineInput, '#airlineDatalistdelay');
 
-                    function getSelectedAirlineId(inputElement, datalistId) {
-                        var enteredValue = inputElement.val().trim().toLowerCase();
-                        var matchingOption = $(datalistId + ' option').filter(function() {
-                            return $(this).val().trim().toLowerCase() === enteredValue;
-                        });
+                    // function getSelectedAirlineId(inputElement, datalistId) {
+                    //     var enteredValue = inputElement.val().trim().toLowerCase();
+                    //     var matchingOption = $(datalistId + ' option').filter(function() {
+                    //         return $(this).val().trim().toLowerCase() === enteredValue;
+                    //     });
 
-                        if (matchingOption.length > 0) {
-                            var selectedAirlineId = matchingOption.data('id');
-                            console.log("Selected Airline ID: " + selectedAirlineId);
-                            return selectedAirlineId;
-                        } else {
-                            return null;
-                        }
-                    }
+                    //     if (matchingOption.length > 0) {
+                    //         var selectedAirlineId = matchingOption.data('id');
+                    //         console.log("Selected Airline ID: " + selectedAirlineId);
+                    //         return selectedAirlineId;
+                    //     } else {
+                    //         return null;
+                    //     }
+                    // }
 
                     var selectedGroup = $('#delayCodeGroupsDropdown').val();
                     var newGroup = $('input[name="new_group"]').val();
@@ -707,7 +831,7 @@
                             description_local: descriptionLocal,
                             explanation: explanation,
                             explanation_local: explanationLocal,
-                            airline: selectedAirlineId,
+                            airline: airlineInput.val(),
                             group: groupValue,
                             group_local: newGroupLocal,
                             email_notification_group_id: emailNotificationGroupId,
@@ -744,7 +868,7 @@
 
                 $(document).on('click', '#edit-delay', function() {
                     var airlines_delay2 = {!! json_encode($airlines) !!};
-
+                    // console.log(airlines_delay2);
 
                     // function populateairlineDatalistdelay(datalist, airlines) {
                     //     $(datalist).empty();
@@ -756,14 +880,14 @@
                     //     });
                     // }
 
-                    function populateairlineDatalistdelay(datalist, airlines) {
-                        $(datalist).empty();
-                        $.each(airlines, function(index, airline) {
-                            var optionText = airline.icao + '|' + airline.iata + '|' + airline.name;
-                            $(datalist).append('<option data-id="' + airline.id + '">' + optionText +
-                                '</option>');
-                        });
-                    }
+                    // function populateairlineDatalistdelay(datalist, airlines) {
+                    //     $(datalist).empty();
+                    //     $.each(airlines, function(index, airline) {
+                    //         var optionText = airline.icao + '|' + airline.iata + '|' + airline.name;
+                    //         $(datalist).append('<option data-id="' + airline.id + '">' + optionText +
+                    //             '</option>');
+                    //     });
+                    // }
 
                     var editId = $(this).data('id');
 
@@ -783,15 +907,17 @@
                             $('#editexplanationLocal').val(data.explanation_local);
 
 
-                            $('#airlineDatalistdelay2 option').each(function() {
-                                if ($(this).data('id') == data.airline) {
-                                    $('#airlines_delay2').val($(this).text());
-                                    return false;
-                                }
-                            });
+                            // $('#airlineDatalistdelay2 option').each(function() {
+                            //     if ($(this).data('id') == data.airline) {
+                            //         $('#airlines_delay2').val($(this).text());
+                            //         return false;
+                            //     }
+                            // });
 
-                            populateairlineDatalistdelay('#airlineDatalistdelay2', airlines_delay2);
-                            $('#airlines_delay2').attr('list', 'airlineDatalistdelay2');
+                            // populateairlineDatalistdelay('#airlineDatalistdelay2', airlines_delay2);
+                            // $('#airlines_delay2').attr('list', 'airlineDatalistdelay2');
+                            $('#airlines_delay2').val(data.airline).trigger(
+                                'change');
                             $('#editdelayCodeGroupsDropdown').val(data.delay_code_group_id).trigger(
                                 'change');
                             $('#editnewGroupLocal').val(data.group_local);
@@ -819,23 +945,23 @@
                     var newGroup = $('#editnewGroup').val();
                     var groupValue = selectedGroup !== '' ? selectedGroup : newGroup;
 
-                    var airlineInput = $('input[name="airlines_delay2"]');
-                    var selectedAirlineId = getSelectedAirlineId(airlineInput, '#airlineDatalistdelay2');
+                    var airlineInput = $('select[name="airlines_delay2"]').val();
+                    // var selectedAirlineId = getSelectedAirlineId(airlineInput, '#airlineDatalistdelay2');
 
-                    function getSelectedAirlineId(inputElement, datalistId) {
-                        var enteredValue = inputElement.val().trim().toLowerCase();
-                        var matchingOption = $(datalistId + ' option').filter(function() {
-                            return $(this).val().trim().toLowerCase() === enteredValue;
-                        });
+                    // function getSelectedAirlineId(inputElement, datalistId) {
+                    //     var enteredValue = inputElement.val().trim().toLowerCase();
+                    //     var matchingOption = $(datalistId + ' option').filter(function() {
+                    //         return $(this).val().trim().toLowerCase() === enteredValue;
+                    //     });
 
-                        if (matchingOption.length > 0) {
-                            var selectedAirlineId = matchingOption.data('id');
-                            console.log("Selected Airline ID: " + selectedAirlineId);
-                            return selectedAirlineId;
-                        } else {
-                            return null;
-                        }
-                    }
+                    //     if (matchingOption.length > 0) {
+                    //         var selectedAirlineId = matchingOption.data('id');
+                    //         console.log("Selected Airline ID: " + selectedAirlineId);
+                    //         return selectedAirlineId;
+                    //     } else {
+                    //         return null;
+                    //     }
+                    // }
 
                     $.ajax({
                         url: "{{ route('admin.airline.delaycodes.update', ['id' => ':id']) }}".replace(
@@ -849,7 +975,7 @@
                             editdescription_local: $('#editdescriptionLocal').val(),
                             editexplanation: $('#editexplanation').val(),
                             editexplanation_local: $('#editexplanationLocal').val(),
-                            editairline: selectedAirlineId,
+                            editairline: airlineInput,
                             editgroup: groupValue,
                             editnew_group_local: $('#editnewGroupLocal').val(),
                             editemail_notification_group_id: $('#editemailNotificationGroupsDropdown')

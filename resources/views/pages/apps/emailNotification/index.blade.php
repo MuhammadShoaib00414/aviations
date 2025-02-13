@@ -32,7 +32,7 @@
         </div>
         <div class="col-lg-9 col-sm-6 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end" fdprocessedid="lihj86">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -44,54 +44,16 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                    </div>
-                </div>
-                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end" fdprocessedid="i2p6oo">
-                        <i class="ki-duotone ki-filter fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Filters
-                    </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                        id="kt-toolbar-filter">
-                        <div class="px-7 py-5">
-                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                        </div>
-                        <div class="separator border-gray-200"></div>
-                        <div class="px-7 py-5">
-                            <section class="mb-10">
-                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                        id="filter_status">
-
-                                        <option selected="" value="Y">Online</option>
-                                        <option value="N">Offline</option>&gt;
-                                    </select>
-                                </div>
-                            </section>
-
-                            <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                    data-kt-docs-table-filter="filter">Apply</button>
-                            </div>
-                        </div>
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                     </div>
                 </div>
             </div>
@@ -140,8 +102,7 @@
                         <div class="col-sm-12 mt-2 d-flex">
                             <label class="mb-0 w-225px">Email Addresses</label>
                             <div class="input-group mb-2">
-                                <textarea required="" type="text" name="email_addresses" autocomplete="off" class="input rounded"
-                                    rows="3"></textarea>
+                                <textarea required="" type="text" name="email_addresses" autocomplete="off" class="input rounded" rows="3"></textarea>
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
@@ -382,7 +343,7 @@
                         }
                     });
                 });
-                $('#emailGroupsTable').DataTable({
+                var EmailGroup = $('#emailGroupsTable').DataTable({
                     ajax: "{{ route('admin.emailNotificationGroups.index') }}",
                     processing: true,
                     serverSide: false,
@@ -396,6 +357,42 @@
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     dom: 'lfrtip',
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Delay-Diversion",
+                            filename: 'Delay-Diversion_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Delay-Diversion"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Delay-Diversion",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     fixedHeader: true,
                     scrollX: true,
                     columns: [{
@@ -477,6 +474,25 @@
                             }
                         }
                     ],
+                });
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    EmailGroup.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    EmailGroup.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    EmailGroup.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    EmailGroup.button('.buttons-copy').trigger();
                 });
                 $('#emailGroupsTable').on('click', '.edit-btn', function() {
                     var groupId = $(this).data('id');

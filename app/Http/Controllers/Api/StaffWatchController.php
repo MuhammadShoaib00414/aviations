@@ -429,12 +429,17 @@ class StaffWatchController extends Controller
                             ->select('rosters.id')
                             ->first();
 
-        $employees = Employee::with('user.staffAirlineServices')
+        $employees = Employee::with(['leaves', 'notAvailable', 'user.staffAirlineServices'])
                                 ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
                                     $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
                                 })
+                                ->wherehas('user', function ($query) use ($airport_id) {
+                                    $query->where('airport_id', $airport_id);
+                                })
+                                ->where('is_active', 1)
                             ->orderBy('first_name')
                             ->get();
+
 
         return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
 
@@ -1589,13 +1594,58 @@ class StaffWatchController extends Controller
         $date  = Carbon::parse($request->get('date'));
         $rowData =explode('-',$row);
         if($id==0){
-                   StaffSequence::where('row', $rowData[1])
+            $getStaffSequences=StaffSequence::where('row', $rowData[1])
                                 ->where('airport_id', $airport_id)
                                 ->where('date', $date)
-                                ->update(['employee_id' =>$employee_id, 'row' => 0]);
+                                ->where('sla_id', '!=', null)
+                                ->get();
+            $left = 0;
+            foreach ($getStaffSequences as $key => $getStaffSequence) {
+                $airline_id= $getStaffSequence->airline_id;
+
+
+                $employee = Employee::with('user.staffAirlineServices')
+                                ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+                                    $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
+                                })
+                                ->where('is_active', 1)
+                                ->where('id', $employee_id)
+                                ->first();
+
+                if (isset($employee) && $employee->user->staffAirlineServices()->where('service_id', $getStaffSequence->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()){
+                    $getStaffSequences = StaffSequence::where('id', $getStaffSequence->id)
+                                                        ->update(['employee_id' =>$employee_id, 'row' => 0]);
+
+                }
+                else{
+                    $left=1;
+                }
+            }
+            if( $left==1){
+                return response()->json(['success' => true, 'message' => 'Some Services are not attached. ']);
+            }else{
+                return response()->json(['success' => true, 'message' => 'All Services are attached successfully. ']);
+            }
+
         }else{
             if($rowData[0]=='emp'){
-                StaffSequence::where('id', $id)->update(['employee_id' => $rowData[1], 'row' => 0]);
+
+                $staffSequence = StaffSequence::where('id', $id)->first();
+                $airline_id    = $staffSequence->airline_id;
+                $employee = Employee::with('user.staffAirlineServices')
+                                    ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+                                        $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
+                                    })
+                    ->where('is_active', 1)
+                    ->where('id', $rowData[1])
+                    ->first();
+
+                if (isset($employee) && $employee->user->staffAirlineServices()->where('service_id', $staffSequence->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()) {
+                    StaffSequence::where('id', $id)->update(['employee_id' => $rowData[1], 'row' => 0]);
+                }else{
+                    return response()->json(['success' => false, 'message' => 'Not Allowed. ']);
+                }
+                //StaffSequence::where('id', $id)->update(['employee_id' => $rowData[1], 'row' => 0]);
             }else{
                 StaffSequence::where('id', $id)->update(['row' => $rowData[1], 'employee_id' => 0]);
             }

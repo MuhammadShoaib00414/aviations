@@ -378,7 +378,7 @@ td {
     border: none;
 }
 .redTime {
-    color: #ff0400;
+    color: #ff0400 !important;
 }
 .turnTableIcon {
     font-size: 21px !important;
@@ -484,7 +484,7 @@ table.dataTable thead tr > .dtfc-fixed-left {
 }
 .input {
     width: 100%;
-    border: solid 1.5px #9e9e9e;
+    border: solid 1px #9e9e9e;
     background: none;
     padding-left: 5px;
     font-size: 1rem;
@@ -506,7 +506,7 @@ table.dataTable thead tr > .dtfc-fixed-left {
 input:valid,
 select:valid {
     outline: none;
-    border: 1px solid #032e66;
+    border: 1px solid #9e9e9e;
 }
 .input:focus ~ label,
 input:valid ~ label,
@@ -515,7 +515,7 @@ textarea:valid ~ label {
     transform: translateY(-50%) scale(0.8);
     background-color: #ffffff;
     padding: 0rem;
-    color: #032e66;
+    color: #9e9e9e;
     height: 5px;
 }
 .input-group select.input {
@@ -779,7 +779,13 @@ input[type="file"]::file-selector-button {
     .menu-heading {
     color: #ffff !important;
 }
-
+:root,
+[data-bs-theme="light"] {
+    --bs-border-radius: 0.275rem;
+}
+.table > :not(caption) > * > * {
+    padding: 0.25rem;
+}
 .rounded {
     border-radius: 0.3rem !important;
 }
@@ -1027,7 +1033,7 @@ table.dataTable thead > tr > th.sorting {
 }
 .ms-options-wrap > button:focus,
 .ms-options-wrap > button {
-    border: 1px solid #032e66 !important;
+    border: 1px solid #9e9e9e !important;
     background-color: transparent !important;
     padding: 1px 20px 0px 5px !important;
     border-radius: 0.3rem;
@@ -1199,6 +1205,7 @@ button.disabled {
     background: #3b557c;
     position: relative;
     line-height: 40px;
+    height: 40px;
     text-align: center;
     margin-right: 23px;
     min-width: 165px;
@@ -1250,7 +1257,7 @@ button.disabled {
     border: 0 solid #3b557c;
     border-width: 20px 16px;
     width: 0;
-    height: 0;
+    height: 40px;
 }
 .steps.rounded li a:before {
     left: -16px;
@@ -1269,7 +1276,7 @@ div.dataTables_wrapper div.dataTables_length {
     float: inline-end;
 }
 .dataTables_length select.form-select.form-select-sm.form-select-solid {
-    border: 1.5px solid #032e66 !important;
+    border: 1.5px solid #9e9e9e !important;
     border-radius: 8px !important;
 }
 .dataTables_length::before {
@@ -1278,7 +1285,7 @@ div.dataTables_wrapper div.dataTables_length {
 }
 .dataTables_filter .form-control.form-control-solid {
     background-color: transparent !important;
-    border: 1px solid #032e66 !important;
+    border: 1px solid #9e9e9e !important;
     color: var(--bs-gray-700);
     transition: color 0.2s ease;
     border-radius: 8px !important;
@@ -1306,4 +1313,14 @@ div.dataTables_wrapper div.dataTables_filter label {
 }
 .select2-container .select2-selection--single .select2-selection__rendered {
     padding-top: 2px;
+}
+.airline-option span {display: inline-block;}
+.airline-option span.airline-option-iata {width: 20px;}
+.airline-option span.airline-option-icao {width: 27px;}
+
+.airport-option span {display: inline-block;}
+.airport-option span.airport-option-iata {width: 30px;}
+.airport-option span.airport-option-icao {width: 35px;}
+.select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
+margin-top: 5px;
 }

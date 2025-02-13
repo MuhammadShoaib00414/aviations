@@ -379,16 +379,16 @@ function getPositionsHierarchy($airport, &$data, &$nodes, $parentId = 0, &$colum
                     ];
                 }
                 $column = ($column + 1);
-                if ($column > 10) {
-                    return;
-                }
+                // if ($column > 10) {
+                //     return;
+                // }
             }
-            // $column++;
+            $column++;
         }
 
-        if ($column > 10) {
-            return;
-        }
+        // if ($column > 10) {
+        //     return;
+        // }
 
         // Recursive call to get child positions
         getPositionsHierarchy($airport, $data, $nodes, $position->id, $column);

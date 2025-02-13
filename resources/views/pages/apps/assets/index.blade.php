@@ -2099,6 +2099,10 @@ $('#position_id').on('change', function () {
         ajax: {
             url: "/equipment/data",
         },
+        fixedColumns: {
+                        leftColumns: 2,
+                    },
+                    fixedHeader: true,
         columns: [
             {
             data: null,
@@ -2855,6 +2859,10 @@ $(document).ready(function () {
                     serverSide: true,
                     ajax: "{{ route('asset.assignments.data') }}",
                     pageLength: 100,
+                    fixedColumns: {
+                        leftColumns: 2,
+                    },
+                    fixedHeader: true,
                     columns: [
                          {
             data: null,

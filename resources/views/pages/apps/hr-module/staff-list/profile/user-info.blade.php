@@ -289,6 +289,10 @@
                             </div>
                         </div>
                     </div>
+
+                    
+                                <input type="hidden" id="position_role" name="position_role" value="">
+
                     <div class="mt-6 col-lg-6 col-sm-6">
                         <div class="row w-100">
                             <div class="col-5  pe-0">
@@ -458,6 +462,28 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
 <script>
+$('#designation_id').on('change', function() {
+    var positionId = $(this).val();
+    if(positionId) {
+        $.ajax({
+            url: '/get-position-role/' + positionId,
+            type: 'GET',
+            success: function(response) {
+                if(response.role) {
+                    $('#position_role').val(response.role.name);  // Changed from .text() to .val()
+                } else {
+                    $('#position_role').val('N/A');  // Changed from .text() to .val()
+                }
+            },
+            error: function() {
+                $('#position_role').val('N/A');  // Changed from .text() to .val()
+            }
+        });
+    } else {
+        $('#position_role').val('N/A');  // Changed from .text() to .val()
+    }
+});
+
     $(document).ready(function() {
         var d_id = $('.designation_id').val();
         getReportsto(d_id);
@@ -500,8 +526,11 @@
     $(document).ready(function() {
         // Function to initialize intlTelInput for a given input element and hidden input
         function initializeIntlTelInput(inputElement, hiddenInputElement) {
+            var initialCountry = "de";
+
             let itiInstance = window.intlTelInput(inputElement, {
-                initialCountry: "auto",
+                initialCountry: initialCountry,
+                preferredCountries: ["de", "es"],
                 separateDialCode: true,
                 utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",
             });

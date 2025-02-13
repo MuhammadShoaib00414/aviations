@@ -91,6 +91,21 @@
                 </div>
                 <div class="row w-100 ms-1 mt-2">
                     <div class="col d-flex p-0">
+                        <div class="fs-9 w-100px ps-6 mb-0">GATE SPVR</div>
+                        <div class="input-field width88 checkinUpperField fs-8 h-20px border-0"
+                             style="margin-top: -0.15rem">
+                            @php
+                                $selectedStaffNames = $lastCkin
+                                    ? json_decode($lastCkin->gate_spvr_staff_names, true) ?? []
+                                    : [];
+                            @endphp
+                            {{ implode(', ', $selectedStaffNames) }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row w-100 ms-1 mt-2">
+                    <div class="col d-flex p-0">
                         <div class="fs-9 w-100px ps-6 mb-0 w-75px">SPVR</div>
                         <div class="input-field width88 me-1 checkinUpperField fs-8 h-20px border-0"
                             style="margin-top: -0.15rem">
@@ -100,7 +115,6 @@
                             {{ implode(', ', $selectedStaffNames) }}
                         </div>
                     </div>
-
                 </div>
                 <div class="row w-100 ms-1 mt-2">
                     <div class="col d-flex p-0">

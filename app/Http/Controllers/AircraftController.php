@@ -8,6 +8,7 @@ use App\Models\Admin\AircraftType;
 use App\Models\Admin\Flight;
 use App\Models\Admin\AircraftDimension;
 use App\Models\Admin\MasterAircraftType;
+use App\Models\Admin\OtherOperator;
 use App\Models\Admin\SubFleet;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
@@ -19,24 +20,6 @@ use Yajra\DataTables\Facades\DataTables;
 class AircraftController extends Controller
 {
 
-    public function index(Request $request)
-    {
-        dd($request->all());
-    }
-
-
-    public function Aircraft_save(Request $request)
-    {
-//        dd($request->all());
-
-    }
-
-    public function Fleet_save(Request $request)
-    {
-        dd($request->all());
-    }
-
-
     public function Aircraft_reg_index(Request $request)
     {
         addJavascriptFile('assets/js/custom/lodash.min.js');
@@ -44,11 +27,14 @@ class AircraftController extends Controller
 
         $airlines = Airline::all();
         $engines = Engine::paginate(10);
+        $other_operators = OtherOperator::all();
 
 
         if ($request->ajax()) {
+
             $data = Aircraft::with(['airline', 'aircraft_type.sub_fleet', 'engine'])
-                ->orderBy('id', 'desc') // Replace 'id' with the column you want to sort by
+                ->whereNull('type')
+                ->orderBy('id', 'desc')
                 ->get();
 
 
@@ -88,7 +74,8 @@ class AircraftController extends Controller
                 ->make(true);
         }
 
-        return view('pages.apps.aircraft_registration.aircraft-registration-home', compact('airlines', 'engines'));
+        return view('pages.apps.aircraft_registration.aircraft-registration-home',
+            compact('airlines', 'engines','other_operators'));
     }
 
 
@@ -124,6 +111,7 @@ class AircraftController extends Controller
             $ids = $request->input('ids');
             $airlineId = $request->input('airline_id');
             $aircraftType = $request->input('aircraft_type');
+            $owner_operator_id = $request->input('owner_operator_id');
             $fInput = $request->input('f_input');
             $cInput = $request->input('c_input');
             $wInput = $request->input('w_input');
@@ -139,6 +127,10 @@ class AircraftController extends Controller
                     }
                     if($aircraftType !=null) {
                         $aircraft->aircraft_type_id = $aircraftType;
+                    }
+                    if($owner_operator_id !=null) {
+                        $aircraft->owner_operator_id = $owner_operator_id;
+                        $aircraft->type = 'operator';
                     }
                     if($fInput !=null) {
                         $aircraft->config_a = $fInput;
@@ -161,13 +153,42 @@ class AircraftController extends Controller
                     $aircraft->save();
                 }
             }
-            return response()->json(['message' => 'Aircraft type updated successfully'], 200);
+
+            Flasher::addSuccess('Aircraft successfully updated!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
         }
         catch
             (\Exception $e) {
-                return response()->json(['error' => 'Internal server error'], 500);
+               Flasher::addError('Failed to update aircraft!');
+                $response = [
+                     'flasher' => Flasher::render(),
+                     'success' => false,
+                ];
+                return response()->json($response);
             }
 
+    }
+
+
+    public function aircraftBulkDelete(Request $request)
+    {
+
+        if ($request->has('ids')) {
+
+            Aircraft::whereIn('id', $request->ids)->delete();
+            Flasher::addSuccess('Aircraft successfully deleted!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+        }
+
+        return response()->json(['error' => 'No aircraft selected'], 500);
     }
 
     public function Aircraftreg_save(Request $request)
@@ -186,6 +207,10 @@ class AircraftController extends Controller
             $aircraft->name = $request->name;
             $aircraft->mvt_name = $request->mvt_name;
             $aircraft->hex_code = $request->hex_code;
+            if($request->owner_operator_id != null) {
+                $aircraft->owner_operator_id = $request->owner_operator_id;
+                $aircraft->type = 'operator';
+            }
             $aircraft->airline_id = $request->airline_id;
             $aircraft->aircraft_type_id = $request->type_select;
             $aircraft->engine_id = $request->engine_id;
@@ -305,6 +330,7 @@ class AircraftController extends Controller
             $aircraft->name = $request->name;
             $aircraft->mvt_name = $request->mvt_name;
             $aircraft->hex_code = $request->hex_code;
+            $aircraft->owner_operator_id = $request->owner_operator_id;
             if($request->airline_id != null) {
                 $aircraft->airline_id = $request->airline_id;
             }
@@ -546,6 +572,64 @@ class AircraftController extends Controller
     }
 
 
+    public function aircraftOtherOperator(Request $request)
+    {
+
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+
+
+        if ($request->ajax()) {
+
+            $data = Aircraft::with(['airline', 'aircraft_type.sub_fleet', 'engine'])->where('type', 'operator')->get();
+
+
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->addColumn('airline_name', function ($row) {
+                    $airline_name =  "-";
+                    if ($row->airline) {
+                        $airline_name = $row->airline->name;
+                        $link = route('admin.airline-list.index', ['id' => $row->airline->id]);
+
+                    }
+                    return $airline_name;
+                })
+                ->addColumn('owner_operator_name', function ($row) {
+                    $owner_operator_name =  "";
+                    if ($row->owner_operator_id) {
+                        $name = OtherOperator::where('id', $row->owner_operator_id)->value('name');
+                        $owner_operator_name = $name;
+                    }
+                    return $owner_operator_name;
+                })
+                ->addColumn('owner_operator_iata', function ($row) {
+                    $iata = OtherOperator::where('id', $row->owner_operator_id)->value('iata');
+                    return $iata ? $iata : '';
+                })
+                ->addColumn('owner_operator_icao', function ($row) {
+                    $airline_icao = OtherOperator::where('id', $row->owner_operator_id)->value('icao');
+                    return $airline_icao ? $airline_icao : '';
+                })
+                ->addColumn('type_iata_code', function ($row) {
+                    return $row->aircraft_type ? $row->aircraft_type->iata_name : '';
+                })
+                ->addColumn('type_icao_code', function ($row) {
+                    return $row->aircraft_type ? $row->aircraft_type->icao : '';
+                })
+
+                ->addColumn('type_subfleet', function ($row) {
+                    return $row->aircraft_type && $row->aircraft_type->sub_fleet
+                        ? $row->aircraft_type->sub_fleet->name
+                        : '';
+                })
+
+                ->addColumn('engine_name', function ($row) {
+                    return $row->engine ? $row->engine->name : '';
+                })
+                ->make(true);
+        }
+    }
 
 
 

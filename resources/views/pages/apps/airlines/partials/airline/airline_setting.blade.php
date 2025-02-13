@@ -73,6 +73,16 @@
     <div class="tab-content mt-4" id="airport-fields">
         <div class="airport-form ">
             <div class="row">
+                 <div class="col-lg-3 col-sm-6">
+                    <div class="form-group mb-3">
+                        <label for="delay-tolerance">Airports</label>
+                        <select name="selected_handling_airports" id="selected_handling_airports" class="form-control" multiple="multiple">
+                            @foreach ($handling_airports as $airport)
+                                <option value="{{ $airport->id }}">{{ $airport->iata_code }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
                 <div class="col-lg-3 col-sm-6">
                     <div class="form-group mb-3">
                         <label for="delay-tolerance">Delay Tolerance (In Minutes)</label>
@@ -559,13 +569,22 @@
                     search: true,
                     selectAll: true
                 });
+                $('#selected_handling_airports').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search: 'Search'
+                    },
+                    search: true,
+                    selectAll: true
+                });
 
                 // Automatically trigger click event on the first tab to make it active by default
                 var firstAirportTab = $('.airport-tab').first();
                 firstAirportTab.addClass('active'); // Mark the first tab as active
                 var firstAirportId = firstAirportTab.data('airport-id');
                 var firstAirlineId = firstAirportTab.data('airline-id');
-
+                $('#selected_handling_airports').val([firstAirportId]).multiselect('reload');
                 // Fetch data for the first airport by default on page load
                 fetchAirportFields(firstAirportId, firstAirlineId);
 
@@ -579,6 +598,7 @@
 
                     var airportId = $(this).data('airport-id');
                     var airlineId = $(this).data('airline-id');
+                    $('#selected_handling_airports').val([airportId]).multiselect('reload');
 
                     // Fetch data from the backend for the selected tab (airport)
                     fetchAirportFields(airportId, airlineId);
@@ -613,7 +633,7 @@
                             var autoCreatedByArray = response.flight_auto_created_by ? response
                                 .flight_auto_created_by.split(',') : [];
                             $('#flight_auto_created_by').val(autoCreatedByArray).multiselect('reload');
-
+                            $('#selected_handling_airports').val([airportId]).multiselect('reload');
                             // Populate cabins data
                             populateCabins(response.cabins);
                         },
@@ -717,6 +737,7 @@
 
                 // Handle the form submission (Save Changes)
                 $('#save-changes').on('click', function() {
+                    var selectedAirports = $('#selected_handling_airports').val();
                     var airportId = $('.airport-tab.active').data('airport-id');
                     var airlineId = $('.airport-tab.active').data('airline-id');
 
@@ -741,7 +762,6 @@
                     var symbolBusinessClass = $('input[name="symbol_business_class[]"]').map(function() {
                         return $(this).val();
                     }).get();
-
                     var categoryEconomyClass = $('select[name="category_economy_class[]"]').map(function() {
                         return $(this).val();
                     }).get();
@@ -755,31 +775,34 @@
                     var symbolPremiumEconomy = $('input[name="symbol_premium_economy[]"]').map(function() {
                         return $(this).val();
                     }).get();
+                    var settingsData = {
+                        _token: '{{ csrf_token() }}',
+                        airline_id: airlineId,
+                        delay_tolerance: delayTolerance,
+                        flight_numbers: flightNumbers.join(','),
+                        delay_codes: delayCodes,
+                        airline_operations_type: airlineOperationsType,
+                        flight_auto_created_by: flightAutoCreatedBy.join(','),
+                        selected_airports: selectedAirports, 
+
+                        category_first_class: categoryFirstClass,
+                        symbol_first_class: symbolFirstClass,
+                        category_business_class : categoryBusinessClass,
+                        
+                        symbol_business_class: symbolBusinessClass,
+                        category_economy_class: categoryEconomyClass,
+                        category_premium_economy: categoryPremiumEconomy,
+                        symbol_premium_economy: symbolPremiumEconomy,
+                        
+                        // ... (other cabin data)
+                    };
+
                     var airlineSettingsUrl = "{{ route('admin.save-airport-fields') }}";
                     // AJAX request
                     $.ajax({
                         url: airlineSettingsUrl,
                         type: 'POST',
-                        data: {
-                            _token: '{{ csrf_token() }}',
-                            airport_id: airportId,
-                            airline_id: airlineId,
-                            delay_tolerance: delayTolerance,
-                            flight_numbers: flightNumbers.join(','),
-                            delay_codes: delayCodes,
-                            airline_operations_type: airlineOperationsType,
-                            flight_auto_created_by: flightAutoCreatedBy.join(','),
-
-                            // Cabin data
-                            category_first_class: categoryFirstClass,
-                            symbol_first_class: symbolFirstClass,
-                            category_business_class: categoryBusinessClass,
-                            symbol_business_class: symbolBusinessClass,
-                            category_economy_class: categoryEconomyClass,
-                            symbol_economy_class: symbolEconomyClass,
-                            category_premium_economy: categoryPremiumEconomy,
-                            symbol_premium_economy: symbolPremiumEconomy
-                        },
+                        data: settingsData,
                         success: function(response) {
                             if (response.success) {
                                 $.get('/get-flash-message', function(flasherHtml) {

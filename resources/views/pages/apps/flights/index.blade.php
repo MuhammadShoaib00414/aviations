@@ -2,10 +2,10 @@
     @section('title')
         Flights
     @endsection
-        <div id="flash-message-container">
-            {!! Flasher::render() !!}
-            <!-- Initial message rendering if available -->
-        </div>
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
 
     @push('styles')
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -82,10 +82,16 @@
                                     @endforeach
                                 @endif
                             </select> --}}
-                            <select autocomplete="off" class="input rounded" name="airline_id" data-close-on-select="false" data-placeholder="Select Options" data-allow-clear="true" id="airline_id" multiple="multiple">
+                            <select autocomplete="off" class="input rounded" name="airline_id"
+                                data-close-on-select="false" data-placeholder="Select Options" data-allow-clear="true"
+                                id="airline_id" multiple="multiple">
                                 <option value="select-all" class="airline-option">select all</option>
                                 @foreach ($airlines as $airline)
-                                <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}"><span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
+                                    <option value="{{ $airline->id }}" class="airline-option"
+                                        data-icao="{{ $airline->icao }}"
+                                        data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                        <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                        <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
                                 @endforeach
                             </select>
                             {{-- <select autocomplete="off"  name="airline_id" class="input rounded h-25px" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id" multiple="multiple">
@@ -95,21 +101,21 @@
                                     </option>
                                 @endforeach
                             </select> --}}
-                           
+
                         </div>
                     </div>
 
                     <div class="col mx-4 mt-4  ">
                         <label class="mb-0 w-60px ms-2" for="airport_id">Airport</label>
                         <div class="input-group">
-                            <select autocomplete="off" class="input rounded" data-close-on-select="false"
+                            <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="Select Airport"
                                 data-placeholder="" data-allow-clear="true" id="airport_id" multiple="multiple">
                                 @foreach ($airports as $airport)
                                     <option value="{{ $airport->id }}" class="airport-option"
                                         data-icao="{{ $airport->icao_code ?? 'X' }}"
-                                        data-iata="{{ $airport->iata_code ?? 'X' }}"><span>{{ $airport->iata_code ?? 'X' }}</span>
+                                        data-iata="{{ $airport->iata_code ?? 'X' }}">
+                                        <span>{{ $airport->iata_code ?? 'X' }}</span>
                                         <span>{{ $airport->icao_code ?? 'X' }}</span> |
-
                                     </option>
                                 @endforeach
                             </select>
@@ -140,10 +146,14 @@
             </div>
             <div class="card-footer p-3">
                 <div class="d-flex justify-content-end pe-3">
-                    <button type="submit" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetSearchForm" fdprocessedid="fqx5rw">
+                    <button type="submit"
+                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetSearchForm"
+                        fdprocessedid="fqx5rw">
                         Reset
                         <i class="fa-refresh  fa-solid"></i> </button>
-                    <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px" fdprocessedid="69pauh">
+                    <button type="submit"
+                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px"
+                        fdprocessedid="69pauh">
                         Search
                         <i class="fa-search  fa-solid"></i>
                     </button>
@@ -154,50 +164,51 @@
 
 
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
-         @can('Live')
-        <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="true" href="#liveFlights" id="liveFlightsTab" data-bs-toggle="tab"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
-                tabindex="-1">
-                Live
-            </a>
-        </li>
+        @can('Live')
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="true" href="#liveFlights" id="liveFlightsTab" data-bs-toggle="tab"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
+                    tabindex="-1">
+                    Live
+                </a>
+            </li>
         @endcan
         @can('Cancelled')
-        <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#cancelFlights" id="cancelFlightsTab" data-bs-toggle="tab"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                tabindex="-1">
-                Cancelled
-            </a>
-        </li>
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="false" href="#cancelFlights" id="cancelFlightsTab" data-bs-toggle="tab"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    tabindex="-1">
+                    Cancelled
+                </a>
+            </li>
         @endcan
         @can('Removed')
-        <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#removeFlights" id="removeFlightsTab" data-bs-toggle="tab"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                tabindex="-1">
-                Removed
-            </a>
-        </li>
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="false" href="#removeFlights" id="removeFlightsTab"
+                    data-bs-toggle="tab"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    tabindex="-1">
+                    Removed
+                </a>
+            </li>
         @endcan
         @can('Manually Created')
-        <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                role="tab" aria-selected="false" id="manualCreatedFlightsTab" href="#manualCreatedFlights"
-                data-bs-toggle="tab" tabindex="-1">
-                Manually Created
-            </a>
-        </li>
+            <li class="nav-item-inner" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    role="tab" aria-selected="false" id="manualCreatedFlightsTab" href="#manualCreatedFlights"
+                    data-bs-toggle="tab" tabindex="-1">
+                    Manually Created
+                </a>
+            </li>
         @endcan
         @can('Auto Created')
-        <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                id="autoCreatedFlightsTab" role="tab" aria-selected="false" href="#autoCreatedFlights"
-                data-bs-toggle="tab" tabindex="-1">
-                Auto Created
-            </a>
-        </li>
+            <li class="nav-item-inner" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    id="autoCreatedFlightsTab" role="tab" aria-selected="false" href="#autoCreatedFlights"
+                    data-bs-toggle="tab" tabindex="-1">
+                    Auto Created
+                </a>
+            </li>
         @endcan
     </ul>
 
@@ -276,8 +287,8 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="button" aria-hidden="true" class="submitButton"
-                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton" data-bs-dismiss="modal"
+                                aria-label="Close">Close</button>
                             <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
@@ -340,8 +351,8 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="button" aria-hidden="true" class="submitButton"
-                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton" data-bs-dismiss="modal"
+                                aria-label="Close">Close</button>
                             <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
@@ -386,8 +397,8 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="button" aria-hidden="true" class="submitButton"
-                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton" data-bs-dismiss="modal"
+                                aria-label="Close">Close</button>
                             <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
@@ -433,8 +444,8 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="button" aria-hidden="true" class="submitButton"
-                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton" data-bs-dismiss="modal"
+                                aria-label="Close">Close</button>
                             <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
@@ -475,8 +486,8 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="button" aria-hidden="true" class="submitButton"
-                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton" data-bs-dismiss="modal"
+                                aria-label="Close">Close</button>
                             <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
@@ -516,8 +527,8 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="button" aria-hidden="true" class="submitButton"
-                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton" data-bs-dismiss="modal"
+                                aria-label="Close">Close</button>
                             <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
@@ -555,7 +566,9 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                            <button type="submit"
+                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                                Changes<i class="fa-save fa-solid"></i></button>
                         </div>
                     </div>
                 </form>
@@ -620,51 +633,54 @@
                 }
                 $('#airline_id').select2({
 
-dropdownAutoWidth: true,
-templateResult: formatAirlineOption,
-templateSelection: formatAirlineOption,
-//closeOnSelect: false // Allow multiple selections without closing the dropdown
-});
+                    dropdownAutoWidth: true,
+                    templateResult: formatAirlineOption,
+                    templateSelection: formatAirlineOption,
+                    //closeOnSelect: false // Allow multiple selections without closing the dropdown
+                });
 
-function formatAirlineOption(option) {
-if (!option.id) {
-    return option.text;
-}
-if (option.text === "select all") {
-    var $option = $('<div class="airline-option">Select All</div>');
-}else{
-    var $option = $(
-        '<div class="airline-option">' +
-        '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-        '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
-        option.text.split('|')[2].trim() +
-        '</div>'
-    );
-}
-return $option;
-}
+                function formatAirlineOption(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "select all") {
+                        var $option = $('<div class="airline-option">Select All</div>');
+                    } else {
+                        var $option = $(
+                            '<div class="airline-option">' +
+                            '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') +
+                            '</span> | ' +
+                            '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                            option.text.split('|')[2].trim() +
+                            '</div>'
+                        );
+                    }
+                    return $option;
+                }
 
-$('#airline_id').on('select2:select', function(e) {
-const selectedValue = e.params.data.id;
-const $select = $(this);
-if (selectedValue === "select-all") {
-    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
-    $select.trigger('change');
-    $select.select2("close");
-}
-});
+                $('#airline_id').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
 
-$('#airline_id').on('change', function() {
-const $select = $(this);
-const numSelected = $select.select2('data').length;
-const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
-$select.find('option[value="select-all"]').prop('selected', allSelected);
-if (numSelected > 0) {
-    $select.next('span.select2').find('ul').html(function() {
-        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-    });
-}
-});
+                $('#airline_id').on('change', function() {
+                    const $select = $(this);
+                    const numSelected = $select.select2('data').length;
+                    const allSelected = $select.find('option').not('[value="select-all"]').length ===
+                        numSelected - 1;
+                    $select.find('option[value="select-all"]').prop('selected', allSelected);
+                    if (numSelected > 0) {
+                        $select.next('span.select2').find('ul').html(function() {
+                            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                        });
+                    }
+                });
                 // $('#airline_id').select2({
                 //     dropdownAutoWidth : true,
                 //     templateResult: formatAirlineOption,
@@ -697,8 +713,8 @@ if (numSelected > 0) {
                     }
                     var $option = $(
                         '<div class="airport-option">' +
-                        '<span class="airport-option-icao">' + option.element.dataset.icao + '</span> | ' +
-                        '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span>' +
+                        '<span class="airport-option-icao">' + option.element.dataset.iata  + '</span> | ' +
+                        '<span class="airport-option-iata">' + (option.element.dataset.icao|| ' ') + '</span>' +
                         '</div>'
                     );
                     return $option;
@@ -838,9 +854,8 @@ if (numSelected > 0) {
                             'sod_completed': sod_completed,
                             'updated_by_id': "{{ \Auth::user()->id }}"
                         },
-                        success: function (response) {
-                            if (response.success)
-                            {
+                        success: function(response) {
+                            if (response.success) {
                                 $("#cancelMultipleFlightModal").modal('hide');
                                 $('#flash-message-container').html(response.flasher);
                                 $("#cancel_multiple_flight_form")[0].reset();
@@ -1046,7 +1061,7 @@ if (numSelected > 0) {
                                 } else if (restore_from == "AutoCreated") {
                                     loadAutoCreatedlights();
                                 }
-                            }else{
+                            } else {
                                 $('#flash-message-container').html(response.flasher);
                             }
 
@@ -1112,7 +1127,7 @@ if (numSelected > 0) {
                                 } else if (remove_from == "AutoCreated") {
                                     loadAutoCreatedlights();
                                 }
-                            }else{
+                            } else {
                                 $('#flash-message-container').html(response.flasher);
                             }
                         },
@@ -1189,7 +1204,7 @@ if (numSelected > 0) {
                                     loadAutoCreatedlights();
                                 }
 
-                            }else{
+                            } else {
                                 $('#flash-message-container').html(response.flasher);
                             }
 

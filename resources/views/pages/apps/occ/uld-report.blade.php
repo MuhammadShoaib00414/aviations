@@ -4,16 +4,6 @@
         Uld-Report
     @endsection
     <style>
-        label {
-            display: inline-block;
-            max-width: 100%;
-            margin-bottom: 5px;
-            text-align: end;
-            margin-top: 0.15rem;
-            padding-right: 8px;
-            font-weight: 500;
-        }
-
         .input:focus~label,
         input:valid~label,
         select:valid~label,
@@ -43,8 +33,8 @@
             <div class="row justify-content-center">
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
-                <div class="col mx-4 mt-4 ">
-                    <label class="mb-0 w-60px">Airline</label>
+                <div class="col mt-4 ">
+                    <label class="mb-0 ms-2 w-60px">Airline</label>
                     <select class="input rounded h-25px">
                         <option value="2">
                             4R | SEK | Star East Airlines
@@ -151,15 +141,15 @@
                     </select>
                 </div>
 
-                <div class="col mx-4 mt-4  ">
-                    <label class="mb-0 w-60px">Airport</label>
+                <div class="col mt-4  ">
+                    <label class="mb-0 ms-2 w-60px">Airport</label>
                     <select class="input  rounded h-25px">
                         <option>EDDF | FRA</option>
                         <option>EDDH | HAM</option>
                         <option>EDDL | DUS</option>
                     </select>
                 </div>
-                <div class="col mx-4 mt-4  ">
+                <div class="col mt-4  ">
                     <div>
                         <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Type</label>
                     </div>
@@ -172,7 +162,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="col mx-4 mt-4  ">
+                <div class="col mt-4  ">
                     <div>
                         <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Sector</label>
                     </div>
@@ -185,7 +175,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="col mx-4 mt-4  ">
+                <div class="col mt-4  ">
                     <div>
                         <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
                     </div>
@@ -198,19 +188,14 @@
                         </select>
                     </div>
                 </div>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col mx-4 mt-4   ">
-                    <label class="my-0">Uld Type </label>
+                <div class="col mt-4   ">
+                    <label class="my-0 ms-2">Uld Type </label>
                     <input class=" input  rounded h-25px" id="input4">
                 </div>
-                <div class="col mx-4 mt-4   ">
-                    <label class="my-0">Datetime </label>
+                <div class="col mt-4   ">
+                    <label class="my-0 ms-2">Datetime </label>
                     <input class="datetimepicker input  rounded h-25px" id="input4">
                 </div>
-                <div class="col mx-4 mt-4"></div>
-                <div class="col mx-4 mt-4"></div>
-                <div class="col mx-4 mt-4"></div>
             </div>
         </div>
         <div class="card-footer p-3">

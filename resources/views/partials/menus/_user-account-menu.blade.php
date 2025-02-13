@@ -4,11 +4,10 @@
   $today = now()->format('Y-m-d');
 
   $employee = \DB::table('hrm_employees')->where('user_id', $userId)->first();
-  $attendance = \DB::table('attendances')
+  $attendance = \DB::table('staff_attendance')
     ->where('employee_id', $employee->id)
-     ->where('date', $today) // Format today's date to match the stored format
-    // ->where('date', now()->format('j-M-y')) // Format today's date to match the stored format
-    ->first();
+     ->where('date', $today)->
+     orderBy('id', 'desc')->first();
 
 
 @endphp
@@ -29,21 +28,14 @@
                 <a href="#" class="fw-semibold text-muted text-hover-primary fs-7">{{ Auth::user()->email }}</a>
                 <span class="badge badge-light-success fw-bold fs-8 text-uppercase px-2 py-1">{{ Auth::user()->roles->pluck('name')[0] ?? 'N/A' }}</span>
                 <div class="d-flex flex-column">
-                    @if($attendance)
-                        <p class="fw-bold">Time In: {{ \Carbon\Carbon::parse($attendance->time_in)->format('h:i A') ?? 'N/A' }}</p>
-                        @if($attendance->time_out)
-                            <p class="fw-bold">Time Out: {{ \Carbon\Carbon::parse($attendance->time_out)->format('h:i A') ?? 'N/A' }}</p>
-                        @endif
-                    @endif
-
                     <div class="d-flex">
-                        @if(!$attendance || is_null($attendance->time_in))
-                            <!-- Time In Button (only show if time_in is not set) -->
+                        @if(!$attendance || $attendance->status == 'time_out')
+
                             <button type="button" class="submitButton submitButton-green" onclick="timeIn()">
                                 Time In
                             </button>
-                        @elseif(is_null($attendance->time_out))
-                            <!-- Time Out Button (only show if time_in is set but time_out is not set) -->
+                        @elseif($attendance->status == 'time_in')
+
                             <button type="button" class="submitButton submitButton-red" onclick="timeOut()">
                                 Time Out
                             </button>
@@ -62,8 +54,8 @@
         @endphp
 
 
-
-        <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}" class="menu-link px-5">My Profile</a>
+        <a href="{{ route('hr.profile.user', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}" class="menu-link px-5">My Profile</a>
+        {{-- <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}" class="menu-link px-5">My Profile</a> --}}
     </div>
     <div class="menu-item px-5" data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="left-start" data-kt-menu-offset="-15px, 0">
         <a href="#" class="menu-link px-5">
@@ -81,6 +73,8 @@
         </a>
     </div>
 </div>
+
+
 
 <script>
     function timeIn() {

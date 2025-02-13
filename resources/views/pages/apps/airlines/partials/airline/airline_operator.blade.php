@@ -77,7 +77,6 @@
             }
 
             Operatortables = $('#kt_table_handling_airlines').DataTable({
-                dom: 'frtip', // Define the layout, but the buttons won't appear automatically
                 processing: true,
                 searching: true,
                 paging: true,
@@ -98,6 +97,7 @@
                     {
                         extend: 'csvHtml5',
                         text: 'CSV',
+                        title: () => "Airline/Operator"
                     },
                     {
                         extend: 'pdfHtml5',
@@ -210,22 +210,7 @@
             $('.copyToClipboard').on('click', function() {
                 Operatortables.button('.buttons-copy').trigger();
             });
-            // $.fn.dataTable.ext.order['alt-text'] = function(settings, colIndex) {
-            //     return this.api()
-            //         .column(colIndex, {
-            //             order: 'applied'
-            //         })
-            //         .nodes()
-            //         .map(function(td, i) {
-            //             return $(td).find('img').attr('alt') || ''; // Extract alt text
-            //         });
-            // };
 
-
-
-            // $('#airlineOperatorSearch').on('keyup', function() {
-            //     Operatortables.search($('#airlineOperatorSearch').val()).draw();
-            // });
 
             $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
                 const btn = $(e.currentTarget);

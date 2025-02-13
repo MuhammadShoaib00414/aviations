@@ -44,6 +44,8 @@
     </li>
     @endCan
 
+
+
 </ul>
 
 
@@ -78,7 +80,7 @@
             @include('pages.apps.airlines.partials.airline.edit_airline_handling_airports')
         </div>
     </div>
-    
+
 </div>
 <div class="modal fade" id="addairline" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">

@@ -32,6 +32,7 @@
             padding: 0.25rem 0.25rem 0.1rem 0.25rem;
             font-size: 0.75rem;
         }
+
         /* .select2-results__option {
             font-size: 12px
         } */
@@ -40,14 +41,23 @@
             margin-top: 2px !important;
             padding-left: 3px !important;
         }
+
         .ms-options-wrap {
-        display: flex;
-        justify-content: center
-    }
-            .airline-option span {display: inline-block;}
-            .airline-option span.airline-option-iata {width: 20px;}
-            .airline-option span.airline-option-icao {width: 27px;}
-    
+            display: flex;
+            justify-content: center
+        }
+
+        .airline-option span {
+            display: inline-block;
+        }
+
+        .airline-option span.airline-option-iata {
+            width: 20px;
+        }
+
+        .airline-option span.airline-option-icao {
+            width: 27px;
+        }
     </style>
     @section('title')
         Aircraft Registration
@@ -61,6 +71,8 @@
                 <li><a href="#">Admin</a></li>
                 <li><a href="#" class="secondStep w-225px">Aircraft Registration</a></li>
             </ul>
+
+
         </div>
     </div>
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
@@ -82,13 +94,14 @@
             </button>
         </li>
         @can('Engine View')
-        <li class="nav-item-inner px-0" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                role="tab" aria-selected="false" href="#engine" data-bs-toggle="tab" tabindex="-1">
-                Engine
-            </button>
-        </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    role="tab" aria-selected="false" href="#engine" data-bs-toggle="tab" tabindex="-1">
+                    Engine
+                </button>
+            </li>
         @endcan
+
     </ul>
 
     <div class="modal fade" id="addNewaircraftreg" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
@@ -140,21 +153,43 @@
 
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
-                                        <label class=" w-325px">Airline</label>
+                                        <label class=" w-325px">Owner Operator</label>
                                         <div class="input-group">
-                                            {{-- <select type="text" class="input rounded w-200px" data-control="select2"
-                                                id="airline_id">
-                                                <option value="" selected="" disabled="">Select Airline</option>
-                                                @foreach ($airlines as $airline)
-                                                    <option value="{{ $airline->id }}">
-                                                        {{ $airline->iata . ' - ' . $airline->icao . ' - ' . $airline->name }}
+                                            {{-- <select class="input rounded w-200px" id="owner_operator_id"
+                                                    data-control="select2" data-placeholder="Select Owner Operator">
+                                                <option value=""></option>
+                                                @foreach ($other_operators as $operator)
+                                                    <option value="{{ $operator->id }}">
+                                                        {{ $operator->iata }}|{{ $operator->icao }}|{{ $operator->name }}
                                                     </option>
                                                 @endforeach
                                             </select> --}}
-                                            <select class="input rounded w-200px" id="airline_id" data-control="select2" data-placeholder="Select airline">
-                                                <option value=""></option> 
+                                            <select class="input rounded w-200px" id="owner_operator_id"
+                                                data-control="select2" data-placeholder="Select Owner Operator">
+                                                <option value=""></option>
+                                                @foreach ($other_operators as $airline)
+                                                    <option value="{{ $airline->id }}"
+                                                        data-iata="{{ $airline->iata }}"
+                                                        data-icao="{{ $airline->icao }}"
+                                                        data-name="{{ $airline->name }}">
+                                                        {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-10 d-flex mt-4">
+                                        <label class=" w-325px">Airline</label>
+                                        <div class="input-group">
+                                            <select class="input rounded w-200px" id="airline_id"
+                                                data-control="select2" data-placeholder="Select airline">
+                                                <option value=""></option>
                                                 @foreach ($airlines as $airline)
-                                                    <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}" data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                                    <option value="{{ $airline->id }}"
+                                                        data-iata="{{ $airline->iata }}"
+                                                        data-icao="{{ $airline->icao }}"
+                                                        data-name="{{ $airline->name }}">
                                                         {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
                                                     </option>
                                                 @endforeach
@@ -191,7 +226,8 @@
                                         <label class=" w-325px">Delivery Date</label>
                                         <div class="input-group ">
                                             <input type="text" id="delivery_date" name="text"
-                                                autocomplete="off" class="input rounded w-200px datepicker" value="">
+                                                autocomplete="off" class="input rounded w-200px datepicker"
+                                                value="">
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
@@ -222,7 +258,8 @@
                                         <label class=" w-325px">First Flight</label>
                                         <div class="input-group">
                                             <input type="text" id="first_flight" name="text"
-                                                autocomplete="off" class="input rounded w-200px datepicker" value="">
+                                                autocomplete="off" class="input rounded w-200px datepicker"
+                                                value="">
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
@@ -752,7 +789,8 @@
                 <div class="modal-footer pt-0">
                     <div class="col-sm-8 d-flex mt-4 justify-content-end">
                         <button type="button" onclick="Aircraftreg_save()"
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">
+                            Save
                             Change<i class="fa-save fa-solid"></i></button>
                     </div>
 
@@ -784,19 +822,12 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-150px">Airline</label>
                                 <div class="input-group ms-6">
-                                    {{-- <select type="text" class="input rounded" data-control="select2"
-                                        id="airlineID">
-                                        <option value="" selected disabled>Airline</option>
-                                        @foreach ($airlines as $airline)
-                                            <option value="{{ $airline->id }}">
-                                                {{ $airline->iata . ' - ' . $airline->icao . ' - ' . $airline->name }}
-                                            </option>
-                                        @endforeach
-                                    </select> --}}
-                                    <select class="input rounded h-25px" id="airlineID" data-allow-clear="true" data-placeholder="Select airline">
+                                    <select class="input rounded h-25px" id="airlineID" data-allow-clear="true"
+                                        data-placeholder="Select airline">
                                         <option value=""></option>
                                         @foreach ($airlines as $airline)
-                                            <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}" data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                            <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                                data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
                                                 {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
                                             </option>
                                         @endforeach
@@ -808,6 +839,31 @@
                                 <div class="input-group ms-6" id="type">
                                     <select id="aircraftType" data-control="select2" class="input rounded">
                                         <option value="" selected disabled>Select Type</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-150px">Owner Operator</label>
+                                <div class="input-group ms-6">
+                                    {{-- <select class="input rounded h-25px" id="owner_operator_ID"
+                                        data-allow-clear="true" data-placeholder="Select Owner Operator">
+                                        <option value=""></option>
+                                        @foreach ($other_operators as $operator)
+                                            <option value="{{ $operator->id }}">
+                                                {{ $operator->iata }}|{{ $operator->icao }}|{{ $operator->name }}
+                                            </option>
+                                        @endforeach
+                                    </select> --}}
+                                    <select class="input rounded w-200px" id="owner_operator_ID"
+                                        data-control="select2" data-placeholder="Select Owner Operator">
+                                        <option value=""></option>
+                                        @foreach ($other_operators as $airline)
+                                            <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                                data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                                {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                                            </option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -847,7 +903,8 @@
                 <div class="modal-footer pt-0">
                     <div class=" d-flex ">
                         <button
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                            class="bulk_save  submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
+                            Save
                             <i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
@@ -887,7 +944,8 @@
                 <div class="modal-footer pt-0">
                     <div class="d-flex">
                         <button
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center addEngine">Save
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center addEngine">
+                            Save
                             <i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
@@ -896,157 +954,14 @@
     </div>
 
 
-
     {{-- Aircraft Registration --}}
     <div class="tab-content">
         @can('Aircraft Registration')
-        <div class="tab-pane fade show active " id="aircraft_reg" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="row mt-2">
-                
-           @can('Aircraft Registration Create')
-           <div class="add-button px-0 col-sm-6 ms-0 col-lg-4 text-md-start">
-               <!-- <a href="{{ url('/add-aircraft_reg') }}"> -->
-               <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                   data-bs-target="#addNewaircraftreg">
-                   <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                   Add New Aircraft
-               </button>
-               <!-- </a> -->
-           </div>
-          @endcan
-                <div class="col-lg-8 col-sm-6 mt-1 m-t-1">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm me-3" id="bulk-change-btn">
-                            <i class="ki-duotone ki-pencil fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Bulk Change
-                        </button>
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
+            <div class="tab-pane fade show active " id="aircraft_reg" role="tabpanel" aria-labelledby="flightsTab-tab">
 
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                    clipboard</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                    Excel</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                    CSV</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                    PDF</a>
-                            </div>
-                        </div>
+                @include('pages.apps.aircraft_registration.partials.aicraft_registration')
 
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset
-                                        </button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
-            <div class="data-table table-responsive  ">
-                <div class="scroll-buttons">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollLeft">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollRight">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
-                <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
-                    id="kt_table_aircraft_registration">
-                    <thead class="text-center">
-                        <tr>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sel</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">No</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">AC Reg</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">MVT</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">HEX Code</th>
-                            <th colspan="3" class="px-5 align-middle" nowrap="nowrap">Type</th>
-                            <th colspan="3" class="px-5 align-middle" nowrap="nowrap">Airline</th>
-                            <th colspan="4" class="px-5 align-middle" nowrap="nowrap">Configuration</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Config</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Engine</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Delivered</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">MSN</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Line Number</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">First Flight</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Status</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Email Forwarding</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
-
-
-                        </tr>
-                        <tr>
-                            <th nowrap="nowrap" class="px-5">IATA</th>
-                            <th nowrap="nowrap" class="px-5">ICAO</th>
-                            <th nowrap="nowrap" class="px-5">Subfleet</th>
-                            <th nowrap="nowrap" class="px-5">Name</th>
-                            <th nowrap="nowrap" class="px-5">IATA</th>
-                            <th nowrap="nowrap" class="px-5">ICAO</th>
-                            <th nowrap="nowrap" class="px-5">F</th>
-                            <th nowrap="nowrap" class="px-5">C</th>
-                            <th nowrap="nowrap" class="px-5">W</th>
-                            <th nowrap="nowrap" class="px-5">Y</th>
-                        </tr>
-                    </thead>
-
-                </table>
-            </div>
-
-        </div>
         @endcan
         <div class="tab-pane fade" id="certificates" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="container mt-3">
@@ -1058,141 +973,7 @@
 
         {{-- Enging Tab --}}
         <div class="tab-pane fade" id="engine" role="tabpanel" aria-labelledby="engine-tab">
-            <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
-                @can('Engine Create')
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                        data-bs-target="#engineModel">
-                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                        Add Engine
-                    </button>
-                @endcan
-            </div>
-
-            <div class="row mt-2 mb-4">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <i  >
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                             class="input rounded py-2 w-250px ps-4" placeholder="Search Engine">
-                    </div>
-                </div>
-                <div class="col-sm-5 mt-1 m-t-1">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                    clipboard</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                    Excel</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                    CSV</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                    PDF</a>
-                            </div>
-                        </div>
-
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset
-                                        </button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="table-responsive">
-                <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="engineTable">
-                    <thead class="text-center">
-                        <tr>
-                            <th rowspan="2" class="px-5 align-middle">Id</th>
-                            <th rowspan="2" class="px-5 align-middle">Name</th>
-                            <th rowspan="2" class="px-5 align-middle">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($engines as $engine)
-                            <tr>
-                                <td class="text-nowrap">{{ $loop->iteration }}</td>
-                                <td class="text-nowrap">{{ $engine->name }}</td>
-                                <td class="text-nowrap">
-                                    @can('Engine Edit')
-                                    <a href="#" class="editBtn"
-                                        onclick="editEngine({{ $engine->id }})">Edit</a>
-                                    @endcan
-
-                                    @can('Engine Delete')
-                                    <a href="#" class="deleteBtn deleteEngineBtn"
-                                        data-id="{{ $engine->id }}">Delete</a>
-                                    @endcanany
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="col-lg-12 col-md-12 col-12">
-                <nav aria-label="Page navigation">
-                    <ul class="pagination justify-content-start mb-2">
-                        {{ $engines->links('pagination::bootstrap-5') }}
-                    </ul>
-                </nav>
-            </div>
-
+            @include('pages.apps.aircraft_registration.partials.engine')
         </div>
 
     </div>
@@ -1200,78 +981,92 @@
 
     @push('scripts')
         <script>
-             $(document).ready(function() {
-        $('#airline_id').select2({
-            dropdownParent: $('#addNewaircraftreg'),
-            dropdownAutoWidth: true,
-            templateResult: formatOption,
-            templateSelection: formatSelection 
-        });
+            $(document).ready(function() {
+                $('#airline_id').select2({
+                    dropdownParent: $('#addNewaircraftreg'),
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption,
+                    templateSelection: formatSelection
+                });
 
-       
-        function formatOption(option) {
-            if (!option.id) return option.text; 
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
-            const name = $(option.element).data('name');
+                $('#owner_operator_id').select2({
+                    dropdownParent: $('#addNewaircraftreg'),
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption,
+                    templateSelection: formatSelection
+                });
 
-            return $(
-                `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                $('#owner_operator_ID').select2({
+                    dropdownParent: $('#bulkChanges'),
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption,
+                    templateSelection: formatSelection
+                });
+
+                function formatOption(option) {
+                    if (!option.id) return option.text;
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
+
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
                     <span>${iata}</span>
                     <span>|</span>
                     <span>${icao}</span>
                     <span>|</span>
                     <span>${name}</span>
                 </div>`
-            );
-        }
+                    );
+                }
 
-        // Format the selected option
-        function formatSelection(option) {
-            if (!option.id) return option.text; // For placeholder
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
-            const name = $(option.element).data('name');
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
 
-            return `${iata} | ${icao} | ${name}`;
-        }
-    });
-    $(document).ready(function() {
-        $('#airlineID').select2({
-            dropdownParent: $('#bulkChanges'),
-            dropdownAutoWidth: true,
-            templateResult: formatOption,
-            templateSelection: formatSelection 
-        });
+                    return `${iata} | ${icao} | ${name}`;
+                }
+            });
+            $(document).ready(function() {
+                $('#airlineID').select2({
+                    dropdownParent: $('#bulkChanges'),
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption,
+                    templateSelection: formatSelection
+                });
 
-       
-        function formatOption(option) {
-            if (!option.id) return option.text; 
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
-            const name = $(option.element).data('name');
 
-            return $(
-                `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                function formatOption(option) {
+                    if (!option.id) return option.text;
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
+
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
                     <span>${iata}</span>
                     <span>|</span>
                     <span>${icao}</span>
                     <span>|</span>
                     <span>${name}</span>
                 </div>`
-            );
-        }
+                    );
+                }
 
-        // Format the selected option
-        function formatSelection(option) {
-            if (!option.id) return option.text; // For placeholder
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
-            const name = $(option.element).data('name');
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    const name = $(option.element).data('name');
 
-            return `${iata} | ${icao} | ${name}`;
-        }
-    });
+                    return `${iata} | ${icao} | ${name}`;
+                }
+            });
+
             $(document).ready(function() {
                 $('#addNewaircraftreg').on('hide.bs.modal', function() {
                     $("#aircraftRegForm")[0].reset();
@@ -1292,7 +1087,7 @@
                     "ajax": "{{ route('admin.Aircraft_reg_index') }}",
                     processing: true,
                     serverSide: false,
-                    searching: true,
+                    // searching: true,
                     enableExport: true,
                     paging: true,
                     pageLength: 500,
@@ -1300,8 +1095,44 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
-                    dom: 'lfrtip',
+                    // dom: 'lfrtip',
                     fixedHeader: true,
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Aircraft-Registration",
+                            filename: 'Aircraft-Registration_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Aircraft-Registration"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Aircraft-Registration",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     scrollX: true,
                     fixedColumns: {
                         leftColumns: 3,
@@ -1363,25 +1194,30 @@
                                 return data ? data : "-";
                             }
                         },
+
+
                         {
                             "data": "airline_name",
                             "class": "text-nowrap px-5 align-middle",
                             "render": function(data, type, row) {
-                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
+                                    .airline_id + '">' + data + '</a>';
                             }
                         },
                         {
                             "data": "airline_iata",
                             "class": "text-nowrap px-5",
                             "render": function(data, type, row) {
-                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
+                                    .airline_id + '">' + data + '</a>';
                             }
                         },
                         {
                             "data": "airline_icao",
                             "class": "text-nowrap px-5",
                             "render": function(data, type, row) {
-                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
+                                    .airline_id + '">' + data + '</a>';
                             }
                         },
 
@@ -1497,11 +1333,12 @@
 
                                 var canEdit = @json(auth()->user()->can('Aircraft Registration Edit'));
                                 var canDelete = @json(auth()->user()->can('Aircraft Registration Delete'));
-                                var showFlight= @json(auth()->user()->can('Show Flight View'));
+                                var showFlight = @json(auth()->user()->can('Show Flight View'));
                                 var view = @json(auth()->user()->can('Aircraft Registration View'));
 
-                                if(showFlight){
-                                    action += '<a href="/admin/aircraft_registration/show-flight/' + row.id +
+                                if (showFlight) {
+                                    action += '<a href="/admin/aircraft_registration/show-flight/' + row
+                                        .id +
                                         '" class="blueBtn rounded-start">Show Flight</a>';
                                 }
 
@@ -1511,8 +1348,9 @@
                                         ')">Edit</button>';
                                 }
 
-                                if(view){
-                                    action += '<button type="button" class="greenBtn w-50px">View</button>';
+                                if (view) {
+                                    action +=
+                                        '<button type="button" class="greenBtn w-50px">View</button>';
                                 }
 
                                 if (canDelete) {
@@ -1529,13 +1367,32 @@
 
 
                 });
+                // Export to CSV
+                $('.1exportCsv').on('click', function() {
+                    AT_REGtable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.1exportExcel').on('click', function() {
+                    AT_REGtable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.1exportPdf').on('click', function() {
+                    AT_REGtable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.1copyToClipboard').on('click', function() {
+                    AT_REGtable.button('.buttons-copy').trigger();
+                });
                 AT_REGtable.fixedHeader.adjust();
-                // $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
+                $('#aircraftSearch').on('keyup', function() {
 
-                //     var searchText = $(this).val();
+                    var searchText = $(this).val();
 
-                //     AT_REGtable.search(searchText).draw();
-                // });
+                    AT_REGtable.search(searchText).draw();
+                });
 
                 $('#bulk-change-btn').on('click', function() {
                     var selectedIds = [];
@@ -1550,6 +1407,42 @@
                         alert('No rows selected for bulk change.');
                     }
                 });
+
+                // For Bulk Delete
+                $('#bulk-delete-btn').on('click', function() {
+                    var selectedIds = [];
+                    $('.row-select:checked').each(function() {
+                        selectedIds.push($(this).data('id'));
+                    });
+
+                    if (selectedIds.length > 0) {
+                        if (confirm('Are you sure you want to delete the selected records?')) {
+                            $.ajax({
+                                url: '/aircraft-bulk-delete',
+                                type: "GET",
+                                data: {
+                                    ids: selectedIds // Send selected IDs
+                                },
+                                success: function(response) {
+                                    if (response.success) {
+                                        $('#kt_table_aircraft_registration').DataTable().ajax
+                                            .reload();
+                                        $('#flash-message-container').html(response.flasher);
+                                    } else {
+                                        alert("Failed to delete records.");
+                                    }
+                                },
+                                error: function(xhr) {
+                                    alert("An error occurred: " + xhr.responseText);
+                                }
+                            });
+                        }
+                    } else {
+                        alert('No rows selected for deletion.');
+                    }
+
+                });
+
 
             });
 
@@ -1624,6 +1517,7 @@
                 const name = document.getElementById('name').value;
                 const mvt_name = document.getElementById('mvt_name').value;
                 const hex_code = document.getElementById('hex_code').value;
+                const owner_operator_id = document.getElementById('owner_operator_id').value;
                 const airline_id = document.getElementById('airline_id').value;
                 const type_select = document.getElementById('aircraft_type').value;
                 const engine_id = document.getElementById('engine_id').value;
@@ -1703,6 +1597,7 @@
                     name: name,
                     mvt_name: mvt_name,
                     hex_code: hex_code,
+                    owner_operator_id: owner_operator_id,
                     airline_id: airline_id,
                     engine_id: engine_id,
                     type_select: type_select,
@@ -1786,8 +1681,9 @@
                         if (response.success) {
                             $("#aircraftRegForm")[0].reset();
                             $('#airline_id').val(null).trigger('change');
-                            $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>').trigger(
-                                'change');
+                            $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>')
+                                .trigger(
+                                    'change');
                             $('#kt_table_aircraft_registration').DataTable().ajax.reload();
                             $('#addNewaircraftreg').modal('hide');
                             $('#flash-message-container').html(response.flasher);
@@ -1826,7 +1722,18 @@
                         $('#mvt_name').val(aircraftreg.mvt_name);
                         $('#hex_code').val(aircraftreg.hex_code);
                         $('#aircraft_type').val(aircraftreg.type_select);
-                        $('#airline_id').val(aircraftreg.airline_id);
+
+                        var selectedValue = aircraftreg.owner_operator_id;
+                        if (selectedValue) {
+                            $('#owner_operator_id').val(selectedValue).trigger('change');
+                        }
+
+                        var airline_value = aircraftreg.airline_id;
+                        if (airline_value) {
+                            $('#airline_id').val(airline_value).trigger('change');
+                        }
+
+                        // $('#airline_id').val(aircraftreg.airline_id);
                         $('#engine_id').val(aircraftreg.engine_id);
                         $('#delivery_date').val(aircraftreg.delivery_date);
                         $('#description').val(aircraftreg.description);
@@ -1931,7 +1838,7 @@
             }
 
             // Store Bulk Change Data
-            $('.submitButton').on('click', function() {
+            $('.bulk_save').on('click', function() {
 
                 event.preventDefault();
 
@@ -1942,6 +1849,7 @@
 
                 var airlineId = $('#airlineID').val();
                 var aircraftType = $('#aircraftType').val();
+                var owner_operator_id = $('#owner_operator_ID').val();
                 var fInput = $('#fInput').val();
                 var cInput = $('#cInput').val();
                 var wInput = $('#wInput').val();
@@ -1950,13 +1858,14 @@
 
 
                 $.ajax({
-                    url: '/aircraf/bulk-change', // Endpoint to handle bulk change
+                    url: '/aircraf/bulk-change',
                     method: 'POST',
                     data: {
-                        _token: $('meta[name="csrf-token"]').attr('content'), // CSRF token for Laravel
+                        _token: $('meta[name="csrf-token"]').attr('content'),
                         ids: selectedIds,
                         airline_id: airlineId,
                         aircraft_type: aircraftType,
+                        owner_operator_id: owner_operator_id,
                         f_input: fInput,
                         c_input: cInput,
                         w_input: wInput,
@@ -1964,13 +1873,19 @@
                         flexi_config: flexiConfig
                     },
                     success: function(response) {
-                        $('#quickeditaircraft').modal('hide');
-                        $('#bulkchangeForm')[0].reset();
-                        $('#airline_id').val(null).trigger('change');
-                        $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>')
-                            .trigger('change');
-                        $('#kt_table_aircraft_registration').DataTable().ajax.reload();
-
+                        if (response.success) {
+                            $('#flash-message-container').html(response.flasher);
+                            $('#kt_table_aircraft_registration').DataTable().ajax.reload();
+                            $('#quickeditaircraft').modal('hide');
+                            $('#bulkchangeForm')[0].reset();
+                            $('#owner_operator_ID').val(null).trigger('change');
+                            $('#airline_id').val(null).trigger('change');
+                            $('#aircraft_type').html(
+                                    '<option value="" selected disabled>Select Type</option>')
+                                .trigger('change');
+                        } else {
+                            alert("Failed to update records.");
+                        }
                     },
                     error: function(xhr) {
                         console.error('Failed to apply bulk changes', xhr);
@@ -2003,51 +1918,7 @@
                 }
             });
             // Delete Aircraft
-            // $('#kt_table_aircraft_registration').on('click', '.deleteBtn', function() {
-            //     var id = $(this).data('id');
 
-            //     // Show a confirmation dialog
-            //     Swal.fire({
-            //         title: 'Are you sure?',
-            //         text: 'You are about to delete this record.',
-            //         icon: 'warning',
-            //         showCancelButton: true,
-            //         confirmButtonColor: '#3085d6',
-            //         cancelButtonColor: '#d33',
-            //         confirmButtonText: 'Yes, delete it!',
-            //         cancelButtonText: 'Cancel'
-            //     }).then((result) => {
-            //         if (result.isConfirmed) {
-            //             $.ajax({
-            //                 url: '/aircraft/delete/' + id,
-            //                 type: 'DELETE',
-            //                 headers: {
-            //                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            //                 },
-            //                 success: function(response) {
-            //                     // Show a success message
-            //                     Swal.fire({
-            //                         icon: 'success',
-            //                         title: 'Success',
-            //                         text: 'Aircraft deleted successfully.',
-            //                         showConfirmButton: false,
-            //                         timer: 1500
-            //                     });
-
-            //                     $('#kt_table_aircraft_registration').DataTable().ajax.reload();
-            //                 },
-            //                 error: function(xhr, status, error) {
-
-            //                     Swal.fire({
-            //                         icon: 'error',
-            //                         title: 'Error',
-            //                         text: 'Failed to delete record: ' + xhr.responseText
-            //                     });
-            //                 }
-            //             });
-            //         }
-            //     });
-            // });
 
             // Store Engine
             $('.addEngine').on('click', function(event) {
@@ -2159,15 +2030,336 @@
                 });
             });
 
-            $('#scrollLeft').click(function() {
-                var container = $('.data-table .table-responsive');
-                container.scrollLeft(container.scrollLeft() - 100);
+            // Other Opeartor List
+            $('#other_operator').on('click', function() {
+
+
+                if ($.fn.DataTable.isDataTable('#kt_table_other_operator')) {
+
+                    $('#kt_table_other_operator').DataTable().destroy();
+                }
+
+                var AT_REGtableOtherOperator = $('#kt_table_other_operator').DataTable({
+                    "ajax": "{{ route('admin.aircraft.operators.list') }}",
+                    processing: true,
+                    serverSide: false,
+                    // searching: true,
+                    enableExport: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Aircraft-Other-Operator",
+                            filename: 'Aircraft-Other-Operator_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Aircraft-Other-Operator"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Aircraft-Other-Operator",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 3,
+                    },
+                    "columns": [{
+                            "data": null,
+                            "orderable": false,
+                            "searchable": false,
+                            "class": "text-center",
+                            "render": function(data, type, row) {
+                                return '<input type="checkbox" class="row-select" data-id="' + row.id +
+                                    '">';
+                            }
+                        },
+
+                        {
+                            "data": "id"
+                        },
+                        {
+                            "data": "name",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "mvt_name",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "hex_code",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "type_iata_code",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "type_icao_code",
+
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "type_subfleet",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+
+
+                        {
+                            "data": "owner_operator_name",
+                            "class": "text-nowrap px-5 align-middle",
+                            "render": function(data, type, row) {
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
+                                    .owner_operator_id + '">' + data + '</a>';
+                            }
+                        },
+                        {
+                            "data": "owner_operator_iata",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
+                                    .owner_operator_id + '">' + data + '</a>';
+                            }
+                        },
+                        {
+                            "data": "owner_operator_icao",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
+                                    .owner_operator_id + '">' + data + '</a>';
+                            }
+                        },
+
+                        {
+                            "data": "config_a",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "config_c",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "config_w",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "config_y",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "flexi_config",
+                            class: "text-nowrap px-5",
+                            render: function(data, type, row) {
+                                if (data === 1) {
+                                    return '<span class="badge badge-light-success">Yes</span>';
+                                } else {
+                                    return '<span class="badge badge-light-danger">No</span>';
+                                }
+                            }
+                        },
+                        {
+                            "data": "engine_name",
+                            class: "text-nowrap px-5",
+                            render: function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "delivery_date",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "msn",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "line_number",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "first_flight",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                return data ? data : "-";
+                            }
+                        },
+                        {
+                            "data": "airframe_status",
+                            "class": "text-nowrap px-5",
+                            "render": function(data, type, row) {
+                                if (data === 1) {
+                                    return '<span class="badge badge-light-success">Active</span>';
+                                } else {
+                                    return '<span class="badge badge-light-danger">Inactive</span>';
+                                }
+                            }
+                        },
+                        {
+                            "data": "stop_emails",
+                            "render": function(data, type, row) {
+                                if (data === null || data === 0) {
+                                    return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg text-danger w-15px h-16px" viewBox="0 0 16 16">' +
+                                        '<path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"></path>' +
+                                        '</svg>';
+                                } else {
+                                    return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-lg text-success w-15px h-16px" viewBox="0 0 16 16">' +
+                                        '<path d="M6.61 11.22a.75.75 0 0 0 1.08 0l5.5-5.5a.75.75 0 0 0-1.06-1.06L7.5 9.44 5.97 7.91a.75.75 0 0 0-1.06 1.06l2.5 2.5z"></path>' +
+                                        '</svg>';
+                                }
+                            }
+                        },
+                        {
+                            "data": null,
+                            "class": "text-nowrap px-5",
+                            "orderable": false,
+                            "searchable": false,
+                            "render": function(data, type, row) {
+                                var editBtnId = 'editBtn_' + row.id;
+                                var deleteBtnId = 'deleteBtn_' + row.id;
+
+                                var action = '';
+
+                                var canEdit = @json(auth()->user()->can('Aircraft Registration Edit'));
+                                var canDelete = @json(auth()->user()->can('Aircraft Registration Delete'));
+                                var showFlight = @json(auth()->user()->can('Show Flight View'));
+                                var view = @json(auth()->user()->can('Aircraft Registration View'));
+
+                                if (showFlight) {
+                                    action += '<a href="/admin/aircraft_registration/show-flight/' + row
+                                        .id +
+                                        '" class="blueBtn rounded-start">Show Flight</a>';
+                                }
+
+                                if (canEdit) {
+                                    action += '<button id="' + editBtnId +
+                                        '" class="editBtn w-50px" onclick="editAircraftreg(' + row.id +
+                                        ')">Edit</button>';
+                                }
+
+                                if (view) {
+                                    action +=
+                                        '<button type="button" class="greenBtn w-50px">View</button>';
+                                }
+
+                                if (canDelete) {
+                                    action += '<button id="' + deleteBtnId +
+                                        '" class="deleteBtn rounded-end" data-id="' + row.id +
+                                        '">Remove</button>';
+                                }
+
+                                return action;
+
+                            }
+                        }
+
+                    ],
+
+
+                });
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    AT_REGtableOtherOperator.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    AT_REGtableOtherOperator.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    AT_REGtableOtherOperator.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    AT_REGtableOtherOperator.button('.buttons-copy').trigger();
+                });
+                AT_REGtableOtherOperator.fixedHeader.adjust();
+
+
+
+
             });
 
-            $('#scrollRight').click(function() {
-                var container = $('.data-table .table-responsive');
-                container.scrollLeft(container.scrollLeft() + 100);
-            });
+
+            // $('#scrollLeft').click(function () {
+            //     var container = $('.data-table .table-responsive');
+            //     container.scrollLeft(container.scrollLeft() - 100);
+            // });
+            //
+            // $('#scrollRight').click(function () {
+            //     var container = $('.data-table .table-responsive');
+            //     container.scrollLeft(container.scrollLeft() + 100);
+            // });
         </script>
     @endpush
 </x-default-layout>

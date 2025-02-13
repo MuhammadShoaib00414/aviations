@@ -15,16 +15,17 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('airline_id')->nullable();
             $table->unsignedBigInteger('airport_id')->nullable();
-            $table->unsignedBigInteger('department_id')->nullable();
-            // $table->string('name');
+            $table->string('department_id')->nullable();
+            $table->string('staff')->nullable();
+            $table->string('supplier')->nullable();
+            $table->string('supplier_name')->nullable();
             $table->string('phone_number');
             $table->string('email');
             $table->string('location');
-            $table->enum('type', ['Airline', 'Airport']);
+            $table->enum('type', ['Airline', 'Airport','Staff', 'Supplier']);
             $table->timestamps();
 
             // Foreign keys
-            $table->foreign('department_id')->references('id')->on('departments')->onDelete('cascade');
             $table->foreign('airline_id')->references('id')->on('airline')->onDelete('cascade');
             $table->foreign('airport_id')->references('id')->on('airports')->onDelete('cascade');
         });

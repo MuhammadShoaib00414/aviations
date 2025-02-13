@@ -19,6 +19,7 @@ class AirlineContact extends Model
         'airport_id', 
         'sita', 
         'airline_id', 
+        'department', 
     ];
     public function airline()
     {
