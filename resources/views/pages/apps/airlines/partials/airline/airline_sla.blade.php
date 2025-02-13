@@ -1018,19 +1018,22 @@
                 ],
                 dom: 'lfrtip',
                 fixedHeader: true,
-                initComplete: function(settings) {
-            var api = this.api();
-            
-            // Check if table width is greater than its container
-            if (api.table().header().offsetWidth > api.table().container().offsetWidth) {
-                // Enable horizontal scrolling
-                api.table().context[0].oInit.scrollX = true;
-                api.draw();
-            }
-        }
+                // initComplete: function(settings) {
+                //     var api = this.api();
+                //
+                //     // Check if table width is greater than its container
+                //     if (api.table().header().offsetWidth > api.table().container().offsetWidth) {
+                //         // Enable horizontal scrolling
+                //         api.table().context[0].oInit.scrollX = true;
+                //         api.draw();
+                //     }
+                // },
+
+                scrollX: true,
                 fixedColumns: {
                     leftColumns: 2
                 },
+
 
                 ajax: {
                     url: "{{ route('admin.airline.showSla') }}",

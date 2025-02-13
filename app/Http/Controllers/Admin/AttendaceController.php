@@ -23,6 +23,10 @@ class AttendaceController extends Controller
         $time_in = Carbon::parse($request->time_in)->format('H:i');
         $date = now()->format('Y-m-d');
 
+//        $userIp = $request->ip();
+//        dd($userIp);
+//        $isVpn = $this->checkVpnUsage($userIp);
+
         StaffAttendance::create([
             'employee_id' => $employee->id,
             'date' => $date,
@@ -87,6 +91,38 @@ class AttendaceController extends Controller
         $attendance->save();
 
         return redirect()->back()->with('success', 'Time Out recorded successfully.');
+    }
+
+
+    private function checkVpnUsage($ip)
+    {
+        // Debug line to see the IP
+        \Log::info('Checking IP: ' . $ip);
+
+        // Check if cached result exists
+        $cachedResult = Cache::get('vpn_check_' . $ip);
+        \Log::info('Cached Result: ', ['result' => $cachedResult]);
+
+        return Cache::remember('vpn_check_' . $ip, 60, function () use ($ip) {
+            try {
+                // Debug API call
+                \Log::info('Making API call for IP: ' . $ip);
+
+                $response = Http::get("https://www.ipqualityscore.com/api/json/ip/5tDA59h7ECl58YaJ6rfKf25d7w4xyLIO/" . $ip, [
+                    'strictness' => 1,
+                    'allow_public_access_points' => 'true'
+                ]);
+
+                $result = $response->json();
+                \Log::info('API Response: ', $result);
+
+                return false; // Temporarily return false to allow all access
+
+            } catch (\Exception $e) {
+                \Log::error('VPN check failed: ' . $e->getMessage());
+                return false;
+            }
+        });
     }
 
 
