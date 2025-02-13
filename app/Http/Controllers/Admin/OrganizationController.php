@@ -358,14 +358,15 @@ function getPositionsHierarchy($airport, &$data, &$nodes, $parentId = 0, &$colum
         ->get();
 
     foreach ($positions as $position) {
-        if (!empty($position->employees)) {
-            foreach ($position->employees as $k => $employee) {
+        $employees = $position->employees->where('airport_id',$airport->id);
+        if (!empty($employees)) {
+            foreach ($employees as $k => $employee) {
                 $data[] = [(string) $airport->id, (string)$column];
                 if ($k == 0 && $column == 0) {
                     $nodes[] = [
                         'id' => (string) $airport->id,
                         'title' => $employee->name, // Assuming designation exists
-                        'name' => "{$position->name}, {$employee->name}",
+                        'name' => "{$airport->iata_code},{$position->name}, {$employee->name}",
                         'column' => "0"
                     ];
                 } else {
@@ -373,7 +374,7 @@ function getPositionsHierarchy($airport, &$data, &$nodes, $parentId = 0, &$colum
                     $nodes[] = [
                         'id' => (string) $p,
                         'title' => $employee->name, // Assuming designation exists
-                        'name' => "{$position->name}, {$employee->name}",
+                        'name' => "{$airport->iata_code},{$position->name}, {$employee->name}",
                         'column' => $column
                     ];
                 }
@@ -403,9 +404,9 @@ foreach ($h_airports as $airport) {
     getPositionsHierarchy($airport, $data, $nodes,$parentId,$column);
 }
 
-// echo "<pre>";
-// print_r($data);
-// die;
+echo "<pre>";
+print_r($nodes);
+die;
         // Usage
         // dd($data);
         $chartData = [
