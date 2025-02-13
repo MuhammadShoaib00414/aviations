@@ -144,6 +144,9 @@
                 ajax: {
                     url: "{{ route('flights.index') }}",
                     type: "GET",
+                    beforeSend: function() {
+                        $('#loader').show();
+                    },
                     data: function(d) {
                         d.flightsFor = "Remove";
                         // d.filter_status = $('[name="filter_status"]').val();
@@ -153,6 +156,13 @@
                         d.to_date = $('[name="to_date"]').val();
                         d.flight = $('[name="flight"]').val();
                         d.search = $("#remove-flight-search").val();
+                    },
+                    error: function(error) {
+                        console.error("Error fetching data", error);
+                        $('#loader').hide();
+                    },
+                    complete: function() {
+                        $('#loader').hide();
                     }
                 },
                 buttons: [{
