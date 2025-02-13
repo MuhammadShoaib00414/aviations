@@ -11,6 +11,9 @@
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     @endpush
+        @section('title')
+            Modules
+        @endsection
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -1051,8 +1054,13 @@
                     "serverSide": true,
                     "ajax": "{{ route('admin.modules.index') }}",  // Adjust to your route
                     "pageLength": 500,
-                    fixedHeader: true,
-                    scrollX: true,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    "fixedHeader": true,
+                    dom: 'lfrtip',
+
                     buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Modules",
@@ -1089,9 +1097,9 @@
                         }
                     }
                 ],
-                    fixedColumns: {
-                        leftColumns: 2,
-                    },
+                    // fixedColumns: {
+                    //     leftColumns: 2,
+                    // },
                     "columns": [
                         { "data": "id" },  // ID Column
                         { "data": "name", "class": "text-nowrap text-start" },  // Name Column

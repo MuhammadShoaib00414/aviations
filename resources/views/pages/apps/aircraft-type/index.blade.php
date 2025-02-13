@@ -499,40 +499,48 @@
                             }
                         }
                     ],
+                    fixedHeader: true,
                     fixedColumns: {
-                        leftColumns: 4
+                        leftColumns: 2
                     },
-                    fixedHeader: {
-                        header: true,
-                        headerOffset: 0 // Set to your header height if needed
-                    },
+                    // fixedHeader: {
+                    //     header: true,
+                    // },
                     scrollX: true,
-                    autoWidth: false,
+                    autoWidth: true,
                     scrollCollapse: true,
 
-                    "columns": [{
+                    "columns": [
+                        {
                             "data": "DT_RowIndex",
-                            "orderable": true,
+                            "orderable": false,
+
                         },
                         {
                             "data": "name",
-                            "class": "text-nowrap text-start"
+                            "class": "text-nowrap text-start",
+                            "orderable": true,
                         },
                         {
-                            "data": "iata_name"
+                            "data": "iata_name",
+                            "orderable": true,
                         },
                         {
-                            "data": "icao"
+                            "data": "icao",
+                            "orderable": true,
                         },
                         {
                             "data": "airline",
-                            "class": "text-nowrap text-start"
+                            "class": "text-nowrap text-start",
+                            "orderable": true,
                         },
                         {
-                            "data": "airline_iata"
+                            "data": "airline_iata",
+                            "orderable": true,
                         },
                         {
-                            "data": "airline_icao"
+                            "data": "airline_icao",
+                            "orderable": true,
                         },
                         {
                             "data": "sub_fleet",
