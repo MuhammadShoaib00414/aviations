@@ -473,8 +473,8 @@
 
             jQuery('.custom_date_selector').on('click', function(e) {
                 e.preventDefault();
-                    startInterval();
                 clearAjaxRequests();
+                startInterval();
                 let selected_date = jQuery(this).attr('id');
                 var currentDate = new Date(selected_date);
                 formatedDate = formatDate(currentDate);
@@ -602,6 +602,7 @@
         }
 
         function openModal(flightId) {
+            clearAjaxRequests();
             jQuery(".popupHtmlContent").empty();
             fetch("api/flight-watch/ajax-get-popup", {
                 headers: {
@@ -1200,7 +1201,10 @@
                 loadMessagesTable(responseData);
             });
             request.fail(function(jqXHR, textStatus) {
-                showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
+                if (textStatus !== "abort") { 
+                    toastr.error("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
+                }
+                // showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
             });
             request.always(function() {
                 loading.delay(2000).fadeOut(500);
