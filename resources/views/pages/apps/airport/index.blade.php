@@ -49,7 +49,7 @@
         <div class="tab-pane fade" id="kt_tab_handling_airlines" role="tabpanel">
 
             <div class="d-flex justify-content-end" >
-                <div class="form-check form-switch d-flex align-items-center" style="position: absolute;top: 185px;">
+                <div class="form-check form-switch d-flex align-items-center" style="position: absolute;top: 195px;">
                     <label class="form-check-label fw-medium" for="ahaSwitch" style="color: var(--bs-body-color); margin-right: 55px;">
                         Edit Airline Handling Airport
                     </label>

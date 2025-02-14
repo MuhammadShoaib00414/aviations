@@ -347,8 +347,8 @@ if (numSelected > 0) {
             // Clear and create a new select element
             airportDropdownContainer.html(''); // Clear old dropdown
             const dropdown = $(`
-                <select class="input rounded h-25px" id="airport-select" name="airport_id[]"  
-                        data-close-on-select="false" data-placeholder="Select Airport" 
+                <select class="input rounded h-25px" id="airport-select" name="airport_id[]"
+                        data-close-on-select="false" data-placeholder="Select Airport"
                         data-allow-clear="true" multiple="multiple">
                 </select>
             `);
@@ -359,8 +359,8 @@ if (numSelected > 0) {
             // Populate airport options if available
             if (response.airports && response.airports.length > 0) {
                 response.airports.forEach(airport => {
-                    dropdown.append(`<option value="${airport.id}" 
-                                            data-icao="${airport.icao_code}" 
+                    dropdown.append(`<option value="${airport.id}"
+                                            data-icao="${airport.icao_code}"
                                             data-iata="${airport.iata_code || ''}">
                                             ${airport.iata_code || ''} | ${airport.icao_code}
                                      </option>`);
@@ -403,8 +403,8 @@ function formatAirportOption(option) {
     } else {
         return $(
             '<div class="airport-option">' +
-            '<span class="airport-option-icao">' + (option.element.dataset.iata|| ' ') + '</span> | ' +
-            '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
+            '<span class="airport-option-iata">' + (option.element.dataset.iata|| ' ') + '</span> | ' +
+            '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
             '</div>'
         );
     }
@@ -563,8 +563,8 @@ $('#airport-select').on('change', function () {
             if (response.airlines && response.airlines.length > 0) {
                 console.log('Populating airline dropdown.');
                 response.airlines.forEach(airline => {
-                    airlineDropdown.append(`<option value="${airline.id}" class="airline-option" 
-                                                data-icao="${airline.icao}" 
+                    airlineDropdown.append(`<option value="${airline.id}" class="airline-option"
+                                                data-icao="${airline.icao}"
                                                 data-iata="${airline.iata || ''}">
                                                 ${airline.iata || ''} | ${airline.icao} | ${airline.name}
                                             </option>`);
@@ -574,7 +574,7 @@ $('#airport-select').on('change', function () {
             }
 
             // **Reinitialize Select2** after modifying dropdown
-            airlineDropdown.select2();  
+            airlineDropdown.select2();
         },
         error: function(xhr, status, error) {
             console.error('Error fetching airlines:', error);
