@@ -82,6 +82,8 @@ use App\Http\Controllers\StaffModulePermissionController;
 
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
+use App\Http\Controllers\SettingsTemplateController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -806,8 +808,18 @@ Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings
         Route::view('/add-aircraft', 'pages.apps.aircraft.add-aircraft');
         Route::view('/add-fleet', 'pages.apps.aircraft.add-fleet');
         Route::view('/add-sub-fleet', 'pages.apps.aircraft.add-sub-fleet');
-        Route::view('/Admin-setting', 'pages.apps.settings.index');
-        Route::view('/create-setting', 'pages.apps.settings.create');
+        // Route::view('/Admin-setting', 'pages.apps.settings.index');
+        // Route::view('/create-setting', 'pages.apps.settings.create');
+        // Route::get('/create-setting', [SettingsTemplateController::class, 'index'])->name('settings.template');
+        // Route::post('/settings/template', [SettingsTemplateController::class, 'store'])->name('settings.template.store');
+        Route::prefix('settings')->name('settings.')->group(function () {
+            Route::get('/', [SettingsTemplateController::class, 'index'])->name('index');
+            Route::get('/create', [SettingsTemplateController::class, 'create'])->name('create');
+            Route::post('/', [SettingsTemplateController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [SettingsTemplateController::class, 'edit'])->name('edit');
+            Route::put('/{id}', [SettingsTemplateController::class, 'update'])->name('update');
+            Route::delete('/{id}', [SettingsTemplateController::class, 'destroy'])->name('destroy');
+        });
 
 
 

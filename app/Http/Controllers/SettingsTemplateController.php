@@ -1,0 +1,172 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Role;
+use App\Models\SettingsTemplate;
+use Illuminate\Http\Request;
+use Spatie\Permission\Models\Role as ModelsRole;
+class SettingsTemplateController extends Controller
+{
+    public function index()
+    {
+        $templates = SettingsTemplate::with('role')->latest()->get();
+        
+        return view('pages.apps.settings.index', [
+            'templates' => $templates
+        ]);
+    }
+    
+    public function create()
+    {
+        $roles = ModelsRole::all();
+        // Get used role IDs
+        $usedRoleIds = SettingsTemplate::pluck('role_id')->toArray();
+        
+        // Filter roles as before, but keep all roles
+        $filteredRoles = $roles->filter(function ($role) {
+            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
+        })->map(function($role) use ($usedRoleIds) {
+            // Add a property to check if role is used
+            $role->has_template = in_array($role->id, $usedRoleIds);
+            return $role;
+        });
+    
+        $sections = [
+            ['title' => 'Safety & Security', 'key' => 'safety_security'],
+            ['title' => 'Read & Sign', 'key' => 'read_sign'],
+            ['title' => 'License / Approval', 'key' => 'license_approval'],
+            ['title' => 'OTP By Station', 'key' => 'otp_station'],
+            ['title' => 'Attendance', 'key' => 'attendance'],
+            ['title' => 'OTP By Airline - Departure', 'key' => 'otp_airline_departure'],
+            ['title' => 'Total Searched Flights', 'key' => 'total_searched_flights'],
+            ['title' => 'Current Affairs', 'key' => 'current_affairs'],
+            ['title' => 'Quick Links', 'key' => 'quick_links'],
+            ['title' => 'Today Tasks', 'key' => 'today_tasks'],
+            ['title' => 'Today Announcement', 'key' => 'today_announcement'],
+            ['title' => 'Calender', 'key' => 'calender'],
+            ['title' => 'My Leaves', 'key' => 'my_leaves'],
+            ['title' => 'Upcoming Holidays', 'key' => 'upcoming_holidays'],
+        ];
+    
+        return view('pages.apps.settings.create', [
+            'roles' => $filteredRoles,
+            'sections' => $sections
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        // Check if template already exists for this role
+        $existingTemplate = SettingsTemplate::where('role_id', $request->role_id)->first();
+        if ($existingTemplate) {
+            return redirect()->back()
+                           ->withInput()
+                           ->with('error', 'A template already exists for this role.');
+        }
+
+        $validatedData = $request->validate([
+            'template_name' => 'required|string|max:255',
+            'role_id' => 'required|exists:roles,id',
+            'sections' => 'array',
+            'logout_time' => 'required|integer'
+        ]);
+    
+        $templateSections = collect($request->input('sections', []))->map(function ($section) {
+            return [
+                'title' => $section['title'] ?? '', 
+                'status' => $section['status'] ?? false,
+                'position' => $section['position'] ?? null
+            ];
+        })->toArray();
+    
+        $settingsTemplate = SettingsTemplate::create([
+            'template_name' => $validatedData['template_name'],
+            'role_id' => $validatedData['role_id'],
+            'template_sections' => $templateSections,
+            'logout_time' => $validatedData['logout_time']
+        ]);
+    
+        return redirect()->route('admin.settings.index')
+                        ->with('success', 'Template created successfully');
+    }
+    
+    public function edit($id)
+    {
+        $template = SettingsTemplate::findOrFail($id);
+        
+        $roles = ModelsRole::all();
+        // Get used role IDs
+        $usedRoleIds = SettingsTemplate::pluck('role_id')->toArray();
+        
+        // Filter roles and mark used ones
+        $filteredRoles = $roles->filter(function ($role) {
+            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
+        })->map(function($role) use ($usedRoleIds) {
+            $role->has_template = in_array($role->id, $usedRoleIds);
+            return $role;
+        });
+    
+        $sections = [
+            ['title' => 'Safety & Security', 'key' => 'safety_security'],
+            ['title' => 'Read & Sign', 'key' => 'read_sign'],
+            ['title' => 'License / Approval', 'key' => 'license_approval'],
+            ['title' => 'OTP By Station', 'key' => 'otp_station'],
+            ['title' => 'Attendance', 'key' => 'attendance'],
+            ['title' => 'OTP By Airline - Departure', 'key' => 'otp_airline_departure'],
+            ['title' => 'Total Searched Flights', 'key' => 'total_searched_flights'],
+            ['title' => 'Current Affairs', 'key' => 'current_affairs'],
+            ['title' => 'Quick Links', 'key' => 'quick_links'],
+            ['title' => 'Today Tasks', 'key' => 'today_tasks'],
+            ['title' => 'Today Announcement', 'key' => 'today_announcement'],
+            ['title' => 'Calender', 'key' => 'calender'],
+            ['title' => 'My Leaves', 'key' => 'my_leaves'],
+            ['title' => 'Upcoming Holidays', 'key' => 'upcoming_holidays'],
+        ];
+    
+        return view('pages.apps.settings.edit', [
+            'template' => $template,
+            'roles' => $filteredRoles,
+            'sections' => $sections
+        ]);
+    }
+    
+    
+    public function destroy($id)
+    {
+        $template = SettingsTemplate::findOrFail($id);
+        $template->delete();
+    
+        return redirect()->route('admin.settings.index')->with('success', 'Template deleted successfully');
+    }
+
+    public function update(Request $request, $id)
+    {
+        $template = SettingsTemplate::findOrFail($id);
+
+        $validatedData = $request->validate([
+            'template_name' => 'required|string|max:255',
+            'role_id' => 'required|exists:roles,id',
+            'sections' => 'array',
+            'logout_time' => 'required|integer'
+            
+        ]);
+
+        $templateSections = collect($request->input('sections', []))->map(function ($section) {
+            return [
+                'title' => $section['title'] ?? '', 
+                'status' => $section['status'] ?? false,
+                'position' => $section['position'] ?? null
+            ];
+        })->toArray();
+
+        $template->update([
+            'template_name' => $validatedData['template_name'],
+            'role_id' => $validatedData['role_id'],
+            'template_sections' => $templateSections,
+            'logout_time' => $validatedData['logout_time']
+        ]);
+
+        return redirect()->route('admin.settings.index')->with('success', 'Template updated successfully');
+    }
+}
