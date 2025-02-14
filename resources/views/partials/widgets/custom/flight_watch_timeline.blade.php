@@ -444,9 +444,9 @@
                     var timelineData = getTimelineData();
                     if (timelineData.hasOwnProperty(formatedDate)) {
                         var flights = prepareDataForTimeline(timelineData[formatedDate]['timelineFlights'], true);
-                        if (flights.length) {
-                            let formattedStartDate  = formattedDate+ " 00:00:00";
-                            let formattedEndDate    = formattedDate+ " 23:59:59";
+                        // if (flights.length) {
+                            let formattedStartDate  = formatedDate+ " 00:00:00";
+                            let formattedEndDate    = formatedDate+ " 23:59:59";
                             timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
                             timeline.setData(flights);
                             timeline.redraw();
@@ -460,7 +460,7 @@
                             }
 
                             clearFlightInformationForm();
-                        }
+                        // }
                     } else {
                         let rangeChange = true;
                         customMethod(formatedDate,[],[],rangeChange)
