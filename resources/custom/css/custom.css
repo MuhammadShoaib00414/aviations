@@ -1324,3 +1324,6 @@ div.dataTables_wrapper div.dataTables_filter label {
 .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
 margin-top: 5px;
 }
+.select2-results__option {
+    font-size: 12px;
+}

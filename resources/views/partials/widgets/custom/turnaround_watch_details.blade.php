@@ -249,17 +249,13 @@
                     <div class="row mt-4 mb-0">
                         <div class="col ms-0 searchCol">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i  >
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
                                      class="input rounded py-2 w-250px ps-4" placeholder="Search "
                                     fdprocessedid="950jj">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 ps-0 ">
-                            <div class="d-flex justify-content-end exportBtns pe-9">
+                            <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
                                     fdprocessedid="naejdv">
@@ -339,28 +335,28 @@
                             role="grid">
                             <thead class="text-center">
                                 <tr>
-                                    <th class="text-nowrap px-5" rowspan="3">AIRLINE</th>
-                                    <th class="text-nowrap px-5" rowspan="3">FLT No.</th>
-                                    <th class="text-nowrap px-5" rowspan="3">FLT date</th>
-                                    <th class="text-nowrap px-5" rowspan="3">Airport</th>
-                                    <th class="text-nowrap px-5" colspan="3"><img
+                                    <th class="text-nowrap px-5 align-middle" rowspan="3">AIRLINE</th>
+                                    <th class="text-nowrap px-5 align-middle" rowspan="3">FLT No.</th>
+                                    <th class="text-nowrap px-5 align-middle" rowspan="3">FLT date</th>
+                                    <th class="text-nowrap px-5 align-middle" rowspan="3">Airport</th>
+                                    <th class="text-nowrap px-5 align-middle" colspan="3"><img
                                             src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="40px"></th>
-                                    <th class="text-nowrap px-5" colspan="11"><img
+                                    <th class="text-nowrap px-5 align-middle" colspan="11"><img
                                             src="{{ asset('storage/turnIcon/depPic.png') }}"></th>
                                 </tr>
                                 <tr>
-                                    <th class="text-nowrap px-5">AIBT | ATA</th>
-                                    <th class="text-nowrap px-5">Open Pax Door</th>
-                                    <th class="text-nowrap px-5">Last Deboarded Pax</th>
-                                    <th class="text-nowrap px-5">1st Agent Gate</th>
-                                    <th class="text-nowrap px-5">2nd Agent Gate</th>
-                                    <th class="text-nowrap px-5">1st Pax Boarded</th>
-                                    <th class="text-nowrap px-5">Pax no show indentification</th>
-                                    <th class="text-nowrap px-5">Waiting List Clear</th>
-                                    <th class="text-nowrap px-5">Last Pax Boarded</th>
-                                    <th class="text-nowrap px-5">Last Baggage On Aircraft</th>
-                                    <th class="text-nowrap px-5">Close Pax Door</th>
-                                    <th class="text-nowrap px-5">AOBT | ATD</th>
+                                    <th class="text-nowrap px-5 align-middle">AIBT | ATA</th>
+                                    <th class="text-nowrap px-5 align-middle">Open Pax Door</th>
+                                    <th class="text-nowrap px-5 align-middle">Last Deboarded Pax</th>
+                                    <th class="text-nowrap px-5 align-middle">1st Agent Gate</th>
+                                    <th class="text-nowrap px-5 align-middle">2nd Agent Gate</th>
+                                    <th class="text-nowrap px-5 align-middle">1st Pax Boarded</th>
+                                    <th class="text-nowrap px-5 align-middle">Pax no show indentification</th>
+                                    <th class="text-nowrap px-5 align-middle">Waiting List Clear</th>
+                                    <th class="text-nowrap px-5 align-middle">Last Pax Boarded</th>
+                                    <th class="text-nowrap px-5 align-middle">Last Baggage On Aircraft</th>
+                                    <th class="text-nowrap px-5 align-middle">Close Pax Door</th>
+                                    <th class="text-nowrap px-5 align-middle">AOBT | ATD</th>
                                 </tr>
                                 <tr>
                                     <th class="flightTh"><img src="{{ asset('storage/turnIcon/arrPicc.png') }}"
@@ -690,17 +686,13 @@
                     <div class="row mt-4 mb-0">
                         <div class="col ms-0 searchCol">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
                                      class="input rounded py-2 w-250px ps-4" placeholder="Search "
                                     fdprocessedid="950jj">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 ps-0 ">
-                            <div class="d-flex justify-content-end exportBtns pe-9">
+                            <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
                                     fdprocessedid="naejdv">
@@ -780,29 +772,29 @@
                             role="grid">
                             <thead class="text-center">
                                 <tr>
-                                    <th class="flightTh" rowspan="2">AIRLINE</th>
-                                    <th class="flightTh" rowspan="2">FLT No.</th>
-                                    <th class="flightTh" rowspan="2">FLT date</th>
-                                    <th class="flightTh" rowspan="2">Airport</th>
-                                    <th class="flightTh" colspan="2"><img
+                                    <th class="flightTh align-middle" rowspan="2">AIRLINE</th>
+                                    <th class="flightTh align-middle" rowspan="2">FLT No.</th>
+                                    <th class="flightTh align-middle" rowspan="2">FLT date</th>
+                                    <th class="flightTh align-middle" rowspan="2">Airport</th>
+                                    <th class="flightTh align-middle" colspan="2"><img
                                             src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="35px"></th>
-                                    <th class="flightTh" colspan="5"><img
+                                    <th class="flightTh align-middle" colspan="5"><img
                                             src="{{ asset('storage/turnIcon/depPic.png') }}"></th>
-                                    <th class="flightTh" colspan="1"><img
+                                    <th class="flightTh align-middle" colspan="1"><img
                                             src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="35px"></th>
-                                    <th class="flightTh" colspan="1"><img
+                                    <th class="flightTh align-middle" colspan="1"><img
                                             src="{{ asset('storage/turnIcon/depPic.png') }}"></th>
                                 </tr>
                                 <tr>
-                                    <th class="flightTh">P1</th>
-                                    <th class="flightTh">P2</th>
-                                    <th class="flightTh">P4</th>
-                                    <th class="flightTh">P5</th>
-                                    <th class="flightTh">P6</th>
-                                    <th class="flightTh">P7</th>
-                                    <th class="flightTh">P8</th>
-                                    <th class="flightTh">P3</th>
-                                    <th class="flightTh">P9</th>
+                                    <th class="flightTh align-middle">P1</th>
+                                    <th class="flightTh align-middle">P2</th>
+                                    <th class="flightTh align-middle">P4</th>
+                                    <th class="flightTh align-middle">P5</th>
+                                    <th class="flightTh align-middle">P6</th>
+                                    <th class="flightTh align-middle">P7</th>
+                                    <th class="flightTh align-middle">P8</th>
+                                    <th class="flightTh align-middle">P3</th>
+                                    <th class="flightTh align-middle">P9</th>
                                 </tr>
                             </thead>
                             <tbody>

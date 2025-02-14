@@ -48,7 +48,7 @@
             <div class="row main-container ps-10">
                 <div class="col-lg-2 col-sm-12">
                     <div class="form-group">
-                        <label class="col-form-label text-dark">{{ ucfirst($availability->days) }}</label>
+                        <label class="col-form-label pt-0 text-dark">{{ ucfirst($availability->days) }}</label>
                     </div>
                 </div>
                 <div class="col-lg-9 col-sm-12 time-ranges">
@@ -107,7 +107,7 @@
 <div class="row ps-10 ">
     <div class="col-lg-2 col-sm-12">
         <div class="form-group">
-            <strong><label class="col-form-label text-dark">{{ __('Date') }}</label></strong>
+            <strong><label class="col-form-label pt-0 text-dark">{{ __('Date') }}</label></strong>
         </div>
     </div>
     <div class="col-lg-9 col-sm-12  date-range">

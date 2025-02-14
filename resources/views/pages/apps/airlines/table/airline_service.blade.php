@@ -10,7 +10,7 @@
             @foreach($services as $service)
                 <th class="text-center px-3 align-middle">{{ $service->abbr }}</th>
             @endforeach
-            
+
         </tr>
     </thead>
     <tbody>
@@ -25,7 +25,7 @@
                 </a>
                 @endif
             </td>
-            <td class="text-center">
+            <td class="text-start">
                 @if(!empty($record['name']))
                 <a href="{{route('admin.airline-list.index',$record['id'])}}" target="_blank">
                 {{ $record['name'] }}</a>
@@ -33,7 +33,7 @@
             </td>
             <td class="text-center">{!! $record['iata'] !!}</td>
             <td class="text-center">{!! $record['icao'] !!}</td>
-            <td class="text-center">{!! $record['airport'] !!}</td>
+            <td class="">{!! $record['airport'] !!}</td>
             @foreach($services as $service)
                 <td class="text-center checkbox-container">
                     <input type="checkbox" {{ $record['service_' . $service->id] ? 'checked' : ''}} disabled>

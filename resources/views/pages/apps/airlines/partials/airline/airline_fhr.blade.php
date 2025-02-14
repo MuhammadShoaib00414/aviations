@@ -498,9 +498,9 @@
                 } else {
                     return $(
                         '<div class="airport-option">' +
-                        '<span class="airport-option-icao">' + (option.element.dataset.iata || ' ') +
+                        '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
                         '</span> | ' +
-                        '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
+                        '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
                         '</div>'
                     );
                 }

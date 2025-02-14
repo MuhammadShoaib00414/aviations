@@ -31,26 +31,11 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
-
-    .form-check {
-        margin-bottom: 0px !important;
-        padding-left: 0 !important;
-        margin-right: 8px !important;
-    }
 </style>
 @endpush
 
-<div class="row mt-2">
-{{--    <div class="col searchCol ">--}}
-{{--        <div class="d-flex align-items-center position-relative">--}}
-{{--            <i  >--}}
-{{--                <span class="path1"></span>--}}
-{{--                <span class="path2"></span>--}}
-{{--            </i>--}}
-{{--            <input type="text" data-kt-docs-table-filter="search" id="editAirlineHandlingAirportSearch" name="datatables-search"  class="input rounded py-2 w-250px ps-4" placeholder="Search">--}}
-{{--        </div>--}}
-{{--    </div>--}}
-    <div class="col-sm-5 mt-1 ">
+<div class="row mt-4">
+    <div class="col-sm-12 mt-4 ">
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
