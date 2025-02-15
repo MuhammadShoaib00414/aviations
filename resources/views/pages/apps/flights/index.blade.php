@@ -703,6 +703,29 @@ if (numSelected > 0) {
                     return $option;
                 }
 
+                $('#airport_id').on('select2:select', function(e) {
+const selectedValue = e.params.data.id;
+const $select = $(this);
+if (selectedValue === "select-all") {
+    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
+    $select.trigger('change');
+    $select.select2("close");
+}
+});
+
+$('#airport_id').on('change', function() {
+const $select = $(this);
+const numSelected = $select.select2('data').length;
+const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
+$select.find('option[value="select-all"]').prop('selected', allSelected);
+if (numSelected > 0) {
+    $select.next('span.select2').find('ul').html(function() {
+        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+    });
+}
+});
+
+
                 $(document).ready(function() {
                     $('.selectAllCheckbox').change(function() {
                         var flight_for = $(this).attr('flight-for');
