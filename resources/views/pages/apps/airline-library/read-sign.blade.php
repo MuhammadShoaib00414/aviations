@@ -16,7 +16,7 @@
     </div>
     <main class="container-fluid">
         <div class="row">
-            <div class="col-12">
+            <div class="col-12 ps-0">
 
 
                 <div class="tab-pane fade active show" id="filter" role="tabpanel"

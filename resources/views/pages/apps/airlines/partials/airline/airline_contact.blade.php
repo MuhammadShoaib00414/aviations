@@ -8,9 +8,6 @@
         background-color: #fdd;
         /* Light red background */
     }
-    .input2{
-        border: 1px solid #032e66 !important
-    }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
 
@@ -61,7 +58,7 @@
                             </div>
                             <div class="col-lg-1 col-sm-6 mt-2">
                                 <div class="input-group">
-                                    <select name="airport[]" id="airport-{{ $index ?? 'new' }}" class="input2 rounded h-25px">
+                                    <select name="airport[]" id="airport-{{ $index ?? 'new' }}" class="input rounded h-25px">
                                         @foreach ($handling_airports as $codes)
                                             <option value="{{ $codes->id }}" data-iata="{{ $codes->iata_code }}"
                                                 {{ $contact->airport_id === $codes->id ? 'selected' : '' }}>

@@ -86,6 +86,8 @@
                 _token: '{{ csrf_token() }}'
             },
 
+
+
         });
 
         location.reload();
@@ -99,6 +101,17 @@
             data: {
                 _token: '{{ csrf_token() }}'
             },
+            // success: function (response) {
+            //     if (response.success) {
+            //         $('#flash-message-container').html(response.flasher);
+            //         // location.reload(); // Reload the page
+            //     }else{
+            //         alert('something went wrong');
+            //     }
+            // },
+            // error: function (xhr) {
+            //     alert("Error: " + xhr.responseJSON.message);
+            // }
         });
         location.reload();
     }
