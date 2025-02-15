@@ -1849,7 +1849,8 @@
                             $('#timeInModal').modal('hide'); // Close the modal
                             location.reload(); // Reload the page
                         }else{
-                                alert('something went wrong');
+                            $('#flash-message-container').html(response.flasher);
+                            $('#timeInModal').modal('hide');
                         }
                     },
                     error: function (xhr) {
