@@ -633,6 +633,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         //Airline Fhr
+        Route::get('/airline-fhr/{id}/available-periods', [MonthlyStaticsController::class, 'getAvailablePeriods'])
+    ->name('admin.airlineFHR.availablePeriods');
         //        Route::get('/admin/airline/fhr/{id}', [MonthlyStaticsController::class, 'getAirlineFhrData'])->name('airline-fhr.index');
         Route::get('/airline-fhr-data/{id}', [MonthlyStaticsController::class, 'getAirlineFHRData'])->name('airlineFHR.data');
         Route::get('/airline-fhr-data-export/{id}', [MonthlyStaticsController::class, 'getAirlineFHRDataExport'])->name('fhrexport.flights');

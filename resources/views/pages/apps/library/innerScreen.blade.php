@@ -10,13 +10,13 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
                 <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
-                    <li><a href="#">Read & Sign</a></li>
+                    <li><a href="#" class="w-200px">Read & Sign</a></li>
             </ul>
         </div>
     </div>
     <main class="container-fluid">
         <div class="row">
-            <div class="col-12">
+            <div class="col-12 ps-0">
 
 
                     <div class="tab-pane fade active show" id="filter" role="tabpanel"
@@ -180,6 +180,7 @@
                         name: 'view_staff',
                         orderable: false,
                         searchable: false,
+                         class: 'text-center',
                         render: function (data, type, row) {
                             // Return the View link with the dynamic URL
                             return '<a href="' + row.view_staff + '">View</a>';

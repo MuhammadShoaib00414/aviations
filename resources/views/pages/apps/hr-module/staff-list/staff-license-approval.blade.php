@@ -49,6 +49,7 @@
             <input type="hidden" id="attachLicenseId" value="">
             <input type="file" id="filedocumentInput" style="display: none;">
 
+
             {{-- @foreach ($attachLicenses as $attachLicense)
             @php
                 $doi = \Carbon\Carbon::parse($attachLicense->doi);
@@ -138,10 +139,10 @@
                         History</a>
                 </td>
             </tr>
-        @endforeach
+          @endforeach
 
-        <input type="file" id="filedocumentInput" style="display: none;">
-        <input type="hidden" id="attachLicenseId" value=""> --}}
+          <input type="file" id="filedocumentInput" style="display: none;">
+          <input type="hidden" id="attachLicenseId" value=""> --}}
 
             <div class="modal fade" id="attachLicenseApproval" tabindex="-1" role="dialog"
                 aria-labelledby="toddlersLabel" aria-hidden="true">
@@ -206,10 +207,10 @@
                 </div>
             </div>
 
-
         </div>
     </div>
 </div>
+
 <script>
     $(document).ready(function() {
         let employeeId = "{{ $employee->id }}"; // Get employee ID from Blade variable
@@ -217,7 +218,7 @@
         $('#attachLicensesTable').DataTable({
             processing: true,
             serverSide: true,
-            dom: 'lfrtip',
+            // dom: 'lfrtip',
                 fixedHeader: true,
                 fixedColumns: {
                     leftColumns: 2,
