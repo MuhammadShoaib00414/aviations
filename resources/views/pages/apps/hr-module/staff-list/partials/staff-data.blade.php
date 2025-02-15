@@ -1,25 +1,24 @@
 <div class="data-table table-responsive  ">
-    <table class="table tableStandard table-bordered border-dark mt-0 align-middle staffListTable"
-           id="employeeTable">
+    <table class="table tableStandard table-bordered border-dark mt-0 align-middle staffListTable" id="employeeTable">
         <thead class="text-center">
-        <tr>
-            <th style="line-height:2" class="text-dark px-3">No</th>
-            <th style="line-height:2" class="text-dark px-5">Picture</th>
-            <th style="line-height:2" class="text-dark px-5" nowrap="nowrap">First Name</th>
-            <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Last Name</th>
-            <th style="line-height:2" class="text-dark px-5">Location</th>
-            <th style="line-height:2" class="text-dark px-5">Station</th>
-            <th style="line-height:2" class="text-dark px-5">Company</th>
-            <th style="line-height:2" class="text-dark px-5">Department</th>
-            <th style="line-height:2" class="text-dark px-5">Position</th>
-            <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Staff No</th>
-            <th style="line-height:2" class="text-dark px-5">Email</th>
-            <th style="line-height:2" class="text-dark px-5">DOJ</th>
-            <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Min Hrs</th>
-            <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Max Hrs</th>
-            <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Annual Leave</th>
-            <th style="line-height:2" class="text-dark px-5">Actions</th>
-        </tr>
+            <tr>
+                <th style="line-height:2" class="text-dark px-3">No</th>
+                <th style="line-height:2" class="text-dark px-5">Picture</th>
+                <th style="line-height:2" class="text-dark px-5" nowrap="nowrap">First Name</th>
+                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Last Name</th>
+                <th style="line-height:2" class="text-dark px-5">Location</th>
+                <th style="line-height:2" class="text-dark px-5">Station</th>
+                <th style="line-height:2" class="text-dark px-5">Company</th>
+                <th style="line-height:2" class="text-dark px-5">Department</th>
+                <th style="line-height:2" class="text-dark px-5">Position</th>
+                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Staff No</th>
+                <th style="line-height:2" class="text-dark px-5">Email</th>
+                <th style="line-height:2" class="text-dark px-5">DOJ</th>
+                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Min Hrs</th>
+                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Max Hrs</th>
+                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Annual Leave</th>
+                <th style="line-height:2" class="text-dark px-5">Actions</th>
+            </tr>
 
         </thead>
         <tbody>
@@ -29,7 +28,7 @@
 </div>
 <!-- Confirmation Modal -->
 <div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel"
-     aria-hidden="true">
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -37,7 +36,8 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Are you sure?
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -45,7 +45,7 @@
                 This action cannot be undone. Do you want to continue?
             </div>
             <div class="modal-footer">
-                <button type="button" class="submitButton" id="confirmDeleteButton" >Confirm</button>
+                <button type="button" class="submitButton" id="confirmDeleteButton">Confirm</button>
                 <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
@@ -67,65 +67,146 @@
             document.getElementById('delete-form-' + formId).submit();
         });
     });
-
 </script>
 
 @push('scripts')
-<script>
-    $(document).ready(function() {
-      var staffList =  $('#employeeTable').DataTable({
-            processing: true,
-            searching: true,
-            paging: true,
-            pageLength: 500,
-            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-            dom: 'lfrtip',
-            fixedHeader: true,
-            scrollX: true,   // Enable horizontal scrolling
-            fixedColumns: {
-                leftColumns: 4,
-            },
-
-            ajax: {
-                url: "{{ url('get-employee-data') }}",
-                type: "GET",
-            },
-            columns: [
-                { data: 'no', orderable: false, searchable: false },
-                {
-                    data: 'picture',
-                    render: function (data) {
-                        return data; // Render the HTML from the server
-                    },
-                    orderable: false,
-                    searchable: false
+    <script>
+        $(document).ready(function() {
+            var staffList = $('#employeeTable').DataTable({
+                processing: true,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                scrollX: true, // Enable horizontal scrolling
+                fixedColumns: {
+                    leftColumns: 4,
                 },
-                { data: 'first_name' },
-                { data: 'last_name' },
-                { data: 'branch_id' },
-                { data: 'station' },
-                { data: 'company' },
-                { data: 'department' },
-                { data: 'position' },
-                { data: 'staff_no' },
-                { data: 'email' },
-                { data: 'company_doj' },
-                { data: 'min_hours' },
-                { data: 'max_hours' },
-                { data: 'annual_leave' },
-                {
-                    data: 'actions',
-                    orderable: false,
-                    searchable: true,
-                }
-            ],
+                buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Staff-List",
+                        filename: 'Staff-List_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Staff-List"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Staff-List",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
+                ajax: {
+                    url: "{{ url('get-employee-data') }}",
+                    type: "GET",
+                },
+                columns: [{
+                        data: 'no',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'picture',
+                        render: function(data) {
+                            return data; // Render the HTML from the server
+                        },
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'first_name'
+                    },
+                    {
+                        data: 'last_name'
+                    },
+                    {
+                        data: 'branch_id'
+                    },
+                    {
+                        data: 'station'
+                    },
+                    {
+                        data: 'company'
+                    },
+                    {
+                        data: 'department'
+                    },
+                    {
+                        data: 'position'
+                    },
+                    {
+                        data: 'staff_no'
+                    },
+                    {
+                        data: 'email'
+                    },
+                    {
+                        data: 'company_doj'
+                    },
+                    {
+                        data: 'min_hours'
+                    },
+                    {
+                        data: 'max_hours'
+                    },
+                    {
+                        data: 'annual_leave'
+                    },
+                    {
+                        data: 'actions',
+                        orderable: false,
+                        searchable: true,
+                    }
+                ],
+
+            });
+            // Export to CSV
+            $('.exportCsv').on('click', function() {
+                staffList.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
+
+            // Export to Excel
+            $('.exportExcel').on('click', function() {
+                staffList.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdf').on('click', function() {
+                staffList.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard').on('click', function() {
+                staffList.button('.buttons-copy').trigger();
+            });
 
         });
-
-        $('#search-input').on('keyup', function() {
-            staffList.search($('#search-input').val()).draw();
-        });
-    });
-
-</script>
+    </script>
 @endpush

@@ -30,14 +30,12 @@
         .form-check {
             margin-bottom: 0px !important;
             padding-left: 0 !important;
-            margin-right: 8px !important;
-            margin-left: 7px !important;
         }
     </style>
 @endpush
 
-<div class="row mt-2">
-    <div class="col-12 mt-1 ">
+<div class="row mt-4">
+    <div class="col-12 mt-4 ">
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">

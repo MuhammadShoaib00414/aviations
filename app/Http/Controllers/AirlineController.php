@@ -5682,7 +5682,7 @@ class AirlineController extends Controller
                     'name' => null,
                     'iata' => null,
                     'icao' => null,
-                    'airport' => '<p>'. $airport->iata_code . ' | ' . $airport->icao_code.'</p>',
+                    'airport' => '<div class="d-flex"><p class="w-30px">'. $airport->iata_code . '</p> | <p class="ms-1">' . $airport->icao_code.'</p></div>',
                     'picture' => null,
                     'rowspan' => 0 // Default; will update for grouped rows
                 ];
