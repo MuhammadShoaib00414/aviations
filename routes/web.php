@@ -479,6 +479,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/store-time-in', [AttendaceController::class, 'storeTimeIn'])->name('timein.store');
         Route::get('/timein/check', [AttendaceController::class, 'checkTimeIn'])->name('timein.check');
 
+//        Route::get('/hr/attendance/latest', [AttendaceController::class, 'getLatestAttendance'])->name('attendance.latest');
 
 
         Route::resource('/hr/working-hours', WorkinghourConroller::class);
