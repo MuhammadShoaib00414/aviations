@@ -193,7 +193,6 @@
                                                                 <th class="text-nowrap px-2">Issue Date</th>
                                                                 <th class="text-nowrap px-2">Viewed at</th>
                                                                 <th class="text-nowrap px-2">Signed at</th>
-                                                                <th class="text-nowrap px-2"></th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
