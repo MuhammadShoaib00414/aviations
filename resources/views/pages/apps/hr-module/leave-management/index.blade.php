@@ -131,7 +131,6 @@
                             <thead class="text-center">
                             <tr>
                                 <th class="align-middle px-5" nowrap="nowrap">No</th>
-
                                 <th class="align-middle px-5" nowrap="nowrap">Picture</th>
                                 <th class="align-middle px-5" nowrap="nowrap">First Name</th>
                                 <th class="align-middle px-5" nowrap="nowrap">Last Name</th>
@@ -148,11 +147,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            @if ($leaves->isEmpty())
-                                <tr>
-                                    <td colspan="12" class="text-center">No records found</td>
-                                </tr>
-                            @else
+
                                 @php
                                     $i = 1;
                                 @endphp
@@ -177,6 +172,7 @@
                                             <a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) }}">
                                                 {{ $leave->employee->last_name }}
                                             </a>
+                                        </td>
                                         <td>
                                             @php
                                                 $airport_name = DB::table('airports')
@@ -226,7 +222,7 @@
 
                                     </tr>
                                 @endforeach
-                            @endif
+
                             </tbody>
 
                         </table>
@@ -1352,11 +1348,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            @if ($leaves->isEmpty())
-                                <tr>
-                                    <td colspan="12" class="text-center">No records found</td>
-                                </tr>
-                            @else
+
                                 @php
                                     $i = 1;
                                 @endphp
@@ -1418,7 +1410,7 @@
 
                                     </tr>
                                 @endforeach
-                            @endif
+
 
                             {{-- <tr>
                                 <td>1</td>
@@ -1512,6 +1504,36 @@
     @push('scripts')
 
         <script>
+            $(document).ready(function () {
+                $('#leaveHeirarchy').DataTable({
+                    processing: true,
+                    searching: true, // Enable search
+                    paging: true, // Enable pagination
+                    pageLength: 50, // Default page length
+                    lengthMenu: [
+                        [10, 25, 50, 100, -1],
+                        [10, 25, 50, 100, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true, // Enable horizontal scrolling
+                    fixedColumns: {
+                        leftColumns: 3
+                    },
+                    columnDefs: [
+                        {
+                            targets: [1], // Picture column
+                            searchable: false, // Prevent searching by image
+                            orderable: false  // Disable sorting for images
+                        },
+                        {
+                            targets: [8, 9, 10, 11, 12], // Columns that may contain numeric values
+                            type: "num" // Ensure numeric sorting
+                        }
+                    ]
+                });
+            });
+
             // $(document).ready(function () {
             //     $('#leaveHeirarchy').DataTable({
             //         processing: true,
@@ -1525,22 +1547,27 @@
             //         dom: 'lfrtip',
             //         fixedHeader: true,
             //         scrollX: true, // Enable horizontal scrolling
+            //         autoWidth: false, // Ensure columns auto-adjust
             //         fixedColumns: {
             //             leftColumns: 3
             //         },
             //         columnDefs: [
             //             {
-            //                 targets: [1], // Picture column
-            //                 searchable: false, // Prevent searching by image
-            //                 orderable: false  // Disable sorting for images
+            //                 targets: [1], // Status column
+            //                 searchable: false,
+            //                 orderable: false
             //             },
             //             {
-            //                 targets: [8, 9, 10, 11, 12], // Columns that may contain numeric values
-            //                 type: "num" // Ensure numeric sorting
+            //                 targets: [8, 9, 10, 11, 12], // Numeric columns
+            //                 type: "num"
             //             }
-            //         ]
+            //         ],
+            //         initComplete: function() {
+            //             this.api().columns.adjust(); // Adjust columns on load
+            //         }
             //     });
             // });
+
 
         </script>
     @endpush

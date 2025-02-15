@@ -1812,8 +1812,14 @@
             url: "{{ route('hr.timein.check') }}",
             type: "GET",
             success: function (response) {
-                if (!response.time_in_exists) {
-                    $('#timeInModal').modal('show'); // Show modal only if Time In does NOT exist
+                // if (!response.time_in_exists) {
+                //     $('#timeInModal').modal('show'); // Show modal only if Time In does NOT exist
+                // }
+
+                if (response.status === 'no_record') {
+                    $('#timeInModal').modal('show'); // Show modal for time in
+                } else if (response.status === 'time_out') {
+                    $('#timeInModal').modal('show'); // Show modal for time out
                 }
             },
             error: function (xhr) {
