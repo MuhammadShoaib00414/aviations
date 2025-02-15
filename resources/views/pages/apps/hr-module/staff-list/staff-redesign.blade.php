@@ -170,7 +170,6 @@
                 serverSide: false,
                 dom: 'lfrtip',
                 fixedHeader: true,
-                scrollX: true, // Enable horizontal scrolling
                 fixedColumns: {
                     leftColumns: 2,
                 },

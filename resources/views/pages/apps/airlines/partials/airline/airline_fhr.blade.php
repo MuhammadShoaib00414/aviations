@@ -31,7 +31,7 @@
     }
 
     .select2-container .select2-selection--single .select2-selection__rendered {
-        padding-left: 3px !important;
+        padding-left: 1px !important;
     }
 
     .ms-options-wrap {
@@ -126,8 +126,8 @@
                             </div>
                             <div id="selectContainer4" class="input-container content"
                                 style="display: none; width: 100%">
-                                <select id="year1" class="input rounded h-25px" disabled>
-                                    <option>Select</option>
+                                <select id="month1" class="input rounded h-25px" disabled>
+                                    <option value="" disabled selected>Select Month</option>
                                 </select>
                             </div>
                         </div>
@@ -135,6 +135,7 @@
                     @php
                         $currentYear = date('Y');
                         $lastYear = $currentYear - 1;
+                        $secondlastYear = $currentYear - 2;
                     @endphp
                     <div class="col-lg-2 col-sm-6 mt-4">
                         <div>
@@ -142,14 +143,14 @@
                         </div>
                         <div class="d-flex">
                             <input class="form-check-input w-17px h-15px mt-1-3 radio-filter1" type="radio"
-                                name="filterOption" id="radio1" data-target="#selectContainer1,#selectContainer2"
-                                style="margin-right: 8px;">
+                                name="filterOption" id="radio1" value="radio1"
+                                data-target="#selectContainer1,#selectContainer2" style="margin-right: 8px;">
 
                             <!-- Container for the first select -->
                             <div id="selectContainer1" class="input-container content"
                                 style="display: none; width: 100%">
                                 <select id="yearSelect1" class="input rounded h-25px" disabled>
-                                    <option>Select</option>
+                                    <option value="" disabled selected>Select year</option>
                                 </select>
                             </div>
 
@@ -158,13 +159,9 @@
                                 style="display: none; width: 100%">
                                 <select name="year[]" id="yearSelect" class="input rounded h-25px  multiselect"
                                     multiple>
-                                    {{-- @for ($year = $currentYear; $year >= 2018; $year--)
-                                    <option value="{{ $year }}" {{ $year == $currentYear ? 'selected' : '' }}>{{ $year }}</option>
-                                    @endfor --}}
-
-
                                     <option value="{{ $currentYear }}">{{ $currentYear }}</option>
                                     <option value="{{ $lastYear }}">{{ $lastYear }}</option>
+                                    <option value="{{ $secondlastYear }}">{{ $secondlastYear }}</option>
                                 </select>
                             </div>
                         </div>
@@ -252,7 +249,7 @@
 <div id="quarterlyButtonContainer" class="d-flex flex-wrap mb-3 mt-3 d-none">
     <!-- Quarterly buttons will be dynamically added here -->
 </div>
-<div id="monthButtonContainer" class="d-flex flex-wrap mb-3 mt-3 d-none">
+<div id="monthlyButtonContainer" class="d-flex flex-wrap mb-3 mt-3 d-none">
     <!-- Monthly buttons will be dynamically added here -->
 </div>
 <div id="weeklyButtonContainer" class="d-flex flex-wrap mb-3 mt-3 d-none">
@@ -683,240 +680,226 @@
     </script>
     <script>
         $(document).ready(function() {
-            var fhrTable;
+
+            function fetchAvailablePeriods() {
+                const baseUrl = "{{ url('/') }}"; // Base URL of the application
+                const id = "{{ $id }}"; // ID from the Blade template
+                const url = `${baseUrl}/airline-fhr/${id}/available-periods`;
+
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    data: {
+                        fromDate: $('#fromDate').val(),
+                        toDate: $('#toDate').val(),
+                        year: $('#yearSelect').val(),
+                        month: $('#monthSelect').val(),
+                    },
+                    success: function(response) {
+                        updatePeriodTabs(response);
+                        console.log(response)
+                    }
+                });
+            }
+            // fetchAvailablePeriods();
+
+            function updatePeriodTabs(availablePeriods) {
+                // Update Days
+                const daysOfWeek = [{
+                        name: 'Sunday',
+                        value: 1
+                    },
+                    {
+                        name: 'Monday',
+                        value: 2
+                    },
+                    {
+                        name: 'Tuesday',
+                        value: 3
+                    },
+                    {
+                        name: 'Wednesday',
+                        value: 4
+                    },
+                    {
+                        name: 'Thursday',
+                        value: 5
+                    },
+                    {
+                        name: 'Friday',
+                        value: 6
+                    },
+                    {
+                        name: 'Saturday',
+                        value: 7
+                    }
+                ];
+                const dailyContainer = $('#dailyButtonContainer');
+                dailyContainer.empty();
+                daysOfWeek.forEach(day => {
+                    if (availablePeriods.days.includes(day.value)) {
+                        const button = $(`<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 day-button" data-day="${day.value}">
+    ${day.name}
+</button>`);
+                        dailyContainer.append(button);
+                    }
+                });
+
+                // Ensure weeks are sorted properly
+                availablePeriods.weeks.sort((a, b) => {
+                    const getWeekData = str => {
+                        const match = str.match(/Week (\d+), (\d+)/);
+                        return match ? {
+                            week: parseInt(match[1]),
+                            year: parseInt(match[2])
+                        } : null;
+                    };
+
+                    const weekA = getWeekData(a);
+                    const weekB = getWeekData(b);
+
+                    if (weekA.year !== weekB.year) {
+                        return weekA.year - weekB.year; // Sort by year first
+                    }
+                    return weekA.week - weekB.week; // Then by week number
+                });
+
+                const weeklyContainer = $('#weeklyButtonContainer');
+                weeklyContainer.empty();
+
+                availablePeriods.weeks.forEach(week => {
+                    const [_, weekNumber, year] = week.match(/Week (\d+), (\d+)/); // Extract week & year
+
+                    const button = $(`
+<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 week-button"
+data-week="${weekNumber}" data-year="${year}">
+${week}
+</button>
+`);
+                    weeklyContainer.append(button);
+                });
+
+                const monthContainer = $('#monthlyButtonContainer');
+                monthContainer.empty();
+
+                console.log("Appending Month Buttons...");
+
+                availablePeriods.months.forEach(month => {
+                    console.log("Processing Month:", month.name); // Debugging
+
+                    const button = $(`
+<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 month-button" 
+data-month="${month.month_number}" data-year="${month.year}">
+${month.name}
+</button>
+`);
+                    monthContainer.append(button);
+                });
+
+                console.log("Final HTML inside monthlyButtonContainer:", monthContainer.html());
+
+
+                const quarterlyContainer = $('#quarterlyButtonContainer');
+                quarterlyContainer.empty();
+
+                availablePeriods.quarters.forEach(quarter => {
+                    const button = $(`
+<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 quarter-button" 
+data-quarter="${quarter.quarter}" data-year="${quarter.year}">
+${quarter.name}
+</button>
+`);
+                    quarterlyContainer.append(button);
+                });
+
+                // Update Years
+                const yearContainer = $('#yearlyButtonContainer');
+                yearContainer.empty();
+                availablePeriods.years.forEach(year => {
+                    const button = $(`<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 year-button" data-year="${year}">
+${year}
+</button>`);
+                    yearContainer.append(button);
+                });
+            }
+
+            $('#periodSelect').on('change', function() {
+                let selectedDay = null;
+                let selectedWeek = null;
+                let singleyear = null;
+                let selectedMonth = null;
+                let selectedQuarter = null;
+                let selectedYear = null;
+                const selectedPeriod = $(this).val();
+                console.log(selectedPeriod)
+                const periods = ['daily', 'weekly', 'monthly', 'quarterly', 'yearly'];
+
+                // Hide all period containers
+                periods.forEach(period => {
+                    $(`#${period}ButtonContainer`).addClass('d-none');
+                });
+
+                // Show the selected period container
+                if (selectedPeriod) {
+                    $(`#${selectedPeriod.toLowerCase()}ButtonContainer`).removeClass('d-none');
+                }
+                // fetchAvailablePeriods();
+            });
+
+            // $('#fromDate').on('change', function() {
+            //     fetchAvailablePeriods();
+            // });
+
+            // $('#toDate').on('change', function() {
+            //     fetchAvailablePeriods();
+            // })
+            // });
+            // $(document).ready(function() {
+            let fhrTable;
+            let dataTable;
             let selectedDay = null;
             let selectedWeek = null;
+            let singleyear = null;
             let selectedMonth = null;
             let selectedQuarter = null;
             let selectedYear = null;
 
 
-            const monthly = [{
-                    name: 'Jan',
-                    value: 1
-                },
-                {
-                    name: 'Feb',
-                    value: 2
-                },
-                {
-                    name: 'Mar',
-                    value: 3
-                },
-                {
-                    name: 'Apr',
-                    value: 4
-                },
-                {
-                    name: 'May',
-                    value: 5
-                },
-                {
-                    name: 'Jun',
-                    value: 6
-                },
-                {
-                    name: 'Jul',
-                    value: 7
-                },
-                {
-                    name: 'Aug',
-                    value: 8
-                },
-                {
-                    name: 'Sep',
-                    value: 9
-                },
-                {
-                    name: 'Oct',
-                    value: 10
-                },
-                {
-                    name: 'Nov',
-                    value: 11
-                },
-                {
-                    name: 'Dec',
-                    value: 12
-                }
-            ];
-
-            // Generate buttons for each month
-            const container = $('#monthButtonContainer');
-            monthly.forEach((month) => {
-                const button = $(`<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 month-button" data-month="${month.value}">
-                        ${month.name}
-                      </button>`);
-                container.append(button);
-            });
-
-            // Generate buttons for each year (last 10 years)
-            const currentYear = new Date().getFullYear();
-            const yearContainer = $('#yearlyButtonContainer');
-            for (let i = currentYear; i >= currentYear - 2; i--) {
-                const button = $(`<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 year-button" data-year="${i}">
-                            ${i}
-                          </button>`);
-                yearContainer.append(button);
-            }
-            // Generate quarterly buttons
-            const quarters = [{
-                    name: 'Q1 (Jan-Mar)',
-                    value: 1
-                },
-                {
-                    name: 'Q2 (Apr-Jun)',
-                    value: 2
-                },
-                {
-                    name: 'Q3 (Jul-Sep)',
-                    value: 3
-                },
-                {
-                    name: 'Q4 (Oct-Dec)',
-                    value: 4
-                }
-            ];
-
-            const quarterlyContainer = $('#quarterlyButtonContainer');
-            quarters.forEach((quarter) => {
-                const button = $(`<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 quarter-button" data-quarter="${quarter.value}">
-                        ${quarter.name}
-                      </button>`);
-                quarterlyContainer.append(button);
-            });
-            // Week names array
-            const weekly = [{
-                    name: 'Week 1 (1-7)',
-                    value: 1
-                },
-                {
-                    name: 'Week 2 (8-14)',
-                    value: 2
-                },
-                {
-                    name: 'Week 3 (15-21)',
-                    value: 3
-                },
-                {
-                    name: 'Week 4 (22-28)',
-                    value: 4
-                },
-                {
-                    name: 'Week 5 (29-31)',
-                    value: 5
-                }
-            ];
-
-            // Generate buttons for each week
-            const weeklyContainer = $('#weeklyButtonContainer');
-            weekly.forEach((week) => {
-                const button = $(`<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 week-button" data-week="${week.value}">
-                            ${week.name}
-                          </button>`);
-                weeklyContainer.append(button);
-            });
-
-            // Day names array (Monday to Sunday)
-            const daysOfWeek = [{
-                    name: 'Monday',
-                    value: 1
-                },
-                {
-                    name: 'Tuesday',
-                    value: 2
-                },
-                {
-                    name: 'Wednesday',
-                    value: 3
-                },
-                {
-                    name: 'Thursday',
-                    value: 4
-                },
-                {
-                    name: 'Friday',
-                    value: 5
-                },
-                {
-                    name: 'Saturday',
-                    value: 6
-                },
-                {
-                    name: 'Sunday',
-                    value: 7
-                }
-            ];
-            // Generate buttons for each day of the week
-            const dailyContainer = $('#dailyButtonContainer');
-            daysOfWeek.forEach((day) => {
-                const button = $(`<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 day-button" data-day="${day.value}">
-                            ${day.name}
-                          </button>`);
-                dailyContainer.append(button);
-            });
-
-            //     // Generate buttons for each day (1-31)
-            //     const dailyContainer = $('#dailyButtonContainer');
-            // for (let i = 1; i <= 31; i++) {
-            //     const button = $(`<button class="btn btn-primary mx-2 my-2 day-button" data-day="${i}">
-        //                         Day ${i}
-        //                       </button>`);
-            //     dailyContainer.append(button);
-            // }
-            // Handle dropdown change
             $('#periodSelect').on('change', function() {
                 const selectedPeriod = $(this).val();
 
                 if (selectedPeriod === 'Yearly') {
-                    $('#yearlyButtonContainer').removeClass('d-none');
-                    $('#monthButtonContainer, #quarterlyButtonContainer, #weeklyButtonContainer, #dailyButtonContainer')
-                        .addClass('d-none');
                     selectedMonth = null;
                     selectedQuarter = null;
                     selectedWeek = null;
                     selectedDay = null;
                 } else if (selectedPeriod === 'Monthly') {
-                    $('#monthButtonContainer').removeClass('d-none');
-                    $('#yearlyButtonContainer, #quarterlyButtonContainer, #weeklyButtonContainer, #dailyButtonContainer')
-                        .addClass('d-none');
                     selectedYear = null;
                     selectedQuarter = null;
                     selectedWeek = null;
                     selectedDay = null;
                 } else if (selectedPeriod === 'Quarterly') {
-                    $('#quarterlyButtonContainer').removeClass('d-none');
-                    $('#yearlyButtonContainer, #monthButtonContainer, #weeklyButtonContainer, #dailyButtonContainer')
-                        .addClass('d-none');
                     selectedYear = null;
                     selectedMonth = null;
                     selectedWeek = null;
                     selectedDay = null;
                 } else if (selectedPeriod === 'Weekly') {
-                    $('#weeklyButtonContainer').removeClass('d-none');
-                    $('#yearlyButtonContainer, #monthButtonContainer, #quarterlyButtonContainer, #dailyButtonContainer')
-                        .addClass('d-none');
                     selectedYear = null;
                     selectedMonth = null;
                     selectedQuarter = null;
                     selectedDay = null;
                 } else if (selectedPeriod === 'Daily') {
-                    $('#dailyButtonContainer').removeClass('d-none');
-                    $('#yearlyButtonContainer, #monthButtonContainer, #quarterlyButtonContainer, #weeklyButtonContainer')
-                        .addClass('d-none');
                     selectedYear = null;
                     selectedMonth = null;
                     selectedQuarter = null;
                     selectedWeek = null;
                 } else {
-                    // Hide all if no valid option is selected
-                    $('#yearlyButtonContainer, #monthButtonContainer, #quarterlyButtonContainer, #weeklyButtonContainer, #dailyButtonContainer')
-                        .addClass('d-none');
                     selectedYear = null;
                     selectedMonth = null;
                     selectedQuarter = null;
                     selectedWeek = null;
                     selectedDay = null;
+                    singleyear = null;
                 }
 
 
@@ -928,8 +911,7 @@
                 }
 
                 fhrTable = $('#airlineFHRTable').DataTable({
-                    processing: true,
-                    serverSide: false,
+
                     searching: true,
                     enableExport: true,
                     paging: true,
@@ -989,7 +971,9 @@
                             d.fromDate = $('#fromDate').val();
                             d.toDate = $('#toDate').val();
                             d.year = $('#yearSelect').val();
+                            d.singleyear = singleyear;
                             d.month = $('#monthSelect').val();
+                            d.singlemonth = $('#month1').val();
                             d.yearly = selectedYear;
                             d.monthly = selectedMonth;
                             d.quarterly = selectedQuarter;
@@ -997,7 +981,8 @@
                             d.daily = selectedDay;
                         },
                     },
-
+                    processing: true,
+                    serverSide: false,
                     columns: [{
                             data: 'flight_datetime',
                             name: 'flight_datetime'
@@ -1017,12 +1002,6 @@
                         {
                             data: 'std',
                             name: 'std',
-                            // render: function(data, type, row) {
-                            //     return new Date(data).toLocaleTimeString('en-GB', {
-                            //         hour: '2-digit',
-                            //         minute: '2-digit'
-                            //     });
-                            // }
                         },
                         {
                             data: 'fo',
@@ -1035,12 +1014,6 @@
                         {
                             data: 'statime',
                             name: 'statime',
-                            // render: function(data, type, row) {
-                            //     return new Date(data).toLocaleTimeString('en-GB', {
-                            //         hour: '2-digit',
-                            //         minute: '2-digit'
-                            //     });
-                            // }
                         },
                         {
                             data: 'ACR',
@@ -1053,22 +1026,10 @@
                         {
                             data: 'atatime',
                             name: 'atatime',
-                            // render: function(data, type, row) {
-                            //     return data ? new Date(data).toLocaleTimeString('en-GB', {
-                            //         hour: '2-digit',
-                            //         minute: '2-digit'
-                            //     }) : '';
-                            // }
                         },
                         {
                             data: 'atd',
                             name: 'atd',
-                            // render: function(data, type, row) {
-                            //     return data ? new Date(data).toLocaleTimeString('en-GB', {
-                            //         hour: '2-digit',
-                            //         minute: '2-digit'
-                            //     }) : '';
-                            // }
                         },
                         {
                             data: 'delay_type',
@@ -1079,12 +1040,12 @@
                                 return data || ' ';
                             },
                             name: 'delay_type',
-                            class:'redTime'
+                            class: 'redTime'
                         },
                         {
                             data: 'delay_time_combined',
                             name: 'delay_time',
-                            class:'redTime',
+                            class: 'redTime',
                             render: function(data, type, row) {
                                 if (data && data.length === 4) {
                                     return `${data.substring(0, 2)}:${data.substring(2, 4)}`; // Format to 00:28
@@ -1116,6 +1077,9 @@
                             }
                         },
                     ],
+                    language: {
+                        info: "Showing _START_ to _END_ of _TOTAL_ flights",
+                    },
                 });
             }
             initializeFHRDataTable();
@@ -1125,10 +1089,9 @@
                 if ($.fn.DataTable.isDataTable('#airlineFHRTable')) {
                     $('#airlineFHRTable').DataTable().destroy();
                 }
-
                 initializeFHRDataTable();
                 $('#tableContainer').show();
-
+                fetchAvailablePeriods();
             });
             $('.exportCsv').on('click', function() {
                 fhrTable.button('.buttons-csv').trigger(); // Trigger CSV export
@@ -1156,12 +1119,39 @@
                 $('#fromDate').val('');
                 $('#toDate').val('');
                 $('#periodSelect').val('');
-                $('#yearlyButtonContainer,#monthButtonContainer, #quarterlyButtonContainer, #weeklyButtonContainer, #dailyButtonContainer')
+                $('#month1').val('');
+                $('#periodSelect option[value="Yearly"]').prop('disabled', false);
+                $('#periodSelect option[value="Weekly"]').prop('disabled', false);
+                $('#yearlyButtonContainer,#monthlyButtonContainer, #quarterlyButtonContainer, #weeklyButtonContainer, #dailyButtonContainer')
                     .addClass('d-none');
                 $('#tableContainer').hide();
                 if ($.fn.DataTable.isDataTable('#airlineFHRTable')) {
                     $('#airlineFHRTable').DataTable().destroy();
                 }
+                // Reset period selection dropdown
+                $('#periodSelect').val('').trigger('change');
+
+                // Hide all period containers
+                const periods = ['daily', 'weekly', 'monthly', 'quarterly', 'yearly'];
+                periods.forEach(period => {
+                    $(`#${period}ButtonContainer`).addClass('d-none');
+                });
+                selectedYear = null;
+                selectedMonth = null;
+                selectedQuarter = null;
+                selectedWeek = null;
+                selectedDay = null;
+                singleyear = null;
+                // Optionally, clear previously fetched data
+                $('#monthButtonContainer').empty();
+                $('#weeklyButtonContainer').empty();
+                $('#quarterlyButtonContainer').empty();
+                $('#yearlyButtonContainer').empty();
+                $('#dailyButtonContainer').empty();
+
+                // Fetch available periods again (if necessary)
+                fetchAvailablePeriods();
+
             });
 
 
@@ -1173,43 +1163,47 @@
 
             // Handle month button click
             $(document).on('click', '.month-button', function() {
-                selectedMonth = $(this).data(
-                    'month'); // Update selectedMonth with the clicked month's value
-                $('.month-button').removeClass('active'); // Remove active class from all buttons
-                $(this).addClass('active'); // Add active class to the clicked button
-
-                console.log('Selected Month:', selectedMonth); // Debugging output
-
-                // table.ajax.reload(); // Automatically reload the table
+                selectedMonth = $(this).data('month');
+                singleyear = $(this).data('year'); // Capture the selected year
+                $('.month-button').removeClass('active');
+                $(this).addClass('active');
+                console.log('Selected Month:', selectedMonth, 'Year:', selectedYear);
+                initializeFHRDataTable();
+                table.ajax.reload();
             });
 
             $(document).on('click', '.year-button', function() {
                 selectedYear = $(this).data('year'); // Set selectedYear
                 $('.year-button').removeClass('active'); // Highlight the selected button
                 $(this).addClass('active');
-                console.log('Selected Year:', selectedYear); // Debugging output
-                // table.ajax.reload(); // Automatically reload the table
+                console.log('Selected Year:', selectedYear); // Debugging 
+                initializeFHRDataTable();
+                table.ajax.reload(); // Automatically reload the table
 
             });
 
             $(document).on('click', '.quarter-button', function() {
                 selectedQuarter = $(this).data('quarter');
+                singleyear = $(this).data('year');
+
                 $('.quarter-button').removeClass('active');
                 $(this).addClass('active');
 
-                console.log('Selected Quarter:', selectedQuarter);
+                console.log('Selected Quarter:', selectedQuarter, 'Year:', selectedYear);
+                initializeFHRDataTable();
 
-                // table.ajax.reload();
+                table.ajax.reload();
             });
 
             // Handle week button click
             $(document).on('click', '.week-button', function() {
                 selectedWeek = $(this).data('week');
+                singleyear = $(this).data('year');
                 $('.week-button').removeClass('active');
                 $(this).addClass('active');
-
-                console.log('Selected Week:', selectedWeek);
-                // table.ajax.reload();
+                console.log('Selected Week:', selectedWeek, singleyear);
+                initializeFHRDataTable();
+                table.ajax.reload();
             });
 
 
@@ -1218,7 +1212,8 @@
                 $('.day-button').removeClass('active');
                 $(this).addClass('active');
                 console.log('Selected Day:', selectedDay);
-                // table.ajax.reload();
+                initializeFHRDataTable();
+                table.ajax.reload();
             });
             $(document).ready(function() {
 
@@ -1254,29 +1249,133 @@
                 });
             });
 
-
             $(document).ready(function() {
                 $('#selectContainer1').show();
                 $('#selectContainer4').show();
 
-                $('input[name="filterOption"]').on('change', function() {
-                    // Hide all content
-                    $('#selectContainer2').hide();
-                    $('#selectContainer3').hide();
+                // Listen for changes in the period select dropdown
+                // $('#periodSelect').on('change', function() {
+                //     let selectedPeriod = $(this).val(); // Get the selected period
+                //     console.log(selectedPeriod + ' selected');
 
-                    // Show the content corresponding to the checked radio button
-                    if ($(this).attr('id') === 'radio1') {
+                //     // Get the value of the selected radio button
+                //     let selectedRadio = $('input[name="filterOption"]:checked').val();
+                //     console.log('Selected Radio Button:', selectedRadio);
+
+                //     if (selectedPeriod === 'Monthly' || selectedPeriod === 'Quarterly' ||
+                //         selectedPeriod === 'Weekly' || selectedPeriod === 'Daily' ||
+                //         selectedPeriod === 'Yearly') {
+                //         $('#selectContainer2').hide();
+                //         $('#selectContainer1').show();
+                //         $('#yearSelect').multiselect('reset'); // Reset multiselect
+
+                //         if (selectedPeriod === 'Monthly' || selectedPeriod === 'Daily') {
+                //             $('#selectContainer4').show();
+                //             $('#selectContainer3').hide();
+                //             $('#monthSelect').multiselect('reset');
+
+                //             // Check the radio button value and enable/disable #month1
+                //             if (selectedRadio === "datepickerRadio") {
+                //                 $('#month1').prop('disabled', true);
+                //                 $('#month1').val('');
+                //                 $('#yearSelect1').val('');
+                //                 console.log("datepickerRadio selected: #month1 disabled");
+
+                //             } else if (selectedRadio === "radio1") {
+                //                 $('#month1').prop('disabled', false);
+                //                 console.log("radio1 selected: #month1 enabled");
+                //             }
+
+                //         } else {
+                //             if (selectedRadio === "radio1") {
+                //                 $('#selectContainer3').show();
+                //                 $('#selectContainer4').hide();
+                //                 $('#month1').prop('disabled', false);
+                //                 console.log("radio1 selected: #month1 enabled");
+                //             } else if (selectedRadio === "datepickerRadio") {
+                //                 $('#month1').prop('disabled', true);
+                //                 console.log("datepickerRadio selected: #month1 disabled");
+                //             }
+                //         }
+                //     } else {
+                //         $('#selectContainer2').show();
+                //         $('#selectContainer3').show();
+                //         $('#selectContainer1').hide();
+                //         $('#selectContainer4').hide();
+                //         $('.datepicker').prop('disabled', true).val('');
+                //         console.log("Other period selected: Containers adjusted");
+                //     }
+                // });
+
+                // $(document).ready(function() {
+                //     $('#selectContainer1').show();
+                //     $('#selectContainer4').show();
+
+                //     // Listen for changes in the period select dropdown
+                //     $('#periodSelect').on('change', function() {
+                //         let selectedPeriod = $(this).val(); // Get the selected period
+                //         console.log(selectedPeriod + ' selected');
+
+                //         if (selectedPeriod === 'Monthly' || selectedPeriod === 'Quarterly' ||
+                //             selectedPeriod === 'Weekly' || selectedPeriod === 'Daily' ||
+                //             selectedPeriod === 'Yearly') {
+                //             $('#selectContainer2').hide();
+                //             $('#selectContainer1').show();
+                //             $('#yearSelect').multiselect('reset');
+                //              // Reset multiselect
+                //             if (selectedPeriod === 'Monthly' || selectedPeriod === 'Daily') {
+                //                 $('#selectContainer4').show();
+                //                 $('#selectContainer3').hide();
+                //                 $('#monthSelect').multiselect('reset');
+
+                //                 if ($('input[name="filterOption"]:checked').val() === "datepickerRadio") {
+                //                     $('#month1').prop('disabled', true);
+                //                     $('#month1').val('');
+                //                     $('#yearSelect1').val('');
+                //                     console.log("datepickerRadio");
+                //                 }
+                //                 if ($('input[name="filterOption"]:checked').val() === "radio1") {
+                //                     $('#month1').prop('disabled', false);
+                //                     console.log("radio1");
+
+                //                 }   
+
+                //             } else {
+                //                 $('#selectContainer3').show();
+                //                 $('#selectContainer4').hide();
+                //                 if ($('input[name="filterOption"]:checked').val() === "radio1") {
+                //                     $('#month1').prop('disabled', false);
+                //                 }                        }
+                //         } else {
+                //             $('#selectContainer2').show();
+                //             $('#selectContainer3').show();
+                //             $('#selectContainer1').hide();
+                //             $('#selectContainer4').hide();
+                //             $('.datepicker').prop('disabled', true).val('');
+                //         }
+                //     });
+
+                // Listen for changes in the filter option (radio buttons)
+                $('input[name="filterOption"]').on('change', function() {
+                    let selectedFilter = $(this).attr('id'); // Get selected radio button ID
+                    let selectedPeriod = $('#periodSelect').val(); // Get the selected period
+
+                    if (selectedFilter === 'radio1') {
+                        // Period-based filtering
                         $('#selectContainer2').show();
                         $('#selectContainer3').show();
-                        $('#selectContainer1').hide();
                         $('#selectContainer4').hide();
-                        $('.datepicker').prop('disabled', true);
-                        $('.datepicker').val('');
+                        $('#selectContainer1').hide();
+                        $('.datepicker').prop('disabled', true).val('');
 
-                    } else if ($(this).attr('id') === 'datepickerRadio') {
-                        $('#selectContainer1').show();
+                    } else if (selectedFilter === 'datepickerRadio') {
+                        $('#selectContainer2').hide();
+                        $('#selectContainer3').hide();
                         $('#selectContainer4').show();
+                        $('#selectContainer1').show();
+                        $('#yearSelect1').prop('disabled', true);
                         $('.datepicker').prop('disabled', false);
+                        $('#month1').prop('disabled', true);
 
                     }
                 });
@@ -1313,32 +1412,35 @@
             $(document).ready(function() {
                 $('#yearSelect, #monthSelect').multiselect();
 
-                $('#periodSelect').on('change', function() {
-                    $('#yearSelect, #monthSelect').multiselect('reset');
-                    $('#fromDate, #toDate ').val('');
-                });
-                $('#yearSelect').on('change', function() {
-                    $('#yearlyButtonContainer')
-                        .addClass('d-none');
-                    $('#periodSelect').val('');
-                });
-                $('#monthSelect').on('change', function() {
-                    $('#monthButtonContainer')
-                        .addClass('d-none');
-                    $('#periodSelect').val('');
-                });
-                $('#fromDate').on('click', function() {
-                    $('#yearlyButtonContainer')
-                        .addClass('d-none');
-                    $('#periodSelect').val('');
-                });
-                $('#toDate').on('click', function() {
-                    $('#yearlyButtonContainer')
-                        .addClass('d-none');
-                    $('#periodSelect').val('');
-                })
+                // $('#periodSelect').on('change', function() {
+                //     // $('#yearSelect, #monthSelect').multiselect('reset');
+                //     // $('#fromDate, #toDate ').val('');
+                // });
+                // $('#periodSelect').on('change', function() {
+                //     let selectedPeriod = $(this).val(); // Get the selected value
+                //     console.log(selectedPeriod + ' selected');
+
+                //     if (selectedPeriod === 'Monthly' || selectedPeriod === 'Quarterly' ||
+                //         selectedPeriod === 'Weekly' || selectedPeriod === 'Daily') {
+                //         $('#selectContainer2').hide(); // Hide multiselect container
+                //         $('#selectContainer1').show(); // Show single-select container
+                //         $('#yearSelect').multiselect('reset'); // Reset multiselect
+                //     }
+                // });
+
+
+
+                // generateWeeklyButtons(selectedYear);
+
+
+
+
                 $('#datepickerRadio').on('change', function() {
+                    // $('#periodSelect option[value="Weekly"]').prop('disabled', true);
+                    // $('#weeklyButtonContainer')
+                    // .addClass('d-none');
                     $('#yearSelect, #monthSelect').multiselect('reset');
+                    // $('#periodSelect option[value="Yearly"]').prop('disabled', false);
                 });
             });
 
