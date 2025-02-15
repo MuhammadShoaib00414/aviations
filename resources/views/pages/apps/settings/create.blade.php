@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Setting
+    Setting
     @endsection
     <style>
         #dashboardTable tr {
@@ -19,191 +19,91 @@
             </ul>
         </div>
     </div>
-
-    <div class="row align-items-center">
-        <div class="col-lg-3 col-sm-6 mt-3">
-            <div class="d-flex">
-                <label class="w-115px text-end pe-3">Template Name</label>
-                <input type="text" class="input rounded w-150px">
+    <form action="{{ route('admin.settings.store') }}" method="POST">
+        @csrf
+        <div class="row">
+            <div class="col-lg-3 col-sm-6 mt-3">
+                <div class="d-flex">
+                    <label class="w-115px text-end pe-3">Template Name</label>
+                    <input type="text" name="template_name" class="input rounded w-150px" required>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 mt-3">
+                <div class="d-flex">
+                    <label class="w-100px text-end pe-3">Select Role</label>
+                    <select name="role_id" class="input rounded w-150px" required>
+                        <option value="">Select Role</option>
+                        @foreach($roles as $role)
+                            <option 
+                                value="{{ $role->id }}"
+                                {{ $role->has_template ? 'disabled' : '' }}
+                                {{ $role->has_template ? 'class=text-muted' : '' }}
+                            >
+                                {{ $role->name }} {{ $role->has_template ? '(Template Exists)' : '' }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                @if(session('error'))
+                <div class="alert alert-danger">
+                    {{ session('error') }}
+                </div>
+                @endif
             </div>
         </div>
-        <div class="col-lg-3 col-sm-6 mt-3">
-            <div class="d-flex">
-                <label class="w-100px text-end pe-3">Select Role</label>
-                <select type="text" class="input rounded w-150px"></select>
 
-            </div>
-        </div>
-        <div class="col-lg-6 col-sm-6 mt-3">
-            <div class="d-flex justify-content-end">
-                <button type="submit"
-                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center px-1">Save<i class="fa-save fa-solid"></i></button>
-            </div>
-        </div>
-    </div>
-    <div class="data-table table-responsive">
-        <table class="table dataTable no-footer mt-4 tableStandard" id="dashboardTable">
-            <thead>
-                <tr>
-                    <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                    <th class="text-center align-middle text-nowrap px-5">Title</th>
-                    <th class="text-center align-middle text-nowrap px-5">Status</th>
-                    <th class="text-center align-middle text-nowrap px-5">Position</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td class="">1</td>
-                    <td class="w-75">Safety & Security</td>
-                    <td class="text-center">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
-                            <label class="form-check-label mt-1" for="flexSwitchCheckDefault"
-                                style="transform: none !important">On</label>
-                        </div>
-                    </td>
-                    <td class="text-center"><input class="input rounded w-100px"></td>
-                </tr>
-                <tr>
-                    <td class="">2</td>
-                    <td class="w-75">Read & Sign</td>
-                    <td class="text-center">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
-                            <label class="form-check-label mt-1" for="flexSwitchCheckDefault"
-                                style="transform: none !important">On</label>
-                        </div>
-                    </td>
-                    <td class="text-center"><input class="input rounded w-100px"></td>
-                </tr>
-                <tr>
-                    <td class="">3</td>
-                    <td class="w-75">License / Approval</td>
-                    <td class="text-center">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
-                            <label class="form-check-label mt-1" for="flexSwitchCheckDefault"
-                                style="transform: none !important">On</label>
-                        </div>
-                    </td>
-                    <td class="text-center"><input class="input rounded w-100px"></td>
-                </tr>
-                <tr>
-                    <td class="">4</td>
-                    <td class="w-75">OTP By Station</td>
-                    <td class="text-center">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
-                            <label class="form-check-label mt-1" for="flexSwitchCheckDefault"
-                                style="transform: none !important">On</label>
-                        </div>
-                    </td>
-                    <td class="text-center"><input class="input rounded w-100px"></td>
-                </tr>
-                <tr>
-                    <td class="">5</td>
-                    <td class="w-75">Attendence</td>
-                    <td class="text-center">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
-                            <label class="form-check-label mt-1" for="flexSwitchCheckDefault"
-                                style="transform: none !important">On</label>
-                        </div>
-                    </td>
-                    <td class="text-center"><input class="input rounded w-100px"></td>
-                </tr>
-                <tr>
-                    <td class="">6</td>
-                    <td class="w-75">OTP By Airline - Departure</td>
-                    <td class="text-center">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
-                            <label class="form-check-label mt-1" for="flexSwitchCheckDefault"
-                                style="transform: none !important">On</label>
-                        </div>
-                    </td>
-                    <td class="text-center"><input class="input rounded w-100px"></td>
-                </tr>
-                <tr>
-                    <td class="">7</td>
-                    <td class="w-75">Total Searched Flights</td>
-                    <td class="text-center">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch"
-                                id="flexSwitchCheckDefault">
-                            <label class="form-check-label mt-1" for="flexSwitchCheckDefault"
-                                style="transform: none !important">On</label>
-                        </div>
-                    </td>
-                    <td class="text-center"><input class="input rounded w-100px"></td>
-                </tr>
-                <tr>
-                    <td class="">8</td>
-                    <td class="w-75">Current Affairs</td>
-                    <td class="text-center">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch"
-                                id="flexSwitchCheckDefault">
-                            <label class="form-check-label mt-1" for="flexSwitchCheckDefault"
-                                style="transform: none !important">On</label>
-                        </div>
-                    </td>
-                    <td class="text-center"><input class="input rounded w-100px"></td>
-                </tr>
-                <tr>
-                    <td class="">9</td>
-                    <td class="w-75">Quick Links</td>
-                    <td class="text-center">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch"
-                                id="flexSwitchCheckDefault">
-                            <label class="form-check-label mt-1" for="flexSwitchCheckDefault"
-                                style="transform: none !important">On</label>
-                        </div>
-                    </td>
-                    <td class="text-center"><input class="input rounded w-100px"></td>
-                </tr>
-                <tr>
-                    <td class="">10</td>
-                    <td class="w-75">Today Tasks</td>
-                    <td class="text-center">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch"
-                                id="flexSwitchCheckDefault">
-                            <label class="form-check-label mt-1" for="flexSwitchCheckDefault"
-                                style="transform: none !important">On</label>
-                        </div>
-                    </td>
-                    <td class="text-center"><input class="input rounded w-100px"></td>
-                </tr>
-                <tr>
-                    <td class="">11</td>
-                    <td class="w-75">Today's Announcement</td>
-                    <td class="text-center">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch"
-                                id="flexSwitchCheckDefault">
-                            <label class="form-check-label mt-1" for="flexSwitchCheckDefault"
-                                style="transform: none !important">On</label>
-                        </div>
-                    </td>
-                    <td class="text-center"><input class="input rounded w-100px"></td>
-                </tr>
-                <tr>
-                    <td class="">12</td>
-                    <td class="w-75">Calender</td>
-                    <td class="text-center">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch"
-                                id="flexSwitchCheckDefault">
-                            <label class="form-check-label mt-1" for="flexSwitchCheckDefault"
-                                style="transform: none !important">On</label>
-                        </div>
-                    </td>
-                    <td class="text-center"><input class="input rounded w-100px"></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+        <div class="data-table table-responsive">
 
+            <table class="table dataTable no-footer mt-4 tableStandard" id="dashboardTable">
+                <thead>
+                    <tr>
+                        <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                        <th class="text-center align-middle text-nowrap px-5">Title</th>
+                        <th class="text-center align-middle text-nowrap px-5">Status</th>
+                        <th class="text-center align-middle text-nowrap px-5">Position</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($sections as $index => $section)
+                    <tr>
+                        <td class="">{{ $index + 1 }}</td>
+                        <td class="w-75">{{ $section['title'] }}</td>
+                        <td class="text-center">
+                            <div class="form-check form-switch">
+                                <input type="hidden" name="sections[{{ $index }}][title]" value="{{ $section['title'] }}">
+                                <input type="checkbox" name="sections[{{ $index }}][status]"
+                                    class="form-check-input" value="1">
+                                <label class="form-check-label">On/Off</label>
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            <input type="number" name="sections[{{ $index }}][position]"
+                                class="input rounded w-100px" min="1">
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+            <!-- Add this after the table but before the submit button -->
+            <div class="row mt-4">
+                <div class="col-lg-3 col-sm-6">
+                    <div class="d-flex">
+                        <label class="w-115px text-end pe-3">Logout Time</label>
+                        <select name="logout_time" class="input rounded w-150px" required>
+                            <option value="">Select Time</option>
+                            <option value="15">15 Minutes</option>
+                            <option value="30">30 Minutes</option>
+                            <option value="45">45 Minutes</option>
+                            <option value="60">1 Hour</option>
+                            <option value="120">2 Hours</option>
+                            <option value="180">3 Hours</option>
+                            <option value="240">4 Hours</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        
+
+            <button type="submit" class="btn btn-primary">Save Template</button>
+    </form>
 </x-default-layout>

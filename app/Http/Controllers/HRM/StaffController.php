@@ -100,6 +100,7 @@ class StaffController extends Controller
         // dd($employee);
 
         if (!$employee || !$employee->user || !$employee->user->role) {
+            Flasher::addError('Error: Please assign a role to the user.'); // Error message for Flasher
             return response()->json(['error' => 'Role not found'], 403);
         }
 

@@ -52,11 +52,6 @@ class UserManagementController extends Controller
         $departments = Department::all();
         $roles = ModelsRole::all();
 
-        // Filter roles to exclude specific patterns
-        // $filteredRoles = $roles->filter(function ($role) {
-        //     return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name);
-        // });
-
         $filteredRoles = $roles->filter(function ($role) {
             return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
         });

@@ -5,6 +5,9 @@
     @section('breadcrumbs')
         {{ Breadcrumbs::render('dashboard') }}
     @endsection
+    <script>
+        const sections = @json($sections);
+    </script>
     <div id="flash-message-container">
         {!! Flasher::render() !!} <!-- Initial message rendering if available -->
     </div>
@@ -27,7 +30,7 @@
 
 
         <!--begin::Col-->
-        <div class="col-xl-4 mb-md-2 mb-xl-4">
+        <div class="col-xl-4 mb-md-2 mb-xl-4" id="safety_security">
             <!--begin::Table widget 14-->
             <div class="card h-md-100">
                 <!--begin::Header-->
@@ -113,7 +116,7 @@
         </div>
         <!--end::Col-->
         <!--begin::Col-->
-        <div class="col-xl-4 mb-md-2 mb-xl-4">
+        <div class="col-xl-4 mb-md-2 mb-xl-4" id="read_sign">
             <!--begin::Card widget 17-->
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
@@ -145,7 +148,7 @@
         </div>
         <!--end::Col-->
         <!--begin::Col-->
-        <div class="col-xl-4 mb-md-2 mb-xl-4">
+        <div class="col-xl-4 mb-md-2 mb-xl-4" id="license_approval">
             <!--begin::Chart widget 24-->
             <div class="card card-flush h-md-100">
                 <!--begin::Header-->
@@ -213,7 +216,7 @@
         </div>
         <!--end::Col-->
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="attendence">
             <!--begin::List widget 26-->
             <div class="card card-flush h-lg-100 h-100">
                 <!--begin::Header-->
@@ -308,7 +311,7 @@
     <div class="row g-5 g-xl-3">
 
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 ">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 " id="current_affairs">
             <!--begin::Chart Widget 35-->
             <div class="card card-flush  h-md-100 ">
                 <!--begin::Header-->
@@ -337,7 +340,7 @@
             <!--end::Chart Widget 35-->
         </div>
         <!--end::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="today_announcement">
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
                 <div class="card-header flex-nowrap pt-0">
@@ -415,7 +418,7 @@
 
         </div>
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 ">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 " id="quick_links">
             <!--begin::Chart Widget 35-->
             <div class="card card-flush  h-md-100 ">
                 <!--begin::Header-->
@@ -493,7 +496,7 @@
     <!--end::Row-->
     <div class="row g-5 g-xl-3 ">
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="today_tasks">
             <!--begin::Card widget 17-->
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
@@ -618,7 +621,7 @@
             <!--end::Card widget 17-->
             <!--begin::Col-->
         </div>
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="my_leaves">
             <!--begin::List widget 26-->
             <div class="card card-flush  h-lg-100">
                 <!--begin::Header-->
@@ -690,7 +693,7 @@
             <!--end::LIst widget 26-->
         </div>
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="calender">
             <!--begin::Table widget 14-->
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
@@ -1407,7 +1410,7 @@
             </div>
         </div>
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="upcoming_holidays">
             <!--begin::Chart widget 24-->
             <div class="card card-flush max-height-scrool h-lg-100">
                 <!--begin::Header-->
@@ -1798,6 +1801,58 @@
             $('.file-input').val(null);
             $('.file-msg').text('or drop files here');
             $('.item-delete').css('display', 'none');
+        });
+
+        $(document).ready(function() {
+            const sectionToId = {
+                'Safety & Security': 'safety_security',
+                'Read & Sign': 'read_sign',
+                'License / Approval': 'license_approval',
+                'OTP By Station': 'otpByStation',
+                'Attendance': 'attendence',
+                'OTP By Airline - Departure': 'otpByAirline',
+                'Total Searched Flights': 'total_searched_flights',
+                'Current Affairs': 'current_affairs',
+                'Quick Links': 'quick_links',
+                'Today Tasks': 'today_tasks',
+                "Today Announcement": 'today_announcement',
+                'My Leaves': 'my_leaves',
+                'Calender': 'calender',
+                'Upcoming Holidays': 'upcoming_holidays',
+
+            };
+
+            const $container = $('#safety_security').parent();
+            const $row = $('<div>').addClass('row');
+
+            const sortedSections = sections
+                .filter(section => section.status === "1" || section.status === true)
+                .sort((a, b) => {
+                    const posA = parseInt(a.position) || 999;
+                    const posB = parseInt(b.position) || 999;
+                    return posA - posB;
+                });
+
+            sections.forEach(section => {
+                const divId = sectionToId[section.title];
+                if (divId) {
+                    if (section.status !== "1" && section.status !== true) {
+                        $(`#${divId}`).hide();
+                    }
+                }
+            });
+
+            sortedSections.forEach(section => {
+                const divId = sectionToId[section.title];
+                if (divId) {
+                    const $div = $(`#${divId}`);
+                    if ($div.length) {
+                        $div.detach().appendTo($row);
+                    }
+                }
+            });
+
+            $container.empty().append($row);
         });
     </script>
 
