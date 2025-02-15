@@ -15,10 +15,33 @@ use Illuminate\Support\Facades\Http;
 
 class AttendaceController extends Controller
 {
+    public function checkVpn($ip)
+    {
+        $apiKey = config('services.vpn_checker.key'); // Replace with your actual API key
+        $url = "https://vpnapi.io/api/{$ip}?key={$apiKey}";
+
+        $response = Http::get($url);
+
+        if ($response->successful()) {
+            $data = $response->json();
+            
+            // Check if it's a VPN or proxy
+            if ($data['security']['vpn'] || $data['security']['proxy'] || $data['security']['tor']) {
+                return true; // VPN or proxy detected
+            }
+        }
+
+        return false;
+    }
+
     //
     public function storeTimeIn(Request $request)
     {
+        $ip = "103.72.86.0";
 
+        if (self::checkVpn($ip)) {
+            return response()->json(['message' => 'VPN detected!'], 403);
+        }
 
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
