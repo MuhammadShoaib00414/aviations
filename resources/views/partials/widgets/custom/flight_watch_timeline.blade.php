@@ -444,9 +444,9 @@
                     var timelineData = getTimelineData();
                     if (timelineData.hasOwnProperty(formatedDate)) {
                         var flights = prepareDataForTimeline(timelineData[formatedDate]['timelineFlights'], true);
-                        if (flights.length) {
-                            let formattedStartDate  = formattedDate+ " 00:00:00";
-                            let formattedEndDate    = formattedDate+ " 23:59:59";
+                        // if (flights.length) {
+                            let formattedStartDate  = formatedDate+ " 00:00:00";
+                            let formattedEndDate    = formatedDate+ " 23:59:59";
                             timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
                             timeline.setData(flights);
                             timeline.redraw();
@@ -460,7 +460,7 @@
                             }
 
                             clearFlightInformationForm();
-                        }
+                        // }
                     } else {
                         let rangeChange = true;
                         customMethod(formatedDate,[],[],rangeChange)
@@ -473,8 +473,8 @@
 
             jQuery('.custom_date_selector').on('click', function(e) {
                 e.preventDefault();
-                    startInterval();
                 clearAjaxRequests();
+                startInterval();
                 let selected_date = jQuery(this).attr('id');
                 var currentDate = new Date(selected_date);
                 formatedDate = formatDate(currentDate);
@@ -602,6 +602,7 @@
         }
 
         function openModal(flightId) {
+            clearAjaxRequests();
             jQuery(".popupHtmlContent").empty();
             fetch("api/flight-watch/ajax-get-popup", {
                 headers: {
@@ -1200,7 +1201,10 @@
                 loadMessagesTable(responseData);
             });
             request.fail(function(jqXHR, textStatus) {
-                showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
+                if (textStatus !== "abort") { 
+                    toastr.error("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
+                }
+                // showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
             });
             request.always(function() {
                 loading.delay(2000).fadeOut(500);

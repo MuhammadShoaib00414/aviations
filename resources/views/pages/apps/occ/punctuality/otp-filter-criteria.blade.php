@@ -8,14 +8,6 @@
                 <hr class="m-0">
                 <div class="col-lg-2 col-sm-6 mt-4 ">
                     <label class="mb-0 w-60px ms-2">Airline</label>
-                    {{-- <select class="multiselect" id="airline_id" name="airline[]" multiple>
-
-                        @foreach ($airlines as $airline)
-                            <option value="{{ $airline->id }}">
-                                {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
-                            </option>
-                        @endforeach
-                    </select> --}}
                     <select autocomplete="off" class="input rounded" name="airline[]" data-close-on-select="false" data-placeholder="Select Options" data-allow-clear="true" id="airline" multiple="multiple">
                         <option value="select-all" class="airline-option">select all</option>
                         @foreach ($airlines as $airline)
@@ -26,21 +18,8 @@
 
                 <div class="col-lg-2 col-sm-6 mt-4  ">
                     <label class="mb-0 w-60px ms-2">Airport</label>
-                    {{-- <select class="multiselect" id="airport" name="airport[]" multiple>
-                        @foreach ($airports as $airport)
-                            <option value="{{ $airport->id }}">
-                                {{ $airport->iata_code }} | {{ $airport->icao_code }}
-                        @endforeach
-                    </select> --}}
-                    {{-- <select class="input  rounded h-25px multiselect" id="airport" name="airport_iata_code[]"
-                        multiple>
-                        @foreach ($handling as $codes)
-                            <option value="{{ $codes->iata_code }}">
-                                {{ $codes->icao_code }} | {{ $codes->iata_code }}</option>
-                        @endforeach
-                    </select> --}}
                     <select class="input rounded h-25px" id="airport" name="airport_iata_code[]" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
-                        <option value="select-all">Select All</option> 
+                        <option value="select-all">Select All</option>
                         @foreach ($handling as $codes)
                             <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}" data-iata="{{ $codes->iata_code }}">
                                 {{ $codes->icao_code }} | {{ $codes->iata_code }}
@@ -73,20 +52,11 @@
                 </div>
                 <div class="col-lg-2 col-sm-6 mt-4   ">
                     <label class="my-0 ms-2">To </label>
-                    {{-- <input class="datepicker input  rounded h-25px" id="toDate"> --}}
                     <input type="text" class="datepicker input rounded h-25px" id="toDate" name="date_to"
                         disabled>
                 </div>
                 <div class="col-lg-2 col-sm-6 mt-4 ">
                     <label class="mb-0 w-60px">Sector</label>
-
-                    {{-- <select class="multiselect" name="itinerary[]" multiple="multiple">
-                        @foreach ($flights->unique('itinerary') as $data)
-                            <option value="{{ $data->itinerary }}">
-                                {{ $data->itinerary }}
-                            </option>
-                        @endforeach
-                    </select> --}}
                     <select class="input rounded h-25px ms-2 multiselect" name="itinerary[]" id="itern"
                     multiple>
                     @foreach ($itineraries as $item)
@@ -419,22 +389,22 @@
     <script>
             $('#airport').select2({
         dropdownAutoWidth: true,
-        templateResult: formatAirportOption, 
+        templateResult: formatAirportOption,
         templateSelection: formatAirportSelection,
-        closeOnSelect: false 
+        closeOnSelect: false
     });
 
     function formatAirportOption(option) {
         if (!option.id) {
-            return option.text; 
+            return option.text;
         }
         if (option.text === "Select All") {
-            return $('<div class="airport-option">Select All</div>'); 
+            return $('<div class="airport-option">Select All</div>');
         } else {
             return $(
                 '<div class="airport-option">' +
-                '<span class="airport-option-icao">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
+                '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
                 '</div>'
             );
         }
@@ -443,16 +413,16 @@
 
     function formatAirportSelection(option) {
         if (!option.id) {
-            return option.text; 
+            return option.text;
         }
         if (option.text === "Select All") {
-            return "Select All"; 
+            return "Select All";
         } else {
             return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
         }
     }
 
- 
+
     $('#airport').on('select2:select', function (e) {
         const selectedValue = e.params.data.id;
         const $select = $(this);
@@ -549,7 +519,7 @@ if (numSelected > 0) {
 
     const currentDate = new Date();
     const currentYear = currentDate.getFullYear();
-    const currentMonth = currentDate.getMonth() + 1; 
+    const currentMonth = currentDate.getMonth() + 1;
     const currentDay = currentDate.getDate();
 
     yearSelect.value = currentYear;
@@ -597,7 +567,7 @@ if (numSelected > 0) {
         updatePeriodOptions(selectedYear, selectedMonth);
     });
 
-    updatePeriodOptions(currentYear, currentMonth); 
+    updatePeriodOptions(currentYear, currentMonth);
 });
 
         $('.multiselect').multiselect({
@@ -606,8 +576,8 @@ if (numSelected > 0) {
                 placeholder: 'Select',
                 search: 'Search'
             },
-            search: true, 
-            selectAll: true 
+            search: true,
+            selectAll: true
         });
 
 
@@ -1019,33 +989,33 @@ if (numSelected > 0) {
                 toDate.disabled = true;
                 $('#fromDate').val('');
                 $('#toDate').val('');
-                
+
                 monthSelect.disabled = false;
                 periodSelect.disabled = false;
             } else {
-                
+
                 fromDate.disabled = false;
                 toDate.disabled = false;
             }
         });
 
-       
+
         fromToRadio.addEventListener("change", function() {
             if (fromToRadio.checked) {
-                
+
                 yearSelect.value = "";
                 yearSelect.disabled = true;
 
-                
+
                 monthSelect.disabled = true;
                 periodSelect.disabled = true;
                 $('#monthSelect').val('');
                 $('#periodSelect').val('');
-               
+
                 fromDate.disabled = false;
                 toDate.disabled = false;
             } else {
-                
+
                 $('#fromDate').val('');
                 $('#toDate').val('');
                 monthSelect.disabled = false;

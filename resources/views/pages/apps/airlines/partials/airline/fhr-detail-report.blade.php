@@ -129,9 +129,10 @@
                                 @elseif($airline_operation_type === 'turnaround')
                                     <th class="text-center fs-xxl-6 fs-lg-8">Turnaround</th>
                                 @endif
-                            @else
+                            @elseif (!empty($inbound_pairing_flight) || !empty($outbound_pairing_flight))
                                 <th class="text-center fs-xxl-6 fs-lg-8 pb-2">Turnaround</th>
-
+                            @else
+                                <th class="text-center fs-xxl-6 fs-lg-8 pb-2">Departure</th>
                             @endif
 
                         </tr>
@@ -769,11 +770,17 @@
                                         @endif
                                         <td class=" text-center border-bottom border-5 border-white">
                                             <div class="d-flex justify-content-center">
-                                                <div style="background: #edeff5 !important;" class="w-55px h-20px">
-                                                    {{ ($flight->pax_a_booked ?? '0') +
-                                                        ($flight->pax_c_booked ?? '0') +
-                                                        ($flight->pax_w_booked ?? '0') +
-                                                        ($flight->pax_y_booked ?? '0') }}
+                                                @php
+                                                    $totalPax =
+                                                        ($flight->pax_a_booked ?? 0) +
+                                                        ($flight->pax_c_booked ?? 0) +
+                                                        ($flight->pax_w_booked ?? 0) +
+                                                        ($flight->pax_y_booked ?? 0);
+                                                @endphp
+                                                <div class="d-flex justify-content-center">
+                                                    <div style="background: #edeff5 !important;" class="w-55px h-20px">
+                                                        {{ $totalPax === 0 ? null : $totalPax }}
+                                                    </div>
                                                 </div>
                                             </div>
 
@@ -787,8 +794,11 @@
                                         </td>
                                         @if ($flight->pax_jmp_actual != null)
                                             <td class="text-center border-bottom border-5 border-light">
-                                                <div style="background: #edeff5 !important;" class="w-55px h-20px">
+                                                <div class="d-flex justify-content-center">
+                                                    <div style="background: #edeff5 !important;"
+                                                        class="w-55px h-20px">
 
+                                                    </div>
                                                 </div>
                                             </td>
                                         @endif
@@ -854,26 +864,32 @@
 
                                         <td class="text-center border-bottom border-5 border-white">
                                             <div class="d-flex justify-content-center">
-                                                <div style="background: #edeff5 !important;" class="w-55px h-20px">
-                                                    {{ (int) ($flight->pax_a_actual ?? 0) +
+                                                @php
+                                                    $totalPaxActual =
+                                                        (int) ($flight->pax_a_actual ?? 0) +
                                                         (int) ($flight->pax_c_actual ?? 0) +
                                                         (int) ($flight->pax_w_actual ?? 0) +
-                                                        (int) ($flight->pax_y_actual ?? 0) }}
+                                                        (int) ($flight->pax_y_actual ?? 0);
+                                                @endphp
+                                                <div style="background: #edeff5 !important;" class="w-55px h-20px">
+                                                    {{ $totalPaxActual === 0 ? null : $totalPaxActual }}
                                                 </div>
                                             </div>
-
                                         </td>
                                         <td class="text-center border-bottom border-5 border-white">
                                             <div class="d-flex justify-content-center">
                                                 <div style="background: #edeff5 !important;" class="w-55px h-20px">
-                                                    {{ $flight->pax_inf_actual ?? '' }}
+                                                    {{ $flight->pax_inf_actual == 0 ? '-' : $flight->pax_inf_actual }}
                                                 </div>
                                             </div>
                                         </td>
                                         @if ($flight->pax_jmp_actual != null)
                                             <td class="text-center border-bottom border-5 border-light">
-                                                <div style="background: #edeff5 !important;" class="w-55px h-20px">
-                                                    {{ $flight->pax_jmp_actual ?? '' }}
+                                                <div class="d-flex justify-content-center">
+                                                    <div style="background: #edeff5 !important;"
+                                                        class="w-55px h-20px">
+                                                        {{ $flight->pax_jmp_actual ?? '' }}
+                                                    </div>
                                                 </div>
                                             </td>
                                         @endif
@@ -896,7 +912,7 @@
                                 <tr>
                                     <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-1 pb-0 border-dark fw-semibold border-opacity-25"
                                         colspan="12">
-                                        <img src="{{asset('storage/uploads/sample/ICons/Payload.png')}}">
+                                        <img src="{{ asset('storage/uploads/sample/ICons/Payload.png') }}">
                                         <b>Payload
                                         </b>
                                     </th>
@@ -974,31 +990,33 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="text-center fs-7 ps-4">
-                                        {{ $flight->cargo_pcs ?? '' }}
+                                    <td class="text-center ps-4">
+                                        {{ $flight->cargo_pcs == 0 ? '-' : $flight->cargo_pcs }}
                                     </td>
-                                    <td class="text-center fs-7 border-end border-dark border-opacity-25 pe-4">
-                                        {{ $flight->cargo ?? '' }}
+                                    <td class="text-center border-end border-dark border-opacity-25 pe-4">
+                                        {{ $flight->cargo == 0 ? '-' : $flight->cargo }}
+
                                     </td>
-                                    <td class="text-center fs-7 ps-4">
-                                        {{ $flight->baggage_pcs ?? '' }}
+                                    <td class="text-center ps-4">
+                                        {{ $flight->baggage_pcs == 0 ? '-' : $flight->baggage_pcs }}
                                     </td>
-                                    <td class="text-center fs-7 border-end border-dark border-opacity-25 pe-4">
-                                        {{ $flight->baggage ?? '' }}
+                                    <td class="text-center border-end border-dark border-opacity-25 pe-4">
+                                        {{ $flight->baggage == 0 ? '-' : $flight->baggage }}
                                     </td>
-                                    <td class="text-center fs-7 ps-4">
-                                        {{ $flight->mail_pcs ?? '' }}
+                                    <td class="text-center ps-4">
+                                        {{ $flight->mail_pcs == 0 ? '-' : $flight->mail_pcs }}
                                     </td>
-                                    <td class="text-center fs-7 border-end border-dark border-opacity-25 pe-4">
-                                        {{ $flight->mail ?? '' }}
+                                    <td class="text-center border-end border-dark border-opacity-25 pe-4">
+                                        {{ $flight->mail == 0 ? '-' : $flight->mail }}
                                     </td>
                                     @if (!empty($flight->eic_pcs) || !empty($flight->eic))
-                                        <td class="text-center fs-7 ps-4">
-                                            {{ $flight->eic_pcs ?? '' }}
+                                        <td class="text-center ps-4">
+                                            {{ $flight->eic_pcs == 0 ? '-' : $flight->eic_pcs }}
+
                                         </td>
 
-                                        <td class="text-center fs-7 border-end border-dark border-opacity-25 pe-4">
-                                            {{ $flight->eic ?? '' }}
+                                        <td class="text-center border-end border-dark border-opacity-25 pe-4">
+                                            {{ $flight->eic == 0 ? '-' : $flight->eic }}
                                         </td>
                                     @endif
 
@@ -1012,28 +1030,18 @@
                                     @endif
                                     <td class="text-center fs-7 ps-4">
                                         @php
-                                            $cargo_pcs = $flight->cargo ?? '';
                                             $cargo = $flight->cargo ?? '';
-                                            $baggage_pcs = $flight->baggage_pcs ?? '';
                                             $baggage = $flight->baggage ?? '';
-                                            $mail_pcs = $flight->mail_pcs ?? '';
                                             $mail = $flight->mail ?? '';
-                                            $eic_pcs = $flight->eic_pcs ?? '';
                                             $eic = $flight->eic ?? '';
-                                            $transit_pcs = $flight->transit_pcs ?? '';
                                             $transit = $flight->transit ?? '';
 
                                             // Calculate total
                                             $total =
-                                                (float) str_replace(',', '', $cargo_pcs) +
                                                 (float) str_replace(',', '', $cargo) +
-                                                (float) str_replace(',', '', $baggage_pcs) +
                                                 (float) str_replace(',', '', $baggage) +
-                                                (float) str_replace(',', '', $mail_pcs) +
                                                 (float) str_replace(',', '', $mail) +
-                                                (float) str_replace(',', '', $eic_pcs) +
                                                 (float) str_replace(',', '', $eic) +
-                                                (float) str_replace(',', '', $transit_pcs) +
                                                 (float) str_replace(',', '', $transit);
 
                                             // Format total with commas
@@ -1060,7 +1068,7 @@
                         <tr>
                             <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                 colspan="6">
-                                <img src="{{asset('storage/uploads/sample/ICons/PTS.png')}}" height="25px">
+                                <img src="{{ asset('storage/uploads/sample/ICons/PTS.png') }}" height="25px">
                                 <b>PTS </b>
                             </th>
                         </tr>
@@ -1239,7 +1247,7 @@
                         <tr>
                             <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                 colspan="2">
-                                <img src="{{asset('storage/uploads/sample/ICons/other.png')}}" height="20px">
+                                <img src="{{ asset('storage/uploads/sample/ICons/other.png') }}" height="20px">
                                 <b>Other </b>
                             </th>
                         </tr>
@@ -1307,7 +1315,7 @@
                         <tr>
                             <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                 colspan="2">
-                                <img src="{{asset('storage/uploads/sample/ICons/Ramp.png')}}" height="25px" >
+                                <img src="{{ asset('storage/uploads/sample/ICons/Ramp.png') }}" height="25px">
                                 <b>RAMP </b>
                             </th>
                         </tr>
@@ -1861,7 +1869,8 @@
                                 <tr>
                                     <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                         colspan="4">
-                                        <img src="{{asset('storage/uploads/sample/ICons/Check-in-Boarding.png')}}" height="20px">
+                                        <img src="{{ asset('storage/uploads/sample/ICons/Check-in-Boarding.png') }}"
+                                            height="20px">
                                         <b>Check-In /
                                             Boarding </b>
                                     </th>
@@ -2073,7 +2082,7 @@
                         <tr>
                             <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
                                 colspan="2">
-                                <img src="{{asset('storage/uploads/sample/ICons/fedback.png')}}">
+                                <img src="{{ asset('storage/uploads/sample/ICons/fedback.png') }}">
                                 <b>Feedback - Check-In / Gate /
                                     Ramp / Other
                                 </b>
@@ -2121,12 +2130,16 @@
             {{ $totalCateringMinute }}
         ];
 
+        console.log(chartDataMinutes);
+
         // Convert minutes to H:i format
         var chartData = chartDataMinutes.map(function(minutes) {
             var hours = Math.floor(minutes / 60);
             var mins = minutes % 60;
             return `${hours}:${mins.toString().padStart(2, '0')}`;
         });
+
+        console.log(chartData);
 
         var initChart = function(chart) {
             var element = document.getElementById("kt_charts_6");

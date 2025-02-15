@@ -6,7 +6,7 @@
             <li><a href="/departments" aria-current="page">Settings</a></li>
 
             @if (Request::is('leave-hierarchy*'))
-                <li><a href="{{ url('leave-hierarchy') }}">Leave Hierarchy</a></li>
+                <li><a href="{{ url('leave-hierarchy') }}" class="w-200px">Leave Hierarchy</a></li>
             @endif
             @if (Request::is('department-organisation*'))
                 <li><a href="{{ url('department-organisation') }}">Organisation</a></li>

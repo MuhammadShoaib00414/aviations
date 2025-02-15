@@ -16,16 +16,16 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
+                        <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                        <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+                        <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
                     </div>
                 </div>
             @endCan
@@ -124,7 +124,7 @@
                     }, // Not sortable
                     {
                         data: 'picture',
-                        class: 'p-0'
+                        class: 'p-0 h-35px'
                     }, // Not sortable
                     // { data: 'name', class: 'w-150px text-start py-3 h-35px' }, // Sortable
                     {
@@ -136,22 +136,22 @@
                 ],
             });
             // Export to CSV
-            $('.exportCsv').on('click', function() {
+            $('.exportCsv2').on('click', function() {
                 Airline_Info_tables.button('.buttons-csv').trigger(); // Trigger CSV export
             });
 
             // Export to Excel
-            $('.exportExcel').on('click', function() {
+            $('.exportExcel2').on('click', function() {
                 Airline_Info_tables.button('.buttons-excel').trigger(); // Trigger Excel export
             });
 
             // Export to PDF
-            $('.exportPdf').on('click', function() {
+            $('.exportPdf2').on('click', function() {
                 Airline_Info_tables.button('.buttons-pdf').trigger(); // Trigger PDF export
             });
 
             // Trigger Copy to Clipboard
-            $('.copyToClipboard').on('click', function() {
+            $('.copyToClipboard2').on('click', function() {
                 Airline_Info_tables.button('.buttons-copy').trigger();
             });
 

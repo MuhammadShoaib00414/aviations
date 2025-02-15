@@ -783,17 +783,17 @@
                         delay_codes: delayCodes,
                         airline_operations_type: airlineOperationsType,
                         flight_auto_created_by: flightAutoCreatedBy.join(','),
-                        selected_airports: selectedAirports, 
+                        selected_airports: selectedAirports,
 
                         category_first_class: categoryFirstClass,
                         symbol_first_class: symbolFirstClass,
                         category_business_class : categoryBusinessClass,
-                        
+
                         symbol_business_class: symbolBusinessClass,
                         category_economy_class: categoryEconomyClass,
                         category_premium_economy: categoryPremiumEconomy,
                         symbol_premium_economy: symbolPremiumEconomy,
-                        
+
                         // ... (other cabin data)
                     };
 
@@ -809,12 +809,12 @@
                                     $('#flash-message-container').html(flasherHtml);
                                 });
                             }
-                            $('#save-changes').prop('disabled', false).text('Save Changes');
+                            $('#save-changes').prop('disabled', false);
                         },
                         error: function(xhr) {
                             console.error("Error saving changes:", xhr.responseText);
                             alert('Error saving changes.');
-                            $('#save-changes').prop('disabled', false).text('Save Changes');
+                            $('#save-changes').prop('disabled', false);
                         }
                     });
                 });

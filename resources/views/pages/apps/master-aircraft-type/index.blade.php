@@ -1,10 +1,10 @@
 <x-default-layout>
     @section('title')
-    Master Aircraft Type
+        Master Aircraft Type
     @endsection
-        <div id="flash-message-container">
-            {!! Flasher::render() !!} <!-- Initial message rendering if available -->
-        </div>
+    <div id="flash-message-container">
+        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -15,10 +15,10 @@
     </div>
     <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
         @can('Master Aircraft Type')
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addMasterAircraftType">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add Master Aircraft Type
-        </button>
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addMasterAircraftType">
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                Add Master Aircraft Type
+            </button>
         @endCan
     </div>
 
@@ -26,7 +26,7 @@
 
         <div class="col-12 mt-1 m-t-1">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -38,57 +38,16 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                            clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                            Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                            CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                            PDF</a>
-                    </div>
-                </div>
-                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-filter fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Filters
-                    </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                        id="kt-toolbar-filter">
-                        <div class="px-7 py-5">
-                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                        </div>
-                        <div class="separator border-gray-200"></div>
-                        <div class="px-7 py-5">
-                            <section class="mb-10">
-                                <label class="w-150px fs-5 fw-semibold mb-3">Status:</label>
-                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                        id="filter_status">
-                                        <option selected="" value="Y">Online</option>
-                                        <option value="N">Offline</option>&gt;
-                                    </select>
-                                </div>
-                            </section>
-
-                            <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                    data-kt-docs-table-filter="filter">Apply</button>
-                            </div>
-                        </div>
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                     </div>
                 </div>
             </div>
@@ -112,8 +71,8 @@
     </div>
 
     <!-- Add Modal Begin-->
-    <div class="modal fade" id="addMasterAircraftTypeModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
+    <div class="modal fade" id="addMasterAircraftTypeModal" tabindex="-1" role="dialog"
+        aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -158,7 +117,8 @@
                             </div>
                             <label class="w-150px" for="cInput">C</label>
                             <div class="input-group">
-                                <input type="number" class="rounded input w-85px me-2" id="cInput" value="0">
+                                <input type="number" class="rounded input w-85px me-2" id="cInput"
+                                    value="0">
                             </div>
                             <label class="w-150px" for="wInput">W</label>
                             <div class="input-group">
@@ -204,26 +164,62 @@
 
     @push('scripts')
         <script>
-            $(document).ready(function () {
+            $(document).ready(function() {
                 var ATtable = $('#masterAircraftTypeTable').DataTable({
                     "ajax": "{{ route('admin.master-aircraft-type.index') }}",
                     processing: true,
-                        serverSide: true,
-                        searching: true,
-                        enableExport: true,
-                        paging: true,
-                        pageLength: 500,
-                        lengthMenu: [
-                            [10, 25, 50, 100, 500, -1],
-                            [10, 25, 50, 100, 500, "All"]
-                        ],
-                        dom: 'lfrtip',
-                        scrollX: true,
+                    serverSide: true,
+                    searching: true,
+                    enableExport: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Master-Aircraft-Type",
+                        filename: 'Master-Aircraft-Type_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Master-Aircraft-Type"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Master-Aircraft-Type",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true,
                     fixedColumns: {
                         leftColumns: 2,
                     },
-                    "columns": [
-                        {
+                    "columns": [{
                             "data": "id"
                         },
                         {
@@ -241,19 +237,23 @@
                             "class": "text-nowrap text-center",
                             "orderable": false,
                             "searchable": false,
-                            "render": function (data, type, row) {
+                            "render": function(data, type, row) {
                                 var buttons = '';
                                 var editBtnId = 'editBtn_' + row.id;
                                 var deleteBtnId = 'deleteBtn_' + row.id;
 
                                 // Check permissions for edit
                                 if (row.can_edit) {
-                                    buttons += '<button id="' + editBtnId + '" class="editBtn rounded-start w-45px" onclick="editMasterAircraftType(' + row.id + ')">Edit</button>';
+                                    buttons += '<button id="' + editBtnId +
+                                        '" class="editBtn rounded-start w-45px" onclick="editMasterAircraftType(' +
+                                        row.id + ')">Edit</button>';
                                 }
 
                                 // Check permissions for delete
                                 if (row.can_delete) {
-                                    buttons += '<button id="' + deleteBtnId + '" class="deleteBtn rounded-end w-45px" data-id="' + row.id + '">Delete</button>';
+                                    buttons += '<button id="' + deleteBtnId +
+                                        '" class="deleteBtn rounded-end w-45px" data-id="' + row.id +
+                                        '">Delete</button>';
                                 }
 
                                 return buttons;
@@ -261,12 +261,30 @@
                         }
                     ]
                 });
+            // Export to CSV
+            $('.exportCsv').on('click', function() {
+                ATtable.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
 
-                $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
+            // Export to Excel
+            $('.exportExcel').on('click', function() {
+                ATtable.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdf').on('click', function() {
+                ATtable.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard').on('click', function() {
+                ATtable.button('.buttons-copy').trigger();
+            });
+                $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
                     var searchText = $(this).val();
                     ATtable.search(searchText).draw();
                 });
-                $('#masterAircraftTypeTable').on('click', '[id^="deleteBtn_"]', function () {
+                $('#masterAircraftTypeTable').on('click', '[id^="deleteBtn_"]', function() {
                     if (confirm('Are you sure you want to delete this Aircraft Type?')) {
                         var id = $(this).data('id');
                         $.ajax({
@@ -278,20 +296,20 @@
                             headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
-                            success: function (response) {
+                            success: function(response) {
                                 // Operatortables.ajax.reload();
-                                setTimeout(function () {
+                                setTimeout(function() {
                                     location.reload();
                                 }, 1000);
                             },
-                            error: function (xhr, status, error) {
+                            error: function(xhr, status, error) {
                                 console.error('Error deleting aircraft Type:', error);
                                 // toastr.error("Failed to delete aircraft Type.");
                             }
                         });
                     }
                 });
-                $(document).on('click', '#addMasterAircraftType', function (e) {
+                $(document).on('click', '#addMasterAircraftType', function(e) {
                     $(this).find('input').val('');
                     $('#editAircraftTypeId').val('');
                     $("#modalLable").text("Add Master Aircraft Type");
@@ -304,7 +322,7 @@
                 $.ajax({
                     url: '/master-aircraft-type/edit/' + id,
                     type: 'GET',
-                    success: function (response) {
+                    success: function(response) {
                         $('#editAircraftTypeId').val(response.id);
                         $('#nameInput').val(response.name);
                         $('#iataInput').val(response.iata);
@@ -323,7 +341,7 @@
                         $('#addMasterAircraftTypeModal').modal('show');
 
                     },
-                    error: function (xhr, status, error) {
+                    error: function(xhr, status, error) {
                         console.error('Error fetching aircraft type:', error);
                     }
                 });
@@ -368,24 +386,21 @@
                     },
                     data: JSON.stringify(payload),
                     contentType: 'application/json',
-                    success: function (response) {
+                    success: function(response) {
 
-                        if (response.success)
-                        {
+                        if (response.success) {
                             $("#addMasterAircraftTypeModal").modal('hide');
                             location.reload();
                             $('#flash-message-container').html(response.flasher);
-                        }
-                        else
-                        {
+                        } else {
                             $('#flash-message-container').html(response.flasher);
                         }
                         // setTimeout(function () {
                         //     location.reload();
                         // }, 1000);
                     },
-                    error: function (response) {
-                        if(response.error){
+                    error: function(response) {
+                        if (response.error) {
                             $('#flash-message-container').html(response.flasher);
                         }
                     }

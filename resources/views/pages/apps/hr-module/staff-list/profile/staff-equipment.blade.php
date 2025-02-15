@@ -22,32 +22,6 @@
         </tr>
         </thead>
         <tbody>
-{{--        <tr>--}}
-{{--            <td class="">1</td>--}}
-{{--            <td class="">ASSET001</td>--}}
-{{--            <td class="">Ground Support Equipment</td>--}}
-{{--            <td class="">Pushback Tug</td>--}}
-{{--            <td class="">TLD TMX-150</td>--}}
-{{--            <td class="">TMX15020231234</td>--}}
-{{--            <td class="">REG12345TG</td>--}}
-{{--            <td class="">2023-01-15</td>--}}
-{{--            <td class="">Abdul Rehman Lodhi</td>--}}
-{{--            <td><button class="greenBtn rounded">View</button></td>--}}
-{{--            <td class="">Location</td>--}}
-{{--            <td class="">3,000 hrs</td>--}}
-{{--            <td class="">50,000 miles</td>--}}
-{{--            <td class="">15 MPG</td>--}}
-{{--            <td class="">--}}
-{{--                <div class="btn-group btn-group-sm" role="group">--}}
-{{--                    <button class="editBtn rounded-start w-80px"--}}
-{{--                            data-bs-target="#markHours" data-bs-toggle="modal">Mark--}}
-{{--                        Hours</button>--}}
-{{--                    <a href="{{ url('EquipmentHistory') }}" target="_blank">--}}
-{{--                        <button class="blueBtn rounded-end">History</button>--}}
-{{--                    </a>--}}
-{{--                </div>--}}
-{{--            </td>--}}
-{{--        </tr>--}}
 
 
         </tbody>
@@ -129,14 +103,18 @@
 
             staffEquipmenttable= $('#staffEquipmentTable').DataTable({
                 processing: true,
-                serverSide: true,
-                searching: true,
-                paging: true,
-                dom: 'lfrtip',
-                pageLength: 10,
-                lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
-                fixedHeader: true,
-                scrollX: true,
+                    serverSide: false,
+                    searching: true,
+                    enableExport: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true,
                 fixedColumns: {
                     leftColumns: 4
                 },

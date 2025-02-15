@@ -15,11 +15,10 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('airline_id')->nullable();
             $table->unsignedBigInteger('airport_id')->nullable();
-            $table->string('department_id');
-            // $table->string('name');
-            $table->string('staff');
-            $table->string('supplier');
-            $table->string('supplier_name');
+            $table->string('department_id')->nullable();
+            $table->string('staff')->nullable();
+            $table->string('supplier')->nullable();
+            $table->string('supplier_name')->nullable();
             $table->string('phone_number');
             $table->string('email');
             $table->string('location');

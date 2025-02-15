@@ -57,7 +57,7 @@
         </div>
     </div>
 </div> --}}
-<div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 ">
+<div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 " id="otp_by_airline">
 
     <div class="card card-flush overflow-auto h-100 ">
         <!--begin::Header-->
@@ -84,9 +84,9 @@
                     </div>
 
 
-                    <div class="progressBars w-100">
+                    <div class="progressBars w-100 ms-2">
                         @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'above_60_min' => 'bg-pink'] as $key => $color)
-                            <div class="d-flex align-items-center w-100 float-end">
+                            <div class="d-flex align-items-center w-100 float-end justify-content-between">
                             <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                 {{ ucfirst(str_replace('_', ' ', $key)) }}
                             </span>
@@ -98,9 +98,11 @@
                                         </div>
                                     </div>
                                 </div>
-                                <span class="text-gray-500 fw-semibold ms-3">
-                                {{ $data[$key] }}
-                            </span>
+                                <div class="w-35px">
+                                    <span class="text-gray-500 fw-semibold ms-3">
+                                    {{ $data[$key] }}
+                                </span>
+                                </div>
                             </div>
                         @endforeach
                     </div>
@@ -121,7 +123,7 @@
     </div>
     <!--end::Chart Widget 35-->
 </div>
-<div class="col-xl-8 mb-md-2 mb-xl-4">
+<div class="col-xl-8 mb-md-2 mb-xl-4" id="total_searched_flights">
     <!--begin::Card widget 17-->
     <div class="card card-flush h-md-100 mb-5 mb-xl-10">
         <!--begin::Header-->

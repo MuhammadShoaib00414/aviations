@@ -63,7 +63,7 @@
 
     <div class="tab-pane fade" id="airline_handling_airports_tab" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="d-flex justify-content-end">
-            <div class="form-check form-switch d-flex align-items-center" style="position: absolute;top: 265px;">
+            <div class="form-check form-switch d-flex align-items-center" style="position: absolute;top: 280px;">
                 <label class="form-check-label fw-medium" for="ahaSwitch"
                     style="color: var(--bs-body-color); margin-right: 55px;">
                     Edit Airline Handling Airport

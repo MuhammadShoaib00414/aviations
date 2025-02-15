@@ -24,16 +24,16 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard3">Copy to Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcel3">Export to Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsv3">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                        <button class="menu-link px-3 tableExportBtns exportPdf3">Export to PDF</button>
                     </div>
                 </div>
             @endCan
@@ -60,12 +60,12 @@
 
 @push('scripts')
     <script>
-        $(document).on('click','#airline_service',function(){
+        $(document).on('click', '#airline_service', function() {
             if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
                 $('#kt_table_handling_airline_service').DataTable().destroy();
             }
 
-            $('#kt_table_handling_airline_service').DataTable({
+            Airline_Service_tables =  $('#kt_table_handling_airline_service').DataTable({
                 reportName: "Export Airline Handling Airports",
                 serverSide: false,
                 processing: true,
@@ -80,6 +80,42 @@
                 dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
+                buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Airline Services",
+                        filename: 'Airline_Services_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        title: () => "Airline Information",
+                        text: 'CSV',
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Airline Information",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
             });
 
             $.ajax({
@@ -95,7 +131,7 @@
                         $('#kt_table_handling_airline_service').DataTable().destroy();
                     }
 
-                    $('#kt_table_handling_airline_service').DataTable({
+                    Airline_Service_tables = $('#kt_table_handling_airline_service').DataTable({
                         reportName: "Export Airline Handling Airports",
                         serverSide: false,
                         processing: true,
@@ -113,10 +149,45 @@
                         fixedColumns: {
                             leftColumns: 5
                         },
+                        buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Airline Services",
+                        filename: 'Airline_Services_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        title: () => "Airline Information",
+                        text: 'CSV',
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Airline Information",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
                         ordering: true, // Enable ordering globally
                         order: [], // Remove default ordering
-                        columnDefs: [
-                            {
+                        columnDefs: [{
                                 targets: 0, // First column (No.)
                                 orderable: false // Disable ordering for first column
                             },
@@ -152,10 +223,10 @@
                                 `<td class="text-center" rowspan="${row.rowspan}">${noCounter++}</td>`;
 
                             tableBody += `<td class="text-center" rowspan="${row.rowspan}">
-                                    <a href="${row.picture_link}" target="_blank">
-                                        ${row.picture ? '<img src="' + row.picture + '" style="max-width: 80px; max-height: 35px;">' : ''}
-                                    </a>
-                                </td>`;
+                        <a href="${row.picture_link}" target="_blank">
+                            ${row.picture ? '<img src="' + row.picture + '" style="max-width: 80px; max-height: 35px;">' : ''}
+                        </a>
+                    </td>`;
 
                             tableBody +=
                                 `<td class="" rowspan="${row.rowspan}"><a href="${row.name_link}" target="_blank">${row.name ?? ''}</a></td>`;
@@ -232,6 +303,25 @@
                     console.error('Error fetching data:', xhr.responseText);
                 }
             });*/
+            // Export to CSV
+            $('.exportCsv3').on('click', function() {
+                Airline_Service_tables.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
+
+            // Export to Excel
+            $('.exportExcel3').on('click', function() {
+                Airline_Service_tables.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdf3').on('click', function() {
+                Airline_Service_tables.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard3').on('click', function() {
+                Airline_Service_tables.button('.buttons-copy').trigger();
+            });
         });
     </script>
 @endpush

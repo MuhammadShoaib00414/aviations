@@ -672,10 +672,7 @@ async function fetchFlightWatchData(requestData) {
 
     // loading.show();
     try {
-        let currentAjaxRequest = $.ajax(requestData);
-        currentAjaxRequests.push(currentAjaxRequest);
-        const data = await currentAjaxRequest;
-        // const data = await $.ajax(requestData);
+        const data = await $.ajax(requestData);
 
         if (typeof data.success !== "undefined") {
             var jsonData = data.jsonData,
@@ -726,7 +723,6 @@ async function loadiTimelineToCache() {
                     end_date: formattedDate + " 23:59:59",
                 }
             });
-            currentAjaxRequests.push(requestRange);
 
             const requestFlights = $.ajax({
                 type: "GET",
@@ -737,7 +733,6 @@ async function loadiTimelineToCache() {
                     end_date: formattedDate + " 23:59:59",
                 }
             });
-            currentAjaxRequests.push(requestFlights);
 
             const requestMessages = $.ajax({
                 type: "GET",
@@ -748,7 +743,6 @@ async function loadiTimelineToCache() {
                     end_date: formattedDate + " 23:59:59",
                 }
             });
-            currentAjaxRequests.push(requestMessages);
 
             // Wait for all three requests to resolve using Promise.all
             const [rangeData, flightsData, messagesData] = await Promise.all([

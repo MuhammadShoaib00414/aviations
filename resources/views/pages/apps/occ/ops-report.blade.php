@@ -1,18 +1,9 @@
 <x-default-layout>
     <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
         OPS Report
     @endsection
     <style>
-        label {
-            display: inline-block;
-            max-width: 100%;
-            margin-bottom: 5px;
-            margin-top: 0.15rem;
-            font-weight: 500;
-        }
 
         .input:focus~label,
         input:valid~label,
@@ -24,57 +15,38 @@
             color: black;
             transform: translateY(0%) scale(0.8);
         }
-
         .mt-1-3 {
             margin-top: 0.35rem
         }
-
         .card {
             --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
         }
-
         .disabled {
             pointer-events: none;
-            /* Prevent interactions */
             background-color: #e9ecef;
-            /* Light gray background */
             color: #6c757d;
-            /* Gray text */
         }
-
         .d-none {
             display: none;
         }
-
         .disabled-dropdown {
             pointer-events: none;
             opacity: 0.5;
         }
-
-        
         .select2-results__option {
             font-size: 12px
         }
-
         .select2-container .select2-selection--single .select2-selection__rendered {
             margin-top: 2px !important;
             padding-left: 3px !important;
         }
         .ms-options-wrap {
-        display: flex;
-        justify-content: center
-    }
-    #tabreports .select2-container--bootstrap5 .select2-selection__clear{
-        right: 1rem !important;
-    }
-    
-    .airline-option span {display: inline-block;}
-    .airline-option span.airline-option-iata {width: 20px;}
-    .airline-option span.airline-option-icao {width: 27px;}
-
-    .airport-option span {display: inline-block;}
-    .airport-option span.airport-option-iata {width: 35px;}
-    .airport-option span.airport-option-icao {width: 30px;}
+            display: flex;
+            justify-content: center
+        }
+        #tabreports .select2-container--bootstrap5 .select2-selection__clear {
+            right: 1rem !important;
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -91,38 +63,32 @@
                 <hr class="m-0">
                 <div class="col mx-4 mt-4 ">
                     <label class="mb-0 w-60px ms-2">Airline</label>
-                    {{-- <select class="input rounded h-25px multiselect" id="airline_id" name="airlines_ids[]" multiple>
-                        @foreach ($airlines as $airline)
-                            <option value="{{ $airline->id }}">
-                                {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}</option>
-                        @endforeach
-                    </select> --}}
-                    <select autocomplete="off" class="input rounded" name="airlines_ids[]" data-close-on-select="false" data-placeholder="Select Airline" data-allow-clear="true" id="airline_id" multiple="multiple">
+                    <select autocomplete="off" class="input rounded" name="airlines_ids[]" data-close-on-select="false"
+                        data-placeholder="Select Airline" data-allow-clear="true" id="airline_id" multiple="multiple">
                         <option value="select-all" class="airline-option">select all</option>
                         @foreach ($airlines as $airline)
-                        <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}"><span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
+                            <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}"
+                                data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
                         @endforeach
                     </select>
                 </div>
 
                 <div class="col mx-4 mt-4  ">
                     <label class="mb-0 w-60px ms-2">Airport</label>
-                    {{-- <select class="input  rounded h-25px multiselect" id="airport" name="airport_iata_code[]"
-                        multiple>
+                    <select class="input rounded h-25px" id="airport" name="airport_iata_code[]"
+                        data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
+                        multiple="multiple">
+                        <option value="select-all">Select All</option>
                         @foreach ($handling as $codes)
-                            <option value="{{ $codes->iata_code }}">
-                                {{ $codes->icao_code }} | {{ $codes->iata_code }}</option>
-                        @endforeach
-                    </select> --}}
-                    <select class="input rounded h-25px" id="airport" name="airport_iata_code[]" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
-                        <option value="select-all">Select All</option> 
-                        @foreach ($handling as $codes)
-                            <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}" data-iata="{{ $codes->iata_code }}">
+                            <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"
+                                data-iata="{{ $codes->iata_code }}">
                                 {{ $codes->icao_code }} | {{ $codes->iata_code }}
                             </option>
                         @endforeach
                     </select>
-                    
+
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
@@ -170,11 +136,6 @@
                         <label class=" fs-7 ms-2 mb-0 mt-1">Flight Number</label>
                     </div>
                     <div class="d-flex">
-                        {{-- <select class="input  rounded h-25px ms-2  ">
-                            <option value="airline1">Flight Number 1</option>
-                            <option value="airline2">Flight Number 2</option>
-                            <option value="airline3">Flight Number 3</option>
-                        </select> --}}
                         <select class="input rounded h-25px multiselect" id="flightnumber" name="flight_number[]"
                             multiple>
                             @foreach ($flightno as $codes)
@@ -198,7 +159,6 @@
                             <option value="Quarterly">Quarterly</option>
                             <option value="Monthly">Monthly</option>
                             <option value="Weekly">Weekly</option>
-                            {{-- <option value="Daily">Daily</option> --}}
                             <option value="Daily">Days</option>
                         </select>
                     </div>
@@ -207,11 +167,10 @@
                     <div>
                         <label class="fs-7 my-0 ms-2">Month</label>
                     </div>
-                    
+
 
                     <div class="d-flex">
-                        <div id="selectContainer3" class="input-container content"
-                            style="display: none; width: 100%">
+                        <div id="selectContainer3" class="input-container content" style="display: none; width: 100%">
                             <select name="month[]" id="monthSelect" class="input rounded h-25px ms-2 multiselect"
                                 multiple>
                                 <option value="1">Jan</option>
@@ -259,10 +218,8 @@
                         <!-- Container for the second select -->
                         <div id="selectContainer2" class="input-container content"
                             style="display: none; width: 100%">
-                            <select name="year[]" id="yearSelect" class="input rounded h-25px  multiselect" multiple>
-                                {{-- @for ($year = $currentYear; $year >= 2018; $year--)
-                                <option value="{{ $year }}" {{ $year == $currentYear ? 'selected' : '' }}>{{ $year }}</option>
-                                @endfor --}}
+                            <select name="year[]" id="yearSelect" class="input rounded h-25px  multiselect"
+                                multiple>
                                 @for ($year = 2018; $year <= $currentYear; $year++)
                                     <option value="{{ $year }}">{{ $year }}</option>
                                 @endfor
@@ -307,26 +264,9 @@
             </div>
         </div>
     </div>
-    {{-- <div id="yearlyButtonContainer" class="mt-3 d-none">
-        <button class="btn btn-primary">Yearly Button 1</button>
-        <button class="btn btn-primary">Yearly Button 2</button>
-    </div> --}}
-    {{-- <div id="yearlyButtonContainer" class=" d-flex flex-wrap mb-3 mt-3 d-none">
-        @for ($year = 2018; $year <= $currentYear; $year++)
-            <button
-                type="button"
-                class="btn btn-primary m-1 year-button"
-                data-year="{{ $year }}">
-                {{ $year }}
-            </button>
-        @endfor
-    </div> --}}
-    <!-- Hidden input to store selected years -->
-    {{-- <input type="hidden" name="year[]" id="selectedYears"> --}}
     <div id="yearlyButtonContainer" class="d-flex flex-wrap mb-3 mt-3 d-none">
     </div>
     <div id="quarterlyButtonContainer" class="d-flex flex-wrap mb-3 mt-3 d-none">
-        <!-- Quarterly buttons will be dynamically added here -->
     </div>
     <div id="monthButtonContainer" class="d-flex flex-wrap mb-3 mt-3 d-none">
     </div>
@@ -403,7 +343,7 @@
         </div>
     </div>
 
-    <div class="data-table table-responsive" id="tableContainer" style="display: none" >
+    <div class="data-table table-responsive" id="tableContainer" style="display: none">
         <table id="OpsTable" class="table dataTable mt-4 tableStandard">
             <thead>
                 <tr>
@@ -448,120 +388,122 @@
 </x-default-layout>
 <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 <script>
+    $(document).ready(function() {
 
-$(document).ready(function () {
-    
-    $('#airport').select2({
+        $('#airport').select2({
+            dropdownAutoWidth: true,
+            templateResult: formatAirportOption,
+            templateSelection: formatAirportSelection,
+            closeOnSelect: false
+        });
+
+        function formatAirportOption(option) {
+            if (!option.id) {
+                return option.text;
+            }
+            if (option.text === "Select All") {
+                return $('<div class="airport-option">Select All</div>');
+            } else {
+                return $(
+                    '<div class="airport-option">' +
+                    '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                    '</span> | ' +
+                    '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                    '</div>'
+                );
+            }
+        }
+
+
+        function formatAirportSelection(option) {
+            if (!option.id) {
+                return option.text;
+            }
+            if (option.text === "Select All") {
+                return "Select All";
+            } else {
+                return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
+            }
+        }
+
+
+        $('#airport').on('select2:select', function(e) {
+            const selectedValue = e.params.data.id;
+            const $select = $(this);
+            if (selectedValue === "select-all") {
+
+                $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                    true);
+                $select.trigger('change');
+                $select.select2("close");
+            }
+        });
+
+
+        $('#airport').on('change', function() {
+            const $select = $(this);
+            const numSelected = $select.select2('data').length;
+            const allSelected = $select.find('option').not('[value="select-all"]').length ===
+                numSelected - 1;
+
+
+            $select.find('option[value="select-all"]').prop('selected', allSelected);
+
+
+            if (numSelected > 1) {
+                $select.next('span.select2').find('ul').html(function() {
+                    return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                });
+            }
+        });
+    });
+    $('#airline_id').select2({
+
         dropdownAutoWidth: true,
-        templateResult: formatAirportOption, 
-        templateSelection: formatAirportSelection,
-        closeOnSelect: false 
+        templateResult: formatAirlineOption,
+        templateSelection: formatAirlineOption,
+        //closeOnSelect: false // Allow multiple selections without closing the dropdown
     });
 
-    function formatAirportOption(option) {
+    function formatAirlineOption(option) {
         if (!option.id) {
-            return option.text; 
+            return option.text;
         }
-        if (option.text === "Select All") {
-            return $('<div class="airport-option">Select All</div>'); 
+        if (option.text === "select all") {
+            var $option = $('<div class="airline-option">Select All</div>');
         } else {
-            return $(
-                '<div class="airport-option">' +
-                '<span class="airport-option-icao">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
+            var $option = $(
+                '<div class="airline-option">' +
+                '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                option.text.split('|')[2].trim() +
                 '</div>'
             );
         }
+        return $option;
     }
 
-
-    function formatAirportSelection(option) {
-        if (!option.id) {
-            return option.text; 
-        }
-        if (option.text === "Select All") {
-            return "Select All"; 
-        } else {
-            return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
-        }
-    }
-
- 
-    $('#airport').on('select2:select', function (e) {
+    $('#airline_id').on('select2:select', function(e) {
         const selectedValue = e.params.data.id;
         const $select = $(this);
         if (selectedValue === "select-all") {
-
             $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
             $select.trigger('change');
             $select.select2("close");
         }
     });
 
-
-    $('#airport').on('change', function () {
+    $('#airline_id').on('change', function() {
         const $select = $(this);
         const numSelected = $select.select2('data').length;
         const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
-
-   
         $select.find('option[value="select-all"]').prop('selected', allSelected);
-
-
         if (numSelected > 1) {
-            $select.next('span.select2').find('ul').html(function () {
+            $select.next('span.select2').find('ul').html(function() {
                 return `<li class="select2-selection__choice">${numSelected} selected</li>`;
             });
         }
     });
-});
-        $('#airline_id').select2({
-
-dropdownAutoWidth: true,
-templateResult: formatAirlineOption,
-templateSelection: formatAirlineOption,
-//closeOnSelect: false // Allow multiple selections without closing the dropdown
-});
-
-function formatAirlineOption(option) {
-if (!option.id) {
-    return option.text;
-}
-if (option.text === "select all") {
-    var $option = $('<div class="airline-option">Select All</div>');
-}else{
-    var $option = $(
-        '<div class="airline-option">' +
-        '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-        '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
-        option.text.split('|')[2].trim() +
-        '</div>'
-    );
-}
-return $option;
-}
-
-$('#airline_id').on('select2:select', function(e) {
-const selectedValue = e.params.data.id;
-const $select = $(this);
-if (selectedValue === "select-all") {
-    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
-    $select.trigger('change');
-    $select.select2("close");
-}
-});
-
-$('#airline_id').on('change', function() {
-const $select = $(this);
-const numSelected = $select.select2('data').length;
-const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
-$select.find('option[value="select-all"]').prop('selected', allSelected);
-if (numSelected > 1) {
-    $select.next('span.select2').find('ul').html(function() {
-        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-    });
-}
-});
 
     $('.multiselect').multiselect({
         columns: 1,
@@ -569,18 +511,18 @@ if (numSelected > 1) {
             placeholder: 'Select',
             search: 'Search'
         },
-        search: true, 
-        selectAll: true 
+        search: true,
+        selectAll: true
     });
-    $(document).ready(function () {
+    $(document).ready(function() {
         let dataTable;
-        let selectedDay = null; 
-        let selectedWeek = null; 
-        let selectedMonth = null; 
-        let selectedQuarter = null; 
-        let selectedYear = null; 
+        let selectedDay = null;
+        let selectedWeek = null;
+        let selectedMonth = null;
+        let selectedQuarter = null;
+        let selectedYear = null;
 
-        
+
         const monthly = [{
                 name: 'January',
                 value: 1
@@ -746,14 +688,6 @@ if (numSelected > 1) {
             dailyContainer.append(button);
         });
 
-        //     // Generate buttons for each day (1-31)
-        //     const dailyContainer = $('#dailyButtonContainer');
-        // for (let i = 1; i <= 31; i++) {
-        //     const button = $(`<button class="btn btn-primary mx-2 my-2 day-button" data-day="${i}">
-        //                         Day ${i}
-        //                       </button>`);
-        //     dailyContainer.append(button);
-        // }
         // Handle dropdown change
         $('#periodSelect').on('change', function() {
             const selectedPeriod = $(this).val();
@@ -809,163 +743,166 @@ if (numSelected > 1) {
                 selectedDay = null;
             }
 
-           
+
         });
 
         function initializeDataTable() {
             table = $('#OpsTable').DataTable({
-        // $('#OpsTable').DataTable({
-            serverSide: false,
-            ajax: {
-                url: '/OPS-report-data', 
-                type: 'GET',
-                data: function(d) {
-                    d.airlines_ids = $('#airline_id').val(); 
-                    d.airport_iata_code = $('#airport').val();
-                    d.flight_number = $('#flightnumber').val(); 
-                    d.type = $('#type').val();
-                    d.fromDate = $('#fromDate').val(); 
-                    d.toDate = $('#toDate').val(); 
-                    d.year = $('#yearSelect').val(); 
-                    d.month = $('#monthSelect').val(); 
-                    d.itern = $('#itern').val();
-                    d.yearly = selectedYear; 
-                    d.monthly = selectedMonth;
-                    d.quarterly = selectedQuarter; 
-                    d.weekly = selectedWeek; 
-                    d.daily = selectedDay; 
+                // $('#OpsTable').DataTable({
+                serverSide: false,
+                ajax: {
+                    url: '/OPS-report-data',
+                    type: 'GET',
+                    data: function(d) {
+                        d.airlines_ids = $('#airline_id').val();
+                        d.airport_iata_code = $('#airport').val();
+                        d.flight_number = $('#flightnumber').val();
+                        d.type = $('#type').val();
+                        d.fromDate = $('#fromDate').val();
+                        d.toDate = $('#toDate').val();
+                        d.year = $('#yearSelect').val();
+                        d.month = $('#monthSelect').val();
+                        d.itern = $('#itern').val();
+                        d.yearly = selectedYear;
+                        d.monthly = selectedMonth;
+                        d.quarterly = selectedQuarter;
+                        d.weekly = selectedWeek;
+                        d.daily = selectedDay;
 
-                    // Send the selected year
-                    // d.year = selectedYear; // Send the selected year
-                    // d.month = selectedMonth; // Send the selected month
-                    console.log('Data being sent to the server:', d);
+                        // Send the selected year
+                        // d.year = selectedYear; // Send the selected year
+                        // d.month = selectedMonth; // Send the selected month
+                        console.log('Data being sent to the server:', d);
+                    },
+                    error: function(xhr, error, thrown) {
+                        console.log('Error:', xhr.responseText);
+                    }
+                    // dataSrc: 'data',
                 },
-                error: function(xhr, error, thrown) {
-                    console.log('Error:', xhr.responseText); 
-                }
-                // dataSrc: 'data',
-            },
-            processing: true,
-            searching: true,
-            paging: true,
-            pageLength: 500,
-            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-            dom: 'lfrtip',
-            fixedHeader: true,
-            scrollX: true, // Enable horizontal scrolling
-            fixedColumns: {
-                leftColumns: 2, // Fix the first two columns
-            },
-            columns: [{
-                    data: 'date',
-                    name: 'date'
+                processing: true,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                scrollX: true, // Enable horizontal scrolling
+                fixedColumns: {
+                    leftColumns: 2, // Fix the first two columns
                 },
-                {
-                    data: 'flight_info',
-                    name: 'flight_info'
-                },
-                {
-                    data: 'from',
-                    name: 'from'
-                },
-                {
-                    data: 'to',
-                    name: 'to'
-                },
-                {
-                    data: 'notes',
-                    name: 'notes'
-                },
-                {
-                    data: 'capt',
-                    name: 'capt'
-                },
-                {
-                    data: 'A/C',
-                    name: 'a_c'
-                },
-                {
-                    data: 'std',
-                    name: 'std'
-                },
-                {
-                    data: 'ptd',
-                    name: 'ptd'
-                },
-                {
-                    data: 'atd',
-                    name: 'atd'
-                },
-                {
-                    data: 'abn',
-                    name: 'abn'
-                },
-                {
-                    data: 'pkd',
-                    name: 'pkd'
-                },
-                {
-                    data: 'dlcode',
-                    name: 'dlcode'
-                },
-                {
-                    data: 'delay_time',
-                    name: 'delay_time'
-                },
-                {
-                    data: 'pax_bkd',
-                    name: 'pax_bkd'
-                },
-                {
-                    data: 'pax_act',
-                    name: 'pax_act'
-                },
-                {
-                    data: 'pax_inf',
-                    name: 'pax_inf'
-                },
-                {
-                    data: 'baggage',
-                    name: 'baggage'
-                },
-                {
-                    data: 'mail',
-                    name: 'mail'
-                },
-                {
-                    data: 'cargo',
-                    name: 'cargo'
-                },
-                {
-                    data: 'sta',
-                    name: 'sta'
-                },
-                {
-                    data: 'pta',
-                    name: 'pta'
-                },
-                {
-                    data: 'ata',
-                    name: 'ata'
-                },
-                {
-                    data: 'tdn',
-                    name: 'tdn'
-                },
-                {
-                    data: 'dep',
-                    name: 'dep'
-                },
-                {
-                    data: 'rem_fuel',
-                    name: 'rem_fuel'
-                },
-            ],
-            order: [
-                [0, 'desc']
-            ], 
-        });
-    }
+                columns: [{
+                        data: 'date',
+                        name: 'date'
+                    },
+                    {
+                        data: 'flight_info',
+                        name: 'flight_info'
+                    },
+                    {
+                        data: 'from',
+                        name: 'from'
+                    },
+                    {
+                        data: 'to',
+                        name: 'to'
+                    },
+                    {
+                        data: 'notes',
+                        name: 'notes'
+                    },
+                    {
+                        data: 'capt',
+                        name: 'capt'
+                    },
+                    {
+                        data: 'A/C',
+                        name: 'a_c'
+                    },
+                    {
+                        data: 'std',
+                        name: 'std'
+                    },
+                    {
+                        data: 'ptd',
+                        name: 'ptd'
+                    },
+                    {
+                        data: 'atd',
+                        name: 'atd'
+                    },
+                    {
+                        data: 'abn',
+                        name: 'abn'
+                    },
+                    {
+                        data: 'pkd',
+                        name: 'pkd'
+                    },
+                    {
+                        data: 'dlcode',
+                        name: 'dlcode'
+                    },
+                    {
+                        data: 'delay_time',
+                        name: 'delay_time'
+                    },
+                    {
+                        data: 'pax_bkd',
+                        name: 'pax_bkd'
+                    },
+                    {
+                        data: 'pax_act',
+                        name: 'pax_act'
+                    },
+                    {
+                        data: 'pax_inf',
+                        name: 'pax_inf'
+                    },
+                    {
+                        data: 'baggage',
+                        name: 'baggage'
+                    },
+                    {
+                        data: 'mail',
+                        name: 'mail'
+                    },
+                    {
+                        data: 'cargo',
+                        name: 'cargo'
+                    },
+                    {
+                        data: 'sta',
+                        name: 'sta'
+                    },
+                    {
+                        data: 'pta',
+                        name: 'pta'
+                    },
+                    {
+                        data: 'ata',
+                        name: 'ata'
+                    },
+                    {
+                        data: 'tdn',
+                        name: 'tdn'
+                    },
+                    {
+                        data: 'dep',
+                        name: 'dep'
+                    },
+                    {
+                        data: 'rem_fuel',
+                        name: 'rem_fuel'
+                    },
+                ],
+                order: [
+                    [0, 'desc']
+                ],
+            });
+        }
         var table = $('#OpsTable').DataTable();
 
         $('#search').on('keyup', function() {
@@ -975,13 +912,13 @@ if (numSelected > 1) {
         $('#generate').on('click', function() {
             if ($.fn.DataTable.isDataTable('#OpsTable')) {
                 table.destroy();
-        }
+            }
 
-        
-        initializeDataTable();
 
-        
-        $('#tableContainer').show();
+            initializeDataTable();
+
+
+            $('#tableContainer').show();
             table.ajax.reload();
         });
 
@@ -1001,8 +938,8 @@ if (numSelected > 1) {
             $('#search').val('');
 
 
-            $('#tableContainer').hide(); 
-             if ($.fn.DataTable.isDataTable('#OpsTable')) {
+            $('#tableContainer').hide();
+            if ($.fn.DataTable.isDataTable('#OpsTable')) {
                 table.destroy();
             }
             // location.reload();
@@ -1010,7 +947,7 @@ if (numSelected > 1) {
         // Handle month button click
         $(document).on('click', '.month-button', function() {
             selectedMonth = $(this).data(
-            'month'); // Update selectedMonth with the clicked month's value
+                'month'); // Update selectedMonth with the clicked month's value
             $('.month-button').removeClass('active'); // Remove active class from all buttons
             $(this).addClass('active'); // Add active class to the clicked button
 
@@ -1029,45 +966,45 @@ if (numSelected > 1) {
         });
 
         $(document).on('click', '.quarter-button', function() {
-            selectedQuarter = $(this).data('quarter'); 
-            $('.quarter-button').removeClass('active'); 
-            $(this).addClass('active'); 
+            selectedQuarter = $(this).data('quarter');
+            $('.quarter-button').removeClass('active');
+            $(this).addClass('active');
 
-            console.log('Selected Quarter:', selectedQuarter); 
+            console.log('Selected Quarter:', selectedQuarter);
 
-            table.ajax.reload(); 
+            table.ajax.reload();
         });
 
         // Handle week button click
         $(document).on('click', '.week-button', function() {
-            selectedWeek = $(this).data('week'); 
-            $('.week-button').removeClass('active'); 
-            $(this).addClass('active'); 
+            selectedWeek = $(this).data('week');
+            $('.week-button').removeClass('active');
+            $(this).addClass('active');
 
-            console.log('Selected Week:', selectedWeek); 
+            console.log('Selected Week:', selectedWeek);
 
             table.ajax.reload();
         });
 
 
         $(document).on('click', '.day-button', function() {
-            selectedDay = $(this).data('day'); 
+            selectedDay = $(this).data('day');
             $('.day-button').removeClass('active');
             $(this).addClass('active');
             console.log('Selected Day:', selectedDay);
-            table.ajax.reload(); 
+            table.ajax.reload();
         });
         $(document).ready(function() {
             $(".radio-filter").on("click", function() {
                 const targetFields = $(this).data("target").split(",");
 
                 if (this.checked) {
-                    
+
                     targetFields.forEach(function(fieldId) {
                         $(fieldId).prop("disabled", false);
                     });
                 } else {
-                   
+
                     $(this).prop("checked", false);
                     targetFields.forEach(function(fieldId) {
                         $(fieldId).prop("disabled", true);
@@ -1075,7 +1012,7 @@ if (numSelected > 1) {
                 }
             });
 
-           
+
             $(".radio-filter").on("change", function() {
                 if (this.checked) {
                     $(".radio-filter1").not(this).each(function() {
@@ -1083,7 +1020,7 @@ if (numSelected > 1) {
                         $(this).prop("checked", false);
                         otherFields.forEach(function(fieldId) {
                             $(fieldId).prop("disabled",
-                            true); 
+                                true);
                         });
                     });
                 }

@@ -29,32 +29,26 @@
             hr {
                 margin-top: 18px !important;
             }
-            
-        .select2-results__option {
-            font-size: 12px
-        }
 
-        .select2-container .select2-selection--single .select2-selection__rendered {
-            margin-top: 2px !important;
-            padding-left: 3px !important;
-        }
-        .ms-options-wrap {
-        display: flex;
-        justify-content: center
-    }
-    #tabreports .select2-container--bootstrap5 .select2-selection__clear{
-        right: 1rem !important;
-    }
-    
-    .airline-option span {display: inline-block;}
-    .airline-option span.airline-option-iata {width: 20px;}
-    .airline-option span.airline-option-icao {width: 27px;}
-    .airport-option span {display: inline-block;}
-    .airport-option span.airport-option-iata {width: 35px;}
-    .airport-option span.airport-option-icao {width: 30px;}
+            .select2-results__option {
+                font-size: 12px
+            }
+
+            .select2-container .select2-selection--single .select2-selection__rendered {
+                margin-top: 2px !important;
+                padding-left: 3px !important;
+            }
+
+            .ms-options-wrap {
+                display: flex;
+                justify-content: center
+            }
+
+            #tabreports .select2-container--bootstrap5 .select2-selection__clear {
+                right: 1rem !important;
+            }
         </style>
     @endpush
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="{{ asset('multiselect/jquery.multiselect.css') }}">
     @section('title')
         Public Holiday
@@ -73,7 +67,7 @@
         @endcan
         <div class="col-lg-10 col-sm-6 mt-1 ">
             <div class="d-flex justify-content-end exportBtns mt-1">
-                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -85,54 +79,20 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard4">Copy to
+                            Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcel4">Export to
+                            Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsv4">Export to
+                            CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                    </div>
-                </div>
-                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-filter fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Filters
-                    </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                        id="kt-toolbar-filter">
-                        <div class="px-7 py-5">
-                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                        </div>
-                        <div class="separator border-gray-200"></div>
-                        <div class="px-7 py-5">
-                            <section class="mb-10">
-                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                        id="filter_status">
-
-                                        <option selected="" value="Y">Online</option>
-                                        <option value="N">Offline</option>&gt;
-                                    </select>
-                                </div>
-                            </section>
-
-                            <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                    data-kt-docs-table-filter="filter">Apply</button>
-                            </div>
-                        </div>
+                        <button class="menu-link px-3 tableExportBtns exportPdf4">Export to
+                            PDF</button>
                     </div>
                 </div>
             </div>
@@ -143,13 +103,13 @@
         <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="example">
             <thead>
                 <tr>
-                    <th class="text-center align-middle w-1">No</th>
-                    <th class="text-center align-middle">Name</th>
-                    <th class="text-center align-middle">Date</th>
-                    <th class="text-center align-middle">All Station</th>
-                    <th class="text-center align-middle">Created</th>
-                    <th class="text-center align-middle">Updated</th>
-                    <th class="text-center align-middle">Actions</th>
+                    <th class="text-center align-middle px-5 w-1">No</th>
+                    <th class="text-center align-middle px-5">Name</th>
+                    <th class="text-center align-middle px-5">Date</th>
+                    <th class="text-center align-middle px-5">All Station</th>
+                    <th class="text-center align-middle px-5">Created</th>
+                    <th class="text-center align-middle px-5">Updated</th>
+                    <th class="text-center align-middle px-5">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -199,7 +159,7 @@
                         <td>{{ $newCreatedAt }}</td>
                         <td>{{ $newUpdatedAt }}</td>
 
-                        <td>
+                        <td class="text-center">
                             <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                 @can('Departments Public Holiday Edit')
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
@@ -238,10 +198,9 @@
                                     <button type="button" class="submitButton" data-bs-dismiss="modal"
                                         aria-label="Close">Cancel</button>
                                     <!-- Delete button -->
-                                    <form action="{{ route('hr.public-holiday.destroy', $data->id) }}"
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="submitButton submitButton-red">Delete</button>
+                                    <form action="{{ route('hr.public-holiday.destroy', $data->id) }}" @csrf
+                                        @method('DELETE') <button type="submit" class="submitButton submitButton-red">
+                                        Delete</button>
                                     </form>
                                 </div>
                             </div>
@@ -265,8 +224,7 @@
                                     </button>
                                 </div>
                                 <div class="modal-body py-2">
-                                    <form action="{{ route('hr.public-holiday.update', $data->id) }}"
-                                        method="POST">
+                                    <form action="{{ route('hr.public-holiday.update', $data->id) }}" method="POST">
                                         @csrf
                                         @method('PUT')
                                         <div class="row">
@@ -386,11 +344,15 @@
                                             </option>
                                         @endforeach
                                     </select> --}}
-                                    <select class="input rounded h-25px" id="airport" name="airline_ids[]" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
-                                        <option value="select-all">Select All</option> 
+                                    <select class="input rounded h-25px" id="airport" name="airline_ids[]"
+                                        data-close-on-select="false" data-placeholder="Select Airport"
+                                        data-allow-clear="true" multiple="multiple">
+                                        <option value="select-all">Select All</option>
                                         @foreach ($airports as $codes)
-                                            <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}" data-iata="{{ $codes->iata_code }}">
-                                                {{ $codes->iata_code }} | {{ $codes->icao_code }} 
+                                            <option value="{{ $codes->iata_code }}"
+                                                data-icao="{{ $codes->icao_code }}"
+                                                data-iata="{{ $codes->iata_code }}">
+                                                {{ $codes->iata_code }} | {{ $codes->icao_code }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -430,70 +392,72 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
         <script>
+            $(document).ready(function() {
 
-$(document).ready(function () {
-    
-    $('#airport').select2({
-        dropdownAutoWidth: true,
-        templateResult: formatAirportOption, 
-        templateSelection: formatAirportSelection,
-        closeOnSelect: false 
-    });
+                $('#airport').select2({
+                    dropdownAutoWidth: true,
+                    templateResult: formatAirportOption,
+                    templateSelection: formatAirportSelection,
+                    closeOnSelect: false
+                });
 
-    function formatAirportOption(option) {
-        if (!option.id) {
-            return option.text; 
-        }
-        if (option.text === "Select All") {
-            return $('<div class="airport-option">Select All</div>'); 
-        } else {
-            return $(
-                '<div class="airport-option">' +
-                '<span class="airport-option-icao">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
-                '</div>'
-            );
-        }
-    }
+                function formatAirportOption(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "Select All") {
+                        return $('<div class="airport-option">Select All</div>');
+                    } else {
+                        return $(
+                            '<div class="airport-option">' +
+                            '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                            '</span> | ' +
+                            '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                            '</div>'
+                        );
+                    }
+                }
 
 
-    function formatAirportSelection(option) {
-        if (!option.id) {
-            return option.text; 
-        }
-        if (option.text === "Select All") {
-            return "Select All"; 
-        } else {
-            return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
-        }
-    }
+                function formatAirportSelection(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "Select All") {
+                        return "Select All";
+                    } else {
+                        return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
+                    }
+                }
 
- 
-    $('#airport').on('select2:select', function (e) {
-        const selectedValue = e.params.data.id;
-        const $select = $(this);
-        if (selectedValue === "select-all") {
 
-            $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
-            $select.trigger('change');
-            $select.select2("close");
-        }
-    });
+                $('#airport').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
 
-    $('#airport').on('change', function () {
-        const $select = $(this);
-        const numSelected = $select.select2('data').length;
-        const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
 
-        $select.find('option[value="select-all"]').prop('selected', allSelected);
+                $('#airport').on('change', function() {
+                    const $select = $(this);
+                    const numSelected = $select.select2('data').length;
+                    const allSelected = $select.find('option').not('[value="select-all"]').length ===
+                        numSelected - 1;
 
-        if (numSelected > 1) {
-            $select.next('span.select2').find('ul').html(function () {
-                return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                    $select.find('option[value="select-all"]').prop('selected', allSelected);
+
+                    if (numSelected > 1) {
+                        $select.next('span.select2').find('ul').html(function() {
+                            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                        });
+                    }
+                });
             });
-        }
-    });
-});
             $('.multiselect').multiselect({
                 search: true,
                 selectAll: true,
@@ -512,13 +476,49 @@ $(document).ready(function () {
                     search: true,
                     selectAll: true
                 });
-                var example = $('#example').DataTable({
+                var example4 = $('#example').DataTable({
                     serverSide: false,
                     processing: true,
                     searching: true,
                     enableExport: true,
                     paging: true,
                     pageLength: 500,
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Public-Holiday",
+                            filename: 'Public-Holiday_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Public-Holiday"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Public-Holiday",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
@@ -530,8 +530,26 @@ $(document).ready(function () {
                         leftColumns: 3
                     }
                 });
-            });
+                // Export to CSV
+                $('.exportCsv4').on('click', function() {
+                    example4.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
+                // Export to Excel
+                $('.exportExcel4').on('click', function() {
+                    example4.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf4').on('click', function() {
+                    example4.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard4').on('click', function() {
+                    example4.button('.buttons-copy').trigger();
+                });
+            });
             $(document).ready(function() {
                 $(".toggleTable").hide();
                 $(".toggleRow").click(function() {

@@ -62,86 +62,48 @@
 
         </ul>
     </div>
-
-    <div class="row mt-2">
-        @can('License List Create')
-        <div class="add-butto col-sm-6  col-lg-3  text-md-start">
-            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
-                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                Add New License Approval
-            </button>
-        </div>
-    @endcan
-        <div class="col-sm-6 col-lg-9 mt-1 ">
-            <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
-                    data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-exit-up fs-2">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
-                    Export
-                </button>
-                <div id="kt_datatable_export_menu"
-                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                    data-kt-menu="true">
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                    </div>
-                </div>
-                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-filter fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Filters
-                    </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                        id="kt-toolbar-filter">
-                        <div class="px-7 py-5">
-                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
+    <div class="tab-content">
+        @can('License List View')
+            <div class="tab-pane fade show active " id="tablist" role="tabpanel" aria-labelledby="flightsTab-tab">
+                <div class="row mt-2">
+                    @can('License List Create')
+                        <div class="add-butto col-sm-6  col-lg-3  text-md-start">
+                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
+                                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                                Add New License Approval
+                            </button>
                         </div>
-                        <div class="separator border-gray-200"></div>
-                        <div class="px-7 py-5">
-                            <section class="mb-10">
-                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                        id="filter_status">
-
-                                        <option selected="" value="Y">Online</option>
-                                        <option value="N">Offline</option>&gt;
-                                    </select>
+                    @endcan
+                    <div class="col-sm-6 col-lg-9 mt-1 ">
+                        <div class="d-flex justify-content-end exportBtns">
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-exit-up fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                                Export
+                            </button>
+                            <div id="kt_datatable_export_menu"
+                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                data-kt-menu="true">
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns copyToClipboard1">Copy to
+                                        Clipboard</button>
                                 </div>
-                            </section>
-
-                            <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                    data-kt-docs-table-filter="filter">Apply</button>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportExcel1">Export to Excel</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportCsv1">Export to CSV</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportPdf1">Export to PDF</button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-    <div class="tab-content">
-        @can('License List View')
-            <div class="tab-pane fade show active " id="tablist" role="tabpanel" aria-labelledby="flightsTab-tab">
                 <div class="data-table table-responsive align-middle">
                     <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="licenceApprovalTable">
                         <thead>
@@ -165,6 +127,45 @@
         @endcan
         {{-- Airline Index --}}
         <div class="tab-pane fade" id="tabairline" role="tabpanel" aria-labelledby="flightsTab-tab">
+            <div class="row mt-2">
+                @can('License List Create')
+                    <div class="add-butto col-sm-6  col-lg-3  text-md-start">
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
+                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                            Add New License Approval
+                        </button>
+                    </div>
+                @endcan
+                <div class="col-sm-6 col-lg-9 mt-1 ">
+                    <div class="d-flex justify-content-end exportBtns">
+                        <button type="button" class="btn btn-primary btn-sm w-95px"
+                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-exit-up fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                            Export
+                        </button>
+                        <div id="kt_datatable_export_menu"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 1copyToClipboard1">Copy to
+                                    Clipboard</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 1exportExcel1">Export to Excel</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 1exportCsv1">Export to CSV</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 1exportPdf1">Export to PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="data-table table-responsive align-middle">
                 <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="airlineTable">
                     <thead>
@@ -187,6 +188,45 @@
         </div>
         {{-- Airport Index --}}
         <div class="tab-pane fade" id="tabairport" role="tabpanel" aria-labelledby="flightsTab-tab">
+            <div class="row mt-2">
+                @can('License List Create')
+                    <div class="add-butto col-sm-6  col-lg-3  text-md-start">
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
+                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                            Add New License Approval
+                        </button>
+                    </div>
+                @endcan
+                <div class="col-sm-6 col-lg-9 mt-1 ">
+                    <div class="d-flex justify-content-end exportBtns">
+                        <button type="button" class="btn btn-primary btn-sm w-95px"
+                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-exit-up fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                            Export
+                        </button>
+                        <div id="kt_datatable_export_menu"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 2copyToClipboard1">Copy to
+                                    Clipboard</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 2exportExcel1">Export to Excel</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 2exportCsv1">Export to CSV</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 2exportPdf1">Export to PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="data-table table-responsive align-middle">
                 <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="airportTable">
                     <thead>
@@ -209,6 +249,45 @@
         </div>
         {{-- Other Index --}}
         <div class="tab-pane fade" id="tabothers" role="tabpanel" aria-labelledby="flightsTab-tab">
+            <div class="row mt-2">
+                @can('License List Create')
+                    <div class="add-butto col-sm-6  col-lg-3  text-md-start">
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
+                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                            Add New License Approval
+                        </button>
+                    </div>
+                @endcan
+                <div class="col-sm-6 col-lg-9 mt-1 ">
+                    <div class="d-flex justify-content-end exportBtns">
+                        <button type="button" class="btn btn-primary btn-sm w-95px"
+                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-exit-up fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                            Export
+                        </button>
+                        <div id="kt_datatable_export_menu"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 3copyToClipboard1">Copy to
+                                    Clipboard</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 3exportExcel1">Export to Excel</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 3exportCsv1">Export to CSV</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 3exportPdf1">Export to PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="data-table table-responsive align-middle">
                 <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="otherTypeTable">
                     <thead>
@@ -231,6 +310,45 @@
         </div>
         {{-- GSRM Index --}}
         <div class="tab-pane fade" id="tabgsrm" role="tabpanel">
+            <div class="row mt-2">
+                @can('License List Create')
+                    <div class="add-butto col-sm-6  col-lg-3  text-md-start">
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
+                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                            Add New License Approval
+                        </button>
+                    </div>
+                @endcan
+                <div class="col-sm-6 col-lg-9 mt-1 ">
+                    <div class="d-flex justify-content-end exportBtns">
+                        <button type="button" class="btn btn-primary btn-sm w-95px"
+                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-exit-up fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                            Export
+                        </button>
+                        <div id="kt_datatable_export_menu"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 4copyToClipboard1">Copy to
+                                    Clipboard</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 4exportExcel1">Export to Excel</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 4exportCsv1">Export to CSV</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns 4exportPdf1">Export to PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="data-table table-responsive align-middle">
                 <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="gsrmTable">
                     <thead>
@@ -466,6 +584,42 @@
                     searching: true,
                     enableExport: true,
                     paging: true,
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "License-Approval",
+                            filename: 'License-Approval_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "License-Approval"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "License-Approval",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
                     scrollX: true,
@@ -558,7 +712,25 @@
 
                     // order: [[1, 'ASC']] // Initial sorting
                 });
+                // Export to CSV
+                $('.exportCsv1').on('click', function() {
+                    licenceapprovaltable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
+                // Export to Excel
+                $('.exportExcel1').on('click', function() {
+                    licenceapprovaltable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf1').on('click', function() {
+                    licenceapprovaltable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard1').on('click', function() {
+                    licenceapprovaltable.button('.buttons-copy').trigger();
+                });
                 // Show Airline Type Index
                 var airlinetable = $('#airlineTable').DataTable({
                     processing: true,
@@ -574,6 +746,42 @@
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     dom: 'lfrtip',
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "License-Approval",
+                            filename: 'License-Approval_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "License-Approval"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "License-Approval",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     fixedHeader: true,
                     fixedColumns: {
                         leftColumns: 3,
@@ -662,7 +870,25 @@
 
                     // order: [[1, 'ASC']] // Initial sorting
                 });
+                // Export to CSV
+                $('.1exportCsv1').on('click', function() {
+                    airlinetable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
+                // Export to Excel
+                $('.1exportExcel1').on('click', function() {
+                    airlinetable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.1exportPdf1').on('click', function() {
+                    airlinetable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.1copyToClipboard1').on('click', function() {
+                    airlinetable.button('.buttons-copy').trigger();
+                });
                 // Show Airport Type Index
                 var airporttable = $('#airportTable').DataTable({
                     processing: true,
@@ -670,6 +896,42 @@
                     searching: true,
                     enableExport: true,
                     paging: true,
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "License-Approval",
+                            filename: 'License-Approval_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "License-Approval"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "License-Approval",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
 
@@ -767,7 +1029,25 @@
 
                     // order: [[1, 'ASC']] // Initial sorting
                 });
+                // Export to CSV
+                $('.2exportCsv1').on('click', function() {
+                    airporttable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
+                // Export to Excel
+                $('.2exportExcel1').on('click', function() {
+                    airporttable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.2exportPdf1').on('click', function() {
+                    airporttable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.2copyToClipboard1').on('click', function() {
+                    airporttable.button('.buttons-copy').trigger();
+                });
                 //Show otherTypeTable Index
                 var othertypetable = $('#otherTypeTable').DataTable({
                     processing: true,
@@ -777,7 +1057,42 @@
                     paging: true,
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
-
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "License-Approval",
+                            filename: 'License-Approval_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "License-Approval"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "License-Approval",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
@@ -870,7 +1185,25 @@
 
                     // order: [[1, 'ASC']] // Initial sorting
                 });
+                // Export to CSV
+                $('.3exportCsv1').on('click', function() {
+                    othertypetable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
+                // Export to Excel
+                $('.3exportExcel1').on('click', function() {
+                    othertypetable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.3exportPdf1').on('click', function() {
+                    othertypetable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.3copyToClipboard1').on('click', function() {
+                    othertypetable.button('.buttons-copy').trigger();
+                });
                 // Show GSRM Type Index
                 var gsrmtable = $('#gsrmTable').DataTable({
                     processing: true,
@@ -880,7 +1213,42 @@
                     paging: true,
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
-
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "License-Approval",
+                            filename: 'License-Approval_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "License-Approval"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "License-Approval",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
@@ -965,7 +1333,25 @@
                     ],
                     // "order": [[1, 'ASC']] // Initial sorting
                 });
+                // Export to CSV
+                $('.4exportCsv1').on('click', function() {
+                    gsrmtable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
+                // Export to Excel
+                $('.4exportExcel1').on('click', function() {
+                    gsrmtable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.4exportPdf1').on('click', function() {
+                    gsrmtable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.4copyToClipboard1').on('click', function() {
+                    gsrmtable.button('.buttons-copy').trigger();
+                });
 
                 $('#positionCheckBox').on('change', function() {
                     if ($(this).is(':checked')) {

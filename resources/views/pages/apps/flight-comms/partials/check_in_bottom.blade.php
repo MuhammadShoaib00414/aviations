@@ -131,9 +131,6 @@
                                             ? json_decode($lastCkin->ckin_staff, true) ?? []
                                             : [];
                                     @endphp
-                                    {{--                                    <input type="text" name="text" autocomplete="off" --}}
-                                    {{--                                        class="input rounded mb-1" id="ckin_staff"> --}}
-                                    {{--                                    <label class="user-label">CKIN STAFF</label> --}}
 
                                     <select class="input rounded mb-1 multiselect" id="ckin_staff" name="ckin_staff[]"
                                         multiple>
@@ -176,6 +173,35 @@
                                 </div>
                             </td>
                         </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-12 mt-3">
+                <table class="w-100">
+                    <tbody>
+                    <tr>
+                        <td>
+                            <div class="input-group">
+                                @php
+                                    $selectedStaffIds = $lastCkin
+                                        ? json_decode($lastCkin->gate_spvr_staff, true) ?? []
+                                        : [];
+                                @endphp
+
+                                {{--                                    <label class="user-label">GATE STAFF</label> --}}
+
+                                <select class="input rounded mb-1 multiselect" id="gate_spvr" name="gate_spvr[]"
+                                        multiple>
+                                    @foreach ($staffs as $staff)
+                                        <option value="{{ $staff->id }}"
+                                            {{ in_array($staff->id, $selectedStaffIds) ? 'selected' : '' }}>
+                                            {{ $staff->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </td>
+                    </tr>
                     </tbody>
                 </table>
             </div>
@@ -3813,17 +3839,26 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
     $(document).ready(function() {
         $('#ckin_staff').select2({
             tags: true,
-            placeholder: "Select or Add CKIN staff",
+            placeholder: "Select or Add CKIN ",
             tokenSeparators: [','],
             width: '100%' // Make it responsive
         });
 
         $('#gate_staff').select2({
             tags: true,
-            placeholder: "Select or Add Gate staff",
+            placeholder: "Select or Add Gate",
             tokenSeparators: [','], // Allow separating tags with commas or spaces
             width: '100%' // Make it responsive
         });
+
+        $('#gate_spvr').select2({
+            tags: true,
+            placeholder: "Select or Add Gate SPVR",
+            tokenSeparators: [','], // Allow separating tags with commas or spaces
+            width: '100%' // Make it responsive
+        });
+
+
 
         $('#spvr').select2({
             tags: true,

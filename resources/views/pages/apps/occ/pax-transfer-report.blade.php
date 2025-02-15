@@ -4,14 +4,6 @@
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <style>
-        label {
-            display: inline-block;
-            max-width: 100%;
-            margin-bottom: 5px;
-            margin-top: 0.15rem;
-            font-weight: 500;
-        }
-
         .input:focus~label,
         input:valid~label,
         select:valid~label,
@@ -34,7 +26,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">OCC</a></li>
-                <li><a href="#" class="secondStep w-200px">Pax Transfer Report</a></li>
+                <li><a href="#" class="secondStep w-225px">Pax Transfer Report</a></li>
             </ul>
         </div>
     </div>
@@ -44,7 +36,7 @@
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
                 <div class="col mx-4 mt-4 ">
-                    <label class="mb-0 w-60px">Airline</label>
+                    <label class="mb-0 w-60px ms-2">Airline</label>
                     <select class="input rounded h-25px">
                         <option value="2">
                             4R | SEK | Star East Airlines
@@ -152,7 +144,7 @@
                 </div>
 
                 <div class="col mx-4 mt-4  ">
-                    <label class="mb-0 w-60px">Airport</label>
+                    <label class="mb-0 w-60px ms-2">Airport</label>
                     <select class="input  rounded h-25px">
                         <option>EDDF | FRA</option>
                         <option>EDDH | HAM</option>
