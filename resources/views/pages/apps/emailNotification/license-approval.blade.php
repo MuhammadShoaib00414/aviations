@@ -21,13 +21,13 @@
      <div class="add-search row align-items-center mt-md-1">
         <div class="add-button px-1 col-11 ms-2 mb-2 col-lg-2 text-center text-md-start">
             <div class="col-sm-3">
-                <button type="submit" class="submitButton" data-bs-toggle="modal"
+                <button type="submit" class="submitButton ms-0" data-bs-toggle="modal"
                 data-bs-target="#addlicense">Create
                 </button>
             </div>
         </div>
     </div>
-    <div class="row mt-2">
+    <div class="row ">
         <div class="col searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <i  >

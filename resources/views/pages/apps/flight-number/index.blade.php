@@ -75,8 +75,8 @@
     @endcan
 
     <div class="row mt-3">
-        <div class="col-sm-5 ps-1 d-flex align-items-center">
-            <input class="border border-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
+        <div class="col-sm-5 d-flex align-items-center">
+            <input class="border border-1 ms-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
                 type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
             <label class="fs-5" for="selectAllFNCheckbox">Select All</label>
             @can('Flight Numbers Delete')
