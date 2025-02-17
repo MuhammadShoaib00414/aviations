@@ -13,18 +13,18 @@
             </ul>
         </div>
     </div>
-    <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
-        @can('Master Aircraft Type')
-            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addMasterAircraftType">
-                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                Add Master Aircraft Type
-            </button>
-        @endCan
-    </div>
+
 
     <div class="row mt-2">
-
-        <div class="col-12 mt-1 m-t-1">
+        <div class="add-button px-0 col-sm-12 ms-0 col-lg-4 text-md-start">
+            @can('Master Aircraft Type')
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addMasterAircraftType">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add Master Aircraft Type
+                </button>
+            @endCan
+        </div>
+        <div class="col-lg-8 col-sm-12 mt-1 m-t-1">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
