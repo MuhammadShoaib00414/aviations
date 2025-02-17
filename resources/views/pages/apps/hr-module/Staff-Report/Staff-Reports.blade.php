@@ -8,6 +8,7 @@
         Staff Report
     @endsection
     <style>
+        
         label {
             display: inline-block;
             max-width: 100%;
@@ -58,7 +59,7 @@
         }
 
         .airport-option span.airport-option-iata {
-            width: 35px;
+            width: 30px;
         }
 
         .airport-option span.airport-option-icao {
@@ -1296,10 +1297,10 @@
 
 
                     return $(
-                        `<div style="display: grid; grid-template-columns: 35px 5px 30px 5px 2fr; gap: 4px;">
-                    <span>${icao}</span>
-                    <span>|</span>
+                        `<div style="display: grid; grid-template-columns: 30px 5px 30px 5px 2fr; gap: 4px;">
                     <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
 
                 </div>`
                     );
