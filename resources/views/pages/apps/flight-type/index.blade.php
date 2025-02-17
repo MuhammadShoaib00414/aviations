@@ -232,6 +232,10 @@
                     ],
                     dom: 'lfrtip',
                     fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 2
+                    },
                     "columns": [{
                             data: 'DT_RowIndex',
                             searchable: false,
