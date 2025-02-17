@@ -1,6 +1,11 @@
 <div class="app-sidebar-logo px-6 bg-white border-end border-3 border-bottom-0 " id="kt_app_sidebar_logo">
-	<a href="{{ route('dashboard') }}">
+	<a href="{{ route('dashboard') }}" class="d-flex">
 		<img alt="Logo" src="{{image('logo/logo-2.png')}}" class="h-30px app-sidebar-logo-default" />
+        <div class=" mt-6 ms-2 text-dark">
+            By
+            <img alt="Logo" src="{{image('logo/AvBIS_logo.jpg')}}" class="h-15px mt-n1" />
+        </div>
+
 		<img alt="Logo" src="{{image('logo/logo-2.png')}}" class="h-20px app-sidebar-logo-minimize" />
 	</a>
 	<!--end::Logo image-->
