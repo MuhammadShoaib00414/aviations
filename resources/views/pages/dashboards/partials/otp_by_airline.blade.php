@@ -57,7 +57,7 @@
         </div>
     </div>
 </div> --}}
-<div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 ">
+<div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 " id="otp_by_airline">
 
     <div class="card card-flush overflow-auto h-100 ">
         <!--begin::Header-->
@@ -123,7 +123,7 @@
     </div>
     <!--end::Chart Widget 35-->
 </div>
-<div class="col-xl-8 mb-md-2 mb-xl-4">
+<div class="col-xl-8 mb-md-2 mb-xl-4" id="total_searched_flights">
     <!--begin::Card widget 17-->
     <div class="card card-flush h-md-100 mb-5 mb-xl-10">
         <!--begin::Header-->

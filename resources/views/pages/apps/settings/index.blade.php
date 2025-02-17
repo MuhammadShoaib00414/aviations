@@ -2,7 +2,7 @@
     @section('title')
         Setting
     @endsection
-    <div class=" d-flex align-items-start">
+    <div class="d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
@@ -21,8 +21,8 @@
     </ul>
     <div class="tab-content">
         <div class="tab-pane fade show active" id="DashboardTab" role="tabpanel">
-            <div class="add-button  col-11  col-lg-2  text-md-start">
-                <a href="{{url('/create-setting')}}">
+            <div class="add-button col-11 col-lg-2 text-md-start">
+                <a href="{{ route('admin.settings.create') }}">
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                         Setup
@@ -40,125 +40,36 @@
                         </tr>
                     </thead>
                     <tbody>
+                        @foreach($templates as $index => $template)
                         <tr>
-                            <td class="">1</td>
-                            <td class="w-75">Super Admin</td>
+                            <td class="">{{ $index + 1 }}</td>
+                            <td class="w-75">{{ $template->role->name }}</td>
                             <td class="text-center">
-                                New Template
+                                {{ $template->template_name }}
                             </td>
-                                    <td class="">
+                            <td class="">
                                 <div class="btn-group btn-group-sm" role="group">
-                                @can('Shifts Edit')
-                                    <button class="editBtn rounded-start w-45px h-20px">Edit</button>
+                                    @can('Shifts Edit')
+                                    <a href="{{ route('admin.settings.edit', $template->id) }}" 
+                                       class="editBtn rounded-start w-45px h-20px">Edit</a>
                                     @endcan
                                     @can('Shifts Delete')
-                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
+                                    <form action="{{ route('admin.settings.destroy', $template->id) }}" 
+                                          method="POST" 
+                                          onsubmit="return confirm('Are you sure?');"
+                                          class="d-inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" 
+                                                class="deleteBtn rounded-end w-45px h-20px border-0">
+                                            Delete
+                                        </button>
+                                    </form>
                                     @endcan
                                 </div>
                             </td>
                         </tr>
-                        <tr>
-                            <td class="">2</td>
-                            <td class="w-75">HR</td>
-                            <td class="text-center">
-                                New Template
-                            </td>
-                                    <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                @can('Shifts Edit')
-                                    <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                                    @endcan
-                                    @can('Shifts Delete')
-                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                                    @endcan
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">3</td>
-                            <td class="w-75">roaster</td>
-                            <td class="text-center">
-                                New Template
-                            </td>
-                                    <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                @can('Shifts Edit')
-                                    <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                                    @endcan
-                                    @can('Shifts Delete')
-                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                                    @endcan
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">4</td>
-                            <td class="w-75">user</td>
-                            <td class="text-center">
-                                New Template
-                            </td>
-                                    <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                @can('Shifts Edit')
-                                    <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                                    @endcan
-                                    @can('Shifts Delete')
-                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                                    @endcan
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">5</td>
-                            <td class="w-75">Station Manager</td>
-                            <td class="text-center">
-                                New Template
-                            </td>
-                                    <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                @can('Shifts Edit')
-                                    <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                                    @endcan
-                                    @can('Shifts Delete')
-                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                                    @endcan
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">6</td>
-                            <td class="w-75">Supervisor</td>
-                            <td class="text-center">
-                                New Template
-                            </td>
-                                    <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                @can('Shifts Edit')
-                                    <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                                    @endcan
-                                    @can('Shifts Delete')
-                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                                    @endcan
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">7</td>
-                            <td class="w-75">Master Admin</td>
-                            <td class="text-center">
-                                New Template
-                            </td>
-                                    <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                @can('Shifts Edit')
-                                    <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                                    @endcan
-                                    @can('Shifts Delete')
-                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                                    @endcan
-                                </div>
-                            </td>
-                        </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </div>
