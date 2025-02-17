@@ -1,8 +1,8 @@
 
 <form id="expirySummaryReportForm">
     <div class="row mt-4">
-        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-            <label class="w-60px">Airport</label>
+        <div class="col-lg-2 col-sm-6 mt-4 d-flex">
+            <label class="w-95px ps-1">Airport</label>
             <select class="input w-115px rounded h-25px" name="exp_airport_id" id="exp_airport_id">
                 <option value="" disabled selected>Select Airport</option>
                 @foreach($airports as $airport)

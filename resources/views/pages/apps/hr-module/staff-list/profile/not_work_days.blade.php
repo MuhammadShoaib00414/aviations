@@ -112,7 +112,7 @@
     </div>
     <div class="col-lg-9 col-sm-12  date-range">
         <div class="container">
-            <div class="row my-2 date-range-row">
+            <div class="row date-range-row">
                 @if (!empty($employeenotavailabilityDate) && count($employeenotavailabilityDate) > 0)
                     @foreach ($employeenotavailabilityDate as $index => $datetime)
                         <div class="col-lg-4 col-sm-12 mb-4 ps-0">
