@@ -247,19 +247,24 @@
                         @if ($attendances && $attendances->isNotEmpty())
                             <!-- Loop through attendance records -->
                             @foreach ($attendances as $attendance)
+
                                 @php
                                     // Extract time from datetime (HH:MM format)
                                     $timeIn = \Carbon\Carbon::parse($attendance->time_in)->format('H:i');
-                                    $timeOut = \Carbon\Carbon::parse($attendance->time_out)->format('H:i');
+                                    $timeOut = $attendance->time_out ? \Carbon\Carbon::parse($attendance->time_out)->format('H:i') : '--';
 
-                                    // Calculate the time difference in hours and minutes
-                                    $timeInCarbon = \Carbon\Carbon::parse($attendance->time_in);
-                                    $timeOutCarbon = \Carbon\Carbon::parse($attendance->time_out);
-                                    $diffInMinutes = $timeOutCarbon->diffInMinutes($timeInCarbon);
+                                    // Calculate the total time worked
+                                    if ($attendance->time_out) {
+                                        $timeInCarbon = \Carbon\Carbon::parse($attendance->time_in);
+                                        $timeOutCarbon = \Carbon\Carbon::parse($attendance->time_out);
+                                        $diffInMinutes = $timeOutCarbon->diffInMinutes($timeInCarbon);
 
-                                    $hours = floor($diffInMinutes / 60);
-                                    $minutes = $diffInMinutes % 60;
-                                    $totalTime = sprintf('%02d:%02d', $hours, $minutes); // Format as HH:MM
+                                        $hours = floor($diffInMinutes / 60);
+                                        $minutes = $diffInMinutes % 60;
+                                        $totalTime = sprintf('%02d:%02d', $hours, $minutes); // Format as HH:MM
+                                    } else {
+                                        $totalTime = '--'; // Display "--" if no checkout
+                                    }
                                 @endphp
                                 <tr>
                                     <td class="px-2 border-top border-dark border-opacity-25 text-center">
@@ -1904,7 +1909,8 @@
                             $('#timeInModal').modal('hide'); // Close the modal
                             location.reload(); // Reload the page
                         }else{
-                                alert('something went wrong');
+                            $('#flash-message-container').html(response.flasher);
+                            $('#timeInModal').modal('hide');
                         }
                     },
                     error: function (xhr) {

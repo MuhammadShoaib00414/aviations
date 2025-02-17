@@ -24,7 +24,8 @@ class Kernel extends ConsoleKernel
         // $schedule->command('app:flight-sequences '.$today->copy()->subDay(1)->toDateString())->everyFiveMinutes();
         $schedule->command('app:flight-sequences '.$today->toDateString())->everyThreeMinutes();
 
-        
+        $schedule->command('auto-timeout:employees')->hourly();
+
         $schedule->command('app:future-flight-sequences')->everyThirtyMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(1)->toDateString())->everyFiveMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(2)->toDateString())->everyThirtyMinutes();
@@ -38,10 +39,10 @@ class Kernel extends ConsoleKernel
         $schedule->command('app:fetch-imap-manual '.date('d.m.Y').' true')->everyFifteenMinutes();
         $schedule->command('app:update-missing-data')->everyMinute();
         $schedule->command('app:update-missing-data-flightaware')->everyMinute();
-        
+
         $schedule->command('app:flight-data-by-aircraft-reg')->everyTwoMinutes();
         $schedule->command('app:flight-data-by-aircraft-reg-7-days')->everyMinute();
-        
+
         $schedule->command('app:update-schedule-missing-data')->everyMinute();
         $schedule->command('app:update-std-three-hours-data')->everyFiveMinutes();
         $schedule->command('app:update-std-one-hour-data')->everyFiveMinutes();
@@ -54,7 +55,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('app:flight-colors-process')->everyMinute();
 
         $schedule->command('app:flight-numbers-pairing')->everyThirtyMinutes();
-        
+
         // $schedule->command('app:flight-number-verify')->everyTwoHours();
 
         $schedule->command('app:parse-imap-skipped-message')->everyThirtyMinutes();
