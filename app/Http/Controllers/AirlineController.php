@@ -5668,6 +5668,7 @@ class AirlineController extends Controller
         $airports = Airport::where('handling_airport', 1)->get();
 
         $records = [];
+        $rowIndex = 0;
             $airportCount = 0;
         foreach ($airlines as $airline) {
             $validAirportRows = [];
@@ -5677,7 +5678,7 @@ class AirlineController extends Controller
                     $airportCount++;
                 }
                 $row = [
-                    'DT_RowIndex' => $first?$airportCount:'', // Added for DataTable index
+                    'DT_RowIndex' =>'', // Added for DataTable index
                     'id' => null, // Default to null; set if necessary for first valid row
                     'name' => null,
                     'iata' => null,
@@ -5710,6 +5711,8 @@ class AirlineController extends Controller
             }
 
             if (count($validAirportRows) > 0) {
+                $rowIndex++;
+                $validAirportRows[0]['DT_RowIndex'] = $rowIndex;
                 $validAirportRows[0]['id'] = $airline->id;
                 $validAirportRows[0]['name'] = $airline->name;
                 $validAirportRows[0]['iata'] = $airline->iata;

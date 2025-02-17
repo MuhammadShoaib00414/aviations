@@ -8,14 +8,14 @@
                             <div class="w-60px mt-2">From</div>
                             <div class="input-group mt-2">
                                 <input required type="text" name="from_date" autocomplete="off"
-                                       class="input rounded h-25px datepicker" value="{{ $from_date ?? '' }}">
+                                       class="input rounded h-25px datetimepicker-input" value="{{ $from_date ?? '' }}">
                             </div>
                         </div>
                         <div class="col-lg-2 col-sm-6 d-flex">
                             <div class="w-60px mt-2">To</div>
                             <div class="input-group mt-2">
                                 <input required type="text" name="to_date" autocomplete="off"
-                                       class="input rounded h-25px datepicker" value="{{ $to_date ?? '' }}">
+                                       class="input rounded h-25px datetimepicker-input" value="{{ $to_date ?? '' }}">
                             </div>
                         </div>
                         <div class="col-lg-2 col-sm-6">
