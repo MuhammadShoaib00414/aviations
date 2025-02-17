@@ -11,23 +11,25 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Jenssegers\Agent\Agent;
 
 
 class AttendaceController extends Controller
 {
     public function checkVpn($ip)
     {
-        $apiKey = config('services.vpn_checker.key'); // Replace with your actual API key
+        $apiKey = config('services.vpn_checker.key');
         $url = "https://vpnapi.io/api/{$ip}?key={$apiKey}";
+
 
         $response = Http::get($url);
 
+
         if ($response->successful()) {
             $data = $response->json();
-            
-            // Check if it's a VPN or proxy
+
             if ($data['security']['vpn'] || $data['security']['proxy'] || $data['security']['tor']) {
-                return true; // VPN or proxy detected
+                return true;
             }
         }
 
@@ -37,30 +39,28 @@ class AttendaceController extends Controller
     //
     public function storeTimeIn(Request $request)
     {
-        $ip = "103.72.86.0";
-
-        if (self::checkVpn($ip)) {
-            return response()->json(['message' => 'VPN detected!'], 403);
-        }
-
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
+
+
+
+//        $ip = "51.158.61.253";
+        $ip = $request->ip();
+//
+        if (self::checkVpn($ip)) {
+            Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => false,
+            ]);
+        }
+
+
 
         $time_in = Carbon::parse($request->time_in)->format('H:i');
         $date = now()->format('Y-m-d');
 
-//        $userIp = $request->ip();
-//        $isVpn = $this->checkVpnUsage($userIp);
 
-
-
-//        if($isVpn){
-//            Flasher::addSuccess('You are using a VPN. Please disable it to record your time in.');
-//            return response()->json([
-//                'flasher' =>Flasher::render(),
-//                'success' => false,
-//            ]);
-//        }
 
 
         StaffAttendance::create([
@@ -136,6 +136,7 @@ class AttendaceController extends Controller
     {
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
+
 
         // Find today's attendance record
         $attendance = StaffAttendance::where('employee_id', $employee->id)
