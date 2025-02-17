@@ -414,7 +414,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4 h-40px">
+                            <div class="col-sm-12 d-flex mt-4">
                                 <div class="">
                                     <input class="w-15px w-15px border-dark border-opacity-50 mt-1" type="checkbox"
                                         id="positionCheckBox">
@@ -428,7 +428,7 @@
                                 </div>
                             </div>
                             <br>
-                            <div class="col-sm-12 d-flex h-35px">
+                            <div class="col-sm-12 d-flex mt-4">
                                 <div class="">
                                     <input class="w-15px w-15px border-dark border-opacity-50 mt-1" type="checkbox"
                                         id="serviceCheckBox">
@@ -507,7 +507,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4 h-40px">
+                            <div class="col-sm-12 d-flex mt-4">
                                 <div class=" ">
                                     <input class="w-15px w-15px border-dark border-opacity-50 mt-1" type="checkbox"
                                         id="edit_positionCheckBox">
@@ -520,7 +520,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex h-35px">
+                            <div class="col-sm-12 d-flex mt-4">
                                 <div class=" ">
                                     <input class="w-15px w-15px border-dark border-opacity-50 mt-1" type="checkbox"
                                         id="edit_serviceCheckBox">
