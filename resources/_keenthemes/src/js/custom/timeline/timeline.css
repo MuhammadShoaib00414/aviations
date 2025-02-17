@@ -299,6 +299,8 @@ span.label-fleetwatch {
 .fleetwatch-airline-logo {
     max-width: 80px;
     max-height: 35px;
+    position: absolute;
+    top: -2px;
 }
 
 .fleetwatch-input-date {

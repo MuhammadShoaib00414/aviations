@@ -20,7 +20,7 @@
     </div>
 
     <div class="row mt-2">
-        <div class="add-button col-lg-3 col-sm-6  text-md-start mt-2">
+        <div class="add-button col-lg-3 col-sm-6  text-md-start mt-1">
 
             @can('Delay Diversion Create')
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 " data-bs-toggle="modal"
