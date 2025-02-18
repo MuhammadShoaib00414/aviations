@@ -17,7 +17,7 @@
     {{--
     <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
     <script src="assets/plugins/global/plugins.bundle.js"></script> --}}
-    <div class="row g-5 g-xl-3 ">
+    <div class="row g-5 g-xl-3 pb-10 ">
 
         <div class="card-toolbar justify-content-end d-flex px-1">
             <input class="border-0 bg-light fs-8" placeholder="Pick date rage" id="kt_daterangepicker_4"/>
@@ -1417,7 +1417,7 @@
         <!--begin::Col-->
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="upcoming_holidays">
             <!--begin::Chart widget 24-->
-            <div class="card card-flush max-height-scrool h-lg-100">
+            <div class="card card-flush   h-lg-100">
                 <!--begin::Header-->
                 <div class="card-header pb-0 pt-0">
                     <!--begin::Title-->
