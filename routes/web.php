@@ -82,6 +82,8 @@ use App\Http\Controllers\StaffModulePermissionController;
 
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
+use App\Http\Controllers\SettingsTemplateController;
+
 use App\Http\Controllers\Admin\AttendaceController;
 /*
 |--------------------------------------------------------------------------
@@ -480,6 +482,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/store-time-in', [AttendaceController::class, 'storeTimeIn'])->name('timein.store');
         Route::get('/timein/check', [AttendaceController::class, 'checkTimeIn'])->name('timein.check');
 
+//        Route::get('/hr/attendance/latest', [AttendaceController::class, 'getLatestAttendance'])->name('attendance.latest');
 
 
         Route::resource('/hr/working-hours', WorkinghourConroller::class);
@@ -633,6 +636,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         //Airline Fhr
+        Route::get('/airline-fhr/{id}/available-periods', [MonthlyStaticsController::class, 'getAvailablePeriods'])
+    ->name('admin.airlineFHR.availablePeriods');
         //        Route::get('/admin/airline/fhr/{id}', [MonthlyStaticsController::class, 'getAirlineFhrData'])->name('airline-fhr.index');
         Route::get('/airline-fhr-data/{id}', [MonthlyStaticsController::class, 'getAirlineFHRData'])->name('airlineFHR.data');
         Route::get('/airline-fhr-data-export/{id}', [MonthlyStaticsController::class, 'getAirlineFHRDataExport'])->name('fhrexport.flights');
@@ -818,8 +823,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/add-aircraft', 'pages.apps.aircraft.add-aircraft');
         Route::view('/add-fleet', 'pages.apps.aircraft.add-fleet');
         Route::view('/add-sub-fleet', 'pages.apps.aircraft.add-sub-fleet');
-        Route::view('/Admin-setting', 'pages.apps.settings.index');
-        Route::view('/create-setting', 'pages.apps.settings.create');
+        // Route::view('/Admin-setting', 'pages.apps.settings.index');
+        // Route::view('/create-setting', 'pages.apps.settings.create');
+        // Route::get('/create-setting', [SettingsTemplateController::class, 'index'])->name('settings.template');
+        // Route::post('/settings/template', [SettingsTemplateController::class, 'store'])->name('settings.template.store');
+        Route::prefix('settings')->name('settings.')->group(function () {
+            Route::get('/', [SettingsTemplateController::class, 'index'])->name('index');
+            Route::get('/create', [SettingsTemplateController::class, 'create'])->name('create');
+            Route::post('/', [SettingsTemplateController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [SettingsTemplateController::class, 'edit'])->name('edit');
+            Route::put('/{id}', [SettingsTemplateController::class, 'update'])->name('update');
+            Route::delete('/{id}', [SettingsTemplateController::class, 'destroy'])->name('destroy');
+        });
 
 
 
@@ -995,7 +1010,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/get-services', [LicenseApprovalController::class, 'getServices']);
         Route::post('/license-approval/add', [LicenseApprovalController::class, 'LicenseApprovalSave'])->name('licence-approval.save');
         Route::get('/license-approval/edit/{id}', [LicenseApprovalController::class, 'edit'])->name('license-approval.edit');
-        Route::put('/license-approval/update/{id}', [LicenseApprovalController::class, 'update'])->name('license-approval.update');
+        Route::any('/license-approval/update/{id}', [LicenseApprovalController::class, 'update'])->name('license-approval.update');
         Route::get('/license-approval/delete/{id}', [LicenseApprovalController::class, 'delete']);
 
         //show License Tab Data

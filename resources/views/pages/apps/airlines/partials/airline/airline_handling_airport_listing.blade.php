@@ -25,14 +25,12 @@
         .form-check {
             margin-bottom: 0px !important;
             padding-left: 0 !important;
-            margin-right: 8px !important;
-            margin-left: 7px !important;
         }
     </style>
 @endpush
 
-<div class="row mt-2">
-    <div class="col-12 mt-1 ">
+<div class="row mt-4">
+    <div class="col-12 mt-4 ">
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
@@ -46,16 +44,16 @@
                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                 data-kt-menu="true">
                 <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
+                    <button class="menu-link px-3 tableExportBtns copyToClipboard4">Copy to Clipboard</button>
                 </div>
                 <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
+                    <button class="menu-link px-3 tableExportBtns exportExcel4">Export to Excel</button>
                 </div>
                 <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                    <button class="menu-link px-3 tableExportBtns exportCsv4">Export to CSV</button>
                 </div>
                 <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+                    <button class="menu-link px-3 tableExportBtns exportPdf4">Export to PDF</button>
                 </div>
             </div>
         </div>
@@ -195,22 +193,22 @@
                 ],
             });
 
-            $('.exportCsv').on('click', function() {
+            $('.exportCsv4').on('click', function() {
                 AirlineHandlingAiport.button('.buttons-csv').trigger(); // Trigger CSV export
             });
 
             // Export to Excel
-            $('.exportExcel').on('click', function() {
+            $('.exportExcel4').on('click', function() {
                 AirlineHandlingAiport.button('.buttons-excel').trigger(); // Trigger Excel export
             });
 
             // Export to PDF
-            $('.exportPdf').on('click', function() {
+            $('.exportPdf4').on('click', function() {
                 AirlineHandlingAiport.button('.buttons-pdf').trigger(); // Trigger PDF export
             });
 
             // Trigger Copy to Clipboard
-            $('.copyToClipboard').on('click', function() {
+            $('.copyToClipboard4').on('click', function() {
                 AirlineHandlingAiport.button('.buttons-copy').trigger();
             });
         };

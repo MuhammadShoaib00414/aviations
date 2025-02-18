@@ -11,6 +11,9 @@
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     @endpush
+        @section('title')
+            Modules
+        @endsection
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -51,17 +54,7 @@
         <div class="tab-pane fade show active tableStandard" id="modulesList" role="tabpanel"
             aria-labelledby="flightsTab-tab">
             <div class="row mt-2">
-                <div class="col searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <i  >
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                    </div>
-                </div>
-                <div class="col-sm-5 mt-1 ">
+                <div class="col-sm-12 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
@@ -120,7 +113,7 @@
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
@@ -1051,8 +1044,13 @@
                     "serverSide": true,
                     "ajax": "{{ route('admin.modules.index') }}",  // Adjust to your route
                     "pageLength": 500,
-                    fixedHeader: true,
-                    scrollX: true,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    "fixedHeader": true,
+                    dom: 'lfrtip',
+
                     buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Modules",
@@ -1089,9 +1087,9 @@
                         }
                     }
                 ],
-                    fixedColumns: {
-                        leftColumns: 2,
-                    },
+                    // fixedColumns: {
+                    //     leftColumns: 2,
+                    // },
                     "columns": [
                         { "data": "id" },  // ID Column
                         { "data": "name", "class": "text-nowrap text-start" },  // Name Column

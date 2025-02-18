@@ -42,4 +42,7 @@ return [
         'client_secret' => env('FACEBOOK_CLIENT_SECRET'),
         'redirect'      => '/auth/redirect/facebook',
     ],
+    'vpn_checker' =>    [
+        'key'   =>  env('VPN_CHECKER_KEY'),
+    ]
 ];

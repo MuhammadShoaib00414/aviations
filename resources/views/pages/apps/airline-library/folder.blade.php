@@ -62,7 +62,7 @@
                 @can('List')
                     <li><a href="{{ url('/Library') }}" aria-current="page">Airline Library</a></li>
                 @endcan
-                <li><a href="#" class="w-175px"> Folder Structure</a></li>
+                <li><a href="#" class="w-200px"> Folder Structure</a></li>
             </ul>
         </div>
     </div>

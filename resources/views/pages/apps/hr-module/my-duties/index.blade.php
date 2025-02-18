@@ -61,7 +61,6 @@
                                 PDF</a>
                         </div>
                     </div>
-                    <div id="kt_datatable_export_buttons" class="d-none"></div>
                 </div>
             </div>
         </div>

@@ -191,7 +191,7 @@
                                     data-allow-clear="true" multiple="multiple">
                                     <option value="select-all">Select All</option>
                                     @foreach ($airlineAirports as $codes)
-                                        <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"
+                                        <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
                                             data-iata="{{ $codes->iata_code }}">
                                             {{ $codes->icao_code }} | {{ $codes->iata_code }}
                                         </option>
@@ -928,9 +928,9 @@
                 } else {
                     return $(
                         '<div class="airport-option">' +
-                        '<span class="airport-option-icao">' + (option.element.dataset.iata || ' ') +
+                        '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
                         '</span> | ' +
-                        '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
+                        '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
                         '</div>'
                     );
                 }
@@ -1006,7 +1006,7 @@
                 $('#kt_table_handling_airline_sla').DataTable().destroy();
             }
             Slatables = $('#kt_table_handling_airline_sla').DataTable({
-                // processing: true,
+                processing: true,
                 // serverSide: true,
                 searching: true,
                 enableExport: true,
@@ -1018,10 +1018,22 @@
                 ],
                 dom: 'lfrtip',
                 fixedHeader: true,
+                // initComplete: function(settings) {
+                //     var api = this.api();
+                //
+                //     // Check if table width is greater than its container
+                //     if (api.table().header().offsetWidth > api.table().container().offsetWidth) {
+                //         // Enable horizontal scrolling
+                //         api.table().context[0].oInit.scrollX = true;
+                //         api.draw();
+                //     }
+                // },
+
                 scrollX: true,
                 fixedColumns: {
                     leftColumns: 2
                 },
+
 
                 ajax: {
                     url: "{{ route('admin.airline.showSla') }}",

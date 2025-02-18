@@ -5,19 +5,24 @@ namespace App\Http\Controllers;
 use App\Models\Admin\Airport;
 use App\Models\Admin\ReadAndSign;
 use App\Models\Admin\Flight;
+use App\Models\Admin\StaffAttendance;
 use App\Models\HRM\AttachLicense;
 use App\Models\HRM\Attendance;
 use App\Models\HRM\Employee;
 use App\Models\HRM\Leave;
 use App\Models\HRM\LeaveType;
 use App\Models\PublicHoliday;
+use App\Models\SettingsTemplate;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
-
+use Illuminate\Support\Facades\Auth;
+use Spatie\Permission\Models\Role as ModelsRole;
 class DashboardController extends Controller
 {
     public function index(Request $request)
     {
+
 
             addVendors(['amcharts', 'amcharts-maps', 'amcharts-stock']);
 
@@ -35,7 +40,8 @@ class DashboardController extends Controller
             $userDetail = Employee::with('user', 'airports')->find($employee->id);
 
 
-            $attendances = Attendance::where('employee_id', $employee->id)->get();
+//            $attendances = Attendance::where('employee_id', $employee->id)->get();
+             $attendances = StaffAttendance::where('employee_id', $employee->id)->get();
 
             $read_and_sign = ReadAndSign::with('library')->where('employee_id', $employee->id)->get();
             $read_and_sign_count = ReadAndSign::with('library')->where('employee_id', $employee->id)->where('signed_at', '=', null)->count();
@@ -114,13 +120,33 @@ class DashboardController extends Controller
 
 
 
+        $user_id = Auth::user()->id;
+        $employee_role = User::where('id', $user_id)->first(); 
+        
+        $sections = []; 
+        
+        if ($employee_role && $employee_role->type) {
+            $role = ModelsRole::where('name', $employee_role->type)->first();
+        
+            if ($role) {
+                $template = SettingsTemplate::where('role_id', $role->id)->first(); 
 
+
+                if ($template && is_array($template->template_sections)) {
+                    $sections = $template->template_sections;
+                }
+                
+                
+            }
+        }
+        
+        
 
 
         return view('pages.dashboards.index', compact(
                 'publicHolidays', 'licenceAproval', 'leaves', 'leavetypes',
                 'employees', 'employee', 'userDetail', 'attendances', 'read_and_sign',
-                'read_and_sign_count', 'airportLabels'
+                'read_and_sign_count', 'airportLabels' , 'sections'
             ));
 
     }

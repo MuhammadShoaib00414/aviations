@@ -299,7 +299,7 @@
                 <div class="tab-content" id="myTabContent">
                     <div class="row">
                         <div class="col searchCol">
-                            <div class="d-flex align-items-center position-relative m-2">
+                            <div class="d-flex align-items-center position-relative m-1">
                                 <i>
                                     <span class="path1"></span>
                                     <span class="path2"></span>
@@ -401,7 +401,6 @@
                                                                 <th class="text-nowrap px-2">Issue Date</th>
                                                                 <th class="text-nowrap px-2">Viewed at</th>
                                                                 <th class="text-nowrap px-2">Signed at</th>
-                                                                <th class="text-nowrap px-2"></th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>

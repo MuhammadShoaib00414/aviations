@@ -36,7 +36,7 @@
 
         <div class="tab-content mb-2">
             <div class="tab-pane fade show active" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
-                <div class="row mt-2 pe-0">
+                <div class="row mt-2">
                     <div class="col searchCol">
                         <div class="d-flex align-items-center position-relative my-1">
                             <label>Search:                <input type="text" data-kt-docs-table-filter="search" id="aircraftSearch" name="datatables-search"  class="input rounded py-2 w-200px ps-4 h-35px" style="border-radius: 8px !important;" >
@@ -44,7 +44,7 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-8 col-sm-6 mt-1 m-t-1 pe-0">
+                    <div class="col-lg-8 col-sm-6 mt-2">
                         <div class="d-flex justify-content-end exportBtns">
                             <button type="button" class="submitButton mt-0 submitButton-red me-3" id="bulk-delete-btn">
                                 Delete

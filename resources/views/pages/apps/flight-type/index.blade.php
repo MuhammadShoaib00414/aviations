@@ -21,7 +21,7 @@
     </div>
     <div class="row mt-2">
         @can('Flight Type Create')
-            <div class="add-button px-0 col-sm-6 ms-0 col-lg-4 text-md-start">
+            <div class="add-button col-sm-6 col-lg-4 text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addFlightType">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>Add Flight Type
                 </button>
@@ -232,6 +232,10 @@
                     ],
                     dom: 'lfrtip',
                     fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 2
+                    },
                     "columns": [{
                             data: 'DT_RowIndex',
                             searchable: false,

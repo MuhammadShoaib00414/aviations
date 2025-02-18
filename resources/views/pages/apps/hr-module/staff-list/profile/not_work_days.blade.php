@@ -48,7 +48,7 @@
             <div class="row main-container ps-10">
                 <div class="col-lg-2 col-sm-12">
                     <div class="form-group">
-                        <label class="col-form-label text-dark">{{ ucfirst($availability->days) }}</label>
+                        <label class="col-form-label pt-0 text-dark">{{ ucfirst($availability->days) }}</label>
                     </div>
                 </div>
                 <div class="col-lg-9 col-sm-12 time-ranges">
@@ -107,86 +107,84 @@
 <div class="row ps-10 ">
     <div class="col-lg-2 col-sm-12">
         <div class="form-group">
-            <strong><label class="col-form-label text-dark">{{ __('Date') }}</label></strong>
+            <strong><label class="col-form-label pt-0 text-dark">{{ __('Date') }}</label></strong>
         </div>
     </div>
     <div class="col-lg-9 col-sm-12  date-range">
         <div class="container">
-            <div class="row my-2 date-range-row">
+
+            <div class="date-range-container">
                 @if (!empty($employeenotavailabilityDate) && count($employeenotavailabilityDate) > 0)
                     @foreach ($employeenotavailabilityDate as $index => $datetime)
+                        <div class="row date-range-row">
+                            <div class="col-lg-4 col-sm-12 mb-4 ps-0">
+                                <div class="form-group">
+                                    <input class="input rounded datetimepicker-input" type="text" name="from_date_time[]"
+                                           autocomplete="off" readonly="readonly"
+                                           value="{{ $datetime->from_date_time ?? '' }}">
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-sm-12 mb-4 pe-2">
+                                <div class="form-group">
+                                    <input class="input rounded datetimepicker-input" type="text" name="to_date_time[]"
+                                           autocomplete="off" readonly="readonly"
+                                           value="{{ $datetime->to_date_time ?? '' }}">
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-sm-12 mb-4">
+                                <div class="d-flex align-items-center">
+                                    @if ($index === count($employeenotavailabilityDate) - 1)
+
+                                        <button class="bg-transparent border-0 ms-1 add-date-range px-1" type="button">
+                                            <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px; cursor: pointer;" viewBox="0 0 24 24" class="icon">
+                                                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
+                                    @else
+
+                                        <button class="bg-transparent border-0 ms-1 remove-date remove-date-range" type="button">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                            </svg>
+                                        </button>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                @else
+                    <div class="row date-range-row">
                         <div class="col-lg-4 col-sm-12 mb-4 ps-0">
                             <div class="form-group">
                                 <input class="input rounded datetimepicker-input" type="text" name="from_date_time[]"
-                                    autocomplete="off" readonly="readonly"
-                                    value="{{ $datetime->from_date_time ?? ' ' }}">
+                                       autocomplete="off" readonly="readonly" value="">
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-12 mb-4 pe-2">
                             <div class="form-group">
                                 <input class="input rounded datetimepicker-input" type="text" name="to_date_time[]"
-                                    autocomplete="off" readonly="readonly"
-                                    value="{{ $datetime->to_date_time ?? '' }} ">
+                                       autocomplete="off" readonly="readonly" value="">
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-12 mb-4">
                             <div class="d-flex align-items-center">
-                                @if ($index === count($employeenotavailabilityDate) - 1)
-                                    <!-- Add Button -->
-                                    <button class="bg-transparent border-0 ms-1 add-date-range px-1" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                            style="width: 23px; height: 23px; cursor: pointer;" viewBox="0 0 24 24"
-                                            class="icon">
-                                            <path
-                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                stroke-width="1.5"></path>
-                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                        </svg>
-                                    </button>
-                                @else
-                                    <!-- Remove Button -->
-                                    <button class="bg-transparent border-0 ms-1 remove-date-range" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                        </svg>
-                                    </button>
-                                @endif
+                                <button class="bg-transparent border-0 ms-1 px-1 add-date-range" type="button">
+                                    <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px; cursor: pointer;" viewBox="0 0 24 24" class="icon">
+                                        <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                    </svg>
+                                </button>
                             </div>
-                        </div>
-                    @endforeach
-                @else
-                    <div class="col-lg-4 col-sm-12 mb-4 ps-0">
-                        <div class="form-group">
-                            <input class="input rounded datetimepicker-input" type="text" name="from_date_time[]"
-                                autocomplete="off" readonly="readonly" value="">
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-12 mb-4 pe-2">
-                        <div class="form-group">
-                            <input class="input rounded datetimepicker-input" type="text" name="to_date_time[]"
-                                autocomplete="off" readonly="readonly" value="">
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-12 mb-4">
-                        <div class="d-flex align-items-center">
-                            <!-- Add Button -->
-                            <button class="bg-transparent border-0 ms-1 px-1 add-date-range" type="button">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    style="width: 23px; height: 23px; cursor: pointer;" viewBox="0 0 24 24"
-                                    class="icon">
-                                    <path
-                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                        stroke-width="1.5"></path>
-                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                </svg>
-                            </button>
                         </div>
                     </div>
                 @endif
             </div>
+
+
+
         </div>
 
         <input type="hidden" name="email" id="email" value="{{ $userDetail->email }}">
@@ -237,7 +235,7 @@
                         </div>
                         <div class="col-lg-4 col-sm-12 mb-4">
                              <div class="bg-transparent border-0" style="margin-left: 0.2rem;">
-                                            <button  class="px-0 bg-transparent border-0 remove-time-range"type="submit">
+                                            <button  class="px-0 bg-transparent border-0 remove-time-range" type="submit">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
                         </svg>
@@ -256,6 +254,9 @@
         $(document).on('click', '.remove-time-range', function() {
             $(this).closest('.time-range').remove();
         });
+
+
+
 
     });
     document.addEventListener("DOMContentLoaded", function() {
@@ -285,37 +286,29 @@
     }
 
     // Event delegation for dynamic rows
-    document.addEventListener('DOMContentLoaded', function() {
-        const container = document.querySelector('.date-range-row');
 
-        // Add new row
-        container.addEventListener('click', function(e) {
+    document.addEventListener('DOMContentLoaded', function () {
+        const container = document.querySelector('.date-range-container'); // Ensure correct selection
+
+        container.addEventListener('click', function (e) {
             if (e.target.closest('.add-date-range')) {
                 const newRow = `
-            <div class="row time-range pe-0">
-                <div class="col-lg-4 col-sm-12 mb-4 ps-0 pe-2">
+            <div class="row date-range-row">
+                <div class="col-lg-4 col-sm-12 mb-4 ps-0">
                     <div class="form-group">
-                        <input class="input rounded datepicker"
-                               type="text"
-                               name="from_date_time[]"
-                               autocomplete="off"
-                               readonly="readonly"
-                               value="">
+                        <input class="input rounded datepicker" type="text" name="from_date_time[]"
+                               autocomplete="off" readonly="readonly" value="">
                     </div>
                 </div>
-                <div class="col-lg-4 col-sm-12 mb-4 pe-0" >
+                <div class="col-lg-4 col-sm-12 mb-4">
                     <div class="form-group">
-                        <input class="input rounded datepicker"
-                               type="text"
-                               name="to_date_time[]"
-                               autocomplete="off"
-                               readonly="readonly"
-                               value="">
+                        <input class="input rounded datepicker" type="text" name="to_date_time[]"
+                               autocomplete="off" readonly="readonly" value="">
                     </div>
                 </div>
                 <div class="col-lg-4 col-sm-12 mb-4">
                     <div class="d-flex align-items-center">
-                        <button class="bg-transparent border-0 ms-1 ps-3 remove-date-range" type="button">
+                        <button class="bg-transparent border-0 ms-1 remove-date-range" type="button">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
                             </svg>
@@ -323,23 +316,23 @@
                     </div>
                 </div>
             </div>`;
+
                 container.insertAdjacentHTML('beforeend', newRow);
 
                 // Reinitialize datepickers for new inputs
                 initializeDatepickers();
             }
-        });
 
-        // Remove specific row
-        container.addEventListener('click', function(e) {
+            // Remove row when clicking remove button
             if (e.target.closest('.remove-date-range')) {
-                const removeButton = e.target.closest('.remove-date-range');
-                const rowToRemove = removeButton.closest('.row.my-2'); // Get the row to remove
-                if (rowToRemove) {
-                    rowToRemove.remove();
-                }
+                e.target.closest('.date-range-row').remove();
             }
         });
 
+        function initializeDatepickers() {
+            // Ensure this function is defined properly based on your datepicker library
+            console.log('Datepicker initialized');
+        }
     });
+
 </script>

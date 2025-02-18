@@ -35,10 +35,10 @@
 
     <div class="row mt-2">
         @can('Aircraft Type Create')
-            <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start mt-2">
+            <div class="add-button col-11 col-lg-4 text-md-start">
 
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addAircraftType">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    <span class="rounded me-1 text-white pb-1 px-2 greenBtn" style="padding-top: 0.15rem !important;">+</span>
                     Add Aircraft Type
                 </button>
             </div>
@@ -499,40 +499,48 @@
                             }
                         }
                     ],
+                    fixedHeader: true,
                     fixedColumns: {
-                        leftColumns: 4
+                        leftColumns: 2
                     },
-                    fixedHeader: {
-                        header: true,
-                        headerOffset: 0 // Set to your header height if needed
-                    },
+                    // fixedHeader: {
+                    //     header: true,
+                    // },
                     scrollX: true,
-                    autoWidth: false,
+                    autoWidth: true,
                     scrollCollapse: true,
 
-                    "columns": [{
+                    "columns": [
+                        {
                             "data": "DT_RowIndex",
-                            "orderable": true,
+                            "orderable": false,
+
                         },
                         {
                             "data": "name",
-                            "class": "text-nowrap text-start"
+                            "class": "text-nowrap text-start",
+                            "orderable": true,
                         },
                         {
-                            "data": "iata_name"
+                            "data": "iata_name",
+                            "orderable": true,
                         },
                         {
-                            "data": "icao"
+                            "data": "icao",
+                            "orderable": true,
                         },
                         {
                             "data": "airline",
-                            "class": "text-nowrap text-start"
+                            "class": "text-nowrap text-start",
+                            "orderable": true,
                         },
                         {
-                            "data": "airline_iata"
+                            "data": "airline_iata",
+                            "orderable": true,
                         },
                         {
-                            "data": "airline_icao"
+                            "data": "airline_icao",
+                            "orderable": true,
                         },
                         {
                             "data": "sub_fleet",

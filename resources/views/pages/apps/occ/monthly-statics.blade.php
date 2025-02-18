@@ -15,15 +15,19 @@
             color: black;
             transform: translateY(0%) scale(0.8);
         }
+
         .mt-1-3 {
             margin-top: 0.35rem
         }
+
         .card {
             --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
         }
+
         .select2-results__option {
             font-size: 12px
         }
+
         #tabreports .select2-container--bootstrap5 .select2-selection__clear {
             right: 1rem !important;
         }
@@ -55,7 +59,8 @@
                                     data-icao="{{ $airline->icao }}"
                                     data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
                                     <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
-                                    <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
+                                    <span>{{ $airline->icao }}</span> | {{ $airline->name }}
+                                </option>
                             @endforeach
                         </select>
                     </div>
@@ -129,16 +134,20 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
+                            Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to
+                            Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to
+                            CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to
+                            PDF</button>
                     </div>
                 </div>
             </div>
@@ -218,9 +227,9 @@
             } else {
                 return $(
                     '<div class="airport-option">' +
-                    '<span class="airport-option-icao">' + (option.element.dataset.iata || ' ') +
+                    '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
                     '</span> | ' +
-                    '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
+                    '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
                     '</div>'
                 );
             }
@@ -343,17 +352,53 @@
                     data: function(d) {
                         d.airlines_ids = $('#airline_id').val(); // Ensure this is passed correctly
                         d.airport_iata_code = $('#airport')
-                    .val(); // Ensure this is passed correctly
+                            .val(); // Ensure this is passed correctly
                         d.fromDate = $('#fromDate').val(); // Ensure this is passed correctly
                         d.toDate = $('#toDate').val(); // Ensure this is passed correctly
                         d.includeSSR = $('#includeSSR').is(':checked') ? 1 :
-                        0; // Ensure this is passed correctly
+                            0; // Ensure this is passed correctly
                     },
                     error: function(xhr, error, thrown) {
                         console.log('Error:', xhr
-                        .responseText); // Log the error message for debugging
+                            .responseText); // Log the error message for debugging
                     }
                 },
+                buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Monthly-Statics",
+                        filename: 'Monthly-Statics_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Monthly-Statics"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Monthly-Statics",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
                 processing: true,
                 searching: true,
                 paging: true,
@@ -501,6 +546,25 @@
                 order: [
                     [0, 'desc']
                 ],
+            });
+            // Export to CSV
+            $('.exportCsv').on('click', function() {
+                dataTable.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
+
+            // Export to Excel
+            $('.exportExcel').on('click', function() {
+                dataTable.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdf').on('click', function() {
+                dataTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard').on('click', function() {
+                dataTable.button('.buttons-copy').trigger();
             });
         }
         $('#includeSSR').on('change', function() {
