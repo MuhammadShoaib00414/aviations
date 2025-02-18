@@ -40,35 +40,33 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach($templates as $index => $template)
-                        <tr>
-                            <td class="">{{ $index + 1 }}</td>
-                            <td class="w-75">{{ $template->role->name }}</td>
-                            <td class="text-center">
-                                {{ $template->template_name }}
-                            </td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    @can('Shifts Edit')
-                                    <a href="{{ route('admin.settings.edit', $template->id) }}" 
-                                       class="editBtn rounded-start w-45px h-20px">Edit</a>
-                                    @endcan
-                                    @can('Shifts Delete')
-                                    <form action="{{ route('admin.settings.destroy', $template->id) }}" 
-                                          method="POST" 
-                                          onsubmit="return confirm('Are you sure?');"
-                                          class="d-inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" 
-                                                class="deleteBtn rounded-end w-45px h-20px border-0">
-                                            Delete
-                                        </button>
-                                    </form>
-                                    @endcan
-                                </div>
-                            </td>
-                        </tr>
+                        @foreach ($templates as $index => $template)
+                            <tr>
+                                <td class="">{{ $index + 1 }}</td>
+                                <td class="w-75">{{ $template->role->name }}</td>
+                                <td class="text-center">
+                                    {{ $template->template_name }}
+                                </td>
+                                <td class="">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        @can('Shifts Edit')
+                                            <a href="{{ route('admin.settings.edit', $template->id) }}">
+                                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
+                                            </a>
+                                        @endcan
+                                        @can('Shifts Delete')
+                                            <form action="{{ route('admin.settings.destroy', $template->id) }}"
+                                                method="POST" onsubmit="return confirm('Are you sure?');" class="d-inline">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="deleteBtn rounded-end w-45px h-20px border-0">
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        @endcan
+                                    </div>
+                                </td>
+                            </tr>
                         @endforeach
                     </tbody>
                 </table>

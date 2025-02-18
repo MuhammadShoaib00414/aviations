@@ -1,10 +1,29 @@
 <div class="flight_watch_container">
-    <div id="form_and_time_container" class="mb-0">
-        <div id="time_container" class="text-center">
-            <span class="timeNow">Today: {{ date('D, d M y') }}</span>
-            <h4 class="timeNow redTime">
-                Time Now: <span class="timeNow" id="timeNow" style="color: #ff0400"></span>
-            </h4>
+    <div id="form_and_time_container" class="mt-0">
+        <div class="row justify-content-between align-items-center mb-3">
+            <div class="col-lg-2 col-sm-6"> <a href="{{ route('dashboard') }}" class="d-flex">
+                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-30px app-sidebar-logo-default" />
+                    <div class=" mt-6 ms-2 text-dark">
+                        By
+                        <img alt="Logo" src="{{ image('logo/AvBIS_logo.jpg') }}" class="h-15px"
+                            style="margin-top: -0.35rem" />
+                    </div>
+
+                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-20px app-sidebar-logo-minimize" />
+                </a></div>
+            <div class="col-lg-4 col-sm-6">
+                <div id="time_container" class="text-center">
+                    <span class="timeNow">Today: {{ date('D, d M y') }}</span>
+                    <h4 class="timeNow redTime">
+                        Time Now: <span class="timeNow" id="timeNow" style="color: #ff0400"></span>
+                    </h4>
+                </div>
+            </div>
+            <div class="col-lg-2 col-sm-6">
+                <div class="d-flex justify-content-end">
+                    <img src="{{ asset('storage/uploads/sample/logo_gsrm.png') }}" height="50px">
+                </div>
+            </div>
         </div>
         <div class="row justify-content-end rounded"
             style="border: 1px solid #016064d6;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
@@ -28,8 +47,8 @@
                                     {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
                                 </button>
                             </span>
-                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit" style="background: #016064d6 !important"
-                                value="submit">Submit</button>
+                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit"
+                                style="background: #016064d6 !important" value="submit">Submit</button>
                         </div>
                     </form>
                 </div>
@@ -40,7 +59,8 @@
                         @foreach ($dates as $date)
                             <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date2' : '' }}"
                                 style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6;">
-                                <a href="#" class="custom_date_selector" id="{{ $date }}" style="color:#016064d6">
+                                <a href="#" class="custom_date_selector" id="{{ $date }}"
+                                    style="color:#016064d6">
                                     <p class="m-0 p-0 fw-bold">{{ $date }}</p>
                                 </a>
                             </div>
@@ -50,9 +70,11 @@
             </div>
             <div class=" col-lg-1 col-xl-1 my-2 col-sm-6 ">
                 <div class="input-group">
-                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="group_id" multiple="multiple">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
+                        data-allow-clear="true" id="group_id" multiple="multiple">
                         @foreach ($departments as $department)
-                            <option value="{{ $department->id }}" class="group-option" >{{ $department->name }}</option>
+                            <option value="{{ $department->id }}" class="group-option">{{ $department->name }}
+                            </option>
                         @endforeach
                     </select>
                     <label class="user-label">Department</label>
@@ -60,9 +82,11 @@
             </div>
             <div class=" col-lg-1 col-xl-1 px-0 my-2 col-sm-6">
                 <div class="input-group">
-                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
+                        data-allow-clear="true" id="airline" multiple="multiple">
                         @foreach ($airlines as $airline)
-                            <option value="{{ $airline->id }}" class="airline-option" data-full-name="{{ $airline->full_name }}">
+                            <option value="{{ $airline->id }}" class="airline-option"
+                                data-full-name="{{ $airline->full_name }}">
                                 <span>{{ $airline->full_name }}</span>
                             </option>
                         @endforeach
@@ -104,27 +128,48 @@
         <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%;"></div>
     </div>
     <div class="col-sm-12 d-flex justify-content-center">
-        <span class="color_item flight_color w-50px ADMN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ADMN</span>
-        <span class="color_item flight_color w-50px CKIN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">CKIN</span>
-        <span class="color_item flight_color w-50px GATE h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">GATE</span>
-        <span class="color_item flight_color w-50px TRC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TRC</span>
-        <span class="color_item flight_color w-50px LOFO h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">LOFO</span>
-        <span class="color_item flight_color w-50px SPVR h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SPVR</span>
-        <span class="color_item flight_color w-50px SECS h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SECS</span>
-        <span class="color_item flight_color w-50px TKTG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TKTG</span>
-        <span class="color_item flight_color w-50px TURN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TURN</span>
-        <span class="color_item flight_color w-50px LDCL h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">LDCL</span>
-        <span class="color_item flight_color w-50px DOCC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">DOCC</span>
-        <span class="color_item flight_color w-50px AUX h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">AUX</span>
-        <span class="color_item flight_color w-50px MAAS h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">MAAS</span>
-        <span class="color_item flight_color w-50px SECG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SECG</span>
-        <span class="color_item flight_color w-50px CSD h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">CSD</span>
-        <span class="color_item flight_color w-50px FDOC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">FDOC</span>
-        <span class="color_item flight_color w-50px OCC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">OCC</span>
+        <span
+            class="color_item flight_color w-50px ADMN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ADMN</span>
+        <span
+            class="color_item flight_color w-50px CKIN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">CKIN</span>
+        <span
+            class="color_item flight_color w-50px GATE h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">GATE</span>
+        <span
+            class="color_item flight_color w-50px TRC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TRC</span>
+        <span
+            class="color_item flight_color w-50px LOFO h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">LOFO</span>
+        <span
+            class="color_item flight_color w-50px SPVR h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SPVR</span>
+        <span
+            class="color_item flight_color w-50px SECS h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SECS</span>
+        <span
+            class="color_item flight_color w-50px TKTG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TKTG</span>
+        <span
+            class="color_item flight_color w-50px TURN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TURN</span>
+        <span
+            class="color_item flight_color w-50px LDCL h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">LDCL</span>
+        <span
+            class="color_item flight_color w-50px DOCC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">DOCC</span>
+        <span
+            class="color_item flight_color w-50px AUX h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">AUX</span>
+        <span
+            class="color_item flight_color w-50px MAAS h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">MAAS</span>
+        <span
+            class="color_item flight_color w-50px SECG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SECG</span>
+        <span
+            class="color_item flight_color w-50px CSD h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">CSD</span>
+        <span
+            class="color_item flight_color w-50px FDOC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">FDOC</span>
+        <span
+            class="color_item flight_color w-50px OCC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">OCC</span>
         {{-- <span class="color_item flight_color w-50px GHBG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">GHBG</span> --}}
-        <span class="color_item flight_color w-50px ASVC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ASVC</span>
-        <span class="color_item flight_color w-50px WOUT h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">WOUT</span>
-        <span class="color_item flight_color w-50px QHOST h-25px text-center text-white fs-7 me-0 rounded mt-2 d-flex justify-content-center align-items-center" style="background-color: #3558be">OTHER</span>
+        <span
+            class="color_item flight_color w-50px ASVC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ASVC</span>
+        <span
+            class="color_item flight_color w-50px WOUT h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">WOUT</span>
+        <span
+            class="color_item flight_color w-50px QHOST h-25px text-center text-white fs-7 me-0 rounded mt-2 d-flex justify-content-center align-items-center"
+            style="background-color: #3558be">OTHER</span>
     </div>
     <div class="clearfix"></div>
     <hr class="my-3">
@@ -197,7 +242,7 @@
                     return option.text;
                 }
                 var $option = $(
-                    '<div class="airline-option">' +option.text +'</div>'
+                    '<div class="airline-option">' + option.text + '</div>'
                 );
                 return $option;
             }
@@ -207,7 +252,7 @@
                     return option.text;
                 }
                 var $option = $(
-                    '<div class="group-option">' +option.text +'</div>'
+                    '<div class="group-option">' + option.text + '</div>'
                 );
                 return $option;
             }
@@ -258,7 +303,7 @@
                 var airport = jQuery(this).val();
                 var airlines = jQuery('#airline').val();
                 var group_id = jQuery('#group_id').val();
-                customMethod(inputDate, airlines, airport,group_id);
+                customMethod(inputDate, airlines, airport, group_id);
                 document.cookie = "staff_timelineAirport=" + airport + ";path=/";
             });
 
@@ -268,7 +313,7 @@
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery('#group_id').val();
-                customMethod(inputDate, airlines, airport,group_id);
+                customMethod(inputDate, airlines, airport, group_id);
             });
 
             jQuery('.custom_date_selector').on('click', function(e) {
@@ -280,7 +325,7 @@
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery('#group_id').val();
-                customMethod(formatedDate, airlines, airport,group_id);
+                customMethod(formatedDate, airlines, airport, group_id);
             })
 
             $('#btn_next_date').on('click', function() {
@@ -292,7 +337,7 @@
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery('#group_id').val();
-                customMethod(formatedDate, airlines, airport,group_id);
+                customMethod(formatedDate, airlines, airport, group_id);
             })
 
             $('#btn_prev_date').on('click', function() {
@@ -303,7 +348,7 @@
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery('#group_id').val();
-                customMethod(formatedDate, airlines, airport,group_id);
+                customMethod(formatedDate, airlines, airport, group_id);
             });
         });
 
@@ -408,7 +453,7 @@
                 let airport_id = $('#airport').find(":selected").val()
                 let airport_name = $('#airport').find(":selected").text();
                 $.ajax({
-                    url: "{{url('api/staff-watch/add-new-form-popup')}}",
+                    url: "{{ url('api/staff-watch/add-new-form-popup') }}",
                     method: 'GET',
                     data: {
                         'flight_id': flight_id,
@@ -417,12 +462,12 @@
                         'airline_id': airline_id,
                         'date': date
                     },
-                    success: function (data) {
+                    success: function(data) {
                         // Handle success
                         $('#loader').hide();
                         $("#addNewStaffFormBody").html(data);
                         $("#addNewStaffModalMain").modal('show');
-                        $('select[data-control="select2"]').each(function () {
+                        $('select[data-control="select2"]').each(function() {
                             $(this).select2({
                                 dropdownParent: $('.addNewStaffModalMain'),
                                 closeOnSelect: $(this).data('close-on-select') === true,
@@ -434,15 +479,16 @@
                             format: 'd-M-Y',
                             timepicker: false
                         });
-                       // initDateTimePicker();
+                        // initDateTimePicker();
                     },
-                    error: function (xhr, status, error) {
+                    error: function(xhr, status, error) {
                         $('#loader').hide();
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON
+                            .message : "Failed to add Flight No ";
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
-            }else if(prefix == 'employee') {
+            } else if (prefix == 'employee') {
                 $('#loader').show()
                 let name = $(element).attr('data-name');
                 let department_id = $(element).attr('data-department_id');
@@ -452,7 +498,7 @@
                 let employee_name = name;
                 let employee_id = parts[1];
                 $.ajax({
-                    url: "{{url('api/staff-watch/view-flight-staff-details')}}",
+                    url: "{{ url('api/staff-watch/view-flight-staff-details') }}",
                     method: 'GET',
                     data: {
                         'employee_id': employee_id,
@@ -462,11 +508,11 @@
                         'airport_id': airport_id,
                         'airport_name': airport_name
                     },
-                    success: function (data) {
+                    success: function(data) {
                         $("#viewStaffModalMain").addClass('Width900');
                         $("#viewStaffModalMain").removeClass('Width60');
                         $("#viewStafffFormBody").html(data);
-                        $('select[data-control="select2"]').each(function () {
+                        $('select[data-control="select2"]').each(function() {
                             $(this).select2({
                                 dropdownParent: $('.viewStaffModalMain'),
                                 closeOnSelect: $(this).data('close-on-select') === true,
@@ -477,9 +523,10 @@
                         $("#viewStaffModalMain").modal('show');
                         $('#loader').hide();
                     },
-                    error: function (xhr, status, error) {
+                    error: function(xhr, status, error) {
                         $('#loader').hide();
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON
+                            .message : "Failed to add Flight No ";
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
