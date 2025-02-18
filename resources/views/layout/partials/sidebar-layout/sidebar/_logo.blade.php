@@ -3,7 +3,7 @@
 		<img alt="Logo" src="{{image('logo/logo-2.png')}}" class="h-30px app-sidebar-logo-default" />
         <div class=" mt-6 ms-2 text-dark">
             By
-            <img alt="Logo" src="{{image('logo/AvBIS_logo.jpg')}}" class="h-15px mt-n1" />
+            <img alt="Logo" src="{{image('logo/AvBIS_logo.jpg')}}" class="h-15px" style="margin-top: -0.35rem" />
         </div>
 
 		<img alt="Logo" src="{{image('logo/logo-2.png')}}" class="h-20px app-sidebar-logo-minimize" />

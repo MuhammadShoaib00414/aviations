@@ -84,13 +84,13 @@
                     </div>
 
 
-                    <div class="progressBars w-100 ms-2">
+                    <div class="progressBars" style="width: 70%">
                         @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'above_60_min' => 'bg-pink'] as $key => $color)
                             <div class="d-flex align-items-center w-100 float-end justify-content-between">
                             <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                 {{ ucfirst(str_replace('_', ' ', $key)) }}
                             </span>
-                                <div class="w-65px">
+                                <div class="w-xxl-85px w-lg-60px w-xl-60px">
                                     <div class="progress h-6px w-100 me-3">
                                         <div class="progress-bar {{ $color }}" role="progressbar"
                                              style="width: {{ $data['total_flights'] > 0 ? ($data[$key] / $data['total_flights']) * 100 : 0 }}%"
