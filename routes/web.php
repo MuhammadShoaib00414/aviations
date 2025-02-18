@@ -85,6 +85,9 @@ use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\SettingsTemplateController;
 
 use App\Http\Controllers\Admin\AttendaceController;
+use App\Http\Controllers\EmailNotificationFhrController;
+use App\Models\EmailNotificationFhr;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -576,6 +579,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     });
     Route::name('admin.')->group(function () {
+        Route::resource('FHR', EmailNotificationFhrController::class);
+
         Route::resource('/admin/airports', AirportController::class);
         Route::get('/admin/airport/handling-airline', [AirportController::class, 'handling_airline'])->name('airport.handling_airline');
         Route::get('/admin/airport/all-airports', [AirportController::class, 'all_airports'])->name('airport.all_airports');
@@ -696,7 +701,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         });*/
 
         Route::view('/License-approval', 'pages.apps.emailNotification.license-approval');
-        Route::view('FHR', 'pages.apps.emailNotification.fhr');
+        // Route::view('FHR', 'pages.apps.emailNotification.fhr');
+
 
         //FlightNumber-Crud Operation
         // Route::get('/flight-numbers', [FlightNumberController::class, 'getPositions']);
