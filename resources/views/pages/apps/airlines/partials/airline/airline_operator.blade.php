@@ -33,7 +33,7 @@
     </div>
 </div>
 
-<div class="table-responsive align-middle ">
+<div class="align-middle ">
     <table class="table mt-4 align-middle" id="kt_table_handling_airlines">
         <thead>
             <tr>
@@ -123,7 +123,7 @@
                     }
                 ],
                 fixedHeader: true,
-                // scrollX: true, // Enable horizontal scrolling
+                scrollX: true, // Enable horizontal scrolling
                 reportName: "Export Handling Airlines Services",
                 ajax: {
                     url: "{{ route('admin.airlines.index') }}",
@@ -132,16 +132,16 @@
                         d.filter_status = $('[name="filter_status"]').val();
                     }
                 },
-                initComplete: function(settings) {
-                    var api = this.api();
+                // initComplete: function(settings) {
+                //     var api = this.api();
                     
-                    // Check if table width is greater than its container
-                    if (api.table().header().offsetWidth > api.table().container().offsetWidth) {
-                        // Enable horizontal scrolling
-                        api.table().context[0].oInit.scrollX = true;
-                        api.draw();
-                    }
-                },
+                //     // Check if table width is greater than its container
+                //     if (api.table().header().offsetWidth > api.table().container().offsetWidth) {
+                //         // Enable horizontal scrolling
+                //         api.table().context[0].oInit.scrollX = true;
+                //         api.draw();
+                //     }
+                // },
                 columns: [{
                         data: null,
                         searchable: false,
