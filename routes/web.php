@@ -157,8 +157,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/upload-pdf', [PDFController::class, 'index'])->name('upload-pdf.index');
     Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.upload');
 
+    Route::get('/parse-psm-data/{type?}', [PDFController::class, 'parsePSMData']);
 
-    Route::get('/parse-psm-data', [PDFController::class, 'parsePSMData']);
+    Route::get('/parse-crf-data', [PDFController::class, 'parseCRFData']);
     Route::view('/choose-panel', 'pages.dashboards.choose_panel');
 
     Route::prefix('occ')->group(function () {
