@@ -6,7 +6,7 @@
             Add Operator
         </button>
     </div>
-    <div class="col-12 mt-1 ">
+    <div class="col mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
             @can('Airline Operator Export')
                 <button type="button" class="btn btn-primary btn-sm  w-95px" data-kt-menu-trigger="click"
@@ -71,21 +71,21 @@
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
-                        <div class="col-sm-12 d-flex my-5">
+                        <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Enter Name</label>
                             <div class="input-group">
                                 <input required="" type="text" name="name" autocomplete="off" class="input rounded"
                                        value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex my-5">
+                        <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Enter ICAO Code</label>
                             <div class="input-group">
                                 <input required="" type="text" name="icao" autocomplete="off" class="input rounded"
                                        value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex">
+                        <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Enter IATA Code</label>
                             <div class="input-group">
                                 <input required="" type="text" name="iata" autocomplete="off" class="input rounded"
@@ -125,21 +125,21 @@
 
                 <div class="modal-body py-2">
                     <div class="row">
-                        <div class="col-sm-12 d-flex my-5">
+                        <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Enter Name</label>
                             <div class="input-group">
                                 <input required="" type="text" id="operator_name" name="name" autocomplete="off" class="input rounded"
                                        value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex my-5">
+                        <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Enter ICAO Code</label>
                             <div class="input-group">
                                 <input required="" type="text" id="operator_icao" name="icao" autocomplete="off" class="input rounded"
                                        value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex">
+                        <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Enter IATA Code</label>
                             <div class="input-group">
                                 <input required="" type="text" id="operator_iata" name="iata" autocomplete="off" class="input rounded"
@@ -186,15 +186,15 @@
                ajax: "{{ route('admin.operators.list') }}",
                 columns: [
                     {data: 'DT_RowIndex', searchable: false, orderable: true, class: 'fw-bold p-0'},
-                    { data: 'name', name: 'name', className: 'text-center' },
-                    { data: 'iata', name: 'iata', className: 'text-center' },
-                    { data: 'icao', name: 'icao', className: 'text-center' },
+                    { data: 'name', name: 'name', class: 'text-center' },
+                    { data: 'iata', name: 'iata', class: 'text-center' },
+                    { data: 'icao', name: 'icao', class: 'text-center' },
                     {
                         data: 'action',
                         name: 'action',
                         orderable: false,
                         searchable: false,
-                        className: 'text-center'
+                        class: 'text-center'
                     }
                 ],
             });

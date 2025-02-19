@@ -231,10 +231,10 @@
                     <table class="table p-2 border-0">
                         <thead>
                         <th class="fw-bold text-center px-2 pt-0">
-                            CHECK-IN
+                            IN
                         </th>
                         <th class="fw-bold text-center px-2 pt-0">
-                            CHECK-OUT
+                            OUT
                         </th>
                         <th class="fw-bold text-center px-2 pt-0">
                             Total
@@ -1483,7 +1483,7 @@
                         <div class="modal-header darkbluebg text-white px-2 py-0">
                             <h5 class="modal-title fs-6 text-white fw-bold">
                                 <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                                Time In
+                                Clock In
                             </h5>
 
                             <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
@@ -1501,8 +1501,8 @@
                             </div>
                         </div>
                         <div class="modal-footer pt-0">
-                            <button type="button" id="submitTimeIn" class="submitButton operatorBtn h-30px submitButton-green d-flex justify-content-between align-items-center">
-                                Time In <i class="fa-save fa-solid"></i>
+                            <button type="button" id="submitTimeIn" class="submitButton operatorBtn h-30px submitButton-green d-flex justify-content-between align-items-center w-90px">
+                                Clock In <i class="fa-clock fa-regular"></i>
                             </button>
                         </div>
                     </form>
