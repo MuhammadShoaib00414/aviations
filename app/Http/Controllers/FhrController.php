@@ -282,6 +282,7 @@ class FhrController extends Controller
         // Find Out-Bound or In-Bound
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
+
         $handling_airport= "";
         $inbound_pairing_flight = "";
         $outbound_pairing_flight = "";
@@ -332,12 +333,20 @@ class FhrController extends Controller
 
         }
 
+
         $fhr = Fhr::where('flight_id', $id)->get();
         $pts = Pts::where('flight_id', $id)->first();
         $trc = TRC::where('flight_id', $id)->first();
 
         // Show Staff
         $staffs = RosterService::where('flight_id', $id)->get();
+
+        // Show staff Option Name & Count
+        $staff_option = AirlineStaffOption::where('airline_id', $flight->airline_id)->first();
+
+        // Airline Operation Type
+        $airline_operation_type = AirlineSetting::where('airline_id', $flight->airline_id)->value('airline_operations_type');
+
 
 
         // Calculate Total Time on Land
@@ -382,16 +391,20 @@ class FhrController extends Controller
         $totalCateringMinute = $catering_end > $catering_start ? ($catering_end - $catering_start) / 60 : 0;
         $totalCateringTime = gmdate('H:i', max(0, $catering_end - $catering_start));
 
+
+        // dd($outbound_pairing_flight);
+
         $data = compact(
             'flight', 'fhr','pts','totalCleaningTime','totalCateringMinute',
                 'totalBoardingTime','inbound_pairing_flight','outbound_pairing_flight'
             ,'totalTimeOnLand','totalFuelingTime','totalLoadingTime','totalUnloadingTime',
             'totalCateringTime','totalLandMinute','totalCleaningMinute','totalBoardingMinute',
-            'totalFuelingMinute','totalLoadingMinute','totalUnloadingMinute','trc','staffs','flight_details'
+            'totalFuelingMinute','totalLoadingMinute','totalUnloadingMinute','trc','staffs',
+             'flight_details','staff_option','airline_operation_type'
         );
 
         // dd($data);
-        return Excel::download(new FlightReportExport($data), 'FlightReport.xlsx');
+        return Excel::download(new FlightReportExport($data), 'FlightReport_' . now()->format('Ymd_His') . '.xlsx');
 
         // return view('pages.apps.airlines.partials.airline.fhr-detail-report',
         //     compact('flight', 'fhr','pts','totalCleaningTime','totalCateringMinute',
