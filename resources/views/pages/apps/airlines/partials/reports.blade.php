@@ -14,7 +14,7 @@
         <div class="row">
             <h4 class="text-muted">Filter Criteria</h4>
             <hr class="m-0">
-            <div class="col mt-4">
+            <div class="col-lg-2 col-sm-6 mt-4">
                 <label class="mb-0 ps-2">Airline</label>
                 <div class="d-flex">
                     <div class="input-group">
@@ -37,7 +37,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col mt-4 ">
+            <div class="col-lg-2 col-sm-6 mt-4 ">
                 <label class="mb-0 ps-2 w-65px">Airport</label>
                 {{-- <select class="multiselect" name="airport[]" multiple="multiple">
                     @foreach ($airports as $airport)
@@ -55,7 +55,7 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col mt-4 ">
+            <div class="col-lg-2 col-sm-6 mt-4 ">
                 <label class="mb-0 ps-2 w-60px">Type</label>
                 <div class="input-group justify-content-center">
                     <select class="input rounded h-25px" name="type">
@@ -65,7 +65,7 @@
                     </select>
                 </div>
             </div>
-            <div class="col mt-4">
+            <div class="col-lg-2 col-sm-6 mt-4">
                 <div>
                     <label class="mb-0 ps-8">From</label>
                 </div>
@@ -75,12 +75,12 @@
                         autocomplete="off">
                 </div>
             </div>
-            <div class="col mt-4">
+            <div class="col-lg-2 col-sm-6 mt-4">
                 <label class="mb-0 ps-2 w-65px">To </label>
                 <input placeholder="" class="input rounded h-25px datepicker" name="date_to" autocomplete="off"
                     id="dateTo">
             </div>
-            <div class="col mt-4 from_to_show_default">
+            <div class="col-lg-2 col-sm-6 mt-4 from_to_show_default">
                 <div>
                     <label class="mb-0 ps-8">Month</label>
                 </div>
@@ -103,7 +103,7 @@
                 </div>
             </div>
 
-            <div class="col mt-4 from_to_show_default">
+            <div class="col-lg-2 col-sm-6 mt-4 from_to_show_default">
                 <div>
                     <label class="mb-0 ps-2 w-65px">Year</label>
                 </div>
@@ -117,7 +117,7 @@
             </div>
 
             {{--
-            <div class="col mt-4 from_to_show_none d-none">
+            <div class="col-lg-2 col-sm-6 mt-4 from_to_show_none d-none">
                 <div>
                     <label class="mb-0 ps-8">Month</label>
                 </div>
@@ -142,7 +142,7 @@
                 </div>
             </div>
 
-            <div class="col mt-4 from_to_show_none d-none">
+            <div class="col-lg-2 col-sm-6 mt-4 from_to_show_none d-none">
                 <div>
                     <label class="mb-0 ps-2 w-65px">Year</label>
                 </div>
@@ -156,7 +156,7 @@
             </div>
             --}}
 
-            <div class="col mt-4">
+            <div class="col-lg-2 col-sm-6 mt-4">
                 <div>
                     <label class="mb-0 ps-2">Period</label>
                 </div>
