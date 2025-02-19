@@ -875,14 +875,14 @@ class StaffController extends Controller
         // dd($employeenotavailabilityDate,$id);
         $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
 
-        $allLeaveQuery = LocalLeave::query()
-            ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
-            ->where('hrm_leaves.employee_id', $id)
-            ->select('hrm_leaves.*', \DB::raw('MAX(leave_approvals.leave_approved_by) as leave_approved_by')) // Using MAX to handle the non-aggregated column
-            ->withTrashed()
-            ->groupBy('hrm_leaves.id'); // Group by hrm_leaves.id to ensure unique results
-
-        $allLeave = $allLeaveQuery->get(); // Execute the query and retrieve the results
+//        $allLeaveQuery = LocalLeave::query()
+//            ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+//            ->where('hrm_leaves.employee_id', $id)
+//            ->select('hrm_leaves.*', \DB::raw('MAX(leave_approvals.leave_approved_by) as leave_approved_by')) // Using MAX to handle the non-aggregated column
+//            ->withTrashed()
+//            ->groupBy('hrm_leaves.id'); // Group by hrm_leaves.id to ensure unique results
+//
+//        $allLeave = $allLeaveQuery->get(); // Execute the query and retrieve the results
 
         $airports = DB::table('airports')->where('handling_airport', 1)->get();
         $companies = Company::where('status', 1)->get();
@@ -910,7 +910,6 @@ class StaffController extends Controller
         if ($user->type === 'user') {
             return view('pages.apps.hr-module.staff-list.user-profile.user-view-profile', compact(
                 'positionName',
-                'allLeave',
                 'employeesReportingTo',
                 'employeeassets',
                 'users',
@@ -946,7 +945,6 @@ class StaffController extends Controller
         } elseif ($user->type === 'roaster') {
             return view('pages.apps.hr-module.staff-list.roaster-profile.roaster-view-profile', compact(
                 'positionName',
-                'allLeave',
                 'employeesReportingTo',
                 'employeeassets',
                 'users',
@@ -982,7 +980,6 @@ class StaffController extends Controller
         } else {
             return view('pages.apps.hr-module.staff-list.edit', compact(
                 'positionName',
-                'allLeave',
                 'employeesReportingTo',
                 'employeeassets',
                 'users',
@@ -2593,19 +2590,19 @@ class StaffController extends Controller
         $readAndSign->save();
         return redirect()->back()->with('success', 'Signed document successfully');
     }
-    
+
     public function getAttachLicensesData($id)
     {
         $id = Crypt::decrypt($id);
-    
+
         $attachLicenses = AttachLicense::where('employee_id', $id)->get();
-        
+
         $mappedData = $attachLicenses->map(function ($attachLicense, $index) {
             $license = LicenseApproval::find($attachLicense->license_id);
             $doi = \Carbon\Carbon::parse($attachLicense->doi);
             $dex = $attachLicense->dex ? \Carbon\Carbon::parse($attachLicense->dex) : null;
             $today = \Carbon\Carbon::now();
-            
+
             // Determine status
             $status = 'Expired';
             if ($dex && $dex->isFuture()) {
@@ -2613,7 +2610,7 @@ class StaffController extends Controller
             } elseif (!$dex && $doi->isPast()) {
                 $status = 'Valid';
             }
-    
+
             return [
                 'no' => $index + 1,
                 'license_name' => $license ? $license->name : '-',
@@ -2629,7 +2626,7 @@ class StaffController extends Controller
                 'history' => url('hr/attach-licenses/history', $attachLicense->id),
             ];
         });
-    
+
         return response()->json([
             'data' => $mappedData,
             "recordsTotal" => count($mappedData),  // ✅ Fix total records

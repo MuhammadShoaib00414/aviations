@@ -5,7 +5,6 @@ namespace App\Http\Controllers\HRM;
 use App\Models\Employee;
 use App\Models\HRM\Leave as LocalLeave;
 use App\Models\HRM\LeaveType;
-use App\Mail\LeaveActionSend;
 use App\Models\Position;
 use App\Models\LeaveHierarchy;
 use App\Models\Utility;
@@ -14,7 +13,6 @@ use App\Models\EmployeeServiceTransection as EmployeeServiceTransections;
 use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Mail;
 use App\Imports\EmployeesImport;
 use App\Exports\LeaveExport;
 use Maatwebsite\Excel\Facades\Excel;
@@ -27,6 +25,7 @@ use App\Models\ReviewRequired;
 use App\Models\User;
 use App\Models\LeaveLog;
 use Illuminate\Support\Facades\DB;
+use Flasher\Laravel\Facade\Flasher;
 
 
 
@@ -260,47 +259,6 @@ class LeaveController extends Controller
                 }
 
 
-                // $employee = Employee::with('designation')->find($request->employee_id);
-                // if ($employee && $employee->report_id) {
-                //     $leave->approvals()->create([
-                //         'approver_id' => $employee->report_id,
-                //         'level' => 'first',
-                //         'status' => 'pending',
-                //     ]);
-                // }
-                // if (!empty($employee->designation)) {
-                //     if (!empty($employee->designation->second_approvel)) {
-                //         $leave->approvals()->create([
-                //             'approver_id' => $employee->designation->second_approvel,
-                //             'level' => 'second',
-                //             'status' => 'pending',
-                //         ]);
-                //     }
-                //     if (!empty($employee->designation->third_approvel)) {
-                //         $leave->approvals()->create([
-                //             'approver_id' => $employee->designation->third_approvel,
-                //             'level' => 'third',
-                //             'status' => 'pending',
-                //         ]);
-                //     }
-                //     if (!empty($employee->designation->fourth_approvel)) {
-                //         $leave->approvals()->create([
-                //             'approver_id' => $employee->designation->fourth_approvel,
-                //             'level' => 'fourth',
-                //             'status' => 'pending',
-                //         ]);
-                //     }
-                // }
-                // Google celander
-                // if ($request->get('synchronize_type')  == 'google_calender') {
-
-                //     $type = 'leave';
-                //     $request1 = new GoogleEvent();
-                //     $request1->title = !empty(\Auth::user()->getLeaveType($leave->leave_type_id)) ? \Auth::user()->getLeaveType($leave->leave_type_id)->title : '';
-                //     $request1->start_date = $request->start_date;
-                //     $request1->end_date = $request->end_date;
-                //     Utility::addCalendarData($request1, $type);
-                // }
 
                 return redirect()->back()->with('success', 'Leave successfully created.');
             } else {
@@ -648,7 +606,7 @@ class LeaveController extends Controller
 //       dd($request->all());
         $leave = LocalLeave::find($leave);
         // dd($leave->employee_id);
-        if (\Auth::user()->can('Edit Leave')) {
+//        if (\Auth::user()->can('Edit Leave')) {
             if ($leave->created_by == Auth::user()->id) {
                 $validator = \Validator::make(
                     $request->all(),
@@ -765,25 +723,41 @@ class LeaveController extends Controller
 
                     $leave->save();
 
-                    return redirect()->back()->with('success', __('Leave successfully updated.'));
+                    Flasher::addSuccess('Leave successfully updated!');
+                    return response()->json([
+                        'flasher' =>Flasher::render(),
+                        'success' => true,
+                    ]);
+
                 } else {
-                    return redirect()->back()->with('error', __('Leave type ' . $leave_type->name . ' is provide maximum ' . $leave_type->days . "  days please make sure your selected days is under " . $leave_type->days . ' days.'));
+                    Flasher::addError('Leave type ' . $leave_type->name . ' is provide maximum ' . $leave_type->days . "  days please make sure your selected days is under " . $leave_type->days . ' days.');
+                    return response()->json([
+                        'flasher' =>Flasher::render(),
+                        'error' => true,
+                    ]);
                 }
             } else {
-                return redirect()->back()->with('error', __('Permission denied.'));
+                Flasher::addError('Permission denied.');
+                return response()->json([
+                    'flasher' =>Flasher::render(),
+                    'error' => true,
+                ]);
             }
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+//        } else {
+//            return redirect()->back()->with('error', __('Permission denied.'));
+//        }
     }
 
     // Delete Leave
     public function destroy(Request $request,  $id)
     {
+
+
         $leave = LocalLeave::findOrFail($id);
 
 
-        if (Auth::user()->can('Delete Leave')) {
+
+//        if (Auth::user()->can('Delete Leave')) {
 
             if ($leave->created_by == Auth::user()->id) {
 
@@ -806,18 +780,29 @@ class LeaveController extends Controller
                     $leaveLog->save();
 //                    $leave->delete();
 
+                     Flasher::addSuccess('Leave successfully cancelled!');
+                    return response()->json([
+                        'flasher' =>Flasher::render(),
+                        'success' => true,
+                    ]);
 
-
-                    return response()->json(['success' => __('Leave status successfully updated to Cancelled and review status updated.')]);
                 } else {
-                    return response()->json(['error' => __('Failed to update leave status.')], 500);
+                    Flasher::addError('Failed to update leave status.');
+                    return response()->json([
+                        'flasher' =>Flasher::render(),
+                        'error' => true,
+                    ]);
                 }
             } else {
-                return response()->json(['error' => __('Permission denied. You can only cancel your own leave.')], 403);
+                Flasher::addError('Permission denied. You can only cancel your own leave.');
+                return response()->json([
+                    'flasher' =>Flasher::render(),
+                    'error' => true,
+                ]);
             }
-        } else {
-            return response()->json(['error' => __('Permission denied.')], 403);
-        }
+//        } else {
+//            return response()->json(['error' => __('Permission denied.')], 403);
+//        }
     }
 
 

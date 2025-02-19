@@ -1,0 +1,1 @@
+1) attendance waly table sy unique employee uthany aj ki date mai jn ka time_out null ho
