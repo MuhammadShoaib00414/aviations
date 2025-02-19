@@ -1,7 +1,7 @@
 <div class="row px-4">
     <div class="col-lg-12 mt-4">
         <div class="table-responsive">
-            <table class="table tableStandard" id="pc-dt-simple">
+            <table class="table tableStandard" id="leaveInformationTable">
                 <thead>
                 <tr>
                     @if (\Auth::user()->type != 'employee')
@@ -17,238 +17,139 @@
                     <th class="px-4 align-middle py-1 text-nowrap">{{ __('Document') }}</th>
                     <th class="px-4 align-middle py-1 text-nowrap">{{ __('Leave Reason') }}</th>
                     <th class="px-4 align-middle py-1 text-nowrap">{{ __('Last Update') }}</th>
-                    <th class="px-4 align-middle py-1 text-nowrap" width="200px">{{ __('Action') }}</th>
+                    <th class="px-4 align-middle py-1 text-nowrap">{{ __('Action') }}</th>
                 </tr>
                 </thead>
                 <tbody>
-                @foreach ($allLeave as $leave)
 
-                    <tr>
-                        @if (\Auth::user()->type != 'employee')
-                            <td>{{ !empty($leave->employee_id) ? $leave->employees->name : '' }}
-                            </td>
-                        @endif
-
-
-                        <td class="">
-                            <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8" data-bs-toggle="modal"
-                                 data-bs-target="#userApprovalDetails" data-leave-id="{{ $leave->id }}">
-                                See Approval
-                            </div>
-
-                        </td>
-
-
-                        <td class="d-flex justify-content-center">
-
-                            @if ($leave->status == 'Pending')
-                                <div class="label-warning-ActStaff text-light text-center rounded w-75px" data-bs-toggle="modal"
-                                     data-bs-target="#pendingLeavesDetails" data-leave-id="{{ $leave->id }}">
-                                    {{ $leave->status }}
-                                </div>
-                            @elseif($leave->status == 'Approved')
-                                <div class="greenBtn text-light text-center rounded w-75px" data-bs-toggle="modal"
-                                     data-bs-target="#pendingLeavesDetails" data-leave-id="{{ $leave->id }}">
-                                    {{ $leave->status }}
-                                </div>
-                            @elseif($leave->status == 'Cancelled')
-                                <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8"
-                                     data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
-                                     data-leave-id="{{ $leave->id }}">
-                                    Cancel
-                                </div>
-                            @elseif($leave->status == 'Declined')
-                                <div class="action-btn bg-danger text-center text-light rounded w-75px fs-8"
-                                     data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
-                                     data-leave-id="{{ $leave->id }}">
-                                    {{ $leave->status }}
-                                </div>
-
-                            @elseif($leave->status == 'review-required')
-                                <!-- The "Review Required" link -->
-                                <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
-                                   data-leave-id="{{ $leave->id }}"
-                                   class="bg-info text-light text-center px-2 rounded text-nowrap"
-                                   style="padding-top: 0.05rem; padding-bottom:0.05rem">
-                                    Review Required
-                                </a>
-                            @endif
-
-                        </td>
-
-                        <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
-                        <td>{{ $leave->total_leave_days }}</td>
-                        <td>{{ \Auth::user()->dateFormat($leave->applied_on) }}</td>
-                        <td>{{ \Auth::user()->dateFormat($leave->start_date) }}</td>
-                        <td>{{ \Auth::user()->dateFormat($leave->end_date) }}</td>
-                        <td>
-                            @if ($leave?->leave_attachment)
-                                <a href="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                   download="{{ $leave->leave_attachment }}">
-                                    <i class="fa fa-download">
-                                        <img src="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                             alt="" style="width:20%">
-                                    </i>
-                                </a>
-                            @else
-                                <span>N/A</span>
-                            @endif
-                        </td>
-
-                        <td class="text-nowrap">{{ $leave->leave_reason }}</td>
-
-                        <td>{{ \Auth::user()->dateFormat($leave->updated_at) }}</td>
-
-                        <td class="Action">
-                            @if($leave->status == 'Pending' || $leave->status =='review-required')
-                                <span class="d-flex px-4">
-                                        @if ($leave->status != 'Approved')
-{{--                                        @can('Edit Leave')--}}
-                                            <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal" data-bs-target="#editPositionModal" data-id="{{ $leave->id }}">Edit</button>
-                                                </div>
-{{--                                        @endcan--}}
-                                    @endif
-
-{{--                                    @can('Delete Leave')--}}
-                                        @if ($leave->status != 'Approved')
-                                            <button type="button" class="action-btn bg-danger align-items-center bs-pass-para deleteBtn leaveDelBtn text-white rounded-end ps-1 pe-2" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-form-id="{{ $leave->id }}" data-bs-original-title="Delete" aria-label="Delete">Cancel</button>
-                                        @endif
-{{--                                    @endcan--}}
-                                    </span>
-                            @endif
-
-                        </td>
-
-                    </tr>
-
-                    <!-- Edit Position Modal -->
-                    <div class="modal fade" id="editPositionModal" tabindex="-1" role="dialog" aria-hidden="true">
-                        <div class="modal-dialog" role="document">
-                            <div class="modal-body">
-                                <div class="modal-content bg-light">
-                                    <div class="modal-header darkbluebg text-white px-2 py-0">
-                                        <h5 class="modal-title fs-6 text-white fw-light" id="editEmailGroupLabel">
-                                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                                                 height="35px">
-                                            Apply for Leave
-                                        </h5>
-                                        <button type="button" class=" w-30px rounded-circle  mt-1 deleteBtn"
-                                                data-bs-dismiss="modal" aria-label="Close">
-                                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                        </button>
-
-
-                                    </div>
-                                    <div class="modal-body py-2">
-                                        <div class="row">
-                                            <div class="col-lg-6 col-sm-6">
-                                                <input type="hidden" name="employee_id" value="">
-                                                <div class="form-group">
-                                                    {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label']) }}
-                                                    <select name="leave_type_id" id="leave_type_id"
-                                                            class="input rounded select h-25px">
-                                                        <option value="">
-                                                            {{ __('Select Leave Type') }}</option>
-                                                        @foreach ($leavetypes as $data)
-                                                            <option value="{{ $data->id }}">
-                                                                {{ $data->title }} (<p class="float-right pr-5">
-                                                                    {{ $data->days }}</p>)</option>
-                                                        @endforeach
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class=" col-lg-5 col-sm-5 pe-0">
-                                                <div class="form-group mb-0">
-                                                    {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label']) }}
-                                                    <input type="file" class="input rounded h-25px" id="profile"
-                                                           name="profile">
-                                                </div>
-
-                                            </div>
-                                            <div class="col-lg-1 pt-5">
-                                                <div id="attachment-section" class="form-group"></div>
-                                            </div>
-                                        </div>
-                                        <div class="row" id="modal-body-1">
-                                            <div class="col-md-6">
-                                                <div class="form-group">
-                                                    {{ Form::label('start_date', __('Start Date'), ['class' => 'col-form-label']) }}
-                                                    {{ Form::text('start_date', null, ['class' => 'input rounded d_week datepicker current_date', 'autocomplete' => 'off', 'id' => 'start_date']) }}
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group">
-                                                    {{ Form::label('end_date', __('End Date'), ['class' => 'col-form-label']) }}
-                                                    {{ Form::text('end_date', null, ['class' => 'input rounded d_week datepicker current_date', 'autocomplete' => 'off', 'id' => 'end_date']) }}
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row" id="modal-body-2">
-                                            <div class="col-md-12">
-                                                <div class="form-group">
-                                                    {{ Form::label('total_days', __('Total Days'), ['class' => 'col-form-label']) }}
-                                                    <input type="text" id="total_days" name="total_days"
-                                                           class="input rounded total_days" readonly>
-                                                </div>
-                                            </div>
-
-
-                                            <div class="col-md-12">
-                                                <div class="form-group">
-                                                    {{ Form::label('leave_reason', __('Leave Reason'), ['class' => 'col-form-label']) }}
-                                                    <textarea name="leave_reason" class="input rounded" id="leave_reason" cols="30" rows="3"></textarea>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="submitButton submitButton-red"
-                                                data-bs-dismiss="modal">{{ __('Close') }}</button>
-                                        <input type="submit" value="{{ __('Update') }}" class="submitButton"
-                                               id="updateBtn">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-                <!-- Delete Confirmation Modal -->
-                <div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
-                    <div class="modal-dialog" role="document">
-                        <div class="modal-content bg-light">
-
-                            <div class="modal-header darkbluebg text-white px-2 py-0">
-                                <h5 class="modal-title fs-6 text-white fw-light" id="confirmDeleteModalLabel">
-                                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px"> Confirm Deletion
-                                </h5>
-                                <button type="button" class="w-30px rounded-circle mt-1 deleteBtn" data-bs-dismiss="modal" aria-label="Close">
-                                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                </button>
-                            </div>
-                            <div class="modal-body">
-                                <p>Are you sure you want to delete this leave request?</p>
-                                <!-- Remark field -->
-                                <div class="form-group">
-                                    <label for="deleteRemark">Enter Remark</label>
-                                    <textarea class="input rounded" id="deleteRemark" name="remark" placeholder="Enter a reason for cancellation"></textarea>
-                                </div>
-                                <!-- Error message placeholder -->
-                                <div id="remarkError" class="text-danger" style="display: none; margin-top: 10px;"></div>
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Cancel</button>
-                                <button type="button" class="submitButton submitButton-green" id="confirmDeleteBtn">Confirm</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
                 </tbody>
             </table>
         </div>
     </div>
 
+</div>
+
+<!-- Edit Position Modal -->
+<div class="modal fade" id="editPositionModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-body">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="editEmailGroupLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                             height="35px">
+                        Apply for Leave
+                    </h5>
+                    <button type="button" class=" w-30px rounded-circle  mt-1 deleteBtn"
+                            data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+
+
+                </div>
+                <div class="modal-body py-2">
+                    <div class="row">
+                        <div class="col-lg-6 col-sm-6">
+                            <input type="hidden" name="employee_id" value="">
+                            <div class="form-group">
+                                {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label']) }}
+                                <select name="leave_type_id" id="leave_type_id"
+                                        class="input rounded select h-25px">
+                                    <option value="">
+                                        {{ __('Select Leave Type') }}</option>
+                                    @foreach ($leavetypes as $data)
+                                        <option value="{{ $data->id }}">
+                                            {{ $data->title }} (<p class="float-right pr-5">
+                                                {{ $data->days }}</p>)</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class=" col-lg-5 col-sm-5 pe-0">
+                            <div class="form-group mb-0">
+                                {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label']) }}
+                                <input type="file" class="input rounded h-25px" id="profile"
+                                       name="profile">
+                            </div>
+
+                        </div>
+                        <div class="col-lg-1 pt-5">
+                            <div id="attachment-section" class="form-group"></div>
+                        </div>
+                    </div>
+                    <div class="row" id="modal-body-1">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{ Form::label('start_date', __('Start Date'), ['class' => 'col-form-label']) }}
+                                {{ Form::text('start_date', null, ['class' => 'input rounded d_week datetimepicker-input current_date', 'autocomplete' => 'off', 'id' => 'start_date']) }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{ Form::label('end_date', __('End Date'), ['class' => 'col-form-label']) }}
+                                {{ Form::text('end_date', null, ['class' => 'input rounded d_week datetimepicker-input current_date', 'autocomplete' => 'off', 'id' => 'end_date']) }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" id="modal-body-2">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                {{ Form::label('total_days', __('Total Days'), ['class' => 'col-form-label']) }}
+                                <input type="text" id="total_days" name="total_days"
+                                       class="input rounded total_days" readonly>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                {{ Form::label('leave_reason', __('Leave Reason'), ['class' => 'col-form-label']) }}
+                                <textarea name="leave_reason" class="input rounded" id="leave_reason" cols="30" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="submitButton submitButton-red"
+                            data-bs-dismiss="modal">{{ __('Close') }}</button>
+                    <input type="submit" value="{{ __('Update') }}" class="submitButton"
+                           id="updateBtn">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-light" id="confirmDeleteModalLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px"> Confirm Deletion
+                </h5>
+                <button type="button" class="w-30px rounded-circle mt-1 deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this leave request?</p>
+                <!-- Remark field -->
+                <div class="form-group">
+                    <label for="deleteRemark">Enter Remark</label>
+                    <textarea class="input rounded" id="deleteRemark" name="remark" placeholder="Enter a reason for cancellation"></textarea>
+                </div>
+                <!-- Error message placeholder -->
+                <div id="remarkError" class="text-danger" style="display: none; margin-top: 10px;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="submitButton submitButton-green" id="confirmDeleteBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="modal fade" id="userApprovalDetails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
@@ -328,69 +229,61 @@
         </div>
     </div>
 </div>
-<div class="modal fade" id="LeavesStatusShow" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-     aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content bg-light">
-            <div class="modal-header darkbluebg text-white py-1 px-2">
-                <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
-                    Marvin Kliendiem | Annual Leave | Period: 27-Mar-24 - 30-Mar-2024
-                </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
-                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                </button>
-            </div>
-            <div class="modal-body">
 
-                <div class="data-table table-responsive">
-                    <table class="table table-bordered border-dark mt-0 align-middle">
-                        <thead class="text-center">
-                        <tr>
-                            <th class="align-middle px-5">No</th>
-                            <th class="align-middle px-5" nowrap="nowrap">Pending With</th>
-                            <th class="align-middle px-5">Station</th>
-                            <th class="align-middle px-5">Position</th>
-                            <th class="align-middle px-5">Message</th>
-                            <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                            <th class="align-middle px-5">Status</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-
-                        <tr>
-                            <td>1</td>
-                            <td>Dominica Doruch</td>
-                            <td>HDQ</td>
-                            <td nowrap="nowrap">Quality Compliance</td>
-                            <td></td>
-                            <td>06 Feb 24 07:32</td>
-                            <td>
-                                <div class="label-warning-ActStaff text-light rounded w-75px">
-                                    Pending</div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>Aquil Saleh</td>
-                            <td>HAM</td>
-                            <td nowrap="nowrap">Station Manager</td>
-                            <td></td>
-                            <td>06 Feb 24 07:32</td>
-                            <td>
-                                <div class="bg-info text-light rounded w-100px">Review Override
-                                </div>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 <script>
     $(document).ready(function() {
+
+        var leaveInformationTable;
+
+        $(document).on('click','#myLeaveInformationTab',function(){
+            initializeMyLeaveInfoDataTable();
+        });
+
+        function initializeMyLeaveInfoDataTable() {
+            if ($.fn.DataTable.isDataTable('#leaveInformationTable')) {
+                $('#leaveInformationTable').DataTable().destroy();
+            }
+            leaveInformationTable= $('#leaveInformationTable').DataTable({
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                fixedColumns: {
+                    leftColumns: 2
+                },
+                scrollX: true,
+
+                ajax: {
+                    url: "{{ url('my-leave-information') }}",
+                    type: "GET",
+                },
+                columns: [
+                    @if (\Auth::user()->type != 'employee')
+                    {data: 'employee', name: 'employee'},
+                    @endif
+                    {data: 'notes', name: 'notes', orderable: false, searchable: false},
+                    {data: 'status', name: 'status'},
+                    {data: 'leave_type', name: 'leave_type'},
+                    {data: 'total_days', name: 'total_days'},
+                    {data: 'applied_on', name: 'applied_on'},
+                    {data: 'start_date', name: 'start_date'},
+                    {data: 'end_date', name: 'end_date'},
+                    {data: 'document', name: 'document', orderable: false, searchable: false},
+                    {data: 'leave_reason', name: 'leave_reason'},
+                    {data: 'last_update', name: 'last_update'},
+                    {data: 'action', name: 'action', orderable: false, searchable: false},
+                ],
+                order: [[1, 'asc']],
+            });
+        }
+
         // Set the CSRF token in the AJAX request headers
         $.ajaxSetup({
             headers: {
@@ -399,7 +292,7 @@
         });
 
         // Edit button click event
-        $('.editBtn').on('click', function() {
+        $(document).on('click', '.leaveEditBtn', function() {
             var leaveId = $(this).data('id');
 
             // Make an AJAX request to get the leave details
@@ -443,13 +336,13 @@
 
         // Delete button click event
         let leaveIdToDelete;
-        $('.leaveDelBtn').on('click', function() {
+        $(document).on('click', '.leaveDelBtn', function() {
             leaveIdToDelete = $(this).data('form-id');
             $('#confirmDeleteModal').modal('show');
         });
 
         // Confirm delete button click event
-        $('#confirmDeleteBtn').on('click', function() {
+        $(document).on('click', '#confirmDeleteBtn', function() {
             const remark = $('#deleteRemark').val();
             const remarkError = $('#remarkError');
 
@@ -468,25 +361,18 @@
                     remark: remark
                 },
                 success: function(response) {
-                    $('#confirmDeleteModal').modal('hide');
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Success',
-                        text: 'Leave deleted successfully.',
-                        showConfirmButton: false,
-                        timer: 1500
-                    });
-                    location.reload();
+                    if (response.success) {
+                        $('#confirmDeleteModal').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
+                        leaveInformationTable.ajax.reload();
+                    }else{
+                        $('#confirmDeleteModal').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
+                    }
                 },
                 error: function(xhr, status, error) {
                     $('#confirmDeleteModal').modal('hide');
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: 'Failed to delete leave request.',
-                        showConfirmButton: false,
-                        timer: 1500
-                    });
+
                 }
             });
         });
@@ -515,8 +401,17 @@
                 processData: false,
                 contentType: false,
                 success: function(response) {
+                    if (response.success) {
+                        $('#editPositionModal').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
+                        leaveInformationTable.ajax.reload();
 
-                    location.reload();
+                    }else{
+                        $('#editPositionModal').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
+                    }
+
+
                 },
                 error: function(xhr, status, error) {
 

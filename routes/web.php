@@ -445,6 +445,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('staff-equipment.data', [EquipmentsController::class, 'getStaffEquipment'])->name('staff-equipment.data');
         Route::post('/save-equipment-mark-hours', [EquipmentsController::class, 'storeEquipmentMarkHours']);
 
+        Route::get('leave-request-data', [LeaveTypeController::class, 'getLeaveRequest'])->name('leave-request-data');
+        Route::get('my-leave-information', [LeaveTypeController::class, 'getMyInformationData'])->name('my-leave-information');
 
         //Conditions
         Route::post('/conditions', [MainDepartmentController::class, 'condition_store'])->name('condition.store');
