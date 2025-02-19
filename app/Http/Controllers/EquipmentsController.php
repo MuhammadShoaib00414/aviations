@@ -76,8 +76,10 @@ class EquipmentsController extends Controller
                 'updated_by' => $equipmentTypes->updated_by ?? 'N/A',
                 'updated_date' => $equipmentTypes->updated_date ?? 'N/A',
                 'actions' => '
+                <div class="btn-group btn-group-sm">
                     <button class="editBtn w-45px rounded edit-btn" data-id="'.$equipmentTypes->id.'">Edit</button>
                     <button class="deleteBtn w-45px rounded delete-btn" data-id="'.$equipmentTypes->id.'">Delete</button>
+                    </div>
                 ',
             ];
         });
@@ -548,18 +550,18 @@ if ($EquipmentsAssign) {
 
     public function deleteDocument($id)
     {
-   
+
         $equipment = EquipmentAssignment::where('equipment_id', $id)->firstOrFail();
         // dd($Comment);
         if ($equipment->attachment) {
-            
+
             $filePath = public_path($equipment->attachment);
 
             // Check if the file exists
             if (file_exists($filePath)) {
-               
+
                 unlink($filePath);
-                $equipment->attachment = null; 
+                $equipment->attachment = null;
                 $equipment->save();
 
                 Flasher::addSuccess('Document deleted successfully!');
@@ -592,7 +594,7 @@ if ($EquipmentsAssign) {
 
     public function updateEquipment(Request $request, $id)
     {
-        
+
         $equipments = Equipment::find($id);
         if (!$equipments) {
             return response()->json([
@@ -695,11 +697,11 @@ if ($EquipmentsAssign) {
 
     public function destroy($id)
     {
-       
+
         $equipemts = Equipment::findOrFail($id);
         $equipemts->delete();
 
-        
+
         $equipemtsassign = EquipmentAssignment::where('equipment_id', $id)->first();
         if ($equipemtsassign) {
             $equipemtsassign->delete();
