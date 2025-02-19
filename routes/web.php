@@ -159,6 +159,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/upload-pdf', [PDFController::class, 'index'])->name('upload-pdf.index');
     Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.upload');
 
+
+    Route::get('/cpm-data-parse', [PDFController::class, 'showAddPSMForm'])->name('cpm.data.parse');
+
+
     Route::get('/parse-psm-data/{type?}', [PDFController::class, 'parsePSMData']);
 
     Route::get('/parse-crf-data', [PDFController::class, 'parseCRFData']);

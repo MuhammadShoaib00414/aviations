@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CpmParsedMessage;
 use App\Models\CRFFlight;
 use App\Models\MovementMessage;
 use Illuminate\Http\Request;
@@ -833,5 +834,12 @@ class PDFController extends Controller
     }
 
 
+
+    public function showAddPSMForm()
+    {
+        $cpmData = CpmParsedMessage::with( 'details')->limit(1)->get();
+        // dd($cpmData);
+        return view('partials.widgets.custom.cpm_data_parse_view', compact('cpmData'));
+    }
 
 }

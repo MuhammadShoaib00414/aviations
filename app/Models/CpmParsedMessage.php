@@ -25,8 +25,10 @@ class CpmParsedMessage extends Model
    
 
     // Define the relationship to the CpmSegment model (a parsed message can have many segments)
-    public function segments()
+   
+
+    public function details()
     {
-        return $this->hasMany(CpmSegment::class, 'cpm_parsed_message_id');
+        return $this->hasMany(CpmMessageDetails::class, 'cpm_messages_id');
     }
 }
