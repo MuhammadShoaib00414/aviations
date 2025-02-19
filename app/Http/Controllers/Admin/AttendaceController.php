@@ -26,15 +26,15 @@ class AttendaceController extends Controller
 
 
 //        $ip = "51.158.61.253";
-        $ip = $request->ip();
-
-        if (self::checkVpn($ip)) {
-            Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
-            return response()->json([
-                'flasher' =>Flasher::render(),
-                'success' => false,
-            ]);
-        }
+//        $ip = $request->ip();
+//
+//        if (self::checkVpn($ip)) {
+//            Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
+//            return response()->json([
+//                'flasher' =>Flasher::render(),
+//                'success' => false,
+//            ]);
+//        }
 
 
 
