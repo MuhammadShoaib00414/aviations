@@ -6,11 +6,10 @@
     <div id="form_and_time_container" class="mt-0">
         <div class="row justify-content-between align-items-center mb-3">
             <div class="col-lg-2 col-sm-6"> <a href="{{ route('dashboard') }}" class="d-flex">
-                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-30px app-sidebar-logo-default" />
+                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-25px app-sidebar-logo-default" />
                     <div class=" mt-6 ms-2 text-dark">
                         By
-                        <img alt="Logo" src="{{ image('logo/AvBIS_logo.jpg') }}" class="h-15px"
-                            style="margin-top: -0.35rem" />
+                        <img alt="Logo" src="{{ image('logo/AvBIS_logo.jpg') }}" class="h-30px" />
                     </div>
 
                     <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-20px app-sidebar-logo-minimize" />
