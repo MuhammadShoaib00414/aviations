@@ -19,7 +19,7 @@ class CreatePsmTables extends Migration
             $table->integer('passengers')->nullable();
             $table->integer('ssr')->nullable();
 
-    
+            $table->string('type')->default('PSM'); // Stores type of record (e.g., CSRF, Manual)
             // Special Service Requests (SSR) Breakdown
             $table->integer('wchr_y')->nullable(); // Wheelchair Requests (Y Class)
             $table->integer('wchr_c')->nullable(); // Wheelchair Requests (C/J Class)

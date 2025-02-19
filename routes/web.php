@@ -62,7 +62,12 @@ use App\Http\Controllers\Admin\LeaveTypeController;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\HRM\StaffReportController;
 use App\Http\Controllers\LicenseApprovalController;
+
 use App\Http\Controllers\Admin\DepartmentController;
+
+use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
+
+
 use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\Admin\FlightStaffController;
@@ -160,7 +165,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.upload');
 
 
-    Route::get('/parse-psm-data', [PDFController::class, 'parsePSMData']);
+    Route::get('/cpm-data-parse', [PDFController::class, 'showAddPSMForm'])->name('cpm.data.parse');
+
+
+    Route::get('/parse-psm-data/{type?}', [PDFController::class, 'parsePSMData']);
+
+    Route::get('/parse-crf-data', [PDFController::class, 'parseCRFData']);
     Route::view('/choose-panel', 'pages.dashboards.choose_panel');
 
     Route::prefix('occ')->group(function () {
@@ -449,11 +459,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('my-leave-information', [LeaveTypeController::class, 'getMyInformationData'])->name('my-leave-information');
 
         //Conditions
-        Route::post('/conditions', [MainDepartmentController::class, 'condition_store'])->name('condition.store');
+        Route::post('/conditions', [HRMDepartmentController::class, 'condition_store'])->name('condition.store');
         // In web.php
-        Route::get('/conditions-data', [MainDepartmentController::class, 'getConditionsData'])->name('conditions.data');
+        Route::get('/conditions-data', [HRMDepartmentController::class, 'getConditionsData'])->name('conditions.data');
 
-        Route::put('/conditions/update/{id}', [MainDepartmentController::class, 'condition_update'])->name('condition.update');
+        Route::put('/conditions/update/{id}', [HRMDepartmentController::class, 'condition_update'])->name('condition.update');
 
         // My Duties
         Route::get('/hr/my-duties', [StaffController::class, 'myDuties'])->name('my-duties');
