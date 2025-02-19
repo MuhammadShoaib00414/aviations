@@ -16,25 +16,6 @@ use Jenssegers\Agent\Agent;
 
 class AttendaceController extends Controller
 {
-    public function checkVpn($ip)
-    {
-        $apiKey = config('services.vpn_checker.key');
-        $url = "https://vpnapi.io/api/{$ip}?key={$apiKey}";
-
-
-        $response = Http::get($url);
-
-
-        if ($response->successful()) {
-            $data = $response->json();
-
-            if ($data['security']['vpn'] || $data['security']['proxy'] || $data['security']['tor']) {
-                return true;
-            }
-        }
-
-        return false;
-    }
 
     //
     public function storeTimeIn(Request $request)
@@ -46,7 +27,7 @@ class AttendaceController extends Controller
 
 //        $ip = "51.158.61.253";
         $ip = $request->ip();
-//
+
         if (self::checkVpn($ip)) {
             Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
             return response()->json([
@@ -90,11 +71,6 @@ class AttendaceController extends Controller
             ->orderBy('id', 'desc')
             ->first();
 
-
-//        $existingRecord = StaffAttendance::where('employee_id', $employee->id)
-//            ->where('date', $date)
-//            ->exists(); // Check if a record exists
-
         if (!$attendance) {
             return response()->json([
                 'time_in_exists' => false, // No time in
@@ -122,6 +98,16 @@ class AttendaceController extends Controller
 
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
+
+        $ip = $request->ip();
+
+        if (self::checkVpn($ip)) {
+            Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => false,
+            ]);
+        }
 
         $attendance = new StaffAttendance();
         $attendance->employee_id = $employee->id;
@@ -151,57 +137,26 @@ class AttendaceController extends Controller
         return redirect()->back()->with('success', 'Time Out recorded successfully.');
     }
 
-//    public function getLatestAttendance()
-//    {
-//        $user = Auth::user();
-//        $employee = Employee::where('user_id', $user->id)->first();
-//        $latestAttendance = StaffAttendance::where('employee_id', $employee->id)
-//            ->orderBy('id', 'desc')
-//            ->first();
-//
-//        if (!$latestAttendance) {
-//            return response()->json(['show_time_in' => true, 'show_time_out' => false]);
-//        } elseif ($latestAttendance->time_in && !$latestAttendance->time_out) {
-//            return response()->json(['show_time_in' => false, 'show_time_out' => true]);
-//        }
-//
-//        // Ensure a default response is always returned
-//        return response()->json(['show_time_in' => false, 'show_time_out' => false]);
-//    }
 
-
-    private function checkVpnUsage($ip)
+    public function checkVpn($ip)
     {
-//        dd($ip);
-        // Debug line to see the IP
-        \Log::info('Checking IP: ' . $ip);
+        $apiKey = config('services.vpn_checker.key');
+        $url = "https://vpnapi.io/api/{$ip}?key={$apiKey}";
 
-        // Check if cached result exists
-        $cachedResult = Cache::get('vpn_check_' . $ip);
-        \Log::info('Cached Result: ', ['result' => $cachedResult]);
 
-        return Cache::remember('vpn_check_' . $ip, 60, function () use ($ip) {
-            try {
-                // Debug API call
-                \Log::info('Making API call for IP: ' . $ip);
+        $response = Http::get($url);
 
-                $response = Http::get("https://www.ipqualityscore.com/api/json/ip/5tDA59h7ECl58YaJ6rfKf25d7w4xyLIO/" . $ip, [
-                    'strictness' => 1,
-                    'allow_public_access_points' => 'true'
-                ]);
 
-                $result = $response->json();
-                \Log::info('API Response: ', $result);
+        if ($response->successful()) {
+            $data = $response->json();
 
-                return false; // Temporarily return false to allow all access
-
-            } catch (\Exception $e) {
-                \Log::error('VPN check failed: ' . $e->getMessage());
-                return false;
+            if ($data['security']['vpn'] || $data['security']['proxy'] || $data['security']['tor']) {
+                return true;
             }
-        });
-    }
+        }
 
+        return false;
+    }
 
 
 

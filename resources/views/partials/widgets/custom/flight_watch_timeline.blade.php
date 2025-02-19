@@ -1,17 +1,38 @@
 @push('styles')
-<link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-{{-- <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}"> --}}
+    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
+    {{-- <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}"> --}}
 @endpush
 <div class="flight_watch_container">
-    <div id="form_and_time_container" class="mb-0">
-        <div id="time_container" class="text-center">
-            <span class="timeNow">Today: {{ date('D, d M y') }}</span>
-            <h4 class="timeNow redTime">
-                Time Now: <span class="timeNow" id="timeNow" style="color: #ff0400"></span>
-            </h4>
+    <div id="form_and_time_container" class="mt-0">
+        <div class="row justify-content-between align-items-center mb-3">
+            <div class="col-lg-2 col-sm-6"> <a href="{{ route('dashboard') }}" class="d-flex">
+                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-30px app-sidebar-logo-default" />
+                    <div class=" mt-6 ms-2 text-dark">
+                        By
+                        <img alt="Logo" src="{{ image('logo/AvBIS_logo.jpg') }}" class="h-15px"
+                            style="margin-top: -0.35rem" />
+                    </div>
+
+                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-20px app-sidebar-logo-minimize" />
+                </a></div>
+            <div class="col-lg-4 col-sm-6">
+                <div id="time_container" class="text-center">
+                    <span class="timeNow">Today: {{ date('D, d M y') }}</span>
+                    <h4 class="timeNow redTime">
+                        Time Now: <span class="timeNow" id="timeNow" style="color: #ff0400"></span>
+                    </h4>
+                </div>
+            </div>
+            <div class="col-lg-2 col-sm-6">
+                <div class="d-flex justify-content-end">
+                    <img src="{{ asset('storage/uploads/sample/logo_gsrm.png') }}" height="50px">
+                </div>
+            </div>
         </div>
 
-        <div class="row justify-content-end  rounded" style="border: 1px solid #3378b9;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
+
+        <div class="row justify-content-end  rounded"
+            style="border: 1px solid #3378b9;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
 
             <div class="col-lg-2 col-xl-2 col-sm-12 px-0 d-flex justify-content-center">
                 <div class="upperDateCol mt-1">
@@ -23,7 +44,9 @@
                                 </button>
                             </span>
 
-                            <input class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter" value="{{date('d-M-Y')}}" style="margin:0px;text-align: center;" type="text">
+                            <input
+                                class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
+                                value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">
 
                             <span class="input-group-text rounded-end nextBtn">
                                 <button id="btn_next_date" class="btn fw-bold p-0" type="button">
@@ -52,9 +75,14 @@
             </div>
             <div class="col-lg-1 col-xl-1 px-0 my-2 col-sm-6">
                 <div class="input-group">
-                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
+                        data-allow-clear="true" id="airline" multiple="multiple">
                         @foreach ($airlines as $airline)
-                            <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}"><span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | <span>{{ $airline->icao }}</span> | {{ $airline->name }}
+                            <option value="{{ $airline->id }}" class="airline-option"
+                                data-icao="{{ $airline->icao }}"
+                                data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                <span>{{ $airline->icao }}</span> | {{ $airline->name }}
                             </option>
                         @endforeach
                     </select>
@@ -63,10 +91,14 @@
             </div>
             <div class="col-lg-1 col-xl-1 pe-0 my-2 col-sm-6 ">
                 <div class="input-group">
-                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airport" multiple="multiple">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
+                        data-allow-clear="true" id="airport" multiple="multiple">
                         @foreach ($airports as $airport)
-                            <option value="{{ $airport->id }}" class="airport-option" data-icao="{{ $airport->icao_code ?? 'X' }}" data-iata="{{ $airport->iata_code ?? 'X' }}">
-                                <span>{{ $airport->icao_code ?? 'X' }}</span> | <span>{{ $airport->iata_code ?? 'X' }}</span>
+                            <option value="{{ $airport->id }}" class="airport-option"
+                                data-icao="{{ $airport->icao_code ?? 'X' }}"
+                                data-iata="{{ $airport->iata_code ?? 'X' }}">
+                                <span>{{ $airport->icao_code ?? 'X' }}</span> |
+                                <span>{{ $airport->iata_code ?? 'X' }}</span>
                             </option>
                         @endforeach
                     </select>
@@ -78,7 +110,8 @@
     </div>
     <div class="row align-items-center align-self-center">
         <div class="col d-flex justify-content-center align-items-center">
-            <select id="timeline_range" name="timeline_range" class="form-control shadow-none w-115px px-2 py-1 border-0 border-top-0">
+            <select id="timeline_range" name="timeline_range"
+                class="form-control shadow-none w-115px px-2 py-1 border-0 border-top-0">
                 <option value="12">12 Hours View</option>
                 <option value="16">16 Hours View</option>
                 <option value="24" selected>24 Hours View</option>
@@ -90,15 +123,29 @@
         <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%;"></div>
     </div>
     <div class="col-sm-12 d-flex justify-content-center">
-        <span class="color_item flight_color w-125px available h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Scheduled</span>
-        <span class="color_item flight_color w-125px edited h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Manual Update</span>
-        <span class="color_item flight_color w-125px edited_by_email h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Auto Update</span>
-        <span class="color_item flight_color w-125px created_by_email h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Auto Created</span>
-        <span class="color_item flight_color w-125px manually_created h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Manually Created</span>
-        <span class="color_item flight_color w-125px on_time h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">On Time</span>
-        <span class="color_item flight_color w-125px delayed h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Delayed</span>
-        <span class="color_item flight_color w-125px et_delayed h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ETD/ETA</span>
-        <span class="color_item flight_color w-125px diversion h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Diverted</span>
+        <span
+            class="color_item flight_color w-125px available h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Scheduled</span>
+        <span
+            class="color_item flight_color w-125px edited h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Manual
+            Update</span>
+        <span
+            class="color_item flight_color w-125px edited_by_email h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Auto
+            Update</span>
+        <span
+            class="color_item flight_color w-125px created_by_email h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Auto
+            Created</span>
+        <span
+            class="color_item flight_color w-125px manually_created h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Manually
+            Created</span>
+        <span
+            class="color_item flight_color w-125px on_time h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">On
+            Time</span>
+        <span
+            class="color_item flight_color w-125px delayed h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Delayed</span>
+        <span
+            class="color_item flight_color w-125px et_delayed h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ETD/ETA</span>
+        <span
+            class="color_item flight_color w-125px diversion h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Diverted</span>
         <span style="display: none;" class="my-2" id="loading-fleetwatch-form">
             <div class="d-flex align-items-center">
                 {!! getSvgIcon('custom/loader.svg', 'svg-icon svg-icon-3hx svg-icon-primary') !!} Loading, please wait...
@@ -112,209 +159,219 @@
 @include('partials.modals.flight_details_popup')
 
 <!-- Flight Info Modals Begin -->
-    @include('partials.modals.flight_information_modals.add_operator')
+@include('partials.modals.flight_information_modals.add_operator')
 
-    <!-- Add Flight Modal Begin -->
-    <div class="modal fade" id="addFlightNoFIModal" role="dialog" aria-labelledby="toddlersLabel"
-    aria-modal="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light addFlightNoFIContent">
-            </div>
+<!-- Add Flight Modal Begin -->
+<div class="modal fade" id="addFlightNoFIModal" role="dialog" aria-labelledby="toddlersLabel" aria-modal="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light addFlightNoFIContent">
         </div>
     </div>
-    <!-- Add Flight Modal End -->
+</div>
+<!-- Add Flight Modal End -->
 
-    <!-- Add Aircraft Type Modal Begin -->
-    <div class="modal fade" id="addAircraftTypeFIModal" role="dialog" aria-labelledby="toddlersLabel"
+<!-- Add Aircraft Type Modal Begin -->
+<div class="modal fade" id="addAircraftTypeFIModal" role="dialog" aria-labelledby="toddlersLabel"
     aria-modal="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light addAircraftTypeFIContent">
-                fdsfsf
-            </div>
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light addAircraftTypeFIContent">
+            fdsfsf
         </div>
     </div>
-    <!-- Add Aircraft Type Modal End -->
+</div>
+<!-- Add Aircraft Type Modal End -->
 
 <!-- Flight Info Modals Begin -->
 
 @push('scripts')
-
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script type="text/javascript">
-        $.ajaxSetup({headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}});
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
         var flight_with_icao = null;
         // var currentAjaxRequest = null;
         var currentAjaxRequests = [];
         $(function() {
             //Flight Information Begin
-                $(document).on('click','#addAircraftTypeFI',function(){
-                    var airline_id = $("#airline_id").val();
-                    if (airline_id) {
-                        jQuery(".addAircraftTypeFIContent").empty();
-                        fetch("api/flight-watch/fi_add_aircraft_type_form", {
-                            headers: {
-                                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
-                                "Content-Type": "application/json"
-                            },
-                            method: "POST",
-                            body: JSON.stringify({ airline_id })
-                        }).then(response => {
-                            if (!response.ok) {
-                                throw new Error("Network response was not ok " + response.statusText);
-                            }
-                            return response.text();
-                        }).then(htmlContent => {
-                            jQuery(".addAircraftTypeFIContent").html(htmlContent);
-                            $('#addAircraftTypeFIModal').modal('show');
-                            $('#addAircraftTypeFIForm [data-control="select2"]').select2({ dropdownParent: "#addAircraftTypeFIModal" });
-                        }).catch(error => {
-                            console.error("There has been a problem with your fetch operation:", error);
-                        });
-                    } else {
-                        toastr.error("", 'Select airline first.', MESSAGE_ERROR);
-                    }
-                });
-
-                $(document).on('submit', '#addAircraftTypeFIForm', function(e) {
-                    e.preventDefault();
-                    var url = $(this).attr('action');
-                    var form_fields = $(this).serializeArray();
-                    var flag = true;
-                    $.each(form_fields, function(index, field) {
-                        var f_name = field.name;
-                        var f_value = field.value;
-                        if ($("#" + f_name).hasClass('required') && f_value == '') {
-                            flag = false;
-                            $("#error_" + f_name).html(f_name + " is required.");
-                        } else {
-                            $("#error_" + f_name).html("");
+            $(document).on('click', '#addAircraftTypeFI', function() {
+                var airline_id = $("#airline_id").val();
+                if (airline_id) {
+                    jQuery(".addAircraftTypeFIContent").empty();
+                    fetch("api/flight-watch/fi_add_aircraft_type_form", {
+                        headers: {
+                            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                            "Content-Type": "application/json"
+                        },
+                        method: "POST",
+                        body: JSON.stringify({
+                            airline_id
+                        })
+                    }).then(response => {
+                        if (!response.ok) {
+                            throw new Error("Network response was not ok " + response.statusText);
                         }
-                    });
-                    if (flag == true) {
-                        $.ajax({
-                            url: url,
-                            method: 'POST',
-                            data: form_fields,
-                            success: function(data) {
-                                if (data.status == false) {
-                                    if (data.error_code == "error_exception") {
-                                        // ShowNotification(data.message,'failed');
-                                        toastr.error("", data.message, MESSAGE_ERROR);
-                                    } else {
-                                        $("#error_" + data.error_code).html(data.message);
-                                    }
-                                } else {
-                                    $("#addAircraftTypeFIModal").modal('hide');
-                                    $("#addAircraftTypeFIForm")[0].reset();
-                                    // getAirlineAircraftType();
-                                    toastr.success("", data.message, MESSAGE_SUCCESS);
-                                }
-                            },
-                            error: function(xhr, status, error) {
-                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
-                                    xhr
-                                    .responseJSON.message : "Failed to add Flight No ";
-                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                            }
+                        return response.text();
+                    }).then(htmlContent => {
+                        jQuery(".addAircraftTypeFIContent").html(htmlContent);
+                        $('#addAircraftTypeFIModal').modal('show');
+                        $('#addAircraftTypeFIForm [data-control="select2"]').select2({
+                            dropdownParent: "#addAircraftTypeFIModal"
                         });
+                    }).catch(error => {
+                        console.error("There has been a problem with your fetch operation:", error);
+                    });
+                } else {
+                    toastr.error("", 'Select airline first.', MESSAGE_ERROR);
+                }
+            });
+
+            $(document).on('submit', '#addAircraftTypeFIForm', function(e) {
+                e.preventDefault();
+                var url = $(this).attr('action');
+                var form_fields = $(this).serializeArray();
+                var flag = true;
+                $.each(form_fields, function(index, field) {
+                    var f_name = field.name;
+                    var f_value = field.value;
+                    if ($("#" + f_name).hasClass('required') && f_value == '') {
+                        flag = false;
+                        $("#error_" + f_name).html(f_name + " is required.");
+                    } else {
+                        $("#error_" + f_name).html("");
                     }
                 });
-
-                $(document).on('click','#addoperator',function(){
-                    $("#addoperatorModal").modal("show");
-                });
-
-                $(document).on('submit','#addoperatorFIForm',function(e){
-                    e.preventDefault();
-                    var fi_ao_airline_name = $("#fi_ao_airline_name").val()??"";
-                    if(fi_ao_airline_name== ""){
-                        toastr.error("", "Operator name is required.", MESSAGE_ERROR);
-                        return;
-                    }
-                    var form_fields = $(this).serializeArray();
+                if (flag == true) {
                     $.ajax({
-                        url: "{{ route('add_airline') }}",
+                        url: url,
                         method: 'POST',
                         data: form_fields,
                         success: function(data) {
-                            toastr.success("", "Airline Added!", "");
-                            $("#addoperatorModal").modal("hide");
-                        }
-                    });
-                });
-
-                $(document).on('click','#addFlightNoFI',function(){
-                    var airline_id = $("#airline_id").val();
-                    if (airline_id) {
-                        jQuery(".addFlightNoFIContent").empty();
-                        fetch("api/flight-watch/fi_add_flight_no_form", {
-                            headers: {
-                                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
-                                "Content-Type": "application/json"
-                            },
-                            method: "POST",
-                            body: JSON.stringify({ airline_id })
-                        }).then(response => {
-                            if (!response.ok) {
-                                throw new Error("Network response was not ok " + response.statusText);
-                            }
-                            return response.text();
-                        }).then(htmlContent => {
-                            jQuery(".addFlightNoFIContent").html(htmlContent);
-                            $('#addFlightNoFIModal').modal('show');
-                            $('#edit_add_flight_no_form [data-control="select2"]').select2({ dropdownParent: "#addFlightNoFIModal" });
-                        }).catch(error => {
-                            console.error("There has been a problem with your fetch operation:", error);
-                        });
-
-                        // $("#addFlightNo_airline_id").val(airline_id);
-                    } else {
-                        toastr.error("", 'Select airline first.', MESSAGE_ERROR);
-                    }
-                });
-
-                $(document).on('submit', '#edit_add_flight_no_form', function(e) {
-                    e.preventDefault();
-                    var url = $(this).attr('action');
-                    var form_fields = $(this).serializeArray();
-                    var flag = true;
-                    $.each(form_fields, function(index, field) {
-                        var f_name = field.name;
-                        var f_value = field.value;
-                        if ($("#" + f_name).hasClass('required') && f_value == '') {
-                            flag = false;
-                            $("#error_" + f_name).html(f_name + " is required.");
-                        } else {
-                            $("#error_" + f_name).html("");
-                        }
-                    });
-                    if (flag == true) {
-                        $.ajax({
-                            url: url,
-                            method: 'POST',
-                            data: form_fields,
-                            success: function(data) {
-                                if (data.status == false) {
-                                    if (data.error_code == "error_exception") {
-                                        toastr.error("Error", data.message, MESSAGE_ERROR);
-                                    } else {
-                                        $("#error_" + data.error_code).html(data.message);
-                                    }
+                            if (data.status == false) {
+                                if (data.error_code == "error_exception") {
+                                    // ShowNotification(data.message,'failed');
+                                    toastr.error("", data.message, MESSAGE_ERROR);
                                 } else {
-                                    $("#addFlightNoFIModal").modal('hide');
-                                    $("#edit_add_flight_no_form")[0].reset();
-                                    // getAirlineFlights();
-                                    toastr.success("", data.message, MESSAGE_SUCCESS);
+                                    $("#error_" + data.error_code).html(data.message);
                                 }
-                            },
-                            error: function(xhr, status, error) {
-                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
-                                    xhr.responseJSON.message : "Failed to add Flight No ";
-                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            } else {
+                                $("#addAircraftTypeFIModal").modal('hide');
+                                $("#addAircraftTypeFIForm")[0].reset();
+                                // getAirlineAircraftType();
+                                toastr.success("", data.message, MESSAGE_SUCCESS);
                             }
-                        });
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr
+                                .responseJSON.message : "Failed to add Flight No ";
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
+                    });
+                }
+            });
+
+            $(document).on('click', '#addoperator', function() {
+                $("#addoperatorModal").modal("show");
+            });
+
+            $(document).on('submit', '#addoperatorFIForm', function(e) {
+                e.preventDefault();
+                var fi_ao_airline_name = $("#fi_ao_airline_name").val() ?? "";
+                if (fi_ao_airline_name == "") {
+                    toastr.error("", "Operator name is required.", MESSAGE_ERROR);
+                    return;
+                }
+                var form_fields = $(this).serializeArray();
+                $.ajax({
+                    url: "{{ route('add_airline') }}",
+                    method: 'POST',
+                    data: form_fields,
+                    success: function(data) {
+                        toastr.success("", "Airline Added!", "");
+                        $("#addoperatorModal").modal("hide");
                     }
                 });
+            });
+
+            $(document).on('click', '#addFlightNoFI', function() {
+                var airline_id = $("#airline_id").val();
+                if (airline_id) {
+                    jQuery(".addFlightNoFIContent").empty();
+                    fetch("api/flight-watch/fi_add_flight_no_form", {
+                        headers: {
+                            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                            "Content-Type": "application/json"
+                        },
+                        method: "POST",
+                        body: JSON.stringify({
+                            airline_id
+                        })
+                    }).then(response => {
+                        if (!response.ok) {
+                            throw new Error("Network response was not ok " + response.statusText);
+                        }
+                        return response.text();
+                    }).then(htmlContent => {
+                        jQuery(".addFlightNoFIContent").html(htmlContent);
+                        $('#addFlightNoFIModal').modal('show');
+                        $('#edit_add_flight_no_form [data-control="select2"]').select2({
+                            dropdownParent: "#addFlightNoFIModal"
+                        });
+                    }).catch(error => {
+                        console.error("There has been a problem with your fetch operation:", error);
+                    });
+
+                    // $("#addFlightNo_airline_id").val(airline_id);
+                } else {
+                    toastr.error("", 'Select airline first.', MESSAGE_ERROR);
+                }
+            });
+
+            $(document).on('submit', '#edit_add_flight_no_form', function(e) {
+                e.preventDefault();
+                var url = $(this).attr('action');
+                var form_fields = $(this).serializeArray();
+                var flag = true;
+                $.each(form_fields, function(index, field) {
+                    var f_name = field.name;
+                    var f_value = field.value;
+                    if ($("#" + f_name).hasClass('required') && f_value == '') {
+                        flag = false;
+                        $("#error_" + f_name).html(f_name + " is required.");
+                    } else {
+                        $("#error_" + f_name).html("");
+                    }
+                });
+                if (flag == true) {
+                    $.ajax({
+                        url: url,
+                        method: 'POST',
+                        data: form_fields,
+                        success: function(data) {
+                            if (data.status == false) {
+                                if (data.error_code == "error_exception") {
+                                    toastr.error("Error", data.message, MESSAGE_ERROR);
+                                } else {
+                                    $("#error_" + data.error_code).html(data.message);
+                                }
+                            } else {
+                                $("#addFlightNoFIModal").modal('hide');
+                                $("#edit_add_flight_no_form")[0].reset();
+                                // getAirlineFlights();
+                                toastr.success("", data.message, MESSAGE_SUCCESS);
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr.responseJSON.message : "Failed to add Flight No ";
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
+                    });
+                }
+            });
 
             //Flight Information End
 
@@ -328,43 +385,67 @@
             });
 
             $('.datetimepicker').datetimepicker({
-                format:'Y-m-d',
-                timepicker:false
+                format: 'Y-m-d',
+                timepicker: false
             });
 
             var utcMoment = moment.utc();
 
             $('.dateFilter').datetimepicker({
-                format:'d-M-Y',
-                timepicker:false
+                format: 'd-M-Y',
+                timepicker: false
             });
 
             var inputDate = $(".dateFilter").val();
 
             // my_method(inputDate);
 
-            $("#flight_message_csv").on("click", function() {$(".buttons-csv").trigger("click");});
-            $("#flight_message_copy").on("click", function() {$(".buttons-copy").trigger("click");});
-            $("#flight_message_excel").on("click", function() {$(".buttons-excel").trigger("click");});
-            $("#flight_message_pdf").on("click", function() {$(".buttons-pdf").trigger("click");});
-            $("#flight_departure_csv").on("click", function() {$(".buttons-csv").trigger("click");});
-            $("#flight_departure_copy").on("click", function() {$(".buttons-copy").trigger("click");});
-            $("#flight_departure_excel").on("click", function() {$(".buttons-excel").trigger("click");});
-            $("#flight_departure_pdf").on("click", function() {$(".buttons-pdf").trigger("click");});
+            $("#flight_message_csv").on("click", function() {
+                $(".buttons-csv").trigger("click");
+            });
+            $("#flight_message_copy").on("click", function() {
+                $(".buttons-copy").trigger("click");
+            });
+            $("#flight_message_excel").on("click", function() {
+                $(".buttons-excel").trigger("click");
+            });
+            $("#flight_message_pdf").on("click", function() {
+                $(".buttons-pdf").trigger("click");
+            });
+            $("#flight_departure_csv").on("click", function() {
+                $(".buttons-csv").trigger("click");
+            });
+            $("#flight_departure_copy").on("click", function() {
+                $(".buttons-copy").trigger("click");
+            });
+            $("#flight_departure_excel").on("click", function() {
+                $(".buttons-excel").trigger("click");
+            });
+            $("#flight_departure_pdf").on("click", function() {
+                $(".buttons-pdf").trigger("click");
+            });
 
-            $("#flight_arrival_csv").on("click", function() {$(".buttons-csv").trigger("click");});
-            $("#flight_arrival_copy").on("click", function() {$(".buttons-copy").trigger("click");});
-            $("#flight_arrival_excel").on("click", function() {$(".buttons-excel").trigger("click");});
-            $("#flight_arrival_pdf").on("click", function() {$(".buttons-pdf").trigger("click");});
+            $("#flight_arrival_csv").on("click", function() {
+                $(".buttons-csv").trigger("click");
+            });
+            $("#flight_arrival_copy").on("click", function() {
+                $(".buttons-copy").trigger("click");
+            });
+            $("#flight_arrival_excel").on("click", function() {
+                $(".buttons-excel").trigger("click");
+            });
+            $("#flight_arrival_pdf").on("click", function() {
+                $(".buttons-pdf").trigger("click");
+            });
 
             $('#airline').select2({
-                dropdownAutoWidth : true,
+                dropdownAutoWidth: true,
                 templateResult: formatAirlineOption,
                 templateSelection: formatAirlineOption
             });
 
             $('#airport').select2({
-                dropdownAutoWidth : true,
+                dropdownAutoWidth: true,
                 templateResult: formatAirportOption,
                 templateSelection: formatAirportOption
             });
@@ -422,7 +503,7 @@
                 // var airports = jQuery(this).val();
                 var airports = $('#airport').val();
                 let rangeChange = true
-                customMethod(inputDate, airlines, airports,rangeChange);
+                customMethod(inputDate, airlines, airports, rangeChange);
             });
 
             jQuery('#airport').on('change', function() {
@@ -430,7 +511,7 @@
                 var airlines = $("#airline").val();
                 var airports = jQuery(this).val();
                 let rangeChange = true
-                customMethod(inputDate, airlines, airports,rangeChange)
+                customMethod(inputDate, airlines, airports, rangeChange)
             });
 
             jQuery('#go_to_date_form').on('submit', function(e) {
@@ -443,31 +524,32 @@
                 if (getTimelineData()) {
                     var timelineData = getTimelineData();
                     if (timelineData.hasOwnProperty(formatedDate)) {
-                        var flights = prepareDataForTimeline(timelineData[formatedDate]['timelineFlights'], true);
+                        var flights = prepareDataForTimeline(timelineData[formatedDate]['timelineFlights'],
+                            true);
                         // if (flights.length) {
-                            let formattedStartDate  = formatedDate+ " 00:00:00";
-                            let formattedEndDate    = formatedDate+ " 23:59:59";
-                            timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
-                            timeline.setData(flights);
-                            timeline.redraw();
+                        let formattedStartDate = formatedDate + " 00:00:00";
+                        let formattedEndDate = formatedDate + " 23:59:59";
+                        timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
+                        timeline.setData(flights);
+                        timeline.redraw();
 
-                            if(timelineData[formatedDate]['tableFlights'] != undefined){
-                                loadFlightTables(timelineData[formatedDate]['tableFlights']);
-                            }
+                        if (timelineData[formatedDate]['tableFlights'] != undefined) {
+                            loadFlightTables(timelineData[formatedDate]['tableFlights']);
+                        }
 
-                            if(timelineData[formatedDate]['tableMessages'] != undefined){
-                                loadMessagesTable(timelineData[formatedDate]['tableMessages']);
-                            }
+                        if (timelineData[formatedDate]['tableMessages'] != undefined) {
+                            loadMessagesTable(timelineData[formatedDate]['tableMessages']);
+                        }
 
-                            clearFlightInformationForm();
+                        clearFlightInformationForm();
                         // }
                     } else {
                         let rangeChange = true;
-                        customMethod(formatedDate,[],[],rangeChange)
+                        customMethod(formatedDate, [], [], rangeChange)
                     }
                 } else {
                     let rangeChange = true;
-                    customMethod(formatedDate,[],[],rangeChange)
+                    customMethod(formatedDate, [], [], rangeChange)
                 }
             });
 
@@ -479,24 +561,24 @@
                 var currentDate = new Date(selected_date);
                 formatedDate = formatDate(currentDate);
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                if(!intervalId){
-                }
+                if (!intervalId) {}
                 if (getTimelineData()) {
                     var timelineData = getTimelineData();
                     if (timelineData.hasOwnProperty(formatedDate)) {
-                        var flights = prepareDataForTimeline(timelineData[formatedDate]['timelineFlights'], true);
+                        var flights = prepareDataForTimeline(timelineData[formatedDate]['timelineFlights'],
+                            true);
                         if (flights.length) {
-                            let formattedStartDate  = formattedDate+ " 00:00:00";
-                            let formattedEndDate    = formattedDate+ " 23:59:59";
+                            let formattedStartDate = formattedDate + " 00:00:00";
+                            let formattedEndDate = formattedDate + " 23:59:59";
                             timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
                             timeline.setData(flights);
                             timeline.redraw();
 
-                            if(timelineData[formatedDate]['tableFlights'] != undefined){
+                            if (timelineData[formatedDate]['tableFlights'] != undefined) {
                                 loadFlightTables(timelineData[formatedDate]['tableFlights']);
                             }
 
-                            if(timelineData[formatedDate]['tableMessages'] != undefined){
+                            if (timelineData[formatedDate]['tableMessages'] != undefined) {
                                 loadMessagesTable(timelineData[formatedDate]['tableMessages']);
                             }
 
@@ -504,11 +586,11 @@
                         }
                     } else {
                         let rangeChange = true;
-                        customMethod(formatedDate,[],[],rangeChange)
+                        customMethod(formatedDate, [], [], rangeChange)
                     }
                 } else {
                     let rangeChange = true;
-                    customMethod(formatedDate,[],[],rangeChange)
+                    customMethod(formatedDate, [], [], rangeChange)
                 }
             });
 
@@ -518,25 +600,26 @@
                 formatedDate = formatDate(currentDate)
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
 
-                if(!intervalId){
+                if (!intervalId) {
                     startInterval();
                 }
                 if (getTimelineData()) {
                     var timelineData = getTimelineData();
                     if (timelineData.hasOwnProperty(formatedDate)) {
-                        var flights = prepareDataForTimeline(timelineData[formatedDate]['timelineFlights'], true);
+                        var flights = prepareDataForTimeline(timelineData[formatedDate]['timelineFlights'],
+                            true);
                         if (flights.length) {
-                            let formattedStartDate  = formattedDate+ " 00:00:00";
-                            let formattedEndDate    = formattedDate+ " 23:59:59";
+                            let formattedStartDate = formattedDate + " 00:00:00";
+                            let formattedEndDate = formattedDate + " 23:59:59";
                             timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
                             timeline.setData(flights);
                             timeline.redraw();
 
-                            if(timelineData[formatedDate]['tableFlights'] != undefined){
+                            if (timelineData[formatedDate]['tableFlights'] != undefined) {
                                 loadFlightTables(timelineData[formatedDate]['tableFlights']);
                             }
 
-                            if(timelineData[formatedDate]['tableMessages'] != undefined){
+                            if (timelineData[formatedDate]['tableMessages'] != undefined) {
                                 loadMessagesTable(timelineData[formatedDate]['tableMessages']);
                             }
 
@@ -544,11 +627,11 @@
                         }
                     } else {
                         let rangeChange = true;
-                        customMethod(formatedDate,[],[],rangeChange)
+                        customMethod(formatedDate, [], [], rangeChange)
                     }
                 } else {
                     let rangeChange = true;
-                    customMethod(formatedDate,[],[],rangeChange)
+                    customMethod(formatedDate, [], [], rangeChange)
                 }
             });
 
@@ -561,19 +644,20 @@
                 if (getTimelineData()) {
                     var timelineData = getTimelineData();
                     if (timelineData.hasOwnProperty(formatedDate)) {
-                        var flights = prepareDataForTimeline(timelineData[formatedDate]['timelineFlights'], true);
+                        var flights = prepareDataForTimeline(timelineData[formatedDate]['timelineFlights'],
+                            true);
                         if (flights.length) {
-                            let formattedStartDate  = formattedDate+ " 00:00:00";
-                            let formattedEndDate    = formattedDate+ " 23:59:59";
+                            let formattedStartDate = formattedDate + " 00:00:00";
+                            let formattedEndDate = formattedDate + " 23:59:59";
                             timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
                             timeline.setData(flights);
                             timeline.redraw();
 
-                            if(timelineData[formatedDate]['tableFlights'] != undefined){
+                            if (timelineData[formatedDate]['tableFlights'] != undefined) {
                                 loadFlightTables(timelineData[formatedDate]['tableFlights']);
                             }
 
-                            if(timelineData[formatedDate]['tableMessages'] != undefined){
+                            if (timelineData[formatedDate]['tableMessages'] != undefined) {
                                 loadMessagesTable(timelineData[formatedDate]['tableMessages']);
                             }
 
@@ -589,12 +673,12 @@
 
         });
 
-        function clearAjaxRequests(){
+        function clearAjaxRequests() {
             currentAjaxRequests.forEach(req => req.abort());
             currentAjaxRequests = []; // Reset the array
         }
 
-        function clearFlightInformationForm(){
+        function clearFlightInformationForm() {
             $("#flightMessagesTab-tab_1").click();
             jQuery('.flighInfoHtmlContent').empty();
             jQuery('.flighInfoHtmlContent2').show();
@@ -610,7 +694,9 @@
                     "Content-Type": "application/json"
                 },
                 method: "POST",
-                body: JSON.stringify({ flightId })
+                body: JSON.stringify({
+                    flightId
+                })
             }).then(response => {
                 if (!response.ok) {
                     throw new Error("Network response was not ok " + response.statusText);
@@ -632,7 +718,9 @@
                     "Content-Type": "application/json"
                 },
                 method: "POST",
-                body: JSON.stringify({ flightId })
+                body: JSON.stringify({
+                    flightId
+                })
             }).then(response => {
                 if (!response.ok) {
                     throw new Error("Network response was not ok " + response.statusText);
@@ -644,11 +732,16 @@
                 jQuery('.flighInfoHtmlContent').show();
                 jQuery('.flighInfoHtmlContent2').hide(); //create
                 $('.flighInfoHtmlContent select[data-control="select2"]').select2();
-                $(".flightInfo-date").flatpickr({dateFormat: "d M y"});
-                $(".fi-mvt-date").flatpickr({enableTime: true, dateFormat: "d H:i"});
+                $(".flightInfo-date").flatpickr({
+                    dateFormat: "d M y"
+                });
+                $(".fi-mvt-date").flatpickr({
+                    enableTime: true,
+                    dateFormat: "d H:i"
+                });
                 $('.dmyDatepicker').datetimepicker({
-                    format:'d-M-Y',
-                    timepicker:false
+                    format: 'd-M-Y',
+                    timepicker: false
                 });
                 initializeMultiSelect();
                 initializeAirlineSelect2();
@@ -710,7 +803,7 @@
 
         function initDateTimePicker() {
             $(".datetimepicker-input").datetimepicker({
-                format:'Y-m-d H:i',
+                format: 'Y-m-d H:i',
                 step: 5,
                 closeOnDateSelect: true,
                 onChangeDateTime: function(ct, $i) {
@@ -718,7 +811,10 @@
                     if (formattedDate !== "Invalid date") {
                         $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
                     }
-                    $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
+                    $(this).parent().find('.datetimepicker-view.active').css({
+                        'display': 'flex',
+                        'align-items': 'center'
+                    });
                     $(this).parent().find('.datetimepicker-view.active').removeClass('active');
                     $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
                 }
@@ -732,8 +828,7 @@
             return formattedDate = year + '-' + month + '-' + day;
         }
 
-        function initializeMultiSelect()
-        {
+        function initializeMultiSelect() {
             $('.multiselect').multiselect({
                 columns: 1,
                 texts: {
@@ -782,37 +877,37 @@
             }, 20000);// 3 minutes interval 120000
         }*/
         let isCustomMethodRunning = false;
-        async function customMethod(date, airline = [], airport = [],rangeChange = false) {
+        async function customMethod(date, airline = [], airport = [], rangeChange = false) {
             if (isCustomMethodRunning) return; // Prevent overlapping calls
             isCustomMethodRunning = true; // Set the flag
 
-            if(!intervalId){
+            if (!intervalId) {
                 startInterval();
             }
             $('#flightMessages').find('tbody').empty();
 
             var timeObj = timeline.getVisibleChartRange();
-            if(date != undefined){
+            if (date != undefined) {
                 var start_date = date + " 00:00:00";
                 var end_date = date + " 23:59:59";
             } else {
                 var start_date = moment(timeObj.start).format("YYYY-MM-DD HH:mm:ss");
-                    end_date = moment(timeObj.end).format("YYYY-MM-DD HH:mm:ss");
+                end_date = moment(timeObj.end).format("YYYY-MM-DD HH:mm:ss");
             }
             date = moment(timeObj.start).format("YYYY-MM-DD");
-            if(timeline_range === 12) {
+            if (timeline_range === 12) {
                 start_date = date + " 00:00:00";
                 end_date = date + " 11:59:59";
-            }else if(timeline_range === 16){
+            } else if (timeline_range === 16) {
                 start_date = date + " 00:00:00";
                 end_date = date + " 15:59:59";
             }
 
-            if($("#airline").val() != ""){
+            if ($("#airline").val() != "") {
                 airline = $("#airline").val();
             }
 
-            if($("#airport").val() != ""){
+            if ($("#airport").val() != "") {
                 airport = $("#airport").val();
             }
 
@@ -839,7 +934,7 @@
             // Abort previous AJAX requests
             currentAjaxRequests.forEach(req => req.abort());
             currentAjaxRequests = [];
-            
+
             try {
                 let currentAjaxRequest = $.ajax(requestData);
                 currentAjaxRequests.push(currentAjaxRequest);
@@ -859,7 +954,7 @@
                     toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
                 }
 
-                if(rangeChange){
+                if (rangeChange) {
                     $("#flightMessagesTab-tab_1").click();
                     jQuery('.flighInfoHtmlContent').empty();
                     jQuery('.flighInfoHtmlContent2').show();
@@ -867,14 +962,14 @@
                 }
 
             } catch (error) {
-                if (error.statusText !== "abort") { 
+                if (error.statusText !== "abort") {
                     toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
                     isCustomMethodRunning = false;
                 }
             } finally {
                 loading.hide();
                 isCustomMethodRunning = false;
-                loadFlights();  // This is always called after request completes
+                loadFlights(); // This is always called after request completes
             }
         }
 
@@ -888,8 +983,8 @@
                     end_visible_date = moment(timeObj.end),
                     todays_date = moment(now);
 
-                var airline = $("#airline").val()??"";
-                var airport = $("#airport").val()??"";
+                var airline = $("#airline").val() ?? "";
+                var airport = $("#airport").val() ?? "";
                 var requestData = {
                     type: "GET",
                     dataType: "JSON",
@@ -898,7 +993,7 @@
                         airline: airline,
                         airport: airport,
                         start_date: start_visible_time,
-                        end_date:   end_visible_time,
+                        end_date: end_visible_time,
                     }
                 };
 
@@ -913,7 +1008,7 @@
                     toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
                 }
             } catch (error) {
-                if (error.statusText !== "abort") { 
+                if (error.statusText !== "abort") {
                     toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
                 }
             } finally {
@@ -925,10 +1020,8 @@
             }
         }
 
-        function loadFlightTables(flightTables)
-        {
-            var flightColumns = [
-                {
+        function loadFlightTables(flightTables) {
+            var flightColumns = [{
                     "data": null,
                     "title": "Airline",
                     className: "p-2 text-center",
@@ -987,10 +1080,10 @@
                     "title": "DEP",
                     className: "text-nowrap ",
                     "render": function(data) {
-                        if(data.update_atd == 1){
-                            return "<span style='color:blue'>"+data.dep_time+"</span>";
+                        if (data.update_atd == 1) {
+                            return "<span style='color:blue'>" + data.dep_time + "</span>";
                         } else {
-                            return  data.dep_time;
+                            return data.dep_time;
                         }
                     }
                 },
@@ -999,7 +1092,7 @@
                     "title": "DL CODE",
                     className: "text-nowrap ",
                     "render": function(data, type, row) {
-                        return  data;
+                        return data;
                     }
                 },
 
@@ -1008,7 +1101,7 @@
                     "title": "TIME",
                     className: "",
                     "render": function(data, type, row) {
-                        return  data;
+                        return data;
                     }
                 },
                 {
@@ -1017,7 +1110,7 @@
                     className: "",
                     "render": function(data) {
                         if (data) {
-                            return  data;
+                            return data;
                         } else {
                             return "";
                         }
@@ -1033,7 +1126,7 @@
                     "title": "PAX",
                     className: " text-nowrap ",
                     "render": function(data) {
-                        return  data;
+                        return data;
                     }
                 },
 
@@ -1043,7 +1136,7 @@
                     className: "text-nowrap ",
                     "render": function(data, type, row) {
                         if (data != 0) {
-                            return  data;
+                            return data;
                         } else {
                             return "";
                         }
@@ -1055,7 +1148,7 @@
                     "title": "ADES",
                     className: "",
                     "render": function(data, type, row) {
-                        return  data;
+                        return data;
                     }
                 },
                 {
@@ -1075,10 +1168,10 @@
                     "title": "ARR",
                     className: "text-nowrap ",
                     "render": function(data) {
-                        if(data.update_ata == 1){
-                            return "<span style='color:blue'>"+data.arr_time+"</span>";
+                        if (data.update_ata == 1) {
+                            return "<span style='color:blue'>" + data.arr_time + "</span>";
                         } else {
-                            return  data.arr_time;
+                            return data.arr_time;
                         }
                     }
                 },
@@ -1152,8 +1245,11 @@
             });
             //ALL FLIGHTS END
 
-            $('a.subNav').on('shown.bs.tab', function (e) {
-                $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
+            $('a.subNav').on('shown.bs.tab', function(e) {
+                $.fn.dataTable.tables({
+                    visible: true,
+                    api: true
+                }).columns.adjust();
             });
         }
 
@@ -1194,14 +1290,14 @@
 
 
             request = $.ajax(requestData);
-            
+
             currentAjaxRequests.push(request);
 
             request.done(function(responseData) {
                 loadMessagesTable(responseData);
             });
             request.fail(function(jqXHR, textStatus) {
-                if (textStatus !== "abort") { 
+                if (textStatus !== "abort") {
                     toastr.error("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
                 }
                 // showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
@@ -1211,7 +1307,7 @@
             });
         }
 
-        function loadMessagesTable(responseData){
+        function loadMessagesTable(responseData) {
             var baseUrl = "{{ asset('') }}";
 
             if ($.fn.DataTable.isDataTable('#flightMessages')) {
@@ -1280,7 +1376,7 @@
                             if (data.ata.time != '--') {
                                 return 'ATA  ' + data.ata.time;
                             } else if (data.eta.time != '--') {
-                                return 'ETA  '+ data.eta.time;
+                                return 'ETA  ' + data.eta.time;
                             } else if (data.pta.time != '--') {
                                 return 'PTA  ' + data.pta.time;
                             }
@@ -1344,37 +1440,40 @@
             $('#mySearchButtonMessages').on('keyup', function() {
                 table.search($('#mySearchButtonMessages').val()).draw();
             });
-            $('a.subNav').on('shown.bs.tab', function (e) {
-                $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
+            $('a.subNav').on('shown.bs.tab', function(e) {
+                $.fn.dataTable.tables({
+                    visible: true,
+                    api: true
+                }).columns.adjust();
             });
         }
 
         function _date_format(dateString) {
-            const date  = new Date(dateString);
-            const year  = date.getFullYear();
+            const date = new Date(dateString);
+            const year = date.getFullYear();
             const month = String(date.getMonth() + 1).padStart(2, '0');
-            const day   = String(date.getDate()).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
             return `${year}-${month}-${day}`;
         }
 
         $(function() {
-            $('#timeline_range').on('change', function () {
+            $('#timeline_range').on('change', function() {
                 var timelineRangeValueNew = parseInt($(this).val());
                 timeline_range = timelineRangeValueNew;
                 document.cookie = "timelineRange=" + timelineRangeValueNew + ";path=/";
 
-                let start_date  = _date_format(timeline.start);
-                let end_date    = _date_format(timeline.end);
-                if(timelineRangeValueNew === 12) {
-                    timeline.setScale(3,30);
+                let start_date = _date_format(timeline.start);
+                let end_date = _date_format(timeline.end);
+                if (timelineRangeValueNew === 12) {
+                    timeline.setScale(3, 30);
                     start_date = start_date + " 00:00:00";
                     end_date = end_date + " 11:59:59";
-                }else if(timelineRangeValueNew === 16){
-                    timeline.setScale(3,30);
+                } else if (timelineRangeValueNew === 16) {
+                    timeline.setScale(3, 30);
                     start_date = start_date + " 00:00:00";
                     end_date = end_date + " 15:59:59";
-                }else if(timelineRangeValueNew === 24){
-                    timeline.setScale(4,1);
+                } else if (timelineRangeValueNew === 24) {
+                    timeline.setScale(4, 1);
                     start_date = start_date + " 00:00:00";
                     end_date = end_date + " 23:59:59";
                 }
@@ -1537,7 +1636,7 @@
                 $('select[name^="service_"]').each(function() {
                     selectedEmployeeData.push({
                         service_id: $(this).attr('name').match(/\d+/)[
-                        0], // Extract the service ID from the name attribute
+                            0], // Extract the service ID from the name attribute
                         employee_id: $(this).val() // Get the selected employee
                     });
                 });
@@ -1607,55 +1706,55 @@
         });
 
 
-            function initializeAirlineSelect2() {
-                $('#airline_id').select2({
-                    dropdownAutoWidth: true,
-                    templateResult: formatAirlineOption,
-                    templateSelection: formatAirlineOption
-                });
+        function initializeAirlineSelect2() {
+            $('#airline_id').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatAirlineOption,
+                templateSelection: formatAirlineOption
+            });
 
-                function formatAirlineOption(option) {
-                    if (!option.id) {
-                        return option.text;
-                    }
-                    var $option = $(
-                        '<div class="airline-option">' +
-                        '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                        '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
-                        option.text.split('|')[2].trim() +
-                        '</div>'
-                    );
-                    return $option;
+            function formatAirlineOption(option) {
+                if (!option.id) {
+                    return option.text;
                 }
+                var $option = $(
+                    '<div class="airline-option">' +
+                    '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                    option.text.split('|')[2].trim() +
+                    '</div>'
+                );
+                return $option;
             }
+        }
         //Flight information begin
         $(document).ready(function() {
             $('.dmyDatepicker').datetimepicker({
-                format:'d-M-Y',
-                timepicker:false
+                format: 'd-M-Y',
+                timepicker: false
             });
 
             initializeAirlineSelect2();
 
-            $(document).on('click','.resetFiCreate',function(){
+            $(document).on('click', '.resetFiCreate', function() {
                 $("#form_flight_watch")[0].reset();
                 $('[data-control="select2"]').val(null).trigger('change');
             });
 
-            $(document).on('click','.resetFiUpdate',function() {
+            $(document).on('click', '.resetFiUpdate', function() {
                 jQuery('.flighInfoHtmlContent').empty();
                 jQuery('.flighInfoHtmlContent2').show();
                 $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
             });
 
-            $(document).on('change','#airline_id',function(){
-            // $("#airline_id").on('change',function(){
+            $(document).on('change', '#airline_id', function() {
+                // $("#airline_id").on('change',function(){
                 getAirlineFlights();
                 getAirlineAircraftType();
                 getAirlineAircraft();
             });
 
-            function getAirlineFlights(){
+            function getAirlineFlights() {
                 var airline_id = $("#airline_id").val();
                 $.ajax({
                     url: "{{ route('flight-watch.getAirlineFlights') }}",
@@ -1676,7 +1775,7 @@
                 });
             }
 
-            function getAirlineAircraftType(){
+            function getAirlineAircraftType() {
                 var airline_id = $("#airline_id").val();
                 $.ajax({
                     url: "{{ route('flight-watch.getAirlineAircraftType') }}",
@@ -1697,7 +1796,7 @@
                 });
             }
 
-            function getAirlineAircraft(){
+            function getAirlineAircraft() {
                 var airline_id = $("#airline_id").val();
                 $.ajax({
                     url: "{{ route('flight-watch.getAirlineAircraft') }}",
@@ -1719,7 +1818,7 @@
             }
 
             // $('.update_flight_data').on('click', function() {
-            $(document).on('click','.update_flight_data', function() {
+            $(document).on('click', '.update_flight_data', function() {
                 var delayData = [];
                 $('#loop_delay  .row').each(function() {
                     var delayCode = $(this).find('.delay_code').val();

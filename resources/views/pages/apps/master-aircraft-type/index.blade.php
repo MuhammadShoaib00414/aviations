@@ -16,7 +16,7 @@
 
 
     <div class="row mt-2">
-        <div class="add-button px-0 col-sm-12 ms-0 col-lg-4 text-md-start">
+        <div class="add-button col-sm-12 col-lg-4 text-md-start">
             @can('Master Aircraft Type')
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addMasterAircraftType">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
