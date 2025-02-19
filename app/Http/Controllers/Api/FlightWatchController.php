@@ -505,20 +505,35 @@ class FlightWatchController extends Controller
                                 <!--PCL : 1WCHS | 1VIP | 1UMNR-->
                               </div>';
 
+            $differenceInMinutes = $departureTime->diffInMinutes($arrivalTime);
+
+            if ($differenceInMinutes <= 60) {
+                $content = "<div id='flight-{$schedule->flight->id}' class='row fw-flight-item context-menu-one' onclick='openModal({$schedule->flight->id}) ' data-bs-toggle='tooltip' data-bs-html='true' title='" . $tooltip_html . "'>
+                        <div class='col-sm-12 flightStandard'>
+                            <span style='width:100%;text-align:center'>
+                                <div class=''>{$flight_info}</div>
+                            </span>
+                        </div>
+                     </div>";
+            } else {
+
+                $content = "<div id='flight-{$schedule->flight->id}' class='row fw-flight-item context-menu-one' onclick='openModal({$schedule->flight->id}) ' data-bs-toggle='tooltip' data-bs-html='true' title='" . $tooltip_html . "'>
+                                        <div class='col-sm-12 flightStandard'>
+                                            <span class='flight_number_box_left {$departure_class}'>$departureAirport$depBlueBlink</span>
+                                            <span class='flight_number_box_center'><div class='flight_info_top'>{$flight_info}</div>
+                                                <div class='flight_info_bottom'>{$aircraft_regisration}{$aircraft_type_icao}</div>
+                                            </span>
+                                            <span class='flight_number_box_right {$arrival_class}'>$arrBlueBlink$arrivalAirport</span>
+                                        </div>
+                                     </div>";
+            }
+
             $data[] = [
                 'start_date'    => $start_datetime,
                 'end_date'      => $end_datetime,
-                'group'         => "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='".route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit'])."'><img class='fleetwatch-airline-logo' src='" . asset('storage/airline_img/' . $airline_picture) . "' alt='{$airline_name}'/></a>",
+                'group'         => "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='".route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit'])."'><img class='flight-watch-airline-logo' src='" . asset('storage/airline_img/' . $airline_picture) . "' alt='{$airline_name}'/></a>",
                 'className'     => $className,
-                'content'       => "<div id='flight-{$schedule->flight->id}' class='row fw-flight-item context-menu-one' onclick='openModal({$schedule->flight->id}) ' data-bs-toggle='tooltip' data-bs-html='true' title='" . $tooltip_html . "'>
-                                    <div class='col-sm-12 flightStandard'>
-                                        <span class='flight_number_box_left {$departure_class}'>$departureAirport$depBlueBlink</span>
-                                        <span class='flight_number_box_center'><div class='flight_info_top'>{$flight_info}</div>
-                                            <div class='flight_info_bottom'>{$aircraft_regisration}{$aircraft_type_icao}</div>
-                                        </span>
-                                        <span class='flight_number_box_right {$arrival_class}'>$arrBlueBlink$arrivalAirport</span>
-                                    </div>
-                                 </div>",
+                'content'       => $content,
                 'std'           => formatTimestamps($schedule->flight?->std),
                 'ptd'           => formatTimestamps($schedule->flight?->ptd),
                 'etd'           => formatTimestamps($schedule->flight?->etd),

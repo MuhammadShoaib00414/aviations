@@ -703,6 +703,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //FlightNumber-Crud Operation
         // Route::get('/flight-numbers', [FlightNumberController::class, 'getPositions']);
         Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
+        Route::view('/Admin-attendance', 'pages.apps.attendance.index');
         // Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
 
         Route::resource('/admin/flight-number', FlightNumberController::class);

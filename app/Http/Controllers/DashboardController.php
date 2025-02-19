@@ -238,7 +238,6 @@ class DashboardController extends Controller
 
     public function otpByAirline(Request $request)
     {
-//        dd($request->all());
         $startDate = Carbon::parse($request->start_date)->startOfDay();
         $endDate = Carbon::parse($request->end_date)->endOfDay();
 

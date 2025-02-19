@@ -303,6 +303,11 @@ span.label-fleetwatch {
     top: -2px;
 }
 
+.flight-watch-airline-logo {
+    width: 80px;
+    height: 35px;
+}
+
 .fleetwatch-input-date {
     width: 100px !important;
 }
