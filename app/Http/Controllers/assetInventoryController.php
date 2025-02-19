@@ -12,7 +12,7 @@ use App\Models\Admin\Airport;
 use App\Models\AssetAssignment;
 use Illuminate\Http\Request;
 
-class assetInventoryController extends Controller
+class AssetInventoryController extends Controller
 {
 
     public function index(){

@@ -266,6 +266,8 @@
                                             </table>
                                         </div>
                                     @endif
+
+                                    
                                     @if (!empty($outbound_pairing_flight))
                                         @php
 
