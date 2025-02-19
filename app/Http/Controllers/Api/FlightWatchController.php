@@ -147,14 +147,14 @@ class FlightWatchController extends Controller
 
     public function getTimelineData(Request $request)
     {
-        $flag = true;
-        while ($flag) {
-            sleep(1);
-            $sf = SequenceFlag::select('sequence_flag')->first();
-            if (!empty($sf) && $sf->sequence_flag == 1) {
-                $flag = false;
-            }
-        }
+        // $flag = true;
+        // while ($flag) {
+        //     sleep(1);
+        //     $sf = SequenceFlag::select('sequence_flag')->first();
+        //     if (!empty($sf) && $sf->sequence_flag == 1) {
+        //         $flag = false;
+        //     }
+        // }
 
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
         $currentDate = Carbon::now();
@@ -676,6 +676,8 @@ class FlightWatchController extends Controller
 
                 $airline_picture = $airline_name = '';
                 if ($airline) {
+                    
+                    // $airline_picture    = $airline->thumb ?? '';
                     $airline_picture    = $airline->picture ?? '';
                     $airline_name       = $airline->name ?? '';
                 }
