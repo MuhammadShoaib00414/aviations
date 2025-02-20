@@ -26,6 +26,7 @@
                 left: 0;
                 display: none;
             }
+
             .stLoader {
                 width: 85px;
                 padding: 17px;
@@ -48,9 +49,11 @@
                     transform: rotate(1turn)
                 }
             }
-            .oceanText{
+
+            .oceanText {
                 color: #016064d6 !important
             }
+
             label {
                 display: inline-block;
                 max-width: 100%;
@@ -135,7 +138,8 @@
                                         data-icao="{{ $airline->icao }}"
                                         data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
                                         <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
-                                        <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
+                                        <span>{{ $airline->icao }}</span> | {{ $airline->name }}
+                                    </option>
                                 @endforeach
                             </select>
                             {{-- <select autocomplete="off"  name="airline_id" class="input rounded h-25px" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id" multiple="multiple">
@@ -152,8 +156,9 @@
                     <div class="col mx-4 mt-4  ">
                         <label class="mb-0 w-60px ms-2" for="airport_id">Airport</label>
                         <div class="input-group">
-                            <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="Select Airport"
-                                data-placeholder="" data-allow-clear="true" id="airport_id" multiple="multiple">
+                            <select autocomplete="off" class="input rounded" data-close-on-select="false"
+                                data-placeholder="Select Airport" data-placeholder="" data-allow-clear="true"
+                                id="airport_id" multiple="multiple">
                                 @foreach ($airports as $airport)
                                     <option value="{{ $airport->id }}" class="airport-option"
                                         data-icao="{{ $airport->icao_code ?? 'X' }}"
@@ -715,14 +720,19 @@
 
                 $('#airline_id').on('change', function() {
                     const $select = $(this);
-                    const numSelected = $select.select2('data').length;
-                    const allSelected = $select.find('option').not('[value="select-all"]').length ===
-                        numSelected - 1;
-                    $select.find('option[value="select-all"]').prop('selected', allSelected);
-                    if (numSelected > 0) {
-                        $select.next('span.select2').find('ul').html(function() {
-                            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-                        });
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.val()?.length || 0;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
                     }
                 });
                 // $('#airline_id').select2({
@@ -757,34 +767,36 @@
                     }
                     var $option = $(
                         '<div class="airport-option">' +
-                        '<span class="airport-option-iata">' + option.element.dataset.iata  + '</span> | ' +
-                        '<span class="airport-option-icao">' + (option.element.dataset.icao|| ' ') + '</span>' +
+                        '<span class="airport-option-iata">' + option.element.dataset.iata + '</span> | ' +
+                        '<span class="airport-option-icao">' + (option.element.dataset.icao || ' ') + '</span>' +
                         '</div>'
                     );
                     return $option;
                 }
 
                 $('#airport_id').on('select2:select', function(e) {
-const selectedValue = e.params.data.id;
-const $select = $(this);
-if (selectedValue === "select-all") {
-    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
-    $select.trigger('change');
-    $select.select2("close");
-}
-});
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
 
-$('#airport_id').on('change', function() {
-const $select = $(this);
-const numSelected = $select.select2('data').length;
-const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
-$select.find('option[value="select-all"]').prop('selected', allSelected);
-if (numSelected > 0) {
-    $select.next('span.select2').find('ul').html(function() {
-        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-    });
-}
-});
+                $('#airport_id').on('change', function() {
+                    const $select = $(this);
+                    const numSelected = $select.select2('data').length;
+                    const allSelected = $select.find('option').not('[value="select-all"]').length ===
+                        numSelected - 1;
+                    $select.find('option[value="select-all"]').prop('selected', allSelected);
+                    if (numSelected > 0) {
+                        $select.next('span.select2').find('ul').html(function() {
+                            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                        });
+                    }
+                });
 
 
                 $(document).ready(function() {

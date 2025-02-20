@@ -3,7 +3,8 @@
         display: flex;
         justify-content: center
     }
-    #tabreports .select2-container--bootstrap5 .select2-selection__clear{
+
+    #tabreports .select2-container--bootstrap5 .select2-selection__clear {
         right: 1rem !important;
     }
 </style>
@@ -28,10 +29,16 @@
                         </select> --}}
 
 
-                        <select autocomplete="off" class="input rounded" name="airline[]" data-close-on-select="false" data-placeholder="Select Options" data-allow-clear="true" id="airline" multiple="multiple">
+                        <select autocomplete="off" class="input rounded" name="airline[]" data-close-on-select="false"
+                            data-placeholder="Select Options" data-allow-clear="true" id="airline"
+                            multiple="multiple">
                             <option value="select-all" class="airline-option">select all</option>
                             @foreach ($airlines as $airline)
-                            <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}"><span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
+                                <option value="{{ $airline->id }}" class="airline-option"
+                                    data-icao="{{ $airline->icao }}"
+                                    data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                    <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                    <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -46,11 +53,13 @@
                         </option>
                     @endforeach
                 </select> --}}
-                <select class="input rounded h-25px" id="airport_field" name="airport[]" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
+                <select class="input rounded h-25px" id="airport_field" name="airport[]" data-close-on-select="false"
+                    data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
                     <option value="select-all">Select All</option>
                     @foreach ($airports as $codes)
-                        <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}" data-iata="{{ $codes->iata_code }}">
-                             {{ $codes->iata_code }} | {{ $codes->icao_code }}
+                        <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
+                            data-iata="{{ $codes->iata_code }}">
+                            {{ $codes->iata_code }} | {{ $codes->icao_code }}
                         </option>
                     @endforeach
                 </select>
@@ -70,7 +79,8 @@
                     <label class="mb-0 ps-8">From</label>
                 </div>
                 <div class="d-flex">
-                    <input id="fromToRadio" class="form-check-input radioFilter w-17px h-15px mt-1-3" type="radio" name="filterType" value="fromTo">
+                    <input id="fromToRadio" class="form-check-input radioFilter w-17px h-15px mt-1-3" type="radio"
+                        name="filterType" value="fromTo">
                     <input id="dateFrom" class="input rounded h-25px datepicker ms-2" name="date_from"
                         autocomplete="off">
                 </div>
@@ -85,7 +95,8 @@
                     <label class="mb-0 ps-8">Month</label>
                 </div>
                 <div class="d-flex">
-                    <input id="monthYearRadio" class="form-check-input me-2 radioFilter w-17px h-15px mt-1-3" type="radio" name="filterType" value="monhtYear" checked>
+                    <input id="monthYearRadio" class="form-check-input me-2 radioFilter w-17px h-15px mt-1-3"
+                        type="radio" name="filterType" value="monhtYear" checked>
                     <select id="monthSelect" name="month[]" class="multiselect input rounded h-25px" multiple>
                         <option selected value="1">January</option>
                         <option selected value="2">February</option>
@@ -110,7 +121,8 @@
                 <div class="d-flex">
                     <select id="yearSelect" name="year[]" class="multiselect input rounded h-25px" multiple>
                         @for ($year = 2018; $year <= date('Y'); $year++)
-                            <option value="{{ $year }}" {{ $year == date('Y') ? 'selected' : '' }}>{{ $year }}</option>
+                            <option value="{{ $year }}" {{ $year == date('Y') ? 'selected' : '' }}>
+                                {{ $year }}</option>
                         @endfor
                     </select>
                 </div>
@@ -256,69 +268,75 @@
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <link rel="stylesheet" href="{{ asset('multiselect/jquery.multiselect.css') }}">
     <script>
-       $(document).ready(function () {
+        $(document).ready(function() {
 
-    $('#airport_field').select2({
-        dropdownAutoWidth: true,
-        templateResult: formatAirportOption,
-        templateSelection: formatAirportSelection,
-        closeOnSelect: false
-    });
-
-    function formatAirportOption(option) {
-        if (!option.id) {
-            return option.text;
-        }
-        if (option.text === "Select All") {
-            return $('<div class="airport-option">Select All</div>');
-        } else {
-            return $(
-                '<div class="airport-option">' +
-                '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
-                '</div>'
-            );
-        }
-    }
-
-
-    function formatAirportSelection(option) {
-        if (!option.id) {
-            return option.text;
-        }
-        if (option.text === "Select All") {
-            return "Select All";
-        } else {
-            return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
-        }
-    }
-
-
-    $('#airport_field').on('select2:select', function (e) {
-        const selectedValue = e.params.data.id;
-        const $select = $(this);
-        if (selectedValue === "select-all") {
-
-            $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
-            $select.trigger('change');
-            $select.select2("close");
-        }
-    });
-
-    $('#airport_field').on('change', function () {
-        const $select = $(this);
-        const numSelected = $select.select2('data').length;
-        const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
-
-        $select.find('option[value="select-all"]').prop('selected', allSelected);
-
-        if (numSelected > 1) {
-            $select.next('span.select2').find('ul').html(function () {
-                return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+            $('#airport_field').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatAirportOption,
+                templateSelection: formatAirportSelection,
+                closeOnSelect: false
             });
-        }
-    });
-});
+
+            function formatAirportOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "Select All") {
+                    return $('<div class="airport-option">Select All</div>');
+                } else {
+                    return $(
+                        '<div class="airport-option">' +
+                        '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                        '</span> | ' +
+                        '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                        '</div>'
+                    );
+                }
+            }
+
+
+            function formatAirportSelection(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "Select All") {
+                    return "Select All";
+                } else {
+                    return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
+                }
+            }
+
+
+            $('#airport_field').on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                        true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+
+            $('#airport_field').on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.val()?.length || 0;
+                const allSelected = selectedOptions === allOptions.length;
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("Unselect All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                }
+            });
+        });
         $('#airline').select2({
 
             dropdownAutoWidth: true,
@@ -333,7 +351,7 @@
             }
             if (option.text === "select all") {
                 var $option = $('<div class="airline-option">Select All</div>');
-            }else{
+            } else {
                 var $option = $(
                     '<div class="airline-option">' +
                     '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
@@ -357,13 +375,19 @@
 
         $('#airline').on('change', function() {
             const $select = $(this);
-            const numSelected = $select.select2('data').length;
-            const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
-            $select.find('option[value="select-all"]').prop('selected', allSelected);
-            if (numSelected > 0) {
-                $select.next('span.select2').find('ul').html(function() {
-                    return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-                });
+            const allOptions = $select.find('option:not([value="select-all"])');
+            const selectedOptions = $select.val()?.length || 0;
+            const allSelected = selectedOptions === allOptions.length;
+
+            if (allSelected) {
+                $select.find('option[value="select-all"]').prop('selected', true).text("Unselect All");
+            } else {
+                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+            }
+
+            if (selectedOptions > 0) {
+                $select.next('span.select2').find('ul').html(
+                    `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
             }
         });
 
@@ -395,18 +419,26 @@
 
 
                     var month_options = [];
-                    $('#monthSelect option').each(function () {
-                      let value = $(this).val();
-                      let text = $(this).text();
-                      month_options.push({ name: text,value: value,checked:false });
+                    $('#monthSelect option').each(function() {
+                        let value = $(this).val();
+                        let text = $(this).text();
+                        month_options.push({
+                            name: text,
+                            value: value,
+                            checked: false
+                        });
                     });
                     monthSelect.multiselect('loadOptions', month_options);
 
                     var year_options = [];
-                    $('#yearSelect option').each(function () {
-                      let value = $(this).val();
-                      let text = $(this).text();
-                      year_options.push({ name: text,value: value,checked:false });
+                    $('#yearSelect option').each(function() {
+                        let value = $(this).val();
+                        let text = $(this).text();
+                        year_options.push({
+                            name: text,
+                            value: value,
+                            checked: false
+                        });
                     });
                     yearSelect.multiselect('loadOptions', year_options);
 
@@ -423,20 +455,28 @@
                     dateTo.val('');
 
                     var month_options = [];
-                    $('#monthSelect option').each(function () {
-                      let value = $(this).val();
-                      let text = $(this).text();
-                      month_options.push({ name: text,value: value,checked:true });
+                    $('#monthSelect option').each(function() {
+                        let value = $(this).val();
+                        let text = $(this).text();
+                        month_options.push({
+                            name: text,
+                            value: value,
+                            checked: true
+                        });
                     });
                     monthSelect.multiselect('loadOptions', month_options);
 
                     var year_options = [];
                     const currentYear = new Date().getFullYear();
-                    $('#yearSelect option').each(function () {
-                      let value = $(this).val();
-                      let text = $(this).text();
-                      let chkBox =  (currentYear == value)?true:false;
-                      year_options.push({ name: text,value: value,checked:chkBox });
+                    $('#yearSelect option').each(function() {
+                        let value = $(this).val();
+                        let text = $(this).text();
+                        let chkBox = (currentYear == value) ? true : false;
+                        year_options.push({
+                            name: text,
+                            value: value,
+                            checked: chkBox
+                        });
                     });
                     yearSelect.multiselect('loadOptions', year_options);
                 }
@@ -455,12 +495,12 @@
             buttonWidth: '100%'
         });
 
-        $(document).ready(function () {
-            $(document).on('click', '#report_tab', function () {
+        $(document).ready(function() {
+            $(document).on('click', '#report_tab', function() {
                 $('#generateButton').trigger('click');
             });
 
-            $('#generateButton').on('click', function () {
+            $('#generateButton').on('click', function() {
 
                 if ($.fn.DataTable.isDataTable('#report_table')) {
                     $('#report_table').DataTable().clear().destroy(); // Clear data and destroy
@@ -493,7 +533,7 @@
                 var selectedYears = $('select[name="year[]"]').val();
                 var period = $('#tabSelector').val();
                 var type = $('select[name="type"]').val();
-                var filterCriteria = $("input[name='filterType']:checked").val()??'monhtYear';
+                var filterCriteria = $("input[name='filterType']:checked").val() ?? 'monhtYear';
 
                 $.ajax({
                     url: '/admin/airlines',
@@ -508,7 +548,7 @@
                         year: selectedYears,
                         period: period,
                         type: type,
-                        filterCriteria:filterCriteria,
+                        filterCriteria: filterCriteria,
                         group_by_airport: $('#flexCheckChecked').is(':checked')
                     },
                     beforeSend: function() {
@@ -541,8 +581,7 @@
                             },
                             ordering: true, // Enable ordering globally
                             order: [], // Remove default ordering
-                            columnDefs: [
-                                {
+                            columnDefs: [{
                                     targets: 0, // First column (No.)
                                     orderable: false // Disable ordering for first column
                                 },
@@ -565,7 +604,7 @@
             });
         });
 
-        $('#flexCheckChecked').on('change', function () {
+        $('#flexCheckChecked').on('change', function() {
             if ($('#generateButton').length) {
                 $('#generateButton').click();
             } else {

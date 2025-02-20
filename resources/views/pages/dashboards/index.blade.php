@@ -1616,55 +1616,28 @@
         <!--end::Col-->
 
         {{--card id ko search kr lena nechy id ha wahan change kr lena        --}}
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="aleem">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="OTP">
             <!--begin::Chart widget 24-->
             <div class="card card-flush   h-lg-100">
                 <!--begin::Header-->
                 <div class="card-header pb-0 pt-0">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold text-dark">Aleem Holidays</span>
+                        <span class="card-label fw-bold text-dark">On-Time Performance (OTP)</span>
+                        <span class="text-gray-400 mt-1 fw-semibold fs-6" id="">Total : 7 Flights</span>
                     </h3>
                     <!--end::Title-->
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
                 <div class="card-body pt-0">
-                    <!--begin::Header-->
-                    <div class="d-flex justify-content-around align-item-center">
-                        <!--begin::Section-->
-                        <a class="text-dark fw-bold fs-6 me-2">Title</a>
-                        <a class="text-dark fw-bold fs-6 me-2">Date</a>
-                        <a class="text-dark fw-bold fs-6 me-2">Day</a>
-                        <!--end::Section-->
-                    </div>
-                    <!--end::Header-->
-
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
-                    <!--end::Separator-->
-                    @if ($publicHolidays && $publicHolidays->isNotEmpty())
-                        @foreach ($publicHolidays as $holiday)
-                            <!--begin::Item-->
-                            <div class="d-flex flex-stack">
-                                <a class="text-dark fw-bold fs-6 me-2 w-85px">{{ $holiday->name }}</a>
-                                <a
-                                    class="text-dark fw-bold fs-6 me-2 w-100px">{{ \Carbon\Carbon::parse($holiday->date)->format('d M, Y') }}</a>
-                                <a
-                                    class="text-dark fw-bold fs-6 me-2 w-80px">{{ \Carbon\Carbon::parse($holiday->date)->format('l') }}</a>
+                    <div class="row">
+                        <div class="col px-0">
+                            {{-- <h4 class="ps-12">Above 1 hr</h4> --}}
+                            <div id="kt_charts_widget_6" class="h-150px w-350px">
                             </div>
-                            <!--end::Item-->
-
-                            <!--begin::Separator-->
-                            <div class="separator separator-dashed my-3"></div>
-                            <!--end::Separator-->
-                        @endforeach
-                    @else
-                        <!-- Display message if no records are available -->
-                        <div class="d-flex justify-content-center">
-                            <span class="text-dark fw-bold fs-6">No records available</span>
                         </div>
-                    @endif
+                    </div>
                 </div>
 
                 <!--end::Body-->
@@ -2024,7 +1997,7 @@
                 'My Leaves': 'my_leaves',
                 'Calender': 'calender',
                 'Upcoming Holidays': 'upcoming_holidays',
-                'Aleem':'aleem',
+                'OTP':'OTP',
 
 
             };
