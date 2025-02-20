@@ -1614,6 +1614,36 @@
             <!--end::Chart widget 24-->
         </div>
         <!--end::Col-->
+
+        {{--card id ko search kr lena nechy id ha wahan change kr lena        --}}
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="OTP">
+            <!--begin::Chart widget 24-->
+            <div class="card card-flush   h-lg-100">
+                <!--begin::Header-->
+                <div class="card-header pb-0 pt-0">
+                    <!--begin::Title-->
+                    <h3 class="card-title align-items-start flex-column">
+                        <span class="card-label fw-bold text-dark">On-Time Performance (OTP)</span>
+                        <span class="text-gray-400 mt-1 fw-semibold fs-6" id="">Total : 7 Flights</span>
+                    </h3>
+                    <!--end::Title-->
+                </div>
+                <!--end::Header-->
+                <!--begin::Body-->
+                <div class="card-body pt-0">
+                    <div class="row">
+                        <div class="col px-0">
+                            {{-- <h4 class="ps-12">Above 1 hr</h4> --}}
+                            <div id="kt_charts_widget_6" class="h-150px w-350px">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--end::Body-->
+            </div>
+            <!--end::Chart widget 24-->
+        </div>
     </div>
 
 
@@ -1967,6 +1997,8 @@
                 'My Leaves': 'my_leaves',
                 'Calender': 'calender',
                 'Upcoming Holidays': 'upcoming_holidays',
+                'OTP':'OTP',
+
 
             };
 

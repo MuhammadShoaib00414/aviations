@@ -32,21 +32,21 @@
                             </select>
                         </div>
                         <div class="col-lg-2 col-sm-6">
-                            <label class="ps-2 w-50px">From</label>
+                            <label class="ps-2 mb-0 w-50px">From</label>
                             <div class="input-group">
                                 <input type="text" id="from_date" name="from_date" autocomplete="off"
                                     class="datetimepicker-input input rounded h-25px">
                             </div>
                         </div>
                         <div class="col-lg-2 col-sm-6">
-                            <label class="ps-2 w-50px">To</label>
+                            <label class="ps-2 mb-0 w-50px">To</label>
                             <div class="input-group">
                                 <input type="text" id="to_date" name="to_date" autocomplete="off"
                                     class="datetimepicker-input input rounded h-25px">
                             </div>
                         </div>
-                        <div class="col-lg-6 col-sm-6">
-                            <button type="submit" class="submitButton float-end">Submit</button>
+                        <div class="col-lg-6 col-sm-6 mt-3">
+                            <button type="submit" class="submitButton float-end mb-0">Submit</button>
                         </div>
                     </div>
                 </form>
@@ -136,7 +136,7 @@
                                                 PDF</a>
                                         </div>
                                     </div>
-                                   
+
                                 </div>
                             </div>
                         </div>
@@ -204,7 +204,7 @@
                                                 PDF</a>
                                         </div>
                                     </div>
-                                   
+
                                 </div>
                             </div>
                         </div>
@@ -276,7 +276,7 @@
                                                 PDF</a>
                                         </div>
                                     </div>
-                                   
+
                                 </div>
                             </div>
                         </div>
