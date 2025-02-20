@@ -9,7 +9,6 @@
         "ext-zip": "*",
         "diglactic/laravel-breadcrumbs": "^8.1",
         "guzzlehttp/guzzle": "^7.9",
-        "intervention/image": "3.0",
         "ipinfo/ipinfo": "^3.1",
         "laravel/framework": "^10.0",
         "laravel/sanctum": "^3.0",

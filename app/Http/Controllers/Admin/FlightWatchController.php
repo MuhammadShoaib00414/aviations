@@ -14,10 +14,6 @@ use Symfony\Component\DomCrawler\Crawler;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\Aircraft;
 
-// use Intervention\Image\ImageManager;
-// use Intervention\Image\Drivers\Gd\Driver;
-// use Intervention\Image\Encoders\JpegEncoder;
-// use Intervention\Image\Encoders\PngEncoder;
 class FlightWatchController extends Controller
 {
 
@@ -192,57 +188,6 @@ class FlightWatchController extends Controller
 
     public function index()
     {
-        // $airlines = Airline::select('*')->orderBy('id','ASC')->get();
-        // foreach ($airlines as $key => $airline) {
-        //     if (!empty($airline->picture)) {
-        //         // Get the full path to the image
-        //         $fullPath = public_path('storage/airline_img/'.$airline->picture);
-
-        //         if (file_exists($fullPath)) {
-        //             $manager = new ImageManager(new Driver());
-        //             // Create image instance
-        //             $img = $manager->read($fullPath);
-
-        //             $height = 28;
-        //             $width = 80;
-
-        //             // Resize image
-        //             $resizedImage = $img->resize($width, $height);
-
-        //             // Create thumbnails directory if it doesn't exist
-        //             $thumbnailPath = public_path('storage/airline_img/thumbnails');
-        //             if (!file_exists($thumbnailPath)) {
-        //                 mkdir($thumbnailPath, 0755, true);
-        //             }
-
-        //             // Generate new filename
-        //             $fileInfo = pathinfo($airline->picture);
-        //             $newFileName = $fileInfo['filename']  . '.' . $fileInfo['extension'];
-
-        //             // Get the full path for the new file
-        //             $newFilePath = $thumbnailPath . '/' . $newFileName;
-
-        //             // Choose encoder based on file extension
-        //             $extension = strtolower($fileInfo['extension']);
-        //             if ($extension == 'jpg' || $extension == 'jpeg') {
-        //                 $encodedImage = $resizedImage->encode(new JpegEncoder(100)); // 100 is maximum quality
-        //             } else if ($extension == 'png') {
-        //                 $encodedImage = $resizedImage->encode(new PngEncoder(0)); // 0 compression level for maximum quality
-        //             } else {
-        //                 throw new \Exception('Unsupported image format');
-        //             }
-
-        //             // Save the encoded image
-        //             file_put_contents($newFilePath, $encodedImage);
-        //             $airline->update(['thumb'=>'thumbnails/'.$newFileName]);
-        //         }
-        //     }
-        // }
-
-        // // Path for database
-        // // $thumbnailPathForDB = 'thumbnails/' . $newFileName;
-        // die();
-
 
         addCssFile('datetimepicker/jquery.datetimepicker.css');
         addCssFile('assets/js/custom/timeline/timeline.css');

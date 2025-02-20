@@ -676,8 +676,6 @@ class FlightWatchController extends Controller
 
                 $airline_picture = $airline_name = '';
                 if ($airline) {
-                    
-                    // $airline_picture    = $airline->thumb ?? '';
                     $airline_picture    = $airline->picture ?? '';
                     $airline_name       = $airline->name ?? '';
                 }
