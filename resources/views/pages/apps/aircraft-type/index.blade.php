@@ -75,14 +75,14 @@
 
 
     <div class="data-table table-responsive  ">
-        <div class="scroll-buttons">
+        {{-- <div class="scroll-buttons">
             <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollLeft">
                 <i class="fas fa-chevron-left"></i>
             </button>
             <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollRight">
                 <i class="fas fa-chevron-right"></i>
             </button>
-        </div>
+        </div> --}}
 
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle airtable" id="aircraftTypeTable">
             <thead class="text-center">

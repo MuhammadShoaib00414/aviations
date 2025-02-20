@@ -1,5 +1,4 @@
-{{-- <x-default-layout> --}}
-    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
+<link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
 
 <div id="flash-message-container"></div>
 
@@ -17,20 +16,10 @@
             <div class="card-body p-0">
                 <div class="row justify-content-center pb-3">
                     <!-- Airline Dropdown -->
-                    <div class="col mx-2">
-                        <label class="">Airline</label>
+                    <div class="col-lg-2 col-sm-6 mx-2">
+                        <label class="ps-2">Airline</label>
                         <div class="d-flex">
-                            <!-- onchange="fetchAirportsByAirlines()" -->
                             <div class="input-group justify-content-center">
-                                {{-- <select name="airline_id[]" onchange="fetchAirportsByAirlines()"
-                                    class="form-select rounded multi-select multiselect" multiple id="airline-select">
-                                    <!-- <option value="">Select Airline</option> -->
-                                    @foreach ($airlines as $airline)
-                                        <option value="{{ $airline->id }}">
-                                            {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
-                                        </option>
-                                    @endforeach
-                                </select> --}}
                                 <select autocomplete="off" class="input rounded" onchange="fetchAirportsByAirlines()" name="airline_id[]" data-close-on-select="false" data-placeholder="Select Options" data-allow-clear="true" id="airline-select" multiple="multiple">
                                     <option value="select-all" class="airline-option">select all</option>
                                     @foreach ($airlines as $airline)
@@ -44,26 +33,11 @@
 
 
                     <!-- Airport Dropdown -->
-                    <div class="col mx-2  ">
-                        <label class="">Airport</label>
+                    <div class="col-lg-2 col-sm-6 mx-2  ">
+                        <label class="ps-2">Airport</label>
                         <div class="airport-dropdown"></div>
                         <div class="d-flex airport-dropdown-hide">
                             <div class="input-group justify-content-center">
-                                <!-- onchange="fetchAirlinesByAirports()" -->
-                                {{-- <select name="airport_id[]" onchange="fetchAirlinesByAirports()"
-                                    class="form-select rounded multi-select multiselect" multiple id="airport-select"> --}}
-
-                                    {{-- @foreach ($airports as $airport)
-                                            <option value="{{ $airport->id }}">
-                                                {{ $airport->iata_code }} | {{ $airport->icao_code }}
-                                            </option>
-                                        @endforeach --}}
-                                    {{-- @foreach ($handlingairports as $airport)
-                                        <option value="{{ $airport->id ?? '' }}">
-                                            {{ $airport->iata_code ?? '' }} | {{ $airport->icao_code ?? '' }}
-                                        </option>
-                                    @endforeach
-                                </select> --}}
                                 <select class="input rounded h-25px" id="airport-select" name="airport_id[]" onchange="fetchAirlinesByAirports()" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
                                     <option value="select-all">Select All</option>
                                     @foreach ($handlingairports as $codes)
@@ -78,7 +52,7 @@
 
                     <div class="col mx-2 mt-5">
                         <button type="button" id="submitSelection"
-                            class="submitButton h-25px py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center float-end me-0">
+                            class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center float-end me-0">
                             Save
                             <i class="fa-save fa-solid"></i>
                         </button>
@@ -187,15 +161,6 @@ if (numSelected > 0) {
                 selectAll: true
             });
         }
-
-        // $(document).ready(function() {
-        //     $('#airline-select').select2();
-        //     $('.select2').select2();
-        //     $('#designation_id').select2();
-        //     $('#report_id').select2();
-        //     $('#department_id').select2();
-        //     $('#branch_id').select2();
-        // });
 
         function initDateTimePicker() {
             $(".datetimepicker-input").datetimepicker({
@@ -449,90 +414,6 @@ $('#airport-select').on('change', function () {
 });
 }
 
-
-        // function fetchAirportsByAirlines() {
-        //     const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs
-        //     $('.airport-dropdown-hide').addClass('d-none');
-        //     // If no airline is selected, clear the airport dropdown container
-        //     if (!selectedAirlines || selectedAirlines.length === 0) {
-        //         $('.airport-dropdown').html(''); // Clear existing dropdown
-        //         $('.airport-dropdown-hide').removeClass('d-none');
-        //         return;
-        //     }
-
-        //     // Send AJAX request to get airports
-        //     fetch('{{ url('get-airports-by-airlines') }}', {
-        //             method: 'POST',
-        //             headers: {
-        //                 'Content-Type': 'application/json',
-        //                 'X-CSRF-TOKEN': '{{ csrf_token() }}'
-        //             },
-        //             body: JSON.stringify({
-        //                 airline_id: selectedAirlines
-        //             })
-        //         })
-        //         .then(response => {
-        //             if (!response.ok) throw new Error('Network response was not ok');
-        //             return response.json();
-        //         })
-        //         .then(data => {
-        //             console.log(data); // Debug the data
-        //             const airportDropdownContainer = $('.airport-dropdown'); // Target container
-
-        //             // Clear current dropdown
-        //             airportDropdownContainer.html('');
-
-        //             // Populate new dropdown
-        //             if (data.airports && data.airports.length > 0) {
-        //                 // Clear the container
-        //                 airportDropdownContainer.html('');
-
-        //                 // Create label and dropdown
-        //                 // const label = $('<label>', {
-        //                 //     class: 'mb-0 ps-5 w-65px',
-        //                 //     text: 'Airport',
-        //                 // });
-
-        //                 const dropdown = $('<select>', {
-        //                     name: 'airports_ids[]',
-        //                     multiple: true,
-        //                     class: 'form-select rounded multiselect h-30px',
-        //                     id: 'airport-select',
-        //                 });
-
-        //                 // Add airport options
-        //                 data.airports.forEach(airport => {
-        //                     const option = $('<option>', {
-        //                         value: airport.id,
-        //                         text: `${airport.icao_code} | ${airport.iata_code}`,
-        //                     });
-        //                     dropdown.append(option);
-        //                 });
-
-        //                 // Append label and dropdown to the container
-        //                 // airportDropdownContainer.append(label);
-        //                 airportDropdownContainer.append(dropdown);
-
-        //                 // Reinitialize the multi-select plugin for the new dropdown
-        //                 dropdown.multiselect({
-        //                     columns: 1,
-        //                     texts: {
-        //                         placeholder: 'Select',
-        //                         search: 'Search',
-        //                     },
-        //                     search: true,
-        //                     selectAll: true,
-        //                 });
-        //             } else {
-        //                 // Show a "No airports available" message
-        //                 airportDropdownContainer.html('<p>No airports available</p>');
-        //             }
-
-
-        //         })
-        //         .catch(error => console.error('Error fetching airports:', error));
-        // }
-
         function fetchAirlinesByAirports() {
     console.log('fetchAirlinesByAirports() - START');
     const selectedAirports = $('#airport-select').val(); // Get selected airport IDs
@@ -584,51 +465,6 @@ $('#airport-select').on('change', function () {
         }
     });
 }
-        // function fetchAirlinesByAirports() {
-        //     console.log('fetchAirlinesByAirports() - START');
-        //     const selectedAirports = $('#airport-select').val(); // Get selected airport IDs
-        //     console.log('selectedAirports:', selectedAirports);
-        //     if (!selectedAirports || selectedAirports.length === 0) {
-        //         console.log('No airport selected, clearing dropdown.');
-        //         $('#airline-select').html('<option value="">Select Airline</option>'); // Reset dropdown
-        //         return;
-        //     }
 
-        //     // AJAX request to fetch airlines
-        //     console.log('Sending AJAX request to fetch airlines.');
-        //     $.ajax({
-        //         url: "{{ url('get-airlines-by-airports') }}",
-        //         type: "POST",
-        //         data: {
-        //             airport_id: selectedAirports,
-        //             _token: "{{ csrf_token() }}" // CSRF token for security
-        //         },
-        //         dataType: 'json',
-        //         success: function(response) {
-        //             console.log('AJAX response received:', response);
-        //             const airlineDropdown = $('#airline-select');
-        //             airlineDropdown.html('<option value="">Select Airline</option>'); // Reset dropdown
-
-        //             // Check if response contains airlines and populate
-        //             if (response.airlines && response.airlines.length > 0) {
-        //                 console.log('Populating airline dropdown.');
-        //                 response.airlines.forEach(airline => {
-        //                     airlineDropdown.append(`<option value="${airline.id}">
-        //                                                 ${airline.iata} | ${airline.icao} | ${airline.name}
-        //                                             </option>`);
-        //                 });
-        //             } else {
-        //                 console.warn('No airlines found for the selected airport(s).');
-        //             }
-        //         },
-        //         error: function(xhr, status, error) {
-        //             console.error('Error fetching airlines:', error);
-        //         },
-        //         complete: function() {
-        //             console.log('fetchAirlinesByAirports() - END');
-        //         }
-        //     });
-        // }
     </script>
 @endpush
-{{-- </x-default-layout> --}}

@@ -1,6 +1,6 @@
 <div class="row mt-4">
     <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-        <label class="w-60px">Airport</label>
+        <label class="w-60px px-2">Airport</label>
         <select class="input w-115px rounded h-25px">
             <option value="airline1">EDDF | FRA</option>
             <option value="airline2">EDDH | HAM</option>
