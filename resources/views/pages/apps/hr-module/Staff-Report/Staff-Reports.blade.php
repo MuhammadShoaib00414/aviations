@@ -8,7 +8,7 @@
         Staff Report
     @endsection
     <style>
-        
+
         label {
             display: inline-block;
             max-width: 100%;
@@ -2048,7 +2048,7 @@
                     },
                     {
                         data: 'logo',
-                        class: 'text-center',
+                        class: 'text-start',
                         title: 'Logo',
                         render: function(data, type, row) {
                             return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
@@ -2060,7 +2060,7 @@
                     },
                     {
                         data: 'airline',
-                        class: 'text-center',
+                        class: 'text-start',
                         title: 'Airline'
                     },
                     {
@@ -2173,7 +2173,7 @@
                     },
                     {
                         data: 'flight',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'planned_hours',
@@ -2281,27 +2281,27 @@
                     },
                     {
                         data: 'flight_number',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'svc_type',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'sta',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'std',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'ata',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'atd',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'planned_hours',
