@@ -1,0 +1,96 @@
+<div class="table-responsive">
+    <table class="table mt-4 tableStandard" id="expirySummaryTable">
+        <thead class="text-center">
+        <tr>
+            <th class="px-5 align-middle text-center w-1" rowspan="2">No.</th>
+            <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">First Name</th>
+            <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Last Name</th>
+            <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Station</th>
+            <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Company</th>
+            <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Department</th>
+            <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Position</th>
+            <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Staff No</th>
+            <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Email</th>
+            <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">DOJ</th>
+            <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Min Hrs</th>
+            <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Max Hrs</th>
+            @foreach ($license_approvals as $licenseApproval)
+                <th class="px-5 align-middle" colspan="3" nowrap="nowrap">
+                    {{ $licenseApproval->name }}
+                </th>
+            @endforeach
+
+        </tr>
+        <tr>
+            @foreach ($license_approvals as $licenseApproval)
+                <th nowrap="nowrap">DOI</th>
+                <th nowrap="nowrap">DEX</th>
+                <th nowrap="nowrap">Status</th>
+            @endforeach
+        </tr>
+        </thead>
+        <tbody>
+        @foreach ($hrm_employees as $employee)
+            <tr>
+                <td>{{$loop->iteration}}</td>
+                <td>{{ $employee->first_name }}</td>
+                <td>{{ $employee->last_name }}</td>
+                <td>
+                    {{ $employee->user && $employee->user->airport ? $employee->user->airport->icao_code : 'N/A' }}
+                </td>
+
+                <td>{{ $employee->company ?? '-' }}</td>
+                <td>{{ $employee->department ? $employee->department->name : 'No Department' }}</td>
+                <td>{{ $employee->position ? $employee->position->name : 'No Position' }}</td>
+                <td>{{ $employee->employee_id }}</td>
+                <td>{{ $employee->email }}</td>
+                <td>{{ $employee->company_doj ? \Carbon\Carbon::parse($employee->company_doj)->format('d M Y') : 'N/A' }}</td>
+                <td>{{ $employee->min_hours }}</td>
+                <td>{{ $employee->max_hours }}</td>
+                @foreach ($license_approvals as $licenseApproval)
+                    @php
+                        // Find the attached license for this employee and license approval
+                        $license = $employee->attachLicenses->firstWhere('license_id', $licenseApproval->id);
+                        $dex = $license ? $license->dex : null;
+                        $currentDate = \Carbon\Carbon::now();
+                    @endphp
+
+                        <!-- DOI Field (Make it clickable to open the modal) -->
+                    <!-- DOI Field (Only clickable if DOI exists) -->
+                    <td>
+                        @if (!$license || !$license->doi)
+                            <span class="text-center"></span>
+                        @else
+                            <span class="clickable-na text-center" data-license-id="{{ $licenseApproval->id }}" data-employee-id="{{ $employee->id }}" data-field="doi">
+                        {{ \Carbon\Carbon::parse($license->doi)->format('d M Y') }}
+                    </span>
+                        @endif
+                    </td>
+
+                    <!-- DEX Field (Only clickable if DEX exists) -->
+                    <td>
+                        @if (!$license || !$license->dex)
+                            <span class="text-center">Un Assign</span>
+                        @else
+                            <span class="clickable-na text-center" data-license-id="{{ $licenseApproval->id }}" data-employee-id="{{ $employee->id }}" data-field="dex">
+                        {{ \Carbon\Carbon::parse($license->dex)->format('d M Y') }}
+                    </span>
+                        @endif
+                    </td>
+
+                    <!-- Status Field (No changes needed for status field) -->
+                    <td>
+                        @if (is_null($dex))
+                        @elseif (\Carbon\Carbon::parse($dex)->lt(\Carbon\Carbon::now()))
+                            <div class="bg-danger text-light text-center rounded w-75px fs-8 me-2">Expired</div>
+                        @else
+                            <div class="greenBtn text-light text-center rounded w-75px fs-8 me-2">Valid</div>
+                        @endif
+                    </td>
+                @endforeach
+            </tr>
+        @endforeach
+        </tbody>
+
+    </table>
+</div>

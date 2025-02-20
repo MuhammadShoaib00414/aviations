@@ -70,21 +70,15 @@
     </div>
     <div class="tab-content">
         <div class="tab-pane fade show active" id="Staff-Assets" role="tabpanel">
-            <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addNewAsset" id="addAsset">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Assets
-                </button>
-            </div>
-            <div class="row mt-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4"
-                            placeholder="Search">
-                    </div>
+            <div class="row">
+                <div class="add-button  col-11  col-lg-3 mt-1 text-md-start">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                        data-bs-target="#addNewAsset" id="addAsset">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add New Assets
+                    </button>
                 </div>
-                <div class="col-sm-5 mt-1 ">
+                <div class="col mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
@@ -164,21 +158,15 @@
             </div>
         </div>
         <div class="tab-pane fade" id="Equipments" role="tabpanel">
-            <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addNewEquipment">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Equipment
-                </button>
-            </div>
-            <div class="row mt-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <input type="text" id="search-input-EquipTable" class="input rounded py-2 w-250px ps-4"
-                            placeholder="Search">
-                    </div>
+            <div class="row">
+                <div class="add-button  col-11  col-lg-3 mt-1 text-md-start">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                        data-bs-target="#addNewEquipment">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add New Equipment
+                    </button>
                 </div>
-                <div class="col-sm-5 mt-1 ">
+                <div class="col mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
@@ -313,23 +301,16 @@
 
             </div>
         </div>
-
         <div class="tab-pane fade" id="AssetType" role="tabpanel">
-            <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addNewType" id="addAssetType">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Asset Type
-                </button>
-            </div>
-            <div class="row mt-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <input type="text" id="search-input-type" class="input rounded py-2 w-250px ps-4"
-                            placeholder="Search">
-                    </div>
+            <div class="row">
+                <div class="add-button  col-11  col-lg-3 mt-1 text-md-start">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                        data-bs-target="#addNewType" id="addAssetType">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add New Asset Type
+                    </button>
                 </div>
-                <div class="col-sm-5 mt-1 ">
+                <div class="col mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
@@ -384,21 +365,15 @@
             </div>
         </div>
         <div class="tab-pane fade" id="EquipmentType" role="tabpanel">
-            <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addEquipmentsNewType" id="addAssetType">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Equipment Type
-                </button>
-            </div>
-            <div class="row mt-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <input type="text" id="search-input-equipment" class="input rounded py-2 w-250px ps-4"
-                            placeholder="Search">
-                    </div>
+            <div class="row">
+                <div class="add-button  col-11  col-lg-3 mt-1 text-md-start">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                        data-bs-target="#addEquipmentsNewType" id="addAssetType">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add New Equipment Type
+                    </button>
                 </div>
-                <div class="col-sm-5 mt-1 ">
+                <div class="col mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
@@ -1749,7 +1724,7 @@
                     allowClear: true
                 });
 
-                $('#')
+              
             });
 
 
@@ -1964,7 +1939,15 @@
             $(document).ready(function() {
                 $('#EquipnmentTable').DataTable({
                     processing: true,
-                    serverSide: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    scrollX: true,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
                     ajax: {
                         url: "/equipment/data",
                     },
@@ -2461,13 +2444,13 @@
 
                                 if (errors && errors.name) {
                                     $('#flash-message-container').html(xhr.responseJSON
-                                    .flasher); // Show flasher message
+                                        .flasher); // Show flasher message
                                     $("#nameError").text(errors.name[0]);
                                 }
                             } else {
                                 $('#flash-message-container').html(
                                     '<div class="alert alert-danger">Something went wrong!</div>'
-                                    );
+                                );
                             }
                         }
                     });
@@ -2578,7 +2561,14 @@
             $(document).ready(function() {
                 const assetTypeTable = $('#assetTypeTable').DataTable({
                     processing: true,
-                    serverSide: false,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
                     ajax: {
                         url: '/asset-types-data',
                         type: 'GET',
@@ -2647,7 +2637,14 @@
             $(document).ready(function() {
                 const equipmentTypeTable = $('#equipmentTypeTable').DataTable({
                     processing: true,
-                    serverSide: false,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
                     ajax: {
                         url: '/equipment-types-data',
                         type: 'GET',
@@ -2682,7 +2679,7 @@
                         {
                             data: 'actions',
                             name: 'actions',
-                            class: 'text-center'
+                            class: 'text-center',
                             orderable: false,
                             searchable: false
                         },
@@ -2761,7 +2758,7 @@
                                     $('#usage_purpose').val(response.usage_purpose);
 
                                     $('#flexCheckDefault').prop('checked', !!response
-                                    .department_id);
+                                        .department_id);
                                     $('#flexCheckDefault2').prop('checked', !!response.employee_id);
 
                                 }
@@ -2865,10 +2862,17 @@
         <script>
             $(document).ready(function() {
                 $('#assetTable').DataTable({
-                    processing: true,
-                    serverSide: true,
                     ajax: "{{ route('asset.assignments.data') }}",
-                    pageLength: 100,
+                    processing: true,
+                    searching: true,
+                    scrollX: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
                     fixedColumns: {
                         leftColumns: 2,
                     },
@@ -3208,7 +3212,7 @@
                             '');
                         $('#allocateStaff').find('input[name="review_date"]').val(rowData.review_date || '');
                         $('#allocateStaff').find('input[name="usage_purpose"]').val(rowData.usage_purpose ||
-                        '');
+                            '');
                         $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id || '');
 
                     } else {

@@ -8,7 +8,6 @@
         Staff Report
     @endsection
     <style>
-        
         label {
             display: inline-block;
             max-width: 100%;
@@ -1030,14 +1029,19 @@
                 });
                 $('#airline_id').on('change', function() {
                     const $select = $(this);
-                    const numSelected = $select.select2('data').length;
-                    const allSelected = $select.find('option').not('[value="select-all"]').length ===
-                        numSelected - 1;
-                    $select.find('option[value="select-all"]').prop('selected', allSelected);
-                    if (numSelected > 1) {
-                        $select.next('span.select2').find('ul').html(function() {
-                            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-                        });
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.val()?.length || 0;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
                     }
                 });
 
@@ -2048,7 +2052,7 @@
                     },
                     {
                         data: 'logo',
-                        class: 'text-center',
+                        class: 'text-start',
                         title: 'Logo',
                         render: function(data, type, row) {
                             return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
@@ -2060,7 +2064,7 @@
                     },
                     {
                         data: 'airline',
-                        class: 'text-center',
+                        class: 'text-start',
                         title: 'Airline'
                     },
                     {
@@ -2173,7 +2177,7 @@
                     },
                     {
                         data: 'flight',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'planned_hours',
@@ -2281,27 +2285,27 @@
                     },
                     {
                         data: 'flight_number',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'svc_type',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'sta',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'std',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'ata',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'atd',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'planned_hours',

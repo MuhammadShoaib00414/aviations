@@ -203,17 +203,7 @@
         @endcan
         <div class="tab-pane fade" id="tabairline" role="tabpanel">
             <div class="row my-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <i>
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" data-kt-docs-table-filter="search" id="airlineSearchField"
-                            name="search" class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                    </div>
-                </div>
-                <div class="col-sm-5 mt-1 m-t-1">
+                <div class="col">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
@@ -224,25 +214,21 @@
                             Export
                         </button>
                         <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                    clipboard</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                    Excel</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                    CSV</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                    PDF</a>
-                            </div>
+                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to Clipboard</button>
                         </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
+                        </div>
+                    </div>
                     </div>
                 </div>
             </div>
@@ -263,7 +249,6 @@
                 </table>
             </div>
         </div>
-    </div>
     </div>
     <div class="modal fade" id="Create-Folder" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
@@ -330,7 +315,6 @@
             </div>
         </div>
     </div>
-    </div>
 
     <div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
         <div class="modal-dialog">
@@ -372,7 +356,11 @@
         <script>
             $('#parent_id').select2({});
 
-
+            $(document).ready(function() {
+                $('#parent_id').select2({
+                    dropdownParent: $('#Create-Folder'),
+                });
+            });
 
             document.querySelectorAll('.nav-link').forEach(function(link) {
                 link.addEventListener('click', function(e) {
@@ -637,7 +625,7 @@
                             class: 'text-nowrap',
                             render: function(data, type, row, meta) {
                                 return row.created_by_user !== null ? data :
-                                ''; // Ensures created_at shows up only if created_by_user exists
+                                    ''; // Ensures created_at shows up only if created_by_user exists
                             }
                         },
                         {
@@ -651,7 +639,7 @@
                             class: 'text-nowrap',
                             render: function(data, type, row, meta) {
                                 return row.uploaded_by_user !== null ? data :
-                                ''; // Ensures uploaded_at shows up only if uploaded_by_user exists
+                                    ''; // Ensures uploaded_at shows up only if uploaded_by_user exists
                             }
                         },
                         {
@@ -665,7 +653,7 @@
                             class: 'text-nowrap',
                             render: function(data, type, row, meta) {
                                 return row.updated_by_user !== null ? data :
-                                ''; // Ensures updated_at shows up only if updated_by_user exists
+                                    ''; // Ensures updated_at shows up only if updated_by_user exists
                             }
                         },
                         {
@@ -887,6 +875,46 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                buttons: [{
+                                extend: 'excelHtml5',
+                                title: () => "Airline-Library",
+                                filename: 'Airline-Library_' + new Date().toISOString()
+                                    .slice(0, 10),
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            },
+                            {
+                                extend: 'csvHtml5',
+                                text: 'CSV',
+                                title: () => "Airline-Library"
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                title: () => "Airline-Library",
+                                orientation: 'landscape',
+                                pageSize: 'A2',
+                                customize: (doc) => {
+                                    doc.pageMargins = [10, 10, 10,
+                                        10
+                                    ]; // Reduce margins
+                                    doc.content[1].layout = {
+                                        hLineWidth: () => 0.5,
+                                        vLineWidth: () => 0.1,
+                                        paddingLeft: () => 4,
+                                        paddingRight: () => 4
+                                    };
+                                }
+                            },
+                            {
+                                extend: 'copyHtml5', // Add Copy Button
+                                text: 'Copy to Clipboard', // Customize button text
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            }
+                        ],
+                dom: 'lfrtip',
                 fixedHeader: true,
                 ajax: {
                     url: "{{ route('admin.library.airlines') }}",
@@ -940,7 +968,25 @@
                 ],
 
             });
+            // Export to CSV
+            $('.exportCsv2').on('click', function() {
+                LibraryAirlineTable.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
 
+            // Export to Excel
+            $('.exportExcel2').on('click', function() {
+                LibraryAirlineTable.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdf2').on('click', function() {
+                LibraryAirlineTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard2').on('click', function() {
+                LibraryAirlineTable.button('.buttons-copy').trigger();
+            });
             $('#airlineSearchField').on('keyup', function() {
                 LibraryAirlineTable.search($('#airlineSearchField').val()).draw();
             });

@@ -717,7 +717,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('hr.*') || reque
         if($hasPermission){
         @endphp
         <div class="menu-item pt-1">
-            <a target="_blank" class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('hr.leave-management.index') ? 'active' : ''}}"
+            <a target="_blank" class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('hr.leave-management.index') || request()->routeIs('hr.leave.request') ? 'active' : ''}}"
                 href="{{ url('/hr/leave-management') }}">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
@@ -821,8 +821,8 @@ class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('hr.*') || reque
             }
             @endphp
             <div class="menu-item pt-1">
-                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('Hr-attendance') ? 'active' : '' }}"
-                    href="{{ url('Hr-attendance') }}" target="_blank">
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('hr-attendance-report') ? 'active' : '' }}"
+                    href="{{ url('hr-attendance-report') }}" target="_blank">
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
                     </span>

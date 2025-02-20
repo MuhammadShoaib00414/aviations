@@ -1,4 +1,3 @@
-
 @push('script-page')
     <script>
         var scrollSpy = new bootstrap.ScrollSpy(document.body, {
@@ -217,29 +216,54 @@
 
         $('#attachLicensesTable').DataTable({
             processing: true,
-            serverSide: true,
-            // dom: 'lfrtip',
-                fixedHeader: true,
-                fixedColumns: {
-                    leftColumns: 2,
-                },
+            searching: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [
+                [10, 25, 50, 100, 500, -1],
+                [10, 25, 50, 100, 500, "All"]
+            ],
+            dom: 'lfrtip',
+            fixedHeader: true,
+            fixedColumns: {
+                leftColumns: 2,
+            },
             ajax: "/hr/attach-licenses/data/{{ Crypt::encrypt($employee->id) }}",
-            columns: [
-                { data: 'no', name: 'no' },
-                { data: 'license_name', name: 'license_name' },
-                { data: 'abbr', name: 'abbr' },
-                { data: 'doi', name: 'doi' },
-                { data: 'dex', name: 'dex' },
+            columns: [{
+                    data: 'no',
+                    name: 'no'
+                },
+                {
+                    data: 'license_name',
+                    name: 'license_name'
+                },
+                {
+                    data: 'abbr',
+                    name: 'abbr'
+                },
+                {
+                    data: 'doi',
+                    name: 'doi'
+                },
+                {
+                    data: 'dex',
+                    name: 'dex'
+                },
                 @if (\Auth::user()->type === 'admin')
                     {
-                        data: 'remove', name: 'remove', orderable: false, searchable: false,
+                        data: 'remove',
+                        name: 'remove',
+                        orderable: false,
+                        searchable: false,
                         render: function(data, type, row) {
-                            return data ? `<button class="deleteBtn delAttachLicense rounded" data-id="${data}">Delete</button>` : '';
+                            return data ?
+                                `<button class="deleteBtn delAttachLicense rounded" data-id="${data}">Delete</button>` :
+                                '';
                         }
                     },
-                @endif
-                {
-                    data: 'status', name: 'status',
+                @endif {
+                    data: 'status',
+                    name: 'status',
                     render: function(data, type, row) {
                         let statusClass = data === 'Valid' ? 'greenBtn' : 'deleteBtn';
                         return `<button class="${statusClass} rounded">${data}</button>`;
@@ -247,7 +271,10 @@
                 },
                 @if (\Auth::user()->type === 'admin')
                     {
-                        data: 'actions', name: 'actions', orderable: false, searchable: false,
+                        data: 'actions',
+                        name: 'actions',
+                        orderable: false,
+                        searchable: false,
                         render: function(data, type, row) {
                             if (data) {
                                 return `
@@ -262,12 +289,21 @@
                             return `<button class="greenBtn rounded" onclick="triggerFileUpload(${row.remove})">Upload</button>`;
                         }
                     },
-                @endif
-                { data: 'document', name: 'document' },
-                { data: 'created_at', name: 'created_at' },
-                { data: 'updated_at', name: 'updated_at' },
+                @endif {
+                    data: 'document',
+                    name: 'document'
+                },
                 {
-                    data: 'history', name: 'history',
+                    data: 'created_at',
+                    name: 'created_at'
+                },
+                {
+                    data: 'updated_at',
+                    name: 'updated_at'
+                },
+                {
+                    data: 'history',
+                    name: 'history',
                     render: function(data, type, row) {
                         return `<a class="text-danger text-nowrap" href="${data}">Show History</a>`;
                     }
@@ -286,7 +322,7 @@
         // Set today's date for DOI field
         var now = new Date();
         var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now
-        .getDate()).slice(-2);
+            .getDate()).slice(-2);
         $('#doi').val(today);
 
         // Date picker for DOI and DEX
@@ -383,7 +419,8 @@
                         _token: $('meta[name="csrf-token"]').attr('content'),
                     },
                     success: function(response) {
-                        $('#attachLicensesTable').DataTable().ajax.reload(null, false); // Reload DataTable
+                        $('#attachLicensesTable').DataTable().ajax.reload(null,
+                        false); // Reload DataTable
                     },
                     error: function(xhr, status, error) {
                         alert('Error deleting the attachment: ' + error);
@@ -413,7 +450,7 @@
                     if (inst.id === "doi") {
                         var startDate = $(this).val();
                         $("#dex").datepicker("option", "minDate",
-                        startDate); // Set min date for DEX
+                            startDate); // Set min date for DEX
                         calculateTotalDays();
                     } else if (inst.id === "dex") {
                         calculateTotalDays();
@@ -496,61 +533,63 @@
     // }
 
     // Upload document for license
-function triggerFileUpload(attachLicenseId) {
-    let attachLicenseInput = document.getElementById('attachLicenseId');
-    let fileInput = document.getElementById('filedocumentInput');
+    function triggerFileUpload(attachLicenseId) {
+        let attachLicenseInput = document.getElementById('attachLicenseId');
+        let fileInput = document.getElementById('filedocumentInput');
 
-    if (!attachLicenseInput || !fileInput) {
-        console.error("Error: Required input fields not found.");
-        return;
+        if (!attachLicenseInput || !fileInput) {
+            console.error("Error: Required input fields not found.");
+            return;
+        }
+
+        attachLicenseInput.value = attachLicenseId;
+        fileInput.click();
     }
 
-    attachLicenseInput.value = attachLicenseId;
-    fileInput.click();
-}
+    document.getElementById('filedocumentInput').addEventListener('change', function(event) {
+        let file = event.target.files[0];
+        let attachLicenseId = document.getElementById('attachLicenseId').value;
 
-document.getElementById('filedocumentInput').addEventListener('change', function(event) {
-    let file = event.target.files[0];
-    let attachLicenseId = document.getElementById('attachLicenseId').value;
+        if (file && attachLicenseId) {
+            let formData = new FormData();
+            formData.append('document', file);
+            formData.append('attach_license_id', attachLicenseId);
+            formData.append('_token', '{{ csrf_token() }}'); // CSRF token
 
-    if (file && attachLicenseId) {
-        let formData = new FormData();
-        formData.append('document', file);
-        formData.append('attach_license_id', attachLicenseId);
-        formData.append('_token', '{{ csrf_token() }}'); // CSRF token
+            fetch('{{ url('/hr/licenses/upload') }}', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json()) // Convert response to JSON
+                .then(data => {
+                    console.log("Upload Success:", data);
+                    $('#attachLicensesTable').DataTable().ajax.reload(null, false); // Reload DataTable
+                })
+                .catch(error => console.error("Upload Error:", error));
+        }
+    });
 
-        fetch('{{ url('/hr/licenses/upload') }}', {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => response.json()) // Convert response to JSON
-        .then(data => {
-            console.log("Upload Success:", data);
-            $('#attachLicensesTable').DataTable().ajax.reload(null, false); // Reload DataTable
-        })
-        .catch(error => console.error("Upload Error:", error));
+    // Remove attach license document
+    function removeDocument(attachLicenseId) {
+        if (confirm('Are you sure you want to remove this document?')) {
+            fetch('{{ url('/hr/licenses/remove') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}' // CSRF token
+                    },
+                    body: JSON.stringify({
+                        attach_license_id: attachLicenseId
+                    })
+                })
+                .then(response => response.json()) // Convert response to JSON
+                .then(data => {
+                    console.log("Remove Success:", data);
+                    $('#attachLicensesTable').DataTable().ajax.reload(null, false); // Reload DataTable
+                })
+                .catch(error => console.error("Remove Error:", error));
+        }
     }
-});
-
-// Remove attach license document
-function removeDocument(attachLicenseId) {
-    if (confirm('Are you sure you want to remove this document?')) {
-        fetch('{{ url('/hr/licenses/remove') }}', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': '{{ csrf_token() }}' // CSRF token
-            },
-            body: JSON.stringify({ attach_license_id: attachLicenseId })
-        })
-        .then(response => response.json()) // Convert response to JSON
-        .then(data => {
-            console.log("Remove Success:", data);
-            $('#attachLicensesTable').DataTable().ajax.reload(null, false); // Reload DataTable
-        })
-        .catch(error => console.error("Remove Error:", error));
-    }
-}
     // View Document
     function viewDocument(fileUrl) {
         // Open the file in a new tab
