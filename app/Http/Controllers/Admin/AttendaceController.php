@@ -215,47 +215,65 @@ class AttendaceController extends Controller
 
 
 
-    public function getAttendanceData(Request $request)
+//    public function getAttendanceData(Request $request)
+//    {
+//        $attendances = StaffAttendance::with('employee')->get()->groupBy('date');
+//
+//        $formattedAttendances = $attendances->map(function ($attendanceGroup, $groupKey) {
+//            $first = $attendanceGroup->first();
+//            $rowspan = $attendanceGroup->count();
+//
+//            return [
+//                'id' => $first->id,
+//                'date' => $first->date,
+//                'day' => date('l', strtotime($first->date)),
+//                'rowspan' => $rowspan,
+//                'records' => $attendanceGroup->map(function ($attendance) {
+//                    return [
+//                        'employee_name' => $attendance->employee->name ?? 'N/A',
+//                        'station' => $attendance->station ?? 'N/A',
+//                        'time_in' => $attendance->time_in ?? 'N/A',
+//                        'time_out' => $attendance->time_out ?? 'N/A',
+//                        'hours_worked' => ($attendance->time_in && $attendance->time_out)
+//                            ? number_format((strtotime($attendance->time_out) - strtotime($attendance->time_in)) / 3600, 2)
+//                            : 'N/A',
+//                        'updated_by' => $attendance->updated_by ?? 'N/A',
+//                        'updated_at' => $attendance->updated_at ? $attendance->updated_at->format('Y-m-d H:i:s') : 'N/A',
+//                        'attendance_info' => '<button data-bs-toggle="modal" data-bs-target="#deviceInfo" class="outline-0 border-0 bg-transparent">
+//                                            <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
+//                                         </button>',
+//                        'action' => '<div class="btn-group btn-group-sm" role="group">
+//                                        <button class="editBtn rounded-start w-45px h-20px">Edit</button>
+//
+//                                        <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
+//
+//                                </div>',
+//
+//                    ];
+//                })->values(),
+//            ];
+//        })->values();
+//
+//        return response()->json($formattedAttendances);
+//    }
+
+
+
+    public function getAttendanceData()
     {
-        $attendances = StaffAttendance::with('employee')->get()->groupBy('date');
+        $attendances = StaffAttendance::with('employee')
+            ->orderBy('employee_id', 'asc')
+            ->get()
+            ->groupBy(function ($attendance) {
+                return $attendance->date . '_' . $attendance->employee_id;
+            });
 
-        $formattedAttendances = $attendances->map(function ($attendanceGroup, $groupKey) {
-            $first = $attendanceGroup->first();
-            $rowspan = $attendanceGroup->count();
 
-            return [
-                'id' => $first->id,
-                'date' => $first->date,
-                'day' => date('l', strtotime($first->date)),
-                'rowspan' => $rowspan,
-                'records' => $attendanceGroup->map(function ($attendance) {
-                    return [
-                        'employee_name' => $attendance->employee->name ?? 'N/A',
-                        'station' => $attendance->station ?? 'N/A',
-                        'time_in' => $attendance->time_in ?? 'N/A',
-                        'time_out' => $attendance->time_out ?? 'N/A',
-                        'hours_worked' => ($attendance->time_in && $attendance->time_out)
-                            ? number_format((strtotime($attendance->time_out) - strtotime($attendance->time_in)) / 3600, 2)
-                            : 'N/A',
-                        'updated_by' => $attendance->updated_by ?? 'N/A',
-                        'updated_at' => $attendance->updated_at ? $attendance->updated_at->format('Y-m-d H:i:s') : 'N/A',
-                        'attendance_info' => '<button data-bs-toggle="modal" data-bs-target="#deviceInfo" class="outline-0 border-0 bg-transparent">
-                                            <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
-                                         </button>',
-                        'action' => '<div class="btn-group btn-group-sm" role="group">
-                                        <button class="editBtn rounded-start w-45px h-20px">Edit</button>
+        $html = view('pages.apps.attendance.partials.attendance_rows', compact('attendances'))->render();
 
-                                        <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-
-                                </div>',
-
-                    ];
-                })->values(),
-            ];
-        })->values();
-
-        return response()->json($formattedAttendances);
+        return response()->json(['html' => $html]);
     }
+
 
 
 
