@@ -8,20 +8,28 @@
                 <hr class="m-0">
                 <div class="col-lg-2 col-sm-6 mt-4 ">
                     <label class="mb-0 w-60px ms-2">Airline</label>
-                    <select autocomplete="off" class="input rounded" name="airline[]" data-close-on-select="false" data-placeholder="Select Options" data-allow-clear="true" id="airline" multiple="multiple">
+                    <select autocomplete="off" class="input rounded" name="airline[]" data-close-on-select="false"
+                        data-placeholder="Select Options" data-allow-clear="true" id="airline" multiple="multiple">
                         <option value="select-all" class="airline-option">select all</option>
                         @foreach ($airlines as $airline)
-                        <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}"><span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
+                            <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}"
+                                data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                <span>{{ $airline->icao }}</span> | {{ $airline->name }}
+                            </option>
                         @endforeach
                     </select>
                 </div>
 
                 <div class="col-lg-2 col-sm-6 mt-4  ">
                     <label class="mb-0 w-60px ms-2">Airport</label>
-                    <select class="input rounded h-25px" id="airport" name="airport_iata_code[]" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
+                    <select class="input rounded h-25px" id="airport" name="airport_iata_code[]"
+                        data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
+                        multiple="multiple">
                         <option value="select-all">Select All</option>
                         @foreach ($handling as $codes)
-                            <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}" data-iata="{{ $codes->iata_code }}">
+                            <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"
+                                data-iata="{{ $codes->iata_code }}">
                                 {{ $codes->icao_code }} | {{ $codes->iata_code }}
                             </option>
                         @endforeach
@@ -57,12 +65,11 @@
                 </div>
                 <div class="col-lg-2 col-sm-6 mt-4 ">
                     <label class="mb-0 w-60px">Sector</label>
-                    <select class="input rounded h-25px ms-2 multiselect" name="itinerary[]" id="itern"
-                    multiple>
-                    @foreach ($itineraries as $item)
-                        <option value="{{ $item }}">{{ $item }}</option>
-                    @endforeach
-                </select>
+                    <select class="input rounded h-25px ms-2 multiselect" name="itinerary[]" id="itern" multiple>
+                        @foreach ($itineraries as $item)
+                            <option value="{{ $item }}">{{ $item }}</option>
+                        @endforeach
+                    </select>
 
                 </div>
             </div>
@@ -76,9 +83,9 @@
                     <?php
                     $currentYear = date('Y');
                     ?>
-                        <div class="d-flex align-items-center gap-2">
-                            <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
-                        id="fromToRadioyear" checked>
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
+                            id="fromToRadioyear" checked>
                         <select name="year" id="yearSelect" class="input rounded h-25px">
                             <option value="" selected disabled>Select Year</option>
                             @for ($year = $currentYear; $year >= 2018; $year--)
@@ -387,115 +394,125 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
 
     <script>
-            $('#airport').select2({
-        dropdownAutoWidth: true,
-        templateResult: formatAirportOption,
-        templateSelection: formatAirportSelection,
-        closeOnSelect: false
-    });
+        $('#airport').select2({
+            dropdownAutoWidth: true,
+            templateResult: formatAirportOption,
+            templateSelection: formatAirportSelection,
+            closeOnSelect: false
+        });
 
-    function formatAirportOption(option) {
-        if (!option.id) {
-            return option.text;
+        function formatAirportOption(option) {
+            if (!option.id) {
+                return option.text;
+            }
+            if (option.text === "Select All") {
+                return $('<div class="airport-option">Select All</div>');
+            } else {
+                return $(
+                    '<div class="airport-option">' +
+                    '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                    '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                    '</div>'
+                );
+            }
         }
-        if (option.text === "Select All") {
-            return $('<div class="airport-option">Select All</div>');
-        } else {
-            return $(
-                '<div class="airport-option">' +
-                '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
-                '</div>'
-            );
+
+
+        function formatAirportSelection(option) {
+            if (!option.id) {
+                return option.text;
+            }
+            if (option.text === "Select All") {
+                return "Select All";
+            } else {
+                return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
+            }
         }
-    }
 
 
-    function formatAirportSelection(option) {
-        if (!option.id) {
-            return option.text;
+        $('#airport').on('select2:select', function(e) {
+            const selectedValue = e.params.data.id;
+            const $select = $(this);
+            if (selectedValue === "select-all") {
+
+                $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
+                $select.trigger('change');
+                $select.select2("close");
+            }
+        });
+
+        $('#airport').on('change', function() {
+            const $select = $(this);
+            const allOptions = $select.find('option:not([value="select-all"])');
+            const selectedOptions = $select.val()?.length || 0;
+            const allSelected = selectedOptions === allOptions.length;
+
+            if (allSelected) {
+                $select.find('option[value="select-all"]').prop('selected', true).text("select All");
+            } else {
+                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+            }
+
+            if (selectedOptions > 0) {
+                $select.next('span.select2').find('ul').html(
+                    `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+            }
+        });
+
+
+        $('#airline').select2({
+
+            dropdownAutoWidth: true,
+            templateResult: formatAirlineOption,
+            templateSelection: formatAirlineOption,
+            //closeOnSelect: false // Allow multiple selections without closing the dropdown
+        });
+
+        function formatAirlineOption(option) {
+            if (!option.id) {
+                return option.text;
+            }
+            if (option.text === "select all") {
+                var $option = $('<div class="airline-option">Select All</div>');
+            } else {
+                var $option = $(
+                    '<div class="airline-option">' +
+                    '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                    option.text.split('|')[2].trim() +
+                    '</div>'
+                );
+            }
+            return $option;
         }
-        if (option.text === "Select All") {
-            return "Select All";
-        } else {
-            return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
-        }
-    }
 
+        $('#airline').on('select2:select', function(e) {
+            const selectedValue = e.params.data.id;
+            const $select = $(this);
+            if (selectedValue === "select-all") {
+                $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
+                $select.trigger('change');
+                $select.select2("close");
+            }
+        });
 
-    $('#airport').on('select2:select', function (e) {
-        const selectedValue = e.params.data.id;
-        const $select = $(this);
-        if (selectedValue === "select-all") {
+        $('#airline').on('change', function() {
+            const $select = $(this);
+            const allOptions = $select.find('option:not([value="select-all"])');
+            const selectedOptions = $select.val()?.length || 0;
+            const allSelected = selectedOptions === allOptions.length;
 
-            $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
-            $select.trigger('change');
-            $select.select2("close");
-        }
-    });
+            if (allSelected) {
+                $select.find('option[value="select-all"]').prop('selected', true).text("select All");
+            } else {
+                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+            }
 
-    $('#airport').on('change', function () {
-        const $select = $(this);
-        const numSelected = $select.select2('data').length;
-        const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
-
-        $select.find('option[value="select-all"]').prop('selected', allSelected);
-
-        if (numSelected > 1) {
-            $select.next('span.select2').find('ul').html(function () {
-                return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-            });
-        }
-    });
-
-
-$('#airline').select2({
-
-dropdownAutoWidth: true,
-templateResult: formatAirlineOption,
-templateSelection: formatAirlineOption,
-//closeOnSelect: false // Allow multiple selections without closing the dropdown
-});
-
-function formatAirlineOption(option) {
-if (!option.id) {
-    return option.text;
-}
-if (option.text === "select all") {
-    var $option = $('<div class="airline-option">Select All</div>');
-}else{
-    var $option = $(
-        '<div class="airline-option">' +
-        '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-        '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
-        option.text.split('|')[2].trim() +
-        '</div>'
-    );
-}
-return $option;
-}
-
-$('#airline').on('select2:select', function(e) {
-const selectedValue = e.params.data.id;
-const $select = $(this);
-if (selectedValue === "select-all") {
-    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
-    $select.trigger('change');
-    $select.select2("close");
-}
-});
-
-$('#airline').on('change', function() {
-const $select = $(this);
-const numSelected = $select.select2('data').length;
-const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
-$select.find('option[value="select-all"]').prop('selected', allSelected);
-if (numSelected > 0) {
-    $select.next('span.select2').find('ul').html(function() {
-        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-    });
-}
-});
+            if (selectedOptions > 0) {
+                $select.next('span.select2').find('ul').html(
+                    `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+            }
+        });
 
         $('#exportButton').on('click', function() {
             const airline = $('#airline_id').val();
@@ -512,63 +529,63 @@ if (numSelected > 0) {
         });
 
 
-        document.addEventListener("DOMContentLoaded", function () {
-    const monthSelect = document.getElementById('monthSelect');
-    const yearSelect = document.getElementById('yearSelect');
-    const periodSelect = document.getElementById('periodSelect');
+        document.addEventListener("DOMContentLoaded", function() {
+            const monthSelect = document.getElementById('monthSelect');
+            const yearSelect = document.getElementById('yearSelect');
+            const periodSelect = document.getElementById('periodSelect');
 
-    const currentDate = new Date();
-    const currentYear = currentDate.getFullYear();
-    const currentMonth = currentDate.getMonth() + 1;
-    const currentDay = currentDate.getDate();
+            const currentDate = new Date();
+            const currentYear = currentDate.getFullYear();
+            const currentMonth = currentDate.getMonth() + 1;
+            const currentDay = currentDate.getDate();
 
-    yearSelect.value = currentYear;
-    monthSelect.value = currentMonth;
+            yearSelect.value = currentYear;
+            monthSelect.value = currentMonth;
 
-    function updatePeriodOptions(selectedYear, selectedMonth) {
-        periodSelect.innerHTML = '<option value="" selected disabled>Select Period</option>';
+            function updatePeriodOptions(selectedYear, selectedMonth) {
+                periodSelect.innerHTML = '<option value="" selected disabled>Select Period</option>';
 
-        const daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
+                const daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
 
-        const monthlyOption = document.createElement('option');
-        monthlyOption.value = `monthly-${selectedYear}-${selectedMonth}`;
-        monthlyOption.textContent = 'Monthly';
-        periodSelect.appendChild(monthlyOption);
+                const monthlyOption = document.createElement('option');
+                monthlyOption.value = `monthly-${selectedYear}-${selectedMonth}`;
+                monthlyOption.textContent = 'Monthly';
+                periodSelect.appendChild(monthlyOption);
 
-        const biMonthly1Option = document.createElement('option');
-        biMonthly1Option.value = `bi-monthly-1-15-${selectedYear}-${selectedMonth}`;
-        biMonthly1Option.textContent = 'Bi-Monthly 1-15';
-        periodSelect.appendChild(biMonthly1Option);
+                const biMonthly1Option = document.createElement('option');
+                biMonthly1Option.value = `bi-monthly-1-15-${selectedYear}-${selectedMonth}`;
+                biMonthly1Option.textContent = 'Bi-Monthly 1-15';
+                periodSelect.appendChild(biMonthly1Option);
 
-        const biMonthly2Option = document.createElement('option');
-        biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${selectedYear}-${selectedMonth}`;
-        biMonthly2Option.textContent = `Bi-Monthly 16-${daysInMonth}`;
-        periodSelect.appendChild(biMonthly2Option);
+                const biMonthly2Option = document.createElement('option');
+                biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${selectedYear}-${selectedMonth}`;
+                biMonthly2Option.textContent = `Bi-Monthly 16-${daysInMonth}`;
+                periodSelect.appendChild(biMonthly2Option);
 
-        if (selectedYear === currentYear && selectedMonth === currentMonth) {
-            if (currentDay <= 15) {
-                biMonthly1Option.selected = true;
-            } else {
-                biMonthly2Option.selected = true;
+                if (selectedYear === currentYear && selectedMonth === currentMonth) {
+                    if (currentDay <= 15) {
+                        biMonthly1Option.selected = true;
+                    } else {
+                        biMonthly2Option.selected = true;
+                    }
+                }
             }
-        }
-    }
 
 
-    yearSelect.addEventListener('change', function () {
-        const selectedYear = parseInt(this.value) || currentYear;
-        const selectedMonth = parseInt(monthSelect.value) || currentMonth;
-        updatePeriodOptions(selectedYear, selectedMonth);
-    });
+            yearSelect.addEventListener('change', function() {
+                const selectedYear = parseInt(this.value) || currentYear;
+                const selectedMonth = parseInt(monthSelect.value) || currentMonth;
+                updatePeriodOptions(selectedYear, selectedMonth);
+            });
 
-    monthSelect.addEventListener('change', function () {
-        const selectedMonth = parseInt(this.value) || currentMonth;
-        const selectedYear = parseInt(yearSelect.value) || currentYear;
-        updatePeriodOptions(selectedYear, selectedMonth);
-    });
+            monthSelect.addEventListener('change', function() {
+                const selectedMonth = parseInt(this.value) || currentMonth;
+                const selectedYear = parseInt(yearSelect.value) || currentYear;
+                updatePeriodOptions(selectedYear, selectedMonth);
+            });
 
-    updatePeriodOptions(currentYear, currentMonth);
-});
+            updatePeriodOptions(currentYear, currentMonth);
+        });
 
         $('.multiselect').multiselect({
             columns: 1,
@@ -971,58 +988,58 @@ if (numSelected > 0) {
 
 
         document.addEventListener("DOMContentLoaded", function() {
-        const yearSelect = document.getElementById("yearSelect");
-        const monthSelect = document.getElementById("monthSelect");
-        const periodSelect = document.getElementById("periodSelect");
-        const fromToRadio = document.getElementById("fromToRadio");
-        const fromDate = document.getElementById("fromDate");
-        const toDate = document.getElementById("toDate");
-        const fromToRadioyear = document.getElementById("fromToRadioyear");
+            const yearSelect = document.getElementById("yearSelect");
+            const monthSelect = document.getElementById("monthSelect");
+            const periodSelect = document.getElementById("periodSelect");
+            const fromToRadio = document.getElementById("fromToRadio");
+            const fromDate = document.getElementById("fromDate");
+            const toDate = document.getElementById("toDate");
+            const fromToRadioyear = document.getElementById("fromToRadioyear");
 
-        fromToRadioyear.addEventListener("change", function() {
-            if (fromToRadioyear.checked) {
-                fromToRadio.checked = false;
-                yearSelect.disabled = false;
+            fromToRadioyear.addEventListener("change", function() {
+                if (fromToRadioyear.checked) {
+                    fromToRadio.checked = false;
+                    yearSelect.disabled = false;
 
-                // Disable From/To fields
-                fromDate.disabled = true;
-                toDate.disabled = true;
-                $('#fromDate').val('');
-                $('#toDate').val('');
+                    // Disable From/To fields
+                    fromDate.disabled = true;
+                    toDate.disabled = true;
+                    $('#fromDate').val('');
+                    $('#toDate').val('');
 
-                monthSelect.disabled = false;
-                periodSelect.disabled = false;
-            } else {
+                    monthSelect.disabled = false;
+                    periodSelect.disabled = false;
+                } else {
 
-                fromDate.disabled = false;
-                toDate.disabled = false;
-            }
+                    fromDate.disabled = false;
+                    toDate.disabled = false;
+                }
+            });
+
+
+            fromToRadio.addEventListener("change", function() {
+                if (fromToRadio.checked) {
+
+                    yearSelect.value = "";
+                    yearSelect.disabled = true;
+
+
+                    monthSelect.disabled = true;
+                    periodSelect.disabled = true;
+                    $('#monthSelect').val('');
+                    $('#periodSelect').val('');
+
+                    fromDate.disabled = false;
+                    toDate.disabled = false;
+                } else {
+
+                    $('#fromDate').val('');
+                    $('#toDate').val('');
+                    monthSelect.disabled = false;
+                    periodSelect.disabled = false;
+                }
+            });
         });
-
-
-        fromToRadio.addEventListener("change", function() {
-            if (fromToRadio.checked) {
-
-                yearSelect.value = "";
-                yearSelect.disabled = true;
-
-
-                monthSelect.disabled = true;
-                periodSelect.disabled = true;
-                $('#monthSelect').val('');
-                $('#periodSelect').val('');
-
-                fromDate.disabled = false;
-                toDate.disabled = false;
-            } else {
-
-                $('#fromDate').val('');
-                $('#toDate').val('');
-                monthSelect.disabled = false;
-                periodSelect.disabled = false;
-            }
-        });
-    });
     </script>
 
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>

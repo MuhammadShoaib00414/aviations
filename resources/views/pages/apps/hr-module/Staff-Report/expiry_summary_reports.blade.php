@@ -6,8 +6,12 @@
             <select class="input w-115px rounded h-25px" name="exp_airport_id" id="exp_airport_id">
                 <option value="" disabled selected>Select Airport</option>
                 @foreach($airports as $airport)
-                    <option value="{{ $airport->id }}">{{ $airport->icao_code }}</option>
+                <option value="{{ $airport->id }}" data-icao="{{ $airport->icao_code }}"
+                    data-iata="{{ $airport->iata_code }}">
+                    {{ $airport->iata_code }} | {{ $airport->icao_code }} 
+                </option>
                 @endforeach
+                
             </select>
         </div>
 
@@ -129,6 +133,47 @@
 @push('scripts')
 
     <script>
+
+$(document).ready(function() {
+                $('#exp_airport_id').select2({
+                    minimumResultsForSearch: Infinity, // Hides the search box
+                    maximumSelectionLength: 2,
+                    placeholder: 'Select Airport',
+
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption, // Customize option appearance
+                    templateSelection: formatSelection // Customize selected item
+                });
+
+                // Format options with minimized spacing
+                function formatOption(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+
+
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 30px 5px 30px 5px 2fr; gap: 4px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+
+                </div>`
+                    );
+                }
+
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+
+
+                    return `${iata} | ${icao}`;
+                }
+
+            });
+
         $(document).ready(function() {
             $('#expirySummaryTable').DataTable({
                 processing: true,
@@ -222,9 +267,9 @@
             //     autoclose: true,
             // });
 
-            $('#exp_airport_id').select2({
+            // $('#exp_airport_id').select2({
 
-            });
+            // });
 
             $('#selectedDate').datetimepicker({
                 format: 'Y-m-d', // Only display Year-Month-Day
