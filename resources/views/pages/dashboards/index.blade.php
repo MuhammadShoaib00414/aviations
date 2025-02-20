@@ -2036,9 +2036,12 @@
             e.preventDefault();
 
             let timeIn = $("#time_in").val();
+            let button = $(this);
 
 
             if (timeIn) {
+                button.prop("disabled", true).text("Processing..");
+
                 $.ajax({
                     url: "{{ route('hr.timein.store') }}", // Laravel route
                     type: "POST",
@@ -2054,10 +2057,12 @@
                         }else{
                             $('#flash-message-container').html(response.flasher);
                             $('#timeInModal').modal('hide');
+                            button.prop("disabled", false).text("Time In");
                         }
                     },
                     error: function (xhr) {
                         alert("Error: " + xhr.responseJSON.message);
+                        button.prop("disabled", false).text("Time In");
                     }
                 });
             } else {

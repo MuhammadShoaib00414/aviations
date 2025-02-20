@@ -493,6 +493,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/store-time-in', [AttendaceController::class, 'storeTimeIn'])->name('timein.store');
         Route::get('/timein/check', [AttendaceController::class, 'checkTimeIn'])->name('timein.check');
 
+        Route::get('/hr-attendance-report', [AttendaceController::class, 'attendanceReport']);
+        Route::get('/attendance/data', [AttendaceController::class, 'getAttendanceData'])->name('attendance.data');
+//        Route::view('/Hr-attendance', 'pages.apps.attendance.index');
+
 //        Route::get('/hr/attendance/latest', [AttendaceController::class, 'getLatestAttendance'])->name('attendance.latest');
 
 
@@ -713,7 +717,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //FlightNumber-Crud Operation
         // Route::get('/flight-numbers', [FlightNumberController::class, 'getPositions']);
         Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
-        Route::view('/Hr-attendance', 'pages.apps.attendance.index');
+
         // Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
 
         Route::resource('/admin/flight-number', FlightNumberController::class);
