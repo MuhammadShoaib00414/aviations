@@ -165,25 +165,40 @@ class FlightWatchController extends Controller
         $airline_id = $request->get('airline');
         $airport_id = $request->get('airport');
 
-        $flightSchedules = FlightSequences::with('departureAirport', 'arrivalAirport', 'airline', 'aircraft', 'aircraft.aircraftType:id,icao')
-            ->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
-            ->orWhereBetween('scheduled_departure_time', [$startDate, $endDate]);
+        $flightSchedules = FlightSequences::with([
+                'flight',
+                'flight.flightdelays',
+                'departureAirport:id,icao_code,iata_code', 
+                'arrivalAirport:id,icao_code,iata_code', 
+                'airline:id,name,iata,icao,picture', 
+                'aircraft:id,name,iata_code,icao_code,airline_id', 
+                'aircraft.aircraftType:id,icao'
+            ])
+            ->whereHas('flight')
+            ->whereHas('airline')
+            ->where(function ($query) use ($startDate, $endDate) {
+                $query->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
+                      ->orWhereBetween('scheduled_departure_time', [$startDate, $endDate]);
+            })
+            ->when($airport_id, function ($query) use ($airport_id) {
+                $query->where(function ($subQuery) use ($airport_id) {
+                    $subQuery->whereIn('departure_airport_id', $airport_id)
+                             ->orWhereIn('arrival_airport_id', $airport_id);
+                });
+            })
+            ->orderBy('airline_id')
+            ->orderBy('row')
+            ->orderBy('column')
+            ->get();
 
-        if ($airport_id) {
-            $flightSchedules->where(function ($query) use ($airport_id) {
-                $query->whereIn('departure_airport_id', $airport_id)
-                    ->orWhereIn('arrival_airport_id', $airport_id);
-            });
-        }
-
-        $flightSchedules = $flightSchedules->orderBy('airline_id')->orderBy('row')->orderBy('column')->get();
         $data = [];
         foreach ($flightSchedules as $schedule) {
-            $flight = $schedule->flight;
-            if (!$flight) continue;
+            // $flight = $schedule->flight;
+            // if (!$flight) continue;
 
-            $airline = $this->getAirline($flight->flight_info, $airline_id);
-            if (!$airline) continue;
+            // $airline = $this->getAirline($flight->flight_info, $airline_id);
+            // if (!$airline) continue;
+            $airline    =   $schedule->airline;
 
             $airline_picture        = $airline_name = '';
             if ($airline) {
@@ -329,7 +344,8 @@ class FlightWatchController extends Controller
 
 
                 //Delay Code Begin
-                $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
+                // $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
+                /*$flight_delays_master   = $schedule->flight?->flightdelays;
                 $delays_html            = "";
                 if($flight_delays_master->isNotEmpty()) {
                     $delay_code_array = [];
@@ -358,7 +374,7 @@ class FlightWatchController extends Controller
                         }
                     }
 
-                }
+                }*/
                 //Delay Code End
             } elseif (in_array($schedule->flight?->arrival_airport_id, $h_airports)) {
                 if(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
@@ -422,8 +438,11 @@ class FlightWatchController extends Controller
                 //     $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span>';
                 // }
 
-                //Delay Code Begin
-                $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
+            }
+            
+            //Delay Code Begin
+                // $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
+                $flight_delays_master   = $schedule->flight?->flightdelays;
                 $delays_html            = "";
                 if($flight_delays_master->isNotEmpty()) {
                     $delay_code_array = [];
@@ -448,13 +467,12 @@ class FlightWatchController extends Controller
                             $delayTime = "<span> ".$delayTime."</span>";
                         }
                         foreach ($flight_delays_master as $flight_delay) {
-                            $delays_html    .= '<div class="text-danger">'.$flight_delay->delay_type.$flight_delay->delay_code.$delayTime.'</div>';
+                            $delays_html    .= '<div class="text-danger">'.$flight_delay->delay_type.$flight_delay->delay_code.'/'.$flight_delay->delay_date.$delayTime.'</div>';
                         }
                     }
 
                 }
-                //Delay Code End
-            }
+            //Delay Code End
 
             $pax_tooltip    = '';
             $total_value    = 0;
@@ -516,7 +534,6 @@ class FlightWatchController extends Controller
                         </div>
                      </div>";
             } else {
-
                 $content = "<div id='flight-{$schedule->flight->id}' class='row fw-flight-item context-menu-one' onclick='openModal({$schedule->flight->id}) ' data-bs-toggle='tooltip' data-bs-html='true' title='" . $tooltip_html . "'>
                                         <div class='col-sm-12 flightStandard'>
                                             <span class='flight_number_box_left {$departure_class}'>$departureAirport$depBlueBlink</span>
