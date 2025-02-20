@@ -13,6 +13,33 @@
             .airlineDetailsTable td {
                 text-align: center !important;
             }
+
+            .select2-results__option {
+                font-size: 12px
+            }
+
+            .select2-container .select2-selection--single .select2-selection__rendered {
+                padding-left: 3px !important;
+            }
+
+            .ms-options-wrap {
+                display: flex;
+                justify-content: center
+            }
+
+            #tabreports .select2-container--bootstrap5 .select2-selection__clear {
+                right: 1rem !important;
+            }
+
+            .select2-container--bootstrap5 .select2-selection__clear {
+                display: block;
+                height: 0.7rem;
+                width: 0.7rem;
+                top: 60%;
+                right: 1rem;
+                position: absolute;
+                transform: translateY(-90%) !important;
+            }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
@@ -28,15 +55,15 @@
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class="container-fluid">
         <div class="row justify-content-between align-items-center mt-3 ps-2">
-            <div class="col-lg-2 col-sm-6">	<a href="{{ route('dashboard') }}" class="d-flex">
-                <img alt="Logo" src="{{image('logo/logo-2.png')}}" class="h-25px app-sidebar-logo-default" />
-                <div class=" mt-6 ms-2 text-dark">
-                    By
-                    <img alt="Logo" src="{{image('logo/AvBIS_logo.jpg')}}" class="h-30px" />
-                </div>
+            <div class="col-lg-2 col-sm-6"> <a href="{{ route('dashboard') }}" class="d-flex">
+                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-25px app-sidebar-logo-default" />
+                    <div class=" mt-6 ms-2 text-dark">
+                        By
+                        <img alt="Logo" src="{{ image('logo/AvBIS_logo.jpg') }}" class="h-30px" />
+                    </div>
 
-                <img alt="Logo" src="{{image('logo/logo-2.png')}}" class="h-20px app-sidebar-logo-minimize" />
-            </a></div>
+                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-20px app-sidebar-logo-minimize" />
+                </a></div>
 
             <div class="col-lg-2 col-sm-6">
                 <div class="d-flex justify-content-end">
@@ -96,11 +123,18 @@
                                     Airport
                                 </div>
                                 <div class="input-group">
-                                    <select class="input rounded h-25px" name="airport_id" required>
-                                        <option value="">Select Airport</option>
+                                    <select class="input rounded h-25px" name="airport_id" id="airport_id" required>
+                                        {{-- <option value="">Select Airport</option>
                                         @foreach ($airports as $airport)
                                             <option value="{{ $airport->id }}">
                                                 {{ $airport->iata_code }} | {{ $airport->icao_code }}
+                                            </option>
+                                        @endforeach --}}
+                                        <option value="" selected disabled>Select Airport</option>
+                                        @foreach ($airports as $airport)
+                                            <option value="{{ $airport->id }}" data-iata="{{ $airport->iata_code }}"
+                                                data-icao="{{ $airport->icao_code }}">
+                                                {{ $airport->iata_code }}|{{ $airport->icao_code }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -111,10 +145,23 @@
                                     Airline
                                 </div>
                                 <div class="input-group">
-                                    <select name="airline_ids[]" multiple class="input rounded multiselect h-20px" required>
+                                    {{-- <select name="airline_ids[]" multiple class="input rounded multiselect h-20px" required>
                                         @foreach ($airlines as $airline)
                                             <option value="{{ $airline->id }}">
                                                 {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
+                                            </option>
+                                        @endforeach
+                                    </select> --}}
+                                    <select autocomplete="off" class="input rounded" name="airline_ids[]"
+                                        data-close-on-select="false" data-placeholder="Select Options"
+                                        data-allow-clear="true" id="airline_id" multiple="multiple">
+                                        <option value="select-all" class="airline-option">select all</option>
+                                        @foreach ($airlines as $airline)
+                                            <option value="{{ $airline->id }}" class="airline-option"
+                                                data-icao="{{ $airline->icao }}"
+                                                data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                                <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                                <span>{{ $airline->icao }}</span> | {{ $airline->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -160,31 +207,32 @@
                                                 fill="#ffff">
                                                 <path
                                                     d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
-                                                40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
-                                                -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
-                                                20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
-                                                45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
-                                                -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
-                                                293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z">
+                                                                    40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
+                                                                    -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
+                                                                    20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
+                                                                    45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
+                                                                    -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
+                                                                    293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z">
                                                 </path>
                                                 <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
-                                                49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
-                                                -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
-                                                96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
-                                                -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
-                                                24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
-                                                -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
-                                                115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
-                                                <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
-                                                -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
-                                                -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
-                                                -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
-                                                202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
-                                                105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
-                                                154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
-                                                -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
-                                                -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
-                                                23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z">
+                                                                    49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
+                                                                    -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
+                                                                    96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
+                                                                    -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
+                                                                    24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
+                                                                    -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
+                                                                    115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
+                                                <path
+                                                    d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
+                                                                    -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
+                                                                    -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
+                                                                    -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
+                                                                    202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
+                                                                    105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
+                                                                    154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
+                                                                    -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
+                                                                    -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
+                                                                    23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z">
                                                 </path>
                                             </g>
                                         </svg>
@@ -220,8 +268,8 @@
 
                             <div class="col-lg-3 col-sm-6 d-flex">
                                 <div class="form-check d-flex ps-0">
-                                    <input class="h-15px w-15px mt-1" type="checkbox" value="1"
-                                        id="manual_roster" name="manual_roster">
+                                    <input class="h-15px w-15px mt-1" type="checkbox" value="1" id="manual_roster"
+                                        name="manual_roster">
                                     <p class="form-check-label text-dark fs-6 ms-2" for="manual_roster">
                                         Manual Roster
                                     </p>
@@ -815,6 +863,93 @@
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
+            $('#airline_id').select2({
+
+                dropdownAutoWidth: true,
+                templateResult: formatAirlineOption,
+                templateSelection: formatAirlineOption,
+                closeOnSelect: false
+            });
+
+            function formatAirlineOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "select all") {
+                    var $option = $('<div class="airline-option">Select All</div>');
+                } else {
+                    var $option = $(
+                        '<div class="airline-option">' +
+                        '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                        '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                        option.text.split('|')[2].trim() +
+                        '</div>'
+                    );
+                }
+                return $option;
+            }
+
+            $('#airline_id').on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+
+
+            $('#airline_id').on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.val()?.length || 0;
+                const allSelected = selectedOptions === allOptions.length;
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                }
+            });
+            
+
+            $(document).ready(function() {
+                $('#airport_id').select2({
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption, // Customize option appearance
+                    templateSelection: formatSelection // Customize selected item
+                });
+
+                // Format options with minimized spacing
+                function formatOption(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 30px 5px 30px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                </div>`
+                    );
+                }
+
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+                    return `${iata} | ${icao}`;
+                }
+            });
+
             function initializeMultiSelect() {
                 $('.multiselect').multiselect({
                     columns: 1,
@@ -871,7 +1006,7 @@
                 });
             });
             $(document).ready(function() {
-                $('.select2').select2();
+                // $('.select2').select2();
                 $('#designation_id').select2();
                 $('#report_id').select2();
                 $('#department_id').select2();

@@ -4,7 +4,6 @@
         OPS Report
     @endsection
     <style>
-
         .input:focus~label,
         input:valid~label,
         select:valid~label,
@@ -15,35 +14,44 @@
             color: black;
             transform: translateY(0%) scale(0.8);
         }
+
         .mt-1-3 {
             margin-top: 0.35rem
         }
+
         .card {
             --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
         }
+
         .disabled {
             pointer-events: none;
             background-color: #e9ecef;
             color: #6c757d;
         }
+
         .d-none {
             display: none;
         }
+
         .disabled-dropdown {
             pointer-events: none;
             opacity: 0.5;
         }
+
         .select2-results__option {
             font-size: 12px
         }
+
         .select2-container .select2-selection--single .select2-selection__rendered {
             margin-top: 2px !important;
             padding-left: 3px !important;
         }
+
         .ms-options-wrap {
             display: flex;
             justify-content: center
         }
+
         #tabreports .select2-container--bootstrap5 .select2-selection__clear {
             right: 1rem !important;
         }
@@ -70,7 +78,8 @@
                             <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}"
                                 data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
                                 <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
-                                <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
+                                <span>{{ $airline->icao }}</span> | {{ $airline->name }}
+                            </option>
                         @endforeach
                     </select>
                 </div>
@@ -404,23 +413,24 @@
 
         $('#airport').on('change', function() {
             const $select = $(this);
-        const allOptions = $select.find('option:not([value="select-all"])');
-        const selectedOptions = $select.val()?.length || 0;
-        const allSelected = selectedOptions === allOptions.length;
+            const allOptions = $select.find('option:not([value="select-all"])');
+            const selectedOptions = $select.val()?.length || 0;
+            const allSelected = selectedOptions === allOptions.length;
 
-        if (allSelected) {
-            $select.find('option[value="select-all"]').prop('selected', true).text("Unselect All");
-        } else {
-            $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
-        }
+            if (allSelected) {
+                $select.find('option[value="select-all"]').prop('selected', true).text("Unselect All");
+            } else {
+                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+            }
 
-        if (selectedOptions > 0) {
-            $select.next('span.select2').find('ul').html(`<li class="select2-selection__choice">${selectedOptions} selected</li>`);
-        }
+            if (selectedOptions > 0) {
+                $select.next('span.select2').find('ul').html(
+                    `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+            }
         });
     });
-    $('#airline_id').select2({
 
+    $('#airline_id').select2({
         dropdownAutoWidth: true,
         templateResult: formatAirlineOption,
         templateSelection: formatAirlineOption,
@@ -456,7 +466,7 @@
         }
     });
 
-    $('#airline_id').on('change', function () {
+    $('#airline_id').on('change', function() {
         const $select = $(this);
         const allOptions = $select.find('option:not([value="select-all"])');
         const selectedOptions = $select.val()?.length || 0;
@@ -469,7 +479,8 @@
         }
 
         if (selectedOptions > 0) {
-            $select.next('span.select2').find('ul').html(`<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+            $select.next('span.select2').find('ul').html(
+                `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
         }
     });
 
