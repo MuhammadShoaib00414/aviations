@@ -2,6 +2,7 @@
 
 namespace App\Models\Admin;
 
+use App\Models\HRM\Employee;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -23,4 +24,9 @@ class StaffAttendance extends Model
         'created_by',
         'updated_by',
     ];
+
+    public function employee()
+    {
+        return $this->belongsTo(Employee::class, 'employee_id');
+    }
 }

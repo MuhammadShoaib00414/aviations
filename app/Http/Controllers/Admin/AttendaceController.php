@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
-use Jenssegers\Agent\Agent;
+use Yajra\DataTables\Facades\DataTables;
 
 
 class AttendaceController extends Controller
@@ -28,13 +28,13 @@ class AttendaceController extends Controller
 //        $ip = "51.158.61.253";
         $ip = $request->ip();
 
-        if (self::checkVpn($ip)) {
-            Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
-            return response()->json([
-                'flasher' =>Flasher::render(),
-                'success' => false,
-            ]);
-        }
+//        if (self::checkVpn($ip)) {
+//            Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
+//            return response()->json([
+//                'flasher' =>Flasher::render(),
+//                'success' => false,
+//            ]);
+//        }
 
 
 
@@ -157,6 +157,104 @@ class AttendaceController extends Controller
 
         return false;
     }
+
+    public function attendanceReport(Request $request)
+    {
+        $attendances = StaffAttendance::with('employee')
+            ->orderBy('employee_id', 'asc')
+            ->get()
+            ->groupBy(function ($attendance) {
+                return $attendance->date . '_' . $attendance->employee_id;
+            });
+        return view('pages.apps.attendance.index', compact('attendances'));
+    }
+
+//    public function getAttendanceData(Request $request)
+//    {
+//        if ($request->ajax()) {
+//            $attendances = StaffAttendance::with('employee')
+//                ->orderBy('employee_id', 'asc')
+//                ->get()
+//                ->groupBy(function ($attendance) {
+//                    return $attendance->date . '_' . $attendance->employee_id;
+//                });
+//
+//            $flattenedData = [];
+//            foreach ($attendances as $group) {
+//                foreach ($group as $index => $row) {
+//                    $flattenedData[] = [
+//                        'id' => $row->id,
+//                        'date' => $row->date,
+//                        'day' => date('l', strtotime($row->date)),
+//                        'staff_name' => $row->employee->name ?? 'N/A',
+//                        'station' => 'FRA' ?? 'N/A',
+//                        'time_in' => $row->time_in,
+//                        'time_out' => $row->time_out,
+//                        'total_hours' => $row->time_in && $row->time_out ? round((strtotime($row->time_out) - strtotime($row->time_in)) / 3600, 2) : 'N/A',
+//                        'updated_by' => $row->updated_by ?? '-',
+//                        'updated_at' => $row->updated_at ? date('Y-m-d H:i:s', strtotime($row->updated_at)) : '-',
+//                        'attendance_info' => '<button data-bs-toggle="modal" data-bs-target="#deviceInfo" class="outline-0 border-0 bg-transparent">
+//                                            <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
+//                                         </button>',
+//                        'action' => '<div class="btn-group btn-group-sm" role="group">
+//                                        <button class="editBtn rounded-start w-45px h-20px">Edit</button>
+//
+//                                        <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
+//
+//                                </div>',
+//                        'rowspan' => $index === 0 ? count($group) : 0 // Only the first entry of each group gets rowspan
+//                    ];
+//                }
+//            }
+//
+//            return response()->json(['data' => $flattenedData]);
+//        }
+//    }
+
+
+
+    public function getAttendanceData(Request $request)
+    {
+        $attendances = StaffAttendance::with('employee')->get()->groupBy('date');
+
+        $formattedAttendances = $attendances->map(function ($attendanceGroup, $groupKey) {
+            $first = $attendanceGroup->first();
+            $rowspan = $attendanceGroup->count();
+
+            return [
+                'date' => $first->date,
+                'day' => date('l', strtotime($first->date)),
+                'rowspan' => $rowspan,
+                'records' => $attendanceGroup->map(function ($attendance) {
+                    return [
+                        'employee_name' => $attendance->employee->name,
+                        'station' => $attendance->station,
+                        'time_in' => $attendance->time_in,
+                        'time_out' => $attendance->time_out,
+                        'hours_worked' => ($attendance->time_in && $attendance->time_out)
+                            ? number_format((strtotime($attendance->time_out) - strtotime($attendance->time_in)) / 3600, 2)
+                            : 'N/A',
+                        'updated_by' => $attendance->updated_by,
+                        'updated_at' => $attendance->updated_at ? $attendance->updated_at->format('Y-m-d H:i:s') : 'N/A',
+                    ];
+                })->values(), 
+            ];
+        })->values();
+
+        $tableHtml = view('pages.apps.attendance.index', compact('formattedAttendances'))->render();
+
+        return response()->json(['html' => $tableHtml]);
+    }
+
+//    public function getAttendanceData(Request $request)
+//    {
+//        $attendances = StaffAttendance::with('employee')->get()->groupBy('date');
+//
+//        return response()->json([
+//            'html' => view('pages.apps.attendance.attendance_table', compact('attendances'))->render()
+//        ]);
+//    }
+
 
 
 
