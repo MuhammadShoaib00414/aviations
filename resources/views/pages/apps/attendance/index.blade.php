@@ -141,52 +141,52 @@
 
 
 
-{{--                @foreach ($attendances as $groupKey => $attendanceGroup)--}}
-{{--                @php--}}
-{{--                    $first = $attendanceGroup->first();--}}
-{{--                    $rowspan = $attendanceGroup->count();--}}
-{{--                @endphp--}}
+            @foreach ($attendances as $groupKey => $attendanceGroup)
+                @php
+                    $first = $attendanceGroup->first();
+                    $rowspan = $attendanceGroup->count();
+                @endphp
 
-{{--                @foreach ($attendanceGroup as $index => $attendance)--}}
-{{--                    <tr>--}}
-{{--                        @if ($index === 0)--}}
-{{--                            <td rowspan="{{ $rowspan }}">{{ $loop->parent->index + 1 }}</td>--}}
-{{--                            <td rowspan="{{ $rowspan }}">{{ $first->date }}</td>--}}
-{{--                            <td rowspan="{{ $rowspan }}">{{ date('l', strtotime($first->date)) }}</td>--}}
-{{--                        @endif--}}
-{{--                        <td> {{ $attendance->employee->name }}</td>--}}
+                @foreach ($attendanceGroup as $index => $attendance)
+                    <tr>
+                        @if ($index === 0)
+                            <td rowspan="{{ $rowspan }}">{{ $loop->parent->index + 1 }}</td>
+                            <td rowspan="{{ $rowspan }}">{{ $first->date }}</td>
+                            <td rowspan="{{ $rowspan }}">{{ date('l', strtotime($first->date)) }}</td>
+                        @endif
+                        <td> {{ $attendance->employee->name }}</td>
 
-{{--                        <td>{{ $attendance->station  }}</td>--}}
-{{--                        <td>{{ $attendance->time_in }}</td>--}}
-{{--                        <td>{{ $attendance->time_out }}</td>--}}
-{{--                        <td>--}}
-{{--                            @if ($attendance->time_in && $attendance->time_out)--}}
-{{--                                {{ number_format((strtotime($attendance->time_out) - strtotime($attendance->time_in)) / 3600, 2) }}--}}
-{{--                            @else--}}
-{{--                                N/A--}}
-{{--                            @endif--}}
-{{--                        </td>--}}
-{{--                        <td>{{ $attendance->updated_by }}</td>--}}
-{{--                        <td>{{ $attendance->updated_at }}</td>--}}
-{{--                        <td class="text-center">--}}
-{{--                            <button data-bs-toggle="modal" data-bs-target="#deviceInfo"--}}
-{{--                                    class="outline-0 border-0 bg-transparent">--}}
-{{--                                <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>--}}
-{{--                            </button>--}}
-{{--                        </td>--}}
-{{--                        <td class="text-center">--}}
-{{--                            <div class="btn-group btn-group-sm" role="group">--}}
-{{--                                @can('Shifts Edit')--}}
-{{--                                    <button class="editBtn rounded-start w-45px h-20px">Edit</button>--}}
-{{--                                @endcan--}}
-{{--                                @can('Shifts Delete')--}}
-{{--                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>--}}
-{{--                                @endcan--}}
-{{--                            </div>--}}
-{{--                        </td>--}}
-{{--                    </tr>--}}
-{{--                @endforeach--}}
-{{--            @endforeach--}}
+                        <td>{{ $attendance->station  }}</td>
+                        <td>{{ $attendance->time_in }}</td>
+                        <td>{{ $attendance->time_out }}</td>
+                        <td>
+                            @if ($attendance->time_in && $attendance->time_out)
+                                {{ number_format((strtotime($attendance->time_out) - strtotime($attendance->time_in)) / 3600, 2) }}
+                            @else
+                                N/A
+                            @endif
+                        </td>
+                        <td>{{ $attendance->updated_by }}</td>
+                        <td>{{ $attendance->updated_at }}</td>
+                        <td class="text-center">
+                            <button data-bs-toggle="modal" data-bs-target="#deviceInfo"
+                                    class="outline-0 border-0 bg-transparent">
+                                <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
+                            </button>
+                        </td>
+                        <td class="text-center">
+                            <div class="btn-group btn-group-sm" role="group">
+                                @can('Shifts Edit')
+                                    <button class="editBtn rounded-start w-45px h-20px">Edit</button>
+                                @endcan
+                                @can('Shifts Delete')
+                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
+                                @endcan
+                            </div>
+                        </td>
+                    </tr>
+                @endforeach
+            @endforeach
 
 
             </tbody>
@@ -387,18 +387,19 @@
                     {{--    }--}}
                     {{--});--}}
 
+
+
                     {{--$.ajax({--}}
                     {{--    url: "{{ route('hr.attendance.data') }}",--}}
                     {{--    type: 'GET',--}}
                     {{--    success: function(response) {--}}
-                    {{--        $('#airline-service-container').html(response.html);--}}
+                    {{--        $('#airline-service-container').html(response.html); // Update the table content dynamically--}}
 
                     {{--        if ($.fn.DataTable.isDataTable('#attendanceTable')) {--}}
                     {{--            $('#attendanceTable').DataTable().destroy();--}}
                     {{--        }--}}
 
-                    {{--        let Airline_Service_tables = $('#attendanceTable').DataTable({--}}
-                    {{--            reportName: "Export Airline Handling Airports",--}}
+                    {{--        $('#attendanceTable').DataTable({--}}
                     {{--            processing: true,--}}
                     {{--            searching: true,--}}
                     {{--            paging: true,--}}
@@ -411,14 +412,14 @@
                     {{--            fixedHeader: true,--}}
                     {{--            scrollX: true,--}}
                     {{--            fixedColumns: {--}}
-                    {{--                leftColumns: 5--}}
+                    {{--                leftColumns: 3--}}
                     {{--            },--}}
                     {{--            ordering: true,--}}
                     {{--            order: [],--}}
                     {{--            columnDefs: [--}}
                     {{--                {--}}
                     {{--                    targets: 0,--}}
-                    {{--                    orderable: false // Disable ordering for the first column--}}
+                    {{--                    orderable: false--}}
                     {{--                },--}}
                     {{--                {--}}
                     {{--                    targets: '_all',--}}
@@ -432,50 +433,42 @@
                     {{--    }--}}
                     {{--});--}}
 
-                    $.ajax({
-                        url: "{{ route('hr.attendance.data') }}",
-                        type: 'GET',
-                        success: function(response) {
-                            $('#airline-service-container').html(response.html); // Update the table content dynamically
 
-                            if ($.fn.DataTable.isDataTable('#attendanceTable')) {
-                                $('#attendanceTable').DataTable().destroy();
-                            }
 
-                            $('#attendanceTable').DataTable({
-                                processing: true,
-                                searching: true,
-                                paging: true,
-                                pageLength: 500,
-                                lengthMenu: [
-                                    [10, 25, 50, 100, 500, -1],
-                                    [10, 25, 50, 100, 500, "All"]
-                                ],
-                                dom: 'lfrtip',
-                                fixedHeader: true,
-                                scrollX: true,
-                                fixedColumns: {
-                                    leftColumns: 5
-                                },
-                                ordering: true,
-                                order: [],
-                                columnDefs: [
-                                    {
-                                        targets: 0,
-                                        orderable: false
-                                    },
-                                    {
-                                        targets: '_all',
-                                        orderable: true
-                                    }
-                                ],
-                            });
-                        },
-                        error: function(xhr, status, error) {
-                            console.error("AJAX Error: ", error);
-                        }
-                    });
+                    {{--$.ajax({--}}
+                    {{--    url: "{{ route('hr.attendance.data') }}",--}}
+                    {{--    type: 'GET',--}}
+                    {{--    success: function(response) {--}}
+                    {{--        console.log("Data received:", response);--}}
+                    {{--        // Clear and update only tbody--}}
+                    {{--        $('#attendanceTable tbody').empty().append(response.html);--}}
 
+                    {{--        // Destroy and reinitialize DataTable--}}
+                    {{--        if ($.fn.DataTable.isDataTable('#attendanceTable')) {--}}
+                    {{--            $('#attendanceTable').DataTable().destroy();--}}
+                    {{--        }--}}
+
+                    {{--        $('#attendanceTable').DataTable({--}}
+                    {{--            processing: true,--}}
+                    {{--            searching: true,--}}
+                    {{--            paging: true,--}}
+                    {{--            pageLength: 50,--}}
+                    {{--            lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],--}}
+                    {{--            dom: 'lfrtip',--}}
+                    {{--            fixedHeader: true,--}}
+                    {{--            scrollX: true,--}}
+                    {{--            ordering: true,--}}
+                    {{--            order: [],--}}
+                    {{--            columnDefs: [--}}
+                    {{--                { targets: 0, orderable: false },--}}
+                    {{--                { targets: '_all', orderable: true }--}}
+                    {{--            ]--}}
+                    {{--        });--}}
+                    {{--    },--}}
+                    {{--    error: function(xhr, status, error) {--}}
+                    {{--        console.error("AJAX Error: ", error);--}}
+                    {{--    }--}}
+                    {{--});--}}
 
 
 

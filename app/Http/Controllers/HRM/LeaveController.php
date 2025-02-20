@@ -1146,7 +1146,9 @@ class LeaveController extends Controller
 
             $leave->status = $request->status;
             $leave->save();
-            return redirect()->back()->with('success', __('Leave successfully updated.'));
+
+            return redirect()->back()->with('success', 'Leave successfully updated.');
+
         }
 
     }
