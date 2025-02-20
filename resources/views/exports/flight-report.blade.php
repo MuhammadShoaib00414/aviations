@@ -29,22 +29,15 @@
 
     <thead>
         <tr>
+            <th></th>
+            <th></th>
             <th>Flight No</th>
             <td><strong>{{ $flight->flight_info }}</strong></td>
             <th>Date</th>
             <td><strong>{{ $flight->flight_datetime ? date('d M Y', strtotime($flight->flight_datetime)) : '' }}</strong>
             </td>
             <th>Airport</th>
-            <td><strong>{{ $flight->departureAirport->iata_code ?? '' }} |
-                    {{ $flight->departureAirport->icao_code ?? '' }}</strong></td>
-            <th>ATA</th>
-            <td><strong>{{ $flight->atd ? date('d M y H:i', strtotime($flight->atd)) : '' }}</strong></td>
-            <th></th>
-            <th colspan="2"> <strong>Company Name</strong></th>
-        </tr>
-        <tr>
-            <td colspan="9"></td> <!-- Empty cells to align the next row -->
-            <td colspan="2">Frankfurt, Germany</td> <!-- Align under "Company Name" -->
+            <td><strong>{{ $flight->departureAirport->iata_code ?? '' }}</strong></td>
         </tr>
     </thead>
     <tbody>
@@ -77,7 +70,7 @@
                 <th colspan="4">Departure</th>
             @endif
             <th></th>
-            <th></th>
+            <th colspan="2"></th>
             {{-- FLIGHT PAX CAPACITY DETAILS START --}}
             @if ($flight->capacity_f != null)
                 <td>
@@ -200,7 +193,7 @@
 
 
             {{-- CONFIGURATION DETAILS START --}}
-            <th colspan="1">Configuration</th>
+            <th colspan="2">Configuration</th>
 
             {{-- CAPACITY F --}}
             @if ($flight->capacity_f != null)
@@ -277,7 +270,7 @@
 
             <td></td>
             {{-- BOOKED PAX START --}}
-            <td>Booked Pax</td>
+            <td colspan="2">Booked Pax</td>
 
             {{-- CAPACITY F --}}
 
@@ -375,7 +368,7 @@
             <td></td>
 
             {{-- ACTUAL PAX START --}}
-            <td>Actual Pax</td>
+            <td colspan="2">Actual Pax</td>
             @if (
                 !empty($flight->capacity_f) ||
                     !empty($flight->capacity_j) ||
@@ -916,32 +909,549 @@
 <table>
     <thead>
         <tr>
+            <th colspan="4"><strong>Other</strong></th>
+            <th></th>
+            <th><strong>Check-In / Boarding</strong></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            @if (!empty($pts->mhb_ahl) || !empty($pts->mhb_ahl) || !empty($pts->mhb_dhr))
+                <td colspan="2"><strong>MHB</strong></td>
+            @else
+                <td colspan="2"></td>
+            @endif
+
+            @if (!empty($pts->mhb_ahl))
+                <td>AHL</td>
+                <td>{{ $pts->mhb_ahl }}</td>
+            @else
+                <td colspan="2"></td>
+            @endif
+
+            <td></td>
+            @if (!empty($pts->ckin_open) || !empty($pts->ckin_closed))
+                <td colspan="2">Check-In</td>
+                @if (!empty($pts->ckin_open))
+                    <td colspan="2">CKIN Open</td>
+                    <td></td>
+                    <td>{{ $pts->ckin_open ? date('H:i', strtotime($pts->ckin_open)) : '' }}</td>
+                @endif
+                @if (!empty($pts->ckin_closed))
+                    <td colspan="2">CKIN Closed</td>
+                    <td colspan="2"></td>
+                    <td> {{ $pts->ckin_closed ? date('H:i', strtotime($pts->ckin_closed)) : '' }}</td>
+                @endif
+            @endif
+
+        </tr>
+
+        <tr>
+            @if (!empty($pts->mhb_ohd))
+                <td colspan="2"></td>
+                <td>OHD</td>
+                <td>{{ $pts->mhb_ohd }}</td>
+            @else
+                <td colspan="2"></td>
+                <td colspan="2"></td>
+            @endif
+
+            <td></td>
+
+            @if (!empty($pts->gate_open) || !empty($pts->crew_at_gate))
+                <td colspan="2">GATE</td>
+
+                @if (!empty($flight->gate))
+                    <td colspan="2"> Boarding Gate</td>
+                    <td colspan="2"></td>
+                    <td> {{ $flight->gate }} </td>
+                @endif
+            @endif
+        </tr>
+
+        <tr>
+            @if (!empty($pts->mhb_dhr))
+                <td colspan="2"></td>
+                <td>DPR</td>
+                <td>{{ $pts->mhb_dhr }}</td>
+            @else
+                <td colspan="2"></td>
+                <td colspan="2"></td>
+            @endif
+            <td></td>
+            @if (!empty($pts->gate_open))
+                <td colspan="2"></td>
+                <td colspan="2">Gate Open</td>
+                <td colspan="2"></td>
+                <td>{{ date('H:i', strtotime($pts->gate_open)) }}</td>
+            @endif
+        </tr>
+
+        @if (!empty($pts->crew_at_gate))
+            <tr>
+                <td colspan="4"></td>
+                <td></td>
+                <td colspan="2"></td>
+                <td colspan="2">Crew At Gate</td>
+                <td colspan="2"></td>
+                <td>{{ date('H:i', strtotime($pts->crew_at_gate)) }}</td>
+            </tr>
+        @endif
+
+        @if (!empty($pts->boarding_start_time) || !empty($pts->pre_boarding_started))
+            <tr>
+                <td colspan="4"></td>
+                <td></td>
+                <td colspan="2">Boarding</td>
+
+                @if (!empty($pts->boarding_start_time))
+                    <td>Boarding Start Time</td>
+                    <td colspan="2"></td>
+
+                    <td>{{ $pts->boarding_start_time ? date('H:i', strtotime($pts->boarding_start_time)) : '' }}</td>
+                @endif
+            </tr>
+        @endif
+
+        @if (!empty($pts->boarding_start_time) || !empty($pts->pre_boarding_started))
+            <tr>
+                <td colspan="4"></td>
+                <td></td>
+                <td colspan="2"></td>
+                @if (!empty($pts->pre_boarding_started))
+                    <td>Pre-Boarding Started</td>
+                    <td colspan="2"></td>
+
+                    <td>{{ $pts->pre_boarding_started ? date('H:i', strtotime($pts->pre_boarding_started)) : '' }}</td>
+                @endif
+            </tr>
+        @endif
+
+        @if (
+            !empty($pts->first_pax_on_board) ||
+                !empty($pts->last_pax_on_board) ||
+                !empty($pts->first_pax_boarding_at_gate) ||
+                !empty($pts->last_pax_boarding_at_gate))
+            <tr>
+                <td colspan="4"></td>
+                <td></td>
+                <td colspan="2"> PAX</td>
+                @if (!empty($pts->first_pax_boarding_at_gate))
+                    <td colspan="2"> 1st PAX Boarded At Gate</td>
+                    <td colspan="2"></td>
+                    <td>{{ $pts && $pts->first_pax_boarding_at_gate ? date('H:i', strtotime($pts->first_pax_boarding_at_gate)) : '' }}
+                    </td>
+                @endif
+            </tr>
+            @if (!empty($pts->last_pax_boarding_at_gate))
+                <tr>
+                    <td colspan="4"></td>
+                    <td></td>
+                    <td colspan="2"></td>
+                    <td colspan="2">Last PAX Boarded At Gate</td>
+                    <td colspan="2"></td>
+                    <td>{{ $pts && $pts->last_pax_boarding_at_gate ? date('H:i', strtotime($pts->last_pax_boarding_at_gate)) : '' }}
+                    </td>
+                </tr>
+            @endif
+
+            @if (!empty($pts->first_pax_on_board))
+                <tr>
+                    <td colspan="4"></td>
+                    <td></td>
+                    <td colspan="2"></td>
+                    <td colspan="2">1st PAX On Borad</td>
+                    <td colspan="2"></td>
+                    <td>{{ $pts && $pts->first_pax_on_board ? date('H:i', strtotime($pts->first_pax_on_board)) : '' }}
+                    </td>
+                </tr>
+            @endif
+
+            @if (!empty($pts->last_pax_on_board))
+                <tr>
+                    <td colspan="4"></td>
+                    <td></td>
+                    <td colspan="2"></td>
+                    <td colspan="2">Last PAX On Borad</td>
+                    <td colspan="2"></td>
+                    <td>{{ $pts && $pts->last_pax_on_board ? date('H:i', strtotime($pts->last_pax_on_board)) : '' }}
+                    </td>
+                </tr>
+            @endif
+        @endif
+
+    </tbody>
+</table>
+
+<table>
+    <thead>
+        <tr>
+            <th><strong>RAMP</strong></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!empty($trc->before_arrival) || !empty($trc->before_departure) || !empty($trc->after_departure))
+            <tr>
+                <td>F.O.D.</td>
+
+                @if (!empty($trc->before_arrival))
+                    <td colspan="2">Before Arrival</td>
+                    <td>{{ date('H:i', strtotime($trc->before_arrival)) }}</td>
+                @endif
+            </tr>
+
+            @if (!empty($trc->before_departure))
+                <tr>
+                    <td></td>
+                    <td colspan="2">Before Departure</td>
+                    <td>{{ date('H:i', strtotime($trc->before_departure)) }}</td>
+                </tr>
+            @endif
+
+            @if (!empty($trc->after_departure))
+                <tr>
+                    <td></td>
+                    <td colspan="2">After Departure</td>
+                    <td>{{ date('H:i', strtotime($trc->after_departure)) }}</td>
+                </tr>
+            @endif
+        @endif
+
+        {{-- JETWAY --}}
+
+        @if (
+            !empty($pts->jetway_steps) ||
+                !empty($pts->jetway_on) ||
+                !empty($pts->back_steps_used) ||
+                !empty($pts->jetway_steps_off))
+            <tr>
+                <td>Jetway</td>
+                @if (!empty($pts->jetway_steps))
+                    <td colspan="2">Jetway / Steps</td>
+                    <td>{{ $pts->jetway_steps }}</td>
+                @endif
+            </tr>
+
+
+            @if (!empty($pts->jetway_on))
+                <tr>
+                    <td></td>
+                    <td colspan="2">Jetway On</td>
+                    <td>{{ date('H:i', strtotime($pts->jetway_on)) }}</td>
+                </tr>
+            @endif
+
+
+            @if (!empty($pts->back_steps_used))
+                <tr>
+                    <td></td>
+                    <td colspan="2">Back Steps Used</td>
+                    <td>{{ $pts->back_steps_used }}</td>
+                </tr>
+            @endif
+
+
+            @if (!empty($pts->jetway_steps_off))
+                <tr>
+                    <td></td>
+                    <td colspan="2"> Jetway/Steps Off</td>
+                    <td>{{ date('H:i', strtotime($pts->jetway_steps_off)) }}</td>
+                </tr>
+            @endif
+
+        @endif
+
+        {{-- PAX --}}
+        @if (!empty($pts->first_pax_off) || !empty($pts->last_pax_off))
+            <tr>
+                <td>PAX</td>
+
+                @if (!empty($pts->first_pax_off))
+                    <td colspan="2">First PAX Off</td>
+                    <td>{{ $pts && $pts->first_pax_off ? date('H:i', strtotime($pts->first_pax_off)) : '' }}</td>
+                @endif
+
+            </tr>
+
+            @if (!empty($pts->last_pax_off))
+                <tr>
+                    <td></td>
+                    <td colspan="2">Last PAX Off</td>
+                    <td>{{ $pts && $pts->last_pax_off ? date('H:i', strtotime($pts->last_pax_off)) : '' }}</td>
+                </tr>
+            @endif
+        @endif
+        {{-- PAX End --}}
+
+        {{-- Cleaning --}}
+        @if (!empty($pts->clearners_on_board) || !empty($pts->clearners_off_board))
+            <tr>
+                <td>Cleaning</td>
+                @if (!empty($pts->clearners_on_board))
+                    <td colspan="2">Clearners On Board</td>
+                    <td> {{ $pts && $pts->clearners_on_board ? date('H:i', strtotime($pts->clearners_on_board)) : '' }}
+                    </td>
+                @endif
+
+            </tr>
+
+            @if (!empty($pts->clearners_off_board))
+                <tr>
+                    <td></td>
+                    <td colspan="2">Cleaners Off</td>
+                    <td>{{ $pts && $pts->clearners_off_board ? date('H:i', strtotime($pts->clearners_off_board)) : '' }}
+                    </td>
+                </tr>
+            @endif
+        @endif
+        {{-- Cleaning End --}}
+
+        {{-- Fueling --}}
+        @if (!empty($pts->fueling_start) || !empty($pts->fueling_completed))
+            <tr>
+                <td>Fueling</td>
+                @if (!empty($pts->fueling_start))
+                    <td colspan="2">Started</td>
+                    <td>{{ date('H:i', strtotime($pts->fueling_start)) }}</td>
+                @endif
+
+            </tr>
+
+            @if (!empty($pts->fueling_completed))
+                <tr>
+                    <td></td>
+                    <td colspan="2">Completed</td>
+                    <td>{{ date('H:i', strtotime($pts->fueling_completed)) }}</td>
+                </tr>
+            @endif
+        @endif
+        {{-- Fueling End --}}
+
+
+        {{-- BAGGAGE --}}
+        @if (
+            !empty($pts->first_bag_loaded) ||
+                !empty($pts->last_bag_loaded) ||
+                !empty($pts->first_bag_offloaded) ||
+                !empty($pts->last_bag_offloaded) ||
+                !empty($pts->bag_search_started) ||
+                !empty($pts->bag_search_finished) ||
+                !empty($pts->cabin_bags_at_checkin) ||
+                !empty($pts->cabin_bags_at_gate) ||
+                !empty($pts->gate_bags_collects_by_loading_team))
+
+            <tr>
+                <td>Baggage</td>
+                @if (!empty($pts->first_bag_loaded))
+                    <td colspan="2">1st Bag Loaded</td>
+                    <td>{{ $pts && $pts->first_bag_loaded ? date('H:i', strtotime($pts->first_bag_loaded)) : '' }}
+                    </td>
+                @endif
+
+            </tr>
+
+            @if (!empty($pts->last_bag_loaded))
+                <tr>
+                    <td></td>
+                    <td colspan="2">Last Bag Loaded</td>
+                    <td>{{ $pts && $pts->last_bag_loaded ? date('H:i', strtotime($pts->last_bag_loaded)) : '' }}
+                    </td>
+                </tr>
+            @endif
+
+            @if (!empty($pts->bag_search_started))
+                <tr>
+                    <td></td>
+                    <td colspan="2">1st Bag Offloaded</td>
+                    <td>{{ $pts && $pts->first_bag_offloaded ? date('H:i', strtotime($pts->first_bag_offloaded)) : '' }}
+                    </td>
+                </tr>
+            @endif
+
+            @if (!empty($pts->last_bag_offloaded))
+                <tr>
+                    <td></td>
+                    <td colspan="2">Last Bag Offloaded</td>
+                    <td>{{ $pts && $pts->last_bag_offloaded ? date('H:i', strtotime($pts->last_bag_offloaded)) : '' }}
+                    </td>
+                </tr>
+            @endif
+
+            @if (!empty($pts->bag_search_started))
+                <tr>
+                    <td></td>
+                    <td colspan="2">Bag Search Started</td>
+                    <td>{{ $pts && $pts->bag_search_started ? date('H:i', strtotime($pts->bag_search_started)) : '' }}
+                    </td>
+                </tr>
+            @endif
+
+            @if (!empty($pts->bag_search_finished))
+                <tr>
+                    <td></td>
+                    <td colspan="2">Bag Search Finished</td>
+                    <td>{{ $pts && $pts->bag_search_finished ? date('H:i', strtotime($pts->bag_search_finished)) : '' }}
+                    </td>
+                </tr>
+            @endif
+
+            @if (!empty($pts->cabin_bags_at_checkin))
+                <tr>
+                    <td></td>
+                    <td colspan="2">Cabin Bags At Check-In</td>
+                    <td>{{ $pts && $pts->cabin_bags_at_checkin ? date('H:i', strtotime($pts->cabin_bags_at_checkin)) : '' }}
+                    </td>
+                </tr>
+            @endif
+
+            @if (!empty($pts->cabin_bags_at_gate))
+                <tr>
+                    <td></td>
+                    <td colspan="2">Cabin Bags At Gate</td>
+                    <td>{{ $pts && $pts->cabin_bags_at_gate ? date('H:i', strtotime($pts->cabin_bags_at_gate)) : '' }}
+                    </td>
+                </tr>
+            @endif
+
+            @if (!empty($pts->gate_bags_collects_by_loading_team))
+                <tr>
+                    <td></td>
+                    <td colspan="2">Gate Bage Collect By Loading Team</td>
+                    <td>{{ $pts && $pts->gate_bags_collects_by_loading_team ? date('H:i', strtotime($pts->gate_bags_collects_by_loading_team)) : '' }}
+                    </td>
+                </tr>
+            @endif
+
+        @endif
+        {{-- BAGGAGE ENd --}}
+
+        {{-- CATERING --}}
+        @if (!empty($pts->catering_start) || !empty($pts->catering_end))
+            <tr>
+                <td>Catering</td>
+
+                @if (!empty($pts->catering_start))
+                <td></td>
+                    <td colspan="2">Catering Loading Started</td>
+                    <td>{{ date('H:i', strtotime($pts->catering_start)) }}</td>
+                @endif
+
+            </tr>
+
+            @if (!empty($pts->catering_end))
+                <tr>
+                    <td></td>
+                    <td colspan="2">Catering Loading Completed</td>
+                    <td>{{ date('H:i', strtotime($pts->catering_end)) }}</td>
+                </tr>
+            @endif
+
+        @endif
+        {{-- CATERING End --}}
+
+        {{-- OTHER --}}
+        @if (
+            !empty($pts->all_doors_closed) ||
+                !empty($pts->tug_connected) ||
+                (!empty($pts->final_walk_around) ||
+                    !empty($pts->pilot_headset) ||
+                    !empty($pts->ready_to_go) ||
+                    !empty($pts->pushback)) ||
+                !empty($pts->loadsheet_on_board))
+
+            <tr>
+                <td>Other</td>
+
+                @if (!empty($pts->loadsheet_on_board))
+                    <td colspan="2">Loadsheet On Board</td>
+                    <td>{{ date('H:i', strtotime($pts->loadsheet_on_board)) }}</td>
+                @endif
+
+            </tr>
+
+            @if (!empty($pts->all_doors_closed))
+            <tr>
+                <td></td>
+                <td colspan="2">All Doors Closd</td>
+                <td>{{ date('H:i', strtotime($pts->all_doors_closed)) }}</td>
+            </tr>
+            @endif
+
+            @if (!empty($pts->tug_connected))
+            <tr>
+                <td></td>
+                <td colspan="2">TUG Connected</td>
+                <td>{{ date('H:i', strtotime($pts->tug_connected)) }}</td>
+            </tr>
+            @endif
+
+            @if (!empty($pts->final_walk_around))            
+            <tr>
+                <td></td>
+                <td colspan="2">Final Walk Around</td>
+                <td>{{ date('H:i', strtotime($pts->final_walk_around)) }}</td>
+            </tr>
+            @endif
+
+            @if (!empty($pts->pilot_headset))
+            <tr>
+                <td></td>
+                <td colspan="2">Pilot Headset</td>
+                <td>{{ date('H:i', strtotime($pts->pilot_headset)) }}</td>
+            </tr>
+            @endif
+
+            @if (!empty($pts->ready_to_go))            
+            <tr>
+                <td></td>
+                <td colspan="2">Ready To Go</td>
+                <td>{{ date('H:i', strtotime($pts->ready_to_go)) }}</td>
+            </tr>
+            @endif
+
+            @if (!empty($pts->pushback))            
+            <tr>
+                <td></td>
+                <td colspan="2">Pushback</td>
+                <td>{{ date('H:i', strtotime($pts->pushback)) }}</td>
+            </tr>
+            @endif
+        @endif
+
+    </tbody>
+</table>
+
+<table>
+    <thead>
+        <tr>
             <th colspan="12">
-               <strong>FHR Details</strong> 
+                <strong>Feedback - Check-In / Gate /
+                    Ramp / Other</strong>
             </th>
         </tr>
     </thead>
     <tbody>
         @foreach ($fhr as $record)
-        <tr>
-            <td colspan="12">
-                <strong><label>{{ $record->name }}</label></strong>
-            </td>
-        </tr>
-        
-        @php
-            // Split text into chunks of approx 100 characters (adjust as needed)
-            $chunks = str_split($record->value, 125);
-        @endphp
+            <tr></tr>
+            <tr>
+                <td colspan="12">
+                    <strong><label>{{ $record->name }}</label></strong>
+                </td>
+            </tr>
 
-        @foreach ($chunks as $chunk)
-        <tr>
-            <td colspan="12">
-                <textarea style="width: 100%; height: auto; min-height: 50px; white-space: pre-wrap;">{{ $chunk }}</textarea>
-            </td>
-        </tr>
-        @endforeach
 
+            @php
+                // Split text into chunks of approx 100 characters (adjust as needed)
+                $chunks = str_split($record->value, 125);
+            @endphp
+
+            @foreach ($chunks as $chunk)
+                <tr>
+                    <td colspan="12">
+                        <textarea style="width: 100%; height: auto; min-height: 50px; white-space: pre-wrap;">{{ $chunk }}</textarea>
+                    </td>
+                </tr>
+            @endforeach
         @endforeach
     </tbody>
 </table>
