@@ -47,7 +47,7 @@ class SettingsTemplateController extends Controller
             ['title' => 'Calender', 'key' => 'calender'],
             ['title' => 'My Leaves', 'key' => 'my_leaves'],
             ['title' => 'Upcoming Holidays', 'key' => 'upcoming_holidays'],
-            ['title' => 'Aleem', 'key'=>'aleem'],
+            ['title' => 'OTP', 'key'=>'OTP'],
         ];
 
         return view('pages.apps.settings.create', [
