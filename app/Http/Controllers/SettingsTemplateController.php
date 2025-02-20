@@ -11,18 +11,18 @@ class SettingsTemplateController extends Controller
     public function index()
     {
         $templates = SettingsTemplate::with('role')->latest()->get();
-        
+
         return view('pages.apps.settings.index', [
             'templates' => $templates
         ]);
     }
-    
+
     public function create()
     {
         $roles = ModelsRole::all();
         // Get used role IDs
         $usedRoleIds = SettingsTemplate::pluck('role_id')->toArray();
-        
+
         // Filter roles as before, but keep all roles
         $filteredRoles = $roles->filter(function ($role) {
             return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
@@ -31,7 +31,7 @@ class SettingsTemplateController extends Controller
             $role->has_template = in_array($role->id, $usedRoleIds);
             return $role;
         });
-    
+
         $sections = [
             ['title' => 'Safety & Security', 'key' => 'safety_security'],
             ['title' => 'Read & Sign', 'key' => 'read_sign'],
@@ -47,8 +47,9 @@ class SettingsTemplateController extends Controller
             ['title' => 'Calender', 'key' => 'calender'],
             ['title' => 'My Leaves', 'key' => 'my_leaves'],
             ['title' => 'Upcoming Holidays', 'key' => 'upcoming_holidays'],
+            ['title' => 'Aleem', 'key'=>'aleem'],
         ];
-    
+
         return view('pages.apps.settings.create', [
             'roles' => $filteredRoles,
             'sections' => $sections
@@ -71,34 +72,34 @@ class SettingsTemplateController extends Controller
             'sections' => 'array',
             'logout_time' => 'required|integer'
         ]);
-    
+
         $templateSections = collect($request->input('sections', []))->map(function ($section) {
             return [
-                'title' => $section['title'] ?? '', 
+                'title' => $section['title'] ?? '',
                 'status' => $section['status'] ?? false,
                 'position' => $section['position'] ?? null
             ];
         })->toArray();
-    
+
         $settingsTemplate = SettingsTemplate::create([
             'template_name' => $validatedData['template_name'],
             'role_id' => $validatedData['role_id'],
             'template_sections' => $templateSections,
             'logout_time' => $validatedData['logout_time']
         ]);
-    
+
         return redirect()->route('admin.settings.index')
                         ->with('success', 'Template created successfully');
     }
-    
+
     public function edit($id)
     {
         $template = SettingsTemplate::findOrFail($id);
-        
+
         $roles = ModelsRole::all();
         // Get used role IDs
         $usedRoleIds = SettingsTemplate::pluck('role_id')->toArray();
-        
+
         // Filter roles and mark used ones
         $filteredRoles = $roles->filter(function ($role) {
             return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
@@ -106,7 +107,7 @@ class SettingsTemplateController extends Controller
             $role->has_template = in_array($role->id, $usedRoleIds);
             return $role;
         });
-    
+
         $sections = [
             ['title' => 'Safety & Security', 'key' => 'safety_security'],
             ['title' => 'Read & Sign', 'key' => 'read_sign'],
@@ -123,20 +124,20 @@ class SettingsTemplateController extends Controller
             ['title' => 'My Leaves', 'key' => 'my_leaves'],
             ['title' => 'Upcoming Holidays', 'key' => 'upcoming_holidays'],
         ];
-    
+
         return view('pages.apps.settings.edit', [
             'template' => $template,
             'roles' => $filteredRoles,
             'sections' => $sections
         ]);
     }
-    
-    
+
+
     public function destroy($id)
     {
         $template = SettingsTemplate::findOrFail($id);
         $template->delete();
-    
+
         return redirect()->route('admin.settings.index')->with('success', 'Template deleted successfully');
     }
 
@@ -149,12 +150,12 @@ class SettingsTemplateController extends Controller
             'role_id' => 'required|exists:roles,id',
             'sections' => 'array',
             'logout_time' => 'required|integer'
-            
+
         ]);
 
         $templateSections = collect($request->input('sections', []))->map(function ($section) {
             return [
-                'title' => $section['title'] ?? '', 
+                'title' => $section['title'] ?? '',
                 'status' => $section['status'] ?? false,
                 'position' => $section['position'] ?? null
             ];
