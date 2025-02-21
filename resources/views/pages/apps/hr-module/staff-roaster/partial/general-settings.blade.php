@@ -8,7 +8,7 @@
 @endphp
 
  @if (isset($airportid))
- 
+
 
 <div class="table-responsive">
     <table class="table tableStandard my-2">
@@ -126,7 +126,7 @@
 
                 <tr>
                     <td style="padding: 3px 8px!important;width:25%">
-                        <div class="BlueBg text-light py-1 rounded me-2 w-55px">
+                        <div class="BlueBg text-light py-1 rounded text-center me-2 w-55px">
                             {{ $i++ }}. Flight</div>
                     </td>
                     <td style="padding: 3px 8px!important;text-align:start !important">

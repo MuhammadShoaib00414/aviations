@@ -11,7 +11,7 @@
             .tableStandard td,
             #tabgeneral td,
             .airlineDetailsTable td {
-                text-align: center !important;
+                text-align: center;
             }
 
             .select2-results__option {
@@ -917,7 +917,7 @@
                         `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
                 }
             });
-            
+
 
             $(document).ready(function() {
                 $('#airport_id').select2({
