@@ -69,7 +69,7 @@
 
     <div class="col">
         <div class="d-flex justify-content-end">
-            <img class="w-90px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
+            <img class="mw-80px mh-35px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
         </div>
     </div>
 
