@@ -3,17 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Role;
-use App\Models\SettingsTemplate;
 use Illuminate\Http\Request;
+use App\Models\SettingsTemplate;
+use App\Models\ClientConfiguration;
 use Spatie\Permission\Models\Role as ModelsRole;
+
 class SettingsTemplateController extends Controller
 {
     public function index()
     {
         $templates = SettingsTemplate::with('role')->latest()->get();
-
+        $logo = ClientConfiguration::first();
         return view('pages.apps.settings.index', [
-            'templates' => $templates
+            'templates' => $templates, 'logo' => $logo
         ]);
     }
 

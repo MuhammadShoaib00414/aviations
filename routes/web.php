@@ -40,9 +40,8 @@ use App\Http\Controllers\OTPNetworkController;
 use App\Http\Controllers\HRM\CompanyController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
 use App\Http\Controllers\AircraftTypeController;
-use App\Http\Controllers\Admin\OtherOperatorController;
-
 use App\Http\Controllers\FlightNumberController;
+
 use App\Http\Controllers\HRM\DocumentController;
 use App\Http\Controllers\HRM\EmployeeController;
 use App\Http\Controllers\HRM\LocationController;
@@ -58,6 +57,7 @@ use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\SystemSecurityController;
+use App\Http\Controllers\Admin\AttendaceController;
 use App\Http\Controllers\Admin\LeaveTypeController;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\HRM\StaffReportController;
@@ -65,31 +65,31 @@ use App\Http\Controllers\LicenseApprovalController;
 
 use App\Http\Controllers\Admin\DepartmentController;
 
-use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
-
-
 use App\Http\Controllers\Admin\TurnAroundController;
+
+
 use App\Http\Controllers\RolesPermissionsController;
+use App\Http\Controllers\SettingsTemplateController;
 use App\Http\Controllers\Admin\FlightStaffController;
 use App\Http\Controllers\Admin\FlightWatchController;
 use App\Http\Controllers\Admin\OrganizationController;
+use App\Http\Controllers\ClientconfigrationController;
 use App\Http\Controllers\MasterAircraftTypeController;
 use App\Http\Controllers\Occ\FlightScheduleController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
-use App\Http\Controllers\TelephoneDirectoryController;
 
+use App\Http\Controllers\TelephoneDirectoryController;
 use App\Http\Controllers\Admin\FlightTrackerController;
+use App\Http\Controllers\Admin\OtherOperatorController;
 use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
+
 use App\Http\Controllers\Admin\LeaveHierarchyController;
 use App\Http\Controllers\StaffModulePermissionController;
-
 use App\Http\Controllers\EmailNotificationGroupController;
-use App\Http\Controllers\Admin\AdminFlightNumberController;
-use App\Http\Controllers\SettingsTemplateController;
 
-use App\Http\Controllers\Admin\AttendaceController;
+use App\Http\Controllers\Admin\AdminFlightNumberController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -352,6 +352,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::post('/save-contacts', [AirlineController::class, 'saveContacts'])->name('admin.save.contacts');
     Route::post('/admin/delete-contact', [AirlineController::class, 'deleteContact'])->name('admin.delete.contact');
+
+    Route::get('/upload', [ClientconfigrationController::class, 'create'])->name('upload.form');
+    Route::post('/upload', [ClientconfigrationController::class, 'store'])->name('upload.save');
+
 
     Route::name('hr.')->group(function () {
         // Route::resource('/hr/staff', StaffController::class);
@@ -1834,6 +1838,7 @@ Route::get('flightaware/{flight_id}', function ($flight_id) {
 });
 
 use App\Http\Controllers\Apps\PermissionManagementController;
+use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 use App\Http\Controllers\HRM\DepartmentController as MainDepartmentController;
 
 Route::get('assign-role-to-user/{id}', function ($id) {
