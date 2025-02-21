@@ -22,10 +22,18 @@
                     </h4>
                 </div>
             </div>
+
+            @php
+                use App\Models\ClientConfiguration; // Add this line
+                $logo = ClientConfiguration::first();
+            @endphp
+
             <div class="col-lg-2 col-sm-6">
                 <div class="d-flex justify-content-end">
-                    <img src="{{ asset('storage/uploads/sample/logo_gsrm.png') }}" height="50px">
+                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
+                        height="70px" width="150px">
                 </div>
+
             </div>
         </div>
 
