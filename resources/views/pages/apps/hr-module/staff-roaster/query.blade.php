@@ -3,17 +3,9 @@
         <div class="card-body py-3 px-5">
             <div class="row justify-content-center">
 
-                <div class="col-lg-2 col-sm-6 mt-3 px-2">
+                <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">Airport</label>
                     <div class="input-group">
-                        {{-- <select name="airport_ids[]" id="airport_field_id" class="airport_field_id input rounded h-25px"
-                            multiple>
-
-                            @foreach ($handling_airlines as $airports)
-                                <option value="{{ $airports->id }}"> {{ $airports->icao_code }} |
-                                    {{ $airports->iata_code }}</option>
-                            @endforeach
-                        </select> --}}
                         <select class="input rounded h-25px" id="airport_field_id" name="airport_ids[]"
                             data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
                             multiple="multiple">
@@ -27,7 +19,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="col-lg-2 col-sm-6 mt-3 px-2">
+                <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">Staff</label>
                     <div class="input-group">
                         <select name="staff_ids[]" class="staff_field_id input rounded h-25px" id="staff_field_id"
@@ -40,7 +32,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="col-lg-2 col-sm-6 mt-3 px-2">
+                <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">Condition</label>
                     <div class="input-group d-flex">
                         <select name="condition_ids[]" id="condition_field_id"
@@ -52,7 +44,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="col-lg-1 col-sm-6 mt-3 px-2">
+                <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">SLA</label>
                     <div class="input-group">
                         <select name="sla_ids[]" id="sla_field_id" class="sla_field_id input rounded h-25px" multiple>
@@ -62,17 +54,9 @@
                         </select>
                     </div>
                 </div>
-                <div class="col-lg-2 col-sm-6 mt-3 px-2">
+                <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">Airline</label>
                     <div class="input-group">
-                        {{-- <select name="airline_ids[]" id="airline_field_id" multiple
-                            class="multiselect input rounded h-25px">
-                            @foreach ($airlines as $airline)
-                                <option value="{{ $airline->id }}">
-                                    {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
-                                </option>
-                            @endforeach
-                        </select> --}}
                         <select autocomplete="off" class="input rounded" name="airline_ids[]"
                             data-close-on-select="false" data-placeholder="Select Airline" data-allow-clear="true"
                             id="airline_field_id" multiple="multiple">
@@ -88,7 +72,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="col-lg-1 col-sm-6 mt-3 px-2">
+                <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">Shift</label>
                     <div class="input-group">
 
@@ -102,14 +86,14 @@
 
                     </div>
                 </div>
-                <div class="col-lg-1 col-sm-6 mt-3 px-2">
+                <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">Start Date</label>
                     <div class="input-group">
                         <input id="startTime" name="text" autocomplete="off"
                             class="input rounded h-25px datetimepicker-input" value="">
                     </div>
                 </div>
-                <div class="col-lg-1 col-sm-6 mt-3 px-2">
+                <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">End Date</label>
                     <div class="input-group">
                         <input id="endTime" name="text" autocomplete="off"

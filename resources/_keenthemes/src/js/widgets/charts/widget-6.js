@@ -35,21 +35,22 @@ var KTChartsWidget6 = function () {
             plotOptions: {
                 bar: {
                     borderRadius: 0,
+                    columnWidth: ['35%'],
                     vertical: true,
                     distributed: true,
                     barHeight: 50,
                     dataLabels: {
-                        position: 'bottom' // use 'bottom' for left and 'top' for right align(textAnchor)
-                    }
+				        position: 'bottom' // use 'bottom' for left and 'top' for right align(textAnchor)
+			        }
                 }
             },
             // dataLabels: {  // Docs: https://apexcharts.com/docs/options/datalabels/
             //     enabled: true,
             //     textAnchor: 'start',
             //     offsetX: -25,
-            // 	formatter: function (val) {
-            // 		return val + ' mins';
-            // 	}
+			// 	formatter: function (val) {
+			// 		return val + ' mins';
+			// 	}
             // },
             legend: {
                 show: false
@@ -66,8 +67,8 @@ var KTChartsWidget6 = function () {
                     }
                 },
                 axisBorder: {
-                    show: false
-                }
+					show: false
+				}
             },
             yaxis: {
                 labels: {

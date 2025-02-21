@@ -82,11 +82,11 @@
 
                             {{-- Minimun Not Met --}}
                             @if ($totalStaffMin < $totalStaffAct )
-                                <div class="greenBtn rounded py-1 min-w-90px">
+                                <div class="greenBtn rounded py-1  text-center min-w-90px">
                                     Requirement Met
                                 </div>
                             @else
-                                <div class="deleteBtn rounded py-1 min-w-90px">
+                                <div class="deleteBtn rounded py-1  text-center min-w-90px">
                                     Minimum Not Met
                                 </div>
                             @endif
@@ -96,19 +96,19 @@
                             <!-- Service Information -->
                             <div class="d-flex align-items-center w-100">
                                 <div class="w-125px fs-8 text-start">Station:</div>
-                                <div class="bg-warning text-light py-1 rounded me-2 w-75">
+                                <div class="bg-warning text-light py-1 rounded text-center me-2 w-75">
                                     {{ $airport_name->iata_code ?? 'N/A' }}
                                 </div>
                             </div>
                             <div class="d-flex align-items-center w-100 mt-4">
                                 <div class="w-125px fs-8 text-start">Service Type:</div>
-                                <div class="darkbluebg text-light py-1 rounded me-2 w-75">
+                                <div class="darkbluebg text-light py-1 rounded text-center me-2 w-75">
                                     {{ $service?->arrival_service == 1 ? 'ARRIVAL' : 'DEPARTURE' }}
                                 </div>
                             </div>
                             <div class="d-flex align-items-center w-100 mt-4">
                                 <div class="w-100px fs-8 text-start">STA/PTA:</div>
-                                <div class="darkbluebg text-light py-1 rounded me-2 ms-1 w-55px">
+                                <div class="darkbluebg text-light py-1 rounded text-center me-2 ms-1 w-55px">
                                     {{ $service?->arrival_service == 1 ? 'STA' : 'STD' }}
                                 </div>
                                 <div class="text-warning fs-8">
@@ -187,23 +187,23 @@
                                     <tr data-bs-toggle="collapse" data-bs-target="#collapse_{{ $flightt->id }}"
                                         aria-expanded="false" aria-controls="collapse_{{ $flightt->id }}"
                                         class="cursor-pointer">
-                                        <td>{{ $j++ }}</td>
+                                        <td class=" text-center">{{ $j++ }}</td>
                                         <td>{{ $service_name->abbr ?? 'N/A' }}</td>
                                         <td>
-                                            {{ $employeeroster && $employeeroster->time_in 
-                                                ? \Carbon\Carbon::parse($employeeroster->time_in)->format('j-M-y H:i') 
+                                            {{ $employeeroster && $employeeroster->time_in
+                                                ? \Carbon\Carbon::parse($employeeroster->time_in)->format('j-M-y H:i')
                                                 : '' }}
                                         </td>
                                         <td>
-                                            {{ $employeeroster && $employeeroster->time_out 
-                                                ? \Carbon\Carbon::parse($employeeroster->time_out)->format('j-M-y H:i') 
+                                            {{ $employeeroster && $employeeroster->time_out
+                                                ? \Carbon\Carbon::parse($employeeroster->time_out)->format('j-M-y H:i')
                                                 : '' }}
                                         </td>
 
-                                        <td>{{ $durationDifference ?? '0' }}</td>
-                                        <td>{{ $service_sla_data->dep_staff_req ?? '0' }}</td>
-                                        <td>{{ $service_sla_data->dep_staff_min ?? '0' }}</td>
-                                        <td>{{ $employeeCount ?? '0' }}</td>
+                                        <td class=" text-center">{{ $durationDifference ?? '0' }}</td>
+                                        <td class=" text-center">{{ $service_sla_data->dep_staff_req ?? '0' }}</td>
+                                        <td class=" text-center">{{ $service_sla_data->dep_staff_min ?? '0' }}</td>
+                                        <td class=" text-center">{{ $employeeCount ?? '0' }}</td>
                                     </tr>
                                     @php
                                         $employees = \DB::table('roster_service_employee')
@@ -238,21 +238,21 @@
                                                                 $diffInHoursAndMinutes = $timeOut->diff($timeIn)->format('%h:%i');
                                                             @endphp
                                                             <tr>
-                                                                <td>{{ $index + 1 }}</td>
+                                                                <td class="">{{ $index + 1 }}</td>
                                                                 <td class="d-flex">
                                                                     <div
-                                                                        class="bg-warning text-light py-1 rounded w-40px me-2">
+                                                                        class="bg-warning text-light py-1 rounded text-center w-40px me-2">
                                                                         {{ $airport_name->iata_code ?? 'N/A' }}</div>
                                                                     <div class="fs-8 w-150px text-start mx-2 text-nowrap ">
                                                                         {{ $employee?->first_name }}
                                                                         {{ $employee?->last_name }}</div>
                                                                     <div
-                                                                        class="bg-danger text-light py-1 rounded w-125px">
+                                                                        class="bg-danger text-light py-1 rounded text-center w-125px">
                                                                         Manually Rostered</div>
                                                                 </td>
                                                                 <td>{{ \Carbon\Carbon::parse($emp->sla_time_in )->format('j-M-y H:i') }}</td>
                                                                 <td>{{ \Carbon\Carbon::parse($emp->sla_time_out  )->format('j-M-y H:i') }}</td>
-                                                                <td>{{ $diffInHoursAndMinutes }}</td>
+                                                                <td class=" text-center">{{ $diffInHoursAndMinutes }}</td>
                                                                 {{-- <td></td> --}}
                                                             </tr>
                                                         @endforeach

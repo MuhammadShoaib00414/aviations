@@ -16,8 +16,8 @@
                     <div id="dynamicRowsMultiple">
                         <div class="row data-row">
                             <div class="row px-3">
-                                <div class="col-sm-2 px-1">
-                                    <label>Airports</label>
+                                <div class="col-sm-2 px-1 mt-3">
+                                    <label class="mb-0">Airports</label>
                                     <select name="handling_airport" id="handling_airport" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" onchange="loadEmployees(this.value)">
                                         <option value="" selected disabled>SELECT</option>
                                         @foreach ($handling_airlines as $handling_airline)
@@ -27,8 +27,8 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-sm-2 px-1">
-                                    <label>Flights</label>
+                                <div class="col-sm-2 px-1 mt-3">
+                                    <label class="mb-0">Flights</label>
                                     <select name="flight[]" id="flight" autocomplete="off" data-control="select2" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                         <option value="" selected>SELECT</option>
                                         @foreach ($flights as $flight)
@@ -38,15 +38,15 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-sm-2 px-1">
-                                    <label>Staff</label>
+                                <div class="col-sm-2 px-1 mt-3">
+                                    <label class="mb-0">Staff</label>
                                     <select name="employee_id[]" id="employeeSelect" data-close-on-select="true"  data-control="select2" class="employeeSelect input rounded h-25px border border-dark fs-8 border-opacity-50" data-placeholder="Select Staff">
                                     <option value="" selected disabled></option>
                                     </select>
                                 </div>
-                                <div class="col-sm-2 px-1">
+                                <div class="col-sm-2 px-1 mt-3">
                                     <div class="d-flex justify-content-between">
-                                        <label>Condition</label>
+                                        <label class="mb-0">Condition</label>
                                         <div class="d-flex align-items-center mt-n2">
                                             <button class="button bg-transparent border-0 pe-0" data-bs-toggle="modal"
                                                 data-bs-target="#CreateConditionMultiple">
@@ -74,7 +74,7 @@
 
                                     </div>
                                 </div>
-                                <div class="col-sm-2 px-1">
+                                <div class="col-sm-2 px-1 mt-3">
                                     <label >SLA</label>
                                     <select autocomplete="off" name="sla_id[]" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                         <option value="">SELECT</option>
@@ -83,12 +83,12 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-sm-2 px-1">
-                                    <label>RMKS</label>
+                                <div class="col-sm-2 px-1 mt-3">
+                                    <label class="mb-0">RMKS</label>
                                     <input required="" type="text" name="remarks[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" value="" id="name">
                                 </div>
-                                <div class="col-sm-2 px-1">
-                                    <label>Airline</label>
+                                <div class="col-sm-2 px-1 mt-3">
+                                    <label class="mb-0">Airline</label>
                                     <select name="airline_id[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                         <option value="" selected >SELECT</option>
                                         @foreach ($airlines as $airline)
@@ -99,12 +99,12 @@
                                     </select>
                                 </div>
 
-                                <div class="col-sm-2 px-1">
-                                    <label>Date</label>
+                                <div class="col-sm-2 px-1 mt-3">
+                                    <label class="mb-0">Date</label>
                                     <input type="text" name="dates[]" id="multiDatePicker" placeholder="Select dates" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                 </div>
-                                <div class="col-sm-2 px-1">
-                                    <label>Shift</label>
+                                <div class="col-sm-2 px-1 mt-3">
+                                    <label class="mb-0">Shift</label>
                                     <select name="shift_id[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 shiftDropdown">
                                         <option value="" data-start="" data-end="">SELECT</option>
                                         @foreach ($shifts as $shift)
@@ -116,11 +116,11 @@
                                     </select>
                                 </div>
                                 <div class="col-sm-1 px-1">
-                                    <label>Start</label>
+                                    <label class="mb-0">Start</label>
                                     <input required="" type="text" name="time_in[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 fromField" value="">
                                 </div>
                                 <div class="col-sm-1 px-1">
-                                    <label>End</label>
+                                    <label class="mb-0">End</label>
                                     <input required="" type="text" name="time_out[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 toField" value="">
                                 </div>
                                 <div class="col-sm-4 mt-5 px-0">
