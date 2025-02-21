@@ -28,7 +28,7 @@
 <div class="container mt-5">
     <div class="text-center">
         <!-- Default Image -->
-        <img id="imagePreview" class="logo-img" src="{{ $logo ? asset($logo->logo_path) : 'https://via.placeholder.com/150' }}" alt="Default Image" style="width: 300px; height: 200px;">
+        <img id="imagePreview" class="logo-img mw-200px mh-150px" src="{{ $logo ? asset($logo->logo_path) : 'https://via.placeholder.com/150' }}" alt="Default Image" >
         <!-- Hidden File Input -->
         <input type="file" id="fileInput" style="display: none;" accept="image/*">
     </div>

@@ -1132,7 +1132,7 @@
                         $logo = \App\Models\ClientConfiguration::first();
                     @endphp
                     <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
-                        height="70px" width="150px">
+                    class="mh-70px mw-150px">
                 </div>
             </div>
         </div>

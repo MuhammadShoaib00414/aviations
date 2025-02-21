@@ -5,8 +5,7 @@
     $logo = ClientConfiguration::first();
 @endphp
 	<div class="app-navbar-item ms-1 ms-md-4">
-        <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
-        height="70px" width="150px">
+        <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}" class="mh-70px mw-150px">
         </div>
     
 
