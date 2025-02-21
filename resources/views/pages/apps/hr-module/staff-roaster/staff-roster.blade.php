@@ -11,7 +11,7 @@
             .tableStandard td,
             #tabgeneral td,
             .airlineDetailsTable td {
-                text-align: center !important;
+                text-align: center;
             }
 
             .select2-results__option {

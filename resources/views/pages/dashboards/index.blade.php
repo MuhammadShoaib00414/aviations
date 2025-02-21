@@ -1618,30 +1618,7 @@
         {{--card id ko search kr lena nechy id ha wahan change kr lena        --}}
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="OTP">
             <!--begin::Chart widget 24-->
-            <div class="card card-flush   h-lg-100">
-                <!--begin::Header-->
-                <div class="card-header pb-0 pt-0">
-                    <!--begin::Title-->
-                    <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold text-dark">On-Time Performance (OTP)</span>
-                        <span class="text-gray-400 mt-1 fw-semibold fs-6" id="">Total : 7 Flights</span>
-                    </h3>
-                    <!--end::Title-->
-                </div>
-                <!--end::Header-->
-                <!--begin::Body-->
-                <div class="card-body pt-0">
-                    <div class="row">
-                        <div class="col px-0">
-                            {{-- <h4 class="ps-12">Above 1 hr</h4> --}}
-                            <div id="kt_charts_widget_6" class="h-150px w-350px">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!--end::Body-->
-            </div>
+            @include('pages.dashboards.partials.otp')
             <!--end::Chart widget 24-->
         </div>
     </div>
@@ -1701,6 +1678,7 @@
             fetchReadAndSignRecords(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
             fetchOTPByStation(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
             fetchOTPByAirline(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
+            fetchOTP(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
         }
 
         let start = moment().subtract(6, "days");
@@ -1763,6 +1741,34 @@
                 }
             });
         }
+
+        // Fetch On Time Performance
+
+        function fetchOTP(startDate, endDate) {
+            $.ajax({
+                url: '/otp-graph',
+                method: 'GET',
+                data: {
+                    start_date: startDate,
+                    end_date: endDate
+                },
+                success: function (response) {
+                    $("#totalFlightsByOTP").text('Total : '+response.flight_count+' Flights')
+
+                    // Load the graph with response data
+                    loadOTPGraph([
+                        response.onTimeSum,
+                        response.within15MinSum,
+                        response.within30MinSum,
+                        response.above60MinSum
+                    ]);
+                },
+                error: function () {
+                    alert("Failed to fetch records. Please try again.");
+                }
+            });
+        }
+
 
         var stationCharts = {};
 
@@ -1925,6 +1931,173 @@
                 stationCharts[id].render();
             }, 100);
         }
+
+        // function loadOTPGraph(data) {
+        //     var chartElement = document.getElementById("kt_charts_widget_603");
+        //     if (!chartElement) return;
+        //
+        //
+        //     if (chartElement.chartInstance) {
+        //         chartElement.chartInstance.destroy();
+        //     }
+        //
+        //     var options = {
+        //         series: [{
+        //             name: 'Flights',
+        //             data: data || [0, 0, 0, 0] // Default values if no data provided
+        //         }],
+        //         chart: {
+        //             type: 'bar',
+        //             height: 350
+        //         },
+        //         plotOptions: {
+        //             bar: {
+        //                 borderRadius: 5,
+        //                 distributed: true, // Each bar has a unique color
+        //                 vertical: true,
+        //                 barHeight: 50
+        //             }
+        //         },
+        //         colors: ['#50CD89', '#3E97FF', '#FFC700', '#F1416C'], // Green, Blue, Yellow, Red
+        //         xaxis: {
+        //             categories: ["On-Time", "Within 15 min", "Within 30 min", "Above 1 hr"],
+        //             labels: {
+        //                 style: {
+        //                     colors: ['#50CD89', '#3E97FF', '#FFC700', '#F1416C'],
+        //                     fontSize: '12px',
+        //                     fontWeight: '600'
+        //                 }
+        //             }
+        //         },
+        //         yaxis: {
+        //             labels: {
+        //                 style: {
+        //                     fontSize: '12px',
+        //                     fontWeight: '600'
+        //                 }
+        //             }
+        //         },
+        //         tooltip: {
+        //             style: {
+        //                 fontSize: '12px'
+        //             },
+        //             y: {
+        //                 formatter: function (val) {
+        //                     return val + ' Flights';
+        //                 }
+        //             }
+        //         }
+        //     };
+        //
+        //     var chart = new ApexCharts(chartElement, options);
+        //     chart.render();
+        //
+        //     // Store chart instance for future destruction
+        //     chartElement.chartInstance = chart;
+        // }
+
+        function loadOTPGraph(data) {
+            var chartElement = document.getElementById("kt_charts_widget_603");
+            if (!chartElement) return;
+
+            // Destroy existing chart instance to avoid overlap
+            if (chartElement.chartInstance) {
+                chartElement.chartInstance.destroy();
+            }
+
+            var labelColor = KTUtil.getCssVariableValue('--bs-gray-800');
+            var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
+
+            var options = {
+                series: [{
+                    name: 'Flights',
+                    data: data || [0, 0, 0, 0] // Default data if none is passed
+                }],
+                chart: {
+                    fontFamily: 'inherit',
+                    type: 'bar',
+                    height: 350,
+                    toolbar: {
+                        show: false
+                    }
+                },
+                plotOptions: {
+                    bar: {
+                        borderRadius: 0,
+                        vertical: true,
+                        distributed: true, // Unique color per bar
+                        barHeight: 50,
+                        dataLabels: {
+                            position: 'bottom' // Consistent with KTChartsWidget6
+                        }
+                    }
+                },
+                legend: {
+                    show: false
+                },
+                colors: ['#50CD89', '#3E97FF', '#FFC700', '#F1416C'], // Same color scheme
+                xaxis: {
+                    categories: ["On-Time", "Within 15 min", "Within 30 min", "Above 1 hr"],
+                    labels: {
+                        style: {
+                            colors: [labelColor, labelColor, labelColor, labelColor],
+                            fontSize: '10px',
+                            fontWeight: '600',
+                            align: 'left'
+                        }
+                    },
+                    axisBorder: {
+                        show: false
+                    }
+                },
+                yaxis: {
+                    labels: {
+                        style: {
+                            colors: labelColor,
+                            fontSize: '11px',
+                            fontWeight: '600'
+                        },
+                        offsetY: 2,
+                        align: 'left'
+                    }
+                },
+                grid: {
+                    borderColor: borderColor,
+                    xaxis: {
+                        lines: {
+                            show: true
+                        }
+                    },
+                    yaxis: {
+                        lines: {
+                            show: false
+                        }
+                    },
+                    strokeDashArray: 4
+                },
+                tooltip: {
+                    style: {
+                        fontSize: '12px'
+                    },
+                    y: {
+                        formatter: function (val) {
+                            return val + ' Flights';
+                        }
+                    }
+                }
+            };
+
+            var chart = new ApexCharts(chartElement, options);
+            chart.render();
+
+            // Save chart instance for destruction on update
+            chartElement.chartInstance = chart;
+        }
+
+
+
+
+
 
         function fetchOTPByAirline(startDate, endDate) {
             $.ajax({

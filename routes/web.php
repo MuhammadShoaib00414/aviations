@@ -320,6 +320,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('otp-by-station', [DashboardController::class, 'otpByStation']);
     Route::get('otp-by-airline', [DashboardController::class, 'otpByAirline']);
 
+    Route::get('otp-graph', [DashboardController::class, 'onTimePerfermance']);
+
 
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch')->middleware('can:Timeline View');
     Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff')->middleware('can:Staff Watch View');
@@ -721,6 +723,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //FlightNumber-Crud Operation
         // Route::get('/flight-numbers', [FlightNumberController::class, 'getPositions']);
         Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
+        Route::view('/Aircraft-Demo', 'pages.apps.aircraft-demo.index');
 
         // Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
 

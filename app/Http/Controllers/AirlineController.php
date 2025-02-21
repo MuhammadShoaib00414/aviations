@@ -391,7 +391,7 @@ class AirlineController extends Controller
                                 $data = [
                                     'id' => $airline->id,
                                     'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
-                                                <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;" width="97px" />
+                                                <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" style="padding: 5px;" width="97px" />
                                              </a>',
                                     'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                     'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',

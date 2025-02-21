@@ -37,7 +37,7 @@ var _MS_PER_DAY = 1000 * 60 * 60 * $timelinePeriod,
 
 function initializeTime(){
     $('#loader').show();
-    
+
     updateTime();
     window.setInterval(updateTime, 1000);
 }
@@ -478,8 +478,8 @@ function drawVisualization() {
     });
     */
 
-    
-    
+
+
     /**
      * Timeline range was changed event handler
      * @return void
@@ -664,7 +664,7 @@ function updateTimeline () {
 
 async function fetchFlightWatchData(requestData) {
     // sessionStorage.removeItem('timelineData');
-    
+
     if(!intervalTL){
         startInterval();
     }
@@ -677,7 +677,7 @@ async function fetchFlightWatchData(requestData) {
         if (typeof data.success !== "undefined") {
             var jsonData = data.jsonData,
                 flights = prepareDataForTimeline(jsonData, true);
-           
+
             if (flights.length) {
                 timeline.setData(flights);
                 timeline.redraw();
@@ -685,7 +685,7 @@ async function fetchFlightWatchData(requestData) {
         } else {
             toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
         }
-        
+
         $("#start_visible_period").val(requestData.start_date);
         $("#end_visible_period").val(requestData.end_date);
 
@@ -746,8 +746,8 @@ async function loadiTimelineToCache() {
 
             // Wait for all three requests to resolve using Promise.all
             const [rangeData, flightsData, messagesData] = await Promise.all([
-                requestRange, 
-                requestFlights, 
+                requestRange,
+                requestFlights,
                 requestMessages
             ]);
 
@@ -914,7 +914,7 @@ function updateFlightTracker(data){
     //     airlinesSelector = $("#airline_id");
 
     var flightTables = data.flightTables;
-    
+
     var table_1 = $('#departure_all').DataTable();
     table_1.destroy();
     var table_1 = $('#departure_all').DataTable({
@@ -932,7 +932,7 @@ function updateFlightTracker(data){
                 className: "p-2 text-center",
                 "render": function(data) {
                     var url = "/storage/airline_img/" + data.logo;
-                    return "<img class='w-65px mh-21px' src='" +
+                    return "<img class='w-75px mh-35px' src='" +
                         url + "' alt='Airline Logo'/>";
                 }
             },
@@ -1043,7 +1043,7 @@ function updateFlightTracker(data){
                     }
                 }
             },
-            
+
             {
                 "data": "ades",
                 "title": "ADES",
@@ -1104,7 +1104,7 @@ function updateFlightTracker(data){
                 className: "p-2 text-center",
                 "render": function(data) {
                     var url = "/storage/airline_img/" + data.logo;
-                    return "<img class='w-65px mh-21px' src='" +
+                    return "<img class='w-75px mh-35px' src='" +
                         url + "' alt='Airline Logo'/>";
                 }
             },
@@ -1215,7 +1215,7 @@ function updateFlightTracker(data){
                     }
                 }
             },
-            
+
             {
                 "data": "ades",
                 "title": "ADES",
@@ -1276,7 +1276,7 @@ function updateFlightTracker(data){
                 className: "p-2 text-center",
                 "render": function(data) {
                     var url = "/storage/airline_img/" + data.logo;
-                    return "<img class='w-65px mh-21px' src='" +
+                    return "<img class='w-75px mh-35px' src='" +
                         url + "' alt='Airline Logo'/>";
                 }
             },
@@ -1387,7 +1387,7 @@ function updateFlightTracker(data){
                     }
                 }
             },
-            
+
             {
                 "data": "ades",
                 "title": "ADES",

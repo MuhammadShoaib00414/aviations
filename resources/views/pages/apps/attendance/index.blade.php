@@ -407,10 +407,14 @@
                         success: function(response) {
                             $('#airline-service-container').html(response.html); // Update the table content dynamically
 
+
+
                             // Destroy existing DataTable instance if it exists
                             if ($.fn.DataTable.isDataTable('#attendanceTable')) {
                                 $('#attendanceTable').DataTable().destroy();
                             }
+
+
 
                             // Reinitialize DataTable
                             $('#attendanceTable').DataTable({
@@ -440,6 +444,16 @@
                                         orderable: true
                                     }
                                 ],
+                                // Add this line to handle the summary row
+                                rowGroup: {
+                                    dataSrc: 1
+                                },
+                                // Tell DataTables about the summary row
+                                rowCallback: function(row, data, index) {
+                                    if ($(row).hasClass('totalTd')) {
+                                        $(row).addClass('dt-body-noSort');
+                                    }
+                                }
                             });
                         },
                         error: function(xhr, status, error) {

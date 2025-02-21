@@ -61,7 +61,7 @@
                                 $employee = \App\Models\HRM\Employee::where('id', $employeeId)->first();
                             @endphp
                             <tr>
-                                <td style="padding: 3px 8px!important;">{{ $loop->iteration }}</td>
+                                <td style="padding: 3px 8px!important;" class=" text-center">{{ $loop->iteration }}</td>
                                 <td style="padding:8px!important;" class="w-100 ps-0">
                                     <div class="row">
                                         <div class="col-2">
@@ -76,7 +76,7 @@
                                                 class="align-self-start rounded">
                                             </div>
                                             @endif
-                                            <div class="BlueBg text-light mt-2 rounded w-55px">
+                                            <div class="BlueBg text-light mt-2 rounded w-55px text-center">
                                                 @php
                                                     $roster = $employeeRosters->first()->roster;
                                                     $airport_name = \App\Models\Admin\Airport::find($roster->airport_id);
@@ -112,12 +112,12 @@
                                                         <div class="d-flex justify-content-between w-100">
                                                             <div class="h-40px fs-8">
                                                                 Max Monthly:
-                                                                <div class="text-warning fw-bold">{{ $employee?->max_hours }}:00
+                                                                <div class="text-warning fw-bold  text-center">{{ $employee?->max_hours }}:00
                                                                 </div>
                                                             </div>
                                                             <div class="h-40px fs-8">
                                                                 Actual:
-                                                                <div class="text-warning fw-bold">00:00</div>
+                                                                <div class="text-warning fw-bold  text-center">00:00</div>
                                                             </div>
                                                         </div>
                                                         <div class="d-flex align-items-center flex-column mt-3 w-150px">
@@ -349,34 +349,34 @@
                                                         data-bs-target="#collapse_{{ $date }}_{{ $employeeId }}"
                                                         aria-expanded="false"
                                                         aria-controls="collapse_{{ $date }}_{{ $employeeId }}">
-                                                        <td style="padding: 3px 8px!important;">{{ $index }}</td>
+                                                        <td style="padding: 3px 8px!important;" class=" text-center">{{ $index }}</td>
                                                         <td style="padding: 3px 8px!important;">
-                                                            <div class="deleteBtn rounded py-1 w-75px">Night</div>
+                                                            <div class="deleteBtn rounded py-1 w-75px  text-center">Night</div>
                                                         </td>
-                                                        <td style="padding: 3px 8px!important;" class="text-nowrap">
+                                                        <td style="padding: 3px 8px!important;" class="text-nowrap text-center">
                                                         {{ \Carbon\Carbon::parse($roster->time_in)->format('j-M-y H:i') }}
 
 
                                                     </td>
-                                                        <td style="padding: 3px 8px!important;" class="text-nowrap">
+                                                        <td style="padding: 3px 8px!important;" class="text-nowrap text-center">
 
                                                         {{ \Carbon\Carbon::parse($roster->time_out)->format('j-M-y H:i') }}
 
                                                     </td>
-                                                        <td style="padding: 3px 8px!important;">{{ $diffInHoursAndMinutes }}</td>
-                                                        <td style="padding: 3px 8px!important;">
+                                                        <td style="padding: 3px 8px!important;" class=" text-center">{{ $diffInHoursAndMinutes }}</td>
+                                                        <td style="padding: 3px 8px!important;"class=" text-center">
                                                             {{-- {{ $remainingDurationFormatted }} --}}
                                                             {{ $remainingHoursAndMinutes }}
                                                         </td>
-                                                        <td style="padding: 3px 8px!important;">
+                                                        <td style="padding: 3px 8px!important;"class=" text-center">
 
                                                             {{ sprintf('%02d:%02d', floor($totalTimeSpentMinutes / 60), $totalTimeSpentMinutes % 60) }}
 
 
                                                         </td>
-                                                        <td style="padding: 3px 8px!important;">{{ $rosters->first()->roster->max_hours ?? '0' }}</td>
-                                                        <td style="padding: 3px 8px!important;">{{ $rosters->first()->roster->min_hours ?? '0' }}</td>
-                                                        <td style="padding: 3px 8px!important;">{{ $rosters->first()->roster->min_res_time ?? '0' }}</td>
+                                                        <td style="padding: 3px 8px!important;" class=" text-center">{{ $rosters->first()->roster->max_hours ?? '0' }}</td>
+                                                        <td style="padding: 3px 8px!important;" class=" text-center">{{ $rosters->first()->roster->min_hours ?? '0' }}</td>
+                                                        <td style="padding: 3px 8px!important;" class=" text-center">{{ $rosters->first()->roster->min_res_time ?? '0' }}</td>
                                                     </tr>
 
                                                     <tr class="collapse"
@@ -463,33 +463,33 @@
                                                                             @endphp
 
                                                                             <tr>
-                                                                                <td style="padding: 3px 8px!important;">{{ $loop->iteration }}</td>
-                                                                                <td style="padding: 3px 8px!important;">{{ $flight->flight_info ?? 'N/A' }}
+                                                                                <td style="padding: 3px 8px!important;" class=" text-center">{{ $loop->iteration }}</td>
+                                                                                <td style="padding: 3px 8px!important;" class=" text-center">{{ $flight->flight_info ?? 'N/A' }}
                                                                                 </td>
-                                                                                <td style="padding: 3px 8px!important;" class="text-nowrap">
+                                                                                <td style="padding: 3px 8px!important;" class="text-nowrap text-center">
                                                                                     {{ $departure_airport->iata_code ?? 'N/A' }}
                                                                                     -
                                                                                     {{ $arrival_airport->iata_code ?? 'N/A' }}
                                                                                 </td>
-                                                                                <td style="padding: 3px 8px!important;" class="d-flex" >
+                                                                                <td style="padding: 3px 8px!important;" class="d-flex text-center" >
                                                                                     <p class="mb-0 w-100px">
                                                                                         {{ $flightsArrivalTime->format('d M y H:i') }}
                                                                                         @if ($service->arrival_service == 1)
                                                                                     </p>
                                                                                         <div
-                                                                                            class="lightBlueBtn w-30px h-15px">
+                                                                                            class="lightBlueBtn w-30px h-15px text-center">
                                                                                             STA</div>
                                                                                     @else
                                                                                         <div
-                                                                                            class="lightBlueBtn w-30px h-15px">
+                                                                                            class="lightBlueBtn w-30px h-15px text-center">
                                                                                             STD </div>
                                                                                     @endif
 
                                                                                 </td>
-                                                                                <td style="padding: 3px 8px!important;">{{ $service->abbr ?? 'N/A' }}</td>
-                                                                                <td style="padding: 3px 8px!important;"> {{ \Carbon\Carbon::parse($roster->time_in)->format('j-M-y H:i') }}</td>
-                                                                                <td style="padding: 3px 8px!important;"> {{ \Carbon\Carbon::parse($roster->time_out)->format('j-M-y H:i') }}</td>
-                                                                                <td style="padding: 3px 8px!important;">{{ $diffInHoursAndMinutes }}</td>
+                                                                                <td style="padding: 3px 8px!important;" class=" text-center">{{ $service->abbr ?? 'N/A' }}</td>
+                                                                                <td style="padding: 3px 8px!important;" class=" text-center"> {{ \Carbon\Carbon::parse($roster->time_in)->format('j-M-y H:i') }}</td>
+                                                                                <td style="padding: 3px 8px!important;" class=" text-center"> {{ \Carbon\Carbon::parse($roster->time_out)->format('j-M-y H:i') }}</td>
+                                                                                <td style="padding: 3px 8px!important;" class=" text-center" >{{ $diffInHoursAndMinutes }}</td>
 
                                                                             </tr>
                                                                         @endforeach
