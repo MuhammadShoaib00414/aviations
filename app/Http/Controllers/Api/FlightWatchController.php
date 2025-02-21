@@ -2532,23 +2532,8 @@ class FlightWatchController extends Controller
 
     public function getFlightMessages(Request $request)
     {
-
-        # pax_inf_actual
-        # pax_adults_actual
-        # pax_m_actual
-        # pax_f_actual
-        # pax_ch_actual
-        # cmp_total_wt
-        # cmp_1_wt
-        # cmp_2_wt
-        # cmp_3_wt
-        # cmp_4_wt
-        # cmp_5_wt
-
-        # baggage
-        # baggage_pcs
-
-        $id                 = $request->flightId;
+     
+       $id                 = $request->flightId;
         $flightSchedules    = Flight::with(
             'airline:id,name,iata,icao,callsign',
             'departureAirport:id,country_id,name,city,icao_code,iata_code',
