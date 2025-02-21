@@ -1859,19 +1859,46 @@ Route::get('lir', function () {
     createFlightSchedule($new_message);
 });
 
-Route::get('test/{date}', function ($date) {
+Route::get('test',function(){
+    $h_airports = \App\Models\Admin\Airport::where('handling_airport',1)->orderBy('iata_code','ASC')->pluck('id')->toArray();
 
-    $flight_sequences = App\Models\Admin\FlightSequences::whereDate('flight_date', $date)->get();
-    foreach ($flight_sequences as $key => $flight_sequence) {
-        $flight = App\Models\Admin\Flight::where('id', $flight_sequence->flight_id)->first();
-        if (empty($flight)) {
-            $flight_sequence->delete();
-            echo $flight_sequence->flight_info . "<br>";
-        }
+    $startDate = Carbon::yesterday()->startOfDay();
+    $endDate = Carbon::today()->endOfDay();
+
+    $flight = \App\Models\Admin\Flight::select('id','airline_id','flight_info','scheduled_departure_time','atd','ata')
+                ->where('is_processed', '<>', 4)
+                ->where('flight_datetime', '>=', $startDate)
+                ->where('flight_datetime', '<=', $endDate)
+                ->where('scheduled_departure_time', '<', Carbon::now())
+                ->where(function ($query) {
+                    $query->whereNull('ata')
+                          ->orWhereNull('atd');
+                })
+                ->where(function ($query) use ($h_airports) {
+                    $query->whereIn('departure_airport_id', $h_airports)
+                          ->orWhereIn('arrival_airport_id', $h_airports);
+                })
+                ->whereHas('airline')
+                ->orderBy('scheduled_departure_time', 'asc')
+                ->first();
+    if (!empty($flight)) {
+        updateFlightTimeup($flight->id);
     }
-    die();
-    $module = \App\Models\Module::where('name', 'Airline')->with(['childModules.permission'])->first();
-    $user = auth()->user();
-    $hasPermission = $user->hasPermissionTo($module->name) || $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-    dd($hasPermission);
 });
+
+// Route::get('test/{date}', function ($date) {
+
+//     $flight_sequences = App\Models\Admin\FlightSequences::whereDate('flight_date', $date)->get();
+//     foreach ($flight_sequences as $key => $flight_sequence) {
+//         $flight = App\Models\Admin\Flight::where('id', $flight_sequence->flight_id)->first();
+//         if (empty($flight)) {
+//             $flight_sequence->delete();
+//             echo $flight_sequence->flight_info . "<br>";
+//         }
+//     }
+//     die();
+//     $module = \App\Models\Module::where('name', 'Airline')->with(['childModules.permission'])->first();
+//     $user = auth()->user();
+//     $hasPermission = $user->hasPermissionTo($module->name) || $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+//     dd($hasPermission);
+// });

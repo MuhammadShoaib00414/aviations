@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Admin\Flight;
+use App\Models\Admin\Airport;
 use Illuminate\Console\Command;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
@@ -37,6 +38,33 @@ class UpdateMissingDataFlightAware extends Command
             Log::info("Starting Update Missing Data Command using FlightAware API for Flight#".$flight->id);
             getFlightDataApi($flight->id);
         }
+
+        //New logic
+        $h_airports = Airport::where('handling_airport',1)->orderBy('iata_code','ASC')->pluck('id')->toArray();
+
+        $startDate = Carbon::yesterday()->startOfDay();
+        $endDate = Carbon::today()->endOfDay();
+
+        $flight = Flight::select('id','airline_id','flight_info','scheduled_departure_time','atd','ata')
+                    ->where('is_processed', '<>', 4)
+                    ->where('flight_datetime', '>=', $startDate)
+                    ->where('flight_datetime', '<=', $endDate)
+                    ->where('scheduled_departure_time', '<', Carbon::now())
+                    ->where(function ($query) {
+                        $query->whereNull('ata')
+                              ->orWhereNull('atd');
+                    })
+                    ->where(function ($query) use ($h_airports) {
+                        $query->whereIn('departure_airport_id', $h_airports)
+                              ->orWhereIn('arrival_airport_id', $h_airports);
+                    })
+                    ->whereHas('airline')
+                    ->orderBy('scheduled_departure_time', 'asc')
+                    ->first();
+        if (!empty($flight)) {
+            updateFlightTimeup($flight->id);
+        }
+        //New logic
 
         return Command::SUCCESS;
     }
