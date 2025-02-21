@@ -16467,14 +16467,14 @@ var KTChartsWidget6 = function () {
             //     enabled: true,
             //     textAnchor: 'start',
             //     offsetX: -25,
-			// 	formatter: function (val) {
-			// 		return val + ' mins';
-			// 	}
-            // },
+<<<<<<< HEAD
+            // 	formatter: function (val) {
+            // 		return val + ' mins';
+            // 	}
+=======
             legend: {
                 show: false
             },
-            colors: ['#50CD89', '#3E97FF', '#FFC700', '#F1416C'],
             xaxis: {
                 categories: ["On-Time", "Within 15 min", 'Within 30 min', 'Above 1 hr'],
                 labels: {
@@ -16486,8 +16486,13 @@ var KTChartsWidget6 = function () {
                     }
                 },
                 axisBorder: {
+
+                    show: false
+                }
+
 					show: false
 				}
+
             },
             yaxis: {
                 labels: {

@@ -16,50 +16,77 @@
     </tr>
     </thead>
     <tbody>
-    @foreach ($attendances as $groupKey => $attendanceGroup)
+    @php
+
+        $employeeGroups = $attendances->flatten()->groupBy('employee_id');
+        $currentCounter = 1;
+    @endphp
+
+    @foreach ($employeeGroups as $employeeId => $employeeAttendances)
         @php
-            $first = $attendanceGroup->first();
-            $rowspan = $attendanceGroup->count();
+            $employeeName = $employeeAttendances->first()->employee->name ?? '-';
+            $employeeTotal = 0;
+
+            // Regroup by date for this employee
+            $dateGroups = $employeeAttendances->groupBy('date');
         @endphp
 
-        @foreach ($attendanceGroup as $index => $attendance)
-            <tr>
-                @if ($index === 0)
-                    <td rowspan="{{ $rowspan }}">{{ $loop->parent->index + 1 }}</td>
-                    <td rowspan="{{ $rowspan }}">{{ $first->date }}</td>
-                    <td rowspan="{{ $rowspan }}">{{ date('l', strtotime($first->date)) }}</td>
-                @endif
-                <td>{{ $attendance->employee->name ?? 'N/A' }}</td>
-                <td>FRA</td>
-                <td>{{ $attendance->time_in ?? 'N/A' }}</td>
-                <td>{{ $attendance->time_out ?? 'N/A' }}</td>
-                <td>
-                    @if ($attendance->time_in && $attendance->time_out)
-                        {{ number_format((strtotime($attendance->time_out) - strtotime($attendance->time_in)) / 3600, 2) }}
-                    @else
-                        N/A
+        @foreach ($dateGroups as $date => $dateAttendances)
+            @php
+                $dayName = date('l', strtotime($date));
+                $groupCount = $dateAttendances->count();
+            @endphp
+
+            @foreach ($dateAttendances as $index => $attendance)
+                @php
+                    $hours = 0;
+                    if ($attendance->time_in && $attendance->time_out) {
+                        $hours = (strtotime($attendance->time_out) - strtotime($attendance->time_in)) / 3600;
+                        $employeeTotal += $hours;
+                    }
+                @endphp
+                <tr>
+                    @if ($index === 0)
+                        <td rowspan="{{ $groupCount }}">{{ $currentCounter }}</td>
+                        <td rowspan="{{ $groupCount }}">{{ $date }}</td>
+                        <td rowspan="{{ $groupCount }}">{{ $dayName }}</td>
                     @endif
-                </td>
-                <td>Ali</td>
-                <td>{{ $attendance->updated_at }}</td>
-                <td class="text-center">
-                    <button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent">
-                        <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
-                    </button>
-                </td>
-                <td class="text-center">
-                    <div class="btn-group btn-group-sm" role="group">
+                    <td>{{ $employeeName }}</td>
+                    <td>{{ $attendance->station ?? 'FRA' }}</td>
+                    <td>{{ $attendance->time_in ?? '' }}</td>
+                    <td>{{ $attendance->time_out ?? '' }}</td>
+                    <td>{{ number_format($hours, 2) }}</td>
+                    <td>{{ $attendance->updated_by ?? '' }}</td>
+                    <td>{{ $attendance->updated_at ?? '' }}</td>
+                    <td class="text-center">
+                        <button data-bs-toggle="modal" data-bs-target="#deviceInfo"
+                                class="outline-0 border-0 bg-transparent">
+                            <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
+                        </button>
+                    </td>
+                    <td class="text-center">
+                        <div class="btn-group btn-group-sm" role="group">
+                            @can('Shifts Edit')
+                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
+                            @endcan
+                            @can('Shifts Delete')
+                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
+                            @endcan
+                        </div>
+                    </td>
+                </tr>
+            @endforeach
 
-                            <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-
-
-                            <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-
-                    </div>
-                </td>
-            </tr>
+            @php $currentCounter++; @endphp
         @endforeach
+
+        <!-- Employee Total row after each employee's records -->
+        <tr>
+            <td class="totalTd text-center text-light oceanBg" colspan="6"></td>
+            <td class="totalTd text-center text-light oceanBg">{{ $employeeName }} Total</td>
+            <td class="totalTd text-light oceanBg">{{ number_format($employeeTotal, 2) }}</td>
+            <td class="totalTd text-light oceanBg" colspan="4"></td>
+        </tr>
     @endforeach
     </tbody>
 </table>
