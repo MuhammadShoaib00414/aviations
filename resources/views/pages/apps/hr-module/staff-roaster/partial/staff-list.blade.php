@@ -20,7 +20,7 @@
     <li class="nav-item-inner ms-2" role="presentation">
         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative" role="tab"
             aria-selected="false" href="#FlightsLoad" data-bs-toggle="tab" tabindex="-1">
-            Flights 
+            Flights
             <span class="underline"></span>
         </a>
     </li>
@@ -55,7 +55,7 @@
                             $employee = \App\Models\HRM\Employee::where('id', $employeeId)->first();
                         @endphp
                         <tr>
-                            <td style="padding: 3px 8px!important;">{{ $loop->iteration }}</td>
+                            <td style="padding: 3px 8px!important;" class=" text-center">{{ $loop->iteration }}</td>
                             <td style="padding: 8px !important;" class="w-100 ps-0">
                                 <div class="row">
                                     <div class="col-lg-2 col-sm-12">
@@ -70,7 +70,7 @@
                                                     class="align-self-start rounded">
                                             </div>
                                         @endif
-                                        <div class="BlueBg text-light mt-2 rounded w-55px">
+                                        <div class="BlueBg text-light mt-2 text-center rounded w-55px">
                                             @php
                                                 $roster = $employeeRosters->first()->roster;
                                                 $airport_name = \App\Models\Admin\Airport::find($roster->airport_id);
@@ -106,15 +106,14 @@
                                             <div class="col-lg-7 col-sm-12">
                                                 <div class="d-flex flex-column align-items-center w-100">
                                                     <div class="d-flex justify-content-between w-100">
-                                                        <div class="w-125px h-40px fs-8">
+                                                        <div class="h-40px fs-8">
                                                             Max Monthly:
-                                                            <div class="text-warning fw-bold">
-                                                                {{ $employee?->max_hours }}:00
+                                                            <div class="text-warning fw-bold  text-center">{{ $employee?->max_hours }}:00
                                                             </div>
                                                         </div>
-                                                        <div class="w-75px h-40px fs-8">
+                                                        <div class="h-40px fs-8">
                                                             Actual:
-                                                            <div class="text-warning fw-bold">00:00</div>
+                                                            <div class="text-warning fw-bold  text-center">00:00</div>
                                                         </div>
                                                     </div>
                                                     <div class="d-flex align-items-center flex-column mt-3 w-150px">
@@ -346,9 +345,9 @@
                                                     data-bs-target="#collapse_{{ $date }}_{{ $employeeId }}"
                                                     aria-expanded="false"
                                                     aria-controls="collapse_{{ $date }}_{{ $employeeId }}">
-                                                    <td style="padding: 3px 8px!important;">{{ $indexData }}</td>
+                                                    <td style="padding: 3px 8px!important;" class=" text-center">{{ $indexData }}</td>
                                                     <td style="padding: 3px 8px!important;">
-                                                        <div class="deleteBtn rounded py-1 w-75px">Night</div>
+                                                        <div class="deleteBtn rounded py-1 w-75px text-center">Night</div>
                                                     </td>
                                                     <td style="padding: 3px 8px!important;" class="text-nowrap">
 
@@ -465,13 +464,13 @@
                                                                         @endphp
 
                                                                         <tr>
-                                                                            <td style="padding: 3px 8px!important;">
+                                                                            <td style="padding: 3px 8px!important;" class="text-center">
                                                                                 {{ $loop->iteration }}</td>
-                                                                            <td style="padding: 3px 8px!important;">
+                                                                            <td style="padding: 3px 8px!important;" class="text-center">
                                                                                 {{ $flight->flight_info ?? 'N/A' }}
                                                                             </td>
                                                                             <td style="padding: 3px 8px!important;"
-                                                                                class="text-nowrap">
+                                                                                class="text-nowrap text-center">
                                                                                 {{ $departure_airport->iata_code ?? 'N/A' }}
                                                                                 -
                                                                                 {{ $arrival_airport->iata_code ?? 'N/A' }}
@@ -483,25 +482,25 @@
                                                                                     @if ($service->arrival_service == 1)
                                                                                 </p>
                                                                                 <div
-                                                                                    class="lightBlueBtn w-30px h-15px">
+                                                                                    class="lightBlueBtn w-30px text-center h-15px">
                                                                                     STA</div>
                                                                             @else
                                                                                 <div
-                                                                                    class="lightBlueBtn w-30px h-15px">
+                                                                                    class="lightBlueBtn w-30px text-center h-15px">
                                                                                     STD </div>
                                                                     @endif
 
                                                     </td>
-                                                    <td style="padding: 3px 8px!important;">
+                                                    <td style="padding: 3px 8px!important;" class="text-center">
                                                         {{ $service->abbr ?? 'N/A' }}</td>
-                                                    <td style="padding: 3px 8px!important;">
+                                                    <td style="padding: 3px 8px!important;" class="text-center">
                                                         {{ \Carbon\Carbon::parse($roster->time_in)->format('j-M-y H:i') }}
 
                                                     </td>
-                                                    <td style="padding: 3px 8px!important;">
+                                                    <td style="padding: 3px 8px!important;" class="text-center">
                                                         {{ \Carbon\Carbon::parse($roster->time_out)->format('j-M-y H:i') }}
                                                     </td>
-                                                    <td style="padding: 3px 8px!important;">
+                                                    <td style="padding: 3px 8px!important;" class="text-center">
                                                         {{ $diffInHoursAndMinutes }}</td>
 
                                                 </tr>
