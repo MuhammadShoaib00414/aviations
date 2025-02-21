@@ -38,7 +38,7 @@ class UpdateMissingDataFlightAware extends Command
             Log::info("Starting Update Missing Data Command using FlightAware API for Flight#".$flight->id);
             getFlightDataApi($flight->id);
         }
-
+        sleep(3);
         //New logic
         $h_airports = Airport::where('handling_airport',1)->orderBy('iata_code','ASC')->pluck('id')->toArray();
 
