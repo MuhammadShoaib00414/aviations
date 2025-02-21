@@ -53,7 +53,7 @@
                 @endcan
             </div>
                 <div class="">
-                    <img class="w-90px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
+                    <img class="mw-80px mh-35px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
                 </div>
         </div>
         <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
