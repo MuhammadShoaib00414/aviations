@@ -16442,7 +16442,7 @@ var KTChartsWidget6 = function () {
         var options = {
             series: [{
                 name: 'Time',
-                data: [10, 12, 8, 3]
+                data: [1.07, 0.30, 0.57, 1.09, 0.39,0.44,0.26]
             }],
             chart: {
                 fontFamily: 'inherit',
@@ -16475,9 +16475,9 @@ var KTChartsWidget6 = function () {
             legend: {
                 show: false
             },
-            colors: ['#50CD89', '#3E97FF', '#FFC700', '#F1416C'],
+            colors: ['#3E97FF', '#F1416C', '#50CD89', '#FFC700', '#7239EA'],
             xaxis: {
-                categories: ["On-Time", "Within 15 min", 'Within 30 min', 'Above 1 hr'],
+                categories: ["Ground Time", "Cleaning", 'Loading', 'Unloading', 'Boarding','Catering','Fueling'],
                 labels: {
                     style: {
                         colors: [labelColor],

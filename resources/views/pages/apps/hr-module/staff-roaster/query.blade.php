@@ -6,12 +6,23 @@
                 <div class="col-lg-2 col-sm-6 mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">Airport</label>
                     <div class="input-group">
-                        <select name="airport_ids[]" id="airport_field_id" class="airport_field_id input rounded h-25px"
+                        {{-- <select name="airport_ids[]" id="airport_field_id" class="airport_field_id input rounded h-25px"
                             multiple>
 
                             @foreach ($handling_airlines as $airports)
                                 <option value="{{ $airports->id }}"> {{ $airports->icao_code }} |
                                     {{ $airports->iata_code }}</option>
+                            @endforeach
+                        </select> --}}
+                        <select class="input rounded h-25px" id="airport_field_id" name="airport_ids[]"
+                            data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
+                            multiple="multiple">
+                            <option value="select-all">Select All</option>
+                            @foreach ($handling_airlines as $codes)
+                                <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
+                                    data-iata="{{ $codes->iata_code }}">
+                                    {{ $codes->iata_code }} | {{ $codes->icao_code }}
+                                </option>
                             @endforeach
                         </select>
                     </div>
@@ -54,11 +65,24 @@
                 <div class="col-lg-2 col-sm-6 mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">Airline</label>
                     <div class="input-group">
-                        <select name="airline_ids[]" id="airline_field_id" multiple
+                        {{-- <select name="airline_ids[]" id="airline_field_id" multiple
                             class="multiselect input rounded h-25px">
                             @foreach ($airlines as $airline)
                                 <option value="{{ $airline->id }}">
                                     {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
+                                </option>
+                            @endforeach
+                        </select> --}}
+                        <select autocomplete="off" class="input rounded" name="airline_ids[]"
+                            data-close-on-select="false" data-placeholder="Select Airline" data-allow-clear="true"
+                            id="airline_field_id" multiple="multiple">
+                            <option value="select-all" class="airline-option">select all</option>
+                            @foreach ($airlines as $airline)
+                                <option value="{{ $airline->id }}" class="airline-option"
+                                    data-icao="{{ $airline->icao }}"
+                                    data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                    <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                    <span>{{ $airline->icao }}</span> | {{ $airline->name }}
                                 </option>
                             @endforeach
                         </select>
@@ -252,6 +276,130 @@
 
 @push('scripts')
     <script>
+        $('#airline_field_id').select2({
+            dropdownAutoWidth: true,
+            templateResult: formatAirlineOption,
+            templateSelection: formatAirlineOption,
+            closeOnSelect: false
+        });
+
+        function formatAirlineOption(option) {
+            if (!option.id) {
+                return option.text;
+            }
+            if (option.text === "select all") {
+                var $option = $('<div class="airline-option">Select All</div>');
+            } else {
+                var $option = $(
+                    '<div class="airline-option">' +
+                    '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                    option.text.split('|')[2].trim() +
+                    '</div>'
+                );
+            }
+            return $option;
+        }
+
+        $('#airline_field_id').on('select2:select', function(e) {
+            const selectedValue = e.params.data.id;
+            const $select = $(this);
+            if (selectedValue === "select-all") {
+                $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
+                $select.trigger('change');
+                $select.select2("close");
+                console.log(selectedValue)
+            }
+        });
+
+        $('#airline_field_id').on('change', function() {
+            const $select = $(this);
+            const allOptions = $select.find('option:not([value="select-all"])');
+            const selectedOptions = $select.val()?.length || 0;
+            const allSelected = selectedOptions === allOptions.length;
+
+            if (allSelected) {
+                $select.find('option[value="select-all"]').prop('selected', true).text("select All");
+            } else {
+                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+            }
+
+            if (selectedOptions > 0) {
+                $select.next('span.select2').find('ul').html(
+                    `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+            }
+        });
+
+
+        $('#airport_field_id').select2({
+            dropdownAutoWidth: true,
+            templateResult: formatAirportOption,
+            templateSelection: formatAirportSelection,
+            closeOnSelect: false
+        });
+
+        function formatAirportOption(option) {
+            if (!option.id) {
+                return option.text;
+            }
+            if (option.text === "Select All") {
+                return $('<div class="airport-option">Select All</div>');
+            } else {
+                return $(
+                    '<div class="airport-option">' +
+                    '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                    '</span> | ' +
+                    '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                    '</div>'
+                );
+            }
+        }
+
+
+        function formatAirportSelection(option) {
+            if (!option.id) {
+                return option.text;
+            }
+            if (option.text === "Select All") {
+                return "Select All";
+            } else {
+                return option.element.dataset.iata + ' | ' + option.element.dataset.icao; // Display ICAO | IATA
+            }
+        }
+
+
+        $('#airport_field_id').on('select2:select', function(e) {
+            const selectedValue = e.params.data.id;
+            const $select = $(this);
+            if (selectedValue === "select-all") {
+
+                $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                    true);
+                $select.trigger('change');
+                $select.select2("close");
+            }
+        });
+
+
+        $('#airport_field_id').on('change', function() {
+            const $select = $(this);
+            const allOptions = $select.find('option:not([value="select-all"])');
+            const selectedOptions = $select.val()?.length || 0;
+            const allSelected = selectedOptions === allOptions.length;
+
+            if (allSelected) {
+                $select.find('option[value="select-all"]').prop('selected', true).text("Unselect All");
+            } else {
+                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+            }
+
+            if (selectedOptions > 0) {
+                $select.next('span.select2').find('ul').html(
+                    `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+            }
+        });
+
+
         $(document).ready(function() {
             $('.staff_field_id').multiselect({
                 columns: 1,

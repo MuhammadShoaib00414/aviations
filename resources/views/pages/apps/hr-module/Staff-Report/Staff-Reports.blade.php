@@ -8,7 +8,6 @@
         Staff Report
     @endsection
     <style>
-
         label {
             display: inline-block;
             max-width: 100%;
@@ -1030,14 +1029,19 @@
                 });
                 $('#airline_id').on('change', function() {
                     const $select = $(this);
-                    const numSelected = $select.select2('data').length;
-                    const allSelected = $select.find('option').not('[value="select-all"]').length ===
-                        numSelected - 1;
-                    $select.find('option[value="select-all"]').prop('selected', allSelected);
-                    if (numSelected > 1) {
-                        $select.next('span.select2').find('ul').html(function() {
-                            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-                        });
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.val()?.length || 0;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
                     }
                 });
 
