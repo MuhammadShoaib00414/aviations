@@ -35,6 +35,7 @@ var KTChartsWidget6 = function () {
             plotOptions: {
                 bar: {
                     borderRadius: 0,
+                    columnWidth: ['35%'],
                     vertical: true,
                     distributed: true,
                     barHeight: 50,
