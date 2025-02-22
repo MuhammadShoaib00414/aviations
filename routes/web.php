@@ -41,7 +41,7 @@ use App\Http\Controllers\HRM\CompanyController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
 use App\Http\Controllers\AircraftTypeController;
 use App\Http\Controllers\FlightNumberController;
-
+use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 use App\Http\Controllers\HRM\DocumentController;
 use App\Http\Controllers\HRM\EmployeeController;
 use App\Http\Controllers\HRM\LocationController;
@@ -1840,9 +1840,6 @@ Route::get('flightaware/{flight_id}', function ($flight_id) {
     getFlightDataApi($flight_id);
 });
 
-use App\Http\Controllers\Apps\PermissionManagementController;
-use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
-use App\Http\Controllers\HRM\DepartmentController as MainDepartmentController;
 
 Route::get('assign-role-to-user/{id}', function ($id) {
     $user = \App\Models\User::find($id);
