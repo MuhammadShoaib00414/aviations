@@ -55,24 +55,13 @@
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class="container-fluid">
         <div class="row justify-content-between align-items-center mt-3 ps-2">
-            <div class="col-lg-2 col-sm-6"> <a href="{{ route('dashboard') }}" class="d-flex">
-                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-25px app-sidebar-logo-default" />
-                    <div class=" mt-6 ms-2 text-dark">
-                        By
-                        <img alt="Logo" src="{{ image('logo/AvBIS_logo.jpg') }}" class="h-30px" />
-                    </div>
-
-                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-20px app-sidebar-logo-minimize" />
-                </a></div>
-            @php
+            <div class="col-lg-2 col-sm-6">  @php
                 $logo = \App\Models\ClientConfiguration::first();
             @endphp
-            <div class="col-lg-2 col-sm-6">
-                <div class="d-flex justify-content-end">
+                <a href="{{ route('dashboard') }}" class="d-flex">
                     <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
-                        height="70px" width="150px">
-                </div>
-            </div>
+                        class="mh-70px mw-150px">
+                </a></div>
         </div>
         <hr>
         <ul class="nav nav-tabs nav-line-tabs mt-4" role="tablist">
@@ -630,11 +619,12 @@
                                             <input type="hidden" id="condition_id" name="condition_id">
 
                                             <div class="modal-header darkbluebg text-white px-2 py-0">
-                                                <h5 class="modal-title fs-6 text-white fw-bold" id="modalTitle">
-                                                    Add
-                                                    New Conditionnn</h5>
-                                                <button type="button" class="close w-30px rounded-circle deleteBtn"
-                                                    data-bs-dismiss="modal" aria-label="Close">
+                                                <h5 class="modal-title fs-6 text-white fw-bold">
+                                                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                                                    Add New Condition
+                                                </h5>
+                                                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                                                    aria-label="Close">
                                                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                                 </button>
                                             </div>

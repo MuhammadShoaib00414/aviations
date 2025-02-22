@@ -14,23 +14,24 @@
         margin-top: 20px;
     }
 </style>
-    <!-- Flash Message -->
-    @if(session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
-    @endif
+<!-- Flash Message -->
+@if (session('success'))
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+@endif
 <div id="flash-message-container">
     {!! Flasher::render() !!}
     <!-- Initial message rendering if available -->
 </div>
 
 <div class="container mt-5">
-    <div class="text-center">
-        <!-- Default Image -->
-        <img id="imagePreview" class="logo-img mw-200px mh-150px" src="{{ $logo ? asset($logo->logo_path) : 'https://via.placeholder.com/150' }}" alt="Default Image" >
+    <div class="row">
+        <div class="col-1 pe-0 align-self-center">Upload Logo</div>
+        <div class="col-2"> <img id="imagePreview" class="logo-img mw-200px mh-150px"
+            src="{{ $logo ? asset($logo->logo_path) : 'https://via.placeholder.com/150' }}" alt="Default Image">
         <!-- Hidden File Input -->
-        <input type="file" id="fileInput" style="display: none;" accept="image/*">
+        <input type="file" id="fileInput" style="display: none;" accept="image/*"></div>
     </div>
 </div>
 
@@ -168,7 +169,8 @@
                         .then(data => {
                             if (data.success) {
                                 // $('#flash-message-container').html(data.flasher);
-                                window.location.href = window.location.pathname + '#Companysettings';
+                                window.location.href = window.location.pathname +
+                                    '#Companysettings';
                                 window.location.reload();
                                 // alert('Image saved successfully!');
                                 imagePreview.src = data.imagePath; // Update the preview

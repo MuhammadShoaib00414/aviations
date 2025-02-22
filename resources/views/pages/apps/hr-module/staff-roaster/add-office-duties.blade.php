@@ -10,7 +10,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add
+                        Add Duty
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -21,8 +21,8 @@
                     <div id="dynamicRowsMultiple">
                         <div class="row data-row">
                             <div class="row px-3">
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label class="mb-0">Airports</label>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">Airports</label>
                                     <select class="input rounded h-25px" name="handling_airport" id="handling_airport"
                                     onchange="loadEmployees(this.value)">
                                     <option value="" selected disabled>Select Airport</option>
@@ -32,10 +32,10 @@
                                             {{ $airport->iata_code }}|{{ $airport->icao_code }}
                                         </option>
                                     @endforeach
-                                </select>    
+                                </select>
                                 </div>
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label class="mb-0">Flights</label>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">Flights</label>
                                     <select name="flight[]" id="flight" autocomplete="off" data-control="select2" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                         <option value="" selected>SELECT</option>
                                         @foreach ($flights as $flight)
@@ -45,15 +45,15 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label class="mb-0">Staff</label>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">Staff</label>
                                     <select name="employee_id[]" id="employeeSelect" data-close-on-select="true"  data-control="select2" class="employeeSelect input rounded h-25px border border-dark fs-8 border-opacity-50" data-placeholder="Select Staff">
                                     <option value="" selected disabled></option>
                                     </select>
                                 </div>
-                                <div class="col-sm-2 px-1 mt-3">
+                                <div class="col-sm-2 mt-3">
                                     <div class="d-flex justify-content-between">
-                                        <label class="mb-0">Condition</label>
+                                        <label class="mb-0 ps-2">Condition</label>
                                         <div class="d-flex align-items-center mt-n2">
                                             <button class="button bg-transparent border-0 pe-0" data-bs-toggle="modal"
                                                 data-bs-target="#CreateConditionMultiple">
@@ -81,8 +81,8 @@
 
                                     </div>
                                 </div>
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label >SLA</label>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">SLA</label>
                                     <select autocomplete="off" name="sla_id[]" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                         <option value="">SELECT</option>
                                         @foreach ($sla as $data)
@@ -90,12 +90,12 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label class="mb-0">RMKS</label>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">RMKS</label>
                                     <input required="" type="text" name="remarks[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" value="" id="name">
                                 </div>
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label class="mb-0">Airline</label>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">Airline</label>
                                     <select class="input rounded h-25px" id="airline" name="airline_id">
                                         <option value="" selected disabled>Select Airline</option>
                                         @foreach ($airlines as $airline)
@@ -104,15 +104,15 @@
                                                 {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
                                             </option>
                                         @endforeach
-                                    </select> 
+                                    </select>
                                 </div>
 
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label class="mb-0">Date</label>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">Date</label>
                                     <input type="text" name="dates[]" id="multiDatePicker" placeholder="Select dates" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                 </div>
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label class="mb-0">Shift</label>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">Shift</label>
                                     <select name="shift_id[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 shiftDropdown">
                                         <option value="" data-start="" data-end="">SELECT</option>
                                         @foreach ($shifts as $shift)
@@ -124,12 +124,12 @@
                                     </select>
 
                                 </div>
-                                <div class="col-sm-1 px-1">
-                                    <label class="mb-0">Start</label>
+                                <div class="col-sm-1 mt-3">
+                                    <label class="mb-0 ps-2">Start</label>
                                     <input required="" type="text" name="time_in[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 fromField" value="">
                                 </div>
-                                <div class="col-sm-1 px-1">
-                                    <label class="mb-0">End</label>
+                                <div class="col-sm-1 mt-3">
+                                    <label class="mb-0 ps-2">End</label>
                                     <input required="" type="text" name="time_out[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 toField" value="">
                                 </div>
                                 <div class="col-sm-4 mt-5 px-0">
@@ -258,7 +258,7 @@
                 return `${iata} | ${icao} | ${name}`;
             }
         });
-        
+
         $(document).ready(function() {
             $('#handling_airport').select2({
                 dropdownParent: $("#officeDutiesModal"),

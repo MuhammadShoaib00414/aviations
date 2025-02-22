@@ -1,15 +1,5 @@
 <!--begin::Navbar-->
 <div class="app-navbar flex-shrink-0">
-    @php
-    use App\Models\ClientConfiguration; // Add this line
-    $logo = ClientConfiguration::first();
-@endphp
-	<div class="app-navbar-item ms-1 ms-md-4">
-        <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}" class="mh-70px mw-150px">
-        </div>
-    
-
-
 	<div class="app-navbar-item ms-1 ms-md-4">
 		<div class="btn btn-icon btn-custom btn-icon-muted btn-active-light btn-active-color-primary w-35px h-35px" data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end">{!! getIcon('element-11', 'fs-2') !!}</div>
         @include('partials/menus/_my-apps-menu')
