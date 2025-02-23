@@ -597,6 +597,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
     });
+
+    Route::delete('/airline/delete-image/{id}', [AirlineController::class, 'deleteImage'])->name('airline.deleteImage');
+
     Route::name('admin.')->group(function () {
         Route::resource('/admin/airports', AirportController::class);
         Route::get('/admin/airport/handling-airline', [AirportController::class, 'handling_airline'])->name('airport.handling_airline');

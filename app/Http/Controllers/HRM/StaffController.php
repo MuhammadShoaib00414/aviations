@@ -274,8 +274,7 @@ class StaffController extends Controller
         return response()->json(['data' => $data]);
     }
 
-
-
+   
 
     public function create()
     {

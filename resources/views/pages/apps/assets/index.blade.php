@@ -6,7 +6,13 @@
     @section('title')
         Assets
     @endsection
+<style>
+    .select2-results__options {
+    max-height: 200px; /* Adjust as needed */
+    overflow-y: auto;
+}
 
+</style>
     <div id="flash-message-container">
         {!! Flasher::render() !!}
         <!-- Initial message rendering if available -->
@@ -428,7 +434,7 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="addNewAsset" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal fade" id="addNewAsset" role="dialog" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -1567,7 +1573,7 @@
         <script>
             $(document).ready(function() {
                 $(".location").select2({
-                    dropdownParent: $("#addNewAsset")
+                    dropdownParent: $("#addNewAsset"),
                 });
                 $(".auth").select2({
                     dropdownParent: $("#addNewAsset")
