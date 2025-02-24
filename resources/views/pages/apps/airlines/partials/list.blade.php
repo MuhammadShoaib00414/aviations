@@ -97,14 +97,21 @@
             <div class="main">
                 <div class="row justify-content-between align-items-center">
                     <div class="col-lg-2 col-sm-6">
-                        @php
+                        {{-- @php
                             $id = request('id');
                             $GLOBALS['airline'] = $airlines->where('id', $id)->first();
                             $imagePath = $GLOBALS['airline']
                                 ? asset('storage/airline_img/' . $GLOBALS['airline']->picture)
-                                : null;
+                                : asset('storage/airline_img/Upload.jpg');
+                        @endphp --}}
+                        @php
+                            $id = request('id');
+                            $airline = $airlines->where('id', $id)->first();
+                            $imagePath =
+                                $airline && $airline->picture
+                                    ? asset('storage/airline_img/' . $airline->picture)
+                                    : asset('storage/airline_img/Upload.jpg');
                         @endphp
-
                         <div class="my-3 d-flex justify-content-center align-items-center">
                             <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                                 @if ($imagePath)
@@ -113,6 +120,13 @@
                                         data-bs-toggle="tooltip" data-bs-placement="bottom"
                                         data-bs-custom-class="custom-tooltip" data-bs-title="Click here to upload image"
                                         src="{{ $imagePath }}" alt="Uploaded Image">
+                                        
+                                        @if (!empty($airline->picture) && file_exists(public_path('storage/airline_img/' . $airline->picture)))
+                                        <button type="button" id="delImage" class="deleteBtn rounded mt-2"
+                                            data-user-id="{{ $id }}">
+                                            Delete Image
+                                        </button>
+                                    @endif
                                 @else
                                     <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
                                         onclick="document.getElementById('secondFileInput').click();"
@@ -423,6 +437,45 @@
 
 
         <script>
+            $(document).ready(function() {
+                $(document).on('click', '#delImage', function(e) {
+                    e.preventDefault(); // Prevent default form submission or behavior
+
+                    // Get the airline ID from the button's data attribute
+                    var airlineId = $(this).data('user-id');
+                    console.log(airlineId); // You can use this to check if the airline ID is correct
+
+                    if (confirm('Are you sure you want to delete this image?')) {
+                        $.ajax({
+                            url: '/airline/delete-image/' + airlineId, // Use the airline ID in the URL
+                            type: 'DELETE',
+                            data: {
+                                _token: $('meta[name="csrf-token"]').attr(
+                                    'content'), // Include the CSRF token
+                            },
+                            success: function(response) {
+                                if (response.success) {
+                                    // Change the image to the default one
+                                    $('#secondImagePreview').attr('src',
+                                        '/storage/airline_img/Upload.jpg');
+                                        $('#flash-message-container').html(response.flasher);
+
+                                    // Optionally, reload the page after 3 seconds
+                                    setTimeout(function() {
+                                        location.reload();
+                                    }, 3000);
+                                } else {
+                                    alert(response.message); // Show error message
+                                }
+                            },
+                            error: function(xhr) {
+                                alert('Error: ' + xhr.responseText); // Show error details
+                            }
+                        });
+                    }
+                });
+            });
+
             function adjustCallsignWidth() {
                 let input = document.getElementById("callsign_data");
                 let label = document.getElementById("callsign_label");
@@ -558,8 +611,11 @@
                                         $.get('/get-flash-message', function(flasherHtml) {
                                             $('#flash-message-container').html(
                                                 flasherHtml
-                                                ); // Replace the flash message container content
+                                            ); // Replace the flash message container content
                                         });
+                                        setTimeout(function() {
+                                        location.reload();
+                                    }, 3000);
                                     } else {
                                         alert(data.error); // Show error if any
                                     }

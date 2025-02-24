@@ -158,7 +158,7 @@
                         <div class="input-group">
                             <select autocomplete="off" class="input rounded" data-close-on-select="false"
                                 data-placeholder="Select Airport" data-placeholder="" data-allow-clear="true"
-                                id="airport_id" multiple="multiple">
+                                id="airport_id" name="airport_id" multiple="multiple">
                                 @foreach ($airports as $airport)
                                     <option value="{{ $airport->id }}" class="airport-option"
                                         data-icao="{{ $airport->icao_code ?? 'X' }}"

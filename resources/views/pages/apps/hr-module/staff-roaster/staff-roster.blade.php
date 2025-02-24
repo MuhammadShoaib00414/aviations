@@ -590,7 +590,7 @@
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td style="text-align: start !important">{{ $condition->name }}
                                                 </td>
-                                                <td>
+                                                <td class="text-center">
                                                     <div class="btn-group btn-group-sm" role="group">
                                                         <button class="editBtn rounded-start editCondition"
                                                             data-id="{{ $condition->id }}"
@@ -1236,6 +1236,7 @@
                         },
                         {
                             data: null,
+                              class: 'text-center',
                             title: 'Actions',
                             render: function(data, type, row) {
                                 return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn rounded-start w-45px h-25px" data-id="${row.id}" data-name="${row.name}">Edit</button>

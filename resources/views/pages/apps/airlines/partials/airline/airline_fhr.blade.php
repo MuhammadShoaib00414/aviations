@@ -530,16 +530,19 @@
 
             $('#airport_field').on('change', function() {
                 const $select = $(this);
-                const numSelected = $select.select2('data').length;
-                const allSelected = $select.find('option').not('[value="select-all"]').length ===
-                    numSelected - 1;
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.val()?.length || 0;
+                const allSelected = selectedOptions === allOptions.length;
 
-                $select.find('option[value="select-all"]').prop('selected', allSelected);
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("Unselect All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
 
-                if (numSelected > 1) {
-                    $select.next('span.select2').find('ul').html(function() {
-                        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-                    });
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
                 }
             });
         });

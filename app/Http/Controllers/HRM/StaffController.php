@@ -274,8 +274,7 @@ class StaffController extends Controller
         return response()->json(['data' => $data]);
     }
 
-
-
+   
 
     public function create()
     {
@@ -315,18 +314,18 @@ class StaffController extends Controller
                 'first_name' => 'required',
                 'last_name' => 'required',
                 'name' => 'required',
-                'dob' => 'required',
-                'company_doj' => 'required',
-                'gender' => 'required',
+                // 'dob' => 'required',
+                // 'company_doj' => 'required',
+                // 'gender' => 'required',
                 // 'phone' => 'required',
                 // 'address' => 'required',
                 'email' => 'required|unique:users',
-                'password' => 'required',
+                // 'password' => 'required',
                 // 'report_id' => 'required',
                 'airports_id' => 'required',
                 // 'city' => 'required',
-                'department_id' => 'required',
-                'designation_id' => 'required',
+                // 'department_id' => 'required',
+                // 'designation_id' => 'required',
                 // 'document.*' => 'required',
             ]
         );
@@ -419,7 +418,7 @@ class StaffController extends Controller
                 'id_card_expiry' => $request['id_card_expiry'],
                 'contractor' => $request['contractor'],
                 'dob' => $request['dob'],
-                'gender' => $request['gender'],
+                'gender' => $request['gender'] ?? 'null',
                 'phone' => $request->input('phone'),
                 'personal_mobile' => $request->input('personal_mobile'),
                 'mobile_company' => $request->input('mobile_company'),

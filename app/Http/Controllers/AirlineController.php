@@ -24,6 +24,7 @@ use App\Models\Admin\DelayCodeGroup;
 use App\Models\Admin\LibraryClosure;
 use App\Models\AirlineAirportTerminal;
 use App\Models\Admin\AirlineSlaService;
+use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Validator;
 use App\Models\Admin\EmailNotificationGroup;
@@ -6253,6 +6254,44 @@ class AirlineController extends Controller
             'flasher' => Flasher::render(),
         ], 422);
         // return response()->json(['success' => false, 'message' => 'Contact not found']);
+    }
+
+
+    public function deleteImage($id)
+    {
+        // Find the airline by ID
+        $airline = Airline::find($id);
+
+        if (!$airline) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Airline not found.',
+            ], 404);
+        }
+
+        // Check if the airline has an image
+        if ($airline->picture) {
+            // Delete the image from storage
+            Storage::disk('public')->delete('airline_img/' . $airline->picture);
+
+            // Remove the image reference from the database
+            $airline->picture = null;
+            $airline->save();
+
+            Flasher::addSuccess('Document deleted successfully!');
+
+            return response()->json([
+                'success' => true,
+                'flasher' => Flasher::render(),
+                'message' => 'Image deleted successfully.',
+            ]);
+        }
+
+
+        return response()->json([
+            'success' => false,
+            'message' => 'No image found to delete.',
+        ]);
     }
 
 }
