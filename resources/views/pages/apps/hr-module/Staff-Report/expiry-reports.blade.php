@@ -25,8 +25,7 @@
     @can('7 Days Reminder View')
         <li class="nav-item-inner ms-2" role="presentation">
             <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                role="tab" aria-selected="false" href="#7daysReminder" data-bs-toggle="tab"
-                tabindex="-1">
+                role="tab" aria-selected="false" href="#7daysReminder" data-bs-toggle="tab" tabindex="-1">
                 7 Days Reminder
                 <span class="underline"></span>
             </a>
@@ -36,8 +35,7 @@
     @can('14 Days Reminder View')
         <li class="nav-item-inner ms-2" role="presentation">
             <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                role="tab" aria-selected="false" href="#14daysReminder" data-bs-toggle="tab"
-                tabindex="-1">
+                role="tab" aria-selected="false" href="#14daysReminder" data-bs-toggle="tab" tabindex="-1">
                 14 Days Reminder
                 <span class="underline"></span>
             </a>
@@ -57,8 +55,7 @@
     @can('60 Days Reminder View')
         <li class="nav-item-inner ms-2" role="presentation">
             <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                role="tab" aria-selected="false" href="#60daysReminder" data-bs-toggle="tab"
-                tabindex="-1">
+                role="tab" aria-selected="false" href="#60daysReminder" data-bs-toggle="tab" tabindex="-1">
                 60 Days Reminder
                 <span class="underline"></span>
             </a>
@@ -68,8 +65,7 @@
     @can('90 Days Reminder View')
         <li class="nav-item-inner ms-2" role="presentation">
             <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                role="tab" aria-selected="false" href="#90daysReminder" data-bs-toggle="tab"
-                tabindex="-1">
+                role="tab" aria-selected="false" href="#90daysReminder" data-bs-toggle="tab" tabindex="-1">
                 90 Days Reminder
                 <span class="underline"></span>
             </a>
@@ -95,23 +91,36 @@
                 </thead>
                 <tbody>
                     @foreach ($employeesWithLicensesToday as $index => $employee)
-                    @foreach ($employee->attachLicenses as $license)
-                    <tr>
-                        <td>{{ $index + 1 }}</td>
-                        <td>
-                            <img class="ops-airline-logo w-35px"
-                                src="{{ asset($employee->user->avatar ?? 'storage/uploads/avatar/avatar.png') }}">
-                        </td>
-                        <td>{{ $employee->first_name ?? 'N/A' }}</td>
-                        <td>{{ $employee->last_name ?? 'N/A' }}</td>
-                        <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
-                        <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
-                        <!-- Loop through all licenses for each employee -->
-                        <td>{{ $license->license->name ?? 'N/A' }}</td>
-                        <td>{{ $license->dex ?? 'N/A' }}</td>
-                        <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
-                    </tr>
-                    @endforeach
+                        @foreach ($employee->attachLicenses as $license)
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+                                <td>
+                                    @php
+                                        if (isset($employee->user) && !empty($employee->user->avatar)) {
+                                            $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+                                        } else {
+                                            // Check gender and set default image
+                                            if ($employee->gender === 'Male') {
+                                                $profileImage = asset('uploads/avatar/male.jpg');
+                                            } elseif ($employee->gender === 'Female') {
+                                                $profileImage = asset('uploads/avatar/female.jpg');
+                                            } else {
+                                                $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
+                                            }
+                                        }
+                                    @endphp
+                                    <img src='{{ $profileImage }}' height="35px">
+                                </td>
+                                <td>{{ $employee->first_name ?? 'N/A' }}</td>
+                                <td>{{ $employee->last_name ?? 'N/A' }}</td>
+                                <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
+                                <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
+                                <!-- Loop through all licenses for each employee -->
+                                <td>{{ $license->license->name ?? 'N/A' }}</td>
+                                <td>{{ $license->dex ?? 'N/A' }}</td>
+                                <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
+                            </tr>
+                        @endforeach
                     @endforeach
                 </tbody>
             </table>
@@ -137,22 +146,35 @@
                 </thead>
                 <tbody>
                     @foreach ($employeesWithLicenses7Days as $index => $employee)
-                    @foreach ($employee->attachLicenses as $license)
-                    <tr>
-                        <td>{{ $index + 1 }}</td>
-                        <td>
-                            <img class="ops-airline-logo w-35px"
-                                src="{{ asset($employee->user->avatar ?? 'storage/uploads/avatar/avatar.png') }}">
-                        </td>
-                        <td>{{ $employee->first_name ?? 'N/A' }}</td>
-                        <td>{{ $employee->last_name ?? 'N/A' }}</td>
-                        <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
-                        <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
-                        <td>{{ $license->license->name ?? 'N/A' }}</td>
-                        <td>{{ $license->dex ?? 'N/A' }}</td>
-                        <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
-                    </tr>
-                    @endforeach
+                        @foreach ($employee->attachLicenses as $license)
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+                                <td>
+                                    @php
+                                        if (isset($employee->user) && !empty($employee->user->avatar)) {
+                                            $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+                                        } else {
+                                            // Check gender and set default image
+                                            if ($employee->gender === 'Male') {
+                                                $profileImage = asset('uploads/avatar/male.jpg');
+                                            } elseif ($employee->gender === 'Female') {
+                                                $profileImage = asset('uploads/avatar/female.jpg');
+                                            } else {
+                                                $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
+                                            }
+                                        }
+                                    @endphp
+                                    <img src='{{ $profileImage }}' height="35px">
+                                </td>
+                                <td>{{ $employee->first_name ?? 'N/A' }}</td>
+                                <td>{{ $employee->last_name ?? 'N/A' }}</td>
+                                <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
+                                <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
+                                <td>{{ $license->license->name ?? 'N/A' }}</td>
+                                <td>{{ $license->dex ?? 'N/A' }}</td>
+                                <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
+                            </tr>
+                        @endforeach
                     @endforeach
                 </tbody>
             </table>
@@ -178,22 +200,35 @@
                 </thead>
                 <tbody>
                     @foreach ($employeesWithLicenses14Days as $index => $employee)
-                    @foreach ($employee->attachLicenses as $license)
-                    <tr>
-                        <td>{{ $index + 1 }}</td>
-                        <td>
-                            <img class="ops-airline-logo w-35px"
-                                src="{{ asset($employee->user->avatar ?? 'storage/uploads/avatar/avatar.png') }}">
-                        </td>
-                        <td>{{ $employee->first_name ?? 'N/A' }}</td>
-                        <td>{{ $employee->last_name ?? 'N/A' }}</td>
-                        <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
-                        <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
-                        <td>{{ $license->license->name ?? 'N/A' }}</td>
-                        <td>{{ $license->dex ?? 'N/A' }}</td>
-                        <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
-                    </tr>
-                    @endforeach
+                        @foreach ($employee->attachLicenses as $license)
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+                                <td>
+                                    @php
+                                        if (isset($employee->user) && !empty($employee->user->avatar)) {
+                                            $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+                                        } else {
+                                            // Check gender and set default image
+                                            if ($employee->gender === 'Male') {
+                                                $profileImage = asset('uploads/avatar/male.jpg');
+                                            } elseif ($employee->gender === 'Female') {
+                                                $profileImage = asset('uploads/avatar/female.jpg');
+                                            } else {
+                                                $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
+                                            }
+                                        }
+                                    @endphp
+                                    <img src='{{ $profileImage }}' height="35px">
+                                </td>
+                                <td>{{ $employee->first_name ?? 'N/A' }}</td>
+                                <td>{{ $employee->last_name ?? 'N/A' }}</td>
+                                <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
+                                <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
+                                <td>{{ $license->license->name ?? 'N/A' }}</td>
+                                <td>{{ $license->dex ?? 'N/A' }}</td>
+                                <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
+                            </tr>
+                        @endforeach
                     @endforeach
                 </tbody>
             </table>
@@ -219,22 +254,35 @@
                 </thead>
                 <tbody>
                     @foreach ($employeesWithLicenses30Days as $index => $employee)
-                    @foreach ($employee->attachLicenses as $license)
-                    <tr>
-                        <td>{{ $index + 1 }}</td>
-                        <td>
-                            <img class="ops-airline-logo w-35px"
-                                src="{{ asset($employee->user->avatar ?? 'storage/uploads/avatar/avatar.png') }}">
-                        </td>
-                        <td>{{ $employee->first_name ?? 'N/A' }}</td>
-                        <td>{{ $employee->last_name ?? 'N/A' }}</td>
-                        <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
-                        <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
-                        <td>{{ $license->license->name ?? 'N/A' }}</td>
-                        <td>{{ $license->dex ?? 'N/A' }}</td>
-                        <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
-                    </tr>
-                    @endforeach
+                        @foreach ($employee->attachLicenses as $license)
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+                                <td>
+                                    @php
+                                        if (isset($employee->user) && !empty($employee->user->avatar)) {
+                                            $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+                                        } else {
+                                            // Check gender and set default image
+                                            if ($employee->gender === 'Male') {
+                                                $profileImage = asset('uploads/avatar/male.jpg');
+                                            } elseif ($employee->gender === 'Female') {
+                                                $profileImage = asset('uploads/avatar/female.jpg');
+                                            } else {
+                                                $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
+                                            }
+                                        }
+                                    @endphp
+                                    <img src='{{ $profileImage }}' height="35px">
+                                </td>
+                                <td>{{ $employee->first_name ?? 'N/A' }}</td>
+                                <td>{{ $employee->last_name ?? 'N/A' }}</td>
+                                <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
+                                <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
+                                <td>{{ $license->license->name ?? 'N/A' }}</td>
+                                <td>{{ $license->dex ?? 'N/A' }}</td>
+                                <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
+                            </tr>
+                        @endforeach
                     @endforeach
                 </tbody>
             </table>
@@ -260,22 +308,35 @@
                 </thead>
                 <tbody>
                     @foreach ($employeesWithLicenses60Days as $index => $employee)
-                    @foreach ($employee->attachLicenses as $license)
-                    <tr>
-                        <td>{{ $index + 1 }}</td>
-                        <td>
-                            <img class="ops-airline-logo w-35px"
-                                src="{{ asset($employee->user->avatar ?? 'storage/uploads/avatar/avatar.png') }}">
-                        </td>
-                        <td>{{ $employee->first_name ?? 'N/A' }}</td>
-                        <td>{{ $employee->last_name ?? 'N/A' }}</td>
-                        <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
-                        <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
-                        <td>{{ $license->license->name ?? 'N/A' }}</td>
-                        <td>{{ $license->dex ?? 'N/A' }}</td>
-                        <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
-                    </tr>
-                    @endforeach
+                        @foreach ($employee->attachLicenses as $license)
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+                                <td>
+                                    @php
+                                        if (isset($employee->user) && !empty($employee->user->avatar)) {
+                                            $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+                                        } else {
+                                            // Check gender and set default image
+                                            if ($employee->gender === 'Male') {
+                                                $profileImage = asset('uploads/avatar/male.jpg');
+                                            } elseif ($employee->gender === 'Female') {
+                                                $profileImage = asset('uploads/avatar/female.jpg');
+                                            } else {
+                                                $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
+                                            }
+                                        }
+                                    @endphp
+                                    <img src='{{ $profileImage }}' height="35px">
+                                </td>
+                                <td>{{ $employee->first_name ?? 'N/A' }}</td>
+                                <td>{{ $employee->last_name ?? 'N/A' }}</td>
+                                <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
+                                <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
+                                <td>{{ $license->license->name ?? 'N/A' }}</td>
+                                <td>{{ $license->dex ?? 'N/A' }}</td>
+                                <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
+                            </tr>
+                        @endforeach
                     @endforeach
                 </tbody>
             </table>
@@ -301,22 +362,35 @@
                 </thead>
                 <tbody>
                     @foreach ($employeesWithLicenses90Days as $index => $employee)
-                    @foreach ($employee->attachLicenses as $license)
-                    <tr>
-                        <td>{{ $index + 1 }}</td>
-                        <td>
-                            <img class="ops-airline-logo w-35px"
-                                src="{{ asset($employee->user->avatar ?? 'storage/uploads/avatar/avatar.png') }}">
-                        </td>
-                        <td>{{ $employee->first_name ?? 'N/A' }}</td>
-                        <td>{{ $employee->last_name ?? 'N/A' }}</td>
-                        <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
-                        <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
-                        <td>{{ $license->license->name ?? 'N/A' }}</td>
-                        <td>{{ $license->dex ?? 'N/A' }}</td>
-                        <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
-                    </tr>
-                    @endforeach
+                        @foreach ($employee->attachLicenses as $license)
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+                                <td>
+                                    @php
+                                        if (isset($employee->user) && !empty($employee->user->avatar)) {
+                                            $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+                                        } else {
+                                            // Check gender and set default image
+                                            if ($employee->gender === 'Male') {
+                                                $profileImage = asset('uploads/avatar/male.jpg');
+                                            } elseif ($employee->gender === 'Female') {
+                                                $profileImage = asset('uploads/avatar/female.jpg');
+                                            } else {
+                                                $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
+                                            }
+                                        }
+                                    @endphp
+                                    <img src='{{ $profileImage }}' height="35px">
+                                </td>
+                                <td>{{ $employee->first_name ?? 'N/A' }}</td>
+                                <td>{{ $employee->last_name ?? 'N/A' }}</td>
+                                <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
+                                <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
+                                <td>{{ $license->license->name ?? 'N/A' }}</td>
+                                <td>{{ $license->dex ?? 'N/A' }}</td>
+                                <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
+                            </tr>
+                        @endforeach
                     @endforeach
                 </tbody>
             </table>

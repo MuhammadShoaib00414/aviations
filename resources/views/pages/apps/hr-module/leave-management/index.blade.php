@@ -117,13 +117,21 @@
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         <td>
-                                            @if ($leave->employees->user->avatar)
-                                                <img id="blah" class="h-20px w-20px"
-                                                     src="{{ isset($leave->employees->user) && !empty($leave->employees->user->avatar) ? asset('uploads/avatar/' . $leave->employees->user->avatar) : $profile . 'avatar.png' }}" />
-                                            @else
-                                                <img class="h-20px w-20px" src="/assets/media/avatars/blank.png"
-                                                     alt="Logo">
-                                            @endif
+                                            @php
+                                            if (isset($leave->employee->user) && !empty($leave->employee->user->avatar)) {
+                                                $profileImage = asset('uploads/avatar/' . $leave->employee->user->avatar);
+                                            } else {
+                                                // Check gender and set default image
+                                                if ($leave->employee->gender === 'Male') {
+                                                    $profileImage = asset('uploads/avatar/male.jpg');
+                                                } elseif ($leave->employee->gender === 'Female') {
+                                                    $profileImage = asset('uploads/avatar/female.jpg');
+                                                } else {
+                                                    $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
+                                                }
+                                            }
+                                        @endphp
+                                                <img id="blah" class="h-35px w-35px" src='{{$profileImage}}'  />
                                         </td>
                                         <td>
                                             <a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) }}">
