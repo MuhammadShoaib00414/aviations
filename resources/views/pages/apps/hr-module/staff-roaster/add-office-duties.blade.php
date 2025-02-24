@@ -2,6 +2,9 @@
     .flatpickr-calendar {
         width: 300px !important;
     }
+    .flatpickr-calendar.hasTime.noCalendar {
+        width: 80px !important;
+    }
 </style>
 <div class="modal fade officeDutiesModal" id="officeDutiesModal" tabindex="-1" role="dialog"
     aria-labelledby="CreateConditionMultipleLabel" aria-hidden="true">
