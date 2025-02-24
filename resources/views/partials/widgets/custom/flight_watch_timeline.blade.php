@@ -4,17 +4,15 @@
 @endpush
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="mt-0">
-        <div class="row justify-content-between align-items-center mb-3">
-            <div class="col-lg-2 col-sm-6"> <a href="{{ route('dashboard') }}" class="d-flex">
-                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-25px app-sidebar-logo-default" />
-                    <div class=" mt-6 ms-2 text-dark">
-                        By
-                        <img alt="Logo" src="{{ image('logo/AvBIS_logo.jpg') }}" class="h-30px" />
-                    </div>
-
-                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-20px app-sidebar-logo-minimize" />
+        <div class="row align-items-center mb-3">
+            <div class="col-lg-2 col-sm-6">    @php
+                use App\Models\ClientConfiguration; // Add this line
+                $logo = ClientConfiguration::first();
+            @endphp
+                <a href="{{ route('dashboard') }}" class="d-flex">
+                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}" class="mh-70px mw-150px">
                 </a></div>
-            <div class="col-lg-4 col-sm-6">
+            <div class="col-lg-8 col-sm-6">
                 <div id="time_container" class="text-center">
                     <span class="timeNow">Today: {{ date('D, d M y') }}</span>
                     <h4 class="timeNow redTime">
@@ -22,11 +20,19 @@
                     </h4>
                 </div>
             </div>
+
+            {{-- @php
+                use App\Models\ClientConfiguration; // Add this line
+                $logo = ClientConfiguration::first();
+            @endphp
+
             <div class="col-lg-2 col-sm-6">
                 <div class="d-flex justify-content-end">
-                    <img src="{{ asset('storage/uploads/sample/logo_gsrm.png') }}" height="50px">
+                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
+                    class="mh-70px mw-150px">
                 </div>
-            </div>
+
+            </div> --}}
         </div>
 
 

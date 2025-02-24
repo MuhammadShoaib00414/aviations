@@ -1,0 +1,74 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\ClientConfiguration;
+use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Facades\Storage;
+
+class ClientconfigrationController extends Controller
+{
+    public function create()
+    {
+        // return view('pages.apps.settings.companysettings');
+        $logos = ClientConfiguration::all();
+        return view('pages.apps.settings.companysettings', compact('logos'));
+    }
+
+    public function store(Request $request)
+    {
+        // Validate the request
+        $request->validate([
+            'logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // 2MB max
+            'name' => 'required|string|max:255',
+        ]);
+    
+        // Check if a record already exists
+        $existingRecord = ClientConfiguration::first();
+    
+        // Handle file upload
+        if ($request->hasFile('logo')) {
+            $file = $request->file('logo');
+            $filename = time() . '_' . $file->getClientOriginalName(); // Unique filename
+            $file->move(public_path('attachments'), $filename); // Save in public/attachments
+            $publicPath = 'attachments/' . $filename; // Relative path for the database
+    
+            // Delete the old image file if it exists
+            if ($existingRecord && file_exists(public_path($existingRecord->logo_path))) {
+                unlink(public_path($existingRecord->logo_path));
+            }
+        }
+    
+        // Update or create the record
+        if ($existingRecord) {
+            // Update the existing record
+            $existingRecord->update([
+                'name' => $request->input('name'),
+                'logo_path' => $publicPath,
+            ]);
+        } else {
+            // Create a new record if none exists
+            ClientConfiguration::create([
+                'name' => $request->input('name'),
+                'logo_path' => $publicPath,
+            ]);
+        }
+    
+    // Set a flash message for the next request
+    session()->flash('success', 'Image saved successfully!');
+
+    // Return a JSON response
+    return response()->json([
+        'success' => true,
+        'message' => 'Image saved successfully!',
+        'imagePath' => asset($publicPath), // Full public URL
+    ]);
+
+        // return response()->json([
+        //     'success' => true,
+        //     'message' => 'Image saved successfully!',
+        //     'imagePath' => asset($publicPath), // Full public URL
+        // ]);
+    }
+}

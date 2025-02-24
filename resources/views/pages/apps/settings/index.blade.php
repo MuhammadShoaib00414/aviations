@@ -12,14 +12,23 @@
     </div>
     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
         <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#DashboardTab" data-bs-toggle="tab"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
-                tabindex="-1">Dashboard
+            <a role="tab" aria-selected="true" href="#DashboardTab" data-bs-toggle="tab"
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
+                Dashboard
+                <span class="underline"></span>
+            </a>
+        </li>
+        <li class="nav-item-inner" role="presentation">
+            <a role="tab" aria-selected="false" href="#Companysettings" data-bs-toggle="tab"
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
+                Company Settings
                 <span class="underline"></span>
             </a>
         </li>
     </ul>
+
     <div class="tab-content">
+        <!-- Dashboard Tab -->
         <div class="tab-pane fade show active" id="DashboardTab" role="tabpanel">
             <div class="add-button col-11 col-lg-2 text-md-start">
                 <a href="{{ route('admin.settings.create') }}">
@@ -42,12 +51,12 @@
                     <tbody>
                         @foreach ($templates as $index => $template)
                             <tr>
-                                <td class="">{{ $index + 1 }}</td>
+                                <td>{{ $index + 1 }}</td>
                                 <td class="w-75">{{ $template->role->name }}</td>
                                 <td class="text-center">
                                     {{ $template->template_name }}
                                 </td>
-                                <td class="">
+                                <td>
                                     <div class="btn-group btn-group-sm" role="group">
                                         @can('Shifts Edit')
                                             <a href="{{ route('admin.settings.edit', $template->id) }}">
@@ -72,5 +81,24 @@
                 </table>
             </div>
         </div>
+
+        <!-- Company Settings Tab -->
+        <div class="tab-pane fade" id="Companysettings" role="tabpanel">
+            @include('pages.apps.settings.companysettings')
+        </div>
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check the URL hash
+            const hash = window.location.hash;
+
+            // Activate the corresponding tab
+            if (hash === '#Companysettings') {
+                const tab = document.querySelector('a[href="#Companysettings"]');
+                if (tab) {
+                    new bootstrap.Tab(tab).show();
+                }
+            }
+        });
+    </script>
 </x-default-layout>

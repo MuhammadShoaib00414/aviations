@@ -49,8 +49,8 @@
             }
 
             /*.tab-pane {
-                    animation: slideIn 0.5s ease-in-out;
-                }*/
+                                        animation: slideIn 0.5s ease-in-out;
+                                    }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -189,7 +189,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                    min-width: 315px;*/
+                                        min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -287,14 +287,14 @@
             }
 
             /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                    content: "";
-                    position: absolute;
-                    width: 6px;
-                    min-height: 46px;
-                    background-color: #0040ff;
-                    top: 0px;
-                    left: 0px;
-                }*/
+                                        content: "";
+                                        position: absolute;
+                                        width: 6px;
+                                        min-height: 46px;
+                                        background-color: #0040ff;
+                                        top: 0px;
+                                        left: 0px;
+                                    }*/
             .w-350px {
                 width: 370xp !important;
             }
@@ -476,7 +476,7 @@
                 position: absolute;
                 top: -21px;
                 left: 22px;
-                background-color:rgb(255 255 218);
+                background-color: rgb(255 255 218);
             }
 
             .ptsLongCol {
@@ -889,8 +889,8 @@
 
             /* Additional styling */
             /*.scroll-y {
-                    overflow-y: auto;
-                }*/
+                                        overflow-y: auto;
+                                    }*/
 
             /* Make card-header sticky */
             .sticky {
@@ -939,9 +939,9 @@
             }
 
             /*.cfgHeading, .bkdHeading, .actHeading {
-                    font-weight:700!important;
-                    color: rgb(12, 175, 85)!important;
-                }*/
+                                        font-weight:700!important;
+                                        color: rgb(12, 175, 85)!important;
+                                    }*/
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important;
@@ -1103,32 +1103,37 @@
                 text-overflow: ellipsis;
                 position: absolute;
             }
+
             #sodTable tr {
-    background-color: white !important;
-}
-.numInputWrapper span:after {
-    right: 1px !important;
-}
+                background-color: white !important;
+            }
+
+            .numInputWrapper span:after {
+                right: 1px !important;
+            }
         </style>
     @endpush
     <audio id="sendMessageBeepSound" src="{{ asset('assets//media/send_message.mp3') }}"></audio>
     <div class="container-fluid">
         <div class="row justify-content-between align-items-center mt-3 ps-2">
-            <div class="col-lg-2 col-sm-6">	<a href="{{ route('dashboard') }}" class="d-flex">
-                <img alt="Logo" src="{{image('logo/logo-2.png')}}" class="h-25px app-sidebar-logo-default" />
-                <div class=" mt-6 ms-2 text-dark">
-                    By
-                    <img alt="Logo" src="{{image('logo/AvBIS_logo.jpg')}}" class="h-30px" />
-                </div>
+            <div class="col-lg-2 col-sm-6">   @php
+                $logo = \App\Models\ClientConfiguration::first();
+            @endphp
+                <a href="{{ route('dashboard') }}" class="d-flex">
+                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
+                        class="mh-70px mw-150px">
+                </a>
+            </div>>
 
-                <img alt="Logo" src="{{image('logo/logo-2.png')}}" class="h-20px app-sidebar-logo-minimize" />
-            </a></div>
-
-            <div class="col-lg-2 col-sm-6">
+            {{-- <div class="col-lg-2 col-sm-6">
                 <div class="d-flex justify-content-end">
-                    <img src="{{ asset('storage/uploads/sample/logo_gsrm.png') }}" height="50px">
+                    @php
+                        $logo = \App\Models\ClientConfiguration::first();
+                    @endphp
+                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
+                    class="mh-70px mw-150px">
                 </div>
-            </div>
+            </div> --}}
         </div>
         <div class="row pt-5">
             <div class="flex-column  mb-10 mb-lg-1 pe-1 leftSide">

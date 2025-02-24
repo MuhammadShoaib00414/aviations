@@ -1,11 +1,16 @@
-<style>.flatpickr-calendar{width: 300px !important;}</style>
-<div class="modal fade officeDutiesModal" id="officeDutiesModal" tabindex="-1" role="dialog" aria-labelledby="CreateConditionMultipleLabel" aria-hidden="true">
+<style>
+    .flatpickr-calendar {
+        width: 300px !important;
+    }
+</style>
+<div class="modal fade officeDutiesModal" id="officeDutiesModal" tabindex="-1" role="dialog"
+    aria-labelledby="CreateConditionMultipleLabel" aria-hidden="true">
     <div class="modal-dialog" role="document" style="display: table;">
         <div class="modal-content bg-light" style="width: 1200px;">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add
+                        Add Duty
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -16,19 +21,21 @@
                     <div id="dynamicRowsMultiple">
                         <div class="row data-row">
                             <div class="row px-3">
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label class="mb-0">Airports</label>
-                                    <select name="handling_airport" id="handling_airport" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" onchange="loadEmployees(this.value)">
-                                        <option value="" selected disabled>SELECT</option>
-                                        @foreach ($handling_airlines as $handling_airline)
-                                            <option value="{{ $handling_airline->id }}">
-                                             {{ $handling_airline->iata_code }}  |  {{ $handling_airline->icao_code }}
-                                            </option>
-                                        @endforeach
-                                    </select>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">Airports</label>
+                                    <select class="input rounded h-25px" name="handling_airport" id="handling_airport"
+                                    onchange="loadEmployees(this.value)">
+                                    <option value="" selected disabled>Select Airport</option>
+                                    @foreach ($handling_airlines as $airport)
+                                        <option value="{{ $airport->id }}" data-iata="{{ $airport->iata_code }}"
+                                            data-icao="{{ $airport->icao_code }}">
+                                            {{ $airport->iata_code }}|{{ $airport->icao_code }}
+                                        </option>
+                                    @endforeach
+                                </select>
                                 </div>
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label class="mb-0">Flights</label>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">Flights</label>
                                     <select name="flight[]" id="flight" autocomplete="off" data-control="select2" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                         <option value="" selected>SELECT</option>
                                         @foreach ($flights as $flight)
@@ -38,15 +45,15 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label class="mb-0">Staff</label>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">Staff</label>
                                     <select name="employee_id[]" id="employeeSelect" data-close-on-select="true"  data-control="select2" class="employeeSelect input rounded h-25px border border-dark fs-8 border-opacity-50" data-placeholder="Select Staff">
                                     <option value="" selected disabled></option>
                                     </select>
                                 </div>
-                                <div class="col-sm-2 px-1 mt-3">
+                                <div class="col-sm-2 mt-3">
                                     <div class="d-flex justify-content-between">
-                                        <label class="mb-0">Condition</label>
+                                        <label class="mb-0 ps-2">Condition</label>
                                         <div class="d-flex align-items-center mt-n2">
                                             <button class="button bg-transparent border-0 pe-0" data-bs-toggle="modal"
                                                 data-bs-target="#CreateConditionMultiple">
@@ -74,8 +81,8 @@
 
                                     </div>
                                 </div>
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label >SLA</label>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">SLA</label>
                                     <select autocomplete="off" name="sla_id[]" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                         <option value="">SELECT</option>
                                         @foreach ($sla as $data)
@@ -83,28 +90,29 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label class="mb-0">RMKS</label>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">RMKS</label>
                                     <input required="" type="text" name="remarks[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" value="" id="name">
                                 </div>
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label class="mb-0">Airline</label>
-                                    <select name="airline_id[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
-                                        <option value="" selected >SELECT</option>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">Airline</label>
+                                    <select class="input rounded h-25px" id="airline" name="airline_id">
+                                        <option value="" selected disabled>Select Airline</option>
                                         @foreach ($airlines as $airline)
-                                            <option value="{{ $airline->id }}">
-                                                {{ $airline->iata }} | {{ $airline->icao }}
+                                            <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                                data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                                {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
                                             </option>
                                         @endforeach
                                     </select>
                                 </div>
 
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label class="mb-0">Date</label>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">Date</label>
                                     <input type="text" name="dates[]" id="multiDatePicker" placeholder="Select dates" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                 </div>
-                                <div class="col-sm-2 px-1 mt-3">
-                                    <label class="mb-0">Shift</label>
+                                <div class="col-sm-2 mt-3">
+                                    <label class="mb-0 ps-2">Shift</label>
                                     <select name="shift_id[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 shiftDropdown">
                                         <option value="" data-start="" data-end="">SELECT</option>
                                         @foreach ($shifts as $shift)
@@ -114,13 +122,14 @@
                                             </option>
                                         @endforeach
                                     </select>
+
                                 </div>
-                                <div class="col-sm-1 px-1">
-                                    <label class="mb-0">Start</label>
+                                <div class="col-sm-1 mt-3">
+                                    <label class="mb-0 ps-2">Start</label>
                                     <input required="" type="text" name="time_in[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 fromField" value="">
                                 </div>
-                                <div class="col-sm-1 px-1">
-                                    <label class="mb-0">End</label>
+                                <div class="col-sm-1 mt-3">
+                                    <label class="mb-0 ps-2">End</label>
                                     <input required="" type="text" name="time_out[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 toField" value="">
                                 </div>
                                 <div class="col-sm-4 mt-5 px-0">
@@ -130,43 +139,45 @@
                                         <span class="path2"></span>
                                     </i>
                                 </button>
-                                </div>
-
                             </div>
+
                         </div>
                     </div>
-
-                    <form action="{{ route('admin.staff-roster.store') }}" method="POST" id="rosterForm">
-                        @csrf
-                        <input type="hidden" name="airport_id" id="multipleAirportId" value="">
-
-                        <div id="dynamicRowsMultiple"></div>
-                        <div class="table-responsive mt-3" id="previewSection" style="display: none;">
-                            <table class="table mt-1 tableStandard" id="previewTable">
-                                <thead>
-                                    <tr>
-                                        <th>Staff</th>
-                                        <th>Flight</th>
-                                        <th>Condition</th>
-                                        <th>SLA</th>
-                                        <th>Remarks</th>
-                                        <th>Airline</th>
-                                        <th>Date</th>
-                                        <th>Shift</th>
-                                        <th>Start Time</th>
-                                        <th>End Time</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div id="hiddenFieldsContainer"></div>
-                        <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center ms-0" id="previewSubmit"
-                            style="display: none !important;">Save <i class="fa-save fa-solid"></i></button>
-                    </form>
                 </div>
+
+                <form action="{{ route('admin.staff-roster.store') }}" method="POST" id="rosterForm">
+                    @csrf
+                    <input type="hidden" name="airport_id" id="multipleAirportId" value="">
+
+                    <div id="dynamicRowsMultiple"></div>
+                    <div class="table-responsive mt-3" id="previewSection" style="display: none;">
+                        <table class="table mt-1 tableStandard" id="previewTable">
+                            <thead>
+                                <tr>
+                                    <th>Staff</th>
+                                    <th>Flight</th>
+                                    <th>Condition</th>
+                                    <th>SLA</th>
+                                    <th>Remarks</th>
+                                    <th>Airline</th>
+                                    <th>Date</th>
+                                    <th>Shift</th>
+                                    <th>Start Time</th>
+                                    <th>End Time</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="hiddenFieldsContainer"></div>
+                    <button type="submit"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center ms-0"
+                        id="previewSubmit" style="display: none !important;">Save <i
+                            class="fa-save fa-solid"></i></button>
+                </form>
+            </div>
         </div>
     </div>
 </div>
@@ -192,13 +203,16 @@
                     <div class="row">
                         <div class="col-12 d-flex">
                             <label class="w-200px">Condition Name</label>
-                            <input required="" name="condition_name_multiple" id="condition_name_multiple" type="text"
-                                class="input rounded">
+                            <input required="" name="condition_name_multiple" id="condition_name_multiple"
+                                type="text" class="input rounded">
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" id="submitConditionMultiple" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i class="fa-save fa-solid"></i></button>               </div>
+                    <button type="button" id="submitConditionMultiple"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                            class="fa-save fa-solid"></i></button>
+                </div>
             </form>
         </div>
     </div>
@@ -208,21 +222,93 @@
     <script>
         $(document).ready(function() {
 
-            $('.addOfficeDuties').on('click', function (e) {
-                $('select[data-control="select2"]').each(function () {
-                            $(this).select2({
-                                dropdownParent: $('.officeDutiesModal'),
-                                closeOnSelect: $(this).data('close-on-select') === true,
-                                placeholder: $(this).data('placeholder'),
-                                allowClear: $(this).data('allow-clear') === true
-                            });
-                        });
+            $('#airline').select2({
+                dropdownParent: $("#officeDutiesModal"),
+                dropdownAutoWidth: true,
+                templateResult: formatOption, // Customize option appearance
+                templateSelection: formatSelection // Customize selected item
+            });
+
+            // Format options with minimized spacing
+            function formatOption(option) {
+                if (!option.id) return option.text; // For placeholder
+                const iata = $(option.element).data('iata');
+                const icao = $(option.element).data('icao');
+                const name = $(option.element).data('name');
+
+                return $(
+                    `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                    <span>|</span>
+                    <span>${name}</span>
+                </div>`
+                );
+            }
+
+
+            // Format the selected option
+            function formatSelection(option) {
+                if (!option.id) return option.text; // For placeholder
+                const iata = $(option.element).data('iata');
+                const icao = $(option.element).data('icao');
+                const name = $(option.element).data('name');
+
+                return `${iata} | ${icao} | ${name}`;
+            }
+        });
+
+        $(document).ready(function() {
+            $('#handling_airport').select2({
+                dropdownParent: $("#officeDutiesModal"),
+                dropdownAutoWidth: true,
+                templateResult: formatOption, // Customize option appearance
+                templateSelection: formatSelection // Customize selected item
+            });
+
+            // Format options with minimized spacing
+            function formatOption(option) {
+                if (!option.id) return option.text; // For placeholder
+                const iata = $(option.element).data('iata');
+                const icao = $(option.element).data('icao');
+
+                return $(
+                    `<div style="display: grid; grid-template-columns: 30px 5px 30px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                </div>`
+                );
+            }
+
+            // Format the selected option
+            function formatSelection(option) {
+                if (!option.id) return option.text; // For placeholder
+                const iata = $(option.element).data('iata');
+                const icao = $(option.element).data('icao');
+                return `${iata} | ${icao}`;
+            }
+        });
+
+        $(document).ready(function() {
+
+            $('.addOfficeDuties').on('click', function(e) {
+                $('select[data-control="select2"]').each(function() {
+                    $(this).select2({
+                        dropdownParent: $('.officeDutiesModal'),
+                        closeOnSelect: $(this).data('close-on-select') === true,
+                        placeholder: $(this).data('placeholder'),
+                        allowClear: $(this).data('allow-clear') === true
+                    });
+                });
                 $("#officeDutiesModal").modal('show');
             })
             flatpickr("#multiDatePicker", {
                 mode: "multiple",
                 dateFormat: "Y-m-d",
             });
+
             function initializePickers(row) {
                 row.find('.mutilinputdate').datetimepicker({
                     format: 'Y-m-d',
@@ -320,7 +406,9 @@
                     const selectedYear = $('#yearSelect').val();
                     const daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
 
-                    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+                        'Oct', 'Nov', 'Dec'
+                    ];
 
                     for (let i = 1; i <= daysInMonth; i++) {
                         // Format day with leading zero if necessary
@@ -331,8 +419,11 @@
 
                         // Get the weekday name for display
                         const date = new Date(formattedDate);
-                        const dayOfWeek = date.toLocaleDateString('en-US', { weekday: 'long' });
-                        const displayDate = `${formattedDay} ${monthNames[selectedMonth - 1]}, ${dayOfWeek}`;
+                        const dayOfWeek = date.toLocaleDateString('en-US', {
+                            weekday: 'long'
+                        });
+                        const displayDate =
+                            `${formattedDay} ${monthNames[selectedMonth - 1]}, ${dayOfWeek}`;
 
                         // Check if the day is in the offDays or leaveDays array
                         if (offDays.includes(dayOfWeek)) {
@@ -340,7 +431,8 @@
                         } else if (leaveDays.includes(formattedDate)) {
                             $('#dateSelect').append(`<option disabled>${displayDate} - Leave Day</option>`);
                         } else {
-                            $('#dateSelect').append(`<option value="${formattedDay}">${displayDate}</option>`);
+                            $('#dateSelect').append(
+                                `<option value="${formattedDay}">${displayDate}</option>`);
                         }
                     }
 
@@ -386,8 +478,8 @@
                         'select[name="flight[]"]');
                     var flightId = flightSelect.val();
                     var flightName = flightSelect.find('option:selected').text();
-                    if(flightName=='SELECT'){
-                        var flightName ='';
+                    if (flightName == 'SELECT') {
+                        var flightName = '';
                     }
 
                     var conditionSelect = $(this).closest('.data-row').find(
@@ -399,8 +491,8 @@
                     var slaSelect = $(this).closest('.data-row').find('select[name="sla_id[]"]');
                     var slaId = slaSelect.val();
                     var slaName = slaSelect.find('option:selected').text();
-                    if(slaName=='SELECT'){
-                        var slaName ='';
+                    if (slaName == 'SELECT') {
+                        var slaName = '';
                     }
                     var remarks = $(this).closest('.data-row').find('input[name="remarks[]"]')
                         .val();
@@ -409,8 +501,8 @@
                         'select[name="airline_id[]"]');
                     var airlineId = airlineSelect.val();
                     var airlineName = airlineSelect.find('option:selected').text();
-                    if(airlineName=='SELECT'){
-                        var airlineName ='';
+                    if (airlineName == 'SELECT') {
+                        var airlineName = '';
                     }
                     var selectedDates = $('#multiDatePicker').val();
                     selectedDates = selectedDates.split(',');
@@ -418,8 +510,8 @@
                         'select[name="shift_id[]"]');
                     var shiftId = shiftSelect.val();
                     var shiftName = shiftSelect.find('option:selected').text();
-                    if(shiftName=='SELECT'){
-                        var shiftName ='';
+                    if (shiftName == 'SELECT') {
+                        var shiftName = '';
                     }
                     var time_in = $(this).closest('.data-row').find('input[name="time_in[]"]')
                         .val();
@@ -500,7 +592,7 @@
                         addRowToHiddenFields(staffId, staffName, conditionId, conditionName,
                             slaId, slaName, remarks, airlineId, airlineName, year,
                             month, dateFormatted, shiftId, shiftName, time_in, time_out,
-                            notAvailableTime,flightId);
+                            notAvailableTime, flightId);
                     });
 
                     $('#previewSection').show();
@@ -605,42 +697,40 @@
             });
         });
 
-            function loadEmployees(airportId) {
-                // Set the selected airport ID in the hidden input
-                $('#selectedAirportId').val(airportId);
-                $('#multipleAirportId').val(airportId);
+        function loadEmployees(airportId) {
+            // Set the selected airport ID in the hidden input
+            $('#selectedAirportId').val(airportId);
+            $('#multipleAirportId').val(airportId);
 
-                // Remove active class from all tabs
-                $('.nav-link').removeClass('active');
+            // Remove active class from all tabs
+            $('.nav-link').removeClass('active');
 
-                // Add active class to the clicked tab
-                $('[data-airport-id="' + airportId + '"]').addClass('active');
-
-
-                // Make an AJAX request to fetch employees based on the selected airport
-                $.ajax({
-                    url: '{{ route('admin.getEmployeesByAirport') }}', // Replace with your route
-                    type: 'GET',
-                    data: {
-                        airport_id: airportId
-                    },
-                    success: function(response) {
-
-                        // Update the employees dropdown
-                        let employeeDropdown = $('select[name="employee_id[]"]');
-                        employeeDropdown.empty(); // Clear the dropdown
-                        employeeDropdown.append('<option>SELECT</option>'); // Add default option
-
-                        $.each(response.employees, function(key, employee) {
-                            employeeDropdown.append('<option value="' + employee.id + '">' + employee.user
-                                .airport.iata_code + '-' + employee.first_name + '-' + employee
-                                .last_name + '</option>');
-                        });
-
-                    }
-                });
-            }
+            // Add active class to the clicked tab
+            $('[data-airport-id="' + airportId + '"]').addClass('active');
 
 
-        </script>
+            // Make an AJAX request to fetch employees based on the selected airport
+            $.ajax({
+                url: '{{ route('admin.getEmployeesByAirport') }}', // Replace with your route
+                type: 'GET',
+                data: {
+                    airport_id: airportId
+                },
+                success: function(response) {
+
+                    // Update the employees dropdown
+                    let employeeDropdown = $('select[name="employee_id[]"]');
+                    employeeDropdown.empty(); // Clear the dropdown
+                    employeeDropdown.append('<option>SELECT</option>'); // Add default option
+
+                    $.each(response.employees, function(key, employee) {
+                        employeeDropdown.append('<option value="' + employee.id + '">' + employee.user
+                            .airport.iata_code + '-' + employee.first_name + '-' + employee
+                            .last_name + '</option>');
+                    });
+
+                }
+            });
+        }
+    </script>
 @endpush
