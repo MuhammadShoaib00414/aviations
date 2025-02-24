@@ -60,7 +60,7 @@
             </ul>
             <div class="tab-content">
                 <div class="tab-pane fade show active " id="all" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="col-sm-12 col-lg-12 mt-1 ">
+                    <div class="col-sm-12 col-lg-12 mt-2 ">
                         <div class="d-flex justify-content-end exportBtns mt-1">
                             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                                     data-kt-menu-placement="bottom-end">
@@ -88,7 +88,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="data-table table-responsive  mt-3">
+                    <div class="data-table table-responsive">
                         <table class="table table-bordered border-dark mt-0 align-middle" id="leaveHeirarchy">
                             <thead class="text-center">
                             <tr>
