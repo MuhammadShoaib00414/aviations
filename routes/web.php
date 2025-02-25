@@ -153,6 +153,7 @@ Route::get('/get-flash-message', function () {
 });
 
 // Route::view('/staff-report', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
+Route::get('/search-list-report', [RosterController::class, 'searchListReport'])->name('searchListReport');
 
 // Route::get('/airline.php', [sla_data_view_controller::class, 'index'])->name('todos.index');
 Route::middleware(['auth', 'verified'])->group(function () {
