@@ -299,7 +299,7 @@ class DashboardController extends Controller
         $totalFlightsData = array_column($airportData, 'total_flights');
         $totalFlightsSum = array_sum($totalFlightsData);
 
-        
+
         $onTimeSum = array_sum($onTimeData);
         $within15MinSum = array_sum($within15MinData);
         $within30MinSum = array_sum($within30MinData);

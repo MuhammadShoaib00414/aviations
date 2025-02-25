@@ -527,7 +527,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('leave/jsoncount', [LeaveController::class, 'jsoncount'])->name('leave.jsoncount');
         Route::resource('/hr/leave-management', LeaveController::class);
 
+        Route::get('/entitlement-list', [LeaveController::class, 'entitlementData']);
+
         Route::get('/hr/leave-management-request', [LeaveController::class, 'showLeaveRequest'])->middleware('can:Leave Requests')->name('leave.request');
+
+        Route::get('/pending-leaves', [LeaveController::class, 'pendingLeaves']);
+        Route::get('/override-leaves', [LeaveController::class, 'overrideLeaves']);
+        Route::get('/inline-leaves', [LeaveController::class, 'inLineLeaves']);
+        Route::get('/approved-leaves', [LeaveController::class, 'approvedLeaves']);
+        Route::get('/declined-leaves', [LeaveController::class, 'declinedLeaves']);
+        Route::get('/void-leaves', [LeaveController::class, 'voidLeaves']);
+        Route::get('/all-leaves', [LeaveController::class, 'allLeaves']);
+
 
         // Staff Report Module
         Route::get('/staff-reports', [StaffReportController::class, 'index'])->name('staff-reports');
