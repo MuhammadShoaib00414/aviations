@@ -1943,5 +1943,127 @@
 
         });
         //Flight information end
+    
+        //Staff
+        $(document).on('click','a[href="#staffTabDetail"]',function() {
+            var flight_id = $(this).attr("data-id");
+            $.ajax({
+                type: 'GET',
+                url: '/flight-comm/addStaffData', // Adjust the URL as necessary
+                data: {
+                    flight_id: flight_id,
+
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+
+                success: function(response) {
+                    // $(document).find("#staffTabDetailBody").html(response);
+                    // $("#staffTabDetailBody").html("<p>Test Content</p>");
+                    $("#staffTabDetailBody").html(response); // Populate the modal body
+                    // $("#addNewStaffModalMain").modal('show'); // Show the modal
+
+                    initDateTimePicker();
+
+                    $('.staff_employees').multiselect({
+                        columns: 1,
+                        texts: {
+                            placeholder: 'Select',
+                            search: 'Search'
+                        },
+                        width: '100%',
+                        search: true, // Enable search
+                        selectAll: true // Enable "Select All" option
+                    });
+                },
+                error: function(xhr, status, error) {
+                    alert("Failed to fetch staff data. Please try again.");
+                }
+            });
+        });
+
+        function staff_save() {
+            var services = $('input[name="service_id[]"]').map(function() {
+                if ($(this).is(':checked')) {
+                    var ischecked = 1;
+                } else {
+                    var ischecked = 0;
+                }
+                return {
+                    roster_id: $(this).data('roster_id'),
+                    service_id: $(this).data('service_id'),
+                    airline_id: $(this).data('airline_id'),
+                    flight_id: $(this).data('flight_id'),
+                    ischecked: ischecked,
+                };
+            }).get();
+            
+            var serviceEmployees = {};
+            $('input[name="service_id[]"]:checked').each(function() {
+                var serviceId = $(this).data('service_id');
+                var selectedEmployees = $(`.staff_${serviceId}`).val();
+                serviceEmployees[serviceId] = selectedEmployees || [];
+            });
+            var serviceTimes = [];
+            $('input[name="start_time_sla[]"]').each(function(index) {
+                var employeeId = $(this).data('emp-id');
+
+                // Push the data for this specific employee and their times
+                serviceTimes.push({
+                    employee_id: employeeId,
+                    startTimeSla: $(this).val(),
+                    startTimePln: $('input[name="start_time_pln[]"]').eq(index).val(),
+                    startTimeAct: $('input[name="start_time_act[]"]').eq(index).val(),
+                    releaseTimeSla: $('input[name="release_time_sla[]"]').eq(index).val(),
+                    releaseTimePln: $('input[name="release_time_pln[]"]').eq(index).val(),
+                    releaseTimeAct: $('input[name="release_time_act[]"]').eq(index).val(),
+                });
+            });
+ 
+            if (services != '') {
+                $.ajax({
+                    type: 'POST',
+                    url: 'flight-comm/staff_save',
+                    data: {
+                        flight_id: $(this).data('flight_id'),
+                        serviceEmployees: serviceEmployees,
+                        services: services,
+                        serviceTimes: serviceTimes,
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    // beforeSend: function() {
+                    //     $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+                    // },
+                    success: function(response) {
+                        $('a[href="#staffTabDetail"]').click();
+                        // $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+                        // $("#addNewStaffModalMain").modal('hide');
+
+
+                        // if (loadChatsInterval) {
+                        //     clearInterval(loadChatsInterval);
+                        // }
+                        // firstLoad = 0;
+                        // get_chat(flight_id);
+                        // playSendMessageBeep();
+                        // toggleTabButton();
+                        // seenMessage(flight_id);
+                        // loadChatsInterval = setInterval(function() {
+                        //     get_chat(flight_id);
+                        // }, 5000);
+
+
+                    },
+                    error: function() {
+                        alert('Error occurred.');
+                    },
+                });
+            }
+
+        }
+        //Staff
     </script>
 @endpush
