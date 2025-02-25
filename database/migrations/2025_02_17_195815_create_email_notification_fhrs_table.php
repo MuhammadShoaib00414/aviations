@@ -15,11 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->unsignedBigInteger('airline_id');
-            $table->text('fra_emails')->nullable();
-            $table->text('ham_emails')->nullable();
-            $table->text('dus_emails')->nullable();
-            $table->text('muc_emails')->nullable();
-            $table->text('str_emails')->nullable();
+            $table->integer('flight_id')->nullable();
+            $table->text('emails')->nullable();
             $table->integer('atd_minutes')->default(0);
             $table->boolean('disabled')->default(false);
             $table->text('notes')->nullable();

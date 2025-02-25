@@ -124,36 +124,21 @@
                                 <label class=" w-90px mb-0">Station</label>
                                 <label class="mb-0">Recipients Email List (Separate Emails With Semicolon ';')</label>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class=" w-115px">FRA</label>
-                                <div class="input-group">
-                                    <textarea name="fra_emails" id="fra_emails" autocomplete="off" class="input rounded" rows="1"></textarea>
+                            @foreach($handling_airports as $airport)
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-115px">{{ $airport->iata_code }}</label>
+                                    <div class="input-group">
+                                        <textarea name="airpot_ids[][{{ $airport->id }}]" 
+                                                id="{{ strtolower($airport->iata_code) }}_emails" 
+                                                autocomplete="off" 
+                                                class="input rounded email-validation" 
+                                                rows="1"></textarea>
+                                    </div>
+                                    <span class="text-danger error-message" style="display: none; font-size: 14px; margin-left: 10px;">Invalid email format!</span>
                                 </div>
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class=" w-115px">HAM</label>
-                                <div class="input-group">
-                                    <textarea name="ham_emails" id="ham_emails" autocomplete="off" class="input rounded" rows="1"></textarea>
-                                </div>
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class=" w-115px">DUS</label>
-                                <div class="input-group">
-                                    <textarea name="dus_emails" id="dus_emails" autocomplete="off" class="input rounded" rows="1"></textarea>
-                                </div>
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class=" w-115px">MUC</label>
-                                <div class="input-group">
-                                    <textarea name="muc_emails" id="muc_emails" autocomplete="off" class="input rounded" rows="1"></textarea>
-                                </div>
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class=" w-115px">STR</label>
-                                <div class="input-group">
-                                    <textarea name="str_emails" id="str_emails" autocomplete="off" class="input rounded" rows="1"></textarea>
-                                </div>
-                            </div>
+                            @endforeach
+
+                        
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-115px">ATD (+mins)</label>
                                 <div class="input-group">
@@ -186,137 +171,201 @@
 
     @push('scripts')
     <script>
-        $(document).ready(function() {
-            // Initialize DataTable
-            var table = $('#fhr-table').DataTable({
-                processing: true,
-                serverSide: true,
-                ajax: "{{ route('admin.FHR.index') }}",
+$(document).ready(function() {
+    // Initialize DataTable
+    var table = $('#fhr-table').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: "{{ route('admin.FHR.index') }}",
 
-                columns: [
-                    {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
-                    {data: 'name', name: 'name'},
-                    {data: 'airline_logo', name: 'airline_id', orderable: false},
-                    {data: 'emails', name: 'emails', orderable: false},
-                    {data: 'atd_minutes', name: 'atd_minutes'},
-                    {data: 'disabled_icon', name: 'disabled', orderable: false},
-                    {data: 'notes', name: 'notes'},
-                    {data: 'updater.name', name: 'updater.name', defaultContent: ''},
-                    {data: 'updated_at_formatted', name: 'updated_at', defaultContent: ''},
-                    {data: 'creator.name', name: 'creator.name', defaultContent: ''},
-                    {data: 'created_at_formatted', name: 'created_at', defaultContent: ''},
-                    {data: 'actions', name: 'actions', orderable: false, searchable: false},
-                ]
-            });
+        columns: [
+            {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
+            {data: 'name', name: 'name'},
+            {data: 'airline_logo', name: 'airline_id', orderable: false},
+            {data: 'emails', name: 'emails', orderable: false},
+            {data: 'atd_minutes', name: 'atd_minutes'},
+            {data: 'disabled_icon', name: 'disabled', orderable: false},
+            {data: 'notes', name: 'notes'},
+            {data: 'updater.name', name: 'updater.name', defaultContent: ''},
+            {data: 'updated_at_formatted', name: 'updated_at', defaultContent: ''},
+            {data: 'creator.name', name: 'creator.name', defaultContent: ''},
+            {data: 'created_at_formatted', name: 'created_at', defaultContent: ''},
+            {data: 'actions', name: 'actions', orderable: false, searchable: false},
+        ]
+    });
 
-            // Search functionality
-            $('#handlingAirportSearch').on('keyup', function() {
-                table.search($(this).val()).draw();
-            });
+    // Search functionality
+    $('#handlingAirportSearch').on('keyup', function() {
+        table.search($(this).val()).draw();
+    });
 
-            // Form submission for creating/updating FHR
-            $('#fhr-form').on('submit', function(e) {
-                e.preventDefault();
-                var formData = $(this).serialize() + '&_token=' + '{{ csrf_token() }}';
+    // Form submission for creating/updating FHR
+    $('#fhr-form').on('submit', function(e) {
+        e.preventDefault();
+        var formData = $(this).serialize() + '&_token=' + '{{ csrf_token() }}';
 
-                var fhrId = $('#fhr_id').val();
-                var url = fhrId ? "{{ route('admin.FHR.update', ':id') }}".replace(':id', fhrId) : "{{ route('admin.FHR.store') }}";
-                var method = fhrId ? 'PUT' : 'POST';
-                $.ajax({
-                    url: url,
-                    method: method,
-                    data: formData,
-                    success: function(response) {
-                        if (response.success) {
-                            $('#createFhr').modal('hide');
-                            table.ajax.reload();
-                            toastr.success(response.message);
-                        }
-                    },
-                    error: function(xhr) {
-                        if (xhr.status === 422) {
-                            var errors = xhr.responseJSON.errors;
-                            $.each(errors, function(key, value) {
-                                toastr.error(value[0]);
-                            });
-                        } else {
-                            toastr.error('Something went wrong. Please try again.');
-                        }
-                    }
-                });
-            });
-
-            // Edit FHR
-            $(document).on('click', '.editBtn', function() {
-                var fhrId = $(this).data('id');
-                $('#modal-title').text('Edit FHR');
-                console.log('Editing FHR with ID:', fhrId);
-                $.ajax({
-                    url: "{{ route('admin.FHR.show', ':id') }}".replace(':id', fhrId),
-                    method: 'GET',
-                    success: function(response) {
-                        console.log('Edit response:', response);
-                        if (response.success) {
-                            var fhr = response.data;
-                            $('#fhr_id').val(fhr.id);
-                            $('#fhr_name').val(fhr.name);
-                            $('#airline_id').val(fhr.airline_id);
-                            $('#fra_emails').val(fhr.fra_emails);
-                            $('#ham_emails').val(fhr.ham_emails);
-                            $('#dus_emails').val(fhr.dus_emails);
-                            $('#muc_emails').val(fhr.muc_emails);
-                            $('#str_emails').val(fhr.str_emails);
-                            $('#atd_minutes').val(fhr.atd_minutes);
-                            $('#notes').val(fhr.notes);
-                            $('#disabled').prop('checked', fhr.disabled);
-                            
-                            $('#createFhr').modal('show');
-                        }
-                    },
-                    error: function() {
-                        toastr.error('Something went wrong. Please try again.');
-                    }
-                });
-            });
-
-            // Delete FHR
-            $(document).on('click', '.deleteBtn:not([data-bs-dismiss])', function() {
-                var fhrId = $(this).data('id');
-                
-                if (confirm('Are you sure you want to delete this FHR?')) {
-                    $.ajax({
-                        url: "{{ url('FHR.destroy', ':id') }}".replace(':id', fhrId),
-                        method: 'DELETE',
-                        data: {
-                            _token: "{{ csrf_token() }}"
-                        },
-                        success: function(response) {
-                            if (response.success) {
-                                table.ajax.reload();
-                                toastr.success(response.message);
-                            }
-                        },
-                        error: function() {
-                            toastr.error('Something went wrong. Please try again.');
-                        }
+        var fhrId = $('#fhr_id').val();
+        var url = fhrId ? "{{ route('admin.FHR.update', ':id') }}".replace(':id', fhrId) : "{{ route('admin.FHR.store') }}";
+        var method = fhrId ? 'PUT' : 'POST';
+        $.ajax({
+            url: url,
+            method: method,
+            data: formData,
+            success: function(response) {
+                if (response.success) {
+                    $('#createFhr').modal('hide');
+                    table.ajax.reload();
+                    toastr.success(response.message);
+                }
+            },
+            error: function(xhr) {
+                if (xhr.status === 422) {
+                    var errors = xhr.responseJSON.errors;
+                    $.each(errors, function(key, value) {
+                        toastr.error(value[0]);
                     });
+                } else {
+                    toastr.error('Something went wrong. Please try again.');
+                }
+            }
+        });
+    });
+
+    // Edit FHR
+    $(document).on('click', '.editBtn', function(e) {
+        e.preventDefault(); // Prevent any default action
+        
+        console.log('Edit button clicked');
+        var fhrId = $(this).data('id');
+        console.log('FHR ID:', fhrId);
+        
+        if (!fhrId) {
+            console.error('No data-id found on edit button');
+            toastr.error('Could not find record ID. Please refresh the page and try again.');
+            return;
+        }
+        
+        $('#modal-title').text('Edit FHR');
+        
+        // Show modal first to improve user experience
+        $('#createFhr').modal('show');
+        
+        // Now fetch the data
+        $.ajax({
+            url: "{{ route('admin.FHR.show', ':id') }}".replace(':id', fhrId),
+            method: 'GET',
+            beforeSend: function() {
+                console.log('Making AJAX request to:', "{{ route('admin.FHR.show', ':id') }}".replace(':id', fhrId));
+            },
+            success: function(response) {
+                console.log('Response received:', response);
+                
+                if (response.success) {
+                    var fhr = response.data;
+                    $('#fhr_id').val(fhr.id);
+                    $('#fhr_name').val(fhr.name);
+                    $('#airline_id').val(fhr.airline_id);
+                    $('#atd_minutes').val(fhr.atd_minutes);
+                    $('#notes').val(fhr.notes);
+                    $('#disabled').prop('checked', fhr.disabled == 1);
+                    
+                    // Clear all email fields first
+                    $('textarea[id$="_emails"]').val('');
+                    
+                    // Check if airpot_ids exists and is an array
+                    console.log('Airport IDs:', fhr.airpot_ids);
+                    
+                    if (fhr.airpot_ids && Array.isArray(fhr.airpot_ids)) {
+                        // Map airport IDs to their IATA codes for easier reference
+                        var airportMap = {};
+                        @foreach($handling_airports as $airport)
+                            airportMap['{{ $airport->id }}'] = '{{ strtolower($airport->iata_code) }}';
+                        @endforeach
+                        
+                        console.log('Airport mapping:', airportMap);
+                        
+                        // Process each airport email entry
+                        fhr.airpot_ids.forEach(function(item) {
+                            for (var airport_id in item) {
+                                if (airportMap[airport_id]) {
+                                    var iataCode = airportMap[airport_id];
+                                    var textareaId = '#' + iataCode + '_emails';
+                                    console.log('Setting value for', textareaId, 'to', item[airport_id]);
+                                    $(textareaId).val(item[airport_id]);
+                                }
+                            }
+                        });
+                    } else {
+                        console.error('No airpot_ids found in response or not an array');
+                    }
+                } else {
+                    console.error('Response indicated failure:', response.message);
+                    toastr.error(response.message || 'Failed to load FHR data');
+                    $('#createFhr').modal('hide');
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('AJAX Error:', status, error);
+                console.error('Response:', xhr.responseText);
+                toastr.error('Failed to load FHR data. Please try again.');
+            }
+        });
+    });
+
+    // Delete FHR
+    $(document).on('click', '.deleteBtn:not([data-bs-dismiss])', function() {
+        var fhrId = $(this).data('id');
+        
+        if (confirm('Are you sure you want to delete this FHR?')) {
+            $.ajax({
+                url: "{{ route('admin.FHR.destroy', ':id') }}".replace(':id', fhrId),
+                method: 'DELETE',
+                data: {
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function(response) {
+                    if (response.success) {
+                        table.ajax.reload();
+                        toastr.success(response.message);
+                    }
+                },
+                error: function() {
+                    toastr.error('Something went wrong. Please try again.');
                 }
             });
+        }
+    });
 
-            // Reset form when modal is closed
-            $('#createFhr').on('hidden.bs.modal', function() {
-                $('#fhr-form')[0].reset();
-                $('#fhr_id').val('');
-                $('#modal-title').text('Add FHR');
-            });
+    // Reset form when modal is closed
+    $('#createFhr').on('hidden.bs.modal', function() {
+        $('#fhr-form')[0].reset();
+        $('#fhr_id').val('');
+        $('#modal-title').text('Add FHR');
+    });
 
-            // Open modal for creating new FHR
-            $('[data-bs-target="#createFhr"]').on('click', function() {
-                $('#fhr-form')[0].reset();
-                $('#fhr_id').val('');
-                $('#modal-title').text('Add FHR');
+    // Open modal for creating new FHR
+    $('[data-bs-target="#createFhr"]').on('click', function() {
+        $('#fhr-form')[0].reset();
+        $('#fhr_id').val('');
+        $('#modal-title').text('Add FHR');
+    });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".email-validation").forEach(function (textarea) {
+            textarea.addEventListener("input", function () {
+                let emails = this.value.split(/[;, ]+/).map(e => e.trim()).filter(e => e !== ""); // Split by comma, semicolon, or space
+                let isValid = emails.every(email => /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email));
+
+                let errorMessage = this.closest('.d-flex').querySelector('.error-message');
+                if (!isValid && emails.length > 0) {
+                    errorMessage.style.display = "inline";
+                } else {
+                    errorMessage.style.display = "none";
+                }
             });
         });
+    });
     </script>
     @endpush
 </x-default-layout>

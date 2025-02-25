@@ -707,7 +707,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //FlightNumber-Crud Operation
         // Route::get('/flight-numbers', [FlightNumberController::class, 'getPositions']);
         Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
-        Route::view('/Admin-attendance', 'pages.apps.attendance.index');
         // Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
 
         Route::resource('/admin/flight-number', FlightNumberController::class);
@@ -1016,7 +1015,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/get-services', [LicenseApprovalController::class, 'getServices']);
         Route::post('/license-approval/add', [LicenseApprovalController::class, 'LicenseApprovalSave'])->name('licence-approval.save');
         Route::get('/license-approval/edit/{id}', [LicenseApprovalController::class, 'edit'])->name('license-approval.edit');
-        Route::any('/license-approval/update/{id}', [LicenseApprovalController::class, 'update'])->name('license-approval.update');
+        Route::put('/license-approval/update/{id}', [LicenseApprovalController::class, 'update'])->name('license-approval.update');
         Route::get('/license-approval/delete/{id}', [LicenseApprovalController::class, 'delete']);
 
         //show License Tab Data

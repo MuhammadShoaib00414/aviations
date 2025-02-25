@@ -7,7 +7,7 @@ use App\Models\EmailNotificationFhr;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
-
+use App\Models\Admin\Airport;
 class EmailNotificationFhrController extends Controller
 {
     /**
@@ -16,7 +16,19 @@ class EmailNotificationFhrController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $fhrs = EmailNotificationFhr::with('airline', 'creator', 'updater');
+            $fhrs = EmailNotificationFhr::with('airline', 'creator', 'updater')
+            ->selectRaw('name, airline_id, 
+                MAX(disabled) as disabled, 
+                MAX(notes) as notes, 
+                MAX(created_by) as created_by, 
+                MAX(updated_by) as updated_by, 
+                MAX(created_at) as created_at, 
+                MAX(updated_at) as updated_at, 
+                MAX(atd_minutes) as atd_minutes')  // Add this line
+            ->groupBy('name', 'airline_id')
+            ->get();
+        
+        
             
             return DataTables::of($fhrs)
                 ->addIndexColumn()
@@ -28,23 +40,27 @@ class EmailNotificationFhrController extends Controller
                 })
                 ->addColumn('emails', function ($row) {
                     $html = '';
-                    if (!empty($row->fra_emails)) {
-                        $html .= '<div class="d-flex"><p class="fw-bold w-35px mb-0">FRA</p> ' . $row->fra_emails . '<br></div>';
-                    }
-                    if (!empty($row->ham_emails)) {
-                        $html .= '<div class="d-flex"><p class="fw-bold w-35px mb-0">HAM</p> ' . $row->ham_emails . '<br></div>';
-                    }
-                    if (!empty($row->dus_emails)) {
-                        $html .= '<div class="d-flex"><p class="fw-bold w-35px mb-0">DUS</p> ' . $row->dus_emails . '<br></div>';
-                    }
-                    if (!empty($row->muc_emails)) {
-                        $html .= '<div class="d-flex"><p class="fw-bold w-35px mb-0">MUC</p> ' . $row->muc_emails . '</div>';
-                    }
-                    if (!empty($row->str_emails)) {
-                        $html .= '<div class="d-flex"><p class="fw-bold w-35px mb-0">STR</p> ' . $row->str_emails . '</div>';
+                    // Get all entries for this name and airline
+                    $entries = EmailNotificationFhr::where('name', $row->name)
+                        ->where('airline_id', $row->airline_id)
+                        ->get();
+    
+                    foreach ($entries as $entry) {
+                        if ($entry->airport_id && $entry->emails) {
+                            $airport = Airport::find($entry->airport_id);
+                            if ($airport) {
+                                $emailsArray = json_decode($entry->emails, true);
+                                $html .= '<div class="d-flex"><p class="fw-bold w-35px mb-0">' . 
+                                    $airport->iata_code . '</p> ' . implode('; ', $emailsArray) . '<br></div>';
+                            }
+                        }
                     }
                     return $html;
                 })
+                ->addColumn('atd_minutes', function ($row) {
+                    return $row->atd_minutes ?? 'N/A';
+                })
+                
                 ->addColumn('disabled_icon', function ($row) {
                     if ($row->disabled) {
                         return '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-check-lg text-success w-15px h-15px" viewBox="0 0 16 16">
@@ -63,19 +79,21 @@ class EmailNotificationFhrController extends Controller
                     return $row->updated_at ? $row->updated_at->format('d M y H:i') : '';
                 })
                 ->addColumn('actions', function ($row) {
+                    $firstId = EmailNotificationFhr::where('name', $row->name)
+                    ->where('airline_id', $row->airline_id)
+                    ->first()->id;
                     $buttons = '';
-                        $buttons .= '<button type="button" class="editBtn rounded-start" data-id="' . $row->id . '">Edit</button>';
-                    
-                        $buttons .= '<button type="button" class="deleteBtn rounded-end" data-id="' . $row->id . '">Delete</button>';
-                    
+                    $buttons .= '<button type="button" class="editBtn rounded-start" data-id="' . $firstId . '">Edit</button>';
+                    $buttons .= '<button type="button" class="deleteBtn rounded-end" data-id="' . $firstId . '">Delete</button>';
                     return '<div class="btn-group btn-group-sx" role="group">' . $buttons . '</div>';
                 })
                 ->rawColumns(['airline_logo', 'emails', 'disabled_icon', 'actions'])
                 ->make(true);
         }
-
+    
+        $handling_airports = Airport::where('handling_airport', 1)->get();
         $airlines = Airline::all();
-        return view('pages.apps.emailNotification.fhr', compact('airlines'));
+        return view('pages.apps.emailNotification.fhr', compact('airlines', 'handling_airports'));
     }
 
     /**
@@ -83,64 +101,127 @@ class EmailNotificationFhrController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->all());
         $request->validate([
             'name' => 'required|string|max:255',
             'airline_id' => 'required|exists:airline,id',
-            'fra_emails' => 'nullable|string',
-            'ham_emails' => 'nullable|string',
-            'dus_emails' => 'nullable|string',
-            'muc_emails' => 'nullable|string',
-            'str_emails' => 'nullable|string',
-            'atd_minutes' => 'nullable|integer',
             'notes' => 'nullable|string',
+            'atd_minutes' => 'nullable|integer',
         ]);
+    
+        if (!is_array($request->airpot_ids)) {
+            return response()->json(['success' => false, 'message' => 'Invalid data format']);
+        }
+        foreach ($request->airpot_ids as $entry) {
+            if (!is_array($entry)) continue;
+            
+            $airport_id = key($entry); 
+            $email = current($entry); 
+    
+            if (!empty($email)) {
+                $emailsArray = preg_split('/[,\r\n]+/', $email);
 
-        $fhr = new EmailNotificationFhr();
-        $fhr->name = $request->name;
-        $fhr->airline_id = $request->airline_id;
-        $fhr->fra_emails = $request->fra_emails;
-        $fhr->ham_emails = $request->ham_emails;
-        $fhr->dus_emails = $request->dus_emails;
-        $fhr->muc_emails = $request->muc_emails;
-        $fhr->str_emails = $request->str_emails;
-        $fhr->atd_minutes = $request->atd_minutes ?? 0;
-        $fhr->disabled = $request->has('disabled');
-        $fhr->notes = $request->notes;
-        $fhr->created_by = Auth::id();
-        $fhr->updated_by = Auth::id();
-        $fhr->save();
-
+                $emailsArray = array_filter(array_map('trim', $emailsArray));
+                // dd($emailsArray);
+    
+                EmailNotificationFhr::create([
+                    'name' => $request->name,
+                    'airline_id' => $request->airline_id,
+                    'airport_id' => $airport_id,
+                    'emails' => json_encode($emailsArray),
+                    'atd_minutes' => $request->atd_minutes,
+                    'disabled' => $request->has('disabled'),
+                    'notes' => $request->notes,
+                    'created_by' => Auth::id(),
+                    'updated_by' => Auth::id()
+                ]);
+            }
+        }
+    
         return response()->json(['success' => true, 'message' => 'FHR created successfully.']);
     }
-
-    /**
-     * Display the specified resource.
-     */
-    // public function show(EmailNotificationFhr $fhr)
-    // {
+    
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'airline_id' => 'required|exists:airline,id',
+            'notes' => 'nullable|string',
+            'atd_minutes' => 'nullable|integer',
+        ]);
+    
+        if (!is_array($request->airpot_ids)) {
+            return response()->json(['success' => false, 'message' => 'Invalid data format']);
+        }
         
-    //     $test = $fhr->load('airline', 'creator', 'updater');
-    //     dd($test);
-    //     return response()->json(['success' => true, 'data' => $fhr]);
-    // }
-    public function show($id) // Changed parameter to accept ID directly
+        // Get the original FHR record
+        $originalFhr = EmailNotificationFhr::findOrFail($id);
+        $originalName = $originalFhr->name;
+        $originalAirlineId = $originalFhr->airline_id;
+        
+        // Delete existing entries for this FHR group
+        EmailNotificationFhr::where('name', $originalName)
+            ->where('airline_id', $originalAirlineId)
+            ->delete();
+        
+        // Process each airport email entry
+        foreach ($request->airpot_ids as $entry) {
+            if (!is_array($entry)) continue;
+            
+            $airport_id = key($entry); // Get the airport ID
+            $email = current($entry); // Get the email value
+    
+            // Only create record if email is not null
+            if (!empty($email)) {
+                // Convert email string to array (split by commas or newlines)
+                $emailsArray = preg_split('/[,\r\n]+/', $email);
+                // Clean the array
+                $emailsArray = array_filter(array_map('trim', $emailsArray));
+    
+                // Create new FHR record with the updated values
+                EmailNotificationFhr::create([
+                    'name' => $request->name,
+                    'airline_id' => $request->airline_id,
+                    'airport_id' => $airport_id,
+                    'emails' => json_encode($emailsArray),
+                    'atd_minutes' => $request->atd_minutes,
+                    'disabled' => $request->has('disabled'),
+                    'notes' => $request->notes,
+                    'updated_by' => Auth::id()
+                ]);
+            }
+        }
+    
+        return response()->json(['success' => true, 'message' => 'FHR updated successfully.']);
+
+        //  return redirect()->route('admin.settings.index')
+        //                 ->with('success', 'Template created successfully');
+    }
+    
+    public function show($id)
     {
         try {
             $fhr = EmailNotificationFhr::findOrFail($id);
-            $fhr->load('airline', 'creator', 'updater');
+            $baseFhr = $fhr->load('airline', 'creator', 'updater');
+            
+            // Get all entries with same name and airline_id
+            $allFhrEntries = EmailNotificationFhr::where('name', $fhr->name)
+                ->where('airline_id', $fhr->airline_id)
+                ->get();
+    
+            // Prepare airport_ids array for form
+            $airportIds = [];
+            foreach ($allFhrEntries as $entry) {
+                $emails = json_decode($entry->emails, true);
+                $airportIds[] = [
+                    $entry->airport_id => implode(', ', $emails)
+                ];
+            }
+            
+            $baseFhr->airpot_ids = $airportIds;
             
             return response()->json([
                 'success' => true,
-                'data' => $fhr,
-                'debug' => [
-                    'airline_id' => $fhr->airline_id,
-                    'created_by' => $fhr->created_by,
-                    'updated_by' => $fhr->updated_by,
-                    'has_airline' => $fhr->airline ? true : false,
-                    'has_creator' => $fhr->creator ? true : false,
-                    'has_updater' => $fhr->updater ? true : false,
-                ]
+                'data' => $baseFhr
             ]);
         } catch (\Exception $e) {
             return response()->json([
@@ -149,40 +230,8 @@ class EmailNotificationFhrController extends Controller
             ], 500);
         }
     }
+    
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, EmailNotificationFhr $fhr)
-    {
-        $fhr = EmailNotificationFhr::findOrFail($request->fhr_id);
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'airline_id' => 'required|exists:airline,id',
-            'fra_emails' => 'nullable|string',
-            'ham_emails' => 'nullable|string',
-            'dus_emails' => 'nullable|string',
-            'muc_emails' => 'nullable|string',
-            'str_emails' => 'nullable|string',
-            'atd_minutes' => 'nullable|integer',
-            'notes' => 'nullable|string',
-        ]);
-
-        $fhr->name = $request->name;
-        $fhr->airline_id = $request->airline_id;
-        $fhr->fra_emails = $request->fra_emails;
-        $fhr->ham_emails = $request->ham_emails;
-        $fhr->dus_emails = $request->dus_emails;
-        $fhr->muc_emails = $request->muc_emails;
-        $fhr->str_emails = $request->str_emails;
-        $fhr->atd_minutes = $request->atd_minutes ?? 0;
-        $fhr->disabled = $request->has('disabled');
-        $fhr->notes = $request->notes;
-        $fhr->updated_by = Auth::id();
-        $fhr->save();
-
-        return response()->json(['success' => true, 'message' => 'FHR updated successfully.']);
-    }
 
     /**
      * Remove the specified resource from storage.

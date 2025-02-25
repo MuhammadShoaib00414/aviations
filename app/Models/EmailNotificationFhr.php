@@ -13,11 +13,8 @@ class EmailNotificationFhr extends Model
     protected $fillable = [
         'name',
         'airline_id',
-        'fra_emails',
-        'ham_emails',
-        'dus_emails',
-        'muc_emails',
-        'str_emails',
+        'airport_id',
+        'emails',
         'atd_minutes',
         'disabled',
         'notes',
