@@ -158,19 +158,19 @@
     <table class="table mt-1 tableStandard" id="queryTable">
         <thead class="text-center">
             <tr>
-                <th class="px-5 align-middle text-center w-1">No.</th>
-                <th class="px-5 align-middle text-center w-1">Staff</th>
-                <th class="px-5 align-middle text-center w-1">Station</th>
-                <th class="px-5 align-middle text-center w-1">Condition</th>
-                <th class="px-5 align-middle text-center w-1">Shift</th>
-                <th class="px-5 align-middle text-center w-1">Airline</th>
-                <th class="px-5 align-middle text-center w-1">Service</th>
-                <th class="px-5 align-middle text-center w-1">Note</th>
-                <th class="px-5 align-middle text-center w-1" nowrap="nowrap">PLN-Start Date Time</th>
-                <th class="px-5 align-middle text-center w-1" nowrap="nowrap">ACT-Start Date Time</th>
-                <th class="px-5 align-middle text-center w-1" nowrap="nowrap">PLN-Release Date Time</th>
-                <th class="px-5 align-middle text-center w-1" nowrap="nowrap">ACT-Release Date Time</th>
-                <th class="px-5 align-middle text-center w-1">Actions</th>
+                <th class="px-5 align-middle text-center">No.</th>
+                <th class="px-5 align-middle text-center">Staff</th>
+                <th class="px-5 align-middle text-center">Station</th>
+                <th class="px-5 align-middle text-center">Condition</th>
+                <th class="px-5 align-middle text-center">Shift</th>
+                <th class="px-5 align-middle text-center">Airline</th>
+                <th class="px-5 align-middle text-center">Service</th>
+                <th class="px-5 align-middle text-center">Note</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap">PLN-Start Date Time</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap">ACT-Start Date Time</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap">PLN-Release Date Time</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap">ACT-Release Date Time</th>
+                <th class="px-5 align-middle text-center">Actions</th>
             </tr>
         </thead>
         <tbody></tbody>
@@ -519,40 +519,56 @@
                         ],
                         data: response.data,
                         columns: [{
-                                data: 'no'
+                                data: null,
+                                orderable: false,
+                                searchable: false,
+                                render: function(data, type, row, meta) {
+                                    return meta.row + 1;
+                                }
                             },
                             {
-                                data: 'staff'
+                                data: 'staff',
+                                name: 'staff'
                             },
                             {
-                                data: 'station'
+                                data: 'station',
+                                name: 'station'
                             },
                             {
-                                data: 'condition'
+                                data: 'condition',
+                                name: 'condition'
                             },
                             {
-                                data: 'shift'
+                                data: 'shift',
+                                name: 'shift'
                             },
                             {
-                                data: 'airline'
+                                data: 'airline',
+                                name: 'airline'
                             },
                             {
-                                data: 'service'
+                                data: 'service',
+                                name: 'service'
                             },
                             {
-                                data: 'note'
+                                data: 'note',
+                                name: 'note'
                             },
                             {
-                                data: 'time_in'
+                                data: 'time_in',
+                                name: 'time_in'
                             },
                             {
-                                data: 'actual_time_in'
+                                data: 'actual_time_in',
+                                name: 'actual_time_in'
                             },
                             {
-                                data: 'time_out'
+                                data: 'time_out',
+                                name: 'time_out'
                             },
                             {
-                                data: 'actual_time_out'
+                                data: 'actual_time_out',
+                                name: 'actual_time_out'
                             },
                             {
                                 data: null,
