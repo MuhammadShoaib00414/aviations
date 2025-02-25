@@ -15,30 +15,24 @@ return new class extends Migration
         Schema::create('ucm_messages', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('flight_id');
-            $table->string('flight_number');
-            $table->string('flight_date');
-            $table->string('aircraft_registration')->nullable();
-            $table->string('departure_airport');
+            $table->string('flight_number')->nullable();         
+            $table->string('flight_name')->nullable();       
+            $table->string('flight_date')->nullable();     
+            $table->string('flight_code')->nullable();    
+            $table->string('airport_name')->nullable();    
+
             $table->timestamps();
         });
 
-        // Create the ULD Movements table
-        Schema::create('ucm_uld_movements', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('ucm_id')->constrained('ucm_messages')->onDelete('cascade');
-            $table->string('uld_number');
-            $table->string('destination');
-            $table->string('position');
-            $table->timestamps();
-        });
+      
 
-        // Create the database view  
+        // Create the database view  - this is currently not created as it is not clear what the issue is
     }
 
     public function down(): void
     {
         // Drop tables
-        Schema::dropIfExists('ucm_uld_movements');
+      
         Schema::dropIfExists('ucm_messages');
     }
 };

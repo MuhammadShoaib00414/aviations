@@ -1357,8 +1357,8 @@
                                 fontSize: '14px',
                                 fontWeight: '600'
                             },
-                            offsetY: 2,
-                            align: 'left'
+                            offsetY: 1,
+                            align: 'right'
                         }
                     },
                     grid: {

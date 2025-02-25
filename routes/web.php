@@ -167,7 +167,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
     Route::get('/cpm-data-parse', [PDFController::class, 'showAddPSMForm'])->name('cpm.data.parse');
-
+    Route::get('/flight-data-parse', [PDFController::class, 'AddPSMForm'])->name('flight.data.parse');
+    
 
     Route::get('/parse-psm-data/{type?}', [PDFController::class, 'parsePSMData']);
 

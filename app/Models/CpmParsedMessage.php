@@ -16,10 +16,12 @@ class CpmParsedMessage extends Model
     protected $fillable = [
         'flight_id',
         'flight_number',
-        'departure_code',
-        'arrival_code',
+        'flight_name',
         'flight_date',
+        'flight_code',
     ];
+
+ 
 
     // Cast attributes to specific data types
    

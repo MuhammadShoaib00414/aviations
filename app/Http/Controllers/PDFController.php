@@ -2,15 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\Flight as AdminFlight;
 use App\Models\CpmParsedMessage;
 use App\Models\CRFFlight;
 use App\Models\MovementMessage;
+use App\Models\UCMMessage;
+use App\Models\UCMUldMovement;
 use Illuminate\Http\Request;
 use Smalot\PdfParser\Parser;
 use App\Services\FlightDataService;
 // use Spatie\PdfToText\Pdf;
 use App\Models\FlightCommPDF;
 use App\Models\Admin\Messages;
+use App\Models\Flight;
+use App\Models\Messages as ModelsMessages;
 use App\Models\Psm;
 use App\Models\PsmDetail;
 use Spatie\PdfToImage\Pdf;
@@ -396,10 +401,10 @@ class PDFController extends Controller
 
     public function parseContainerCode($code)
     {
-      
+
         $pattern = '/^(?<type>[A-Z]{3})(?<number>\\d{5})(?<airline>[A-Z]{2})$/';
         if (preg_match($pattern, $code, $matches)) {
-           
+
             return [
                 'type' => $matches['type'],
                 'number' => $matches['number'],
@@ -408,6 +413,60 @@ class PDFController extends Controller
         }
         return null;
     }
+
+    function parseAirlineMessage($message)
+    {
+
+        // $pattern = '/^([A-Z]{2})(\d{3})\/(\d{2})\.([A-Z0-9]+)$/';
+        $pattern = '/^([A-Z]{2}\d{3,4})(?:\/(\d{2})\.(\w+))?$/';
+
+        if (preg_match($pattern, $message, $matches)) {
+            // dd($matches);
+            return [
+                'flight_name' => substr($matches[1], 0, 2),    // Airline Code (e.g., BA, EI)
+                'flight_number' => $matches[1],  // Full Flight No (e.g., BA953)
+                'flight_date' => $matches[2],    // Day of Month (e.g., 01)
+                'flight_code' => $matches[3],    // The last part after dot (e.g., GEUPU, EIDVL)
+            ];
+        }
+
+        return ['error' => 'Invalid format'];
+    }
+
+    function parseFlightMessage($message)
+    {
+        $pattern = '/^([A-Z]{2}\d{3,4})(?:\/(\d{2})\.(\w+)(?:\.(\w+))?)?$/';
+
+        if (preg_match($pattern, $message, $matches)) {
+
+            return [
+                'flight_number' => $matches[1], // Always present
+                'flight_name' => substr($matches[1], 0, 2),    // Airline Code (e.g., BA, EI)
+                'flight_date' => isset($matches[2]) ? $matches[2] : null, // Optional
+                'flight_code' => isset($matches[3]) ? $matches[3] : null, // Optional
+                'airport_name' => isset($matches[4]) ? $matches[4] : null, // Optional
+            ];
+        }
+
+        return ['error' => 'Invalid format'];
+    }
+
+
+    function parseULD($uldCode)
+    {
+        $pattern = '/^([A-Z]{3})(\d{5})([A-Z]{2})$/';
+
+        if (preg_match($pattern, $uldCode, $matches)) {
+            return [
+                'uld_type' => $matches[1], // ULD Type (AKH, AKE, PMC, etc.)
+                'uld_serial' => $matches[2], // Serial Number
+                'airline_code' => $matches[3], // Airline Code (EI, BA, etc.)
+            ];
+        }
+
+        return ['error' => 'Invalid ULD format'];
+    }
+
     function parsePSMData($type)
     {
         // ->where('id','=',353531)
@@ -422,191 +481,107 @@ class PDFController extends Controller
         // 256539
         // CPM data parse
         // ->where('id', '=', 256478)
+        // UCM data parse
+        // ->where('id', '=', 256562)
+        // ->where('id', '=', 256562)
         $parseData = Messages::where('message_type', $type)->select(['message', 'flight_id'])->get();
 
-        // return $parseData;
-        // dd($parseData->toArray());
+
+
         if ($type == 'CPM') {
+
             // DB::table('cpm_messages')->delete();
             foreach ($parseData as $message) {
-                if (stripos($message['message'], 'CPM') === false) continue;
-        
+                if (stripos($message['message'], 'CPM') === false)
+                    continue;
                 $lines = preg_split("/[\r\n]+/", $message['message']);
-
+                // $parseAirlineMessage = $this->parseAirlineMessage($lines[1] ?? null);
                 $flightNumber = $lines[1] ?? null;
                 $route = $lines[2] ?? null;
-                
                 $departureCode = substr($route ?? '', 0, 3) ?: null;
                 $arrivalCode = substr($route ?? '', 3, 3) ?: null;
-        
+                $parseAirlineMessage = $this->parseAirlineMessage($lines[1] ?? null);
+
                 $parsedMessage = \App\Models\CpmParsedMessage::updateOrCreate(
                     ['flight_id' => $message['flight_id']],
                     [
-                        'flight_number' => $flightNumber,
-                        'departure_code' => $departureCode,
-                        'arrival_code' => $arrivalCode,
+                        'flight_number' => $parseAirlineMessage['flight_number'] ?? null,
+                        'flight_name' => $parseAirlineMessage['flight_name'] ?? null,
+                        'flight_date' => $parseAirlineMessage['flight_date'] ?? null,
+                        'flight_code' => $parseAirlineMessage['flight_code'] ?? null,
                         'created_at' => now(),
                         'updated_at' => now(),
                     ]
                 );
-        
+
+
                 $parsedMessageId = $parsedMessage->id;
-        
+
                 foreach (array_slice($lines, 2) as $line) {
                     if (preg_match('/-(\d{2})\/(.*)/', $line, $matches)) {
                         $containerData = explode('/', $matches[2]);
                         $containercode = explode('/', $matches[1]);
                         $data = $this->parseContainerCode($containerData[0]);
-                    
+
                         if (trim($containerData[0]) !== 'N') {
-                           
-                    
-                        if (!in_array($containerData[0], ['DUS', 'MUC', 'MAD', 'LHR'])) {
-                           
-                            DB::table('cpm_message_details')->updateOrInsert(
-                                ['cpm_messages_id' => $parsedMessageId, 'container_code' => $containerData[0] ?? null],
-                                [
-                                    'destination_code' => $containerData[1] ?? null,
-                                    'container_number'=> $containercode[0] ?? null,
-                                    'weight' => isset($containerData[2]) ? (int)$containerData[2] : null,
-                                    'special_handling_code' => $containerData[3] ?? null,
-                                    'uld_type' => $data['type'] ?? null,
-                                    'serial_number' => $data['number'] ?? null,
-                                    'airline_code' => $data['airline'] ?? null,
-                                    'created_at' => now(),
-                                    'updated_at' => now(),
-                                ]
-                            );
-   
-                        }else{
 
-                    //    dd('a');
-                    // dd(explode('/', $lines[1])[0], $containercode[0],isset($containerData[1]) ? (int)$containerData[1]:null ,$containerData[2]);
-                    // $exitdata  =  DB::table('cpm_message_details')->where('cpm_messages_id',$parsedMessageId)->first()
-                            try {
-                                DB::table('cpm_message_details')->insert(
+
+                            if (!in_array($containerData[0], ['DUS', 'MUC', 'MAD', 'LHR'])) {
+
+                                DB::table('cpm_message_details')->updateOrInsert(
+                                    ['cpm_messages_id' => $parsedMessageId, 'container_code' => $containerData[0] ?? null],
                                     [
-                                        'cpm_messages_id' => $parsedMessageId,
-                                        'container_code' => explode('/', $lines[1])[0] ?? null,
-                                        'container_number'=> $containercode[0] ?? null,
-                                        'weight' => isset($containerData[1]) ? (int)$containerData[1] : null,
-                                        'destination_code' => $containerData[0],
-
-                                        'special_handling_code' => $containerData[2] ?? null,
-
+                                        'destination_code' => $containerData[1] ?? null,
+                                        'container_number' => $containercode[0] ?? null,
+                                        'weight' => isset($containerData[2]) ? (int) $containerData[2] : null,
+                                        'special_handling_code' => $containerData[3] ?? null,
                                         'uld_type' => $data['type'] ?? null,
-
                                         'serial_number' => $data['number'] ?? null,
                                         'airline_code' => $data['airline'] ?? null,
-
                                         'created_at' => now(),
                                         'updated_at' => now(),
                                     ]
                                 );
-                            } catch (\Exception $e) {
-                                Log::error($e->getMessage());
+
+                            } else {
+
+                                //    dd('a');
+                                // dd(explode('/', $lines[1])[0], $containercode[0],isset($containerData[1]) ? (int)$containerData[1]:null ,$containerData[2]);
+                                // $exitdata  =  DB::table('cpm_message_details')->where('cpm_messages_id',$parsedMessageId)->first()
+                                try {
+                                    DB::table('cpm_message_details')->insert(
+                                        [
+                                            'cpm_messages_id' => $parsedMessageId,
+                                            'container_code' => explode('/', $lines[1])[0] ?? null,
+                                            'container_number' => $containercode[0] ?? null,
+                                            'weight' => isset($containerData[1]) ? (int) $containerData[1] : null,
+                                            'destination_code' => $containerData[0],
+
+                                            'special_handling_code' => $containerData[2] ?? null,
+
+                                            'uld_type' => $data['type'] ?? null,
+
+                                            'serial_number' => $data['number'] ?? null,
+                                            'airline_code' => $data['airline'] ?? null,
+
+                                            'created_at' => now(),
+                                            'updated_at' => now(),
+                                        ]
+                                    );
+                                } catch (\Exception $e) {
+                                    Log::error($e->getMessage());
+                                }
+
+
                             }
 
-                              
-                        }
-                            
                         }
                     }
                 }
             }
         }
-        if($type == 'CAL'){
-           dd($parseData);
-        }
-        //     foreach ($parseData as $record) {
-        //         // Split message into non-empty trimmed lines
-        //         $lines = array_filter(array_map('trim', preg_split('/\R/', $record['message'])));
-        //         // Get the command (first line) – usually "CPM"
-        //         $command = array_shift($lines);
-        //         // Next line should be flight info, e.g. "IB0758/01.ECNVS"
-        //         $flightInfo = array_shift($lines);
-        //         list($flight_code, $flight_segment, $flight_suffix) = $this->parseFlightInfo($flightInfo);
-        //         $segments = [];
-        //         $additional = [];
-        //         $departureTime = null;
-        //         $arrivalTime = null;
-
-        //         // Save the parsed message first and get the id
-        //         $parsedMessage = \App\Models\CpmParsedMessage::updateOrCreate(
-        //             [
-        //                 'flight_id' => $record['flight_id'],
-        //                 'command' => $command,
-        //             ],
-        //             [
-        //                 'flight_code' => $flight_code,
-        //                 'flight_segment' => $flight_segment,
-        //                 'flight_suffix' => $flight_suffix,
-        //                 'segments' => json_encode($segments), // This will be updated later
-        //                 'additional_info' => json_encode($additional),
-        //                 'updated_at' => now(),
-        //             ]
-        //         );
-        //         $parsedMessageId = $parsedMessage->id;
-
-        //         // Process the remaining lines:
-        //         foreach ($lines as $line) {
-        //             // If line starts with '-' then treat it as a segment
-        //             if (Str::startsWith($line, '-')) {
-        //                 $segment = $this->parseSegmentLine($line);
-        //                 \Log::info("Parsing line: $line");
-        //                 $times = $this->parseTimes($line);
-        //                 \Log::info("Parsed times: " . json_encode($times));
-
-        //                 if (!empty($times['departure'])) {
-        //                     $departureTime = $times['departure'];
-        //                 }
-        //                 if (!empty($times['arrival'])) {
-        //                     $arrivalTime = $times['arrival'];
-        //                 }
-        //                 // $data = $this->parseContainerCode($segment['code']);
-        //                 // dd($data['type']);
-        //                 // Save the segment into the 'cpm_segments' table with the parsed message id
-        //                 DB::table('cpm_segments')->updateOrInsert(
-        //                     ['cpm_parsed_message_id' => $parsedMessageId, 'code' => $segment['code']],
-        //                     [
-        //                         'route' => $segment['route'] ?? '',
-        //                         'number' => $data['number'] ?? '',
-        //                         'type' =>$data['type'] ?? '',
-        //                         'extra' => $segment['extra'] ?? null,
-        //                         // 'airline' => $data['airline'],
-        //                         'created_at' => now(),
-        //                         'updated_at' => now(),
-        //                     ]
-        //                 );
-        //             } else {
-        //                 \Log::info($line);
-        //                 // Otherwise, check for departure/arrival times
-        //                 // Otherwise, check for departure/arrival times
-        //                 $times = $this->parseTimes($line);
-        //                 if (!empty($times['departure'])) {
-        //                     $departureTime = $times['departure'];
-        //                 }
-        //                 if (!empty($times['arrival'])) {
-        //                     $arrivalTime = $times['arrival'];
-        //                 }
-        //                 // Add to additional info (like "SI", etc.)
-        //                 $additional[] = $line;
-        //             }
-        //         }
-
-        //         // Update the parsed message with departure and arrival times
-        //         DB::table('cpm_parsed_messages')->where('id', $parsedMessageId)->update([
-        //             'departure_time' => $departureTime,
-        //             'arrival_time' => $arrivalTime,
-        //             'segments' => json_encode($segments),
-        //             'updated_at' => now(),
-        //         ]);
-        //     }
-        // }
-
-
-        // MVT data parse 
-        if ($type == 'MVT') {
+        if ($type == 'CAL') {
+            dd($parseData);
 
             $results = [];
 
@@ -651,6 +626,78 @@ class PDFController extends Controller
                 );
             }
 
+        }
+
+        if ($type == 'UCM') {
+            foreach ($parseData as $message) {
+                $lines = preg_split("/[\r\n]+/", $message['message']);
+
+                // Extract flight details from the first valid line
+                $flightDetails = $this->parseFlightMessage(trim($lines[1] ?? ''));
+
+                if (isset($flightDetails['error'])) {
+                    continue; // Skip invalid messages
+                }
+
+                $ucmSections = preg_split('/\bUCM\b/', $message['message'], -1, PREG_SPLIT_NO_EMPTY);
+
+                foreach ($ucmSections as $ucmText) {
+                    $lines = explode("\n", trim($ucmText));
+
+                    $uldMovements = [];
+
+                    foreach ($lines as $line) {
+                        $line = trim($line);
+
+                        if (preg_match_all('/\.(\w+\/\w+\/\w)/', $line, $matches)) {
+                            foreach ($matches[1] as $uldInfo) {
+                                list($uldNumber, $destination, $position) = explode('/', $uldInfo);
+                                $uldMovements[] = [
+                                    'uld_number' => $uldNumber,
+                                    'destination' => $destination,
+                                    'position' => $position,
+                                ];
+                            }
+                        }
+                    }
+
+                    // dd($message['flight_id']);
+                    // Store flight details
+                    $ucmMessage = UCMMessage::updateOrCreate(
+                        ['flight_id' => $message['flight_id']],
+                        [
+                            'flight_number' => $flightDetails['flight_number'] ?? '',
+                            'flight_name' => $flightDetails['flight_name'] ?? '',
+                            'flight_date' => $flightDetails['flight_date'] ?? '',
+                            'flight_code' => $flightDetails['flight_code'] ?? '',
+                            'airport_name' => $flightDetails['airport_name'] ?? '',
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ]
+                    );
+                    $parsedMessageId = $ucmMessage->id;
+                    // Store ULD movements
+                    foreach ($uldMovements as $uld) {
+                        $data = $this->parseULD($uld['uld_number']);
+                        UCMUldMovement::create([
+                            'ucm_id' => $parsedMessageId,
+                            'uld_number' => $uld['uld_number'] ?? '',
+                            'destination' => $uld['destination'] ?? '',
+                            'position' => $uld['position'] ?? '',
+                            'uld_type' => $data['uld_type'] ?? '',
+                            'uld_serial' => $data['uld_serial'] ?? '',
+                            'airline_code' => $data['airline_code'] ?? '',
+
+
+                        ]);
+
+
+
+
+                    }
+                }
+
+            }
         }
 
 
@@ -835,11 +882,41 @@ class PDFController extends Controller
 
 
 
+
+    private function getUniqueFlightIds()
+    {
+        return Messages::select('flight_id')->whereIn('message_type', ['CPM','UCM'])->distinct()->pluck('flight_id');
+        // ->distinct()
+    }
+
+    // Show form with available flights
     public function showAddPSMForm()
     {
-        $cpmData = CpmParsedMessage::with( 'details')->limit(1)->get();
-        // dd($cpmData);
-        return view('partials.widgets.custom.cpm_data_parse_view', compact('cpmData'));
+        $uniqueFlightIds = $this->getUniqueFlightIds();
+        // dd($uniqueFlightIds);
+        return view('partials.widgets.custom.cpm_data_parse_view', compact('uniqueFlightIds'));
+    }
+
+    // Handle form submission and display data based on flight_id
+    public function AddPSMForm(Request $request)
+    {
+        $flight_id = $request->query('flight_id'); // Get flight_id from query string
+        $uniqueFlightIds = $this->getUniqueFlightIds();
+        // dd($uniqueFlightIds);
+        // Retrieve CPM data for the selected flight_id (if provided)
+        $cpmData = CpmParsedMessage::with('details')->where('flight_id','=',$flight_id)
+            // ->when($flight_id, fn($query) => $query->where('flight_id', $flight_id))
+            ->get();
+
+        $uCMData = UCMMessage::with('uldMovements')->where('flight_id','=',$flight_id)->get();    
+
+        $aircraftTypes = [
+            'Boeing 737', 'Boeing 747', 'Boeing 777', 'Boeing 787',
+            'Airbus A320', 'Airbus A330', 'Airbus A350', 'Airbus A380',
+            'Embraer E190', 'Bombardier CRJ900'
+        ];
+
+        return view('partials.widgets.custom.cpm_data_parse_view', compact('cpmData','uCMData', 'uniqueFlightIds', 'flight_id','aircraftTypes'));
     }
 
 }
