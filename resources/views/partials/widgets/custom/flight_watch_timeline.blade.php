@@ -1174,8 +1174,8 @@
                 const data = await currentAjaxRequest;
 
                 if (typeof data.success !== "undefined") {
-                    loadFlightsData = data.flightTables; 
-                
+                    loadFlightsData = data.flightTables;
+
                     if ($.fn.DataTable.isDataTable('#all_flights1')) {
                         $('#all_flights1').DataTable().destroy();
                     }
@@ -1943,7 +1943,7 @@
 
         });
         //Flight information end
-    
+
         //Staff
         $(document).on('click','a[href="#staffTabDetail"]',function() {
             var flight_id = $(this).attr("data-id");
@@ -1998,7 +1998,7 @@
                     ischecked: ischecked,
                 };
             }).get();
-            
+
             var serviceEmployees = {};
             $('input[name="service_id[]"]:checked').each(function() {
                 var serviceId = $(this).data('service_id');
@@ -2020,7 +2020,7 @@
                     releaseTimeAct: $('input[name="release_time_act[]"]').eq(index).val(),
                 });
             });
- 
+
             if (services != '') {
                 $.ajax({
                     type: 'POST',

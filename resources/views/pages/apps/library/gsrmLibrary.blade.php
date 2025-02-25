@@ -400,7 +400,7 @@
                                                             <tr>
                                                                 <th class="text-nowrap px-2">No</th>
                                                                 <th class="text-nowrap px-2">Name</th>
-                                                                <th class="text-nowrap px-2">document</th>
+                                                                <th class="text-nowrap px-2">Document</th>
                                                                 <th class="text-nowrap px-2">Issue Date</th>
                                                                 <th class="text-nowrap px-2">Viewed at</th>
                                                                 <th class="text-nowrap px-2">Signed at</th>
