@@ -36,9 +36,8 @@
         </a>
     </li>
     <li class="nav-item-inner ms-2 col-1 w-100px" role="presentation">
-        <a role="tab" aria-selected="false" href="#staffTab" data-bs-toggle="tab"
-            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
-            tabindex="-1">
+        <a role="tab" aria-selected="false" href="#staffTabDetail" data-bs-toggle="tab"
+            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center" tabindex="-1" data-id="{{ $flight_details['flight']['id'] }}">
             Staff <span class="underline"></span>
         </a>
     </li>
@@ -3976,15 +3975,11 @@
         <div class="clearfix"></div>
     </div>
 
-    <div class="tab-pane staffTabContent" id="staffTab">
-
+    <div class="tab-pane" id="staffTabDetail">
+        <div id="staffTabDetailBody" style="margin-top: 15px;"></div>
     </div>
 
-
-
-
     <div class="clearfix"></div>
-
 
 </div>
 </div>
