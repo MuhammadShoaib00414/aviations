@@ -52,9 +52,9 @@
                     </button>
                 @endcan
             </div>
-                <div class="">
-                    <img class="mw-80px mh-35px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
-                </div>
+            <div class="">
+                <img class="mw-80px mh-35px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
+            </div>
         </div>
         <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
             <li class="nav-item-inner" role="presentation">
@@ -92,17 +92,7 @@
             </div>
         </div>
         <div class="row">
-            <div class="col ms-0 searchCol">
-                <div class="d-flex align-items-center position-relative my-1">
-                    <i>
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
-                    <input type="text" data-kt-docs-table-filter="search" id="librarySearchField" name="search"
-                        class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                </div>
-            </div>
-            <div class="col-sm-5 mt-1 m-t-1">
+            <div class="col mt-1 m-t-1">
                 <div class="d-flex justify-content-end exportBtns">
                     <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
@@ -113,25 +103,21 @@
                         Export
                     </button>
                     <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                        data-kt-menu="true">
-                        <div class="menu-item px-3">
-                            <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                clipboard</a>
-                        </div>
-                        <div class="menu-item px-3">
-                            <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                Excel</a>
-                        </div>
-                        <div class="menu-item px-3">
-                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                CSV</a>
-                        </div>
-                        <div class="menu-item px-3">
-                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                PDF</a>
-                        </div>
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                     </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+                    </div>
+                </div>
 
                 </div>
             </div>
@@ -450,11 +436,48 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    dom: 'lfrtip',
                     fixedHeader: true,
                     scrollX: true,
                     fixedColumns: {
                         leftColumns: 2,
                     },
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Airline-Library",
+                            filename: 'Airline-Library_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Airline-Library"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Airline-Library",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     ajax: {
                         url: "{{ route('admin.airline-library-list') }}",
                         data: function(d) {
@@ -610,7 +633,25 @@
 
 
                 });
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    LibraryTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    LibraryTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    LibraryTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    LibraryTable.button('.buttons-copy').trigger();
+                });
                 $('#librarySearchField').on('keyup', function() {
                     LibraryTable.search($('#librarySearchField').val()).draw();
                 });

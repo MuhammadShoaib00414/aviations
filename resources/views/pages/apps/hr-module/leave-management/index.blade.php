@@ -60,7 +60,7 @@
             </ul>
             <div class="tab-content">
                 <div class="tab-pane fade show active " id="all" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="col-sm-12 col-lg-12 mt-1 ">
+                    <div class="col-sm-12 col-lg-12 mt-2 ">
                         <div class="d-flex justify-content-end exportBtns mt-1">
                             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                                     data-kt-menu-placement="bottom-end">
@@ -88,7 +88,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="data-table table-responsive  mt-3">
+                    <div class="data-table table-responsive">
                         <table class="table table-bordered border-dark mt-0 align-middle" id="leaveHeirarchy">
                             <thead class="text-center">
                             <tr>
@@ -117,13 +117,21 @@
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         <td>
-                                            @if ($leave->employees->user->avatar)
-                                                <img id="blah" class="h-20px w-20px"
-                                                     src="{{ isset($leave->employees->user) && !empty($leave->employees->user->avatar) ? asset('uploads/avatar/' . $leave->employees->user->avatar) : $profile . 'avatar.png' }}" />
-                                            @else
-                                                <img class="h-20px w-20px" src="/assets/media/avatars/blank.png"
-                                                     alt="Logo">
-                                            @endif
+                                            @php
+                                            if (isset($leave->employee->user) && !empty($leave->employee->user->avatar)) {
+                                                $profileImage = asset('uploads/avatar/' . $leave->employee->user->avatar);
+                                            } else {
+                                                // Check gender and set default image
+                                                if ($leave->employee->gender === 'Male') {
+                                                    $profileImage = asset('uploads/avatar/male.jpg');
+                                                } elseif ($leave->employee->gender === 'Female') {
+                                                    $profileImage = asset('uploads/avatar/female.jpg');
+                                                } else {
+                                                    $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
+                                                }
+                                            }
+                                        @endphp
+                                                <img id="blah" class="h-35px w-35px" src='{{$profileImage}}'  />
                                         </td>
                                         <td>
                                             <a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) }}">

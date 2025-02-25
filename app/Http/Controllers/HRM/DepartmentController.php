@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers\HRM;
 
+use Carbon\Carbon;
 use App\Models\Branch;
+use App\Models\Employee;
+use App\Models\HRM\Shift;
 use App\Models\Department;
 use App\Models\Designation;
-use App\Models\Employee;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
-use App\Models\HRM\Shift;
-use Carbon\Carbon;
-use Illuminate\Support\Facades\Validator;
 use App\Models\HRM\Condition;
+use Flasher\Laravel\Facade\Flasher;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Validator;
 
 class DepartmentController extends Controller
 {
@@ -221,8 +222,12 @@ class DepartmentController extends Controller
 
         session()->flash('success', 'Condition successfully added!');
 
+        Flasher::addSuccess('Condition successfully added!');
+
         return response()->json([
             'id' => $condition->id,
+            'flasher' => Flasher::render(),
+
             'name' => $condition->name,
             'message' => 'Condition successfully added!'
         ]);

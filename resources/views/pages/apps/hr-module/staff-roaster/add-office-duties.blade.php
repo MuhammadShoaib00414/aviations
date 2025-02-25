@@ -2,6 +2,9 @@
     .flatpickr-calendar {
         width: 300px !important;
     }
+    .flatpickr-calendar.hasTime.noCalendar {
+        width: 80px !important;
+    }
 </style>
 <div class="modal fade officeDutiesModal" id="officeDutiesModal" tabindex="-1" role="dialog"
     aria-labelledby="CreateConditionMultipleLabel" aria-hidden="true">
@@ -22,7 +25,7 @@
                         <div class="row data-row">
                             <div class="row px-3">
                                 <div class="col-sm-2 mt-3">
-                                    <label class="mb-0 ps-2">Airports</label>
+                                    <label class="mb-0 ps-2">Airports <span style="color: red">*</span></label>
                                     <select class="input rounded h-25px" name="handling_airport" id="handling_airport"
                                     onchange="loadEmployees(this.value)">
                                     <option value="" selected disabled>Select Airport</option>
@@ -46,14 +49,14 @@
                                     </select>
                                 </div>
                                 <div class="col-sm-2 mt-3">
-                                    <label class="mb-0 ps-2">Staff</label>
+                                    <label class="mb-0 ps-2">Staff <span style="color: red">*</span></label>
                                     <select name="employee_id[]" id="employeeSelect" data-close-on-select="true"  data-control="select2" class="employeeSelect input rounded h-25px border border-dark fs-8 border-opacity-50" data-placeholder="Select Staff">
                                     <option value="" selected disabled></option>
                                     </select>
                                 </div>
                                 <div class="col-sm-2 mt-3">
                                     <div class="d-flex justify-content-between">
-                                        <label class="mb-0 ps-2">Condition</label>
+                                        <label class="mb-0 ps-2">Condition <span style="color: red">*</span></label>
                                         <div class="d-flex align-items-center mt-n2">
                                             <button class="button bg-transparent border-0 pe-0" data-bs-toggle="modal"
                                                 data-bs-target="#CreateConditionMultiple">
@@ -108,7 +111,7 @@
                                 </div>
 
                                 <div class="col-sm-2 mt-3">
-                                    <label class="mb-0 ps-2">Date</label>
+                                    <label class="mb-0 ps-2">Date <span style="color: red">*</span></label>
                                     <input type="text" name="dates[]" id="multiDatePicker" placeholder="Select dates" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                 </div>
                                 <div class="col-sm-2 mt-3">
@@ -125,11 +128,11 @@
 
                                 </div>
                                 <div class="col-sm-1 mt-3">
-                                    <label class="mb-0 ps-2">Start</label>
+                                    <label class="mb-0 ps-2">Start <span style="color: red">*</span></label>
                                     <input required="" type="text" name="time_in[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 fromField" value="">
                                 </div>
                                 <div class="col-sm-1 mt-3">
-                                    <label class="mb-0 ps-2">End</label>
+                                    <label class="mb-0 ps-2">End <span style="color: red">*</span></label>
                                     <input required="" type="text" name="time_out[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 toField" value="">
                                 </div>
                                 <div class="col-sm-4 mt-5 px-0">
@@ -498,7 +501,7 @@
                         .val();
 
                     var airlineSelect = $(this).closest('.data-row').find(
-                        'select[name="airline_id[]"]');
+                        'select[name="airline_id"]');
                     var airlineId = airlineSelect.val();
                     var airlineName = airlineSelect.find('option:selected').text();
                     if (airlineName == 'SELECT') {
@@ -660,8 +663,9 @@
 
                             $('#CreateConditionMultiple').modal('hide');
 
+                            $('#flash-message-container').html(response.flasher);
 
-                            toastr.success(response.message);
+                            // toastr.success(response.message);
 
 
                             $('#conditionFormMultiple')[0].reset();
