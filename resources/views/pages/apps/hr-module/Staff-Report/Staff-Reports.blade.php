@@ -27,6 +27,12 @@
             transform: translateY(0%) scale(0.8);
         }
 
+        #staffExportRosterTable th,
+        #staffExportRosterTable td {
+            width: auto !important;
+            min-width: 100px;
+        }
+
         .mt-1-3 {
             margin-top: 0.35rem
         }
@@ -481,7 +487,7 @@
                             class="table tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center">
                                 <tr>
-                                    <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">Flight Number
+                                    <th rowspan="2" class="px-5 align-middle no-wrap">Flight Number
                                         (Sector)
                                     </th>
                                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">STD</th>
@@ -1423,7 +1429,15 @@
         }
 
         // Export Roster Report
+        $(document).on('shown.bs.tab', 'a[data-bs-toggle="tab"]', function(e) {
+        var target = $(e.target).attr('href'); // Get the target tab
+        if (target === '#Export-Roster') { // Check if the target tab is "Export Roster"
+            console.log("Export-Roster tab shown"); // Debugging
 
+            // Call the function to load and initialize the DataTable
+            loadExportReport();
+        }
+    });
         function loadExportReport(formData) {
             // $('a[href="#Export-Roster"]').on('shown.bs.tab', function () {
 
@@ -1518,10 +1532,13 @@
                     targets: '_all',
                     className: 'align-middle',
                     createdCell: function(td, cellData, rowData, row, col) {
-                        td.style.setProperty('border', '1px solid #dddd',
-                            'important'); // Apply border with !important
+                        td.style.setProperty('border', '1px solid #dddd', 'important');
                     }
-                }]
+                }],
+                drawCallback: function(settings) {
+                    // Adjust column widths after table is drawn
+                    this.api().columns.adjust();
+                }
             });
             // Export to CSV
             $('.exportCsv2').on('click', function() {
@@ -1544,7 +1561,7 @@
             });
         }
 
-
+        console.log("DataTable initialized:", $.fn.DataTable.isDataTable('#staffExportRosterTable')); // Should log `true`
         // Staff Allocation Report
         function loadStaffAllocationReport(formData) {
             // $('a[href="#Staff-Allocation-Report"]').on('shown.bs.tab', function () {

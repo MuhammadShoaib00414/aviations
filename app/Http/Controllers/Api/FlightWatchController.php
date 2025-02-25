@@ -563,6 +563,7 @@ class FlightWatchController extends Controller
                 'abn'           => formatTimestamps($schedule->flight?->abn),
                 'tdn'           => formatTimestamps($schedule->flight?->tdn)
             ];
+            
         }
 
         $jsonData['jsonData']       = $data;
@@ -5610,71 +5611,131 @@ class FlightWatchController extends Controller
         }
     }
 
+    // public function remove_multiple_flights(Request $request)
+    // {
+    //     $validator = Validator::make($request->all(), [
+    //         'flight_ids'         =>  ['required'],
+    //     ]);
+
+    //     if ($validator->fails()) {
+    //         $errors = $validator->errors()->toArray();
+    //         foreach ($errors as $error) {
+    //             return ajax_form_response($error[0], false, 'error_exception');
+    //         }
+    //     }
+
+    //     $flight_ids = explode(',', $request->flight_ids);
+    //     if (count($flight_ids) <  1) {
+    //         return ajax_form_response("Please checked the checkbox first", false, 'error_exception');
+    //     }
+
+    //     $msg    =   "";
+    //     $reply  =   0;
+    //     $data   =   [];
+    //     DB::beginTransaction();
+    //     try {
+    //         $flight_datetime_array = [];
+    //         foreach ($flight_ids as $key => $flight_id) {
+    //             $flight = Flight::where('id', $flight_id)->first();
+    //             if (!empty($flight)) {
+    //                 $flight_date = Carbon::parse($flight->flight_datetime)->format('Y-m-d');
+    //                 if (!in_array($flight_date, $flight_datetime_array)) {
+    //                     $flight_datetime_array[] = $flight_date;
+    //                 }
+
+    //                 $result = $flight->update([
+    //                     'removal_reason'            =>  $request->removal_reason,
+    //                     'status'                    =>  'Removed',
+    //                     'updated_by_id'             =>  $request->updated_by_id ?? 0,
+    //                 ]);
+    //                 if ($result) {
+    //                     FlightSequences::where('flight_id', $flight->id)->delete();
+    //                 }
+    //             }
+    //         }
+
+    //         if (isset($flight_datetime_array) && count($flight_datetime_array) > 0) {
+    //             foreach ($flight_datetime_array as $key => $flight_datetime) {
+    //                 flightSequenceByFlightNumber($flight_datetime);
+    //             }
+    //         }
+
+    //         $reply      =   1;
+    //         $msg        =   "Flights removed successfully";
+    //     } catch (\Exception $e) {
+    //         DB::rollback();
+    //         return ajax_form_response($e->getMessage(), false, 'error_exception');
+    //     }
+
+    //     if ($reply == 1) {
+    //         DB::commit();
+    //         return ajax_form_response([], true, $msg);
+    //     } else {
+    //         DB::rollback();
+    //         return ajax_form_response($msg, false, 'error_exception');
+    //     }
+    // }
     public function remove_multiple_flights(Request $request)
     {
+        // Validate the request
         $validator = Validator::make($request->all(), [
-            'flight_ids'         =>  ['required'],
+            'flight_ids' => ['required'],
         ]);
-
+    
         if ($validator->fails()) {
             $errors = $validator->errors()->toArray();
-            foreach ($errors as $error) {
-                return ajax_form_response($error[0], false, 'error_exception');
-            }
+            return ajax_form_response($errors['flight_ids'][0], false, 'error_exception');
         }
-
+    
+        // Extract flight IDs
         $flight_ids = explode(',', $request->flight_ids);
-        if (count($flight_ids) <  1) {
-            return ajax_form_response("Please checked the checkbox first", false, 'error_exception');
+        if (count($flight_ids) < 1) {
+            return ajax_form_response("Please check the checkbox first", false, 'error_exception');
         }
-
-        $msg    =   "";
-        $reply  =   0;
-        $data   =   [];
+    
+        // Start transaction
         DB::beginTransaction();
         try {
-            $flight_datetime_array = [];
-            foreach ($flight_ids as $key => $flight_id) {
-                $flight = Flight::where('id', $flight_id)->first();
-                if (!empty($flight)) {
-                    $flight_date = Carbon::parse($flight->flight_datetime)->format('Y-m-d');
-                    if (!in_array($flight_date, $flight_datetime_array)) {
-                        $flight_datetime_array[] = $flight_date;
-                    }
-
-                    $result = $flight->update([
-                        'removal_reason'            =>  $request->removal_reason,
-                        'status'                    =>  'Removed',
-                        'updated_by_id'             =>  $request->updated_by_id ?? 0,
-                    ]);
-                    if ($result) {
-                        FlightSequences::where('flight_id', $flight->id)->delete();
-                    }
-                }
+            // Fetch all flights in a single query and pluck flight_datetime directly
+            $flight_dates = Flight::whereIn('id', $flight_ids)
+                ->pluck('flight_datetime')
+                ->map(function ($date) {
+                    return Carbon::parse($date)->format('Y-m-d');
+                })
+                ->unique()
+                ->toArray();
+    
+            // Batch update flights
+            Flight::whereIn('id', $flight_ids)->update([
+                'removal_reason' => $request->removal_reason,
+                'status' => 'Removed',
+                'updated_by_id' => $request->updated_by_id ?? 0,
+            ]);
+    
+            // Delete flight sequences in bulk
+            FlightSequences::whereIn('flight_id', $flight_ids)->delete();
+    
+            // Regenerate flight sequences for affected dates (parallel processing if possible)
+            foreach ($flight_dates as $date) {
+                flightSequenceByFlightNumber($date);
             }
-
-            if (isset($flight_datetime_array) && count($flight_datetime_array) > 0) {
-                foreach ($flight_datetime_array as $key => $flight_datetime) {
-                    flightSequenceByFlightNumber($flight_datetime);
-                }
-            }
-
-            $reply      =   1;
-            $msg        =   "Flights removed successfully";
+    
+            // Commit transaction
+            DB::commit();
+    
+            // Flash success message
+            Flasher::addSuccess('Flights removed successfully!');
+    
+            return response()->json([
+                'flasher' => Flasher::render(),
+            ]);
         } catch (\Exception $e) {
+            // Rollback transaction on error
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
-
-        if ($reply == 1) {
-            DB::commit();
-            return ajax_form_response([], true, $msg);
-        } else {
-            DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
-        }
     }
-
+    
     public function restore_multiple_flights(Request $request)
     {
         $validator = Validator::make($request->all(), [
