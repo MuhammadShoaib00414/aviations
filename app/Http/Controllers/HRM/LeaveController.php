@@ -48,14 +48,17 @@ class LeaveController extends Controller
         return view('pages.apps.hr-module.leave-management.index', compact( 'airports'));
     }
 
+
     public function entitlementData(Request $request)
     {
-
         $airportId = $request->input('airport_id');
 
+        // Get all leave types
+        $leaveTypes = LeaveType::all();
+
+        // Fetch employees and filter by airport if provided
         $employeesQuery = HRMEmployee::with(['leave.leaveType', 'user.airport', 'department', 'designation']);
 
-        // Filter employees by airport if an ID is provided
         if ($airportId) {
             $employeesQuery->whereHas('user.airport', function ($query) use ($airportId) {
                 $query->where('id', $airportId);
@@ -64,47 +67,51 @@ class LeaveController extends Controller
 
         $employees = $employeesQuery->get();
 
-        $formattedLeaves = $employees->map(function ($employee, $index) {
+        $formattedLeaves = [];
+
+        foreach ($employees as $index => $employee) {
             $user = $employee->user ?? null;
             $airport = $user->airport ?? null;
 
-            // Check for leave entitlement
-            $leaveEntitlement = $employee->leave->sum(function ($leave) {
-                return $leave->leaveType->days ?? 0;
-            });
+            foreach ($leaveTypes as $leaveType) {
+                // Get entitlement for this leave type
+                $entitlementDays = $leaveType->days ?? 0;
 
-            // Get all unique leave types for the employee
-            $leaveTypes = $employee->leave->pluck('leaveType.title')->unique()->implode(', ');
+                // Approved leaves for this specific leave type
+//                 dd($employee->leave);
+                $approvedLeaves = $employee->leave->where('leave_type_id', $leaveType->id)->where('status', 'Approved');
+                $pendingLeaves = $employee->leave->where('leave_type_id', $leaveType->id)->where('status', 'Pending');
 
-            $pendingDays = $employee->leave->where('status', 'pending')->sum('total_leave_days');
+//                $usedDays = $employee->leave->sum('total_leave_days');
+                $usedDays = $approvedLeaves->sum('total_leave_days');
+                $pendingDays = $pendingLeaves->sum('total_leave_days');
+                $balanceDays = $entitlementDays - $usedDays;
 
-            $usedDays = $employee->leave->sum('total_leave_days');
-
-            return [
-                'DT_RowIndex' => $index + 1,
-                'picture' => $user && $user->avatar
-                    ? '<img src="' . asset('uploads/avatar/' . $user->avatar) . '" style="width:20px; height:20px;" />'
-                    : '<img src="/assets/media/avatars/blank.png" style="width:20px; height:20px;" />',
-                'first_name' => $employee->first_name ?? '',
-                'last_name' => $employee->last_name ?? '',
-                'station' => $airport->iata_code ?? '',
-                'department' => $employee->department->name ?? '',
-                'position' => $employee->designation->name ?? '',
-                'work_type' => $employee->work_type ?? '',
-                'entitlement_days' => $leaveEntitlement,
-                'leave_type' => $leaveTypes ?: '',
-                'used_days' => $usedDays,
-                'pending_days' => $pendingDays,
-                'balance_days' => $leaveEntitlement - $usedDays,
-
-            ];
-        });
+                $formattedLeaves[] = [
+                    'DT_RowIndex' => count($formattedLeaves) + 1,
+                    'picture' => $user && $user->avatar
+                        ? '<img src="' . asset('uploads/avatar/' . $user->avatar) . '" style="width:20px; height:20px;" />'
+                        : '<img src="/assets/media/avatars/blank.png" style="width:20px; height:20px;" />',
+                    'first_name' => $employee->first_name ?? '',
+                    'last_name' => $employee->last_name ?? '',
+                    'station' => $airport->iata_code ?? '',
+                    'department' => $employee->department->name ?? '',
+                    'position' => $employee->designation->name ?? '',
+                    'work_type' => $employee->work_type ?? '',
+                    'leave_type' => $leaveType->title ?? '',
+                    'entitlement_days' => $entitlementDays,
+                    'used_days' => $usedDays,
+                    'pending_days' => $pendingDays,
+                    'balance_days' => $balanceDays
+                ];
+            }
+        }
 
         return response()->json([
             'data' => $formattedLeaves
         ]);
-
     }
+
 
     public function LeaveApproval()
     {
@@ -1369,6 +1376,10 @@ class LeaveController extends Controller
     // Pending Leaves
     public function pendingLeaves(Request $request)
     {
+
+        $fromDate = $request->input('from_date');
+        $toDate = $request->input('to_date');
+
         $user = auth()->user();
         $userId = $user->id;
 
@@ -1386,6 +1397,14 @@ class LeaveController extends Controller
             })
                 ->where('status', 'Pending')
                 ->where('level', 1)
+                ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+                    $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+                        $leaveQuery->whereBetween('created_at', [
+                            date('Y-m-d', strtotime($fromDate)),
+                            date('Y-m-d', strtotime($toDate))
+                        ]);
+                    });
+                })
                 ->with(['leave','leave.employee.airport' , 'leave.leaveType'])
                 ->get();
         } else {
@@ -1397,6 +1416,14 @@ class LeaveController extends Controller
                         ->orWhere('status', 'Declined');
                 })
                 ->where('level', 1)
+                ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+                    $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+                        $leaveQuery->whereBetween('created_at', [
+                            date('Y-m-d', strtotime($fromDate)),
+                            date('Y-m-d', strtotime($toDate))
+                        ]);
+                    });
+                })
                 ->with(['leave','leave.employee.airport' , 'leave.leaveType'])
                 ->get();
         }

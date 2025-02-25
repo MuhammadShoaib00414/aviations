@@ -464,6 +464,11 @@
                         ajax: {
                             url: "{{ url('pending-leaves') }}",
                             type: "GET",
+                            data: function (d) {
+                                d.from_date = $('input[name="from_date"]').val();
+                                d.to_date = $('input[name="to_date"]').val();
+                            }
+
                         },
                         columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
@@ -482,6 +487,12 @@
                         order: [[1, 'asc']],
                     });
                 }
+
+
+                $('.date-filter-form').on('submit', function (e) {
+                    e.preventDefault(); // Prevent the form from refreshing the page
+                    pendingLeaveTable.ajax.reload(); // Reload DataTable with new filter
+                });
 
                 // End of Pending Leave Table
 
