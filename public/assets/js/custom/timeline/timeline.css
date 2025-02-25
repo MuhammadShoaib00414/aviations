@@ -299,6 +299,13 @@ span.label-fleetwatch {
     top: -2px;
 }
 
+.flight-watch-airline-logo {
+    max-width: 80px;
+    max-height: 35px;
+    position: relative;
+    top: -3px;
+}
+
 .fleetwatch-input-date {
     width: 100px !important;
 }

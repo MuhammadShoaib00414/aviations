@@ -8,7 +8,6 @@
         Staff Report
     @endsection
     <style>
-        
         label {
             display: inline-block;
             max-width: 100%;
@@ -26,6 +25,12 @@
             font-weight: 500 !important;
             color: black;
             transform: translateY(0%) scale(0.8);
+        }
+
+        #staffExportRosterTable th,
+        #staffExportRosterTable td {
+            width: auto !important;
+            min-width: 100px;
         }
 
         .mt-1-3 {
@@ -482,7 +487,7 @@
                             class="table tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center">
                                 <tr>
-                                    <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">Flight Number
+                                    <th rowspan="2" class="px-5 align-middle no-wrap">Flight Number
                                         (Sector)
                                     </th>
                                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">STD</th>
@@ -1030,14 +1035,19 @@
                 });
                 $('#airline_id').on('change', function() {
                     const $select = $(this);
-                    const numSelected = $select.select2('data').length;
-                    const allSelected = $select.find('option').not('[value="select-all"]').length ===
-                        numSelected - 1;
-                    $select.find('option[value="select-all"]').prop('selected', allSelected);
-                    if (numSelected > 1) {
-                        $select.next('span.select2').find('ul').html(function() {
-                            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-                        });
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.val()?.length || 0;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
                     }
                 });
 
@@ -1419,7 +1429,15 @@
         }
 
         // Export Roster Report
+        $(document).on('shown.bs.tab', 'a[data-bs-toggle="tab"]', function(e) {
+        var target = $(e.target).attr('href'); // Get the target tab
+        if (target === '#Export-Roster') { // Check if the target tab is "Export Roster"
+            console.log("Export-Roster tab shown"); // Debugging
 
+            // Call the function to load and initialize the DataTable
+            loadExportReport();
+        }
+    });
         function loadExportReport(formData) {
             // $('a[href="#Export-Roster"]').on('shown.bs.tab', function () {
 
@@ -1514,10 +1532,13 @@
                     targets: '_all',
                     className: 'align-middle',
                     createdCell: function(td, cellData, rowData, row, col) {
-                        td.style.setProperty('border', '1px solid #dddd',
-                            'important'); // Apply border with !important
+                        td.style.setProperty('border', '1px solid #dddd', 'important');
                     }
-                }]
+                }],
+                drawCallback: function(settings) {
+                    // Adjust column widths after table is drawn
+                    this.api().columns.adjust();
+                }
             });
             // Export to CSV
             $('.exportCsv2').on('click', function() {
@@ -1540,7 +1561,7 @@
             });
         }
 
-
+        console.log("DataTable initialized:", $.fn.DataTable.isDataTable('#staffExportRosterTable')); // Should log `true`
         // Staff Allocation Report
         function loadStaffAllocationReport(formData) {
             // $('a[href="#Staff-Allocation-Report"]').on('shown.bs.tab', function () {
@@ -2048,7 +2069,7 @@
                     },
                     {
                         data: 'logo',
-                        class: 'text-center',
+                        class: 'text-start',
                         title: 'Logo',
                         render: function(data, type, row) {
                             return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
@@ -2060,7 +2081,7 @@
                     },
                     {
                         data: 'airline',
-                        class: 'text-center',
+                        class: 'text-start',
                         title: 'Airline'
                     },
                     {
@@ -2173,7 +2194,7 @@
                     },
                     {
                         data: 'flight',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'planned_hours',
@@ -2281,27 +2302,27 @@
                     },
                     {
                         data: 'flight_number',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'svc_type',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'sta',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'std',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'ata',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'atd',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'planned_hours',

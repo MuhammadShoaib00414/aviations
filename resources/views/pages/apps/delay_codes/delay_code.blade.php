@@ -468,7 +468,8 @@
         <script>
             $(document).ready(function() {
                 $('#airlines_delay').select2({
-                    minimumResultsForSearch: Infinity,
+                    dropdownParent: $("#addnewdelaymodal1"),
+                    parentDropdown: true,
                     dropdownAutoWidth: true,
                     templateResult: formatOption, // Customize option appearance
                     templateSelection: formatSelection // Customize selected item
@@ -504,7 +505,7 @@
 
 
                 $('#airlines_delay2').select2({
-                    minimumResultsForSearch: Infinity,
+                    dropdownParent: $("#Editnewdelaymodal"),
                     dropdownAutoWidth: true,
                     templateResult: formatOption, // Customize option appearance
                     templateSelection: formatSelection // Customize selected item

@@ -3,6 +3,7 @@
 namespace App\Models\HRM;
 
 use App\Models\Position;
+use App\Models\HRM\Leave;
 use Illuminate\Database\Eloquent\Model;
 use SebastianBergmann\CodeCoverage\Percentage;
 
@@ -304,7 +305,7 @@ class Employee extends Model
     {
         return $this->hasOne('App\Models\User', 'id', 'user_id');
     }
-    
+
     public function paySlip()
     {
         return $this->hasOne('App\Models\PaySlip', 'id', 'employee_id');
@@ -374,13 +375,13 @@ class Employee extends Model
     }
 
 
-   
+
 
 
 
 
     public function isOnLeaveDuring($flightDateTime, $employee)
-    { // Parse flight datetime         
+    { // Parse flight datetime
         // Check if the employee is on leave during the flight datetime
         $onLeave = \DB::table('hrm_leaves')
             ->where('employee_id', $employee->id)
@@ -427,7 +428,7 @@ class Employee extends Model
     {
         // Parse the flight date and time
         $flightTime = \Carbon\Carbon::parse($flightDateTime)->format('Y-m-d');
-       
+
 
         // Check if the employee is unavailable on the same day and within the time range
         $notAvailableDate = \DB::table('hrm_employee_not_availability')
@@ -438,5 +439,17 @@ class Employee extends Model
 
         return $notAvailableDate; // Add the semicolon here
     }
+
+    public function airport()
+    {
+        return $this->belongsTo('App\Models\HRM\Airport', 'airport_id', 'id');
+    }
+
+    public function leave()
+    {
+         return $this->hasMany( Leave::class, 'employee_id');
+    }
+
+
 
 }

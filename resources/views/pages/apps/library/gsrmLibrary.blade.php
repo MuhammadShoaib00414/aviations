@@ -147,11 +147,14 @@
     <div class="row p-2">
         <div class="col-lg-2 col-sm-3  sidebar card position-sticky top-0">
             <div class="d-flex justify-content-center align-items-center py-4">
-                <a href="{{ route('dashboard') }}">
-                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-30px app-sidebar-logo-default" />
-                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-20px app-sidebar-logo-minimize" />
+                @php
+                $logo = \App\Models\ClientConfiguration::first();
+            @endphp
+                <a href="{{ route('dashboard') }}" class="d-flex">
+                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}" class="mh-70px mw-150px  app-sidebar-logo-default">
+                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}" class="mh-70px mw-70px app-sidebar-logo-minimize">
+                </a>
             </div>
-            </a>
             <hr class="my-2">
             <ul class="menu flex-column" role="tablist">
                 <li class="darkbluebg text-white rounded h-50px fw-bold fs-4" role="presentation"><a
@@ -397,7 +400,7 @@
                                                             <tr>
                                                                 <th class="text-nowrap px-2">No</th>
                                                                 <th class="text-nowrap px-2">Name</th>
-                                                                <th class="text-nowrap px-2">document</th>
+                                                                <th class="text-nowrap px-2">Document</th>
                                                                 <th class="text-nowrap px-2">Issue Date</th>
                                                                 <th class="text-nowrap px-2">Viewed at</th>
                                                                 <th class="text-nowrap px-2">Signed at</th>
@@ -535,7 +538,7 @@
                             } else {
                                 // Handle the case when no documents are found
                                 $('#documentsTable tbody').append(
-                                    '<tr><td colspan="6">No documents found for this folder.</td></tr>'
+                                    '<tr><td colspan="6" class="text-center">No documents found for this folder.</td></tr>'
                                 );
                             }
 
@@ -758,7 +761,7 @@
                             } else {
                                 // Handle the case when no documents are found
                                 $('#documentsTable tbody').append(
-                                    '<tr><td colspan="6">No documents found for this folder.</td></tr>'
+                                    '<tr><td colspan="6" class="text-center">No documents found for this folder.</td></tr>'
                                 );
                             }
 
@@ -866,7 +869,7 @@
                             } else {
                                 // Handle the case when no documents are found
                                 $('#documentsTable tbody').append(
-                                    '<tr><td colspan="6">No documents found for this folder.</td></tr>'
+                                    '<tr><td colspan="6" class="text-center">No documents found for this folder.</td></tr>'
                                 );
                             }
 

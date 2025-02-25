@@ -40,9 +40,8 @@ use App\Http\Controllers\OTPNetworkController;
 use App\Http\Controllers\HRM\CompanyController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
 use App\Http\Controllers\AircraftTypeController;
-use App\Http\Controllers\Admin\OtherOperatorController;
-
 use App\Http\Controllers\FlightNumberController;
+use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 use App\Http\Controllers\HRM\DocumentController;
 use App\Http\Controllers\HRM\EmployeeController;
 use App\Http\Controllers\HRM\LocationController;
@@ -58,36 +57,42 @@ use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\SystemSecurityController;
+use App\Http\Controllers\Admin\AttendaceController;
 use App\Http\Controllers\Admin\LeaveTypeController;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\HRM\StaffReportController;
 use App\Http\Controllers\LicenseApprovalController;
+
 use App\Http\Controllers\Admin\DepartmentController;
+
 use App\Http\Controllers\Admin\TurnAroundController;
+
+
 use App\Http\Controllers\RolesPermissionsController;
+use App\Http\Controllers\SettingsTemplateController;
 use App\Http\Controllers\Admin\FlightStaffController;
 use App\Http\Controllers\Admin\FlightWatchController;
 use App\Http\Controllers\Admin\OrganizationController;
+use App\Http\Controllers\ClientconfigrationController;
 use App\Http\Controllers\MasterAircraftTypeController;
 use App\Http\Controllers\Occ\FlightScheduleController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
-use App\Http\Controllers\TelephoneDirectoryController;
 
+use App\Http\Controllers\TelephoneDirectoryController;
 use App\Http\Controllers\Admin\FlightTrackerController;
+use App\Http\Controllers\Admin\OtherOperatorController;
 use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
+
 use App\Http\Controllers\Admin\LeaveHierarchyController;
 use App\Http\Controllers\StaffModulePermissionController;
-
 use App\Http\Controllers\EmailNotificationGroupController;
-use App\Http\Controllers\Admin\AdminFlightNumberController;
-use App\Http\Controllers\SettingsTemplateController;
 
-use App\Http\Controllers\Admin\AttendaceController;
 use App\Http\Controllers\EmailNotificationFhrController;
 use App\Models\EmailNotificationFhr;
 
+use App\Http\Controllers\Admin\AdminFlightNumberController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -151,6 +156,7 @@ Route::get('/get-flash-message', function () {
 });
 
 // Route::view('/staff-report', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
+Route::get('/search-list-report', [RosterController::class, 'searchListReport'])->name('searchListReport');
 
 // Route::get('/airline.php', [sla_data_view_controller::class, 'index'])->name('todos.index');
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -163,7 +169,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/upload-pdf', [PDFController::class, 'upload'])->name('upload-pdf.upload');
 
 
-    Route::get('/parse-psm-data', [PDFController::class, 'parsePSMData']);
+    Route::get('/cpm-data-parse', [PDFController::class, 'showAddPSMForm'])->name('cpm.data.parse');
+    Route::get('/flight-data-parse', [PDFController::class, 'AddPSMForm'])->name('flight.data.parse');
+    
+
+    Route::get('/parse-psm-data/{type?}', [PDFController::class, 'parsePSMData']);
+
+    Route::get('/parse-crf-data', [PDFController::class, 'parseCRFData']);
     Route::view('/choose-panel', 'pages.dashboards.choose_panel');
 
     Route::prefix('occ')->group(function () {
@@ -313,6 +325,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('otp-by-station', [DashboardController::class, 'otpByStation']);
     Route::get('otp-by-airline', [DashboardController::class, 'otpByAirline']);
 
+    Route::get('otp-graph', [DashboardController::class, 'onTimePerfermance']);
+
 
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch')->middleware('can:Timeline View');
     Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff')->middleware('can:Staff Watch View');
@@ -345,6 +359,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::post('/save-contacts', [AirlineController::class, 'saveContacts'])->name('admin.save.contacts');
     Route::post('/admin/delete-contact', [AirlineController::class, 'deleteContact'])->name('admin.delete.contact');
+
+    Route::get('/upload', [ClientconfigrationController::class, 'create'])->name('upload.form');
+    Route::post('/upload', [ClientconfigrationController::class, 'store'])->name('upload.save');
+
 
     Route::name('hr.')->group(function () {
         // Route::resource('/hr/staff', StaffController::class);
@@ -448,13 +466,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('staff-equipment.data', [EquipmentsController::class, 'getStaffEquipment'])->name('staff-equipment.data');
         Route::post('/save-equipment-mark-hours', [EquipmentsController::class, 'storeEquipmentMarkHours']);
 
+        Route::get('leave-request-data', [LeaveTypeController::class, 'getLeaveRequest'])->name('leave-request-data');
+        Route::get('my-leave-information', [LeaveTypeController::class, 'getMyInformationData'])->name('my-leave-information');
 
         //Conditions
-        Route::post('/conditions', [MainDepartmentController::class, 'condition_store'])->name('condition.store');
+        Route::post('/conditions', [HRMDepartmentController::class, 'condition_store'])->name('condition.store');
         // In web.php
-        Route::get('/conditions-data', [MainDepartmentController::class, 'getConditionsData'])->name('conditions.data');
+        Route::get('/conditions-data', [HRMDepartmentController::class, 'getConditionsData'])->name('conditions.data');
 
-        Route::put('/conditions/update/{id}', [MainDepartmentController::class, 'condition_update'])->name('condition.update');
+        Route::put('/conditions/update/{id}', [HRMDepartmentController::class, 'condition_update'])->name('condition.update');
 
         // My Duties
         Route::get('/hr/my-duties', [StaffController::class, 'myDuties'])->name('my-duties');
@@ -484,6 +504,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/store-time-in', [AttendaceController::class, 'storeTimeIn'])->name('timein.store');
         Route::get('/timein/check', [AttendaceController::class, 'checkTimeIn'])->name('timein.check');
 
+        Route::get('/hr-attendance-report', [AttendaceController::class, 'attendanceReport']);
+        Route::get('/attendance/data', [AttendaceController::class, 'getAttendanceData'])->name('attendance.data');
+//        Route::view('/Hr-attendance', 'pages.apps.attendance.index');
+
 //        Route::get('/hr/attendance/latest', [AttendaceController::class, 'getLatestAttendance'])->name('attendance.latest');
 
 
@@ -506,7 +530,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('leave/jsoncount', [LeaveController::class, 'jsoncount'])->name('leave.jsoncount');
         Route::resource('/hr/leave-management', LeaveController::class);
 
-        Route::get('/hr/leave-management-request', [LeaveController::class, 'showLeaveRequest'])->middleware('can:Leave Requests');
+        Route::get('/entitlement-list', [LeaveController::class, 'entitlementData']);
+
+        Route::get('/hr/leave-management-request', [LeaveController::class, 'showLeaveRequest'])->middleware('can:Leave Requests')->name('leave.request');
+
+        Route::get('/pending-leaves', [LeaveController::class, 'pendingLeaves']);
+        Route::get('/override-leaves', [LeaveController::class, 'overrideLeaves']);
+        Route::get('/inline-leaves', [LeaveController::class, 'inLineLeaves']);
+        Route::get('/approved-leaves', [LeaveController::class, 'approvedLeaves']);
+        Route::get('/declined-leaves', [LeaveController::class, 'declinedLeaves']);
+        Route::get('/void-leaves', [LeaveController::class, 'voidLeaves']);
+        Route::get('/all-leaves', [LeaveController::class, 'allLeaves']);
+
 
         // Staff Report Module
         Route::get('/staff-reports', [StaffReportController::class, 'index'])->name('staff-reports');
@@ -578,6 +613,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
     });
+
+    Route::delete('/airline/delete-image/{id}', [AirlineController::class, 'deleteImage'])->name('airline.deleteImage');
+
     Route::name('admin.')->group(function () {
         Route::resource('FHR', EmailNotificationFhrController::class);
 
@@ -707,6 +745,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //FlightNumber-Crud Operation
         // Route::get('/flight-numbers', [FlightNumberController::class, 'getPositions']);
         Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
+        Route::view('/Aircraft-Demo', 'pages.apps.aircraft-demo.index');
+
         // Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
 
         Route::resource('/admin/flight-number', FlightNumberController::class);
@@ -1822,8 +1862,6 @@ Route::get('flightaware/{flight_id}', function ($flight_id) {
     getFlightDataApi($flight_id);
 });
 
-use App\Http\Controllers\Apps\PermissionManagementController;
-use App\Http\Controllers\HRM\DepartmentController as MainDepartmentController;
 
 Route::get('assign-role-to-user/{id}', function ($id) {
     $user = \App\Models\User::find($id);
@@ -1840,19 +1878,46 @@ Route::get('lir', function () {
     createFlightSchedule($new_message);
 });
 
-Route::get('test/{date}', function ($date) {
+Route::get('test',function(){
+    $h_airports = \App\Models\Admin\Airport::where('handling_airport',1)->orderBy('iata_code','ASC')->pluck('id')->toArray();
 
-    $flight_sequences = App\Models\Admin\FlightSequences::whereDate('flight_date', $date)->get();
-    foreach ($flight_sequences as $key => $flight_sequence) {
-        $flight = App\Models\Admin\Flight::where('id', $flight_sequence->flight_id)->first();
-        if (empty($flight)) {
-            $flight_sequence->delete();
-            echo $flight_sequence->flight_info . "<br>";
-        }
+    $startDate = Carbon::yesterday()->startOfDay();
+    $endDate = Carbon::today()->endOfDay();
+
+    $flight = \App\Models\Admin\Flight::select('id','airline_id','flight_info','scheduled_departure_time','atd','ata')
+                ->where('is_processed', '<>', 4)
+                ->where('flight_datetime', '>=', $startDate)
+                ->where('flight_datetime', '<=', $endDate)
+                ->where('scheduled_departure_time', '<', Carbon::now())
+                ->where(function ($query) {
+                    $query->whereNull('ata')
+                          ->orWhereNull('atd');
+                })
+                ->where(function ($query) use ($h_airports) {
+                    $query->whereIn('departure_airport_id', $h_airports)
+                          ->orWhereIn('arrival_airport_id', $h_airports);
+                })
+                ->whereHas('airline')
+                ->orderBy('scheduled_departure_time', 'asc')
+                ->first();
+    if (!empty($flight)) {
+        updateFlightTimeup($flight->id);
     }
-    die();
-    $module = \App\Models\Module::where('name', 'Airline')->with(['childModules.permission'])->first();
-    $user = auth()->user();
-    $hasPermission = $user->hasPermissionTo($module->name) || $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-    dd($hasPermission);
 });
+
+// Route::get('test/{date}', function ($date) {
+
+//     $flight_sequences = App\Models\Admin\FlightSequences::whereDate('flight_date', $date)->get();
+//     foreach ($flight_sequences as $key => $flight_sequence) {
+//         $flight = App\Models\Admin\Flight::where('id', $flight_sequence->flight_id)->first();
+//         if (empty($flight)) {
+//             $flight_sequence->delete();
+//             echo $flight_sequence->flight_info . "<br>";
+//         }
+//     }
+//     die();
+//     $module = \App\Models\Module::where('name', 'Airline')->with(['childModules.permission'])->first();
+//     $user = auth()->user();
+//     $hasPermission = $user->hasPermissionTo($module->name) || $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+//     dd($hasPermission);
+// });

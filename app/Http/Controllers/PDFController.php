@@ -2,18 +2,29 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\Flight as AdminFlight;
+use App\Models\CpmParsedMessage;
+use App\Models\CRFFlight;
+use App\Models\MovementMessage;
+use App\Models\UCMMessage;
+use App\Models\UCMUldMovement;
 use Illuminate\Http\Request;
 use Smalot\PdfParser\Parser;
 use App\Services\FlightDataService;
 // use Spatie\PdfToText\Pdf;
 use App\Models\FlightCommPDF;
 use App\Models\Admin\Messages;
+use App\Models\Flight;
+use App\Models\Messages as ModelsMessages;
 use App\Models\Psm;
 use App\Models\PsmDetail;
 use Spatie\PdfToImage\Pdf;
 use TesseractOCR;
 use Barryvdh\DomPDF\Facade\Pdf as DomPDF;
+use Illuminate\Log\Logger;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+
 
 class PDFController extends Controller
 {
@@ -111,6 +122,7 @@ class PDFController extends Controller
         FlightCommPDF::create($flightData);
         return back()->with('success', 'Flight data saved successfully');
     }
+
 
 
 
@@ -312,130 +324,522 @@ class PDFController extends Controller
     //     }
     // }
 
+    protected function parseFlightInfo($info)
+    {
+        // Expecting a pattern: {flight_code}/{segment}.{suffix}
+        $parts = explode('/', $info);
+        if (count($parts) == 2) {
+            $flight_code = $parts[0]; // e.g. "IB0758"
+            $rest = $parts[1];        // e.g. "01.ECNVS"
+            $subParts = explode('.', $rest);
+            $flight_segment = $subParts[0] ?? null;  // e.g. "01"
+            $flight_suffix = $subParts[1] ?? null;     // e.g. "ECNVS"
+            return [$flight_code, $flight_segment, $flight_suffix];
+        }
+        return [null, null, null];
+    }
+
+    /**
+     * Parse a segment line starting with a dash.
+     * For example: "-11/AKH19514IB/MAD/683/BT/BF/BL0"
+     *
+     * @param string $line
+     * @return array
+     */
+    protected function parseSegmentLine($line)
+    {
+        // Remove leading dash and trim spaces
+        $cleanLine = ltrim($line, '-');
+
+        // Split the line by "/"
+        $parts = array_map('trim', explode('/', $cleanLine));
+
+        // Return as an associative array with keys
+        return [
+            'code' => $parts[1] ?? null,
+            'route' => $parts[2] ?? null,
+            'number' => $parts[3] ?? null,
+            'type' => $parts[4] ?? null,
+            'extra' => $parts[5] ?? null,
+        ];
+    }
+    function formatTime($time)
+    {
+        return substr($time, 0, 2) . ':' . substr($time, 2, 2);
+    }
+    private function parseTimes($line)
+    {
+        $times = [];
+
+        // Regex to find 6-digit times in the format HHMMSS or HHMM
+        preg_match_all('/\b(\d{2})(\d{2})(\d{2})?\b/', $line, $matches, PREG_SET_ORDER);
+
+        foreach ($matches as $match) {
+            $hours = $match[1];
+            $minutes = $match[2];
+
+            // Convert to HH:MM format
+            $time = $hours . ':' . $minutes;
+
+            // Identify as departure or arrival based on line context
+            if (Str::contains(strtolower($line), 'dep')) {
+                $times['departure'] = $time;
+            } elseif (Str::contains(strtolower($line), 'arr')) {
+                $times['arrival'] = $time;
+            } else {
+                // Default behavior if no clear identifier is present
+                if (!isset($times['departure'])) {
+                    $times['departure'] = $time;
+                } else {
+                    $times['arrival'] = $time;
+                }
+            }
+        }
+
+        return $times;
+    }
+
+    public function parseContainerCode($code)
+    {
+
+        $pattern = '/^(?<type>[A-Z]{3})(?<number>\\d{5})(?<airline>[A-Z]{2})$/';
+        if (preg_match($pattern, $code, $matches)) {
+
+            return [
+                'type' => $matches['type'],
+                'number' => $matches['number'],
+                'airline' => $matches['airline'],
+            ];
+        }
+        return null;
+    }
+
+    function parseAirlineMessage($message)
+    {
+
+        // $pattern = '/^([A-Z]{2})(\d{3})\/(\d{2})\.([A-Z0-9]+)$/';
+        $pattern = '/^([A-Z]{2}\d{3,4})(?:\/(\d{2})\.(\w+))?$/';
+
+        if (preg_match($pattern, $message, $matches)) {
+            // dd($matches);
+            return [
+                'flight_name' => substr($matches[1], 0, 2),    // Airline Code (e.g., BA, EI)
+                'flight_number' => $matches[1],  // Full Flight No (e.g., BA953)
+                'flight_date' => $matches[2],    // Day of Month (e.g., 01)
+                'flight_code' => $matches[3],    // The last part after dot (e.g., GEUPU, EIDVL)
+            ];
+        }
+
+        return ['error' => 'Invalid format'];
+    }
+
+    function parseFlightMessage($message)
+    {
+        $pattern = '/^([A-Z]{2}\d{3,4})(?:\/(\d{2})\.(\w+)(?:\.(\w+))?)?$/';
+
+        if (preg_match($pattern, $message, $matches)) {
+
+            return [
+                'flight_number' => $matches[1], // Always present
+                'flight_name' => substr($matches[1], 0, 2),    // Airline Code (e.g., BA, EI)
+                'flight_date' => isset($matches[2]) ? $matches[2] : null, // Optional
+                'flight_code' => isset($matches[3]) ? $matches[3] : null, // Optional
+                'airport_name' => isset($matches[4]) ? $matches[4] : null, // Optional
+            ];
+        }
+
+        return ['error' => 'Invalid format'];
+    }
 
 
-    function parsePSMData()
+    function parseULD($uldCode)
+    {
+        $pattern = '/^([A-Z]{3})(\d{5})([A-Z]{2})$/';
+
+        if (preg_match($pattern, $uldCode, $matches)) {
+            return [
+                'uld_type' => $matches[1], // ULD Type (AKH, AKE, PMC, etc.)
+                'uld_serial' => $matches[2], // Serial Number
+                'airline_code' => $matches[3], // Airline Code (EI, BA, etc.)
+            ];
+        }
+
+        return ['error' => 'Invalid ULD format'];
+    }
+
+    function parsePSMData($type)
     {
         // ->where('id','=',353531)
         // 256547
         // ->where('id', '=', 256547)
-        $psmData = Messages::where('message_type', 'PSM')->select(['message', 'flight_id'])->get();
-        $results = [];
-        // dd($psmData->toArray());
+        // SELECT message_type, COUNT(*) as total FROM messages GROUP BY message_type;
+        // DB::table('cpm_messages')->delete();
+        // DB::table('cpm_message_details')->delete();
+        // exit;
+        // ->where('id', '=', 257259)
+        // 256478
+        // 256539
+        // CPM data parse
+        // ->where('id', '=', 256478)
+        // UCM data parse
+        // ->where('id', '=', 256562)
+        // ->where('id', '=', 256562)
+        $parseData = Messages::where('message_type', $type)->select(['message', 'flight_id'])->get();
 
-        foreach ($psmData as $data) {
-            $lines = explode("\n", trim($data->message));
-            $result = [];
-            $result['flight_id'] = $data->flight_id;
 
-            // Extract flight details
-            if (preg_match('/([A-Z]{2}\d+)\/(\d{2}[A-Z]{3})\s+([A-Z]{3})\s+PART1/', $lines[1], $flightMatches)) {
-                $result['Flight Information'] = [
-                    'Flight Number' => $flightMatches[1],
-                    'Date' => $flightMatches[2],
-                    'Origin' => $flightMatches[3],
-                    'Segment' => 'PART1',
-                ];
-            }
 
-            // Extract passenger and SSR details
-            if (preg_match('/-([A-Z]{3})\s+(\d{1,2})PAX\s+\/\s+(\d{1,2})SSR/', $lines[2], $passengerMatches)) {
-                $result['Flight Information']['Destination'] = $passengerMatches[1];
-                $result['Flight Information']['Passengers'] = (int) $passengerMatches[2];
-                $result['Flight Information']['Special Service Requests (SSR)'] = (int) $passengerMatches[3];
-            }
+        if ($type == 'CPM') {
 
-            // Extract SSR breakdown
-            $result['Special Service Requests Breakdown'] = [];
-            foreach ($lines as $line) {
-                if (preg_match('/(WCHR|WCHS|WCHC|WCMP|BLND|PETC|SPEQ)\s+(\d{3}[A-Z])\s+(\d{3}[A-Z])/', $line, $ssrMatches)) {
-                    $result['Special Service Requests Breakdown'][$ssrMatches[1]] = [
-                        'C Class' => (int) $ssrMatches[2], // Updated to handle C and M classes
-                        'M Class' => (int) $ssrMatches[3], // Updated to handle C and M classes
-                    ];
+            // DB::table('cpm_messages')->delete();
+            foreach ($parseData as $message) {
+                if (stripos($message['message'], 'CPM') === false)
+                    continue;
+                $lines = preg_split("/[\r\n]+/", $message['message']);
+                // $parseAirlineMessage = $this->parseAirlineMessage($lines[1] ?? null);
+                $flightNumber = $lines[1] ?? null;
+                $route = $lines[2] ?? null;
+                $departureCode = substr($route ?? '', 0, 3) ?: null;
+                $arrivalCode = substr($route ?? '', 3, 3) ?: null;
+                $parseAirlineMessage = $this->parseAirlineMessage($lines[1] ?? null);
+
+                $parsedMessage = \App\Models\CpmParsedMessage::updateOrCreate(
+                    ['flight_id' => $message['flight_id']],
+                    [
+                        'flight_number' => $parseAirlineMessage['flight_number'] ?? null,
+                        'flight_name' => $parseAirlineMessage['flight_name'] ?? null,
+                        'flight_date' => $parseAirlineMessage['flight_date'] ?? null,
+                        'flight_code' => $parseAirlineMessage['flight_code'] ?? null,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]
+                );
+
+
+                $parsedMessageId = $parsedMessage->id;
+
+                foreach (array_slice($lines, 2) as $line) {
+                    if (preg_match('/-(\d{2})\/(.*)/', $line, $matches)) {
+                        $containerData = explode('/', $matches[2]);
+                        $containercode = explode('/', $matches[1]);
+                        $data = $this->parseContainerCode($containerData[0]);
+
+                        if (trim($containerData[0]) !== 'N') {
+
+
+                            if (!in_array($containerData[0], ['DUS', 'MUC', 'MAD', 'LHR'])) {
+
+                                DB::table('cpm_message_details')->updateOrInsert(
+                                    ['cpm_messages_id' => $parsedMessageId, 'container_code' => $containerData[0] ?? null],
+                                    [
+                                        'destination_code' => $containerData[1] ?? null,
+                                        'container_number' => $containercode[0] ?? null,
+                                        'weight' => isset($containerData[2]) ? (int) $containerData[2] : null,
+                                        'special_handling_code' => $containerData[3] ?? null,
+                                        'uld_type' => $data['type'] ?? null,
+                                        'serial_number' => $data['number'] ?? null,
+                                        'airline_code' => $data['airline'] ?? null,
+                                        'created_at' => now(),
+                                        'updated_at' => now(),
+                                    ]
+                                );
+
+                            } else {
+
+                                //    dd('a');
+                                // dd(explode('/', $lines[1])[0], $containercode[0],isset($containerData[1]) ? (int)$containerData[1]:null ,$containerData[2]);
+                                // $exitdata  =  DB::table('cpm_message_details')->where('cpm_messages_id',$parsedMessageId)->first()
+                                try {
+                                    DB::table('cpm_message_details')->insert(
+                                        [
+                                            'cpm_messages_id' => $parsedMessageId,
+                                            'container_code' => explode('/', $lines[1])[0] ?? null,
+                                            'container_number' => $containercode[0] ?? null,
+                                            'weight' => isset($containerData[1]) ? (int) $containerData[1] : null,
+                                            'destination_code' => $containerData[0],
+
+                                            'special_handling_code' => $containerData[2] ?? null,
+
+                                            'uld_type' => $data['type'] ?? null,
+
+                                            'serial_number' => $data['number'] ?? null,
+                                            'airline_code' => $data['airline'] ?? null,
+
+                                            'created_at' => now(),
+                                            'updated_at' => now(),
+                                        ]
+                                    );
+                                } catch (\Exception $e) {
+                                    Log::error($e->getMessage());
+                                }
+
+
+                            }
+
+                        }
+                    }
                 }
             }
+        }
+        if ($type == 'CAL') {
+            dd($parseData);
 
-            // Extract class breakdown and passenger list
-            $result['Class Breakdown'] = [];
-            $passengerList = [];
-            $currentClass = '';
+            $results = [];
 
-            foreach ($lines as $index => $line) {
+            foreach ($parseData as $data) {
+                // dd($data['message']);
+                preg_match('/(MVT|QU|COR)/', $data['message'], $typeMatch);
+                preg_match('/([A-Z]{2}\d{3,4})/', $data['message'], $flightMatch);
+                preg_match('/\/(\d{2})/', $data['message'], $dateMatch);
+                preg_match('/([A-Z]{2}\d{3,4})\/\d{2}\.([A-Z0-9]+)/', $data['message'], $regMatch);
+                preg_match('/\b([A-Z]{3})\b/', $data['message'], $locationMatch);
+                preg_match('/AD(\d{6})\/(\d{6})/', $data['message'], $arrivalDepartureMatch);
+                preg_match('/EA(\d{4})\s([A-Z]{3})/', $data['message'], $estimatedArrivalMatch);
+                preg_match('/DL(\d{2})\/(\d{4})/', $data['message'], $delayMatch);
+                preg_match('/PX(\d+)/', $data['message'], $passengerMatch);
+                preg_match('/SI\s+(.+)/', $data['message'], $specialMatch);
 
+                preg_match_all('/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/', $data['message'], $emailMatches);
 
-                if (preg_match('/(J|Y|C|M)\s+CLASS\s+(\d{1,2})PAX\s+\/\s+(\d{1,2})SSR/', $line, $classMatches)) {
-                    $currentClass = $classMatches[1];
-                    $result['Class Breakdown'][$currentClass . ' Class'] = $classMatches[2] . ' passengers / ' . $classMatches[3] . ' SSR';
-
-                } elseif (preg_match('/(\d)([A-Z]+\/[A-Z]+(?:\s[A-Z]+)*)\s+(\d{1,3}[A-Z])/', trim($line), $matches)) {
-                    // dd(trim($matches[3]));
-                    $passenger = [
-                        'Name' => trim($matches[2]),
-                        'Seat' => $matches[3],
-                        'Class' => $currentClass,
-                        'Special Request' => ''
-                    ];
-                    $passengerList[] = $passenger;
-                } elseif (preg_match('/(\d)([A-Z]+\/[A-Z]+)\s+(\d{1,2}[A-Z])/', $line, $passengerMatches)) {
-                    $passenger = [
-                        'Name' => $passengerMatches[2],
-                        'Seat' => $passengerMatches[3],
-                        'Class' => $currentClass,
-                        'Special Request' => ''
-                    ];
-
-                    // Check the next line for special requests
-                    $nextLine = next($lines);
-                    if (preg_match('/(WCHR|WCHS|WCHC|WCMP|BLND|PETC|SPEQ)/', $nextLine, $specialRequestMatches)) {
-                        $passenger['Special Request'] = $specialRequestMatches[1];
-                    }
-                    if (isset($lines[$index + 1]) && preg_match('/(WCHR|WCHS|WCHC|WCMP|BLND|PETC|SPEQ|Buggy RTAD)/', trim($lines[$index + 1]), $specialRequestMatches)) {
-                        $passenger['Special Request'] = $specialRequestMatches[1];
-                    }
-
-                    $passengerList[] = $passenger;
-                }
-            }
-            $result['Passenger List with Details'] = $passengerList;
+                $emails = json_encode($emailMatches[0]);//implode(', ', $emailMatches[0]); // Convert array to comma-separated string
 
 
-            $result['Passenger List with Details'] = $passengerList;
-
-            // Adjust the Class Breakdown SSR count based on SSR Breakdown
-            foreach ($result['Class Breakdown'] as $class => $classData) {
-                if (preg_match('/(\d+) passengers \/ (\d+) SSR/', $classData, $matches)) {
-                    $passengerCount = (int) $matches[1];
-                    $actualSsrCount = (int) $matches[2];
-
-                    // Calculate total SSR count from breakdown for this class
-                    $ssrTotal = 0;
-                    foreach ($result['Special Service Requests Breakdown'] as $ssrType => $values) {
-                        $ssrTotal += $values[$class[0] . ' Class'] ?? 0; // Extract based on class (J, Y, C, M)
-                    }
-
-                    // Update if there is a mismatch
-                    if ($ssrTotal !== $actualSsrCount) {
-                        $result['Class Breakdown'][$class] = "$passengerCount passengers / $ssrTotal SSR";
-                    }
-                }
+                MovementMessage::updateOrCreate(
+                    [
+                        'flight_id' => $data['flight_id'],
+                        'message_type' => $typeMatch[1] ?? 'UNKNOWN',
+                    ],
+                    [
+                        'flight_number' => $flightMatch[1] ?? 'UNKNOWN',
+                        'flight_date' => $dateMatch[1] ?? null,
+                        'aircraft_reg' => $regMatch[2] ?? null,
+                        'station' => $locationMatch[1] ?? null,
+                        'arrival_time' => isset($arrivalDepartureMatch[1]) ? $this->formatTime($arrivalDepartureMatch[1]) : null,
+                        'departure_time' => isset($arrivalDepartureMatch[2]) ? $this->formatTime($arrivalDepartureMatch[2]) : null,
+                        'estimated_arrival' => isset($estimatedArrivalMatch[1]) ? $this->formatTime($estimatedArrivalMatch[1]) : null,
+                        'arrival_airport' => $estimatedArrivalMatch[2] ?? null,
+                        'delay_code' => $delayMatch[1] ?? null,
+                        'delay_time' => isset($delayMatch[2]) ? $this->formatTime($delayMatch[2]) : null,
+                        'passenger_count' => $passengerMatch[1] ?? null,
+                        'special_instructions' => $specialMatch[1] ?? null,
+                        'emails' => $emails ?? null
+                    ]
+                );
             }
 
-            // dd($result);
-            // Store the parsed data
-            $this->storePSMData($result);
-
-            $results[] = $result;
         }
 
-        return response()->json($results, 200);
+        if ($type == 'UCM') {
+            foreach ($parseData as $message) {
+                $lines = preg_split("/[\r\n]+/", $message['message']);
+
+                // Extract flight details from the first valid line
+                $flightDetails = $this->parseFlightMessage(trim($lines[1] ?? ''));
+
+                if (isset($flightDetails['error'])) {
+                    continue; // Skip invalid messages
+                }
+
+                $ucmSections = preg_split('/\bUCM\b/', $message['message'], -1, PREG_SPLIT_NO_EMPTY);
+
+                foreach ($ucmSections as $ucmText) {
+                    $lines = explode("\n", trim($ucmText));
+
+                    $uldMovements = [];
+
+                    foreach ($lines as $line) {
+                        $line = trim($line);
+
+                        if (preg_match_all('/\.(\w+\/\w+\/\w)/', $line, $matches)) {
+                            foreach ($matches[1] as $uldInfo) {
+                                list($uldNumber, $destination, $position) = explode('/', $uldInfo);
+                                $uldMovements[] = [
+                                    'uld_number' => $uldNumber,
+                                    'destination' => $destination,
+                                    'position' => $position,
+                                ];
+                            }
+                        }
+                    }
+
+                    // dd($message['flight_id']);
+                    // Store flight details
+                    $ucmMessage = UCMMessage::updateOrCreate(
+                        ['flight_id' => $message['flight_id']],
+                        [
+                            'flight_number' => $flightDetails['flight_number'] ?? '',
+                            'flight_name' => $flightDetails['flight_name'] ?? '',
+                            'flight_date' => $flightDetails['flight_date'] ?? '',
+                            'flight_code' => $flightDetails['flight_code'] ?? '',
+                            'airport_name' => $flightDetails['airport_name'] ?? '',
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ]
+                    );
+                    $parsedMessageId = $ucmMessage->id;
+                    // Store ULD movements
+                    foreach ($uldMovements as $uld) {
+                        $data = $this->parseULD($uld['uld_number']);
+                        UCMUldMovement::create([
+                            'ucm_id' => $parsedMessageId,
+                            'uld_number' => $uld['uld_number'] ?? '',
+                            'destination' => $uld['destination'] ?? '',
+                            'position' => $uld['position'] ?? '',
+                            'uld_type' => $data['uld_type'] ?? '',
+                            'uld_serial' => $data['uld_serial'] ?? '',
+                            'airline_code' => $data['airline_code'] ?? '',
+
+
+                        ]);
+
+
+
+
+                    }
+                }
+
+            }
+        }
+
+
+        // crf data parse
+        if ($type == 'CRF') {
+
+            $results = [];
+            // Parse data and update or create CRF flights
+            foreach ($parseData as $data) {
+                // Extract flight code from the message
+                preg_match('/CRF\s+([\w\d]+)/i', $data['message'], $matches);
+                $flightCode = $matches[1] ?? null;
+
+                if ($flightCode) {
+                    CRFFlight::updateOrCreate(
+                        ['flight_id' => $data['flight_id']],
+                        ['flight_code' => strtoupper($flightCode)]
+                    );
+                }
+            }
+        }
+
+        if ($type == 'PSM') {
+            $results = [];
+            // dd($psmData->toArray());
+
+            foreach ($parseData as $data) {
+                $lines = explode("\n", trim($data->message));
+                $result = [];
+                $result['flight_id'] = $data->flight_id;
+
+                // Extract flight details
+                if (preg_match('/([A-Z]{2}\d+)\/(\d{2}[A-Z]{3})\s+([A-Z]{3})\s+PART1/', $lines[1], $flightMatches)) {
+                    $result['Flight Information'] = [
+                        'Flight Number' => $flightMatches[1],
+                        'Date' => $flightMatches[2],
+                        'Origin' => $flightMatches[3],
+                        'Segment' => 'PART1',
+                    ];
+                }
+
+                // Extract passenger and SSR details
+                if (preg_match('/-([A-Z]{3})\s+(\d{1,2})PAX\s+\/\s+(\d{1,2})SSR/', $lines[2], $passengerMatches)) {
+                    $result['Flight Information']['Destination'] = $passengerMatches[1];
+                    $result['Flight Information']['Passengers'] = (int) $passengerMatches[2];
+                    $result['Flight Information']['Special Service Requests (SSR)'] = (int) $passengerMatches[3];
+                }
+
+                // Extract SSR breakdown
+                $result['Special Service Requests Breakdown'] = [];
+                foreach ($lines as $line) {
+                    if (preg_match('/(WCHR|WCHS|WCHC|WCMP|BLND|PETC|SPEQ)\s+(\d{3}[A-Z])\s+(\d{3}[A-Z])/', $line, $ssrMatches)) {
+                        $result['Special Service Requests Breakdown'][$ssrMatches[1]] = [
+                            'C Class' => (int) $ssrMatches[2], // Updated to handle C and M classes
+                            'M Class' => (int) $ssrMatches[3], // Updated to handle C and M classes
+                        ];
+                    }
+                }
+
+                // Extract class breakdown and passenger list
+                $result['Class Breakdown'] = [];
+                $passengerList = [];
+                $currentClass = '';
+
+                foreach ($lines as $index => $line) {
+
+
+                    if (preg_match('/(J|Y|C|M)\s+CLASS\s+(\d{1,2})PAX\s+\/\s+(\d{1,2})SSR/', $line, $classMatches)) {
+                        $currentClass = $classMatches[1];
+                        $result['Class Breakdown'][$currentClass . ' Class'] = $classMatches[2] . ' passengers / ' . $classMatches[3] . ' SSR';
+
+                    } elseif (preg_match('/(\d)([A-Z]+\/[A-Z]+(?:\s[A-Z]+)*)\s+(\d{1,3}[A-Z])/', trim($line), $matches)) {
+                        // dd(trim($matches[3]));
+                        $passenger = [
+                            'Name' => trim($matches[2]),
+                            'Seat' => $matches[3],
+                            'Class' => $currentClass,
+                            'Special Request' => ''
+                        ];
+                        $passengerList[] = $passenger;
+                    } elseif (preg_match('/(\d)([A-Z]+\/[A-Z]+)\s+(\d{1,2}[A-Z])/', $line, $passengerMatches)) {
+                        $passenger = [
+                            'Name' => $passengerMatches[2],
+                            'Seat' => $passengerMatches[3],
+                            'Class' => $currentClass,
+                            'Special Request' => ''
+                        ];
+
+                        // Check the next line for special requests
+                        $nextLine = next($lines);
+                        if (preg_match('/(WCHR|WCHS|WCHC|WCMP|BLND|PETC|SPEQ)/', $nextLine, $specialRequestMatches)) {
+                            $passenger['Special Request'] = $specialRequestMatches[1];
+                        }
+                        if (isset($lines[$index + 1]) && preg_match('/(WCHR|WCHS|WCHC|WCMP|BLND|PETC|SPEQ|Buggy RTAD)/', trim($lines[$index + 1]), $specialRequestMatches)) {
+                            $passenger['Special Request'] = $specialRequestMatches[1];
+                        }
+
+                        $passengerList[] = $passenger;
+                    }
+                }
+                $result['Passenger List with Details'] = $passengerList;
+
+
+                $result['Passenger List with Details'] = $passengerList;
+
+                // Adjust the Class Breakdown SSR count based on SSR Breakdown
+                foreach ($result['Class Breakdown'] as $class => $classData) {
+                    if (preg_match('/(\d+) passengers \/ (\d+) SSR/', $classData, $matches)) {
+                        $passengerCount = (int) $matches[1];
+                        $actualSsrCount = (int) $matches[2];
+
+                        // Calculate total SSR count from breakdown for this class
+                        $ssrTotal = 0;
+                        foreach ($result['Special Service Requests Breakdown'] as $ssrType => $values) {
+                            $ssrTotal += $values[$class[0] . ' Class'] ?? 0; // Extract based on class (J, Y, C, M)
+                        }
+
+                        // Update if there is a mismatch
+                        if ($ssrTotal !== $actualSsrCount) {
+                            $result['Class Breakdown'][$class] = "$passengerCount passengers / $ssrTotal SSR";
+                        }
+                    }
+                }
+
+                // dd($result);
+                // Store the parsed data
+
+                $this->storePSMData($result);
+                $results[] = $result;
+
+
+            }
+        }
+        return response()->json(['message' => "Data parsed successfully for $type."], 200);
     }
     function storePSMData($data)
     {
         // dd($data);
         // Insert into PMS table
-        $psm = Psm::create([
+        $psm = Psm::firstOrCreate([
             'flight_id' => $data['flight_id'],
+        ], [
             'flight_number' => $data['Flight Information']['Flight Number'] ?? null,
             'date' => $data['Flight Information']['Date'] ?? null,
             'origin' => $data['Flight Information']['Origin'] ?? null,
@@ -462,13 +866,57 @@ class PDFController extends Controller
 
         // Insert into PMS Details table
         foreach ($data['Passenger List with Details'] as $passenger) {
-            PsmDetail::create([
-                'psm_id' => $psmId,
-                'name' => $passenger['Name'],
-                'seat' => $passenger['Seat'],
-                'class' => $passenger['Class'],
-                'special_request' => $passenger['Special Request'],
-            ]);
+            PsmDetail::updateOrCreate(
+                [
+                    'psm_id' => $psmId,
+                    'name' => $passenger['Name'],
+                    'seat' => $passenger['Seat'],
+                ],
+                [
+                    'class' => $passenger['Class'],
+                    'special_request' => $passenger['Special Request'],
+                ]
+            );
         }
     }
+
+
+
+
+    private function getUniqueFlightIds()
+    {
+        return Messages::select('flight_id')->whereIn('message_type', ['CPM','UCM'])->distinct()->pluck('flight_id');
+        // ->distinct()
+    }
+
+    // Show form with available flights
+    public function showAddPSMForm()
+    {
+        $uniqueFlightIds = $this->getUniqueFlightIds();
+        // dd($uniqueFlightIds);
+        return view('partials.widgets.custom.cpm_data_parse_view', compact('uniqueFlightIds'));
+    }
+
+    // Handle form submission and display data based on flight_id
+    public function AddPSMForm(Request $request)
+    {
+        $flight_id = $request->query('flight_id'); // Get flight_id from query string
+        $uniqueFlightIds = $this->getUniqueFlightIds();
+        // dd($uniqueFlightIds);
+        // Retrieve CPM data for the selected flight_id (if provided)
+        $cpmData = CpmParsedMessage::with('details')->where('flight_id','=',$flight_id)
+            // ->when($flight_id, fn($query) => $query->where('flight_id', $flight_id))
+            ->get();
+
+        $uCMData = UCMMessage::with('uldMovements')->where('flight_id','=',$flight_id)->get();    
+
+        $aircraftTypes = [
+            'Boeing 737', 'Boeing 747', 'Boeing 777', 'Boeing 787',
+            'Airbus A320', 'Airbus A330', 'Airbus A350', 'Airbus A380',
+            'Embraer E190', 'Bombardier CRJ900'
+        ];
+
+        return view('partials.widgets.custom.cpm_data_parse_view', compact('cpmData','uCMData', 'uniqueFlightIds', 'flight_id','aircraftTypes'));
+    }
+
 }

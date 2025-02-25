@@ -54,9 +54,10 @@
         <div class="row">
             <div class="col-xl-12">
                 <div class="table-responsive">
-                    <table class="table tableStandard" id="pc-dt-simple6">
+                    <table class="table tableStandard" id="leaveRequestTable">
                         <thead>
                             <tr>
+                                <th class="px-4 py-1 align-middle">{{ __('No') }}</th>
                                 <th class="px-4 py-1 align-middle">{{ __('Year') }}</th>
                                 <th class="px-4 py-1 align-middle">{{ __('Entitlement (Days)') }}</th>
                                 <th class="px-4 py-1 align-middle">{{ __('Leave Type') }}</th>
@@ -67,36 +68,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($leaves as $leave)
-                                <tr>
-                                    <td>{{ \Carbon\Carbon::parse(\Auth::user()->dateFormat($leave->created_at))->format('Y') }}
-                                    </td>
-                                    <td>{{ $leave->leaveType->days }}</td>
-                                    <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
-                                    </td>
 
-                            @if ($leave->status == 'Approved')
-                                <td>0</td>
-                            @else
-                                <td>{{ $leave->total_leave_days }}</td>
-                            @endif
-
-                            @if ($leave->status == 'Approved')
-                                <td>{{ $leave->total_leave_days }}</td>
-                            @else
-                                <td>0</td>
-                            @endif
-
-                                    <td>
-                                        @if ($leave->status == 'Approved')
-                                            {{ $leave->leaveType->days - $leave->total_leave_days }}
-                                        @else
-                                            {{ $leave->leaveType->days }}
-                                        @endif
-                                    </td>
-                                    <td>{{ $leave->leave_reason }}</td>
-                                </tr>
-                            @endforeach
                         </tbody>
                     </table>
                 </div>
@@ -181,6 +153,52 @@
 
 <script>
     $(document).ready(function() {
+        var leaveRequestTable;
+
+        $(document).on('click','#requestLeaveTab',function(){
+           initializeRequestLeaveDataTable();
+        });
+
+        function initializeRequestLeaveDataTable() {
+            if ($.fn.DataTable.isDataTable('#leaveRequestTable')) {
+                $('#leaveRequestTable').DataTable().destroy();
+            }
+
+            leaveRequestTable= $('#leaveRequestTable').DataTable({
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                fixedColumns: {
+                    leftColumns: 2
+                },
+                scrollX: true,
+
+                ajax: {
+                    url: "{{ url('leave-request-data') }}",
+                    type: "GET",
+                },
+                columns: [
+                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                    { data: 'year', name: 'year' },
+                    { data: 'entitlement', name: 'entitlement' },
+                    { data: 'leave_type', name: 'leave_type' },
+                    { data: 'pending', name: 'pending' },
+                    { data: 'used', name: 'used' },
+                    { data: 'balance', name: 'balance' },
+                    { data: 'leave_reason', name: 'leave_reason' }
+                ],
+                order: [[1, 'asc']],
+            });
+        }
+
         // Trigger change for employee_id
         setTimeout(() => {
             var employee_id = $('#employee_id').val();

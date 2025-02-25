@@ -11,30 +11,11 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
-use Jenssegers\Agent\Agent;
+use Yajra\DataTables\Facades\DataTables;
 
 
 class AttendaceController extends Controller
 {
-    public function checkVpn($ip)
-    {
-        $apiKey = config('services.vpn_checker.key');
-        $url = "https://vpnapi.io/api/{$ip}?key={$apiKey}";
-
-
-        $response = Http::get($url);
-
-
-        if ($response->successful()) {
-            $data = $response->json();
-
-            if ($data['security']['vpn'] || $data['security']['proxy'] || $data['security']['tor']) {
-                return true;
-            }
-        }
-
-        return false;
-    }
 
     //
     public function storeTimeIn(Request $request)
@@ -46,14 +27,14 @@ class AttendaceController extends Controller
 
 //        $ip = "51.158.61.253";
         $ip = $request->ip();
-//
-        if (self::checkVpn($ip)) {
-            Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
-            return response()->json([
-                'flasher' =>Flasher::render(),
-                'success' => false,
-            ]);
-        }
+
+//        if (self::checkVpn($ip)) {
+//            Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
+//            return response()->json([
+//                'flasher' =>Flasher::render(),
+//                'success' => false,
+//            ]);
+//        }
 
 
 
@@ -90,11 +71,6 @@ class AttendaceController extends Controller
             ->orderBy('id', 'desc')
             ->first();
 
-
-//        $existingRecord = StaffAttendance::where('employee_id', $employee->id)
-//            ->where('date', $date)
-//            ->exists(); // Check if a record exists
-
         if (!$attendance) {
             return response()->json([
                 'time_in_exists' => false, // No time in
@@ -122,6 +98,16 @@ class AttendaceController extends Controller
 
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
+
+        $ip = $request->ip();
+
+        if (self::checkVpn($ip)) {
+            Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => false,
+            ]);
+        }
 
         $attendance = new StaffAttendance();
         $attendance->employee_id = $employee->id;
@@ -151,56 +137,144 @@ class AttendaceController extends Controller
         return redirect()->back()->with('success', 'Time Out recorded successfully.');
     }
 
-//    public function getLatestAttendance()
+
+    public function checkVpn($ip)
+    {
+        $apiKey = config('services.vpn_checker.key');
+        $url = "https://vpnapi.io/api/{$ip}?key={$apiKey}";
+
+
+        $response = Http::get($url);
+
+
+        if ($response->successful()) {
+            $data = $response->json();
+
+            if ($data['security']['vpn'] || $data['security']['proxy'] || $data['security']['tor']) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function attendanceReport(Request $request)
+    {
+        $attendances = StaffAttendance::with('employee')
+            ->orderBy('employee_id', 'asc')
+            ->get()
+            ->groupBy(function ($attendance) {
+                return $attendance->date . '_' . $attendance->employee_id;
+            });
+        return view('pages.apps.attendance.index', compact('attendances'));
+    }
+
+//    public function getAttendanceData(Request $request)
 //    {
-//        $user = Auth::user();
-//        $employee = Employee::where('user_id', $user->id)->first();
-//        $latestAttendance = StaffAttendance::where('employee_id', $employee->id)
-//            ->orderBy('id', 'desc')
-//            ->first();
+//        if ($request->ajax()) {
+//            $attendances = StaffAttendance::with('employee')
+//                ->orderBy('employee_id', 'asc')
+//                ->get()
+//                ->groupBy(function ($attendance) {
+//                    return $attendance->date . '_' . $attendance->employee_id;
+//                });
 //
-//        if (!$latestAttendance) {
-//            return response()->json(['show_time_in' => true, 'show_time_out' => false]);
-//        } elseif ($latestAttendance->time_in && !$latestAttendance->time_out) {
-//            return response()->json(['show_time_in' => false, 'show_time_out' => true]);
+//            $flattenedData = [];
+//            foreach ($attendances as $group) {
+//                foreach ($group as $index => $row) {
+//                    $flattenedData[] = [
+//                        'id' => $row->id,
+//                        'date' => $row->date,
+//                        'day' => date('l', strtotime($row->date)),
+//                        'staff_name' => $row->employee->name ?? 'N/A',
+//                        'station' => 'FRA' ?? 'N/A',
+//                        'time_in' => $row->time_in,
+//                        'time_out' => $row->time_out,
+//                        'total_hours' => $row->time_in && $row->time_out ? round((strtotime($row->time_out) - strtotime($row->time_in)) / 3600, 2) : 'N/A',
+//                        'updated_by' => $row->updated_by ?? '-',
+//                        'updated_at' => $row->updated_at ? date('Y-m-d H:i:s', strtotime($row->updated_at)) : '-',
+//                        'attendance_info' => '<button data-bs-toggle="modal" data-bs-target="#deviceInfo" class="outline-0 border-0 bg-transparent">
+//                                            <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
+//                                         </button>',
+//                        'action' => '<div class="btn-group btn-group-sm" role="group">
+//                                        <button class="editBtn rounded-start w-45px h-20px">Edit</button>
+//
+//                                        <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
+//
+//                                </div>',
+//                        'rowspan' => $index === 0 ? count($group) : 0 // Only the first entry of each group gets rowspan
+//                    ];
+//                }
+//            }
+//
+//            return response()->json(['data' => $flattenedData]);
 //        }
-//
-//        // Ensure a default response is always returned
-//        return response()->json(['show_time_in' => false, 'show_time_out' => false]);
 //    }
 
 
-    private function checkVpnUsage($ip)
+
+
+
+//    public function getAttendanceData(Request $request)
+//    {
+//        $attendances = StaffAttendance::with('employee')->get()->groupBy('date');
+//
+//        $formattedAttendances = $attendances->map(function ($attendanceGroup, $groupKey) {
+//            $first = $attendanceGroup->first();
+//            $rowspan = $attendanceGroup->count();
+//
+//            return [
+//                'id' => $first->id,
+//                'date' => $first->date,
+//                'day' => date('l', strtotime($first->date)),
+//                'rowspan' => $rowspan,
+//                'records' => $attendanceGroup->map(function ($attendance) {
+//                    return [
+//                        'employee_name' => $attendance->employee->name ?? 'N/A',
+//                        'station' => $attendance->station ?? 'N/A',
+//                        'time_in' => $attendance->time_in ?? 'N/A',
+//                        'time_out' => $attendance->time_out ?? 'N/A',
+//                        'hours_worked' => ($attendance->time_in && $attendance->time_out)
+//                            ? number_format((strtotime($attendance->time_out) - strtotime($attendance->time_in)) / 3600, 2)
+//                            : 'N/A',
+//                        'updated_by' => $attendance->updated_by ?? 'N/A',
+//                        'updated_at' => $attendance->updated_at ? $attendance->updated_at->format('Y-m-d H:i:s') : 'N/A',
+//                        'attendance_info' => '<button data-bs-toggle="modal" data-bs-target="#deviceInfo" class="outline-0 border-0 bg-transparent">
+//                                            <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
+//                                         </button>',
+//                        'action' => '<div class="btn-group btn-group-sm" role="group">
+//                                        <button class="editBtn rounded-start w-45px h-20px">Edit</button>
+//
+//                                        <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
+//
+//                                </div>',
+//
+//                    ];
+//                })->values(),
+//            ];
+//        })->values();
+//
+//        return response()->json($formattedAttendances);
+//    }
+
+
+
+    public function getAttendanceData()
     {
-//        dd($ip);
-        // Debug line to see the IP
-        \Log::info('Checking IP: ' . $ip);
+        $attendances = StaffAttendance::with('employee')
+            ->orderBy('employee_id', 'asc')
+            ->get()
+            ->groupBy(function ($attendance) {
+                return $attendance->date . '_' . $attendance->employee_id;
+            });
 
-        // Check if cached result exists
-        $cachedResult = Cache::get('vpn_check_' . $ip);
-        \Log::info('Cached Result: ', ['result' => $cachedResult]);
 
-        return Cache::remember('vpn_check_' . $ip, 60, function () use ($ip) {
-            try {
-                // Debug API call
-                \Log::info('Making API call for IP: ' . $ip);
+        $html = view('pages.apps.attendance.partials.attendance_rows', compact('attendances'))->render();
 
-                $response = Http::get("https://www.ipqualityscore.com/api/json/ip/5tDA59h7ECl58YaJ6rfKf25d7w4xyLIO/" . $ip, [
-                    'strictness' => 1,
-                    'allow_public_access_points' => 'true'
-                ]);
-
-                $result = $response->json();
-                \Log::info('API Response: ', $result);
-
-                return false; // Temporarily return false to allow all access
-
-            } catch (\Exception $e) {
-                \Log::error('VPN check failed: ' . $e->getMessage());
-                return false;
-            }
-        });
+        return response()->json(['html' => $html]);
     }
+
+
 
 
 

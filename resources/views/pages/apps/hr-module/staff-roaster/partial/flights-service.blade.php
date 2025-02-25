@@ -128,7 +128,10 @@
 
                                                     <select name="service_{{ $service->id }}_users[]" multiple
                                                         class="input rounded multiselect h-20px" data-flight-id="{{ $flight->id }}"
-                                                        data-service-id="{{ $service->id }}" data-airport-id="{{ $airportId }}" required>
+                                                        data-service-id="{{ $service->id }}" data-airport-id="{{ $airportId }}"
+                                                       
+
+                                                         required>
                                                         <!-- AJAX will populate options here -->
                                                         
                                                     </select>
@@ -380,6 +383,12 @@
                 let flightId = selectElement.data('flight-id');
                 let serviceId = selectElement.data('service-id');
                 let airportId = selectElement.data('airport-id');
+                let airline_ids = $('#airline_ids').val().split(','); // Fetch from hidden input field
+
+console.log('flightId', flightId);
+console.log('serviceId', serviceId);
+console.log('airportId', airportId);
+console.log('airline_ids', airline_ids);
 
                 // Check if options are already loaded
                 if (selectElement.children('option').length === 0) {
@@ -392,7 +401,8 @@
                         data: {
                             flight_id: flightId,
                             service_id: serviceId,
-                            airport_id: airportId
+                            airport_id: airportId,
+                            airline_ids: airline_ids,
                         },
                         success: function (response) {
                             if (response.success) {

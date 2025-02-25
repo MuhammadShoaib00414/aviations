@@ -4,7 +4,6 @@
         OPS Report
     @endsection
     <style>
-
         .input:focus~label,
         input:valid~label,
         select:valid~label,
@@ -15,35 +14,44 @@
             color: black;
             transform: translateY(0%) scale(0.8);
         }
+
         .mt-1-3 {
             margin-top: 0.35rem
         }
+
         .card {
             --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
         }
+
         .disabled {
             pointer-events: none;
             background-color: #e9ecef;
             color: #6c757d;
         }
+
         .d-none {
             display: none;
         }
+
         .disabled-dropdown {
             pointer-events: none;
             opacity: 0.5;
         }
+
         .select2-results__option {
             font-size: 12px
         }
+
         .select2-container .select2-selection--single .select2-selection__rendered {
             margin-top: 2px !important;
             padding-left: 3px !important;
         }
+
         .ms-options-wrap {
             display: flex;
             justify-content: center
         }
+
         #tabreports .select2-container--bootstrap5 .select2-selection__clear {
             right: 1rem !important;
         }
@@ -70,7 +78,8 @@
                             <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}"
                                 data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
                                 <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
-                                <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
+                                <span>{{ $airline->icao }}</span> | {{ $airline->name }}
+                            </option>
                         @endforeach
                     </select>
                 </div>
@@ -384,7 +393,7 @@
             if (option.text === "Select All") {
                 return "Select All";
             } else {
-                return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
+                return option.element.dataset.iata + ' | ' + option.element.dataset.icao; // Display ICAO | IATA
             }
         }
 
@@ -404,27 +413,37 @@
 
         $('#airport').on('change', function() {
             const $select = $(this);
-            const numSelected = $select.select2('data').length;
-            const allSelected = $select.find('option').not('[value="select-all"]').length ===
-                numSelected - 1;
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                const allSelected = selectedOptions === allOptions.length;
 
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
 
-            $select.find('option[value="select-all"]').prop('selected', allSelected);
+                const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
 
+                if (anyOptionUnselected) {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
 
-            if (numSelected > 1) {
-                $select.next('span.select2').find('ul').html(function() {
-                    return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-                });
-            }
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                    );
+                } else {
+                    $select.next('span.select2').find('ul').html('');
+                }
         });
     });
-    $('#airline_id').select2({
 
+    $('#airline_id').select2({
         dropdownAutoWidth: true,
         templateResult: formatAirlineOption,
         templateSelection: formatAirlineOption,
-        //closeOnSelect: false // Allow multiple selections without closing the dropdown
+        closeOnSelect: false
     });
 
     function formatAirlineOption(option) {
@@ -452,20 +471,37 @@
             $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
             $select.trigger('change');
             $select.select2("close");
+            console.log(selectedValue)
         }
     });
 
     $('#airline_id').on('change', function() {
         const $select = $(this);
-        const numSelected = $select.select2('data').length;
-        const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
-        $select.find('option[value="select-all"]').prop('selected', allSelected);
-        if (numSelected > 1) {
-            $select.next('span.select2').find('ul').html(function() {
-                return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-            });
-        }
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                const allSelected = selectedOptions === allOptions.length;
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                if (anyOptionUnselected) {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                    );
+                } else {
+                    $select.next('span.select2').find('ul').html('');
+                }
     });
+
 
     $('.multiselect').multiselect({
         columns: 1,

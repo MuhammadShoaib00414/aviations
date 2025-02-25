@@ -102,7 +102,7 @@
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-6">
                                                 {{ Form::label('dob', __('Date of Birth'), ['class' => 'col-text-dark']) }}<span
-                                                    class="text-danger pl-1"> *</span>
+                                                    class="text-danger pl-1"></span>
                                             </div>
                                             <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="form-icon-user">
@@ -115,7 +115,7 @@
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-6 pe-0">
                                                 {{ Form::label('company_doj', __('Date of Joining'), ['class' => 'col-text-dark']) }}
-                                                <span class="text-danger pl-1"> *</span>
+                                                <span class="text-danger pl-1"></span>
                                             </div>
                                             <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="form-icon-user">
@@ -134,6 +134,7 @@
                                                 {!! Form::email('email', old('email'), [
                                                     'class' => 'input h-25px rounded',
                                                     'placeholder' => '',
+                                                    'autocomplete' => 'off', // Disable autofill
                                                 ]) !!}
                                             </div>
                                         </div>
@@ -141,12 +142,13 @@
                                     <div class=" col-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-6">
-                                                {!! Form::label('password', __('Password'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"> *</span>
+                                                {!! Form::label('password', __('Password'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"></span>
                                             </div>
                                             <div class="col-lg-7 col-sm-6 px-0">
                                                 {!! Form::password('password', [
                                                     'class' => 'input h-25px rounded',
                                                     'placeholder' => '',
+                                                    'autocomplete' => 'new-password', // Disable autofill
                                                 ]) !!}
                                             </div>
                                         </div>
@@ -197,7 +199,7 @@
                                     <div class="col-12 px-6 mt-6">
                                         <div class="row w-100">
                                             <div class="col-lg-5 col-sm-6 pe-0">
-                                                {!! Form::label('gender', __('Gender'), ['class' => 'text-dark']) !!} <span class="text-danger pl-1"> *</span>
+                                                {!! Form::label('gender', __('Gender'), ['class' => 'text-dark']) !!} <span class="text-danger pl-1"></span>
                                             </div>
                                             <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="d-flex mt-n3">
@@ -277,7 +279,7 @@
                                                     {{ Form::text('id_card_expiry', null, [
                                                         'class' => 'input h-25px rounded d_week current_date datepicker',
                                                         'autocomplete' => 'off',
-                                                        'required' => 'required',
+                                                        
                                                     ]) }}
                                                 </div>
                                             </div>
@@ -414,7 +416,7 @@
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {{ Form::label('department', __(''), ['class' => 'text-dark']) }}
-                                                <span class="text-danger pl-1"> *</span>
+                                                <span class="text-danger pl-1"></span>
                                             </div>
                                             <div class="col-lg-7 col-sm-12 px-0">
                                                 <div class="form-icon-user">

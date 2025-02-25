@@ -19,12 +19,14 @@ class OtherOperatorController extends Controller
             return DataTables::of($operators)
                 ->addIndexColumn()
                 ->addColumn('action', function ($row) {
-                    return '<button class="editBtn editOperator  edit-btn rounded-start w-45px" data-id="' . $row->id . '">
+
+                    return '<div class="btn-group btn-group-sm">
+                    <button class="editBtn editOperator  edit-btn rounded-start w-45px" data-id="' . $row->id . '">
                             Edit
                         </button>
                         <button class="deleteBtn deleteOperator delete-btn rounded-end w-45px" data-id="' . $row->id . '">
                             Delete
-                        </button>';
+                        </button></div>';
                 })
                 ->rawColumns(['action'])
                 ->make(true);

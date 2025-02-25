@@ -63,7 +63,7 @@
                 <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                         class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#my_leave_information">
+                        id="myLeaveInformationTab"  href="#my_leave_information">
                         {{ __('Leave Information') }}
                         <span class="underline"></span>
                     </a>
@@ -72,7 +72,7 @@
                 <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                         class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#request_leave">
+                        id="requestLeaveTab" href="#request_leave">
                         {{ __('Request Leave') }}
                         <span class="underline"></span>
                     </a>
@@ -89,7 +89,7 @@
                 <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                         class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#employee_leave_request">
+                         href="#employee_leave_request">
                         {{ __('Employee Leave Request') }}
                         <span class="underline"></span>
                     </a>
@@ -99,6 +99,14 @@
                         class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                         href="#attendance">
                         {{ __('Attendance') }}
+                        <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-1" role="presentation">
+                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                        href="#attendance2">
+                        {{ __('Attendance2') }}
                         <span class="underline"></span>
                     </a>
                 </li>
@@ -249,6 +257,11 @@
                 </div>
                 <div class="tab-pane fade" id="attendance">
                     @include('pages.apps.hr-module.staff-list.profile.attendence')
+                </div>
+                <div class="tab-pane fade" id="attendance2">
+                    <div class="card-body py-3">
+                        @include('pages.apps.hr-module.staff-list.profile.attendence2')
+                    </div>
                 </div>
                 <div class="tab-pane fade" id="skills">
                     <div class="card-body">

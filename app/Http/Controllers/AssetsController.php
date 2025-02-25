@@ -120,8 +120,9 @@ class AssetsController extends Controller
                 'updated_by' => $assettype->updated_by ?? 'N/A',
                 'updated_date' => $assettype->updated_date ?? 'N/A',
                 'actions' => '
-                    <button class="editBtn w-45px rounded edit-btn" data-id="' . $assettype->id . '">Edit</button>
-                    <button class="deleteBtn w-45px rounded delete-btn" data-id="' . $assettype->id . '">Delete</button>
+                <div class="btn-group btn-group-sm"> <button class="editBtn w-45px rounded-start edit-btn" data-id="' . $assettype->id . '">Edit</button>
+                    <button class="deleteBtn w-45px rounded-end delete-btn" data-id="' . $assettype->id . '">Delete</button></div>
+
                 ',
             ];
         });

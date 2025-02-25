@@ -1,0 +1,196 @@
+<!-- Cropper.js CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" rel="stylesheet">
+<style>
+    .logo-img {
+        cursor: pointer;
+        border: 2px dashed #ccc;
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    #editor-preview img {
+        max-width: 150px;
+        border: 1px solid #ccc;
+        margin-top: 20px;
+    }
+</style>
+<!-- Flash Message -->
+@if (session('success'))
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+@endif
+<div id="flash-message-container">
+    {!! Flasher::render() !!}
+    <!-- Initial message rendering if available -->
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-1 pe-0 align-self-center">Upload Logo</div>
+        <div class="col-2"> <img id="imagePreview" class="logo-img mw-200px mh-150px"
+            src="{{ $logo ? asset($logo->logo_path) : 'https://via.placeholder.com/150' }}" alt="Default Image">
+        <!-- Hidden File Input -->
+        <input type="file" id="fileInput" style="display: none;" accept="image/*"></div>
+    </div>
+</div>
+
+<!-- Image Editor Modal -->
+<div id="imageEditorModal" class="modal fade" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Image</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <!-- Image to Edit -->
+                        <img id="imageToEdit" src="" alt="Image to Edit" style="max-width: 100%;">
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <!-- Cropped Preview -->
+                        <div id="editorPreview">
+                            <img id="croppedPreview" src="" alt="Cropped Preview" style="max-width: 100%;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="zoomIn">Zoom In</button>
+                <button class="btn btn-primary" id="zoomOut">Zoom Out</button>
+                <button class="btn btn-primary" id="rotateLeft">Rotate Left</button>
+                <button class="btn btn-primary" id="rotateRight">Rotate Right</button>
+                <button class="btn btn-danger" id="reset">Reset</button>
+                <button class="btn btn-success" id="saveImage">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS and Cropper.js -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const fileInput = document.getElementById('fileInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const imageToEdit = document.getElementById('imageToEdit');
+        const croppedPreview = document.getElementById('croppedPreview');
+        const editorModal = new bootstrap.Modal(document.getElementById('imageEditorModal'));
+        let cropper;
+
+        // Open file input when the default image is clicked
+        imagePreview.addEventListener('click', () => fileInput.click());
+
+        // Handle file selection
+        fileInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Set the image source and open the modal
+                    imageToEdit.src = e.target.result;
+                    editorModal.show();
+
+                    // Initialize Cropper.js after the modal is shown
+                    editorModal._element.addEventListener('shown.bs.modal', function() {
+                        if (cropper) {
+                            cropper.destroy();
+                        }
+                        cropper = new Cropper(imageToEdit, {
+                            aspectRatio: NaN, // Square aspect ratio
+                            viewMode: 1,
+                            autoCropArea: 1,
+                            crop: function(event) {
+                                // Update the cropped preview
+                                const canvas = cropper.getCroppedCanvas({
+                                    width: 150,
+                                    height: 150
+                                });
+                                croppedPreview.src = canvas.toDataURL(
+                                    'image/png');
+                            }
+                        });
+
+                        // Attach button listeners
+                        document.getElementById('zoomIn').addEventListener('click', () =>
+                            cropper.zoom(0.1));
+                        document.getElementById('zoomOut').addEventListener('click', () =>
+                            cropper.zoom(-0.1));
+                        document.getElementById('rotateLeft').addEventListener('click',
+                            () => cropper.rotate(-90));
+                        document.getElementById('rotateRight').addEventListener('click',
+                            () => cropper.rotate(90));
+                        document.getElementById('reset').addEventListener('click', () =>
+                            cropper.reset());
+                        document.getElementById('saveImage').addEventListener('click',
+                            function() {
+                                // Get the cropped image and update the preview
+                                const canvas = cropper.getCroppedCanvas({
+                                    width: 150,
+                                    height: 150
+                                });
+                                imagePreview.src = canvas.toDataURL('image/png');
+                                editorModal.hide();
+                            });
+                    }, {
+                        once: true
+                    }); // Ensure the listener is only added once
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+
+        document.getElementById('saveImage').addEventListener('click', function() {
+            if (cropper) {
+                const canvas = cropper.getCroppedCanvas({
+                    width: 150,
+                    height: 150
+                });
+                canvas.toBlob(function(blob) {
+                    const formData = new FormData();
+                    formData.append('logo', blob, 'logo.png'); // Append the cropped image
+                    formData.append('name',
+                        'Airline Name'); // Replace with dynamic input if needed
+
+                    // Send the image to the server
+                    fetch('/upload', {
+                            method: 'POST',
+                            body: formData,
+                            headers: {
+                                'X-CSRF-TOKEN': document.querySelector(
+                                    'meta[name="csrf-token"]').content,
+                            },
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                // $('#flash-message-container').html(data.flasher);
+                                window.location.href = window.location.pathname +
+                                    '#Companysettings';
+                                window.location.reload();
+                                // alert('Image saved successfully!');
+                                imagePreview.src = data.imagePath; // Update the preview
+                                editorModal.hide();
+                            } else {
+                                alert('Error saving image.');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                        });
+                });
+            }
+        });
+        // Reset file input and destroy Cropper when modal is closed
+        editorModal._element.addEventListener('hidden.bs.modal', function() {
+            if (cropper) {
+                cropper.destroy();
+            }
+            fileInput.value = ''; // Reset file input
+        });
+    });
+</script>

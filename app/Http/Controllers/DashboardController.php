@@ -121,26 +121,26 @@ class DashboardController extends Controller
 
 
         $user_id = Auth::user()->id;
-        $employee_role = User::where('id', $user_id)->first(); 
-        
-        $sections = []; 
-        
+        $employee_role = User::where('id', $user_id)->first();
+
+        $sections = [];
+
         if ($employee_role && $employee_role->type) {
             $role = ModelsRole::where('name', $employee_role->type)->first();
-        
+
             if ($role) {
-                $template = SettingsTemplate::where('role_id', $role->id)->first(); 
+                $template = SettingsTemplate::where('role_id', $role->id)->first();
 
 
                 if ($template && is_array($template->template_sections)) {
                     $sections = $template->template_sections;
                 }
-                
-                
+
+
             }
         }
-        
-        
+
+
 
 
         return view('pages.dashboards.index', compact(
@@ -236,9 +236,91 @@ class DashboardController extends Controller
     }
 
 
+    // On Time Performance
+    public function onTimePerfermance(Request $request)
+    {
+        $startDate = Carbon::parse($request->start_date)->startOfDay();
+        $endDate = Carbon::parse($request->end_date)->endOfDay();
+
+        $handlingAirports = Airport::where('handling_airport', 1)
+            ->get(['id', 'iata_code'])
+            ->keyBy('id');
+
+        $handlingAirportIds = $handlingAirports->keys()->toArray();
+        $airportData = $handlingAirports->mapWithKeys(fn($airport) => [
+            $airport->id => [
+                'on_time' => 0,
+                'within_15_mins' => 0,
+                'within_30_mins' => 0,
+                'above_60_mins' => 0,
+                'total_flights' => 0,
+            ]
+        ])->toArray();
+
+
+
+        // Fetch active flights within the date range
+        $flightData = Flight::where('status', 'Active')
+            ->whereNotNull('airline_id')
+            ->whereNull('deleted_at')
+            ->whereBetween('flight_datetime', [$startDate, $endDate])
+            ->where(fn($query) => $query
+                ->whereIn('departure_airport_id', $handlingAirportIds)
+            )
+            ->get(['departure_airport_id','airline_id', 'atd', 'std']);
+
+
+
+        // For each flight, OTP By Station
+        foreach ($flightData as $flight) {
+
+            $departureAirportId = $flight->departure_airport_id;
+
+            $actualTime = $flight->atd ? Carbon::parse($flight->atd) : null;
+            $scheduledTime = $flight->std ? Carbon::parse($flight->std) : null;
+
+            if ($actualTime && $scheduledTime) {
+                $this->calculateTimeCategories(
+                    $actualTime,
+                    $scheduledTime,
+                    $airportData[$departureAirportId]['on_time'],
+                    $airportData[$departureAirportId]['within_15_mins'],
+                    $airportData[$departureAirportId]['within_30_mins'],
+                    $airportData[$departureAirportId]['above_60_mins']
+                );
+                $airportData[$departureAirportId]['total_flights']++;
+            }
+        }
+
+        $onTimeData = array_column($airportData, 'on_time');
+        $within15MinData = array_column($airportData, 'within_15_mins');
+        $within30MinData = array_column($airportData, 'within_30_mins');
+        $above60MinData = array_column($airportData, 'above_60_mins');
+        $totalFlightsData = array_column($airportData, 'total_flights');
+        $totalFlightsSum = array_sum($totalFlightsData);
+
+
+        $onTimeSum = array_sum($onTimeData);
+        $within15MinSum = array_sum($within15MinData);
+        $within30MinSum = array_sum($within30MinData);
+        $above60MinSum = array_sum($above60MinData);
+
+
+        $data   =   [
+            'flight_count'      =>  $totalFlightsSum,
+            'onTimeSum'         =>  $onTimeSum,
+            'within15MinSum'    =>  $within15MinSum,
+            'within30MinSum'    =>  $within30MinSum,
+            'above60MinSum'     =>  $above60MinSum,
+        ];
+
+        return response()->json($data);
+
+    }
+
+
     public function otpByAirline(Request $request)
     {
-//        dd($request->all());
         $startDate = Carbon::parse($request->start_date)->startOfDay();
         $endDate = Carbon::parse($request->end_date)->endOfDay();
 

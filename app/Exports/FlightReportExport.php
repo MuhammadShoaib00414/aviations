@@ -48,7 +48,7 @@ class FlightReportExport implements FromView, WithStyles, WithTitle
     ];
 
     // Apply border around the range (box around the entire table)
-    $sheet->getStyle('A4:D12')->applyFromArray($styleArray); 
+    $sheet->getStyle('A4:D14')->applyFromArray($styleArray); 
 }
 
     public function title(): string

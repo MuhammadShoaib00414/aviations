@@ -22,6 +22,8 @@ class FlightController extends Controller
      */
     public function index(Request $request)
     {
+
+        // dd($request->all());
         $airlines = Airline::select('id','name','iata','icao')->get();
         $airports = Airport::select('id','name','iata_code','icao_code')->where('status','Active')->get();
 
@@ -37,12 +39,12 @@ class FlightController extends Controller
             if ($request->has('flight') && !empty($request->flight)) {
                 $query->where('flight_info','LIKE','%'.$request->flight.'%');
             }
-
             if ($request->has('airport_id') && !empty($request->airport_id)) {
-                $airport_id = $request->airport_id;
-                $query->where(function ($query) use ($airport_id) {
-                    $query->where('departure_airport_id', $airport_id)
-                        ->orWhere('arrival_airport_id', $airport_id);
+                $airportIds = $request->airport_id; // This is an array
+            
+                $query->where(function ($query) use ($airportIds) {
+                    $query->whereIn('departure_airport_id', $airportIds)
+                          ->orWhereIn('arrival_airport_id', $airportIds);
                 });
             }
 

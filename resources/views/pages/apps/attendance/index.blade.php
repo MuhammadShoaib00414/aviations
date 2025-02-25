@@ -118,10 +118,11 @@
         </div>
     </div>
     <div class="data-table table-responsive">
-        <table class="table dataTable no-footer mt-4 tableStandard" id="attendanceTable">
+        <div id="airline-service-container">
+            <table class="table dataTable no-footer mt-4 tableStandard" id="attendanceTable">
             <thead>
                 <tr>
-                    <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                    <th class="text-center align-middle text-nowrap px-5">No</th>
                     <th class="text-center align-middle text-nowrap px-5">Date</th>
                     <th class="text-center align-middle text-nowrap px-5">Day</th>
                     <th class="text-center align-middle text-nowrap px-5">Staff Name</th>
@@ -136,516 +137,61 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td class="">1</td>
-                    <td class="">2025-02-18</td>
-                    <td class="">Monday</td>
-                    <td class="">Aleksandar Caranovic</td>
-                    <td class="">FRA</td>
-                    <td class="">18:07:00</td>
-                    <td class="">15:04:00</td>
-                    <td> 3.05</td>
-                    <td></td>
-                    <td> 3:05</td>
-                    <td class="text-center">
-                        <button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></button>
-                    </td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td rowspan="2">2</td>
-                    <td rowspan="2">2025-02-19</td>
-                    <td rowspan="2">Tuesday</td>
-                    <td class="">Aleksandar Caranovic</td>
-                    <td class="">FRA</td>
-                    <td class="">12:11:34</td>
-                    <td class="">17:59:31</td>
-                    <td class="">5.78</td>
-                    <td class=""></td>
-                    <td class=""></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">Aleksandar Caranovic</td>
-                    <td class="">FRA</td>
-                    <td class="">10:05:10</td>
-                    <td class="">11:55:02</td>
-                    <td>1.82</td>
-                    <td></td>
-                    <td></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">3</td>
-                    <td class="">2025-02-20</td>
-                    <td class="">Wednesday</td>
-                    <td class="">Aleksandar Caranovic</td>
-                    <td class="">FRA</td>
-                    <td class="">10:14:23</td>
-                    <td class="">20:16:43</td>
-                    <td>10.03</td>
-                    <td></td>
-                    <td></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="totalTd text-center text-light oceanBg" colspan="6"></td>
-                    <td class="totalTd text-center text-light oceanBg">Employee Total</td>
-                    <td class="totalTd  text-light oceanBg">20.68</td>
-                    <td class="totalTd  text-light oceanBg" colspan="4"></td>
-                </tr>
-                <tr>
-                    <td class="">4</td>
-                    <td class="">2025-02-18</td>
-                    <td class="">Monday</td>
-                    <td class="">Alicia Okupinska</td>
-                    <td class="">FRA</td>
-                    <td class="">18:07:00</td>
-                    <td class="">15:04:00</td>
-                    <td> 3.05</td>
-                    <td></td>
-                    <td> 3:05</td>
-                    <td class="text-center">
-                        <button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></button>
-                    </td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td rowspan="4">2</td>
-                    <td rowspan="4">2025-02-19</td>
-                    <td rowspan="4">Tuesday</td>
-                    <td class="">Alicia Okupinska</td>
-                    <td class="">FRA</td>
-                    <td class="">12:11:34</td>
-                    <td class="">17:59:31</td>
-                    <td class="">5.78</td>
-                    <td class=""></td>
-                    <td class=""></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">Alicia Okupinska</td>
-                    <td class="">FRA</td>
-                    <td class="">10:05:10</td>
-                    <td class="">11:55:02</td>
-                    <td>1.82</td>
-                    <td></td>
-                    <td></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">Alicia Okupinska</td>
-                    <td class="">FRA</td>
-                    <td class="">18:05:10</td>
-                    <td class="">18:35:02</td>
-                    <td>0.5</td>
-                    <td></td>
-                    <td></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">Alicia Okupinska</td>
-                    <td class="">FRA</td>
-                    <td class="">19:15:10</td>
-                    <td class="">19:55:02</td>
-                    <td>0.6</td>
-                    <td></td>
-                    <td></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">3</td>
-                    <td class="">2025-02-20</td>
-                    <td class="">Wednesday</td>
-                    <td class="">Alicia Okupinska</td>
-                    <td class="">FRA</td>
-                    <td class="">10:14:23</td>
-                    <td class="">20:16:43</td>
-                    <td>10.03</td>
-                    <td></td>
-                    <td></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="totalTd text-center text-light oceanBg" colspan="6"></td>
-                    <td class="totalTd text-center text-light oceanBg">Employee Total</td>
-                    <td class="totalTd  text-light oceanBg">21.78</td>
-                    <td class="totalTd  text-light oceanBg" colspan="4"></td>
-                </tr>
-                <tr>
-                    <td class="">1</td>
-                    <td class="">2025-02-18</td>
-                    <td class="">Monday</td>
-                    <td class="">Aleksandar Caranovic</td>
-                    <td class="">FRA</td>
-                    <td class="">18:07:00</td>
-                    <td class="">15:04:00</td>
-                    <td> 3.05</td>
-                    <td></td>
-                    <td> 3:05</td>
-                    <td class="text-center">
-                        <button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></button>
-                    </td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td rowspan="2">2</td>
-                    <td rowspan="2">2025-02-19</td>
-                    <td rowspan="2">Tuesday</td>
-                    <td class="">Aleksandar Caranovic</td>
-                    <td class="">FRA</td>
-                    <td class="">12:11:34</td>
-                    <td class="">17:59:31</td>
-                    <td class="">5.78</td>
-                    <td class=""></td>
-                    <td class=""></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">Aleksandar Caranovic</td>
-                    <td class="">FRA</td>
-                    <td class="">10:05:10</td>
-                    <td class="">11:55:02</td>
-                    <td>1.82</td>
-                    <td></td>
-                    <td></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">3</td>
-                    <td class="">2025-02-20</td>
-                    <td class="">Wednesday</td>
-                    <td class="">Aleksandar Caranovic</td>
-                    <td class="">FRA</td>
-                    <td class="">10:14:23</td>
-                    <td class="">20:16:43</td>
-                    <td>10.03</td>
-                    <td></td>
-                    <td></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="totalTd text-center text-light oceanBg" colspan="6"></td>
-                    <td class="totalTd text-center text-light oceanBg">Employee Total</td>
-                    <td class="totalTd  text-light oceanBg">20.68</td>
-                    <td class="totalTd  text-light oceanBg" colspan="4"></td>
-                </tr>
-                <tr>
-                    <td class="">4</td>
-                    <td class="">2025-02-18</td>
-                    <td class="">Monday</td>
-                    <td class="">Alicia Okupinska</td>
-                    <td class="">FRA</td>
-                    <td class="">18:07:00</td>
-                    <td class="">15:04:00</td>
-                    <td> 3.05</td>
-                    <td></td>
-                    <td> 3:05</td>
-                    <td class="text-center">
-                        <button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></button>
-                    </td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td rowspan="4">2</td>
-                    <td rowspan="4">2025-02-19</td>
-                    <td rowspan="4">Tuesday</td>
-                    <td class="">Alicia Okupinska</td>
-                    <td class="">FRA</td>
-                    <td class="">12:11:34</td>
-                    <td class="">17:59:31</td>
-                    <td class="">5.78</td>
-                    <td class=""></td>
-                    <td class=""></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">Alicia Okupinska</td>
-                    <td class="">FRA</td>
-                    <td class="">10:05:10</td>
-                    <td class="">11:55:02</td>
-                    <td>1.82</td>
-                    <td></td>
-                    <td></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">Alicia Okupinska</td>
-                    <td class="">FRA</td>
-                    <td class="">18:05:10</td>
-                    <td class="">18:35:02</td>
-                    <td>0.5</td>
-                    <td></td>
-                    <td></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">Alicia Okupinska</td>
-                    <td class="">FRA</td>
-                    <td class="">19:15:10</td>
-                    <td class="">19:55:02</td>
-                    <td>0.6</td>
-                    <td></td>
-                    <td></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">3</td>
-                    <td class="">2025-02-20</td>
-                    <td class="">Wednesday</td>
-                    <td class="">Alicia Okupinska</td>
-                    <td class="">FRA</td>
-                    <td class="">10:14:23</td>
-                    <td class="">20:16:43</td>
-                    <td>10.03</td>
-                    <td></td>
-                    <td></td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="totalTd text-center text-light oceanBg" colspan="6"></td>
-                    <td class="totalTd text-center text-light oceanBg">Employee Total</td>
-                    <td class="totalTd  text-light oceanBg">21.78</td>
-                    <td class="totalTd  text-light oceanBg" colspan="4"></td>
-                </tr>
+
+
+
+
+{{--            @foreach ($attendances as $groupKey => $attendanceGroup)--}}
+{{--                @php--}}
+{{--                    $first = $attendanceGroup->first();--}}
+{{--                    $rowspan = $attendanceGroup->count();--}}
+{{--                @endphp--}}
+
+{{--                @foreach ($attendanceGroup as $index => $attendance)--}}
+{{--                    <tr>--}}
+{{--                        @if ($index === 0)--}}
+{{--                            <td rowspan="{{ $rowspan }}">{{ $loop->parent->index + 1 }}</td>--}}
+{{--                            <td rowspan="{{ $rowspan }}">{{ $first->date }}</td>--}}
+{{--                            <td rowspan="{{ $rowspan }}">{{ date('l', strtotime($first->date)) }}</td>--}}
+{{--                        @endif--}}
+{{--                        <td> {{ $attendance->employee->name }}</td>--}}
+
+{{--                        <td>{{ $attendance->station  }}</td>--}}
+{{--                        <td>{{ $attendance->time_in }}</td>--}}
+{{--                        <td>{{ $attendance->time_out }}</td>--}}
+{{--                        <td>--}}
+{{--                            @if ($attendance->time_in && $attendance->time_out)--}}
+{{--                                {{ number_format((strtotime($attendance->time_out) - strtotime($attendance->time_in)) / 3600, 2) }}--}}
+{{--                            @else--}}
+{{--                                N/A--}}
+{{--                            @endif--}}
+{{--                        </td>--}}
+{{--                        <td>{{ $attendance->updated_by }}</td>--}}
+{{--                        <td>{{ $attendance->updated_at }}</td>--}}
+{{--                        <td class="text-center">--}}
+{{--                            <button data-bs-toggle="modal" data-bs-target="#deviceInfo"--}}
+{{--                                    class="outline-0 border-0 bg-transparent">--}}
+{{--                                <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>--}}
+{{--                            </button>--}}
+{{--                        </td>--}}
+{{--                        <td class="text-center">--}}
+{{--                            <div class="btn-group btn-group-sm" role="group">--}}
+{{--                                @can('Shifts Edit')--}}
+{{--                                    <button class="editBtn rounded-start w-45px h-20px">Edit</button>--}}
+{{--                                @endcan--}}
+{{--                                @can('Shifts Delete')--}}
+{{--                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>--}}
+{{--                                @endcan--}}
+{{--                            </div>--}}
+{{--                        </td>--}}
+{{--                    </tr>--}}
+{{--                @endforeach--}}
+{{--            @endforeach--}}
+
+
             </tbody>
         </table>
+        </div>
     </div>
     <div class="modal fade" id="manualEntry" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
@@ -803,4 +349,165 @@
             </div>
         </div>
     </div>
+
+        @push('scripts')
+            <script>
+                $(document).ready(function () {
+
+                    {{--let table = $('#attendanceTable').DataTable({--}}
+                    {{--    processing: true,--}}
+                    {{--    serverSide: true,--}}
+                    {{--    ajax: "{{ route('hr.attendance.data') }}",--}}
+                    {{--    columns: [--}}
+                    {{--        { data: 'id', name: 'id' },--}}
+                    {{--        { data: 'date', name: 'date' },--}}
+                    {{--        { data: 'day', name: 'day' },--}}
+                    {{--        { data: 'staff_name', name: 'staff_name' },--}}
+                    {{--        { data: 'station', name: 'station' },--}}
+                    {{--        { data: 'time_in', name: 'time_in' },--}}
+                    {{--        { data: 'time_out', name: 'time_out' },--}}
+                    {{--        { data: 'total_hours', name: 'total_hours' },--}}
+                    {{--        { data: 'updated_by', name: 'updated_by' },--}}
+                    {{--        { data: 'updated_at', name: 'updated_at' },--}}
+                    {{--        { data: 'attendance_info', name: 'attendance_info', orderable: false, searchable: false },--}}
+                    {{--        { data: 'action', name: 'action', orderable: false, searchable: false }--}}
+                    {{--    ],--}}
+                    {{--    createdRow: function (row, data, dataIndex) {--}}
+                    {{--        if (data.rowspan > 0) {--}}
+                    {{--            $('td:eq(0)', row).attr('rowspan', data.rowspan); // Date Column--}}
+                    {{--            $('td:eq(1)', row).attr('rowspan', data.rowspan); // Day Column--}}
+                    {{--            $('td:eq(2)', row).attr('rowspan', data.rowspan); // Staff Name Column--}}
+                    {{--            $('td:eq(3)', row).attr('rowspan', data.rowspan); // Station Column--}}
+                    {{--        } else {--}}
+                    {{--            $('td:eq(0)', row).remove();--}}
+                    {{--            $('td:eq(1)', row).remove();--}}
+                    {{--            $('td:eq(2)', row).remove();--}}
+                    {{--            $('td:eq(3)', row).remove();--}}
+                    {{--        }--}}
+                    {{--    }--}}
+                    {{--});--}}
+
+                    $('#attendanceTable').DataTable({
+                        processing: true,
+                        searching: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        fixedHeader: true,
+                        scrollX: true,
+
+                    });
+
+                    $.ajax({
+                        url: "{{ route('hr.attendance.data') }}",
+                        type: 'GET',
+                        success: function(response) {
+                            $('#airline-service-container').html(response.html); // Update the table content dynamically
+
+
+
+                            // Destroy existing DataTable instance if it exists
+                            if ($.fn.DataTable.isDataTable('#attendanceTable')) {
+                                $('#attendanceTable').DataTable().destroy();
+                            }
+
+
+
+                            // Reinitialize DataTable
+                            $('#attendanceTable').DataTable({
+                                processing: true,
+                                searching: true,
+                                paging: true,
+                                pageLength: 500,
+                                lengthMenu: [
+                                    [10, 25, 50, 100, 500, -1],
+                                    [10, 25, 50, 100, 500, "All"]
+                                ],
+                                dom: 'lfrtip',
+                                fixedHeader: true,
+                                scrollX: true,
+                                fixedColumns: {
+                                    leftColumns: 3
+                                },
+                                ordering: true,
+                                order: [],
+                                columnDefs: [
+                                    {
+                                        targets: 0,
+                                        orderable: false
+                                    },
+                                    {
+                                        targets: '_all',
+                                        orderable: true
+                                    }
+                                ],
+                                // Add this line to handle the summary row
+                                rowGroup: {
+                                    dataSrc: 1
+                                },
+                                // Tell DataTables about the summary row
+                                rowCallback: function(row, data, index) {
+                                    if ($(row).hasClass('totalTd')) {
+                                        $(row).addClass('dt-body-noSort');
+                                    }
+                                }
+                            });
+                        },
+                        error: function(xhr, status, error) {
+                            console.error("AJAX Error: ", error);
+                        }
+                    });
+
+
+
+                    {{--$.ajax({--}}
+                    {{--    url: "{{ route('hr.attendance.data') }}",--}}
+                    {{--    type: 'GET',--}}
+                    {{--    success: function(response) {--}}
+                    {{--        console.log("Data received:", response);--}}
+                    {{--        // Clear and update only tbody--}}
+                    {{--        $('#attendanceTable tbody').empty().append(response.html);--}}
+
+                    {{--        // Destroy and reinitialize DataTable--}}
+                    {{--        if ($.fn.DataTable.isDataTable('#attendanceTable')) {--}}
+                    {{--            $('#attendanceTable').DataTable().destroy();--}}
+                    {{--        }--}}
+
+                    {{--        $('#attendanceTable').DataTable({--}}
+                    {{--            processing: true,--}}
+                    {{--            searching: true,--}}
+                    {{--            paging: true,--}}
+                    {{--            pageLength: 50,--}}
+                    {{--            lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],--}}
+                    {{--            dom: 'lfrtip',--}}
+                    {{--            fixedHeader: true,--}}
+                    {{--            scrollX: true,--}}
+                    {{--            ordering: true,--}}
+                    {{--            order: [],--}}
+                    {{--            columnDefs: [--}}
+                    {{--                { targets: 0, orderable: false },--}}
+                    {{--                { targets: '_all', orderable: true }--}}
+                    {{--            ]--}}
+                    {{--        });--}}
+                    {{--    },--}}
+                    {{--    error: function(xhr, status, error) {--}}
+                    {{--        console.error("AJAX Error: ", error);--}}
+                    {{--    }--}}
+                    {{--});--}}
+
+
+
+
+
+
+
+
+                });
+            </script>
+        @endpush
+
 </x-default-layout>
+
