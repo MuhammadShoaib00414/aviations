@@ -510,7 +510,6 @@ class RosterController extends Controller
     // Search Query Report
     public function searchQueryReport(Request $request)
     {
-        //    dd($request->all());
 
         $time_in = $request->start ? date('Y-m-d', strtotime($request->start)) : Carbon::now()->subDays(15)->format('Y-m-d');
         $time_out = $request->end ? date('Y-m-d', strtotime($request->end)) : Carbon::now()->format('Y-m-d');
@@ -545,7 +544,7 @@ class RosterController extends Controller
 
         $data = $rosters->get()->map(function ($roster) {
             return [
-                'no' => +1, // Now $index is correctly used
+                'no' => +1,
                 'staff' => $roster->getEmployee ? ($roster->getEmployee->first_name . ' ' . $roster->getEmployee->last_name) : 'N/A',
                 'station' => $roster->airport->iata_code ?? '-',
                 'condition' => $roster->empCondition->name ?? '-',
@@ -563,135 +562,7 @@ class RosterController extends Controller
 
             ];
         });
-        // $data = $query->get()->map(function ($item, $index) { // Pass index for numbering
-        //     return [
-        //         'no' => $index + 1, // Correct way to auto-increment numbers
-        //         'staff' => $item->employee ? ($item->employee->first_name . ' ' . $item->employee->last_name) : 'N/A',
-        //         // 'station' => $item->station->name ?? '-', // Assuming relation exists
-        //         // 'condition' => $item->condition_name ?? '-',
-        //         // 'shift' => $item->shift_name ?? '-',
-        //         // 'airline' => optional($item->airline)->iata . ' | ' . optional($item->airline)->icao, // Prevents errors if null
-        //         // 'service' => $item->service ?? '-',
-        //         // 'note' => $item->remark ?? '-',
-        //         // 'time_in' => $item->time_in ? date('Y-M-d H:i', strtotime($item->time_in)) : '-',
-        //         // 'actual_time_in' => $item->actual_time_in ? date('Y-M-d H:i', strtotime($item->actual_time_in)) : '-',
-        //         // 'time_out' => $item->time_out ? date('Y-M-d H:i', strtotime($item->time_out)) : '-',
-        //         // 'actual_time_out' => $item->actual_time_out ? date('Y-M-d H:i', strtotime($item->actual_time_out)) : '-',
-        //         'id' => $item->id,
-        //     ];
-        // });
-        // $query = RosterServiceClient::with(['rosterService.slaService'])
-        //     ->whereHas('roster', function ($query) {
-        //         $query->where('status', 1);
-        //         $query->where('type', 2);
-        //     })
-        //     ->when($request->staff_id, function ($q) use ($request) {
-        //         return $q->whereIn('employee_id', $request->staff_id);
-        //     })
-        //     ->when($request->condition_id, function ($q) use ($request) {
-        //         return $q->whereIn('condition_id', $request->condition_id);
-        //     })
-        //     ->when($request->shift_id, function ($q) use ($request) {
-        //         return $q->whereIn('shift_id', $request->shift_id);
-        //     })
-        //     ->when($request->airport_id, function ($q) use ($request) {
-        //         return $q->whereHas('rosterService.roster', function ($subQuery) use ($request) {
-        //             $subQuery->whereIn('airport_id', $request->airport_id);
-        //         });
-        //     })
-        //     ->when($request->airline_id, function ($q) use ($request) {
-        //         return $q->whereIn('airline_id', $request->airline_id);
-        //     })
-
-        //     ->when($request->sla_id, function ($q) use ($request) {
-        //         return $q->whereIn('sla_id', $request->sla_id);
-        //     })
-        //     ->when($time_in && $time_out, function ($q) use ($time_in, $time_out) {
-        //         return $q->whereBetween('date', [$time_in, $time_out]);
-        //     })
-
-        //     ->get();
-
-
-
-        // dd($data)
-        // $data = $query->map(function ($item, $index) {
-
-
-
-        //     // Get Roster Data
-        //     $roster = Roster::where('id', $item->roster_id)->first();
-
-        //     //Get Employee Data
-        //     $emp = Employee::where('id', $item->employee_id)->first();
-
-        //     // Get Sation
-        //     $airport = Airport::where('id', $roster->airport_id)->first();
-        //     $station = $airport->iata_code ?? '-';
-
-        //     // Get Description
-
-        //     $condition = Condition::where('id', $item->condition_id)->first();
-        //     $shift = Shift::where('id', $item->shift_id)->first();
-
-        //     $condition_name = $condition->name;
-        //     $shift_name = $shift->shift_name;
-
-        //     // $airline = Airline::where('id', $item->airline_id)->first();
-        //     // $airline_iata = $airline->iata . ' | ' . $airline->icao;
-        //     $airline = Airline::where('id', $item->airline_id)->first();
-
-        //     if ($airline) {
-        //         $airline_iata = $airline->iata . ' | ' . $airline->icao;
-        //     } else {
-        //         $airline_iata = 'N/A | N/A'; // Default value if no airline is found
-        //     }
-
-
-
-        //     // Show Service
-        //     $sla = $item->sla_id ?? null;
-
-
-        //     if ($sla == null) {
-        //         $serviceId = $item->rosterService->service_id ?? null;
-
-        //         if ($serviceId) {
-        //             $slaRecord = Sla::where('id', $serviceId)->first();
-
-        //             if ($slaRecord) {
-        //                 $serviceRecord = Service::where('id', $slaRecord->service_id)->first();
-        //                 $service = $serviceRecord ? $serviceRecord->abbr : '-';
-        //             } else {
-        //                 $service = '-';
-        //             }
-        //         } else {
-        //             $service = '-';
-        //         }
-        //     } else {
-        //         $serviceRecord = Service::where('id', $sla)->first();
-
-        //         $service = $serviceRecord ? $serviceRecord->abbr : '-';
-        //     }
-
-
-        //     return [
-        //         'no' => $index + 1,
-        //         'staff' => $emp->first_name . ' ' . $emp->last_name,
-        //         'station' => $station,
-        //         'condition' => $condition_name,
-        //         'shift' => $shift_name,
-        //         'airline' => $airline_iata,
-        //         'service' => $service,
-        //         'note' => $item->remark,
-        //         'time_in' => $item->time_in ? date('y-M-d H:i', strtotime($item->time_in)) : '-',
-        //         'actual_time_in' => $item->actual_time_in ? date('y-M-d H:i', strtotime($item->actual_time_in)) : '-',
-        //         'time_out' => $item->time_out ? date('y-M-d H:i', strtotime($item->time_out)) : '-',
-        //         'actual_time_out' => $item->actual_time_out ? date('y-M-d H:i', strtotime($item->actual_time_out)) : '-',
-        //         'id' => $item->id,
-        //     ];
-        // });
-
+       
         return response()->json(['data' => $data]);
     }
 
