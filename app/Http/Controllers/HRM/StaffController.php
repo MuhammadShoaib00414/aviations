@@ -71,11 +71,6 @@ class StaffController extends Controller
 
     public function index()
     {
-
-
-        // $user = auth()->user();
-        // dd(\Auth::user()->can('Staff View'));
-        // if (\Auth::user()->can('Manage Employee')) {
         if (Auth::user()->type == 'employee') {
             $employees = Employee::with('staffcompany')->where('user_id', '=', Auth::user()->id)->get();
         } else {
@@ -89,180 +84,249 @@ class StaffController extends Controller
         // }
     }
 
+//    public function getEmployeeData(Request $request)
+//    {
+//
+//
+//        $employee = Employee::with('user.role')
+//            ->where('user_id', Auth::user()->id)
+//            ->first();
+//        if (!$employee || !$employee->user || !$employee->user->role) {
+//            Flasher::addError('Error: Please assign a role to the user.'); // Error message for Flasher
+//            return response()->json(['error' => 'Role not found'], 403);
+//        }
+//
+//        $roleLevel = $employee->user->role->role_level;
+//        $airportId = $employee->user->airport_id;
+//
+//        if ($roleLevel == 1 || $roleLevel == 2) {
+//            $employees = Employee::with(['user.role', 'staffcompany', 'branch','airport', 'department', 'position', 'user'])->get();
+//        }
+//        else {
+//            $employees = Employee::where(function ($query) use ($roleLevel) {
+//                $query->whereHas('user.role', function ($subQuery) use ($roleLevel) {
+//                    $subQuery->where('role_level', '>=', $roleLevel);
+//                })
+//                    ->orWhereHas('user.role', function ($subQuery) use ($roleLevel) {
+//                        $subQuery->where('role_level', '<', $roleLevel);
+//                    });
+//            })
+//                ->whereHas('user', function ($query) use ($airportId) {
+//                    $query->where('airport_id', $airportId);
+//                })
+//                ->with(['user.role', 'staffcompany','airport', 'branch', 'department', 'position', 'user'])
+//                ->get();
+//        }
+//
+//
+//
+//
+//
+//        $data = $employees->map(function ($employee, $key) use ($request, $roleLevel) {
+//
+//
+//
+//            $editUrl = route('hr.profile.user', \Illuminate\Support\Facades\Crypt::encrypt($employee->id));
+//
+//            if ($employee->user && $employee->user->role && $employee->user->role->role_level < $roleLevel) {
+//                $editUrl = '#';
+//            }
+//
+//            //login as User url
+//            $impersonateUrl = route('hr.user.admin.impersonate', $employee->user_id);
+//
+//            if (isset($employee->user) && !empty($employee->user->avatar)) {
+//                $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+//            } else {
+//
+//                // Check gender and set default image
+//                if ($employee->gender === 'Male') {
+//                    $profileImage = asset('uploads/avatar/male.jpg');
+//                } elseif ($employee->gender === 'Female') {
+//                    $profileImage = asset('uploads/avatar/female.jpg');
+//                } else {
+//                    $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
+//                }
+//            }
+//
+//            $airport_iata = $employee->airport->iata_code ?? '';
+//            $staff_company_name = $employee->staffcompany->name ?? '';
+//            $department_name = $employee->department->name ?? '';
+//            $position_name = $employee->position->name ?? '';
+//
+//            // Picture HTML
+//            $picture = "
+//                <span class='theme-avtar'>
+//                    <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
+//                        <img id='blah' width='35' src='{$profileImage}' />
+//                    </a>
+//                </span>
+//            ";
+//
+//
+//            $deleteUrl = route('hr.staff.destroy', $employee->id);
+//            $isActive = $employee->user?->is_active == 1 && $employee->user?->is_disable == 1;
+//
+//            if ($isActive) {
+//                $actionButtons = "<div class='btn-group btn-group-sx p-0' role='group' aria-label='Basic example'>";
+//                // Check permissions for Edit
+//                if (auth()->user()->can('Staff List')) {
+//                    $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded-start w-50px h-25px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
+//                }
+//
+//                // Check permissions for Delete
+//                if (auth()->user()->can('Staff List')) {
+//                    $actionButtons .= "
+//                    <form method='POST' action='{$deleteUrl}' id='delete-form-{$employee->id}' style='display: inline;'>
+//                        " . csrf_field() . method_field('DELETE') . "
+//                        <button type='button' class='align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2 w-50px h-25px text-center' style='line-height:2.2'
+//                                data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
+//                                data-form-id='{$employee->id}' data-bs-original-title='Delete'>
+//                            Delete
+//                        </button>
+//                    </form>";
+//                }
+//
+//                $actionButtons .= "</div>";
+//            } else {
+//                $actionButtons = "<i class='ti ti-lock'></i>";
+//            }
+//
+//
+//            return [
+//
+//                'no' => $key + 1,
+//                'picture' => $picture,
+//
+//                'first_name' => "
+//                <a href='{$editUrl}' class='text-black rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
+//                    {$employee->first_name}
+//                </a>",
+//                'last_name' => "
+//                <a href='{$editUrl}' class='text-black rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
+//                    {$employee->last_name}
+//                </a>",
+//                'branch_id' => $employee->branch_id ?? 'N/A',
+//                'station' => $airport_iata,
+//                'company' => $staff_company_name,
+//                'department' => $department_name,
+//                'position' => $position_name,
+//                'staff_no' => '#EMP00' . $employee->id,
+//                'email' => "
+//                <span>
+//                    {$employee->user->email}
+//                    <br>
+//                    <div>
+//                        <a href='{$impersonateUrl}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>
+//                            Login as user
+//                        </a>
+//                    </div>
+//                </span>",
+//                'company_doj' => $employee->company_doj ?? 'N/A',
+//                'min_hours' => $employee->min_hours ?? 0,
+//                'max_hours' => $employee->max_hours ?? 0,
+//                'annual_leave' => $employee->annual_leave ?? 0,
+//                'actions' => $actionButtons
+//            ];
+//        });
+//
+//        return response()->json(['data' => $data]);
+//    }
+
     public function getEmployeeData(Request $request)
     {
+        $authUser = Auth::user();
 
+        $employee = Employee::with('user.role')->where('user_id', $authUser->id)->first();
 
-        $employee = Employee::with('user.role')
-            ->where('user_id', Auth::user()->id)
-            ->first();
-
-        // dd($employee);
-
-        if (!$employee || !$employee->user || !$employee->user->role) {
-            Flasher::addError('Error: Please assign a role to the user.'); // Error message for Flasher
+        if (!$employee?->user?->role) {
+            Flasher::addError('Error: Please assign a role to the user.');
             return response()->json(['error' => 'Role not found'], 403);
         }
 
         $roleLevel = $employee->user->role->role_level;
         $airportId = $employee->user->airport_id;
 
-        // if ($roleLevel == 1 || $roleLevel == 2) {
-        //     $employees = Employee::with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])->get();
-        // } else {
-        //     $employees = Employee::whereHas('user.role', function ($query) use ($roleLevel) {
-        //         $query->where('role_level', '<=', $roleLevel);
-        //     })
-        //     ->whereHas('user', function ($query) use ($airportId) {
-        //         $query->where('airport_id', $airportId);
-        //     })
-        //     ->with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])
-        //     ->get();
-        // }
-        if ($roleLevel == 1 || $roleLevel == 2) {
-            $employees = Employee::with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])->get();
-        }
-        // else {
-        //     $employees = Employee::whereHas('user.role', function ($query) use ($roleLevel) {
-        //             $query->where('role_level', '>=', $roleLevel);
-        //         })
-        //         ->orWhereHas('user.role', function ($query) use ($roleLevel) {
-        //             $query->where('role_level', '<', $roleLevel);
-        //         })
-        //         ->whereHas('user', function ($query) use ($airportId) {
-        //             $query->where('airport_id', $airportId);
-        //         })
-        //         ->with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])
-        //         ->get();
-        // }
-        else {
-            $employees = Employee::where(function ($query) use ($roleLevel) {
-                $query->whereHas('user.role', function ($subQuery) use ($roleLevel) {
-                    $subQuery->where('role_level', '>=', $roleLevel);
-                })
-                    ->orWhereHas('user.role', function ($subQuery) use ($roleLevel) {
-                        $subQuery->where('role_level', '<', $roleLevel);
-                    });
-            })
-                ->whereHas('user', function ($query) use ($airportId) {
-                    $query->where('airport_id', $airportId);
-                })
-                ->with(['user.role', 'staffcompany', 'branch', 'department', 'designation', 'user'])
-                ->get();
-        }
+//        $employeesQuery = Employee::with(['staffcompany','airport', 'department', 'position', 'user']);
 
-        // dd($employees);
+    $employeesQuery = Employee::select(['id', 'first_name','last_name', 'branch_id', 'company_doj',
+            'min_hours', 'max_hours', 'annual_leave','email','employee_id','airport_id','company_id','department_id',
+            'user_id','gender','address','designation_id'
+        ])
+            ->with([
+                'staffcompany:id,name',
+                'airport:id,iata_code',
+                'department:id,name',
+                'position:id,name',
+                'user:id,email,avatar,is_active,is_disable'
+            ]);
 
+        if ($roleLevel > 2) {
+            $employeesQuery->whereHas('user.role', function ($query) use ($roleLevel) {
+                $query->where('role_level', '>=', $roleLevel)
+                    ->orWhere('role_level', '<', $roleLevel);
+            })->whereHas('user', function ($query) use ($airportId) {
+                $query->where('airport_id', $airportId);
+            });
+        }
+        $employees = $employeesQuery->get();
+
+
+        // Data formatting
         $data = $employees->map(function ($employee, $key) use ($request, $roleLevel) {
+            $editUrl = route('hr.profile.user', Crypt::encrypt($employee->id));
+            $impersonateUrl = route('hr.user.admin.impersonate', $employee->user_id);
+            $deleteUrl = route('hr.staff.destroy', $employee->id);
 
-            // $editUrl = route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id));
-            $editUrl = route('hr.profile.user', \Illuminate\Support\Facades\Crypt::encrypt($employee->id));
-
-            if ($employee->user && $employee->user->role && $employee->user->role->role_level < $roleLevel) {
+            if ($employee->user?->role?->role_level < $roleLevel) {
                 $editUrl = '#';
             }
 
-            //login as User url
-            $impersonateUrl = route('hr.user.admin.impersonate', $employee->user_id);
+            // Profile Image
+            $profileImage = $employee->user?->avatar
+                ? asset('uploads/avatar/' . $employee->user->avatar)
+                : asset('uploads/avatar/' . ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg'));
 
-            if (isset($employee->user) && !empty($employee->user->avatar)) {
-                $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
-            } else {
+            $picture = "<span class='theme-avtar'>
+                        <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1' title='Edit'>
+                            <img width='35' src='{$profileImage}' />
+                        </a>
+                    </span>";
 
-                // Check gender and set default image
-                if ($employee->gender === 'Male') {
-                    $profileImage = asset('uploads/avatar/male.jpg');
-                } elseif ($employee->gender === 'Female') {
-                    $profileImage = asset('uploads/avatar/female.jpg');
-                } else {
-                    $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
-                }
-            }
-
-            // Picture HTML
-            $picture = "
-                <span class='theme-avtar'>
-                    <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
-                        <img id='blah' width='35' src='{$profileImage}' />
-                    </a>
-                </span>
-            ";
-
-
-            // $profileImage = isset($employee->user) && !empty($employee->user->avatar)
-            //     ? asset('uploads/avatar/' . $employee->user->avatar)
-            //     : asset('uploads/avatar/avatar.png'); // Replace with the actual default avatar path
-
-            //     $picture = "
-            //     <span class='theme-avtar'>
-            //         <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
-            //             <img id='blah' width='35' src='{$profileImage}' />
-            //         </a>
-            //     </span>
-            // ";
-
-
-            $deleteUrl = route('hr.staff.destroy', $employee->id);
+            // Action Buttons
             $isActive = $employee->user?->is_active == 1 && $employee->user?->is_disable == 1;
+            $actionButtons = $isActive ? "<div class='btn-group btn-group-sx p-0' role='group'>" : "<i class='ti ti-lock'></i>";
 
             if ($isActive) {
-                $actionButtons = "<div class='btn-group btn-group-sx p-0' role='group' aria-label='Basic example'>";
-
-                // Check permissions for Edit
                 if (auth()->user()->can('Staff List')) {
                     $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded-start w-50px h-25px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
                 }
 
-                // Check permissions for Delete
                 if (auth()->user()->can('Staff List')) {
-                    $actionButtons .= "
-                    <form method='POST' action='{$deleteUrl}' id='delete-form-{$employee->id}' style='display: inline;'>
-                        " . csrf_field() . method_field('DELETE') . "
-                        <button type='button' class='align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2 w-50px h-25px text-center' style='line-height:2.2'
-                                data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
-                                data-form-id='{$employee->id}' data-bs-original-title='Delete'>
-                            Delete
-                        </button>
-                    </form>";
+                    $actionButtons .= "<form method='POST' action='{$deleteUrl}' id='delete-form-{$employee->id}' style='display: inline;'>
+                                        " . csrf_field() . method_field('DELETE') . "
+                                        <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px h-25px text-center'
+                                                data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
+                                                data-form-id='{$employee->id}' title='Delete'>Delete</button>
+                                    </form>";
                 }
-
                 $actionButtons .= "</div>";
-            } else {
-                $actionButtons = "<i class='ti ti-lock'></i>";
             }
 
-
             return [
-
                 'no' => $key + 1,
                 'picture' => $picture,
-
-                'first_name' => "
-                <a href='{$editUrl}' class='text-black rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
-                    {$employee->first_name}
-                </a>",
-                'last_name' => "
-                <a href='{$editUrl}' class='text-black rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
-                    {$employee->last_name}
-                </a>",
+                'first_name' => "<a href='{$editUrl}' class='text-black ps-2 pe-1'>{$employee->first_name}</a>",
+                'last_name' => "<a href='{$editUrl}' class='text-black ps-2 pe-1'>{$employee->last_name}</a>",
                 'branch_id' => $employee->branch_id ?? 'N/A',
-                'station' => DB::table('airports')->where('id', $employee->user?->airport_id)->value('iata_code') ?? 'N/A',
-                'company' => $employee->contractor && isset($employee->staffcompany)
-                    ? DB::table('companies')->where('id', $employee->company_id)->value('name') ?? 'N/A'
-                    : ($employee->company ?? 'N/A'),
-                'department' => DB::table('departments')->where('id', $employee->department_id)->value('name') ?? 'N/A',
-                'position' => DB::table('positions')->where('id', $employee->designation_id)->value('name') ?? 'N/A',
+                'station' => $employee->airport?->iata_code ?? '',
+                'company' => $employee->staffcompany?->name ?? '',
+                'department' => $employee->department?->name ?? '',
+                'position' => $employee->position?->name ?? '',
                 'staff_no' => '#EMP00' . $employee->id,
-                'email' => "
-                <span>
-                    {$employee->user->email}
-                    <br>
-                    <div>
-                        <a href='{$impersonateUrl}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>
-                            Login as user
-                        </a>
-                    </div>
-                </span>",
+                'email' => "<span>{$employee->user?->email}<br>
+                            <a href='{$impersonateUrl}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>
+                        </span>",
                 'company_doj' => $employee->company_doj ?? 'N/A',
                 'min_hours' => $employee->min_hours ?? 0,
                 'max_hours' => $employee->max_hours ?? 0,
@@ -274,7 +338,9 @@ class StaffController extends Controller
         return response()->json(['data' => $data]);
     }
 
-   
+
+
+
 
     public function create()
     {

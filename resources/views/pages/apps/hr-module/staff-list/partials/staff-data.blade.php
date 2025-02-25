@@ -74,7 +74,6 @@
         $(document).ready(function() {
             var staffList = $('#employeeTable').DataTable({
                 processing: true,
-                serverSide: false,
                 searching: true,
                 paging: true,
                 pageLength: 500,

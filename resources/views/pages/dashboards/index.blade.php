@@ -802,9 +802,9 @@
                             <!--begin::Item-->
                             <div class="d-flex flex-stack">
                                 <a href="#"
-                                   class="text-dark text-center w-75px fw-semibold fs-6 me-2">{{ $leave->leaveType->title }}</a>
+                                   class="text-dark text-center w-75px fw-semibold fs-6 me-2"> {{ $leave->leaveType?->title ?? ' ' }}</a>
                                 <a href="#"
-                                   class="text-dark text-center w-80px fw-semibold fs-6 me-2">{{ $leave->leaveType->days }}</a>
+                                   class="text-dark text-center w-80px fw-semibold fs-6 me-2">{{ $leave->leaveType->days  ?? ''}}</a>
                                 <a href="#" class="text-dark text-center w-75px fw-semibold fs-6 me-2">
                                     @if ($leave->status == 'Approved')
                                         <td>{{ $leave->total_leave_days }}</td>
@@ -816,7 +816,7 @@
                                     @if ($leave->status == 'Approved')
                                         {{ $leave->leaveType->days - $leave->total_leave_days }}
                                     @else
-                                        {{ $leave->leaveType->days }}
+                                        {{ $leave->leaveType->days ?? 0 }}
                                     @endif
                                 </a>
 
