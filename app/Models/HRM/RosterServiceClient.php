@@ -2,7 +2,7 @@
 
 namespace App\Models\HRM;
 
-use App\Models\Sla;
+use App\Models\Admin\Sla;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Admin\Flight;
@@ -77,6 +77,15 @@ class RosterServiceClient extends Model
     }
 
 
+
+
+
+    public function sla()
+    {
+        return $this->belongsTo(Service::class, 'sla_id');
+    }
+
+    
     public function service()
     {
         return $this->belongsTo(RosterService::class, 'roster_service_id');

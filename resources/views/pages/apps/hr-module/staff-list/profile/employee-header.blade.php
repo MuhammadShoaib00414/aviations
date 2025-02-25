@@ -150,7 +150,7 @@
     }
 </style>
 <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/cropper/2.3.4/cropper.min.css'>
-<link rel="stylesheet" href="./style.css">
+{{-- <link rel="stylesheet" href="./style.css"> --}}
 
 <div class="card mt-4">
     <div class=" pb-2 ps-5 pe-0">
@@ -161,11 +161,25 @@
                 <div class="my-3 d-flex justify-content-center align-items-center">
                     <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                         <div class="d-flex justify-content-center flex-column">
+                            @php
+                                if (isset($employee->user) && !empty($employee->user->avatar)) {
+                                    $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+                                } else {
+                                    // Check gender and set default image
+                                    if ($employee->gender === 'Male') {
+                                        $profileImage = asset('uploads/avatar/male.jpg');
+                                    } elseif ($employee->gender === 'Female') {
+                                        $profileImage = asset('uploads/avatar/female.jpg');
+                                    } else {
+                                        $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
+                                    }
+                                }
+                            @endphp
                             <img id="blah" width="100" class="uploadBtn w-150px"
                                 onclick="document.getElementById('fileInput').click();" data-bs-toggle="tooltip"
                                 data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
                                 data-bs-title="Click here to upload image"
-                                src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ? asset('uploads/avatar/' . $userDetail->user->avatar) : $profile . 'no-image.png' }}" />
+                                src='{{$profileImage}}' />
                             <input type="file" name="profile" id="fileInput" style="display: none;" />
                             <button type="button" id="delImage" class="deleteBtn rounded mt-2"
                                 data-user-id="{{ $userDetail->user_id }}">
@@ -381,14 +395,16 @@
             </ul> --}}
     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
         <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active" data-bs-toggle="tab" href="#general-info" role="tab">
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
+                data-bs-toggle="tab" href="#general-info" role="tab">
                 {{ __('General Info') }}
             </a>
         </li>
 
         @can('Staff List Read & Sign')
             <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0" data-bs-toggle="tab" href="#read-sign" role="tab">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#read-sign" role="tab">
                     {{ __('Read & Sign') }}
                 </a>
             </li>
@@ -396,7 +412,8 @@
 
         @can('Staff List Service')
             <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0" data-bs-toggle="tab" href="#services" role="tab">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#services" role="tab">
                     {{ __('Services') }}
                 </a>
             </li>
@@ -404,7 +421,8 @@
 
         @can('Staff List License Approvals')
             <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0" data-bs-toggle="tab" href="#license-approvals" role="tab">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#license-approvals" role="tab">
                     {{ __('License Approvals') }}
                 </a>
             </li>
@@ -412,7 +430,8 @@
 
         @can('Staff List License Approvals')
             <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0" data-bs-toggle="tab" href="#modules-permissions" role="tab">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#modules-permissions" role="tab">
                     {{ __('Modules Permissions') }}
                 </a>
             </li>
@@ -420,7 +439,8 @@
 
         @can('Staff List Rosters / Hours')
             <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0" data-bs-toggle="tab" href="#rosters-hours" role="tab">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#rosters-hours" role="tab">
                     {{ __('Rosters / Hours') }}
                 </a>
             </li>
@@ -547,7 +567,7 @@
                             if (response.success) {
                                 $('#blah').attr('src',
                                     '/storage/uploads/avatar/avatar.png'
-                                    ); // Change to default image
+                                ); // Change to default image
                                 setTimeout(function() {
                                     location.reload(); // Reloads the page
                                 }, 3000);

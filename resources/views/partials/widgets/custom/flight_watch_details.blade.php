@@ -1,8 +1,7 @@
 <div class="fleetwatch_form">
     <ul class="nav nav-tabs nav-line-tabs fs-6 p-0" id="flight_watch_main_tab" role="tablist">
         <li class="nav-item-inner px-0" role="presentation">
-            <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 flightwatchTab ms-1 text-dark rounded border-0 active "
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 flightwatchTab ms-1 text-dark rounded border-0 active "
                 id="flightMessagesTab-tab_1" data-bs-toggle="tab" data-bs-target="#flightMessagesTab_1" type="button"
                 role="tab" aria-controls="home" aria-selected="false" tabindex="-1">
                 Flights</button>
@@ -31,8 +30,7 @@
         <div class="tab-pane active show fade" id="flightMessagesTab_1">
             <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                 <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative active"
-                        role="tab" aria-selected="true" href="#departureTab" data-bs-toggle="tab" tabindex="-1">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative active" role="tab" aria-selected="false" href="#departureTab" data-bs-toggle="tab" tabindex="-1">
                         Departure
                         <span class="underline"></span>
                     </a>
@@ -46,8 +44,7 @@
                 </li>
 
                 <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative"
-                        role="tab" aria-selected="false" href="#allFlightsTab" data-bs-toggle="tab" tabindex="-1">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative" role="tab" aria-selected="false" href="#allFlightsTab" data-bs-toggle="tab" tabindex="-1">
                         All
                         <span class="underline"></span>
                     </a>
@@ -56,12 +53,11 @@
 
             <div class="tab-content mt-5">
                 {{-- Departure Begin --}}
-                <div class="tab-pane fade show active bg-color-white editable_div w-100" id="departureTab">
-                    <div id="flightMessages_wrapper" class="dataTables_wrapper no-footer">
+                <div class="tab-pane  show active bg-color-white editable_div w-100" id="departureTab">
+                    <div class="dataTables_wrapper no-footer">
                         <div class="row exportBtnsRow">
                             <div class="col searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-
                                     <input type="text" id="mySearchButtonDeparture"
                                         data-kt-docs-table-filter="search" name="datatables-search"
                                          class="input rounded py-2 w-250px ps-4" placeholder="Search">
@@ -107,7 +103,7 @@
                         {{-- departures flight --}}
                         <div class="table-responsive">
                             <table class="table table-striped table-sm dataTable tableStandard border-top"
-                                id="departure_all" role="grid" aria-describedby="flightMessages_info">
+                                id="departure_all" role="grid" aria-describedby="departure_all">
                                 <thead class="text-center h-40px">
                                     <tr>
                                         <th class="text-center align-middle px-3 text-nowrap">Airline
@@ -135,19 +131,14 @@
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody>
-
-                                </tbody>
                             </table>
                         </div>
-
                     </div>
-
                 </div>
                 {{-- Departure End --}}
 
                 {{-- Arrival Begin --}}
-                <div class="tab-pane fade show bg-color-white editable_div" id="arrivalTab">
+                <div class="tab-pane  show bg-color-white editable_div" id="arrivalTab">
                     <div id="flightMessages_wrapper" class="dataTables_wrapper no-footer">
                         <div class="row exportBtnsRow">
                             <div class="col searchCol">
@@ -198,7 +189,7 @@
                         {{-- departures flight --}}
                         <div class="table-responsive">
                             <table class="table table-striped table-sm dataTable tableStandard border-top"
-                                id="arrival_all" role="grid" aria-describedby="flightMessages_info">
+                                id="arrival_all" role="grid" aria-describedby="arrival_all">
                                 <thead class="text-center  h-40px">
                                     <tr>
                                         <th class="text-center align-middle px-3 text-nowrap">Airline
@@ -226,9 +217,6 @@
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody>
-
-                                </tbody>
                             </table>
                         </div>
 
@@ -238,12 +226,11 @@
 
 
                 {{-- Arrival Begin --}}
-                <div class="tab-pane fade show bg-color-white editable_div" id="allFlightsTab">
+                <div class="tab-pane  show bg-color-white editable_div" id="allFlightsTab">
                     <div id="flightMessages_wrapper" class="dataTables_wrapper no-footer">
                         <div class="row exportBtnsRow">
                             <div class="col searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-
                                     <input type="text" id="mySearchButtonAllFlights"
                                         data-kt-docs-table-filter="search" name="datatables-search"
                                          class="input rounded py-2 w-250px ps-4" placeholder="Search">
@@ -289,7 +276,7 @@
                         {{-- departures flight --}}
                         <div class="table-responsive">
                             <table class="table table-striped table-sm dataTable tableStandard border-top"
-                                id="all_flights1" role="grid" aria-describedby="flightMessages_info">
+                                id="all_flights1" role="grid" aria-describedby="all_flights1">
                                 <thead class="text-center  h-40px">
                                     <tr>
                                         <th class="text-center align-middle px-3 text-nowrap">Airline

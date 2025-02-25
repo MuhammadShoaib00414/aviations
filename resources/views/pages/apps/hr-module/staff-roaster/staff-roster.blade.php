@@ -494,7 +494,7 @@
                             {{-- <button type="button" class="addOfficeDuties btn btn-sm btn-primary" style="float: right;">Create</button> --}}
                             @include('pages.apps.hr-module.staff-roaster.add-office-duties')
                             <div class="data-table table-responsive align-middle my-3">
-                                <table class="table align-middle w-100 tableStandard" id="emailGroupsTable">
+                                <table class="table align-middle w-100 tableStandard" id="rosterTable">
                                     <thead class="text-center">
                                         <tr>
                                             <th class="px-5">No</th>
@@ -518,7 +518,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach ($listData as $data)
+                                        {{-- @foreach ($listData as $data)
                                             <tr>
                                                 <td style="text-align:start !important">{{ $loop->iteration }}</td>
                                                 <td style="text-align:start !important">{{ $data->staff_no }}</td>
@@ -556,7 +556,7 @@
                                                     {{ $data->updated_at ? $data->updated_at->format('Y-m-d H:i:s') : 'N/A' }}
                                                 </td>
                                             </tr>
-                                        @endforeach
+                                        @endforeach --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -590,7 +590,7 @@
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td style="text-align: start !important">{{ $condition->name }}
                                                 </td>
-                                                <td>
+                                                <td class="text-center">
                                                     <div class="btn-group btn-group-sm" role="group">
                                                         <button class="editBtn rounded-start editCondition"
                                                             data-id="{{ $condition->id }}"
@@ -856,6 +856,36 @@
 
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
+        <script>
+            $(document).ready(function() {
+                $('#rosterTable').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    ajax: "{{ route('searchListReport') }}",
+                    columns: [
+                        { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                        { data: 'staff_no', name: 'staff_no' },
+                        { data: 'first_name', name: 'first_name' },
+                        { data: 'last_name', name: 'last_name' },
+                        { data: 'position_name', name: 'position_name' },
+                        { data: 'costcenter' , name: 'costcenter' },
+                        { data: 'company', name: 'company' },
+                        { data: 'airlinebase', name: 'base' },
+                        { data: 'condition_name', name: 'condition_name' },
+                        { data: 'airline', name: 'airline' },
+
+                        { data: 'shift', name: 'shift' },
+                        { data: 'time_in', name: 'time_in' },
+                        { data: 'time_out', name: 'time_out' },
+                        { data: 'actual_time_in', name: 'actual_time_in' },
+                        { data: 'actual_time_out', name: 'actual_time_out' },
+                        { data: 'remark', name: 'remark' },
+                        { data: 'created_at', name: 'created_at' },
+                        { data: 'updated_at', name: 'updated_at' }
+                    ]
+                });
+            });
+        </script>
         <script>
             $('#airline_id').select2({
 
@@ -1236,6 +1266,7 @@
                         },
                         {
                             data: null,
+                              class: 'text-center',
                             title: 'Actions',
                             render: function(data, type, row) {
                                 return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn rounded-start w-45px h-25px" data-id="${row.id}" data-name="${row.name}">Edit</button>

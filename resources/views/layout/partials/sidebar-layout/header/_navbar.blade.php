@@ -18,6 +18,7 @@
                     {{ substr(Auth::user()->name, 0, 1) }}
                 </div>
             @endif
+
         </div>
         @include('partials/menus/_user-account-menu')
     </div>

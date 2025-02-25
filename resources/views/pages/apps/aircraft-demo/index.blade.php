@@ -17,7 +17,8 @@
             background-image: url('storage/uploads/sample/Cabin-layout-2.png');
             background-repeat: no-repeat;
             background-size: contain;
-            background-position: right;
+            background-position: center;
+            width: 100%;
         }
 
         .box {
@@ -165,7 +166,7 @@
     <div class="aircraft">
         <div class="aircraft2 py-8">
             <div class="container">
-                <div class="row py-4 align-items-center">
+                <div class="row py-4 align-items-center me-lg-6+">
                     <div class="col-3 mt-1 px-1"></div>
                     <div class="col-1 mt-1 px-1 w-150px">
                         <div class="d-flex justify-content-end">
