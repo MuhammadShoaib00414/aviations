@@ -544,7 +544,7 @@ class RosterController extends Controller
 
         $data = $rosters->get()->map(function ($roster) {
             return [
-                'no' => +1,
+                // 'no' => $roster + 1,
                 'staff' => $roster->getEmployee ? ($roster->getEmployee->first_name . ' ' . $roster->getEmployee->last_name) : 'N/A',
                 'station' => $roster->airport->iata_code ?? '-',
                 'condition' => $roster->empCondition->name ?? '-',

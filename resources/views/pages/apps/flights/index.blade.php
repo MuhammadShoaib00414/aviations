@@ -495,7 +495,7 @@
                         <div class=" d-flex mt-4">
                             <button type="button" aria-hidden="true" class="submitButton" data-bs-dismiss="modal"
                                 aria-label="Close">Close</button>
-                            <button type="submit" class="submitButton submitButton-red">Confirm</button>
+                            <button type="submit" id="revbtn" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -1003,6 +1003,8 @@
                     var flight_ids = $('#rm_flight_ids').val() ?? '';
                     var action_from = $("#rm_action_from").val() ?? "";
 
+                    $('#revbtn').prop('disabled', true).text(
+                        'Removing...');
                     $.ajax({
                         url: "{{ route('flight-watch.remove_multiple_flights') }}",
                         method: 'POST',
@@ -1015,9 +1017,13 @@
                             if (data.status == false) {
                                 toastr.error("Error", data.message, '');
                             } else {
+                                $('#revbtn').prop('disabled', false).text(
+                                    'Confirm');
                                 $("#removeMultipleFlightModal").modal('hide');
                                 $("#remove_multiple_flight_form")[0].reset();
-                                toastr.success("Success", data.message, '');
+                                $('#flash-message-container').html(data.flasher);
+
+                                // toastr.success("Success", data.message, '');
                                 $("." + action_from + "-selectAllCheckbox").prop('checked', false);
                                 if (action_from == "Live") {
                                     loadLiveFlights();
@@ -1034,6 +1040,8 @@
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                                 .responseJSON.message : "Failed to remove flight";
                             toastr.error("Error", errorMessage, '');
+                            $('#revbtn').prop('disabled', false).text(
+                                'Confirm');
                         }
                     });
                 });
