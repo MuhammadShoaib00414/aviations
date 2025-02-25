@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\Flight as AdminFlight;
 use App\Models\CpmParsedMessage;
 use App\Models\CRFFlight;
 use App\Models\MovementMessage;
@@ -13,6 +14,8 @@ use App\Services\FlightDataService;
 // use Spatie\PdfToText\Pdf;
 use App\Models\FlightCommPDF;
 use App\Models\Admin\Messages;
+use App\Models\Flight;
+use App\Models\Messages as ModelsMessages;
 use App\Models\Psm;
 use App\Models\PsmDetail;
 use Spatie\PdfToImage\Pdf;
@@ -657,7 +660,7 @@ class PDFController extends Controller
                             }
                         }
                     }
-                  
+
                     // dd($message['flight_id']);
                     // Store flight details
                     $ucmMessage = UCMMessage::updateOrCreate(
@@ -688,9 +691,9 @@ class PDFController extends Controller
 
                         ]);
 
-                      
 
-                       
+
+
                     }
                 }
 
@@ -879,11 +882,41 @@ class PDFController extends Controller
 
 
 
+
+    private function getUniqueFlightIds()
+    {
+        return Messages::select('flight_id')->whereIn('message_type', ['CPM','UCM'])->distinct()->pluck('flight_id');
+        // ->distinct()
+    }
+
+    // Show form with available flights
     public function showAddPSMForm()
     {
-        $cpmData = CpmParsedMessage::with('details')->where('flight_id','=',33888)->get();
-        // dd($cpmData);
-        return view('partials.widgets.custom.cpm_data_parse_view', compact('cpmData'));
+        $uniqueFlightIds = $this->getUniqueFlightIds();
+        // dd($uniqueFlightIds);
+        return view('partials.widgets.custom.cpm_data_parse_view', compact('uniqueFlightIds'));
+    }
+
+    // Handle form submission and display data based on flight_id
+    public function AddPSMForm(Request $request)
+    {
+        $flight_id = $request->query('flight_id'); // Get flight_id from query string
+        $uniqueFlightIds = $this->getUniqueFlightIds();
+        // dd($uniqueFlightIds);
+        // Retrieve CPM data for the selected flight_id (if provided)
+        $cpmData = CpmParsedMessage::with('details')->where('flight_id','=',$flight_id)
+            // ->when($flight_id, fn($query) => $query->where('flight_id', $flight_id))
+            ->get();
+
+        $uCMData = UCMMessage::with('uldMovements')->where('flight_id','=',$flight_id)->get();    
+
+        $aircraftTypes = [
+            'Boeing 737', 'Boeing 747', 'Boeing 777', 'Boeing 787',
+            'Airbus A320', 'Airbus A330', 'Airbus A350', 'Airbus A380',
+            'Embraer E190', 'Bombardier CRJ900'
+        ];
+
+        return view('partials.widgets.custom.cpm_data_parse_view', compact('cpmData','uCMData', 'uniqueFlightIds', 'flight_id','aircraftTypes'));
     }
 
 }

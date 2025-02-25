@@ -11,8 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Schema::dropIfExists('ucm_uld_movements');
-        // exit;
+      
         Schema::create('ucm_uld_movements', function (Blueprint $table) {
             $table->id();
             $table->foreignId('ucm_id')->constrained('ucm_messages')->onDelete('cascade');
