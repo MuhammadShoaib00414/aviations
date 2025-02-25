@@ -16,23 +16,18 @@ use Illuminate\Queue\InteractsWithQueue;
 
 use Illuminate\Queue\SerializesModels;
 
-use App\Mail\SendEmailTest;
+use App\Mail\TestMail;
 
 use Mail;
 
   
 
 class SendEmailJob implements ShouldQueue
-
 {
-
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-
-  
 
     protected $details;
 
-  
 
     /**
 
@@ -45,11 +40,9 @@ class SendEmailJob implements ShouldQueue
      */
 
     public function __construct($details)
-
     {
 
         $this->details = $details;
-
     }
 
   
@@ -65,13 +58,10 @@ class SendEmailJob implements ShouldQueue
      */
 
     public function handle()
-
     {
-
-        $email = new SendEmailTest();
-
-        Mail::to($this->details['email'])->send($email);
-
+        $email = new TestMail();
+        Mail::to($this->details['email'])->queue($email->delay(now()->addMinutes($this->details['delay'])));
+        // Mail::to($this->details['email'])->send($email);
     }
 
 }

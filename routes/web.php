@@ -107,12 +107,28 @@ use App\Http\Controllers\Admin\AdminFlightNumberController;
 Auth::routes();
 
 Route::get('email-test', function () {
-    $details['email'] = 'fahadcse8820@gmail.com';
-    dispatch(new App\Jobs\SendEmailJob($details));
-    dd('done');
+    $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
+    $flights = \App\Models\Admin\Flight::whereNotNull('atd')->orderBy('id','DESC')->get();
+    foreach ($flights as $key => $flight) {
+        $handling_airport_id = "";
+        if (in_array($flight->arrival_airport_id, $h_airports)) {
+            $handling_airport_id = $flight->arrival_airport_id;
+        } elseif (in_array($flight->departure_airport_id, $h_airports)) {
+            $handling_airport_id = $flight->departure_airport_id;
+        }
+        if (!empty($handling_airport_id)) {
+            $EmailNotificationFhr = \App\Models\EmailNotificationFhr::where(['airline_id' => $flight->airline_id,'airport_id' => $handling_airport_id])->first();
+            if (!empty($EmailNotificationFhr)) {
+                $details['email']   =   json_decode($EmailNotificationFhr->emails);
+                $details['delay']   =   $EmailNotificationFhr->atd_mintues;
+                // $details['email'] = 'fahadcse8820@gmail.com';
+                dispatch(new App\Jobs\SendEmailJob($details));
+                dd('done');
+            }
+        
+        }
+    }
 });
-
-
 
 //Route::get('test-email', function () {
 //    $delayCode = App\Models\Admin\DelayCode::find(51);
