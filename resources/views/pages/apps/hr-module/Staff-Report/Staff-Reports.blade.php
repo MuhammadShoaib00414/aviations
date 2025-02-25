@@ -2143,7 +2143,6 @@
                 ],
                 dom: 'lfrtip',
                 fixedHeader: true,
-                fixedHeader: true,
                 ajax: {
                     url: '/get-flight-data',
                     type: 'GET',
