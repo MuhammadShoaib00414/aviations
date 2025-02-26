@@ -220,7 +220,12 @@
             $('.copyToClipboard').on('click', function() {
                 Operatortables.button('.buttons-copy').trigger();
             });
-
+            Operatortables.on('draw.dt', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
 
             $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
                 const btn = $(e.currentTarget);

@@ -24,7 +24,7 @@
                 </button>
             </div>
             <div class="col-sm-5 mt-1 ">
-                <div class="d-flex justify-content-end exportBtns pe-9">
+                <div class="d-flex justify-content-end exportBtns pe-6">
                     <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end" fdprocessedid="9raz7">
                     <i class="ki-duotone ki-exit-up fs-2">
