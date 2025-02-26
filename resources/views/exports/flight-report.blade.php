@@ -853,7 +853,7 @@
                 @endforeach
             </tr>
         @else
-            <td colspan="5">></td>
+            <td colspan="5"></td>
             @foreach ($sortedStaffs as $data)
                 <td colspan="2">{{ $data['abbr'] }}</td>
             @endforeach
