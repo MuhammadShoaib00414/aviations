@@ -13,14 +13,6 @@
         </div>
     </div>
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
-{{--        @can('Entitlements View')--}}
-{{--        <li class="nav-item-inner" role="presentation">--}}
-{{--            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management') ? 'active' : '' }}"--}}
-{{--               role="tab" aria-selected="true" href="javascript:void(0);" onclick="window.location.href='{{ url('/hr/leave-management') }}'" data-bs-toggle="tab" tabindex="-1" data-bs-toggle="tab">--}}
-{{--                Entitlements--}}
-{{--            </a>--}}
-{{--        </li>--}}
-{{--        @endcan--}}
 
         @can('Entitlements View')
             <li class="nav-item-inner px-0" role="presentation">
@@ -42,14 +34,6 @@
 
         @endcan
 
-{{--        @can('Leave Requests View')--}}
-{{--        <li class="nav-item-inner" role="presentation">--}}
-{{--            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management-request') ? 'active' : '' }}"--}}
-{{--               role="tab" aria-selected="true" href="javascript:void(0);" onclick="window.location.href='{{ url('/hr/leave-management-request') }}'" data-bs-toggle="tab" tabindex="-1">--}}
-{{--                Leave Requests--}}
-{{--            </a>--}}
-{{--        </li>--}}
-{{--        @endcan--}}
     </ul>
 
 
@@ -135,33 +119,6 @@
 
 
 
-                $('#leaveHeirarchy').DataTable({
-                    processing: true,
-                    searching: true, // Enable search
-                    paging: true, // Enable pagination
-                    pageLength: 50, // Default page length
-                    lengthMenu: [
-                        [10, 25, 50, 100, -1],
-                        [10, 25, 50, 100, "All"]
-                    ],
-                    dom: 'lfrtip',
-                    fixedHeader: true,
-                    scrollX: true, // Enable horizontal scrolling
-                    fixedColumns: {
-                        leftColumns: 3
-                    },
-                    columnDefs: [
-                        {
-                            targets: [1], // Picture column
-                            searchable: false, // Prevent searching by image
-                            orderable: false  // Disable sorting for images
-                        },
-                        {
-                            targets: [8, 9, 10, 11, 12], // Columns that may contain numeric values
-                            type: "num" // Ensure numeric sorting
-                        }
-                    ]
-                });
 
                 //  User Approval Details
                 $('#userApprovalDetails').on('show.bs.modal', function (event) {

@@ -40,6 +40,7 @@ class DepartmentController extends Controller
 
         $department = new Department();
         $department->name = $request->name;
+        $department->abbr = $request->abbr;
         $department->library = $request->has('library');
         $department->sub_department = $request->has('sub_department');
 
@@ -87,6 +88,7 @@ class DepartmentController extends Controller
 
         $department = Department::findOrFail($id);
         $department->name = $request->name;
+        $department->abbr = $request->abbr;
         $department->library = $request->has('library');
         $department->sub_department = $request->has('sub_department');
         $department->save();

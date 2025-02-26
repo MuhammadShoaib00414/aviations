@@ -160,6 +160,7 @@
                             <tr>
                                 <th class="text-center align-middle text-nowrap px-5">No</th>
                                 <th class="text-center align-middle text-nowrap px-5">Name</th>
+                                <th class="text-center align-middle text-nowrap px-5">Abbr</th>
                                 <th class="text-center align-middle text-nowrap px-5">Staff Count</th>
                                 <th class="text-center align-middle text-nowrap px-5">Sub Department</th>
                                 <th class="text-center align-middle text-nowrap px-5">Library</th>
@@ -174,6 +175,7 @@
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td class="text-nowrap text-start">{{ $department->name }}</td>
+                                        <td class="text-nowrap text-start">{{ $department->abbr }}</td>
                                         <td>{{ $department->employees->count() }}</td>
                                         <td>
 
@@ -273,6 +275,16 @@
                                                                         <input type="text" class="input rounded"
                                                                             id="name" name="name"
                                                                             value="{{ $department->name }}">
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-sm-12 d-flex mt-4">
+                                                                    <label class="w-175px">abbr</label>
+                                                                    <div class="input-group w-75">
+
+                                                                        <input type="text" class="input rounded"
+                                                                               id="abbr" name="abbr"
+                                                                               value="{{ $department->abbr }}">
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-sm-12 d-flex mt-4">
