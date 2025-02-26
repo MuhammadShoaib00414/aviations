@@ -106,6 +106,7 @@
         $(document).ready(function() {
             var staffList = $('#employeeTable').DataTable({
                 processing: true,
+                serverSide: false,
                 searching: true,
                 paging: true,
                 pageLength: 500,
@@ -159,63 +160,23 @@
                     url: "{{ url('get-employee-data') }}",
                     type: "GET",
                 },
-                columns: [{
-                        data: 'no',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'picture',
-                        render: function(data) {
-                            return data; // Render the HTML from the server
-                        },
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'first_name'
-                    },
-                    {
-                        data: 'last_name'
-                    },
-                    {
-                        data: 'branch_id'
-                    },
-                    {
-                        data: 'station'
-                    },
-                    {
-                        data: 'company'
-                    },
-                    {
-                        data: 'department'
-                    },
-                    {
-                        data: 'position'
-                    },
-                    {
-                        data: 'staff_no'
-                    },
-                    {
-                        data: 'email'
-                    },
-                    {
-                        data: 'company_doj'
-                    },
-                    {
-                        data: 'min_hours'
-                    },
-                    {
-                        data: 'max_hours'
-                    },
-                    {
-                        data: 'annual_leave'
-                    },
-                    {
-                        data: 'actions',
-                        orderable: false,
-                        searchable: true,
-                    }
+                columns: [
+                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                    { data: 'picture', name: 'picture', orderable: false, searchable: false },
+                    { data: 'first_name', name: 'first_name' },
+                    { data: 'last_name', name: 'last_name' },
+                    { data: 'branch_id', name: 'branch_id' },
+                    { data: 'station', name: 'station' },
+                    { data: 'company', name: 'company' },
+                    { data: 'department', name: 'department' },
+                    { data: 'position', name: 'position' },
+                    { data: 'staff_no', name: 'staff_no' },
+                    { data: 'email', name: 'email' },
+                    { data: 'company_doj', name: 'company_doj' },
+                    { data: 'min_hours', name: 'min_hours' },
+                    { data: 'max_hours', name: 'max_hours' },
+                    { data: 'annual_leave', name: 'annual_leave' },
+                    { data: 'actions', name: 'actions', orderable: false, searchable: false }
                 ],
 
             });

@@ -95,22 +95,22 @@
 
         <li class="nav-item-inner ms-1" role="presentation">
             <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                data-bs-toggle="tab" href="#byStation" aria-selected="false" role="tab" tabindex="-1">
+                data-bs-toggle="tab" href="#byStation" aria-selected="false" role="tab" tabindex="-1" id="byStationTab">
                 By Station</button>
         </li>
         <li class="nav-item-inner ms-1" role="presentation">
             <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                data-bs-toggle="tab" href="#byDepartment" aria-selected="false" role="tab" tabindex="-1">
+                data-bs-toggle="tab" href="#byDepartment" aria-selected="false" role="tab" tabindex="-1" id="departmentTab">
                 By Department</button>
         </li>
         <li class="nav-item-inner ms-1" role="presentation">
             <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                data-bs-toggle="tab" href="#terminatedStaff" aria-selected="false" role="tab" tabindex="-1">
+                data-bs-toggle="tab" href="#terminatedStaff" aria-selected="false" role="tab" tabindex="-1" id="terminateStaffTab">
                 Terminated Staff</button>
         </li>
         <li class="nav-item-inner ms-1" role="presentation">
             <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                data-bs-toggle="tab" href="#deletedStaff" aria-selected="false" role="tab" tabindex="-1">
+                data-bs-toggle="tab" href="#deletedStaff" aria-selected="false" role="tab" tabindex="-1" id="deletedStaffTab">
                 Deleted Staff</button>
         </li>
     </ul>
@@ -119,111 +119,18 @@
             @include('pages.apps.hr-module.staff-list.partials.staff-data')
         </div>
         <div class="tab-pane fade" id="byStation" role="tabpanel">
-            <ul class="nav nav-tabs nav-line-tabs" role="tablist">
-                <li class="nav-item-inner" role="presentation">
-                    <a role="tab" aria-selected="true" href="#byStation_all" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
-                        tabindex="-1"> All
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#byStation_airport" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-                        FRA
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#byStation_airport" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-                        DUS
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#byStation_airport" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-                        MUC
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#byStation_airport" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-                        HAM
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#byStation_airport" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-                        STR
-                        <span class="underline"></span>
-                    </a>
-                </li>
-            </ul>
-            <div class="tab-content mb-2">
-                <div class="tab-pane fade show active" id="byStation_all" role="tabpanel"
-                    aria-labelledby="flightsTab-tab">
-                    all station
-                </div>
-                <div class="tab-pane fade" id="byStation_airport" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    station
-                </div>
-            </div>
+             @include('pages.apps.hr-module.staff-list.partials.by-station')
+
         </div>
         <div class="tab-pane fade" id="byDepartment" role="tabpanel">
-            <ul class="nav nav-tabs nav-line-tabs" role="tablist">
-                <li class="nav-item-inner" role="presentation">
-                    <a role="tab" aria-selected="true" href="#byDepartment_all" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
-                        tabindex="-1"> All
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#byDepartment_airport" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-                        PHS
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#byDepartment_airport" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-                        SEC
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#byDepartment_airport" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-                        HDQ
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#byDepartment_airport" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-                        OCC
-                        <span class="underline"></span>
-                    </a>
-                </li>
-            </ul>
-            <div class="tab-content mb-2">
-                <div class="tab-pane fade show active" id="byDepartment_all" role="tabpanel"
-                    aria-labelledby="flightsTab-tab">
-                    all Department
-                </div>
-                <div class="tab-pane fade" id="byDepartment_airport" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    Department
-                </div>
-            </div>
+            @include('pages.apps.hr-module.staff-list.partials.by-department')
+
         </div>
         <div class="tab-pane fade" id="terminatedStaff" role="tabpanel">
+            @include('pages.apps.hr-module.staff-list.partials.terminated-staff')
         </div>
         <div class="tab-pane fade" id="deletedStaff" role="tabpanel">
+            @include('pages.apps.hr-module.staff-list.partials.deleted-staff')
         </div>
     </div>
 </x-default-layout>
@@ -232,6 +139,10 @@
 {{-- <script>
     const dataTable = new simpleDatatables.DataTable("#kt_table_handling_airports");
 </script> --}}
+
+
+
+
 <script>
     $(document).ready(function() {
         // Handle the search functionality
@@ -241,5 +152,103 @@
                 $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
             });
         });
+
+
+
+
+        // by Station
+        var byStationEmployeeTable;
+
+        $(document).on('click', '#byStationTab', function () {
+            initializeByStationEmployeeDataTable();
+        });
+
+        function initializeByStationEmployeeDataTable(airportId = null) {
+            if ($.fn.DataTable.isDataTable('#byStationEmployeeTable')) {
+                $('#byStationEmployeeTable').DataTable().destroy();
+            }
+
+            byStationEmployeeTable = $('#byStationEmployeeTable').DataTable({
+                processing: true,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: { leftColumns: 4 },
+                buttons: [
+                    {
+                        extend: 'excelHtml5',
+                        title: () => "Staff-List",
+                        filename: 'Staff-List_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: { columns: ':visible' }
+                    },
+                    { extend: 'csvHtml5', text: 'CSV', title: () => "Staff-List" },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Staff-List",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10];
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    { extend: 'copyHtml5', text: 'Copy to Clipboard', exportOptions: { columns: ':visible' } }
+                ],
+                ajax: {
+                    url: "{{ url('get-employee-data') }}",
+                    type: "GET",
+                    data: function (d) {
+                        d.airport_id = airportId; // Send airport ID in the request
+                    }
+                },
+                columns: [
+                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                    { data: 'picture', name: 'picture', orderable: false, searchable: false },
+                    { data: 'first_name', name: 'first_name' },
+                    { data: 'last_name', name: 'last_name' },
+                    { data: 'branch_id', name: 'branch_id' },
+                    { data: 'station', name: 'station' },
+                    { data: 'company', name: 'company' },
+                    { data: 'department', name: 'department' },
+                    { data: 'position', name: 'position' },
+                    { data: 'staff_no', name: 'staff_no' },
+                    { data: 'email', name: 'email' },
+                    { data: 'company_doj', name: 'company_doj' },
+                    { data: 'min_hours', name: 'min_hours' },
+                    { data: 'max_hours', name: 'max_hours' },
+                    { data: 'annual_leave', name: 'annual_leave' },
+                    { data: 'actions', name: 'actions', orderable: false, searchable: false }
+                ],
+            });
+        }
+
+        $(document).on('click', '.filter-airport', function () {
+            var airportId = $(this).data('id'); // Get airport ID
+
+            $('.filter-airport, .nav-link.subNav').removeClass('active').attr('aria-selected', 'false');
+
+            $(this).addClass('active').attr('aria-selected', 'true');
+
+            initializeByStationEmployeeDataTable(airportId); // Call function
+        });
+        $(document).on('click', '[href="#byStation_all"]', function () {
+            $('.filter-airport, .nav-link.subNav').removeClass('active').attr('aria-selected', 'false');
+
+            $(this).addClass('active').attr('aria-selected', 'true');
+
+            initializeByStationEmployeeDataTable(null);
+        });
+
+
+
     });
 </script>
