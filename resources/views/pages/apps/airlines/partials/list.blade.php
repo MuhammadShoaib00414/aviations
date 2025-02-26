@@ -118,20 +118,20 @@
                                     <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
                                         onclick="document.getElementById('secondFileInput').click();"
                                         data-bs-toggle="tooltip" data-bs-placement="bottom"
-                                        data-bs-custom-class="custom-tooltip" data-bs-title="Click here to upload image"
+                                        data-bs-custom-class="custom-tooltip" data-bs-title="Upload image"
                                         src="{{ $imagePath }}" alt="Uploaded Image">
                                         
                                         @if (!empty($airline->picture) && file_exists(public_path('storage/airline_img/' . $airline->picture)))
                                         <button type="button" id="delImage" class="deleteBtn rounded mt-2"
                                             data-user-id="{{ $id }}">
-                                            Delete Image
+                                           Remove Logo
                                         </button>
                                     @endif
                                 @else
                                     <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
                                         onclick="document.getElementById('secondFileInput').click();"
                                         data-bs-toggle="tooltip" data-bs-placement="bottom"
-                                        data-bs-custom-class="custom-tooltip" data-bs-title="Click here to upload image"
+                                        data-bs-custom-class="custom-tooltip" data-bs-title="Upload image"
                                         src="/path/to/default-image.png" alt="Default Image">
                                 @endif
 

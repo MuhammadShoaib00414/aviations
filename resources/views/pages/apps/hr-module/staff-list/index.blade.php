@@ -83,54 +83,155 @@
                 @endCan
             </div>
         </div>
-        <div class="col-sm-5 mt-1">
-            <div class="d-flex justify-content-end exportBtns pe-0">
-                @can('Staff Export')
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-exit-up fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Export
-                    </button>
-                @endCan
-                @can('Staff Clipboard')
-                    <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                        data-kt-menu="true">
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
-                        </div>
-                    </div>
-                @endCan
-            </div>
-        </div>
+
     </div>
+    <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
+        <li class="nav-item-inner px-0" role="presentation">
+            <button
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
+                data-bs-toggle="tab" href="#allCurrentStaff" aria-selected="true" role="tab" tabindex="-1">
+                All Current Staff</button>
+        </li>
+
+        <li class="nav-item-inner ms-1" role="presentation">
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                data-bs-toggle="tab" href="#byStation" aria-selected="false" role="tab" tabindex="-1">
+                By Station</button>
+        </li>
+        <li class="nav-item-inner ms-1" role="presentation">
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                data-bs-toggle="tab" href="#byDepartment" aria-selected="false" role="tab" tabindex="-1">
+                By Department</button>
+        </li>
+        <li class="nav-item-inner ms-1" role="presentation">
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                data-bs-toggle="tab" href="#terminatedStaff" aria-selected="false" role="tab" tabindex="-1">
+                Terminated Staff</button>
+        </li>
+        <li class="nav-item-inner ms-1" role="presentation">
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                data-bs-toggle="tab" href="#deletedStaff" aria-selected="false" role="tab" tabindex="-1">
+                Deleted Staff</button>
+        </li>
+    </ul>
     <div class="tab-content" id="myTabContent">
-        <div class="tab-pane fade show active" id="kt_tab_handling_airports" role="tabpanel">
+        <div class="tab-pane fade show active" id="allCurrentStaff" role="tabpanel">
             @include('pages.apps.hr-module.staff-list.partials.staff-data')
         </div>
-        <div class="tab-pane fade" id="kt_tab_handling_airlines" role="tabpanel">
+        <div class="tab-pane fade" id="byStation" role="tabpanel">
+            <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+                <li class="nav-item-inner" role="presentation">
+                    <a role="tab" aria-selected="true" href="#byStation_all" data-bs-toggle="tab"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
+                        tabindex="-1"> All
+                        <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-3" role="presentation">
+                    <a role="tab" aria-selected="false" href="#byStation_airport" data-bs-toggle="tab"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
+                        FRA
+                        <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-3" role="presentation">
+                    <a role="tab" aria-selected="false" href="#byStation_airport" data-bs-toggle="tab"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
+                        DUS
+                        <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-3" role="presentation">
+                    <a role="tab" aria-selected="false" href="#byStation_airport" data-bs-toggle="tab"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
+                        MUC
+                        <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-3" role="presentation">
+                    <a role="tab" aria-selected="false" href="#byStation_airport" data-bs-toggle="tab"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
+                        HAM
+                        <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-3" role="presentation">
+                    <a role="tab" aria-selected="false" href="#byStation_airport" data-bs-toggle="tab"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
+                        STR
+                        <span class="underline"></span>
+                    </a>
+                </li>
+            </ul>
+            <div class="tab-content mb-2">
+                <div class="tab-pane fade show active" id="byStation_all" role="tabpanel"
+                    aria-labelledby="flightsTab-tab">
+                    all station
+                </div>
+                <div class="tab-pane fade" id="byStation_airport" role="tabpanel" aria-labelledby="flightsTab-tab">
+                    station
+                </div>
+            </div>
         </div>
-        <div class="tab-pane fade" id="kt_tab_staff_locations" role="tabpanel">
+        <div class="tab-pane fade" id="byDepartment" role="tabpanel">
+            <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+                <li class="nav-item-inner" role="presentation">
+                    <a role="tab" aria-selected="true" href="#byDepartment_all" data-bs-toggle="tab"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
+                        tabindex="-1"> All
+                        <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-3" role="presentation">
+                    <a role="tab" aria-selected="false" href="#byDepartment_airport" data-bs-toggle="tab"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
+                        PHS
+                        <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-3" role="presentation">
+                    <a role="tab" aria-selected="false" href="#byDepartment_airport" data-bs-toggle="tab"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
+                        SEC
+                        <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-3" role="presentation">
+                    <a role="tab" aria-selected="false" href="#byDepartment_airport" data-bs-toggle="tab"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
+                        HDQ
+                        <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-3" role="presentation">
+                    <a role="tab" aria-selected="false" href="#byDepartment_airport" data-bs-toggle="tab"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
+                        OCC
+                        <span class="underline"></span>
+                    </a>
+                </li>
+            </ul>
+            <div class="tab-content mb-2">
+                <div class="tab-pane fade show active" id="byDepartment_all" role="tabpanel"
+                    aria-labelledby="flightsTab-tab">
+                    all Department
+                </div>
+                <div class="tab-pane fade" id="byDepartment_airport" role="tabpanel" aria-labelledby="flightsTab-tab">
+                    Department
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="terminatedStaff" role="tabpanel">
+        </div>
+        <div class="tab-pane fade" id="deletedStaff" role="tabpanel">
         </div>
     </div>
 </x-default-layout>
 
 <script src="{{ asset('hrm/assets/js/plugins/simple-datatables.js') }}"></script>
-<script>
+{{-- <script>
     const dataTable = new simpleDatatables.DataTable("#kt_table_handling_airports");
-</script>
+</script> --}}
 <script>
     $(document).ready(function() {
         // Handle the search functionality
