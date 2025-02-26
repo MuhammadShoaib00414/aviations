@@ -90,7 +90,7 @@
                     dom: 'lfrtip',
                     fixedHeader: true,
                     fixedColumns: {
-                        leftColumns: 2
+                        leftColumns: 4
                     },
                     scrollX: true,
 

@@ -253,12 +253,8 @@ class StaffController extends Controller
             'min_hours', 'max_hours', 'annual_leave','email','employee_id','airport_id','company_id','department_id',
             'user_id','gender','address','designation_id'
         ])
-            ->with([
-                'staffcompany:id,name',
-                'airport:id,iata_code',
-                'department:id,name',
-                'position:id,name',
-                'user:id,email,avatar,is_active,is_disable'
+            ->with(['staffcompany:id,name', 'airport:id,iata_code',
+                'department:id,name', 'position:id,name', 'user:id,email,avatar,is_active,is_disable'
             ]);
 
         if ($roleLevel > 2) {
@@ -279,7 +275,8 @@ class StaffController extends Controller
             $deleteUrl = route('hr.staff.destroy', $employee->id);
 
             if ($employee->user?->role?->role_level < $roleLevel) {
-                $editUrl = '#';
+//                $editUrl = '#';
+                $editUrl = $editUrl;
             }
 
             // Profile Image
@@ -287,11 +284,15 @@ class StaffController extends Controller
                 ? asset('uploads/avatar/' . $employee->user->avatar)
                 : asset('uploads/avatar/' . ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg'));
 
-            $picture = "<span class='theme-avtar'>
-                        <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1' title='Edit'>
-                            <img width='35' src='{$profileImage}' />
-                        </a>
-                    </span>";
+
+
+            $picture = "
+                <span class='theme-avtar'>
+                    <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
+                        <img id='blah' width='35' src='{$profileImage}' />
+                    </a>
+                </span>
+            ";
 
             // Action Buttons
             $isActive = $employee->user?->is_active == 1 && $employee->user?->is_disable == 1;
