@@ -86,24 +86,28 @@ class LeaveController extends Controller
                 $usedDays = $approvedLeaves->sum('total_leave_days');
                 $pendingDays = $pendingLeaves->sum('total_leave_days');
                 $balanceDays = $entitlementDays - $usedDays;
-
-                $formattedLeaves[] = [
-                    'DT_RowIndex' => count($formattedLeaves) + 1,
-                    'picture' => $user && $user->avatar
-                        ? '<img src="' . asset('uploads/avatar/' . $user->avatar) . '" style="width:20px; height:20px;" />'
-                        : '<img src="/assets/media/avatars/blank.png" style="width:20px; height:20px;" />',
-                    'first_name' => $employee->first_name ?? '',
-                    'last_name' => $employee->last_name ?? '',
-                    'station' => $airport->iata_code ?? '',
-                    'department' => $employee->department->name ?? '',
-                    'position' => $employee->designation->name ?? '',
-                    'work_type' => $employee->work_type ?? '',
-                    'leave_type' => $leaveType->title ?? '',
-                    'entitlement_days' => $entitlementDays,
-                    'used_days' => $usedDays,
-                    'pending_days' => $pendingDays,
-                    'balance_days' => $balanceDays
-                ];
+                $profileImage = $employee->user?->avatar
+                ? asset('uploads/avatar/' . $employee->user->avatar)
+                : asset('uploads/avatar/' . ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg'));
+            
+            $formattedLeaves[] = [
+                'DT_RowIndex' => count($formattedLeaves) + 1,
+                'picture' => $employee->user && $employee->user->avatar
+                    ? "<img src=\"{$profileImage}\" style=\"width:35px; height:35px;\" />"
+                    : "<img src=\"{$profileImage}\" style=\"width:35px; height:35px;\" />",
+                'first_name' => $employee->first_name ?? '',
+                'last_name' => $employee->last_name ?? '',
+                'station' => $airport->iata_code ?? '',
+                'department' => $employee->department->name ?? '',
+                'position' => $employee->designation->name ?? '',
+                'work_type' => $employee->work_type ?? '',
+                'leave_type' => $leaveType->title ?? '',
+                'entitlement_days' => $entitlementDays,
+                'used_days' => $usedDays,
+                'pending_days' => $pendingDays,
+                'balance_days' => $balanceDays
+            ];
+            
             }
         }
 
