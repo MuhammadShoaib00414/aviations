@@ -728,6 +728,7 @@
                         type: "GET",
 
                         success: function(data) {
+                            // console.log(data);
                             $("#editFlightNumberForm").html(data);
                             $('#updateFlightNumberForm [data-control="select2"]').select2({
                                 dropdownParent: "#editFlightNumberModal"
