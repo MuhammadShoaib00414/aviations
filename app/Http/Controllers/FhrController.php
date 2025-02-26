@@ -1,8 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Models\Admin\AirlineStaffOption;
-use App\Models\AirlineSetting;
+use File;
 use Carbon\Carbon;
 use App\Models\Fhr;
 use App\Models\Pts;
@@ -10,12 +9,14 @@ use App\Models\TRC;
 use App\Models\Admin\Flight;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airport;
+use App\Models\AirlineSetting;
 use App\Models\HRM\RosterService;
 use App\Exports\FlightReportExport;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Models\Admin\AirlineFhrField;
 use App\Models\Admin\AirlinePtsField;
 use App\Models\HRM\RosterServiceClient;
+use App\Models\Admin\AirlineStaffOption;
 use App\Http\Resources\FlightCommModalResource;
 
 class FhrController extends Controller
@@ -266,7 +267,10 @@ class FhrController extends Controller
     }
 
     public function fhrReportExport($id, Request $request){
-
+    // Validate the request
+    $request->validate([
+        'graphImage' => 'required|image|mimes:png,jpg,jpeg|max:2048',
+    ]);
         $flight =  Flight::with(
             'airline:id,name,iata,icao,callsign,picture',
             'departureAirport:id,country_id,name,city,icao_code,iata_code',
@@ -402,7 +406,17 @@ class FhrController extends Controller
             'totalFuelingMinute','totalLoadingMinute','totalUnloadingMinute','trc','staffs',
              'flight_details','staff_option','airline_operation_type'
         );
-
+        if (!file_exists(public_path('images'))) {
+            mkdir(public_path('images'), 0777, true);
+        }
+        $data['graphImage'] = $request->input('graphImage');
+    // Save graph image
+    if ($request->hasFile('graphImage')) {
+        $file = $request->file('graphImage');
+        $filename = 'graph_' . time() . '.' . $file->getClientOriginalExtension();
+        $file->move(public_path('images'), $filename);
+        $data['graphImage'] = public_path('images/' . $filename);
+    }
         // dd($data);
         return Excel::download(new FlightReportExport($data), 'FlightReport_' . now()->format('Ymd_His') . '.xlsx');
 
