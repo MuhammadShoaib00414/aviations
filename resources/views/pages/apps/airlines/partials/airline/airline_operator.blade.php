@@ -185,7 +185,7 @@
                     }
                 ],
                 order: [
-                    [2, 'asc']
+                    [1, 'asc']
                 ],
                 columnDefs: [{
                     targets: 1,
