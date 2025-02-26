@@ -1,6 +1,6 @@
 <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
     <li class="nav-item-inner" role="presentation">
-        <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative"
+        <a class="active nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative"
            role="tab" aria-selected="true" href="{{ url('/hr/leave-management') }}">
             All
             <span class="underline"></span>
@@ -50,7 +50,7 @@
                 </div>
             </div>
         </div>
-        <div class="data-table table-responsive  mt-3">
+        <div class="data-table table-responsive">
             <table class="table table-bordered border-dark mt-0 align-middle" id="entitlementTable">
                 <thead class="text-center">
                 <tr>
