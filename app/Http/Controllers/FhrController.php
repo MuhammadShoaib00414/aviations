@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use App\Models\Fhr;
 use App\Models\Pts;
 use App\Models\TRC;
+use Illuminate\Support\Str;
 use App\Models\Admin\Flight;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airport;
@@ -418,7 +419,7 @@ class FhrController extends Controller
         $data['graphImage'] = public_path('images/' . $filename);
     }
         // dd($data);
-        return Excel::download(new FlightReportExport($data), 'FlightReport_' . now()->format('Ymd_His') . '.xlsx');
+        return Excel::download(new FlightReportExport($data), 'FlightReport_' . now()->format('Ymd_His') . '_' . Str::random(6) . '.xlsx');
 
         // return view('pages.apps.airlines.partials.airline.fhr-detail-report',
         //     compact('flight', 'fhr','pts','totalCleaningTime','totalCateringMinute',

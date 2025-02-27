@@ -33,10 +33,32 @@ class FlightReportExport implements FromView, WithStyles, WithTitle
                     'color' => ['argb' => '000000'], // Black color for the border
                 ],
             ],
+            
         ];
+        $sheet->getStyle('A4:D13')->applyFromArray($styleArray);
+        $sheet->getStyle('F3:P13')->applyFromArray($styleArray);
 
-        // Apply border around the range (box around the entire table)
-        $sheet->getStyle('A4:D14')->applyFromArray($styleArray);
+        $styleArray = [
+            'borders' => [
+                'left' => [ 
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['argb' => '000000'], 
+                ],
+            ],
+        ];
+        
+        // $sheet->getStyle('F3:F14')->applyFromArray($styleArray); 
+
+        $styleArray = [
+            'borders' => [
+                'bottom' => [ 
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['argb' => '000000'], 
+                ],
+            ],
+        ];
+        
+        // $sheet->getStyle('F14:k14')->applyFromArray($styleArray);
 
 
         // Insert the image
@@ -45,15 +67,15 @@ class FlightReportExport implements FromView, WithStyles, WithTitle
             $drawing->setName('Graph');
             $drawing->setDescription('Graph');
             $drawing->setPath($this->data['graphImage']);
-            $drawing->setCoordinates('M4'); // Starting position
+            $drawing->setCoordinates('F34'); // Starting position
 
             // Set the image size to fit within the calculated area
             // $drawing->setWidth($totalWidth); // Use calculated width
             // $drawing->setHeight($totalHeight); // Use calculated height
 
             // Alternatively, set a fixed size (e.g., 400x300 pixels)
-            $drawing->setWidth(400);
-            $drawing->setHeight(300);
+            $drawing->setWidth(300);
+            $drawing->setHeight(200);
 
             $drawing->setWorksheet($sheet);
         }
