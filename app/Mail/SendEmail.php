@@ -12,13 +12,13 @@ use Illuminate\Queue\SerializesModels;
 class SendEmailTest extends Mailable
 {
     use Queueable, SerializesModels;
-
+    protected $data;
     /**
      * Create a new message instance.
      */
-    public function __construct()
+    public function __construct($data)
     {
-        //
+        $this->data = $data;
     }
 
     /**
@@ -27,7 +27,7 @@ class SendEmailTest extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Send Email Test',
+            subject: $this->data['subject'],
         );
     }
 

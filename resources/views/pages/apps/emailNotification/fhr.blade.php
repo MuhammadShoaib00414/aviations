@@ -1,4 +1,3 @@
-
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
@@ -13,10 +12,8 @@
             </ul>
         </div>
     </div>
-{{--    @can('Fhr Create')--}}
      <div class="add-search row align-items-center mt-md-1">
         <div class="add-button  col-11  col-lg-3  text-md-start mt-2">
-
             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 " data-bs-toggle="modal"
             data-bs-target="#createFhr" fdprocessedid="3g0xk">
                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
@@ -27,7 +24,7 @@
     <div class="row mt-2">
         <div class="col searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i  >
+                <i>
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
@@ -60,8 +57,8 @@
             </div>
         </div>
     </div>
-    <div class="data-table table-responsive  ">
-        <table class="table  dataTable mt-4 tableStandard">
+    <div class="data-table table-responsive">
+        <table class="table dataTable mt-4 tableStandard" id="fhr-table">
             <thead>
                 <tr>
                     <th class="text-nowrap align-middle px-5" rowspan="2">No</th>
@@ -82,46 +79,6 @@
                 </tr>
                 </tr>
             </thead>
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td class="text-nowrap">BA-FHR</td>
-                    <td class="text-nowrap"><img src="{{ asset('storage/airline_img/BA.png') }}" width="100px">
-                    </td>
-                    <td class="text-nowrap">
-                        <div class="d-flex"><p class="fw-bold w-35px mb-0">FRA</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
-                        <div class="d-flex"><p class="fw-bold w-35px mb-0">HAM</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
-                        <div class="d-flex"><p class="fw-bold w-35px mb-0">DUS</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
-                        <div class="d-flex"><p class="fw-bold w-35px mb-0">MUC</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero</div>
-                    </td>
-                    <td class="text-nowrap">180</td>
-                    <td class="text-center"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                            class="bi bi-x-lg text-danger w-15px h-15px" viewBox="0 0 16 16">
-                            <path
-                                d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-                        </svg></td>
-
-                    <td></td>
-                    <td class="text-nowrap">John Hana
-                    </td>
-                    <td class="text-nowrap">08 Aug 23 12:21
-                    </td>
-                    <td class="text-nowrap">John Hana
-                    </td>
-                    <td class="text-nowrap">08 Aug 23 12:21
-                    </td>
-                    <td>
-                        <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                             @can('Fhr Edit')
-                            <button type="button" class="editBtn rounded-start">Edit</button>
-                            @endcan
-                            @can('Fhr Delete')
-                            <button type="button" class="deleteBtn rounded-end">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-            </tbody>
         </table>
     </div>
     <div class="modal fade" id="createFhr" tabindex="-1" role="dialog" aria-hidden="true">
@@ -130,91 +87,285 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add FHR
+                        <span id="modal-title">Add FHR</span>
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <div class="modal-body py-2">
-                    <div class="row">
-                        <div class="col-sm-12 d-flex mt-4" >
-                            <label class="w-115px">Name</label>
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded " value="">
+                <form id="fhr-form">
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <input type="hidden" name="fhr_id" id="fhr_id">
+                            <div class="col-sm-12 d-flex mt-4" >
+                                <label class="w-115px">Name</label>
+                                <div class="input-group">
+                                    <input required="" type="text" name="name" id="fhr_name" autocomplete="off"
+                                        class="input rounded " value="">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-115px">Airline</label>
-                            <div class="input-group">
-                                <select class=" input rounded" >
-                                    <option value="">Select Airline</option>
-                                </select>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-115px">Airline</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded" name="airline_id" id="airline_id">
+                                        <option value="">Select Airline</option>
+                                        @foreach ($airlines as $airline)
+                                            <option value="{{ $airline->id }}" data-icao="{{ $airline->icao }}"
+                                                data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                                <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                                <span>{{ $airline->icao }}</span> | {{ $airline->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class=" w-90px mb-0">Station</label>
-                            <label class="mb-0">Recipients Email List (Separate Emails With Semicolon ';')</label>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class=" w-115px">FRA</label>
-                            <div class="input-group">
-                                <textarea required="" name="text" autocomplete="off" class="input rounded " rows="1"></textarea>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class=" w-90px mb-0">Station</label>
+                                <label class="mb-0">Recipients Email List (Separate Emails With Semicolon ';')</label>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class=" w-115px">HAM</label>
-                            <div class="input-group">
-                                <textarea required="" name="text" autocomplete="off" class="input rounded " rows="1"></textarea>
+                            @foreach($handling_airports as $airport)
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-115px">{{ $airport->iata_code }}</label>
+                                    <div class="input-group">
+                                        <textarea name="airpot_ids[][{{ $airport->id }}]" 
+                                                id="{{ strtolower($airport->iata_code) }}_emails" 
+                                                autocomplete="off" 
+                                                class="input rounded email-validation" 
+                                                rows="1"></textarea>
+                                    </div>
+                                    <span class="text-danger error-message" style="display: none; font-size: 14px; margin-left: 10px;">Invalid email format!</span>
+                                </div>
+                            @endforeach
+
+                        
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-115px">ATD (+mins)</label>
+                                <div class="input-group">
+                                    <input type="number" name="atd_minutes" id="atd_minutes" class="input rounded" value="0">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class=" w-115px">DUS</label>
-                            <div class="input-group">
-                                <textarea required="" name="text" autocomplete="off" class="input rounded " rows="1"></textarea>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class=" w-115px">Notes</label>
+                                <div class="input-group">
+                                    <textarea name="notes" id="notes" autocomplete="off" class="input rounded"></textarea>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class=" w-115px">MUC</label>
-                            <div class="input-group">
-                                <textarea required="" name="text" autocomplete="off" class="input rounded " rows="1"></textarea>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class=" w-115px">STR</label>
-                            <div class="input-group">
-                                <textarea required="" name="text" autocomplete="off" class="input rounded " rows="1"></textarea>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-115px">ATD (+mins)</label>
-                            <div class="input-group">
-                                <input class=" input rounded" >
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class=" w-115px">Notes</label>
-                            <div class="input-group">
-                                <textarea required="" name="text" autocomplete="off" class="input rounded "></textarea>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class=" w-115px">Disabled</label>
-                            <div class="input-group">
-                                <div class="form-check form-switch">
-                                    <input class="form-check-input border-dark border-opacity-50" type="checkbox" role="switch" id="flexSwitchCheckDefault2">
-                                  </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class=" w-115px">Disabled</label>
+                                <div class="input-group">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input border-dark border-opacity-50" type="checkbox" name="disabled" role="switch" id="disabled">
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
-                </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
-{{--    @endcan--}}
+
+    @push('scripts')
+    <script>
+$(document).ready(function() {
+    // Initialize DataTable
+    var table = $('#fhr-table').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: "{{ route('admin.FHR.index') }}",
+
+        columns: [
+            {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
+            {data: 'name', name: 'name'},
+            {data: 'airline_logo', name: 'airline_id', orderable: false},
+            {data: 'emails', name: 'emails', orderable: false},
+            {data: 'atd_minutes', name: 'atd_minutes'},
+            {data: 'disabled_icon', name: 'disabled', orderable: false},
+            {data: 'notes', name: 'notes'},
+            {data: 'updater.name', name: 'updater.name', defaultContent: ''},
+            {data: 'updated_at_formatted', name: 'updated_at', defaultContent: ''},
+            {data: 'creator.name', name: 'creator.name', defaultContent: ''},
+            {data: 'created_at_formatted', name: 'created_at', defaultContent: ''},
+            {data: 'actions', name: 'actions', orderable: false, searchable: false},
+        ]
+    });
+
+    // Search functionality
+    $('#handlingAirportSearch').on('keyup', function() {
+        table.search($(this).val()).draw();
+    });
+
+    // Form submission for creating/updating FHR
+    $('#fhr-form').on('submit', function(e) {
+        e.preventDefault();
+        var formData = $(this).serialize() + '&_token=' + '{{ csrf_token() }}';
+
+        var fhrId = $('#fhr_id').val();
+        var url = fhrId ? "{{ route('admin.FHR.update', ':id') }}".replace(':id', fhrId) : "{{ route('admin.FHR.store') }}";
+        var method = fhrId ? 'PUT' : 'POST';
+        $.ajax({
+            url: url,
+            method: method,
+            data: formData,
+            success: function(response) {
+                if (response.success) {
+                    $('#createFhr').modal('hide');
+                    table.ajax.reload();
+                    toastr.success(response.message);
+                }
+            },
+            error: function(xhr) {
+                if (xhr.status === 422) {
+                    var errors = xhr.responseJSON.errors;
+                    $.each(errors, function(key, value) {
+                        toastr.error(value[0]);
+                    });
+                } else {
+                    toastr.error('Something went wrong. Please try again.');
+                }
+            }
+        });
+    });
+
+    // Edit FHR
+    $(document).on('click', '.editBtn', function(e) {
+        e.preventDefault(); // Prevent any default action
+        
+        console.log('Edit button clicked');
+        var fhrId = $(this).data('id');
+        console.log('FHR ID:', fhrId);
+        
+        if (!fhrId) {
+            console.error('No data-id found on edit button');
+            toastr.error('Could not find record ID. Please refresh the page and try again.');
+            return;
+        }
+        
+        $('#modal-title').text('Edit FHR');
+        
+        // Show modal first to improve user experience
+        $('#createFhr').modal('show');
+        
+        // Now fetch the data
+        $.ajax({
+            url: "{{ route('admin.FHR.show', ':id') }}".replace(':id', fhrId),
+            method: 'GET',
+            beforeSend: function() {
+                console.log('Making AJAX request to:', "{{ route('admin.FHR.show', ':id') }}".replace(':id', fhrId));
+            },
+            success: function(response) {
+                console.log('Response received:', response);
+                
+                if (response.success) {
+                    var fhr = response.data;
+                    $('#fhr_id').val(fhr.id);
+                    $('#fhr_name').val(fhr.name);
+                    $('#airline_id').val(fhr.airline_id);
+                    $('#atd_minutes').val(fhr.atd_minutes);
+                    $('#notes').val(fhr.notes);
+                    $('#disabled').prop('checked', fhr.disabled == 1);
+                    
+                    // Clear all email fields first
+                    $('textarea[id$="_emails"]').val('');
+                    
+                    // Check if airpot_ids exists and is an array
+                    console.log('Airport IDs:', fhr.airpot_ids);
+                    
+                    if (fhr.airpot_ids && Array.isArray(fhr.airpot_ids)) {
+                        // Map airport IDs to their IATA codes for easier reference
+                        var airportMap = {};
+                        @foreach($handling_airports as $airport)
+                            airportMap['{{ $airport->id }}'] = '{{ strtolower($airport->iata_code) }}';
+                        @endforeach
+                        
+                        console.log('Airport mapping:', airportMap);
+                        
+                        // Process each airport email entry
+                        fhr.airpot_ids.forEach(function(item) {
+                            for (var airport_id in item) {
+                                if (airportMap[airport_id]) {
+                                    var iataCode = airportMap[airport_id];
+                                    var textareaId = '#' + iataCode + '_emails';
+                                    console.log('Setting value for', textareaId, 'to', item[airport_id]);
+                                    $(textareaId).val(item[airport_id]);
+                                }
+                            }
+                        });
+                    } else {
+                        console.error('No airpot_ids found in response or not an array');
+                    }
+                } else {
+                    console.error('Response indicated failure:', response.message);
+                    toastr.error(response.message || 'Failed to load FHR data');
+                    $('#createFhr').modal('hide');
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('AJAX Error:', status, error);
+                console.error('Response:', xhr.responseText);
+                toastr.error('Failed to load FHR data. Please try again.');
+            }
+        });
+    });
+
+    // Delete FHR
+    $(document).on('click', '.deleteBtn:not([data-bs-dismiss])', function() {
+        var fhrId = $(this).data('id');
+        
+        if (confirm('Are you sure you want to delete this FHR?')) {
+            $.ajax({
+                url: "{{ route('admin.FHR.destroy', ':id') }}".replace(':id', fhrId),
+                method: 'DELETE',
+                data: {
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function(response) {
+                    if (response.success) {
+                        table.ajax.reload();
+                        toastr.success(response.message);
+                    }
+                },
+                error: function() {
+                    toastr.error('Something went wrong. Please try again.');
+                }
+            });
+        }
+    });
+
+    // Reset form when modal is closed
+    $('#createFhr').on('hidden.bs.modal', function() {
+        $('#fhr-form')[0].reset();
+        $('#fhr_id').val('');
+        $('#modal-title').text('Add FHR');
+    });
+
+    // Open modal for creating new FHR
+    $('[data-bs-target="#createFhr"]').on('click', function() {
+        $('#fhr-form')[0].reset();
+        $('#fhr_id').val('');
+        $('#modal-title').text('Add FHR');
+    });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".email-validation").forEach(function (textarea) {
+            textarea.addEventListener("input", function () {
+                let emails = this.value.split(/[;, ]+/).map(e => e.trim()).filter(e => e !== ""); // Split by comma, semicolon, or space
+                let isValid = emails.every(email => /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email));
+
+                let errorMessage = this.closest('.d-flex').querySelector('.error-message');
+                if (!isValid && emails.length > 0) {
+                    errorMessage.style.display = "inline";
+                } else {
+                    errorMessage.style.display = "none";
+                }
+            });
+        });
+    });
+    </script>
+    @endpush
 </x-default-layout>
