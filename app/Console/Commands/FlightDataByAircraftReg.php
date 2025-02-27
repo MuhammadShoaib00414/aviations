@@ -48,7 +48,7 @@ class FlightDataByAircraftReg extends Command
         }
 
         $host = $_SERVER['HTTP_HOST'];
-        if ($host == "avsysdev.com") {
+        if ($host == "dh.avsysdev.com") {
             //New logic
             $startDate = Carbon::yesterday()->startOfDay();
             $endDate = Carbon::today()->endOfDay();
