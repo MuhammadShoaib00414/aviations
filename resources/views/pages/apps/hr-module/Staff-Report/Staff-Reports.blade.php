@@ -1295,7 +1295,10 @@
             $('#department_id').val(null).trigger('change');
             $('#monthSelect').val(null).trigger('change');
 
-
+            // Reset the stored form data for all tabs
+            $('a[data-bs-toggle="tab"]').each(function() {
+                $(this).removeData('form-data');
+            });
             // Clear datepickers
             $('#from_date, #to_date').val('');
 
@@ -1311,7 +1314,9 @@
         // Submit the form on button click
         $('#FilterReportForm').on('submit', function(e) {
             e.preventDefault();
-
+            $('a[data-bs-toggle="tab"]').each(function() {
+                $(this).removeData('form-data');
+            });
             // Collect form data with conditional checks for checkboxes
             var formData = {
                 airline_id: $('#airline_id').val(),
