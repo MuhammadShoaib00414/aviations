@@ -1015,8 +1015,10 @@ class StaffReportController extends Controller
 
         if ($request->filled('airline_id')) {
             $query->whereIn('airline_id', $airline_id);
-        } else {
-            $query->whereNotNull('airline_id');
+        }
+
+        if ($request->filled('airport_id')) {
+            $query->where('airport_id', $request->airport_id);
         }
 
         $query->when($request->filled(['from_date', 'to_date']), function ($q) use ($request) {
@@ -1121,6 +1123,11 @@ class StaffReportController extends Controller
                 ->where('roster_type_id', 1);
         }
 
+        if ($request->filled('airport_id')) {
+            $query->where('airport_id', $request->airport_id);
+        }
+
+
 
         $query->when($request->filled(['from_date', 'to_date']), function ($q) use ($request) {
             $q->whereBetween('date', [
@@ -1219,6 +1226,10 @@ class StaffReportController extends Controller
         if ($request->filled('airline_id')) {
             $query->whereIn('airline_id', $airline_id)
                 ->where('roster_type_id', 1);
+        }
+
+        if ($request->filled('airport_id')) {
+            $query->where('airport_id', $request->airport_id);
         }
 
 
