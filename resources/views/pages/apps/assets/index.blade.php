@@ -2113,6 +2113,7 @@
                         },
                         {
                             data: 'action',
+                            class:'text-center',
                             name: 'action',
                             render: function(data, type, row) {
                                 // Check if the asset is assigned
@@ -3068,6 +3069,7 @@
                         },
                         {
                             data: 'action',
+                            class:'text-center',
                             name: 'action',
                             render: function(data, type, row) {
 
