@@ -51,12 +51,7 @@
     </div>
     <h3 class="text-center mt-5">Flight Handling Report (FHR)</h3>
     <div class="row mt-4 justify-content-between px-8 align-items-center">
-        <div class="col-2">
-            @if ($flight && $flight->airline->picture)
-                <img class="logo-img w-125px" src="{{ asset('storage/airline_img/' . $flight->airline->picture) }}"
-                    alt="{{ $flight->airline->name }}">
-            @endif
-        </div>
+
         <div class="col-6">
             <div class="d-flex justify-content-between">
                 <div class=" fs-7">
@@ -439,7 +434,7 @@
                                                     </tr>
                                                     <tr>
                                                         <td class="fs-xxl-7 fs-lg-8">A/C Type</td>
-                                                        <td class="fs-xxl-7 fs-lg-8">{{ $flight->aircraftType->icao }}
+                                                        <td class="fs-xxl-7 fs-lg-8">{{ $flight['aircraftType']['icao'] ?? 'N/A' }}
                                                         </td>
                                                     </tr>
                                                     <tr>

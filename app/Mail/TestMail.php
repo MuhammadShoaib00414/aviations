@@ -10,15 +10,27 @@ class TestMail extends Mailable
 {
     use Queueable, SerializesModels;
 
+    protected $content;
 
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    public function __construct()
+    public function __construct($content = null)
     {
+        $this->content = $content;
+    }
 
+    /**
+     * Set the email content.
+     *
+     * @param string $content
+     * @return void
+     */
+    public function setContent($content)
+    {
+        $this->content = $content;
     }
 
     /**
@@ -26,8 +38,13 @@ class TestMail extends Mailable
      *
      * @return $this
      */
-    public function build()
-    {
-        return $this->markdown('email.test_email')->subject('Nice Subject - '.env('APP_NAME'));
-    }
+// TestMail.php - build method
+public function build()
+{
+    $mailContent = $this->content ?? "No content available for this report.";
+    
+    return $this->markdown('email.test_email')
+                ->subject('Flight Handling Report - ' . env('APP_NAME'))
+                ->with(['content' => $mailContent]);
+}
 }

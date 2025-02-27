@@ -106,9 +106,34 @@ use App\Http\Controllers\Admin\AdminFlightNumberController;
 
 Auth::routes();
 
+// Route::get('email-test', function () {
+//     $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
+//     $flights = \App\Models\Admin\Flight::whereNotNull('atd')->orderBy('id','DESC')->get();
+//     foreach ($flights as $key => $flight) {
+//         $handling_airport_id = "";
+//         if (in_array($flight->arrival_airport_id, $h_airports)) {
+//             $handling_airport_id = $flight->arrival_airport_id;
+//         } elseif (in_array($flight->departure_airport_id, $h_airports)) {
+//             $handling_airport_id = $flight->departure_airport_id;
+//         }
+//         if (!empty($handling_airport_id)) {
+//             $EmailNotificationFhr = \App\Models\EmailNotificationFhr::where(['airline_id' => $flight->airline_id,'airport_id' => $handling_airport_id])->first();
+//             if (!empty($EmailNotificationFhr)) {
+//                 $details['email']   =   json_decode($EmailNotificationFhr->emails);
+//                 $details['delay']   =   $EmailNotificationFhr->atd_mintues;
+//                 // $details['email'] = 'fahadcse8820@gmail.com';
+//                 dispatch(new App\Jobs\SendEmailJob($details));
+//                 dd('done');
+//             }
+        
+//         }
+//     }
+// });
+
 Route::get('email-test', function () {
     $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
-    $flights = \App\Models\Admin\Flight::whereNotNull('atd')->orderBy('id','DESC')->get();
+    $flights = \App\Models\Admin\Flight::whereNotNull('atd')->orderBy('id', 'DESC')->get();
+
     foreach ($flights as $key => $flight) {
         $handling_airport_id = "";
         if (in_array($flight->arrival_airport_id, $h_airports)) {
@@ -116,16 +141,57 @@ Route::get('email-test', function () {
         } elseif (in_array($flight->departure_airport_id, $h_airports)) {
             $handling_airport_id = $flight->departure_airport_id;
         }
+
         if (!empty($handling_airport_id)) {
-            $EmailNotificationFhr = \App\Models\EmailNotificationFhr::where(['airline_id' => $flight->airline_id,'airport_id' => $handling_airport_id])->first();
+            $EmailNotificationFhr = \App\Models\EmailNotificationFhr::where([
+                'airline_id' => $flight->airline_id,
+                'airport_id' => $handling_airport_id
+            ])->first();
+
             if (!empty($EmailNotificationFhr)) {
-                $details['email']   =   json_decode($EmailNotificationFhr->emails);
-                $details['delay']   =   $EmailNotificationFhr->atd_mintues;
-                // $details['email'] = 'fahadcse8820@gmail.com';
+                // Get FHR Report Data
+                $fhrReportData = app('App\Http\Controllers\FhrController')->fhrReport($flight->id, new \Illuminate\Http\Request());
+
+                // Convert FHR Report Data to Array (with null checks)
+                $fhrReportDataArray = [
+                    'flight' => $fhrReportData->flight->toArray(),
+                    'fhr' => $fhrReportData->fhr ? $fhrReportData->fhr->toArray() : [],
+                    'pts' => $fhrReportData->pts ? $fhrReportData->pts->toArray() : [],
+                    'totalTimeOnLand' => $fhrReportData->totalTimeOnLand,
+                    'totalCleaningTime' => $fhrReportData->totalCleaningTime,
+                    'totalBoardingTime' => $fhrReportData->totalBoardingTime,
+                    'inbound_pairing_flight' => $fhrReportData->inbound_pairing_flight ? $fhrReportData->inbound_pairing_flight->toArray() : null,
+                    'outbound_pairing_flight' => $fhrReportData->outbound_pairing_flight ? $fhrReportData->outbound_pairing_flight->toArray() : null,
+                    'totalFuelingTime' => $fhrReportData->totalFuelingTime,
+                    'totalLoadingTime' => $fhrReportData->totalLoadingTime,
+                    'totalUnloadingTime' => $fhrReportData->totalUnloadingTime,
+                    'totalCateringTime' => $fhrReportData->totalCateringTime,
+                    'totalLandMinute' => $fhrReportData->totalLandMinute,
+                    'totalCleaningMinute' => $fhrReportData->totalCleaningMinute,
+                    'totalBoardingMinute' => $fhrReportData->totalBoardingMinute,
+                    'totalFuelingMinute' => $fhrReportData->totalFuelingMinute,
+                    'totalLoadingMinute' => $fhrReportData->totalLoadingMinute,
+                    'totalUnloadingMinute' => $fhrReportData->totalUnloadingMinute,
+                    'trc' => $fhrReportData->trc ? $fhrReportData->trc->toArray() : [],
+                    'staffs' => $fhrReportData->staffs ? $fhrReportData->staffs->toArray() : [],
+                    'flight_details' => $fhrReportData->flight_details,
+                    'staff_option' => $fhrReportData->staff_option ? $fhrReportData->staff_option->toArray() : null,
+                    'airline_operation_type' => $fhrReportData->airline_operation_type,
+                ];
+                // dd($fhrReportDataArray);
+
+                // Prepare Email Details
+                $details = [
+                    'email' => json_decode($EmailNotificationFhr->emails),
+                    'delay' => $EmailNotificationFhr->atd_mintues,
+                    'flight_id' => $flight->id,
+                    'fhr_report_data' => $fhrReportDataArray, // Pass serializable data only
+                ];
+
+                // Dispatch Email Job
                 dispatch(new App\Jobs\SendEmailJob($details));
                 dd('done');
             }
-        
         }
     }
 });
