@@ -106,9 +106,7 @@
 
 
                 $(document).on('click', '#entitlementTab', function () {
-                    if ($.fn.DataTable.isDataTable('#entitlementTable')) {
-                        $('#entitlementTable').DataTable().destroy();
-                    }
+                    entitlementsTable.ajax.reload();
                 });
 
                 $(document).on('click', '.filter-airport', function () {
@@ -446,10 +444,19 @@
                 }
 
 
-                $('.date-filter-form').on('submit', function (e) {
-                    e.preventDefault(); // Prevent the form from refreshing the page
-                    pendingLeaveTable.ajax.reload(); // Reload DataTable with new filter
-                });
+                // $('.date-filter-form').on('submit', function (e) {
+                //     e.preventDefault();
+                //     pendingLeaveTable.ajax.reload();
+                //     overrideLeaveTable.ajax.reload();
+                //     inLineLeaveTable.ajax.reload();
+                //     approvedLeaveTable.ajax.reload();
+                //     declinedLeaveTable.ajax.reload();
+                //     voidLeaveTable.ajax.reload();
+                //     allLeaveTable.ajax.reload();
+                // });
+
+
+
 
                 // End of Pending Leave Table
 
@@ -483,6 +490,10 @@
                         ajax: {
                             url: "{{ url('override-leaves') }}",
                             type: "GET",
+                            data: function (d) {
+                                d.from_date = $('input[name="from_date"]').val();
+                                d.to_date = $('input[name="to_date"]').val();
+                            }
                         },
                         columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
@@ -533,6 +544,10 @@
                         ajax: {
                             url: "{{ url('inline-leaves') }}",
                             type: "GET",
+                            data: function (d) {
+                                d.from_date = $('input[name="from_date"]').val();
+                                d.to_date = $('input[name="to_date"]').val();
+                            }
                         },
                         columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
@@ -582,6 +597,10 @@
                         ajax: {
                             url: "{{ url('approved-leaves') }}",
                             type: "GET",
+                            data: function (d) {
+                                d.from_date = $('input[name="from_date"]').val();
+                                d.to_date = $('input[name="to_date"]').val();
+                            }
                         },
                         columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
@@ -631,6 +650,10 @@
                         ajax: {
                             url: "{{ url('declined-leaves') }}",
                             type: "GET",
+                            data: function (d) {
+                                d.from_date = $('input[name="from_date"]').val();
+                                d.to_date = $('input[name="to_date"]').val();
+                            }
                         },
                         columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
@@ -680,6 +703,10 @@
                         ajax: {
                             url: "{{ url('void-leaves') }}",
                             type: "GET",
+                            data: function (d) {
+                                d.from_date = $('input[name="from_date"]').val();
+                                d.to_date = $('input[name="to_date"]').val();
+                            }
                         },
                         columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
@@ -728,6 +755,10 @@
                         ajax: {
                             url: "{{ url('all-leaves') }}",
                             type: "GET",
+                            data: function (d) {
+                                d.from_date = $('input[name="from_date"]').val();
+                                d.to_date = $('input[name="to_date"]').val();
+                            }
                         },
                         columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
@@ -746,6 +777,46 @@
                         order: [[1, 'asc']],
                     });
                 }
+
+                $('.date-filter-form').on('submit', function (e) {
+                    e.preventDefault();
+
+                    let fromDate = $('input[name="from_date"]').val();
+                    let toDate = $('input[name="to_date"]').val();
+
+                    function reloadTable(table) {
+                        if ($.fn.DataTable.isDataTable(table)) {
+                            $(table).DataTable().ajax.reload(null, false); // False means pagination reset نہ ہو
+                        }
+                    }
+
+                    reloadTable('#pendingLeaveTable');
+                    reloadTable('#overrideLeaveTable');
+                    reloadTable('#inLineLeaveTable');
+                    reloadTable('#approvedLeaveTable');
+                    reloadTable('#declinedLeaveTable');
+                    reloadTable('#voidLeaveTable');
+                    reloadTable('#allLeaveTable');
+                });
+
+                $('#resetFilters').on('click', function () {
+                    $('input[name="from_date"]').val('');
+                    $('input[name="to_date"]').val('');
+
+                    function reloadTable(table) {
+                        if ($.fn.DataTable.isDataTable(table)) {
+                            $(table).DataTable().ajax.reload(null, false);
+                        }
+                    }
+
+                    reloadTable('#pendingLeaveTable');
+                    reloadTable('#overrideLeaveTable');
+                    reloadTable('#inLineLeaveTable');
+                    reloadTable('#approvedLeaveTable');
+                    reloadTable('#declinedLeaveTable');
+                    reloadTable('#voidLeaveTable');
+                    reloadTable('#allLeaveTable');
+                });
 
             });
 

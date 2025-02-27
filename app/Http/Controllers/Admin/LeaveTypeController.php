@@ -18,7 +18,8 @@ class LeaveTypeController extends Controller
     {
         if (\Auth::user()->can('Leave Type')) {
 
-            $leaveTypes = LeaveType::where('created_by', '=', \Auth::user()->id)->get();
+//            $leaveTypes = LeaveType::where('created_by', '=', \Auth::user()->id)->get();
+            $leaveTypes = LeaveType::all();
 
             return view('pages.apps.leave-type.index', compact('leaveTypes'));
         } else {
@@ -70,7 +71,7 @@ class LeaveTypeController extends Controller
 
     public function update(Request $request, LeaveType $leaveType)
     {
-        if (\Auth::user()->can('Edit Leave Type')) {
+//        if (\Auth::user()->can('Edit Leave Type')) {
             if ($leaveType->created_by == \Auth::id()) {
                 $validator = \Validator::make(
                     $request->all(),
@@ -94,9 +95,9 @@ class LeaveTypeController extends Controller
                  } else {
                 return redirect()->back()->with('error', __('Permission denied.'));
             }
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+//        } else {
+//            return redirect()->back()->with('error', __('Permission denied.'));
+//        }
     }
 
     public function destroy(LeaveType $leaveType,$id)
