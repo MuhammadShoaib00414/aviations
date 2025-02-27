@@ -280,6 +280,12 @@ class Employee extends Model
     {
         return $this->hasMany(Position::class, 'parent_id')->with('children','employees','employee');
     }
+    
+    
+    public function staffSequence()
+    {
+        return $this->hasMany(staffSequence::class, 'employee_id');
+    }
 
     public function department()
     {

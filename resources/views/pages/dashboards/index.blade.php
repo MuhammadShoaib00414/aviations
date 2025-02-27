@@ -1779,16 +1779,6 @@
             if (stationCharts[id]) {
                 stationCharts[id].destroy();
             }
-
-            // var chart = {
-            //     self: null,
-            //     rendered: false
-            // };
-
-            // if (chart.rendered) {
-            //     chart.self.destroy();
-            // }
-
             var element = document.getElementById(id);
 
             if (!element) {
@@ -1932,69 +1922,6 @@
             }, 100);
         }
 
-        // function loadOTPGraph(data) {
-        //     var chartElement = document.getElementById("kt_charts_widget_603");
-        //     if (!chartElement) return;
-        //
-        //
-        //     if (chartElement.chartInstance) {
-        //         chartElement.chartInstance.destroy();
-        //     }
-        //
-        //     var options = {
-        //         series: [{
-        //             name: 'Flights',
-        //             data: data || [0, 0, 0, 0] // Default values if no data provided
-        //         }],
-        //         chart: {
-        //             type: 'bar',
-        //             height: 350
-        //         },
-        //         plotOptions: {
-        //             bar: {
-        //                 borderRadius: 5,
-        //                 distributed: true, // Each bar has a unique color
-        //                 vertical: true,
-        //                 barHeight: 50
-        //             }
-        //         },
-        //         colors: ['#50CD89', '#3E97FF', '#FFC700', '#F1416C'], // Green, Blue, Yellow, Red
-        //         xaxis: {
-        //             categories: ["On-Time", "Within 15 min", "Within 30 min", "Above 1 hr"],
-        //             labels: {
-        //                 style: {
-        //                     colors: ['#50CD89', '#3E97FF', '#FFC700', '#F1416C'],
-        //                     fontSize: '12px',
-        //                     fontWeight: '600'
-        //                 }
-        //             }
-        //         },
-        //         yaxis: {
-        //             labels: {
-        //                 style: {
-        //                     fontSize: '12px',
-        //                     fontWeight: '600'
-        //                 }
-        //             }
-        //         },
-        //         tooltip: {
-        //             style: {
-        //                 fontSize: '12px'
-        //             },
-        //             y: {
-        //                 formatter: function (val) {
-        //                     return val + ' Flights';
-        //                 }
-        //             }
-        //         }
-        //     };
-        //
-        //     var chart = new ApexCharts(chartElement, options);
-        //     chart.render();
-        //
-        //     // Store chart instance for future destruction
-        //     chartElement.chartInstance = chart;
-        // }
 
         function loadOTPGraph(data) {
             var chartElement = document.getElementById("kt_charts_widget_603");
@@ -2026,7 +1953,7 @@
                         borderRadius: 0,
                         vertical: true,
                         distributed: true, // Unique color per bar
-                        barHeight: 50,
+                        barHeight: 20,
                         dataLabels: {
                             position: 'bottom' // Consistent with KTChartsWidget6
                         }
@@ -2119,6 +2046,14 @@
     </script>
 
     <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+
         const $fileInput = $('.file-input');
         const $droparea = $('.file-drop-area');
         const $delete = $('.item-delete');

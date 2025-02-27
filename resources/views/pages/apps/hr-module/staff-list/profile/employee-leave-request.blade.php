@@ -454,7 +454,7 @@
                     <tbody>
                     @if(count($reviewOverridenLeaves) == 0)
                         <tr>
-                            <td colspan="9" class="text-center"> No review overriden leave requests found.</td>
+                            <td colspan="12" class="text-center"> No review overriden leave requests found.</td>
                         </tr>
                     @else
                         @php $i = 1; @endphp
@@ -683,7 +683,7 @@
 
                             </tr>
                         @endforeach
-                    @endif`
+                    @endif
                     </tbody>
                 </table>
 
@@ -713,7 +713,7 @@
                     <tbody>
                     @if(count($approvedLeaves) == 0)
                         <tr>
-                            <td colspan="9" class="text-center">No approved leave requests found.</td>
+                            <td colspan="12" class="text-center">No approved leave requests found.</td>
                         </tr>
                     @else
                         @php $i = 1;
@@ -1736,7 +1736,7 @@
             var tbody = $('#leaveDetailsTable');
 
             // Show loading indicator
-            tbody.html('<tr><td colspan="9" class="text-center">Loading...</td></tr>');
+            tbody.html('<tr><td colspan="12" class="text-center">Loading...</td></tr>');
 
             $.ajax({
                 url: '/hr/leave-management/details/' + leaveId,
@@ -1790,13 +1790,13 @@
                             ' - ' + response.end_date);
                     } else {
                         tbody.html(
-                            '<tr><td colspan="9" class="text-center">No record found for this leave request.</td></tr>'
+                            '<tr><td colspan="12" class="text-center">No record found for this leave request.</td></tr>'
                         );
                     }
                 },
                 error: function(xhr, status, error) {
                     tbody.html(
-                        '<tr><td colspan="9" class="text-center text-danger">Failed to load leave details: ' +
+                        '<tr><td colspan="12" class="text-center text-danger">Failed to load leave details: ' +
                         error + '</td></tr>');
                 }
             });

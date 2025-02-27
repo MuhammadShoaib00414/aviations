@@ -171,10 +171,10 @@ class AirlineController extends Controller
                 // }
                 $period             =   $request->period;
                 $filterCriteria     =   $request->filterCriteria;
-                $dateFrom           =   $request->date_from??'';
-                $dateTo             =   $request->date_to??'';
-                $months             =   $request->month??'';
-                $years              =   $request->year??'';
+                $dateFrom           =   $request->date_from ?? '';
+                $dateTo             =   $request->date_to ?? '';
+                $months             =   $request->month ?? '';
+                $years              =   $request->year ?? '';
 
                 $headers    =   [];
 
@@ -231,23 +231,23 @@ class AirlineController extends Controller
                             $headers[]  =   'Total';
                             $headers[]  =   'Total Flights';
                             //For grand totals
-                                $grand_total_array = [
-                                    'id' => '',
-                                    'name' => '',
-                                    'airport_name' => '',
-                                    'iata' => '',
-                                        'icao' => '',
-                                    'Airports' => '',
-                                    'Total'  =>  '<strong>Grand Total</strong>',
-                                    'Total Flights' => 0,
-                                ];
+                            $grand_total_array = [
+                                'id' => '',
+                                'name' => '',
+                                'airport_name' => '',
+                                'iata' => '',
+                                'icao' => '',
+                                'Airports' => '',
+                                'Total'  =>  '<strong>Grand Total</strong>',
+                                'Total Flights' => 0,
+                            ];
 
-                                foreach ($date_ranges as $date_range) {
-                                    $fromDateCarbon = Carbon::parse($date_range['fromDate']);
+                            foreach ($date_ranges as $date_range) {
+                                $fromDateCarbon = Carbon::parse($date_range['fromDate']);
 
-                                    $monthKey = $fromDateCarbon->format('M') . ', ' . $fromDateCarbon->format('Y');
-                                    $grand_total_array[$monthKey]     =   0;
-                                }
+                                $monthKey = $fromDateCarbon->format('M') . ', ' . $fromDateCarbon->format('Y');
+                                $grand_total_array[$monthKey]     =   0;
+                            }
                             //For grand totals
 
                             foreach ($airlines as $airline) {
@@ -269,23 +269,23 @@ class AirlineController extends Controller
 
                                 if (isset($airports) && count($airports) > 0) {
                                     //For totals
-                                        $total_array = [
-                                            'id' => '',
-                                            'name' => '',
-                                            'airport_name' => '',
-                                            'iata' => '',
-                                                'icao' => '',
-                                            'Airports' => '',
-                                            'Total'  =>  '<strong>Total</strong>',
-                                            'Total Flights' => 0,
-                                        ];
+                                    $total_array = [
+                                        'id' => '',
+                                        'name' => '',
+                                        'airport_name' => '',
+                                        'iata' => '',
+                                        'icao' => '',
+                                        'Airports' => '',
+                                        'Total'  =>  '<strong>Total</strong>',
+                                        'Total Flights' => 0,
+                                    ];
 
-                                        foreach ($date_ranges as $date_range) {
-                                            $fromDateCarbon = Carbon::parse($date_range['fromDate']);
+                                    foreach ($date_ranges as $date_range) {
+                                        $fromDateCarbon = Carbon::parse($date_range['fromDate']);
 
-                                            $monthKey = $fromDateCarbon->format('M') . ', ' . $fromDateCarbon->format('Y');
-                                            $total_array[$monthKey]     =   0;
-                                        }
+                                        $monthKey = $fromDateCarbon->format('M') . ', ' . $fromDateCarbon->format('Y');
+                                        $total_array[$monthKey]     =   0;
+                                    }
                                     //For totals
 
                                     foreach ($airports as $airport) {
@@ -308,7 +308,7 @@ class AirlineController extends Controller
                                                 ->where('airline_id', $airline->id)
                                                 ->where(function ($query) use ($date_range) {
                                                     $query->where('scheduled_arrival_time', '>=', $date_range['fromDate'])
-                                                    ->where('scheduled_departure_time', '<=', $date_range['toDate']);
+                                                        ->where('scheduled_departure_time', '<=', $date_range['toDate']);
                                                 })
                                                 ->where('status', 'Active')
                                                 ->whereNotNull('airline_id')
@@ -328,7 +328,7 @@ class AirlineController extends Controller
                                                 ->count();
 
                                             if ($count > 0) {
-                                                if (!in_array($monthKey,$headers)) {
+                                                if (!in_array($monthKey, $headers)) {
                                                     $headers[]  =   $monthKey;
                                                 }
                                                 $airportRow[$monthKey] = $count;
@@ -373,7 +373,7 @@ class AirlineController extends Controller
                                 'groupByAirport'    =>  $groupByAirport,
                             ];
 
-                            $tableHtml = view('pages.apps.airlines.table.reports',$data)->render();
+                            $tableHtml = view('pages.apps.airlines.table.reports', $data)->render();
                             return response()->json(['html' => $tableHtml]);
                         } else {
                             $totals = ['flights_count' => 0];
@@ -385,7 +385,7 @@ class AirlineController extends Controller
                             }
 
 
-                            $monthlyData = $airlines->map(function ($airline) use ($date_ranges, $h_airports, $request, &$totals,&$headers) {
+                            $monthlyData = $airlines->map(function ($airline) use ($date_ranges, $h_airports, $request, &$totals, &$headers) {
                                 $airline_name = $airline->name;
                                 $icao = $airline->icao;
                                 $iata = $airline->iata;
@@ -407,7 +407,7 @@ class AirlineController extends Controller
                                         ->where('airline_id', $airline->id)
                                         ->where(function ($query) use ($date_range) {
                                             $query->where('scheduled_arrival_time', '>=', $date_range['fromDate'])
-                                            ->where('scheduled_departure_time', '<=', $date_range['toDate']);
+                                                ->where('scheduled_departure_time', '<=', $date_range['toDate']);
                                         })
                                         ->where('status', 'Active')
                                         ->whereNull('deleted_at')
@@ -419,7 +419,7 @@ class AirlineController extends Controller
                                             } else {
                                                 $query->where(function ($q) use ($h_airports) {
                                                     $q->whereIn('arrival_airport_id', $h_airports)
-                                                      ->orWhereIn('departure_airport_id', $h_airports);
+                                                        ->orWhereIn('departure_airport_id', $h_airports);
                                                 });
                                             }
                                         })
@@ -427,7 +427,7 @@ class AirlineController extends Controller
 
                                     // Only add the month key if the count is greater than 0
                                     if ($count > 0) {
-                                        if (!in_array($monthKey,$headers)) {
+                                        if (!in_array($monthKey, $headers)) {
                                             $headers[]  =   $monthKey;
                                         }
                                         $data[$monthKey] = $count;
@@ -446,13 +446,13 @@ class AirlineController extends Controller
                             $formattedTotals = array_map(function ($value) {
                                 if ($value > 0) {
                                     // code...
-                                return is_numeric($value) ? '<strong>' . $value . '</strong>' : $value;
+                                    return is_numeric($value) ? '<strong>' . $value . '</strong>' : $value;
                                 }
                             }, $totals);
 
                             if (count($monthlyData) > 0) {
                                 $monthlyData->push(array_merge(
-                                    ['id' => '', 'name' => '',  'iata' => '','icao' => '<strong>Total</strong>'],
+                                    ['id' => '', 'name' => '',  'iata' => '', 'icao' => '<strong>Total</strong>'],
                                     $formattedTotals
                                 ));
                             }
@@ -475,7 +475,7 @@ class AirlineController extends Controller
                                 'groupByAirport'    =>  $groupByAirport,
                             ];
 
-                            $tableHtml = view('pages.apps.airlines.table.reports',$data)->render();
+                            $tableHtml = view('pages.apps.airlines.table.reports', $data)->render();
                             return response()->json(['html' => $tableHtml]);
                         }
                         break;
@@ -560,20 +560,20 @@ class AirlineController extends Controller
                             $headers[]  =   'Total';
                             $headers[]  =   'Total Flights';
                             //For grand totals
-                                $grand_total_array = [
-                                    'id' => '',
-                                    'name' => '',
-                                    'airport_name' => '',
-                                    'iata' => '',
-                                        'icao' => '',
-                                    'Airports' => '',
-                                    'Total'  =>  '<strong>Grand Total</strong>',
-                                    'Total Flights' => 0,
-                                ];
+                            $grand_total_array = [
+                                'id' => '',
+                                'name' => '',
+                                'airport_name' => '',
+                                'iata' => '',
+                                'icao' => '',
+                                'Airports' => '',
+                                'Total'  =>  '<strong>Grand Total</strong>',
+                                'Total Flights' => 0,
+                            ];
 
-                                foreach ($quarters as $date_range) {
-                                    $grand_total_array[$date_range['label']]     =   0;
-                                }
+                            foreach ($quarters as $date_range) {
+                                $grand_total_array[$date_range['label']]     =   0;
+                            }
                             //For grand totals
 
                             foreach ($airlines as $airline) {
@@ -594,20 +594,20 @@ class AirlineController extends Controller
 
                                 if (isset($airports) && count($airports) > 0) {
                                     //For totals
-                                        $total_array = [
-                                            'id' => '',
-                                            'name' => '',
-                                            'airport_name' => '',
-                                            'iata' => '',
-                                            'icao' => '',
-                                            'Airports' => '',
-                                            'Total'  =>  '<strong>Total</strong>',
-                                            'Total Flights' => 0,
-                                        ];
+                                    $total_array = [
+                                        'id' => '',
+                                        'name' => '',
+                                        'airport_name' => '',
+                                        'iata' => '',
+                                        'icao' => '',
+                                        'Airports' => '',
+                                        'Total'  =>  '<strong>Total</strong>',
+                                        'Total Flights' => 0,
+                                    ];
 
-                                        foreach ($quarters as $date_range) {
-                                            $total_array[$date_range['label']]     =   0;
-                                        }
+                                    foreach ($quarters as $date_range) {
+                                        $total_array[$date_range['label']]     =   0;
+                                    }
                                     //For totals
 
                                     foreach ($airports as $airport) {
@@ -628,7 +628,7 @@ class AirlineController extends Controller
                                                 ->where('airline_id', $airline->id)
                                                 ->where(function ($query) use ($date_range) {
                                                     $query->where('scheduled_arrival_time', '>=', $date_range['fromDate'])
-                                                    ->where('scheduled_departure_time', '<=', $date_range['toDate']);
+                                                        ->where('scheduled_departure_time', '<=', $date_range['toDate']);
                                                 })
                                                 ->where('status', 'Active')
                                                 ->whereNotNull('airline_id')
@@ -648,7 +648,7 @@ class AirlineController extends Controller
                                                 ->count();
 
                                             if ($count > 0) {
-                                                if (!in_array($date_range['label'],$headers)) {
+                                                if (!in_array($date_range['label'], $headers)) {
                                                     $headers[]  =   $date_range['label'];
                                                 }
 
@@ -693,7 +693,7 @@ class AirlineController extends Controller
                                 'groupByAirport'    =>  $groupByAirport,
                             ];
 
-                            $tableHtml = view('pages.apps.airlines.table.reports',$data)->render();
+                            $tableHtml = view('pages.apps.airlines.table.reports', $data)->render();
                             return response()->json(['html' => $tableHtml]);
                         } else {
                             $totals = ['flights_count' => 0];
@@ -745,7 +745,7 @@ class AirlineController extends Controller
                                         ->count();
 
                                     if ($count > 0) {
-                                        if (!in_array($date_range['label'],$headers)) {
+                                        if (!in_array($date_range['label'], $headers)) {
                                             $headers[]  =   $date_range['label'];
                                         }
 
@@ -769,9 +769,9 @@ class AirlineController extends Controller
                             }, $totals);
 
                             // Add the totals row
-                            if(count($monthlyData) > 0)
+                            if (count($monthlyData) > 0)
                                 $monthlyData->push(array_merge(
-                                    ['id' => '', 'name' => '', 'iata' => '','icao' => 'Total'],
+                                    ['id' => '', 'name' => '', 'iata' => '', 'icao' => 'Total'],
                                     $formattedTotals
                                 ));
 
@@ -804,7 +804,7 @@ class AirlineController extends Controller
                                 'groupByAirport'    =>  $groupByAirport,
                             ];
 
-                            $tableHtml = view('pages.apps.airlines.table.reports',$data)->render();
+                            $tableHtml = view('pages.apps.airlines.table.reports', $data)->render();
                             return response()->json(['html' => $tableHtml]);
                         }
 
@@ -865,7 +865,6 @@ class AirlineController extends Controller
                                 }
                                 $current->addWeek();
                             }
-
                         } else {
                             $months = $request->get('month');
                             $years = $request->get('year');
@@ -938,7 +937,6 @@ class AirlineController extends Controller
                                     }
                                 }
                             }*/
-
                         }
 
                         if ($groupByAirport) {
@@ -947,20 +945,20 @@ class AirlineController extends Controller
                             $headers[]  =   'Total';
                             $headers[]  =   'Total Flights';
                             //For grand totals
-                                $grand_total_array = [
-                                    'id' => '',
-                                    'name' => '',
-                                    'airport_name' => '',
-                                    'iata' => '',
-                                        'icao' => '',
-                                    'Airports' => '',
-                                    'Total'  =>  '<strong>Grand Total</strong>',
-                                    'Total Flights' => 0,
-                                ];
+                            $grand_total_array = [
+                                'id' => '',
+                                'name' => '',
+                                'airport_name' => '',
+                                'iata' => '',
+                                'icao' => '',
+                                'Airports' => '',
+                                'Total'  =>  '<strong>Grand Total</strong>',
+                                'Total Flights' => 0,
+                            ];
 
-                                foreach ($date_ranges as $date_range) {
-                                    $grand_total_array[$date_range['label']]     =   0;
-                                }
+                            foreach ($date_ranges as $date_range) {
+                                $grand_total_array[$date_range['label']]     =   0;
+                            }
                             //For grand totals
 
                             foreach ($airlines as $airline) {
@@ -982,20 +980,20 @@ class AirlineController extends Controller
 
                                 if (isset($airports) && count($airports) > 0) {
                                     //For totals
-                                        $total_array = [
-                                            'id' => '',
-                                            'name' => '',
-                                            'airport_name' => '',
-                                            'iata' => '',
-                                            'icao' => '',
-                                            'Airports' => '',
-                                            'Total'  =>  '<strong>Total</strong>',
-                                            'Total Flights' => 0,
-                                        ];
+                                    $total_array = [
+                                        'id' => '',
+                                        'name' => '',
+                                        'airport_name' => '',
+                                        'iata' => '',
+                                        'icao' => '',
+                                        'Airports' => '',
+                                        'Total'  =>  '<strong>Total</strong>',
+                                        'Total Flights' => 0,
+                                    ];
 
-                                        foreach ($date_ranges as $date_range) {
-                                            $total_array[$date_range['label']]     =   0;
-                                        }
+                                    foreach ($date_ranges as $date_range) {
+                                        $total_array[$date_range['label']]     =   0;
+                                    }
                                     //For totals
 
                                     foreach ($airports as $airport) {
@@ -1014,8 +1012,8 @@ class AirlineController extends Controller
                                             $count = \DB::table('flights')
                                                 ->where('airline_id', $airline->id)
                                                 ->where(function ($query) use ($date_range) {
-                                                $query->where('scheduled_arrival_time', '>=', $date_range['fromDate'])
-                                                    ->where('scheduled_departure_time', '<=', $date_range['toDate']);
+                                                    $query->where('scheduled_arrival_time', '>=', $date_range['fromDate'])
+                                                        ->where('scheduled_departure_time', '<=', $date_range['toDate']);
                                                 })
                                                 ->where('status', 'Active')
                                                 ->whereNotNull('airline_id')
@@ -1035,7 +1033,7 @@ class AirlineController extends Controller
                                                 ->count();
 
                                             if ($count > 0) {
-                                                if (!in_array($date_range['label'],$headers)) {
+                                                if (!in_array($date_range['label'], $headers)) {
                                                     $headers[]  =   $date_range['label'];
                                                 }
                                                 $airportRow[$date_range['label']] = $count;
@@ -1077,7 +1075,7 @@ class AirlineController extends Controller
                                 'groupByAirport'    =>  $groupByAirport,
                             ];
 
-                            $tableHtml = view('pages.apps.airlines.table.reports',$data)->render();
+                            $tableHtml = view('pages.apps.airlines.table.reports', $data)->render();
                             return response()->json(['html' => $tableHtml]);
                         } else {
                             $totals = ['flights_count' => 0];
@@ -1085,7 +1083,7 @@ class AirlineController extends Controller
                             foreach ($date_ranges as $date_range) {
                                 $totals[$date_range['label']] = 0;
                             }
-                            $monthlyData = $airlines->map(function ($airline) use ($date_ranges, $h_airports, $request, &$totals,&$headers) {
+                            $monthlyData = $airlines->map(function ($airline) use ($date_ranges, $h_airports, $request, &$totals, &$headers) {
                                 $airline_name = $airline->name;
                                 $icao = $airline->icao;
                                 $iata = $airline->iata;
@@ -1107,7 +1105,7 @@ class AirlineController extends Controller
                                         ->where('airline_id', $airline->id)
                                         ->where(function ($query) use ($date_range) {
                                             $query->where('scheduled_arrival_time', '>=', $date_range['fromDate'])
-                                                  ->where('scheduled_departure_time', '<=', $date_range['toDate']);
+                                                ->where('scheduled_departure_time', '<=', $date_range['toDate']);
                                         })
                                         ->where('status', 'Active')
                                         ->whereNull('deleted_at')
@@ -1119,7 +1117,7 @@ class AirlineController extends Controller
                                             } else {
                                                 $query->where(function ($q) use ($h_airports) {
                                                     $q->whereIn('arrival_airport_id', $h_airports)
-                                                      ->orWhereIn('departure_airport_id', $h_airports);
+                                                        ->orWhereIn('departure_airport_id', $h_airports);
                                                 });
                                             }
                                         })
@@ -1127,7 +1125,7 @@ class AirlineController extends Controller
 
                                     // Only add the month key if the count is greater than 0
                                     if ($count > 0) {
-                                        if (!in_array($date_range['label'],$headers)) {
+                                        if (!in_array($date_range['label'], $headers)) {
                                             $headers[]  =   $date_range['label'];
                                         }
                                         $data[$date_range['label']] = $count;
@@ -1145,7 +1143,7 @@ class AirlineController extends Controller
 
                             $formattedTotals = array_map(function ($value) {
                                 if ($value > 0) {
-                                     return is_numeric($value) ? '<strong>' . $value . '</strong>' : $value;
+                                    return is_numeric($value) ? '<strong>' . $value . '</strong>' : $value;
                                 }
                             }, $totals);
 
@@ -1168,7 +1166,7 @@ class AirlineController extends Controller
                                 'groupByAirport'    =>  $groupByAirport,
                             ];
 
-                            $tableHtml = view('pages.apps.airlines.table.reports',$data)->render();
+                            $tableHtml = view('pages.apps.airlines.table.reports', $data)->render();
                             return response()->json(['html' => $tableHtml]);
                         }
 
@@ -1228,20 +1226,20 @@ class AirlineController extends Controller
                             $headers[]  =   'Total';
                             $headers[]  =   'Total Flights';
                             //For grand totals
-                                $grand_total_array = [
-                                    'id' => '',
-                                    'name' => '',
-                                    'airport_name' => '',
-                                    'iata' => '',
-                                    'icao' => '',
-                                    'Airports' => '',
-                                    'Total'  =>  '<strong>Grand Total</strong>',
-                                    'Total Flights' => 0,
-                                ];
+                            $grand_total_array = [
+                                'id' => '',
+                                'name' => '',
+                                'airport_name' => '',
+                                'iata' => '',
+                                'icao' => '',
+                                'Airports' => '',
+                                'Total'  =>  '<strong>Grand Total</strong>',
+                                'Total Flights' => 0,
+                            ];
 
-                                foreach ($date_ranges as $date_range) {
-                                    $grand_total_array[$date_range['label']]     =   0;
-                                }
+                            foreach ($date_ranges as $date_range) {
+                                $grand_total_array[$date_range['label']]     =   0;
+                            }
                             //For grand totals
 
                             foreach ($airlines as $airline) {
@@ -1263,20 +1261,20 @@ class AirlineController extends Controller
 
                                 if (isset($airports) && count($airports) > 0) {
                                     //For totals
-                                        $total_array = [
-                                            'id' => '',
-                                            'name' => '',
-                                            'airport_name' => '',
-                                            'iata' => '',
-                                            'icao' => '',
-                                            'Airports' => '',
-                                            'Total'  =>  '<strong>Total</strong>',
-                                            'Total Flights' => 0,
-                                        ];
+                                    $total_array = [
+                                        'id' => '',
+                                        'name' => '',
+                                        'airport_name' => '',
+                                        'iata' => '',
+                                        'icao' => '',
+                                        'Airports' => '',
+                                        'Total'  =>  '<strong>Total</strong>',
+                                        'Total Flights' => 0,
+                                    ];
 
-                                        foreach ($date_ranges as $date_range) {
-                                            $total_array[$date_range['label']]     =   0;
-                                        }
+                                    foreach ($date_ranges as $date_range) {
+                                        $total_array[$date_range['label']]     =   0;
+                                    }
                                     //For totals
 
                                     foreach ($airports as $airport) {
@@ -1296,7 +1294,7 @@ class AirlineController extends Controller
                                                 ->where('airline_id', $airline->id)
                                                 ->where(function ($query) use ($date_range) {
                                                     $query->where('scheduled_arrival_time', '>=', $date_range['fromDate'])
-                                                    ->where('scheduled_departure_time', '<=', $date_range['toDate']);
+                                                        ->where('scheduled_departure_time', '<=', $date_range['toDate']);
                                                 })
                                                 ->where('status', 'Active')
                                                 ->whereNotNull('airline_id')
@@ -1316,7 +1314,7 @@ class AirlineController extends Controller
                                                 ->count();
 
                                             if ($count > 0) {
-                                                if (!in_array($date_range['label'],$headers)) {
+                                                if (!in_array($date_range['label'], $headers)) {
                                                     $headers[]  =   $date_range['label'];
                                                 }
                                                 $airportRow[$date_range['label']] = $count;
@@ -1342,7 +1340,7 @@ class AirlineController extends Controller
                                         $grand_total_array['Total Flights'] +=  $total_array['Total Flights'];
                                         $col_headers    =   [];
                                         foreach ($date_ranges as $date_range) {
-                                            if (!in_array($date_range['label'],$col_headers)) {
+                                            if (!in_array($date_range['label'], $col_headers)) {
                                                 $col_headers[]  =   $date_range['label'];
                                                 $grand_total_array[$date_range['label']]     +=   $total_array[$date_range['label']];
                                             }
@@ -1362,7 +1360,7 @@ class AirlineController extends Controller
                                 'groupByAirport'    =>  $groupByAirport,
                             ];
 
-                            $tableHtml = view('pages.apps.airlines.table.reports',$data)->render();
+                            $tableHtml = view('pages.apps.airlines.table.reports', $data)->render();
                             return response()->json(['html' => $tableHtml]);
                         } else {
                             $totals = ['flights_count' => 0];
@@ -1370,7 +1368,7 @@ class AirlineController extends Controller
                             foreach ($date_ranges as $date_range) {
                                 $totals[$date_range['label']] = 0;
                             }
-                            $monthlyData = $airlines->map(function ($airline) use ($date_ranges, $h_airports, $request, &$totals,&$headers) {
+                            $monthlyData = $airlines->map(function ($airline) use ($date_ranges, $h_airports, $request, &$totals, &$headers) {
                                 $airline_name = $airline->name;
                                 $icao = $airline->icao;
                                 $iata = $airline->iata;
@@ -1392,7 +1390,7 @@ class AirlineController extends Controller
                                         ->where('airline_id', $airline->id)
                                         ->where(function ($query) use ($date_range) {
                                             $query->where('scheduled_arrival_time', '>=', $date_range['fromDate'])
-                                            ->where('scheduled_departure_time', '<=', $date_range['toDate']);
+                                                ->where('scheduled_departure_time', '<=', $date_range['toDate']);
                                         })
                                         ->where('status', 'Active')
                                         ->whereNull('deleted_at')
@@ -1404,7 +1402,7 @@ class AirlineController extends Controller
                                             } else {
                                                 $query->where(function ($q) use ($h_airports) {
                                                     $q->whereIn('arrival_airport_id', $h_airports)
-                                                      ->orWhereIn('departure_airport_id', $h_airports);
+                                                        ->orWhereIn('departure_airport_id', $h_airports);
                                                 });
                                             }
                                         })
@@ -1412,7 +1410,7 @@ class AirlineController extends Controller
 
                                     // Only add the month key if the count is greater than 0
                                     if ($count > 0) {
-                                        if (!in_array($date_range['label'],$headers)) {
+                                        if (!in_array($date_range['label'], $headers)) {
                                             $headers[]  =   $date_range['label'];
                                         }
                                         $data[$date_range['label']] = $count;
@@ -1430,7 +1428,7 @@ class AirlineController extends Controller
 
                             $formattedTotals = array_map(function ($value) {
                                 if ($value > 0) {
-                                     return is_numeric($value) ? '<strong>' . $value . '</strong>' : $value;
+                                    return is_numeric($value) ? '<strong>' . $value . '</strong>' : $value;
                                 }
                             }, $totals);
 
@@ -1453,7 +1451,7 @@ class AirlineController extends Controller
                                 'groupByAirport'    =>  $groupByAirport,
                             ];
 
-                            $tableHtml = view('pages.apps.airlines.table.reports',$data)->render();
+                            $tableHtml = view('pages.apps.airlines.table.reports', $data)->render();
                             return response()->json(['html' => $tableHtml]);
                         }
 
@@ -1527,20 +1525,20 @@ class AirlineController extends Controller
                             $headers[]  =   'Total';
                             $headers[]  =   'Total Flights';
                             //For grand totals
-                                $grand_total_array = [
-                                    'id' => '',
-                                    'name' => '',
-                                    'airport_name' => '',
-                                    'iata' => '',
-                                        'icao' => '',
-                                    'Airports' => '',
-                                    'Total'  =>  '<strong>Grand Total</strong>',
-                                    'Total Flights' => 0,
-                                ];
+                            $grand_total_array = [
+                                'id' => '',
+                                'name' => '',
+                                'airport_name' => '',
+                                'iata' => '',
+                                'icao' => '',
+                                'Airports' => '',
+                                'Total'  =>  '<strong>Grand Total</strong>',
+                                'Total Flights' => 0,
+                            ];
 
-                                foreach ($date_ranges as $date_range) {
-                                    $grand_total_array[$date_range['label']]     =   0;
-                                }
+                            foreach ($date_ranges as $date_range) {
+                                $grand_total_array[$date_range['label']]     =   0;
+                            }
                             //For grand totals
 
                             foreach ($airlines as $airline) {
@@ -1562,20 +1560,20 @@ class AirlineController extends Controller
 
                                 if (isset($airports) && count($airports) > 0) {
                                     //For totals
-                                        $total_array = [
-                                            'id' => '',
-                                            'name' => '',
-                                            'airport_name' => '',
-                                            'iata' => '',
-                                            'icao' => '',
-                                            'Airports' => '',
-                                            'Total'  =>  '<strong>Total</strong>',
-                                            'Total Flights' => 0,
-                                        ];
+                                    $total_array = [
+                                        'id' => '',
+                                        'name' => '',
+                                        'airport_name' => '',
+                                        'iata' => '',
+                                        'icao' => '',
+                                        'Airports' => '',
+                                        'Total'  =>  '<strong>Total</strong>',
+                                        'Total Flights' => 0,
+                                    ];
 
-                                        foreach ($date_ranges as $date_range) {
-                                            $total_array[$date_range['label']]     =   0;
-                                        }
+                                    foreach ($date_ranges as $date_range) {
+                                        $total_array[$date_range['label']]     =   0;
+                                    }
                                     //For totals
 
                                     foreach ($airports as $airport) {
@@ -1595,7 +1593,7 @@ class AirlineController extends Controller
                                                 ->where('airline_id', $airline->id)
                                                 ->where(function ($query) use ($date_range) {
                                                     $query->where('scheduled_arrival_time', '>=', $date_range['fromDate'])
-                                                    ->where('scheduled_departure_time', '<=', $date_range['toDate']);
+                                                        ->where('scheduled_departure_time', '<=', $date_range['toDate']);
                                                 })
                                                 ->where('status', 'Active')
                                                 ->whereNotNull('airline_id')
@@ -1615,7 +1613,7 @@ class AirlineController extends Controller
                                                 ->count();
 
                                             if ($count > 0) {
-                                                if (!in_array($date_range['label'],$headers)) {
+                                                if (!in_array($date_range['label'], $headers)) {
                                                     $headers[]  =   $date_range['label'];
                                                 }
                                                 $airportRow[$date_range['label']] = $count;
@@ -1657,7 +1655,7 @@ class AirlineController extends Controller
                                 'groupByAirport'    =>  $groupByAirport,
                             ];
 
-                            $tableHtml = view('pages.apps.airlines.table.reports',$data)->render();
+                            $tableHtml = view('pages.apps.airlines.table.reports', $data)->render();
                             return response()->json(['html' => $tableHtml]);
                         } else {
                             $totals = ['flights_count' => 0];
@@ -1665,7 +1663,7 @@ class AirlineController extends Controller
                             foreach ($date_ranges as $date_range) {
                                 $totals[$date_range['label']] = 0;
                             }
-                            $monthlyData = $airlines->map(function ($airline) use ($date_ranges, $h_airports, $request, &$totals,&$headers) {
+                            $monthlyData = $airlines->map(function ($airline) use ($date_ranges, $h_airports, $request, &$totals, &$headers) {
                                 $airline_name = $airline->name;
                                 $icao = $airline->icao;
                                 $iata = $airline->iata;
@@ -1684,7 +1682,7 @@ class AirlineController extends Controller
                                         ->where('airline_id', $airline->id)
                                         ->where(function ($query) use ($date_range) {
                                             $query->where('scheduled_arrival_time', '>=', $date_range['fromDate'])
-                                            ->where('scheduled_departure_time', '<=', $date_range['toDate']);
+                                                ->where('scheduled_departure_time', '<=', $date_range['toDate']);
                                         })
                                         ->where('status', 'Active')
                                         ->whereNull('deleted_at')
@@ -1696,7 +1694,7 @@ class AirlineController extends Controller
                                             } else {
                                                 $query->where(function ($q) use ($h_airports) {
                                                     $q->whereIn('arrival_airport_id', $h_airports)
-                                                      ->orWhereIn('departure_airport_id', $h_airports);
+                                                        ->orWhereIn('departure_airport_id', $h_airports);
                                                 });
                                             }
                                         })
@@ -1704,7 +1702,7 @@ class AirlineController extends Controller
 
                                     // Only add the month key if the count is greater than 0
                                     if ($count > 0) {
-                                        if (!in_array($date_range['label'],$headers)) {
+                                        if (!in_array($date_range['label'], $headers)) {
                                             $headers[]  =   $date_range['label'];
                                         }
                                         $data[$date_range['label']] = $count;
@@ -1722,7 +1720,7 @@ class AirlineController extends Controller
 
                             $formattedTotals = array_map(function ($value) {
                                 if ($value > 0) {
-                                     return is_numeric($value) ? '<strong>' . $value . '</strong>' : $value;
+                                    return is_numeric($value) ? '<strong>' . $value . '</strong>' : $value;
                                 }
                             }, $totals);
 
@@ -1745,7 +1743,7 @@ class AirlineController extends Controller
                                 'groupByAirport'    =>  $groupByAirport,
                             ];
 
-                            $tableHtml = view('pages.apps.airlines.table.reports',$data)->render();
+                            $tableHtml = view('pages.apps.airlines.table.reports', $data)->render();
                             return response()->json(['html' => $tableHtml]);
                         }
 
@@ -1830,7 +1828,6 @@ class AirlineController extends Controller
                                     }
                                 }
                             }
-
                         }
 
                         if ($groupByAirport) {
@@ -1839,20 +1836,20 @@ class AirlineController extends Controller
                             $headers[]  =   'Total';
                             $headers[]  =   'Total Flights';
                             //For grand totals
-                                $grand_total_array = [
-                                    'id' => '',
-                                    'name' => '',
-                                    'airport_name' => '',
-                                    'iata' => '',
-                                        'icao' => '',
-                                    'Airports' => '',
-                                    'Total'  =>  '<strong>Grand Total</strong>',
-                                    'Total Flights' => 0,
-                                ];
+                            $grand_total_array = [
+                                'id' => '',
+                                'name' => '',
+                                'airport_name' => '',
+                                'iata' => '',
+                                'icao' => '',
+                                'Airports' => '',
+                                'Total'  =>  '<strong>Grand Total</strong>',
+                                'Total Flights' => 0,
+                            ];
 
-                                foreach ($date_ranges as $date_range) {
-                                    $grand_total_array[$date_range['label']]     =   0;
-                                }
+                            foreach ($date_ranges as $date_range) {
+                                $grand_total_array[$date_range['label']]     =   0;
+                            }
                             //For grand totals
 
                             foreach ($airlines as $airline) {
@@ -1873,20 +1870,20 @@ class AirlineController extends Controller
 
                                 if (isset($airports) && count($airports) > 0) {
                                     //For totals
-                                        $total_array = [
-                                            'id' => '',
-                                            'name' => '',
-                                            'airport_name' => '',
-                                            'iata' => '',
-                                            'icao' => '',
-                                            'Airports' => '',
-                                            'Total'  =>  '<strong>Total</strong>',
-                                            'Total Flights' => 0,
-                                        ];
+                                    $total_array = [
+                                        'id' => '',
+                                        'name' => '',
+                                        'airport_name' => '',
+                                        'iata' => '',
+                                        'icao' => '',
+                                        'Airports' => '',
+                                        'Total'  =>  '<strong>Total</strong>',
+                                        'Total Flights' => 0,
+                                    ];
 
-                                        foreach ($date_ranges as $date_range) {
-                                            $total_array[$date_range['label']]     =   0;
-                                        }
+                                    foreach ($date_ranges as $date_range) {
+                                        $total_array[$date_range['label']]     =   0;
+                                    }
                                     //For totals
 
                                     foreach ($airports as $airport) {
@@ -1907,8 +1904,8 @@ class AirlineController extends Controller
                                             $count = \DB::table('flights')
                                                 ->where('airline_id', $airline->id)
                                                 ->where(function ($query) use ($date_range) {
-                                                $query->where('scheduled_arrival_time', '>=', $date_range['fromDate'])
-                                                    ->where('scheduled_departure_time', '<=', $date_range['toDate']);
+                                                    $query->where('scheduled_arrival_time', '>=', $date_range['fromDate'])
+                                                        ->where('scheduled_departure_time', '<=', $date_range['toDate']);
                                                 })
                                                 ->where('status', 'Active')
                                                 ->whereNotNull('airline_id')
@@ -1928,7 +1925,7 @@ class AirlineController extends Controller
                                                 ->count();
 
                                             if ($count > 0) {
-                                                if (!in_array($date_range['label'],$headers)) {
+                                                if (!in_array($date_range['label'], $headers)) {
                                                     $headers[]  =   $date_range['label'];
                                                 }
                                                 $airportRow[$date_range['label']] += $count;
@@ -1970,7 +1967,7 @@ class AirlineController extends Controller
                                 'groupByAirport'    =>  $groupByAirport,
                             ];
 
-                            $tableHtml = view('pages.apps.airlines.table.reports',$data)->render();
+                            $tableHtml = view('pages.apps.airlines.table.reports', $data)->render();
                             return response()->json(['html' => $tableHtml]);
                         } else {
                             $totals = ['flights_count' => 0];
@@ -1978,7 +1975,7 @@ class AirlineController extends Controller
                             foreach ($date_ranges as $date_range) {
                                 $totals[$date_range['label']] = 0;
                             }
-                            $monthlyData = $airlines->map(function ($airline) use ($date_ranges, $h_airports, $request, &$totals,&$headers) {
+                            $monthlyData = $airlines->map(function ($airline) use ($date_ranges, $h_airports, $request, &$totals, &$headers) {
                                 $airline_name = $airline->name;
                                 $icao = $airline->icao;
                                 $iata = $airline->iata;
@@ -2001,7 +1998,7 @@ class AirlineController extends Controller
                                         ->where('airline_id', $airline->id)
                                         ->where(function ($query) use ($date_range) {
                                             $query->where('scheduled_arrival_time', '>=', $date_range['fromDate'])
-                                                  ->where('scheduled_departure_time', '<=', $date_range['toDate']);
+                                                ->where('scheduled_departure_time', '<=', $date_range['toDate']);
                                         })
                                         ->where('status', 'Active')
                                         ->whereNull('deleted_at')
@@ -2013,7 +2010,7 @@ class AirlineController extends Controller
                                             } else {
                                                 $query->where(function ($q) use ($h_airports) {
                                                     $q->whereIn('arrival_airport_id', $h_airports)
-                                                      ->orWhereIn('departure_airport_id', $h_airports);
+                                                        ->orWhereIn('departure_airport_id', $h_airports);
                                                 });
                                             }
                                         })
@@ -2021,7 +2018,7 @@ class AirlineController extends Controller
 
                                     // Only add the month key if the count is greater than 0
                                     if ($count > 0) {
-                                        if (!in_array($date_range['label'],$headers)) {
+                                        if (!in_array($date_range['label'], $headers)) {
                                             $headers[]  =   $date_range['label'];
                                         }
                                         $data[$date_range['label']] += $count;
@@ -2039,7 +2036,7 @@ class AirlineController extends Controller
 
                             $formattedTotals = array_map(function ($value) {
                                 if ($value > 0) {
-                                     return is_numeric($value) ? '<strong>' . $value . '</strong>' : $value;
+                                    return is_numeric($value) ? '<strong>' . $value . '</strong>' : $value;
                                 }
                             }, $totals);
 
@@ -2062,7 +2059,7 @@ class AirlineController extends Controller
                                 'groupByAirport'    =>  $groupByAirport,
                             ];
 
-                            $tableHtml = view('pages.apps.airlines.table.reports',$data)->render();
+                            $tableHtml = view('pages.apps.airlines.table.reports', $data)->render();
                             return response()->json(['html' => $tableHtml]);
                         }
 
@@ -4304,9 +4301,9 @@ class AirlineController extends Controller
                             $airportRow = [
                                 'id' => $airport->id,
                                 'name' => $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
-                                'airport_name' => $isFirstAirport?$airport->name:'',
-                                'iata' => $isFirstAirport?'<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>':'',
-                                'icao' => $isFirstAirport?'<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>':'',
+                                'airport_name' => $isFirstAirport ? $airport->name : '',
+                                'iata' => $isFirstAirport ? '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>' : '',
+                                'icao' => $isFirstAirport ? '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>' : '',
                                 'airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                 'flights_count' => 0,
                             ];
@@ -4497,7 +4494,7 @@ class AirlineController extends Controller
                         $flights = \DB::table('flights')
                             ->where(function ($query) use ($dateFrom, $dateTo) {
                                 $query->where('scheduled_arrival_time', '>=', $dateFrom->startOfDay())
-                                      ->where('scheduled_arrival_time', '<', $dateTo->endOfDay());
+                                    ->where('scheduled_arrival_time', '<', $dateTo->endOfDay());
                             })
                             ->where('airline_id', $airline->id)
                             ->where('status', 'Active')
@@ -4511,7 +4508,7 @@ class AirlineController extends Controller
                                 } else {
                                     $query->where(function ($q) use ($h_airports) {
                                         $q->whereIn('arrival_airport_id', $h_airports)
-                                          ->orWhereIn('departure_airport_id', $h_airports);
+                                            ->orWhereIn('departure_airport_id', $h_airports);
                                     });
                                 }
                             })
@@ -4529,11 +4526,11 @@ class AirlineController extends Controller
 
                         return $data;
                     })
-                    ->filter(function ($data) {
-                        return $data['flights_count'] > 0;
-                    })
-                    ->sortByDesc('flights_count')
-                    ->values();
+                        ->filter(function ($data) {
+                            return $data['flights_count'] > 0;
+                        })
+                        ->sortByDesc('flights_count')
+                        ->values();
 
                     // Add the grand total row at the bottom
                     $weekdaysData->push($grandTotal);
@@ -4884,7 +4881,8 @@ class AirlineController extends Controller
                     return '<td data-sort="' . $row->name . '">
                     <div class="btn-group btn-group-sm" role="group">
                         <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '">
-                            <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/>
+                            <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;" data-bs-toggle="tooltip" data-bs-placement="right"
+                                        data-bs-custom-class="custom-tooltip" data-bs-title="' . $row->name . '"/>
                         </a>
                     </div>
                 </td>';
@@ -5435,8 +5433,7 @@ class AirlineController extends Controller
         if ($request->ajax()) {
             $instance = Airline::query()
                 ->with('airline')
-                ->orderBy('picture', 'desc');
-
+                ->orderBy('name', 'ASC');
             if ($request->has('filter_status')) {
                 $instance->whereActive($request->get('filter_status'));
             } else {
@@ -5448,14 +5445,17 @@ class AirlineController extends Controller
 
                 ->addColumn('picture', function ($row) {
                     $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
-                    return '<div class="btn-group btn-group-sm" role="group">
-                        <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" ><img src="' . $image_path . '" alt="' . $row->name . '" style="    max-width: 80px;
-                        max-height: 35px;"/></a>
-                    </div>';
+                    return '<div class="btn-group btn-group-sm" role="group" data-sort="' . $row->name . '">
+        <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '">
+            <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;" 
+                data-bs-toggle="tooltip" data-bs-placement="right"
+                data-bs-custom-class="custom-tooltip" data-bs-title="' . $row->name . '"/>
+        </a>
+    </div>';
                 })
-                ->editColumn('name', function ($row) {
-                    return '<a target="_blank"  href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
-                })
+                // ->editColumn('name', function ($row) {
+                //     return '<a target="_blank"  href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
+                // })
                 ->editColumn('icao', function ($row) {
                     return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
                 })
@@ -5670,7 +5670,7 @@ class AirlineController extends Controller
 
         $records = [];
         $rowIndex = 0;
-            $airportCount = 0;
+        $airportCount = 0;
         foreach ($airlines as $airline) {
             $validAirportRows = [];
             $first = true;
@@ -5679,12 +5679,12 @@ class AirlineController extends Controller
                     $airportCount++;
                 }
                 $row = [
-                    'DT_RowIndex' =>'', // Added for DataTable index
+                    'DT_RowIndex' => '', // Added for DataTable index
                     'id' => null, // Default to null; set if necessary for first valid row
                     'name' => null,
                     'iata' => null,
                     'icao' => null,
-                    'airport' => '<div class="d-flex"><p class="w-30px">'. $airport->iata_code . '</p> | <p class="ms-1">' . $airport->icao_code.'</p></div>',
+                    'airport' => '<div class="d-flex"><p class="w-30px">' . $airport->iata_code . '</p> | <p class="ms-1">' . $airport->icao_code . '</p></div>',
                     'picture' => null,
                     'rowspan' => 0 // Default; will update for grouped rows
                 ];
@@ -5708,7 +5708,6 @@ class AirlineController extends Controller
                 if ($hasAssignedService) {
                     $validAirportRows[] = $row;
                 }
-
             }
 
             if (count($validAirportRows) > 0) {
@@ -5724,8 +5723,8 @@ class AirlineController extends Controller
                 $records = array_merge($records, $validAirportRows);
             }
         }
-        $tableHtml = view('pages.apps.airlines.table.airline_service', compact('services','records'))->render();
-            return response()->json(['html' => $tableHtml]);
+        $tableHtml = view('pages.apps.airlines.table.airline_service', compact('services', 'records'))->render();
+        return response()->json(['html' => $tableHtml]);
         // return response()->json($data);
     }
 
@@ -6186,7 +6185,6 @@ class AirlineController extends Controller
                 ->toArray();
             $tableHtml = view('pages.apps.airlines.table.approved_staff_listing', compact('records', 'h_airports', 'servicesGroupedByUser', 'staffServiceedit', 'airline_id', 'isEdit'))->render();
             return response()->json(['html' => $tableHtml]);
-
         }
     }
     public function saveContacts(Request $request)
@@ -6229,7 +6227,6 @@ class AirlineController extends Controller
             'errors' => $e->errors(),
             'flasher' => Flasher::render(),
         ], 422);
-
     }
 
 
@@ -6293,5 +6290,4 @@ class AirlineController extends Controller
             'message' => 'No image found to delete.',
         ]);
     }
-
 }

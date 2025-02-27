@@ -853,7 +853,7 @@
                 @endforeach
             </tr>
         @else
-            <td colspan="5">></td>
+            <td colspan="5"></td>
             @foreach ($sortedStaffs as $data)
                 <td colspan="2">{{ $data['abbr'] }}</td>
             @endforeach
@@ -1086,7 +1086,9 @@
 <table>
     <thead>
         <tr>
-            <th><strong>RAMP</strong></th>
+            <th colspan="4"><strong>RAMP</strong></th>
+            <th></th>
+            <th colspan="7"><strong>Graph</strong></th>
         </tr>
     </thead>
     <tbody>

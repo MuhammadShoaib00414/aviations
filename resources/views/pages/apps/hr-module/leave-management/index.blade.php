@@ -7,49 +7,32 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#" >HR</a></li>
+                <li><a href="#">HR</a></li>
                 <li><a href="#" class="w-225px secondStep">Leave Management</a></li>
             </ul>
         </div>
     </div>
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
-{{--        @can('Entitlements View')--}}
-{{--        <li class="nav-item-inner" role="presentation">--}}
-{{--            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management') ? 'active' : '' }}"--}}
-{{--               role="tab" aria-selected="true" href="javascript:void(0);" onclick="window.location.href='{{ url('/hr/leave-management') }}'" data-bs-toggle="tab" tabindex="-1" data-bs-toggle="tab">--}}
-{{--                Entitlements--}}
-{{--            </a>--}}
-{{--        </li>--}}
-{{--        @endcan--}}
 
         @can('Entitlements View')
             <li class="nav-item-inner px-0" role="presentation">
                 <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active" id="entitlementTab"
-                    data-bs-toggle="tab" href="#tabEntitlements" aria-selected="true" role="tab" tabindex="-1">
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
+                    id="entitlementTab" data-bs-toggle="tab" href="#tabEntitlements" aria-selected="true" role="tab"
+                    tabindex="-1">
                     Entitlements</button>
             </li>
         @endcan
 
         @can('Leave Requests View')
-
             <li class="nav-item-inner px-0" role="presentation">
-                <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 " id="leaveRequestTab"
-                    data-bs-toggle="tab" href="#tabLeaveRequest" aria-selected="false" role="tab" tabindex="-1">
+                <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    id="leaveRequestTab" data-bs-toggle="tab" href="#tabLeaveRequest" aria-selected="false" role="tab"
+                    tabindex="-1">
                     Leave Requests</button>
             </li>
-
         @endcan
 
-{{--        @can('Leave Requests View')--}}
-{{--        <li class="nav-item-inner" role="presentation">--}}
-{{--            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management-request') ? 'active' : '' }}"--}}
-{{--               role="tab" aria-selected="true" href="javascript:void(0);" onclick="window.location.href='{{ url('/hr/leave-management-request') }}'" data-bs-toggle="tab" tabindex="-1">--}}
-{{--                Leave Requests--}}
-{{--            </a>--}}
-{{--        </li>--}}
-{{--        @endcan--}}
     </ul>
 
 
@@ -63,21 +46,20 @@
 
 
         <div class="tab-pane fade " id="tabLeaveRequest" role="tabpanel" aria-labelledby="flightsTab-tab">
-           @include('pages.apps.hr-module.leave-management.partials.leave-request')
+            @include('pages.apps.hr-module.leave-management.partials.leave-request')
         </div>
     </div>
 
 
     @push('scripts')
-
         <script>
-            $(document).ready(function () {
+            $(document).ready(function() {
 
 
 
                 // Click on Entitlements
-                var entitlementsTable
-                entitlementTable = $('#entitlementTable').DataTable({
+                var entitlementsTable;
+                entitlementsTable = $('#entitlementTable').DataTable({
                     processing: true,
                     searching: true,
                     enableExport: true,
@@ -90,44 +72,139 @@
                     dom: 'lfrtip',
                     fixedHeader: true,
                     fixedColumns: {
-                        leftColumns: 2
+                        leftColumns: 4
                     },
                     scrollX: true,
-
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Leave-Entitlement",
+                            filename: 'Leave-Entitlement_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Leave-Entitlement"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Leave-Entitlement",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     ajax: {
                         url: "{{ url('entitlement-list') }}",
                         type: "GET",
-                        data: function (d) {
+                        data: function(d) {
                             d.airport_id = $('.filter-airport.active').data('id') || null;
                         }
                     },
-                    columns: [
-                        { data: 'DT_RowIndex', name: 'DT_RowIndex' },
-                        { data: 'picture', name: 'picture', orderable: false, searchable: false },
-                        { data: 'first_name', name: 'first_name' },
-                        { data: 'last_name', name: 'last_name' },
-                        { data: 'station', name: 'station' },
-                        { data: 'department', name: 'department' },
-                        { data: 'position', name: 'position' },
-                        { data: 'work_type', name: 'work_type' },
-                        { data: 'entitlement_days', name: 'entitlement_days' },
-                        { data: 'leave_type', name: 'leave_type' },
-                        { data: 'used_days', name: 'used_days' },
-                        { data: 'pending_days', name: 'pending_days' },
-                        { data: 'balance_days', name: 'balance_days' },
+                    columns: [{
+                            data: 'DT_RowIndex',
+                            name: 'DT_RowIndex'
+                        },
+                        {
+                            data: 'picture',
+                            name: 'picture',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'first_name',
+                            name: 'first_name'
+                        },
+                        {
+                            data: 'last_name',
+                            name: 'last_name'
+                        },
+                        {
+                            data: 'station',
+                            name: 'station'
+                        },
+                        {
+                            data: 'department',
+                            name: 'department'
+                        },
+                        {
+                            data: 'position',
+                            name: 'position'
+                        },
+                        {
+                            data: 'work_type',
+                            name: 'work_type'
+                        },
+                        {
+                            data: 'entitlement_days',
+                            name: 'entitlement_days'
+                        },
+                        {
+                            data: 'leave_type',
+                            name: 'leave_type'
+                        },
+                        {
+                            data: 'used_days',
+                            name: 'used_days'
+                        },
+                        {
+                            data: 'pending_days',
+                            name: 'pending_days'
+                        },
+                        {
+                            data: 'balance_days',
+                            name: 'balance_days'
+                        },
 
                     ],
-                    order: [[1, 'asc']],
+                    order: [
+                        [1, 'asc']
+                    ],
+                });
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    entitlementsTable.button('.buttons-csv').trigger(); // Trigger CSV export
                 });
 
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    entitlementsTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
 
-                $(document).on('click', '#entitlementTab', function () {
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    entitlementsTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    entitlementsTable.button('.buttons-copy').trigger();
+                });
+
+                $(document).on('click', '#entitlementTab', function() {
                     if ($.fn.DataTable.isDataTable('#entitlementTable')) {
                         $('#entitlementTable').DataTable().destroy();
                     }
                 });
 
-                $(document).on('click', '.filter-airport', function () {
+                $(document).on('click', '.filter-airport', function() {
                     $('.filter-airport').removeClass('active');
                     $(this).addClass('active');
                     entitlementTable.ajax.reload();
@@ -135,36 +212,9 @@
 
 
 
-                $('#leaveHeirarchy').DataTable({
-                    processing: true,
-                    searching: true, // Enable search
-                    paging: true, // Enable pagination
-                    pageLength: 50, // Default page length
-                    lengthMenu: [
-                        [10, 25, 50, 100, -1],
-                        [10, 25, 50, 100, "All"]
-                    ],
-                    dom: 'lfrtip',
-                    fixedHeader: true,
-                    scrollX: true, // Enable horizontal scrolling
-                    fixedColumns: {
-                        leftColumns: 3
-                    },
-                    columnDefs: [
-                        {
-                            targets: [1], // Picture column
-                            searchable: false, // Prevent searching by image
-                            orderable: false  // Disable sorting for images
-                        },
-                        {
-                            targets: [8, 9, 10, 11, 12], // Columns that may contain numeric values
-                            type: "num" // Ensure numeric sorting
-                        }
-                    ]
-                });
 
                 //  User Approval Details
-                $('#userApprovalDetails').on('show.bs.modal', function (event) {
+                $('#userApprovalDetails').on('show.bs.modal', function(event) {
                     var button = $(event.relatedTarget); // Button that triggered the modal
                     var leaveId = button.data('leave-id'); // Extract info from data-* attributes
                     var modal = $(this);
@@ -172,12 +222,12 @@
                     $.ajax({
                         url: '/hr/leave-management/user-details/' + leaveId,
                         method: 'GET',
-                        success: function (response) {
+                        success: function(response) {
                             var tbody = $('#leaveDetailsTableBodyShow');
                             tbody.empty(); // Clear existing rows
 
                             if (response.leaveDetails && response.leaveDetails.length > 0) {
-                                response.leaveDetails.forEach(function (detail, index) {
+                                response.leaveDetails.forEach(function(detail, index) {
                                     var statusClass =
                                         'greenBtn text-light text-center rounded w-75px';
                                     var statusText = detail
@@ -238,7 +288,7 @@
                                 modal.find('.modal-title').text('No Record Found');
                             }
                         },
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             alert('Failed to load leave details.');
                         }
                     });
@@ -247,7 +297,7 @@
                 });
 
                 // Pending Leave Details
-                $('#pendingLeavesDetails').on('show.bs.modal', function (event) {
+                $('#pendingLeavesDetails').on('show.bs.modal', function(event) {
                     var button = $(event.relatedTarget); // Button that triggered the modal
                     var leaveId = button.data('leave-id'); // Extract info from data-* attributes
                     var modal = $(this);
@@ -259,11 +309,11 @@
                     $.ajax({
                         url: '/hr/leave-management/details/' + leaveId,
                         method: 'GET',
-                        success: function (response) {
+                        success: function(response) {
                             tbody.empty(); // Clear loading indicator
 
                             if (response.leaveDetails.length > 0) {
-                                response.leaveDetails.forEach(function (detail, index) {
+                                response.leaveDetails.forEach(function(detail, index) {
                                     var statusClass =
                                         'greenBtn text-light text-center rounded w-75px';
                                     if (detail.status === 'Pending') {
@@ -298,7 +348,7 @@
                                         '<td>' + detail.remark + '</td>' +
                                         '<td>' + detail.reviewed_at + '</td>' +
                                         '<td><div class="' + statusClass + '">' + detail
-                                            .status + '</div></td>' +
+                                        .status + '</div></td>' +
                                         '</tr>';
                                     tbody.append(row);
                                 });
@@ -312,7 +362,7 @@
                                 );
                             }
                         },
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             tbody.html(
                                 '<tr><td colspan="9" class="text-center text-danger">Failed to load leave details: ' +
                                 error + '</td></tr>');
@@ -357,7 +407,7 @@
             });
 
 
-            $(document).ready(function () {
+            $(document).ready(function() {
                 const loading = $('#loading');
                 const approveBtn = $('#approve-btn');
                 const rejectBtn = $('#reject-btn');
@@ -392,51 +442,49 @@
                             remark: remark, // Include the remark in the AJAX request
                             _token: $('input[name="_token"]').val() // Include CSRF token
                         },
-                        success: function (response) {
+                        success: function(response) {
                             $('#manageaction').modal('hide'); // Hide the modal on success
-                            setTimeout(function () {
+                            setTimeout(function() {
                                 window.location.reload(); // Refresh the page after a delay
                             }, 2000);
                         },
-                        error: function (error) {
+                        error: function(error) {
                             alert('An error occurred. Please try again.'); // Show error message
                             hideLoading(); // Hide loading indicator and enable buttons
                         }
                     });
                 }
 
-                $('#approve-btn').on('click', function () {
+                $('#approve-btn').on('click', function() {
                     submitForm('Approved');
                 });
 
-                $('#reject-btn').on('click', function () {
+                $('#reject-btn').on('click', function() {
                     submitForm('Declined');
                 });
 
-                $('#change-btn').on('click', function () {
+                $('#change-btn').on('click', function() {
                     $('#leave-details').toggle();
                     $('#change-reason-container').toggle();
                 });
 
-                $('#save-change-btn').on('click', function () {
+                $('#save-change-btn').on('click', function() {
                     var newLeaveReason = $('#remark').val(); // Get the new leave reason
 
                     $('#leave-reason').text(newLeaveReason); // Update the leave reason in the table
                     $('#changeStatus').val('changeStatus'); // Set the status in the hidden input
-                    submitForm('review-required', newLeaveReason); // Submit form with "review-required" status and the new remark
+                    submitForm('review-required',
+                    newLeaveReason); // Submit form with "review-required" status and the new remark
                 });
             });
-
-
         </script>
 
         {{-- Show Leave Request Tabel --}}
         <script>
-
-            $(document).ready(function () {
+            $(document).ready(function() {
                 // Pending Leave Table
                 var pendingLeaveTable;
-                $(document).on('click', '#leaveRequestTab', function () {
+                $(document).on('click', '#leaveRequestTab', function() {
                     initializePendingLeavesDataTable();
                 });
 
@@ -464,32 +512,77 @@
                         ajax: {
                             url: "{{ url('pending-leaves') }}",
                             type: "GET",
-                            data: function (d) {
+                            data: function(d) {
                                 d.from_date = $('input[name="from_date"]').val();
                                 d.to_date = $('input[name="to_date"]').val();
                             }
 
                         },
-                        columns: [
-                            {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
-                            {data: 'approval', name: 'approval', orderable: false, searchable: false},
-                            {data: 'status', name: 'status'},
-                            {data: 'leave_type', name: 'leave_type'},
-                            {data: 'period', name: 'period'},
-                            {data: 'total_days', name: 'total_days'},
-                            {data: 'employee', name: 'employee'},
-                            {data: 'station', name: 'station'},
-                            {data: 'document', name: 'document', orderable: false, searchable: false},
-                            {data: 'leave_reason', name: 'leave_reason'},
-                            {data: 'last_update', name: 'last_update'},
-                            {data: 'action', name: 'action', orderable: false, searchable: false}
+                        columns: [{
+                                data: 'DT_RowIndex',
+                                name: 'DT_RowIndex',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'approval',
+                                name: 'approval',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'status',
+                                name: 'status'
+                            },
+                            {
+                                data: 'leave_type',
+                                name: 'leave_type'
+                            },
+                            {
+                                data: 'period',
+                                name: 'period'
+                            },
+                            {
+                                data: 'total_days',
+                                name: 'total_days'
+                            },
+                            {
+                                data: 'employee',
+                                name: 'employee'
+                            },
+                            {
+                                data: 'station',
+                                name: 'station'
+                            },
+                            {
+                                data: 'document',
+                                name: 'document',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'leave_reason',
+                                name: 'leave_reason'
+                            },
+                            {
+                                data: 'last_update',
+                                name: 'last_update'
+                            },
+                            {
+                                data: 'action',
+                                name: 'action',
+                                orderable: false,
+                                searchable: false
+                            }
                         ],
-                        order: [[1, 'asc']],
+                        order: [
+                            [1, 'asc']
+                        ],
                     });
                 }
 
 
-                $('.date-filter-form').on('submit', function (e) {
+                $('.date-filter-form').on('submit', function(e) {
                     e.preventDefault(); // Prevent the form from refreshing the page
                     pendingLeaveTable.ajax.reload(); // Reload DataTable with new filter
                 });
@@ -498,7 +591,7 @@
 
                 // Override Leave Table
                 var overrideLeaveTable;
-                $(document).on('click', '#overrideLeavesTab', function () {
+                $(document).on('click', '#overrideLeavesTab', function() {
                     initializeOverrideLeavesDataTable();
                 });
 
@@ -527,21 +620,66 @@
                             url: "{{ url('override-leaves') }}",
                             type: "GET",
                         },
-                        columns: [
-                            {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
-                            {data: 'approval', name: 'approval', orderable: false, searchable: false},
-                            {data: 'status', name: 'status'},
-                            {data: 'leave_type', name: 'leave_type'},
-                            {data: 'period', name: 'period'},
-                            {data: 'total_days', name: 'total_days'},
-                            {data: 'employee', name: 'employee'},
-                            {data: 'station', name: 'station'},
-                            {data: 'document', name: 'document', orderable: false, searchable: false},
-                            {data: 'leave_reason', name: 'leave_reason'},
-                            {data: 'last_update', name: 'last_update'},
-                            {data: 'action', name: 'action', orderable: false, searchable: false}
+                        columns: [{
+                                data: 'DT_RowIndex',
+                                name: 'DT_RowIndex',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'approval',
+                                name: 'approval',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'status',
+                                name: 'status'
+                            },
+                            {
+                                data: 'leave_type',
+                                name: 'leave_type'
+                            },
+                            {
+                                data: 'period',
+                                name: 'period'
+                            },
+                            {
+                                data: 'total_days',
+                                name: 'total_days'
+                            },
+                            {
+                                data: 'employee',
+                                name: 'employee'
+                            },
+                            {
+                                data: 'station',
+                                name: 'station'
+                            },
+                            {
+                                data: 'document',
+                                name: 'document',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'leave_reason',
+                                name: 'leave_reason'
+                            },
+                            {
+                                data: 'last_update',
+                                name: 'last_update'
+                            },
+                            {
+                                data: 'action',
+                                name: 'action',
+                                orderable: false,
+                                searchable: false
+                            }
                         ],
-                        order: [[1, 'asc']],
+                        order: [
+                            [1, 'asc']
+                        ],
                     });
                 }
                 // End of Override Leave Table
@@ -549,9 +687,10 @@
 
                 // In Line Leave Table
                 var inLineLeaveTable;
-                $(document).on('click','#inlineLeavesTab',function(){
+                $(document).on('click', '#inlineLeavesTab', function() {
                     initializeInLineLeavesDataTable();
                 });
+
                 function initializeInLineLeavesDataTable() {
                     if ($.fn.DataTable.isDataTable('#inLineLeaveTable')) {
                         $('#inLineLeaveTable').DataTable().destroy();
@@ -577,30 +716,76 @@
                             url: "{{ url('inline-leaves') }}",
                             type: "GET",
                         },
-                        columns: [
-                            {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
-                            {data: 'approval', name: 'approval', orderable: false, searchable: false},
-                            {data: 'status', name: 'status'},
-                            {data: 'leave_type', name: 'leave_type'},
-                            {data: 'period', name: 'period'},
-                            {data: 'total_days', name: 'total_days'},
-                            {data: 'employee', name: 'employee'},
-                            {data: 'station', name: 'station'},
-                            {data: 'document', name: 'document', orderable: false, searchable: false},
-                            {data: 'leave_reason', name: 'leave_reason'},
-                            {data: 'last_update', name: 'last_update'},
-                            {data: 'action', name: 'action', orderable: false, searchable: false}
+                        columns: [{
+                                data: 'DT_RowIndex',
+                                name: 'DT_RowIndex',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'approval',
+                                name: 'approval',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'status',
+                                name: 'status'
+                            },
+                            {
+                                data: 'leave_type',
+                                name: 'leave_type'
+                            },
+                            {
+                                data: 'period',
+                                name: 'period'
+                            },
+                            {
+                                data: 'total_days',
+                                name: 'total_days'
+                            },
+                            {
+                                data: 'employee',
+                                name: 'employee'
+                            },
+                            {
+                                data: 'station',
+                                name: 'station'
+                            },
+                            {
+                                data: 'document',
+                                name: 'document',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'leave_reason',
+                                name: 'leave_reason'
+                            },
+                            {
+                                data: 'last_update',
+                                name: 'last_update'
+                            },
+                            {
+                                data: 'action',
+                                name: 'action',
+                                orderable: false,
+                                searchable: false
+                            }
                         ],
-                        order: [[1, 'asc']],
+                        order: [
+                            [1, 'asc']
+                        ],
                     });
                 }
                 // End of In Line Leave Table
 
                 // Approved Leave Table
                 var approvedLeaveTable;
-                $(document).on('click','#approvedLeavesTab',function(){
+                $(document).on('click', '#approvedLeavesTab', function() {
                     initializeApprovedLeavesDataTable();
                 });
+
                 function initializeApprovedLeavesDataTable() {
                     if ($.fn.DataTable.isDataTable('#approvedLeaveTable')) {
                         $('#approvedLeaveTable').DataTable().destroy();
@@ -626,30 +811,76 @@
                             url: "{{ url('approved-leaves') }}",
                             type: "GET",
                         },
-                        columns: [
-                            {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
-                            {data: 'approval', name: 'approval', orderable: false, searchable: false},
-                            {data: 'status', name: 'status'},
-                            {data: 'leave_type', name: 'leave_type'},
-                            {data: 'period', name: 'period'},
-                            {data: 'total_days', name: 'total_days'},
-                            {data: 'employee', name: 'employee'},
-                            {data: 'station', name: 'station'},
-                            {data: 'document', name: 'document', orderable: false, searchable: false},
-                            {data: 'leave_reason', name: 'leave_reason'},
-                            {data: 'last_update', name: 'last_update'},
-                            {data: 'action', name: 'action', orderable: false, searchable: false}
+                        columns: [{
+                                data: 'DT_RowIndex',
+                                name: 'DT_RowIndex',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'approval',
+                                name: 'approval',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'status',
+                                name: 'status'
+                            },
+                            {
+                                data: 'leave_type',
+                                name: 'leave_type'
+                            },
+                            {
+                                data: 'period',
+                                name: 'period'
+                            },
+                            {
+                                data: 'total_days',
+                                name: 'total_days'
+                            },
+                            {
+                                data: 'employee',
+                                name: 'employee'
+                            },
+                            {
+                                data: 'station',
+                                name: 'station'
+                            },
+                            {
+                                data: 'document',
+                                name: 'document',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'leave_reason',
+                                name: 'leave_reason'
+                            },
+                            {
+                                data: 'last_update',
+                                name: 'last_update'
+                            },
+                            {
+                                data: 'action',
+                                name: 'action',
+                                orderable: false,
+                                searchable: false
+                            }
                         ],
-                        order: [[1, 'asc']],
+                        order: [
+                            [1, 'asc']
+                        ],
                     });
                 }
                 // End of Approved Leave Table
 
                 // Declined Leave Table
                 var declinedLeaveTable;
-                $(document).on('click','#declinedLeavesTab',function(){
+                $(document).on('click', '#declinedLeavesTab', function() {
                     initializeDeclinedLeavesDataTable();
                 });
+
                 function initializeDeclinedLeavesDataTable() {
                     if ($.fn.DataTable.isDataTable('#declinedLeaveTable')) {
                         $('#declinedLeaveTable').DataTable().destroy();
@@ -675,30 +906,76 @@
                             url: "{{ url('declined-leaves') }}",
                             type: "GET",
                         },
-                        columns: [
-                            {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
-                            {data: 'approval', name: 'approval', orderable: false, searchable: false},
-                            {data: 'status', name: 'status'},
-                            {data: 'leave_type', name: 'leave_type'},
-                            {data: 'period', name: 'period'},
-                            {data: 'total_days', name: 'total_days'},
-                            {data: 'employee', name: 'employee'},
-                            {data: 'station', name: 'station'},
-                            {data: 'document', name: 'document', orderable: false, searchable: false},
-                            {data: 'leave_reason', name: 'leave_reason'},
-                            {data: 'last_update', name: 'last_update'},
-                            {data: 'action', name: 'action', orderable: false, searchable: false}
+                        columns: [{
+                                data: 'DT_RowIndex',
+                                name: 'DT_RowIndex',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'approval',
+                                name: 'approval',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'status',
+                                name: 'status'
+                            },
+                            {
+                                data: 'leave_type',
+                                name: 'leave_type'
+                            },
+                            {
+                                data: 'period',
+                                name: 'period'
+                            },
+                            {
+                                data: 'total_days',
+                                name: 'total_days'
+                            },
+                            {
+                                data: 'employee',
+                                name: 'employee'
+                            },
+                            {
+                                data: 'station',
+                                name: 'station'
+                            },
+                            {
+                                data: 'document',
+                                name: 'document',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'leave_reason',
+                                name: 'leave_reason'
+                            },
+                            {
+                                data: 'last_update',
+                                name: 'last_update'
+                            },
+                            {
+                                data: 'action',
+                                name: 'action',
+                                orderable: false,
+                                searchable: false
+                            }
                         ],
-                        order: [[1, 'asc']],
+                        order: [
+                            [1, 'asc']
+                        ],
                     });
                 }
                 // End of Declined Leave Table
 
                 // Void Leave Table
                 var voidLeaveTable;
-                $(document).on('click','#voidLeavesTab',function(){
+                $(document).on('click', '#voidLeavesTab', function() {
                     initializeVoidLeavesDataTable();
                 });
+
                 function initializeVoidLeavesDataTable() {
                     if ($.fn.DataTable.isDataTable('#voidLeaveTable')) {
                         $('#voidLeaveTable').DataTable().destroy();
@@ -724,29 +1001,70 @@
                             url: "{{ url('void-leaves') }}",
                             type: "GET",
                         },
-                        columns: [
-                            {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
-                            {data: 'approval', name: 'approval', orderable: false, searchable: false},
-                            {data: 'status', name: 'status'},
-                            {data: 'leave_type', name: 'leave_type'},
-                            {data: 'period', name: 'period'},
-                            {data: 'total_days', name: 'total_days'},
-                            {data: 'employee', name: 'employee'},
-                            {data: 'station', name: 'station'},
-                            {data: 'document', name: 'document', orderable: false, searchable: false},
-                            {data: 'leave_reason', name: 'leave_reason'},
-                            {data: 'last_update', name: 'last_update'},
+                        columns: [{
+                                data: 'DT_RowIndex',
+                                name: 'DT_RowIndex',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'approval',
+                                name: 'approval',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'status',
+                                name: 'status'
+                            },
+                            {
+                                data: 'leave_type',
+                                name: 'leave_type'
+                            },
+                            {
+                                data: 'period',
+                                name: 'period'
+                            },
+                            {
+                                data: 'total_days',
+                                name: 'total_days'
+                            },
+                            {
+                                data: 'employee',
+                                name: 'employee'
+                            },
+                            {
+                                data: 'station',
+                                name: 'station'
+                            },
+                            {
+                                data: 'document',
+                                name: 'document',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'leave_reason',
+                                name: 'leave_reason'
+                            },
+                            {
+                                data: 'last_update',
+                                name: 'last_update'
+                            },
                         ],
-                        order: [[1, 'asc']],
+                        order: [
+                            [1, 'asc']
+                        ],
                     });
                 }
                 // End of Void Leave Table
 
                 // All Leave Table
                 var allLeaveTable;
-                $(document).on('click','#allLeavesTab',function(){
+                $(document).on('click', '#allLeavesTab', function() {
                     initializeAllLeavesDataTable();
                 });
+
                 function initializeAllLeavesDataTable() {
                     if ($.fn.DataTable.isDataTable('#allLeaveTable')) {
                         $('#allLeaveTable').DataTable().destroy();
@@ -772,29 +1090,72 @@
                             url: "{{ url('all-leaves') }}",
                             type: "GET",
                         },
-                        columns: [
-                            {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
-                            {data: 'approval', name: 'approval', orderable: false, searchable: false},
-                            {data: 'status', name: 'status'},
-                            {data: 'leave_type', name: 'leave_type'},
-                            {data: 'period', name: 'period'},
-                            {data: 'total_days', name: 'total_days'},
-                            {data: 'employee', name: 'employee'},
-                            {data: 'station', name: 'station'},
-                            {data: 'document', name: 'document', orderable: false, searchable: false},
-                            {data: 'leave_reason', name: 'leave_reason'},
-                            {data: 'last_update', name: 'last_update'},
-                            {data: 'action', name: 'action', orderable: false, searchable: false}
+                        columns: [{
+                                data: 'DT_RowIndex',
+                                name: 'DT_RowIndex',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'approval',
+                                name: 'approval',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'status',
+                                name: 'status'
+                            },
+                            {
+                                data: 'leave_type',
+                                name: 'leave_type'
+                            },
+                            {
+                                data: 'period',
+                                name: 'period'
+                            },
+                            {
+                                data: 'total_days',
+                                name: 'total_days'
+                            },
+                            {
+                                data: 'employee',
+                                name: 'employee'
+                            },
+                            {
+                                data: 'station',
+                                name: 'station'
+                            },
+                            {
+                                data: 'document',
+                                name: 'document',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'leave_reason',
+                                name: 'leave_reason'
+                            },
+                            {
+                                data: 'last_update',
+                                name: 'last_update'
+                            },
+                            {
+                                data: 'action',
+                                name: 'action',
+                                orderable: false,
+                                searchable: false
+                            }
                         ],
-                        order: [[1, 'asc']],
+                        order: [
+                            [1, 'asc']
+                        ],
                     });
                 }
 
             });
-
         </script>
     @endpush
 
 
 </x-default-layout>
-

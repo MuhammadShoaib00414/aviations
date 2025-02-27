@@ -55,7 +55,7 @@
                     <span class="underline"></span>
                 </a>
             </li>
-            <li class="nav-item-inne ms-1r" role="presentation">
+            <li class="nav-item-inner ms-1" role="presentation">
                 <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" role="tab"
                    aria-selected="false" href="#DeclinedLeaves" data-bs-toggle="tab" tabindex="-1" id="declinedLeavesTab">
                     <span class="underline"></span>
@@ -63,7 +63,7 @@
                 </a>
             </li>
 
-            <li class="nav-item-inne ms-1r" role="presentation">
+            <li class="nav-item-inner ms-1" role="presentation">
                 <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" role="tab"
                    aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab" tabindex="-1" id="voidLeavesTab">
                     <span class="underline"></span>
@@ -345,7 +345,7 @@
                 <tr>
                     <th class="align-middle px-5">No</th>
                     <th class="align-middle px-5">Notes</th>
-                    <th class="align-middle px-5" >Application Status</th>
+                    <th class="align-middle px-5 text-nowrap" >Application Status</th>
                     <th class="align-middle px-5">Requests</th>
                     <th class="align-middle px-5">Period</th>
                     <th class="align-middle px-5">Days</th>
@@ -464,17 +464,5 @@
             format: 'Y-m-d H:i',
             step: 5,
         });
-
-
     });
-
-
-
-    // InLine Leaves
-
-
-
-
-
-
 </script>

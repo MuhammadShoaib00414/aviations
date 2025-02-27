@@ -6,7 +6,7 @@
             <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="e_airline_id" name="airline_id">
                 @foreach($airlines ?? [] as $airline)
                     @if($airline->id == $flight_number->airline_id)
-                    <option value="{{ $airline->id }}">{{!empty($airline->icao) ? $airline->icao : ""}} | {{!empty($airline->iata) ? $airline->iata : ""}} | {{ $airline->name }}</option>
+                    <option value="{{ $airline->id }}">{{!empty($airline->iata) ? $airline->iata : ""}} | {{!empty($airline->icao) ? $airline->icao : ""}} | {{ $airline->name }}</option>
                     @endif
                 @endforeach
             </select>

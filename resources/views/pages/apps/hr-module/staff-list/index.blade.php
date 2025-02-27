@@ -83,54 +83,66 @@
                 @endCan
             </div>
         </div>
-        <div class="col-sm-5 mt-1">
-            <div class="d-flex justify-content-end exportBtns pe-0">
-                @can('Staff Export')
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-exit-up fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Export
-                    </button>
-                @endCan
-                @can('Staff Clipboard')
-                    <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                        data-kt-menu="true">
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
-                        </div>
-                    </div>
-                @endCan
-            </div>
-        </div>
+
     </div>
+    <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
+        <li class="nav-item-inner px-0" role="presentation">
+            <button
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
+                data-bs-toggle="tab" href="#allCurrentStaff" aria-selected="true" role="tab" tabindex="-1">
+                All Current Staff</button>
+        </li>
+
+        <li class="nav-item-inner ms-1" role="presentation">
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                data-bs-toggle="tab" href="#byStation" aria-selected="false" role="tab" tabindex="-1" id="byStationTab">
+                By Station</button>
+        </li>
+        <li class="nav-item-inner ms-1" role="presentation">
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                data-bs-toggle="tab" href="#byDepartment" aria-selected="false" role="tab" tabindex="-1" id="departmentTab">
+                By Department</button>
+        </li>
+        <li class="nav-item-inner ms-1" role="presentation">
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                data-bs-toggle="tab" href="#terminatedStaff" aria-selected="false" role="tab" tabindex="-1" id="terminateStaffTab">
+                Terminated Staff</button>
+        </li>
+        <li class="nav-item-inner ms-1" role="presentation">
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                data-bs-toggle="tab" href="#deletedStaff" aria-selected="false" role="tab" tabindex="-1" id="deletedStaffTab">
+                Deleted Staff</button>
+        </li>
+    </ul>
     <div class="tab-content" id="myTabContent">
-        <div class="tab-pane fade show active" id="kt_tab_handling_airports" role="tabpanel">
+        <div class="tab-pane fade show active" id="allCurrentStaff" role="tabpanel">
             @include('pages.apps.hr-module.staff-list.partials.staff-data')
         </div>
-        <div class="tab-pane fade" id="kt_tab_handling_airlines" role="tabpanel">
+        <div class="tab-pane fade" id="byStation" role="tabpanel">
+             @include('pages.apps.hr-module.staff-list.partials.by-station')
+
         </div>
-        <div class="tab-pane fade" id="kt_tab_staff_locations" role="tabpanel">
+        <div class="tab-pane fade" id="byDepartment" role="tabpanel">
+            @include('pages.apps.hr-module.staff-list.partials.by-department')
+
+        </div>
+        <div class="tab-pane fade" id="terminatedStaff" role="tabpanel">
+            @include('pages.apps.hr-module.staff-list.partials.terminated-staff')
+        </div>
+        <div class="tab-pane fade" id="deletedStaff" role="tabpanel">
+            @include('pages.apps.hr-module.staff-list.partials.deleted-staff')
         </div>
     </div>
 </x-default-layout>
 
 <script src="{{ asset('hrm/assets/js/plugins/simple-datatables.js') }}"></script>
-<script>
+{{-- <script>
     const dataTable = new simpleDatatables.DataTable("#kt_table_handling_airports");
-</script>
+</script> --}}
+
+
+
+
 <script>
     $(document).ready(function() {
         // Handle the search functionality
@@ -140,5 +152,103 @@
                 $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
             });
         });
+
+
+
+
+        // by Station
+        var byStationEmployeeTable;
+
+        $(document).on('click', '#byStationTab', function () {
+            initializeByStationEmployeeDataTable();
+        });
+
+        function initializeByStationEmployeeDataTable(airportId = null) {
+            if ($.fn.DataTable.isDataTable('#byStationEmployeeTable')) {
+                $('#byStationEmployeeTable').DataTable().destroy();
+            }
+
+            byStationEmployeeTable = $('#byStationEmployeeTable').DataTable({
+                processing: true,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: { leftColumns: 4 },
+                buttons: [
+                    {
+                        extend: 'excelHtml5',
+                        title: () => "Staff-List",
+                        filename: 'Staff-List_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: { columns: ':visible' }
+                    },
+                    { extend: 'csvHtml5', text: 'CSV', title: () => "Staff-List" },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Staff-List",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10];
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    { extend: 'copyHtml5', text: 'Copy to Clipboard', exportOptions: { columns: ':visible' } }
+                ],
+                ajax: {
+                    url: "{{ url('get-employee-data') }}",
+                    type: "GET",
+                    data: function (d) {
+                        d.airport_id = airportId; // Send airport ID in the request
+                    }
+                },
+                columns: [
+                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                    { data: 'picture', name: 'picture', orderable: false, searchable: false },
+                    { data: 'first_name', name: 'first_name' },
+                    { data: 'last_name', name: 'last_name' },
+                    { data: 'branch_id', name: 'branch_id' },
+                    { data: 'station', name: 'station' },
+                    { data: 'company', name: 'company' },
+                    { data: 'department', name: 'department' },
+                    { data: 'position', name: 'position' },
+                    { data: 'staff_no', name: 'staff_no' },
+                    { data: 'email', name: 'email' },
+                    { data: 'company_doj', name: 'company_doj' },
+                    { data: 'min_hours', name: 'min_hours' },
+                    { data: 'max_hours', name: 'max_hours' },
+                    { data: 'annual_leave', name: 'annual_leave' },
+                    { data: 'actions', name: 'actions', orderable: false, searchable: false }
+                ],
+            });
+        }
+
+        $(document).on('click', '.filter-airport', function () {
+            var airportId = $(this).data('id'); // Get airport ID
+
+            $('.filter-airport, .nav-link.subNav').removeClass('active').attr('aria-selected', 'false');
+
+            $(this).addClass('active').attr('aria-selected', 'true');
+
+            initializeByStationEmployeeDataTable(airportId); // Call function
+        });
+        $(document).on('click', '[href="#byStation_all"]', function () {
+            $('.filter-airport, .nav-link.subNav').removeClass('active').attr('aria-selected', 'false');
+
+            $(this).addClass('active').attr('aria-selected', 'true');
+
+            initializeByStationEmployeeDataTable(null);
+        });
+
+
+
     });
 </script>

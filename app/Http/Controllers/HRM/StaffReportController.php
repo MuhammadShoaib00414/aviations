@@ -202,26 +202,48 @@ class StaffReportController extends Controller
                 ->pluck('id');
             $query->whereIn('sla_id', $slaIds);
         }
+        $currentYear = Carbon::now()->year;
 
-        if ($request->filled('from_date') && $request->filled('to_date')) {
-            $fromDate = Carbon::parse($request->from_date)->startOfDay();
-            $toDate = Carbon::parse($request->to_date)->endOfDay();
-            $query->whereBetween('date', [$fromDate, $toDate]);
-        }
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
+            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+            $query->where('date', '>=', $request->from_date);
+            $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
+            $query->where('date', '<=', $to_date);
+        } else {
 
-        if ($request->filled('month') && $request->filled('year')) {
-            $query->whereMonth('date', $request->month)
-                ->whereYear('date', $request->year);
-        }
+            if ($request->has('year') && !empty($request->year)) {
+                $query->whereYear('date', $request->year);
+            } else {
+                $query->whereYear('date', $currentYear);
+            }
 
-        if ($request->filled('period') && $request->filled(['month', 'year'])) {
-            if ($request->period === '1-15') {
-                $query->whereDay('date', '<=', 15);
-            } elseif ($request->period === '16-30') {
-                $query->whereDay('date', '>=', 16);
+
+            if ($request->has('month') && !empty($request->month)) {
+                $query->whereMonth('date', $request->month);
+            }
+
+            if ($request->has('period') && !empty($request->period)) {
+                $period = $request->period;
+
+                if (str_contains($period, 'monthly')) {
+                    $query->whereYear('date', $request->year ?? $currentYear)
+                        ->whereMonth('date', $request->month);
+                }
+
+                if (str_contains($period, 'bi-monthly-1-15')) {
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-01 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-15 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
+
+                if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
+                    $endOfMonth = $matches[1];
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-16 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-' . $endOfMonth . ' 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
             }
         }
-
         $rosterServiceClients = $query->get();
 
 
@@ -297,8 +319,9 @@ class StaffReportController extends Controller
                 'atd_type' => 'ATD',
                 'atd_date_time' => $atd,
                 'staff_number' => $staff_number,
-                'first_name' => '<a href="' . route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $first_name . '</a>',
-                'last_name' => '<a href="' . route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $last_name . '</a>',
+                
+                'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $first_name . '</a>',
+                'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $last_name . '</a>',
                 'position' => $position_name,
                 'base' => $base,
                 'service' => $service,
@@ -342,25 +365,77 @@ class StaffReportController extends Controller
             $query->where('airport_id', $airport_id);
         }
 
+        // $query->when($request->filled('from_date') && $request->filled('to_date'), function ($query) use ($request) {
+        //     $fromDate = Carbon::parse($request->from_date)->startOfDay();
+        //     $toDate = Carbon::parse($request->to_date)->endOfDay();
+        //     $query->whereBetween('date', [$fromDate, $toDate]);
+        // });
+        $currentYear = Carbon::now()->year;
 
-        $query->when($request->filled('from_date') && $request->filled('to_date'), function ($query) use ($request) {
-            $fromDate = Carbon::parse($request->from_date)->startOfDay();
-            $toDate = Carbon::parse($request->to_date)->endOfDay();
-            $query->whereBetween('date', [$fromDate, $toDate]);
-        });
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
+            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+            $query->where('date', '>=', $request->from_date);
+            $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
+            $query->where('date', '<=', $to_date);
+        } else {
 
-        $query->when($request->filled('month') && $request->filled('year'), function ($query) use ($request) {
-            $query->whereMonth('date', $request->month)
-                ->whereYear('date', $request->year);
-        });
-
-        $query->when($request->filled('period') && $request->filled(['month', 'year']), function ($query) use ($request) {
-            if ($request->period === '1-15') {
-                $query->whereDay('date', '<=', 15);
-            } elseif ($request->period === '16-30') {
-                $query->whereDay('date', '>=', 16);
+            if ($request->has('year') && !empty($request->year)) {
+                $query->whereYear('date', $request->year);
+            } else {
+                $query->whereYear('date', $currentYear);
             }
-        });
+
+
+            if ($request->has('month') && !empty($request->month)) {
+                $query->whereMonth('date', $request->month);
+            }
+
+
+            if ($request->has('period') && !empty($request->period)) {
+                $period = $request->period;
+
+                if (str_contains($period, 'monthly')) {
+                    $query->whereYear('date', $request->year ?? $currentYear)
+                        ->whereMonth('date', $request->month);
+                }
+
+                if (str_contains($period, 'bi-monthly-1-15')) {
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-01 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-15 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
+
+                if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
+                    $endOfMonth = $matches[1];
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-16 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-' . $endOfMonth . ' 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
+            }
+        }
+        // $query->when($request->filled('from_date') && $request->filled('to_date'), function ($query) use ($request) {
+        //     $fromDate = Carbon::parse($request->from_date)->startOfDay();
+        //     $toDate = Carbon::parse($request->to_date)->endOfDay();
+        //     $query->whereBetween('date', [$fromDate, $toDate]);
+        // }, function ($query) {
+        //     // Default condition: Show data from current date to next 15 days
+        //     $fromDate = Carbon::now()->startOfDay();
+        //     $toDate = Carbon::now()->addDays(15)->endOfDay();
+        //     $query->whereBetween('date', [$fromDate, $toDate]);
+        // });
+
+        // $query->when($request->filled('month') && $request->filled('year'), function ($query) use ($request) {
+        //     $query->whereMonth('date', $request->month)
+        //         ->whereYear('date', $request->year);
+        // });
+
+        // $query->when($request->filled('period') && $request->filled(['month', 'year']), function ($query) use ($request) {
+        //     if ($request->period === '1-15') {
+        //         $query->whereDay('date', '<=', 15);
+        //     } elseif ($request->period === '16-30') {
+        //         $query->whereDay('date', '>=', 16);
+        //     }
+        // });
 
         $rosterServiceClients = $query->get();
 
@@ -498,23 +573,49 @@ class StaffReportController extends Controller
             $query->where('airport_id', $airport_id);
         }
 
-        $query->when($request->filled('from_date') && $request->filled('to_date'), function ($query) use ($request) {
-            $fromDate = Carbon::parse($request->from_date)->startOfDay();
-            $toDate = Carbon::parse($request->to_date)->endOfDay();
-            $query->whereBetween('date', [$fromDate, $toDate]);
-        });
-        $query->when($request->filled('month') && $request->filled('year'), function ($query) use ($request) {
-            $query->whereMonth('date', $request->month)
-                ->whereYear('date', $request->year);
-        });
+        $currentYear = Carbon::now()->year;
 
-        $query->when($request->filled('period') && $request->filled(['month', 'year']), function ($query) use ($request) {
-            if ($request->period === '1-15') {
-                $query->whereDay('date', '<=', 15);
-            } elseif ($request->period === '16-30') {
-                $query->whereDay('date', '>=', 16);
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
+            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+            $query->where('date', '>=', $request->from_date);
+            $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
+            $query->where('date', '<=', $to_date);
+        } else {
+
+            if ($request->has('year') && !empty($request->year)) {
+                $query->whereYear('date', $request->year);
+            } else {
+                $query->whereYear('date', $currentYear);
             }
-        });
+
+
+            if ($request->has('month') && !empty($request->month)) {
+                $query->whereMonth('date', $request->month);
+            }
+
+
+            if ($request->has('period') && !empty($request->period)) {
+                $period = $request->period;
+
+                if (str_contains($period, 'monthly')) {
+                    $query->whereYear('date', $request->year ?? $currentYear)
+                        ->whereMonth('date', $request->month);
+                }
+
+                if (str_contains($period, 'bi-monthly-1-15')) {
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-01 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-15 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
+
+                if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
+                    $endOfMonth = $matches[1];
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-16 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-' . $endOfMonth . ' 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
+            }
+        }
 
         $rosterServiceClients = $query->get();
 
@@ -642,26 +743,68 @@ class StaffReportController extends Controller
             $query->where('department_id', $department_id);
         }
 
-        $query->when($request->filled(['from_date', 'to_date']), function ($query) use ($request) {
-            $query->whereBetween('date', [
-                Carbon::parse($request->from_date)->startOfDay(),
-                Carbon::parse($request->to_date)->endOfDay(),
-            ]);
-        });
+        // $query->when($request->filled(['from_date', 'to_date']), function ($query) use ($request) {
+        //     $query->whereBetween('date', [
+        //         Carbon::parse($request->from_date)->startOfDay(),
+        //         Carbon::parse($request->to_date)->endOfDay(),
+        //     ]);
+        // });
 
-        $query->when($request->filled(['month', 'year']), function ($query) use ($request) {
-            $query->whereMonth('date', $request->month)
-                ->whereYear('date', $request->year);
-        });
+        // $query->when($request->filled(['month', 'year']), function ($query) use ($request) {
+        //     $query->whereMonth('date', $request->month)
+        //         ->whereYear('date', $request->year);
+        // });
 
-        $query->when($request->filled('period') && $request->filled(['month', 'year']), function ($query) use ($request) {
-            if ($request->period === '1-15') {
-                $query->whereDay('date', '<=', 15);
-            } elseif ($request->period === '16-30') {
-                $query->whereDay('date', '>=', 16);
+        // $query->when($request->filled('period') && $request->filled(['month', 'year']), function ($query) use ($request) {
+        //     if ($request->period === '1-15') {
+        //         $query->whereDay('date', '<=', 15);
+        //     } elseif ($request->period === '16-30') {
+        //         $query->whereDay('date', '>=', 16);
+        //     }
+        // });
+        $currentYear = Carbon::now()->year;
+
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
+            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+            $query->where('date', '>=', $request->from_date);
+            $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
+            $query->where('date', '<=', $to_date);
+        } else {
+
+            if ($request->has('year') && !empty($request->year)) {
+                $query->whereYear('date', $request->year);
+            } else {
+                $query->whereYear('date', $currentYear);
             }
-        });
 
+
+            if ($request->has('month') && !empty($request->month)) {
+                $query->whereMonth('date', $request->month);
+            }
+
+
+            if ($request->has('period') && !empty($request->period)) {
+                $period = $request->period;
+
+                if (str_contains($period, 'monthly')) {
+                    $query->whereYear('date', $request->year ?? $currentYear)
+                        ->whereMonth('date', $request->month);
+                }
+
+                if (str_contains($period, 'bi-monthly-1-15')) {
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-01 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-15 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
+
+                if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
+                    $endOfMonth = $matches[1];
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-16 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-' . $endOfMonth . ' 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
+            }
+        }
         $rosterServiceClients = $query->get();
 
         // Get unique employee IDs from the roster service clients
@@ -818,8 +961,8 @@ class StaffReportController extends Controller
             return [
                 'no' => $index + 1,
                 'staff_no' => $employee->employee_id ?? '-',
-                'first_name' => '<a href="' . route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $first_name . '</a>',
-                'last_name' => '<a href="' . route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $last_name . '</a>',
+                'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $first_name . '</a>',
+                'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $last_name . '</a>',
                 'position' => $departmentName,
                 'cost_center' => $employee->cost_center ?? '-',
                 'company' => $companyName,
@@ -918,24 +1061,50 @@ class StaffReportController extends Controller
             });
         }
 
-        $query->when($request->filled(['from_date', 'to_date']), function ($q) use ($request) {
-            $q->whereBetween('date', [
-                Carbon::parse($request->from_date)->startOfDay(),
-                Carbon::parse($request->to_date)->endOfDay(),
-            ]);
-        });
+        $currentYear = Carbon::now()->year;
 
-        $query->when($request->filled(['month', 'year']), function ($q) use ($request) {
-            $q->whereMonth('date', $request->month)->whereYear('date', $request->year);
-        });
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
+            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+            $query->where('date', '>=', $request->from_date);
+            $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
+            $query->where('date', '<=', $to_date);
+        } else {
 
-        $query->when($request->filled('period') && $request->filled(['month', 'year']), function ($q) use ($request) {
-            if ($request->period === '1-15') {
-                $q->whereDay('date', '<=', 15);
-            } elseif ($request->period === '16-30') {
-                $q->whereDay('date', '>=', 16);
+            if ($request->has('year') && !empty($request->year)) {
+                $query->whereYear('date', $request->year);
+            } else {
+                $query->whereYear('date', $currentYear);
             }
-        });
+
+
+            if ($request->has('month') && !empty($request->month)) {
+                $query->whereMonth('date', $request->month);
+            }
+
+
+            if ($request->has('period') && !empty($request->period)) {
+                $period = $request->period;
+
+                if (str_contains($period, 'monthly')) {
+                    $query->whereYear('date', $request->year ?? $currentYear)
+                        ->whereMonth('date', $request->month);
+                }
+
+                if (str_contains($period, 'bi-monthly-1-15')) {
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-01 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-15 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
+
+                if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
+                    $endOfMonth = $matches[1];
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-16 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-' . $endOfMonth . ' 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
+            }
+        }
+
         $rosterServiceClients = $query->get();
 
         $data = $rosterServiceClients->map(function ($rosterServiceClient, $index) {
@@ -980,8 +1149,8 @@ class StaffReportController extends Controller
             return [
                 'no' => $index + 1,
                 'staff_no' => $employee->employee_id ?? '-',
-                'first_name' => '<a href="' . route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $first_name . '</a>',
-                'last_name' => '<a href="' . route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $last_name . '</a>',
+                'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $first_name . '</a>',
+                'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $last_name . '</a>',
                 'position' => $departmentName,
                 'cost_center' => $employee->cost_center ?? '-',
                 'company' => $companyName,
@@ -1017,28 +1186,55 @@ class StaffReportController extends Controller
 
         if ($request->filled('airline_id')) {
             $query->whereIn('airline_id', $airline_id);
-        } else {
-            $query->whereNotNull('airline_id');
         }
 
-        $query->when($request->filled(['from_date', 'to_date']), function ($q) use ($request) {
-            $q->whereBetween('date', [
-                Carbon::parse($request->from_date)->startOfDay(),
-                Carbon::parse($request->to_date)->endOfDay(),
-            ]);
-        });
+        if ($request->filled('airport_id')) {
+            $query->where('airport_id', $request->airport_id);
+        }
 
-        $query->when($request->filled(['month', 'year']), function ($q) use ($request) {
-            $q->whereMonth('date', $request->month)->whereYear('date', $request->year);
-        });
+        $currentYear = Carbon::now()->year;
 
-        $query->when($request->filled('period') && $request->filled(['month', 'year']), function ($q) use ($request) {
-            if ($request->period === '1-15') {
-                $q->whereDay('date', '<=', 15);
-            } elseif ($request->period === '16-30') {
-                $q->whereDay('date', '>=', 16);
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
+            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+            $query->where('date', '>=', $request->from_date);
+            $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
+            $query->where('date', '<=', $to_date);
+        } else {
+
+            if ($request->has('year') && !empty($request->year)) {
+                $query->whereYear('date', $request->year);
+            } else {
+                $query->whereYear('date', $currentYear);
             }
-        });
+
+
+            if ($request->has('month') && !empty($request->month)) {
+                $query->whereMonth('date', $request->month);
+            }
+
+
+            if ($request->has('period') && !empty($request->period)) {
+                $period = $request->period;
+
+                if (str_contains($period, 'monthly')) {
+                    $query->whereYear('date', $request->year ?? $currentYear)
+                        ->whereMonth('date', $request->month);
+                }
+
+                if (str_contains($period, 'bi-monthly-1-15')) {
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-01 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-15 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
+
+                if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
+                    $endOfMonth = $matches[1];
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-16 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-' . $endOfMonth . ' 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
+            }
+        }
 
         $airlines = $query->get();
 
@@ -1118,31 +1314,60 @@ class StaffReportController extends Controller
             $flightIds = Flight::whereIn('master_id', $flight_id)->pluck('id');
             $query->whereIn('flight_id', $flightIds);
         }
-        elseif ($request->filled('airline_id')) {
+        if ($request->filled('airline_id')) {
             $query->whereIn('airline_id', $airline_id)
                 ->where('roster_type_id', 1);
         }
-        else {
-            $query->whereNotNull('flight_id');
+
+        if ($request->filled('airport_id')) {
+            $query->where('airport_id', $request->airport_id);
         }
 
-        $query->when($request->filled(['from_date', 'to_date']), function ($q) use ($request) {
-            $q->whereBetween('date', [
-                Carbon::parse($request->from_date)->startOfDay(),
-                Carbon::parse($request->to_date)->endOfDay(),
-            ]);
-        });
-        $query->when($request->filled(['month', 'year']), function ($q) use ($request) {
-            $q->whereMonth('date', $request->month)->whereYear('date', $request->year);
-        });
 
-        $query->when($request->filled('period') && $request->filled(['month', 'year']), function ($q) use ($request) {
-            if ($request->period === '1-15') {
-                $q->whereDay('date', '<=', 15);
-            } elseif ($request->period === '16-30') {
-                $q->whereDay('date', '>=', 16);
+        $currentYear = Carbon::now()->year;
+
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
+            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+            $query->where('date', '>=', $request->from_date);
+            $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
+            $query->where('date', '<=', $to_date);
+        } else {
+
+            if ($request->has('year') && !empty($request->year)) {
+                $query->whereYear('date', $request->year);
+            } else {
+                $query->whereYear('date', $currentYear);
             }
-        });
+
+
+            if ($request->has('month') && !empty($request->month)) {
+                $query->whereMonth('date', $request->month);
+            }
+
+
+            if ($request->has('period') && !empty($request->period)) {
+                $period = $request->period;
+
+                if (str_contains($period, 'monthly')) {
+                    $query->whereYear('date', $request->year ?? $currentYear)
+                        ->whereMonth('date', $request->month);
+                }
+
+                if (str_contains($period, 'bi-monthly-1-15')) {
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-01 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-15 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
+
+                if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
+                    $endOfMonth = $matches[1];
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-16 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-' . $endOfMonth . ' 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
+            }
+        }
+
         $flights = $query->get();
 
         $uniqueFlightIds = $flights->pluck('flight_id')->unique();
@@ -1220,35 +1445,61 @@ class StaffReportController extends Controller
             $query->whereIn('flight_id', $flightIds);
         }
 
-        elseif ($request->filled('airline_id')) {
+        if ($request->filled('airline_id')) {
             $query->whereIn('airline_id', $airline_id)
                 ->where('roster_type_id', 1);
         }
-        else {
-            $query->whereNotNull('flight_id');
+
+        if ($request->filled('airport_id')) {
+            $query->where('airport_id', $request->airport_id);
         }
 
-        $query->when($request->filled(['from_date', 'to_date']), function ($q) use ($request) {
-            $q->whereBetween('date', [
-                Carbon::parse($request->from_date)->startOfDay(),
-                Carbon::parse($request->to_date)->endOfDay(),
-            ]);
-        });
 
-        $query->when($request->filled(['month', 'year']), function ($q) use ($request) {
-            $q->whereMonth('date', $request->month)->whereYear('date', $request->year);
-        });
+        $currentYear = Carbon::now()->year;
 
-        $query->when($request->filled('period') && $request->filled(['month', 'year']), function ($q) use ($request) {
-            if ($request->period === '1-15') {
-                $q->whereDay('date', '<=', 15);
-            } elseif ($request->period === '16-30') {
-                $q->whereDay('date', '>=', 16);
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
+            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+            $query->where('date', '>=', $request->from_date);
+            $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
+            $query->where('date', '<=', $to_date);
+        } else {
+
+            if ($request->has('year') && !empty($request->year)) {
+                $query->whereYear('date', $request->year);
+            } else {
+                $query->whereYear('date', $currentYear);
             }
-        });
-        
-        $flights = $query->get();
 
+
+            if ($request->has('month') && !empty($request->month)) {
+                $query->whereMonth('date', $request->month);
+            }
+
+
+            if ($request->has('period') && !empty($request->period)) {
+                $period = $request->period;
+
+                if (str_contains($period, 'monthly')) {
+                    $query->whereYear('date', $request->year ?? $currentYear)
+                        ->whereMonth('date', $request->month);
+                }
+
+                if (str_contains($period, 'bi-monthly-1-15')) {
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-01 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-15 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
+
+                if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
+                    $endOfMonth = $matches[1];
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-16 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-' . $endOfMonth . ' 23:59:59';
+                    $query->whereBetween('date', [$startDate, $endDate]);
+                }
+            }
+        }
+
+        $flights = $query->get();
         $uniqueFlightIds = $flights->pluck('flight_id')->unique();
 
 
@@ -1353,7 +1604,6 @@ class StaffReportController extends Controller
     //             $query->where('iata_code', $request->airport);
     //         });
     //     }
-
 
     //     if ($request->has('from') && $request->has('to') && !empty($request->from) && !empty($request->to)) {
     //         $fromDate = Carbon::parse($request->from)->startOfDay();

@@ -68,7 +68,7 @@
                     <td>
                         @if($k == 0)
                             @php
-                                $route = route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($record->employee->id)])
+                                $route = route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($record->employee->id)])
                             @endphp
                             <a href="{{ $route }}">{{ $record->employee?->name }}</a>
                         @endif

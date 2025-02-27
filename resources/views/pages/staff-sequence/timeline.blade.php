@@ -62,6 +62,7 @@
                 <button id="resetDraff" type="submit" class="submitButton h-30px submitButton-red d-flex justify-content-between  align-items-center  float-end ">Reset<i class="fa-save fa-solid"></i></button>
                 <button id="saveDraff" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Save<i class="fa-save fa-solid"></i></button>
                 <button id="publishData" type="submit" class="submitButton h-30px submitButton-blue d-flex justify-content-between  align-items-center  float-end ">Publish<i class="fa-save fa-solid"></i></button>
+                <button id="autoAssign" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Assign<i class="fa-save fa-solid"></i></button>
                 {{-- <div class="input-group">
                     <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
                         @foreach ($airlines as $airline)
@@ -275,6 +276,35 @@
                             'date': date,
                         },
                         success: function (data) {
+                            $('#loader').hide();
+                        },
+                        error: function (xhr, status, error) {
+                            $('#loader').hide();
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add draff ";
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
+                    });
+                }
+            });
+            
+            jQuery('#autoAssign').on('click', function() {
+                let airport_id = $('#airport').find(":selected").val();
+                let date = $('.dateFilter').val();
+                if(airport_id){
+                    $('#loader').show()
+                    $.ajax({
+                        url: "{{url('api/staff-sequence-auto-assign')}}",
+                        method: 'post',
+                        data: {
+                            'airport_id': airport_id,
+                            'date': date,
+                        },
+                        success: function (data) {
+                            var inputDate = $(".dateFilter").val();
+                                var airlines    = '';
+                                var airport     = jQuery('#airport').val();
+                                customMethod(inputDate, airlines, airport);
+                                toastr.success("Success", response.message, 'Success');
                             $('#loader').hide();
                         },
                         error: function (xhr, status, error) {
