@@ -196,8 +196,10 @@
                                     <label class=" fs-7 my-0 ms-lg-9">From</label>
                                 </div>
                                 <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1-3" id="from_checkbox"
-                                        type="radio">
+                                    {{-- <input class="form-check-input w-17px h-15px mt-1-3" id="from_checkbox"
+                                        type="radio"> --}}
+                                    <input type="radio" name="dateToggle"
+                                        class="form-check-input w-17px h-15px mt-1-3" id="fromToRadio">
                                     <input class="datepicker  input  rounded h-25px ms-2" id="from_date">
                                 </div>
                             </div>
@@ -211,14 +213,25 @@
                                 <div>
                                     <label class=" fs-7 my-0 ms-lg-9">Year</label>
                                 </div>
+                                <?php
+                                $currentYear = date('Y');
+                                ?>
                                 <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1-3" id="year_checkbox"
-                                        type="radio">
-                                    <select class="input  rounded h-25px ms-2" id="year">
+                                    {{-- <input class="form-check-input w-17px h-15px mt-1-3" id="year_checkbox"
+                                        type="radio"> --}}
+                                    {{-- <select class="input  rounded h-25px ms-2" id="year">
                                         <option disabled selected>Select Year</option>
                                         <option value="2023">2023</option>
                                         <option value="2024">2024</option>
                                         <option value="2025">2025</option>
+                                    </select> --}}
+                                    <input type="radio" name="dateToggle"
+                                        class="form-check-input w-17px h-15px mt-1-3" id="fromToRadioyear" checked>
+                                    <select name="year" id="yearSelect" class="input rounded h-25px">
+                                        <option value="" selected disabled>Select Year</option>
+                                        @for ($year = $currentYear; $year >= $currentYear - 2; $year--)
+                                            <option value="{{ $year }}">{{ $year }}</option>
+                                        @endfor
                                     </select>
                                 </div>
                             </div>
@@ -228,7 +241,7 @@
                                 </div>
                                 <div class="d-flex">
 
-                                    <select class="input  rounded h-25px   " data-control="select2" id="month">
+                                    {{-- <select class="input  rounded h-25px   " data-control="select2" id="month">
                                         <option disabled selected>Select Month</option>
                                         <option value="01">January</option>
                                         <option value="02">February</option>
@@ -242,6 +255,21 @@
                                         <option value="10">October</option>
                                         <option value="11">November</option>
                                         <option value="12">December</option>
+                                    </select> --}}
+                                    <select name="month" id="monthSelect" class="input rounded h-25px ">
+                                        <option value="" selected disabled>Select Month</option>
+                                        <option value="1">January</option>
+                                        <option value="2">February</option>
+                                        <option value="3">March</option>
+                                        <option value="4">April</option>
+                                        <option value="5">May</option>
+                                        <option value="6">June</option>
+                                        <option value="7">July</option>
+                                        <option value="8">August</option>
+                                        <option value="9">September</option>
+                                        <option value="10">October</option>
+                                        <option value="11">November</option>
+                                        <option value="12">December</option>
                                     </select>
                                 </div>
                             </div>
@@ -251,10 +279,14 @@
                                 </div>
                                 <div class="d-flex">
 
-                                    <select class="input  rounded h-25px" id="period">
+                                    {{-- <select class="input  rounded h-25px" id="period">
                                         <option disabled selected>Select</option>
                                         <option value="1-15">1 to 15 Days</option>
                                         <option value="16-30">16 to 30 Days</option>
+                                    </select> --}}
+
+                                    <select id="periodSelect" class="input rounded h-25px">
+                                        <option value="" selected disabled>Select Period</option>
                                     </select>
                                 </div>
                             </div>
@@ -555,7 +587,7 @@
                             id="staffAllocationTable">
                             <thead class="text-center">
                                 <tr>
-                                    <th nowrap="nowrap" class="px-5">Flight Number (Sector)</th>
+                                    <th class="px-5 no-wrap">Flight Number (Sector)</th>
                                     <th class="px-5" nowrap="nowrap">STD</th>
                                     <th nowrap="nowrap" class="px-5">STA</th>
 
@@ -946,6 +978,118 @@
     @push('scripts')
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                const yearSelect = document.getElementById("yearSelect");
+                const monthSelect = document.getElementById("monthSelect");
+                const periodSelect = document.getElementById("periodSelect");
+                const fromToRadio = document.getElementById("fromToRadio");
+                const fromDate = document.getElementById("from_date");
+                const toDate = document.getElementById("to_date");
+                const fromToRadioyear = document.getElementById("fromToRadioyear");
+
+                fromToRadioyear.addEventListener("change", function() {
+                    if (fromToRadioyear.checked) {
+                        console.log("radioyear");
+                        fromToRadio.checked = false;
+                        yearSelect.disabled = false;
+
+                        // Disable From/To fields
+                        fromDate.disabled = true;
+                        toDate.disabled = true;
+                        $('#from_date').val('');
+                        $('#to_date').val('');
+
+                        monthSelect.disabled = false;
+                        periodSelect.disabled = false;
+                    } else {
+                        console.log("dateyear");
+
+                        fromDate.disabled = false;
+                        toDate.disabled = false;
+                    }
+                });
+                fromToRadio.addEventListener("change", function() {
+                    if (fromToRadio.checked) {
+
+                        yearSelect.value = "";
+                        yearSelect.disabled = true;
+
+
+                        monthSelect.disabled = true;
+                        periodSelect.disabled = true;
+                        $('#monthSelect').val('');
+                        $('#periodSelect').val('');
+
+                        fromDate.disabled = false;
+                        toDate.disabled = false;
+                    } else {
+                        $('#from_date').val('');
+                        $('#to_date').val('');
+                        monthSelect.disabled = false;
+                        periodSelect.disabled = false;
+                    }
+                });
+            });
+            document.addEventListener("DOMContentLoaded", function() {
+                const monthSelect = document.getElementById('monthSelect');
+                const yearSelect = document.getElementById('yearSelect');
+                const periodSelect = document.getElementById('periodSelect');
+
+                const currentDate = new Date();
+                const currentYear = currentDate.getFullYear();
+                const currentMonth = currentDate.getMonth() + 1;
+                const currentDay = currentDate.getDate();
+
+                yearSelect.value = currentYear;
+                monthSelect.value = currentMonth;
+
+                function updatePeriodOptions(selectedYear, selectedMonth) {
+                    periodSelect.innerHTML = '<option value="" selected disabled>Select Period</option>';
+
+                    const daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
+
+                    const monthlyOption = document.createElement('option');
+                    monthlyOption.value = `monthly-${selectedYear}-${selectedMonth}`;
+                    monthlyOption.textContent = 'Monthly';
+                    periodSelect.appendChild(monthlyOption);
+
+                    const biMonthly1Option = document.createElement('option');
+                    biMonthly1Option.value = `bi-monthly-1-15-${selectedYear}-${selectedMonth}`;
+                    biMonthly1Option.textContent = 'Bi-Monthly 1-15';
+                    periodSelect.appendChild(biMonthly1Option);
+
+                    const biMonthly2Option = document.createElement('option');
+                    biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${selectedYear}-${selectedMonth}`;
+                    biMonthly2Option.textContent = `Bi-Monthly 16-${daysInMonth}`;
+                    periodSelect.appendChild(biMonthly2Option);
+
+                    if (selectedYear === currentYear && selectedMonth === currentMonth) {
+                        if (currentDay <= 15) {
+                            biMonthly1Option.selected = true;
+                        } else {
+                            biMonthly2Option.selected = true;
+                        }
+                    }
+                }
+
+
+                yearSelect.addEventListener('change', function() {
+                    const selectedYear = parseInt(this.value) || currentYear;
+                    const selectedMonth = parseInt(monthSelect.value) || currentMonth;
+                    updatePeriodOptions(selectedYear, selectedMonth);
+                });
+
+                monthSelect.addEventListener('change', function() {
+                    const selectedMonth = parseInt(this.value) || currentMonth;
+                    const selectedYear = parseInt(yearSelect.value) || currentYear;
+                    updatePeriodOptions(selectedYear, selectedMonth);
+                });
+
+                updatePeriodOptions(currentYear, currentMonth);
+            });
+
+
+
             $(document).ready(function() {
                 $('#airport_id').select2({
                     minimumResultsForSearch: Infinity, // Hides the search box
@@ -1113,31 +1257,31 @@
     $(document).ready(function() {
 
         //  Field Disable
-        $('.form-check-input[type="checkbox"]').change(function() {
-            var yearChecked = $('#year_checkbox').is(':checked');
-            var monthChecked = $('#month_checkbox').is(':checked');
-            var periodChecked = $('#period_checkbox').is(':checked');
+        // $('.form-check-input[type="checkbox"]').change(function() {
+        //     var yearChecked = $('#year_checkbox').is(':checked');
+        //     var monthChecked = $('#month_checkbox').is(':checked');
+        //     var periodChecked = $('#period_checkbox').is(':checked');
 
-            // If any of Year, Month, or Period checkboxes are checked, disable From and To date fields and their checkboxes
-            if (yearChecked || monthChecked || periodChecked) {
-                $('#from_checkbox, #to_date').prop('disabled', true);
-                $('#from_date').prop('disabled', true);
-            } else {
-                $('#from_checkbox, #to_date').prop('disabled', false);
-                $('#from_date').prop('disabled', false);
-            }
+        //     // If any of Year, Month, or Period checkboxes are checked, disable From and To date fields and their checkboxes
+        //     if (yearChecked || monthChecked || periodChecked) {
+        //         $('#from_checkbox, #to_date').prop('disabled', true);
+        //         $('#from_date').prop('disabled', true);
+        //     } else {
+        //         $('#from_checkbox, #to_date').prop('disabled', false);
+        //         $('#from_date').prop('disabled', false);
+        //     }
 
-            var fromChecked = $('#from_checkbox').is(':checked');
-            if (fromChecked) {
-                // Disable Year, Month, and Period fields and their checkboxes
-                $('#year_checkbox, #month_checkbox, #period_checkbox').prop('disabled', true);
-                $('#year, #month, #period').prop('disabled', true);
-            } else {
-                // Enable Year, Month, and Period fields and their checkboxes
-                $('#year_checkbox, #month_checkbox, #period_checkbox').prop('disabled', false);
-                $('#year, #month, #period').prop('disabled', false);
-            }
-        });
+        //     var fromChecked = $('#from_checkbox').is(':checked');
+        //     if (fromChecked) {
+        //         // Disable Year, Month, and Period fields and their checkboxes
+        //         $('#year_checkbox, #month_checkbox, #period_checkbox').prop('disabled', true);
+        //         $('#year, #month, #period').prop('disabled', true);
+        //     } else {
+        //         // Enable Year, Month, and Period fields and their checkboxes
+        //         $('#year_checkbox, #month_checkbox, #period_checkbox').prop('disabled', false);
+        //         $('#year, #month, #period').prop('disabled', false);
+        //     }
+        // });
 
         // Reset button click handler
         $('#resetButton').on('click', function() {
@@ -1149,17 +1293,18 @@
             });
             $('#airport_id').val(null).trigger('change');
             $('#department_id').val(null).trigger('change');
-            $('#month').val(null).trigger('change');
+            $('#monthSelect').val(null).trigger('change');
 
 
             // Clear datepickers
             $('#from_date, #to_date').val('');
 
             // Uncheck checkboxes
-            $('#flightcheckbox, #from_checkbox, #year_checkbox').prop('checked', false);
+            $('#flightcheckbox, #fromToRadioyear, #fromToRadio').prop('checked', false);
 
             // Clear period dropdown
-            $('#period').val(null).trigger('change');
+            $('#periodSelect').val(null).trigger('change');
+            $('#yearSelect').val(null).trigger('change');
 
         });
 
@@ -1174,11 +1319,11 @@
                 sla_service_id: $('#sla_service_id').val(),
                 department_id: $('#department_id').val(),
                 flight_id: $('#flightcheckbox').is(':checked') ? $('#flight_id').val() : null,
-                from_date: $('#from_checkbox').is(':checked') ? $('#from_date').val() : null,
-                to_date: $('#from_checkbox').is(':checked') ? $('#to_date').val() : null,
-                year: $('#year_checkbox').is(':checked') ? $('#year').val() : null,
-                month: $('#month_checkbox').is(':checked') ? $('#month').val() : null,
-                period: $('#period_checkbox').is(':checked') ? $('#period').val() : null
+                from_date: $('#fromToRadio').is(':checked') ? $('#from_date').val() : null,
+                to_date: $('#fromToRadio').is(':checked') ? $('#to_date').val() : null,
+                year: $('#fromToRadioyear').is(':checked') ? $('#yearSelect').val() : null,
+                month: $('#fromToRadioyear').is(':checked') ? $('#monthSelect').val() : null,
+                period: $('#fromToRadioyear').is(':checked') ? $('#periodSelect').val() : null
             };
 
             // Define async function to handle loading all reports
@@ -1429,15 +1574,81 @@
         }
 
         // Export Roster Report
+        // $(document).on('shown.bs.tab', 'a[data-bs-toggle="tab"]', function(e) {
+        //     var target = $(e.target).attr('href');
+        //     var formData = {
+        //         airline_id: $('#airline_id').val(),
+        //         airport_id: $('#airport_id').val(),
+        //         sla_service_id: $('#sla_service_id').val(),
+        //         department_id: $('#department_id').val(),
+        //         flight_id: $('#flightcheckbox').is(':checked') ? $('#flight_id').val() : null,
+        //         from_date: $('#from_checkbox').is(':checked') ? $('#from_date').val() : null,
+        //         to_date: $('#from_checkbox').is(':checked') ? $('#to_date').val() : null,
+        //         year: $('#year_checkbox').is(':checked') ? $('#year').val() : null,
+        //         month: $('#month_checkbox').is(':checked') ? $('#month').val() : null,
+        //         period: $('#period_checkbox').is(':checked') ? $('#period').val() : null
+        //     };
+        //     if (target === '#Export-Roster') {
+        //         console.log("Export-Roster tab shown");
+        //         loadExportReport(formData);
+        //     }
+        //     if(target === '#Staff-Allocation-Report') {
+        //         console.log("Staff-Allocation tab shown");
+        //         loadStaffAllocationReport(formData);
+        //     }
+        // });
         $(document).on('shown.bs.tab', 'a[data-bs-toggle="tab"]', function(e) {
-        var target = $(e.target).attr('href'); // Get the target tab
-        if (target === '#Export-Roster') { // Check if the target tab is "Export Roster"
-            console.log("Export-Roster tab shown"); // Debugging
+            var target = $(e.target).attr('href');
+            var tabLink = $(e.target);
 
-            // Call the function to load and initialize the DataTable
-            loadExportReport();
-        }
-    });
+            // Get current form data
+            var currentFormData = {
+                airline_id: $('#airline_id').val(),
+                airport_id: $('#airport_id').val(),
+                sla_service_id: $('#sla_service_id').val(),
+                department_id: $('#department_id').val(),
+                flight_id: $('#flightcheckbox').is(':checked') ? $('#flight_id').val() : null,
+                from_date: $('#fromToRadio').is(':checked') ? $('#from_date').val() : null,
+                to_date: $('#fromToRadio').is(':checked') ? $('#to_date').val() : null,
+                year: $('#fromToRadioyear').is(':checked') ? $('#yearSelect').val() : null,
+                month: $('#fromToRadioyear').is(':checked') ? $('#monthSelect').val() : null,
+                period: $('#fromToRadioyear').is(':checked') ? $('#periodSelect').val() : null
+            };
+
+            var previousFormData = tabLink.data('form-data');
+
+            if (!previousFormData || JSON.stringify(previousFormData) !== JSON.stringify(
+                    currentFormData)) {
+                if (target === '#Hours-Report') {
+                    loadHoursReport(currentFormData);
+                }
+                if (target === '#Export-Roster') {
+                    loadExportReport(currentFormData);
+                }
+                if (target === '#Staff-Allocation-Report') {
+                    loadStaffAllocationReport(currentFormData);
+                }
+                if (target === '#By-Staff') {
+                    loadByStaffReport(currentFormData);
+                }
+                if (target === '#Office-Duties') {
+                    loadOfficeDutiesReport(currentFormData);
+                }
+                if (target === '#By-Airline') {
+                    loadAirlineReport(currentFormData);
+                }
+                if (target === '#By-Flight') {
+                    loadFlightReport(currentFormData);
+                }
+                if (target === '#By-Flight-Date') {
+                    loadFlightDateReport(currentFormData);
+                }
+                tabLink.data('form-data', currentFormData);
+            } else {
+                console.log("Tab already loaded and form data unchanged:", target);
+            }
+        });
+
         function loadExportReport(formData) {
             // $('a[href="#Export-Roster"]').on('shown.bs.tab', function () {
 
@@ -1561,7 +1772,8 @@
             });
         }
 
-        console.log("DataTable initialized:", $.fn.DataTable.isDataTable('#staffExportRosterTable')); // Should log `true`
+        console.log("DataTable initialized:", $.fn.DataTable.isDataTable(
+            '#staffExportRosterTable')); // Should log `true`
         // Staff Allocation Report
         function loadStaffAllocationReport(formData) {
             // $('a[href="#Staff-Allocation-Report"]').on('shown.bs.tab', function () {
