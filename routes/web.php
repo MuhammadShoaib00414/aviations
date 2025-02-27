@@ -132,7 +132,7 @@ Auth::routes();
 
 Route::get('email-test', function () {
     $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
-    $flights = \App\Models\Admin\Flight::whereNotNull('atd')->orderBy('id', 'DESC')->get();
+    $flights = \App\Models\Admin\Flight::whereNotNull('atd')->where('id',47647)->orderBy('id', 'DESC')->get();
 
     foreach ($flights as $key => $flight) {
         $handling_airport_id = "";
@@ -183,12 +183,10 @@ Route::get('email-test', function () {
                     'email' => json_decode($EmailNotificationFhr->emails),
                     'delay' => $EmailNotificationFhr->atd_mintues,
                     'flight_id' => $flight->id,
-                    'fhr_report_data' => $fhrReportDataArray, // Pass serializable data only
                 ];
 
                 // Dispatch Email Job
                 dispatch(new App\Jobs\SendEmailJob($details));
-                dd('done');
             }
         }
     }
