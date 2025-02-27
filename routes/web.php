@@ -151,7 +151,6 @@ Route::get('email-test', function () {
             if (!empty($EmailNotificationFhr)) {
                 // Get FHR Report Data
                 $fhrReportData = app('App\Http\Controllers\FhrController')->fhrReport($flight->id, new \Illuminate\Http\Request());
-
                 // Convert FHR Report Data to Array (with null checks)
                 $fhrReportDataArray = [
                     'flight' => $fhrReportData->flight->toArray(),
@@ -178,7 +177,6 @@ Route::get('email-test', function () {
                     'staff_option' => $fhrReportData->staff_option ? $fhrReportData->staff_option->toArray() : null,
                     'airline_operation_type' => $fhrReportData->airline_operation_type,
                 ];
-                // dd($fhrReportDataArray);
 
                 // Prepare Email Details
                 $details = [

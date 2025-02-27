@@ -76,7 +76,7 @@ class SendEmailJob implements ShouldQueue
             $fhrReportData = $this->details['fhr_report_data'];
 
             // Generate FHR report content
-            $emailContent = view('pages.apps.airlines.partials.airline.fhr-detail-report', [
+            $emailContent = view('email.test_email', [
                 'flight' => (object) $fhrReportData['flight'],
                 'fhr' => (object) $fhrReportData['fhr'],
                 'pts' => (object) $fhrReportData['pts'],
