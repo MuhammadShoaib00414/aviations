@@ -1086,7 +1086,9 @@
 <table>
     <thead>
         <tr>
-            <th><strong>RAMP</strong></th>
+            <th colspan="4"><strong>RAMP</strong></th>
+            <th></th>
+            <th colspan="7"><strong>Graph</strong></th>
         </tr>
     </thead>
     <tbody>

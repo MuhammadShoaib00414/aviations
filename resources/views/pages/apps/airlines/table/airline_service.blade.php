@@ -3,7 +3,7 @@
         <tr>
             <th class="text-center px-3 align-middle">No.</th>
             <th class="text-center px-3 align-middle">Airline</th>
-            <th class="text-center px-3 align-middle">Name</th>
+            {{-- <th class="text-center px-3 align-middle">Name</th> --}}
             <th class="text-center px-3 align-middle">IATA</th>
             <th class="text-center px-3 align-middle">ICAO</th>
             <th class="text-center px-3 align-middle">Airport</th>
@@ -21,16 +21,21 @@
             <td class="text-center">
                 @if(!empty($record['picture']))
                 <a href="{{route('admin.airline-list.index',$record['id'])}}" target="_blank">
-                    <img src="{{$record['picture']}}" style="max-width: 80px; max-height: 35px;">
+                    <img src="{{$record['picture']}}" 
+                    style="max-width: 80px; max-height: 35px;" 
+                    data-bs-toggle="tooltip" 
+                    data-bs-placement="right" 
+                    data-bs-custom-class="custom-tooltip" 
+                    data-bs-title="{{$record['name']}}">
                 </a>
                 @endif
             </td>
-            <td class="text-start">
+            {{-- <td class="text-start">
                 @if(!empty($record['name']))
                 <a href="{{route('admin.airline-list.index',$record['id'])}}" target="_blank">
                 {{ $record['name'] }}</a>
                 @endif
-            </td>
+            </td> --}}
             <td class="text-center">{!! $record['iata'] !!}</td>
             <td class="text-center">{!! $record['icao'] !!}</td>
             <td class="">{!! $record['airport'] !!}</td>
@@ -45,3 +50,9 @@
     @endif
     </tbody>
 </table>
+
+<script>
+    $(document).ready(function() {
+        $('[data-bs-toggle="tooltip"]').tooltip();
+    });
+</script>

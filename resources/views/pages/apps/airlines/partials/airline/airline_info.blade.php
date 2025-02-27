@@ -108,7 +108,17 @@
                         }
                     }
                 ],
-
+                columnDefs: [{
+                    targets: 1, // Picture column index
+                    orderable: true,
+                    type: 'html',
+                    render: function(data, type, row) {
+                        if (type === 'sort') {
+                            return $(data).attr('data-sort'); // Use data-sort value for sorting
+                        }
+                        return data; // Default render
+                    }
+                }],
                 ajax: {
                     url: "{{ route('admin.airline-info.index') }}",
                     data: {
@@ -124,7 +134,9 @@
                     }, // Not sortable
                     {
                         data: 'picture',
-                        class: 'p-0 h-35px'
+                        class: 'p-0 h-35px',
+                        orderable: true
+
                     }, // Not sortable
                     // { data: 'name', class: 'w-150px text-start py-3 h-35px' }, // Sortable
                     {
@@ -133,6 +145,9 @@
                     {
                         data: 'icao'
                     }, // Sortable
+                ],
+                order: [
+                    [1, 'asc']
                 ],
             });
             // Export to CSV
@@ -169,6 +184,13 @@
                 }
 
                 Airline_Info_tables.ajax.reload();
+            });
+            Airline_Info_tables.on('draw.dt', function() {
+                var tooltipTriggerList = [].slice.call(document.querySelectorAll(
+                    '[data-bs-toggle="tooltip"]'));
+                var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
+                    return new bootstrap.Tooltip(tooltipTriggerEl);
+                });
             });
         });
     </script>

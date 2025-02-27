@@ -47,7 +47,7 @@
                 <tr>
                     <th class="text-center text-nowrap align-middle px-2">No</th>
                     <th class="text-center text-nowrap align-middle px-2">Airline</th>
-                    <th class="text-center text-nowrap align-middle px-2">Name</th>
+                    {{-- <th class="text-center text-nowrap align-middle px-2">Name</th> --}}
                     <th class="text-center text-nowrap align-middle px-2">IATA</th>
                     <th class="text-center text-nowrap align-middle px-2">ICAO</th>
                     <th class="text-center text-nowrap align-middle px-2">Airport</th>
@@ -60,6 +60,7 @@
 
 @push('scripts')
     <script>
+        
         $(document).on('click', '#airline_service', function() {
             if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
                 $('#kt_table_handling_airline_service').DataTable().destroy();

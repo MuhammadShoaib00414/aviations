@@ -465,17 +465,5 @@
             format: 'Y-m-d H:i',
             step: 5,
         });
-
-
     });
-
-
-
-    // InLine Leaves
-
-
-
-
-
-
 </script>
