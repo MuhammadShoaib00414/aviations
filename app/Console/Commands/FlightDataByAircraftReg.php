@@ -47,30 +47,33 @@ class FlightDataByAircraftReg extends Command
             getFlightDataByAircraftReg($flight->id);
         }
 
-        //New logic
-        $startDate = Carbon::yesterday()->startOfDay();
-        $endDate = Carbon::today()->endOfDay();
+        $host = $_SERVER['HTTP_HOST'];
+        if ($host == "avsysdev.com") {
+            //New logic
+            $startDate = Carbon::yesterday()->startOfDay();
+            $endDate = Carbon::today()->endOfDay();
 
-        $flight = Flight::select('id','airline_id','flight_info','scheduled_departure_time','atd','ata')
-                    ->where('is_processed', '<>', 4)
-                    ->where('flight_datetime', '>=', $startDate)
-                    ->where('flight_datetime', '<=', $endDate)
-                    ->where('scheduled_departure_time', '<', Carbon::now())
-                    ->where(function ($query) {
-                        $query->whereNull('ata')
-                              ->orWhereNull('atd');
-                    })
-                    ->where(function ($query) use ($h_airports) {
-                        $query->whereIn('departure_airport_id', $h_airports)
-                              ->orWhereIn('arrival_airport_id', $h_airports);
-                    })
-                    ->whereHas('airline')
-                    ->orderBy('scheduled_departure_time', 'asc')
-                    ->first();
-        if (!empty($flight)) {
-            updateFlightTimeup($flight->id);
+            $flight = Flight::select('id','airline_id','flight_info','scheduled_departure_time','atd','ata')
+                        ->where('is_processed', '<>', 4)
+                        ->where('flight_datetime', '>=', $startDate)
+                        ->where('flight_datetime', '<=', $endDate)
+                        ->where('scheduled_departure_time', '<', Carbon::now())
+                        ->where(function ($query) {
+                            $query->whereNull('ata')
+                                  ->orWhereNull('atd');
+                        })
+                        ->where(function ($query) use ($h_airports) {
+                            $query->whereIn('departure_airport_id', $h_airports)
+                                  ->orWhereIn('arrival_airport_id', $h_airports);
+                        })
+                        ->whereHas('airline')
+                        ->orderBy('scheduled_departure_time', 'asc')
+                        ->first();
+            if (!empty($flight)) {
+                updateFlightTimeup($flight->id);
+            }
+            //New logic
         }
-        //New logic
 
         return Command::SUCCESS;
     }
