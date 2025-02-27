@@ -342,13 +342,11 @@ class StaffReportController extends Controller
             $query->where('airport_id', $airport_id);
         }
 
-
         $query->when($request->filled('from_date') && $request->filled('to_date'), function ($query) use ($request) {
             $fromDate = Carbon::parse($request->from_date)->startOfDay();
             $toDate = Carbon::parse($request->to_date)->endOfDay();
             $query->whereBetween('date', [$fromDate, $toDate]);
         });
-
         $query->when($request->filled('month') && $request->filled('year'), function ($query) use ($request) {
             $query->whereMonth('date', $request->month)
                 ->whereYear('date', $request->year);
@@ -1017,8 +1015,10 @@ class StaffReportController extends Controller
 
         if ($request->filled('airline_id')) {
             $query->whereIn('airline_id', $airline_id);
-        } else {
-            $query->whereNotNull('airline_id');
+        }
+
+        if ($request->filled('airport_id')) {
+            $query->where('airport_id', $request->airport_id);
         }
 
         $query->when($request->filled(['from_date', 'to_date']), function ($q) use ($request) {
@@ -1118,13 +1118,16 @@ class StaffReportController extends Controller
             $flightIds = Flight::whereIn('master_id', $flight_id)->pluck('id');
             $query->whereIn('flight_id', $flightIds);
         }
-        elseif ($request->filled('airline_id')) {
+        if ($request->filled('airline_id')) {
             $query->whereIn('airline_id', $airline_id)
                 ->where('roster_type_id', 1);
         }
-        else {
-            $query->whereNotNull('flight_id');
+
+        if ($request->filled('airport_id')) {
+            $query->where('airport_id', $request->airport_id);
         }
+
+
 
         $query->when($request->filled(['from_date', 'to_date']), function ($q) use ($request) {
             $q->whereBetween('date', [
@@ -1220,13 +1223,16 @@ class StaffReportController extends Controller
             $query->whereIn('flight_id', $flightIds);
         }
 
-        elseif ($request->filled('airline_id')) {
+        if ($request->filled('airline_id')) {
             $query->whereIn('airline_id', $airline_id)
                 ->where('roster_type_id', 1);
         }
-        else {
-            $query->whereNotNull('flight_id');
+
+        if ($request->filled('airport_id')) {
+            $query->where('airport_id', $request->airport_id);
         }
+
+
 
         $query->when($request->filled(['from_date', 'to_date']), function ($q) use ($request) {
             $q->whereBetween('date', [
@@ -1246,7 +1252,7 @@ class StaffReportController extends Controller
                 $q->whereDay('date', '>=', 16);
             }
         });
-        
+
         $flights = $query->get();
 
         $uniqueFlightIds = $flights->pluck('flight_id')->unique();

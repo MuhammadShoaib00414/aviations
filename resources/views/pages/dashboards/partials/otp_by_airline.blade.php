@@ -25,26 +25,54 @@
 
                     <div class="progressBars" style="width: 70%">
                         @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'above_60_min' => 'bg-pink'] as $key => $color)
+                            @php
+                                $percentage = $data['total_flights'] > 0 ? round(($data[$key] / $data['total_flights']) * 100, 2) : 0;
+                            @endphp
                             <div class="d-flex align-items-center w-100 float-end justify-content-between">
-                            <span class="text-gray-500 fw-semibold pe-3 w-100px">
-                                {{ ucfirst(str_replace('_', ' ', $key)) }}
-                            </span>
-                                <div class="w-xxl-85px w-lg-60px w-xl-60px">
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    {{ ucfirst(str_replace('_', ' ', $key)) }}
+                                </span>
+                                                    <div class="w-xxl-85px w-lg-60px w-xl-60px">
                                     <div class="progress h-6px w-100 me-3">
                                         <div class="progress-bar {{ $color }}" role="progressbar"
-                                             style="width: {{ $data['total_flights'] > 0 ? ($data[$key] / $data['total_flights']) * 100 : 0 }}%"
-                                             aria-valuenow="{{ $data[$key] }}" aria-valuemin="0" aria-valuemax="100">
+                                             style="width: {{ $percentage }}%"
+                                             aria-valuenow="{{ $data[$key] }}" aria-valuemin="0" aria-valuemax="100"
+                                             data-bs-toggle="tooltip" data-bs-placement="top" title="{{ $percentage }}%">
                                         </div>
                                     </div>
                                 </div>
                                 <div class="w-35px">
-                                    <span class="text-gray-500 fw-semibold ms-3">
-                                    {{ $data[$key] }}
-                                </span>
+                <span class="text-gray-500 fw-semibold ms-3">
+                    {{ $data[$key] }}
+                </span>
                                 </div>
                             </div>
                         @endforeach
                     </div>
+
+
+                    {{--                    <div class="progressBars" style="width: 70%">--}}
+{{--                        @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'above_60_min' => 'bg-pink'] as $key => $color)--}}
+{{--                            <div class="d-flex align-items-center w-100 float-end justify-content-between">--}}
+{{--                            <span class="text-gray-500 fw-semibold pe-3 w-100px">--}}
+{{--                                {{ ucfirst(str_replace('_', ' ', $key)) }}--}}
+{{--                            </span>--}}
+{{--                                <div class="w-xxl-85px w-lg-60px w-xl-60px">--}}
+{{--                                    <div class="progress h-6px w-100 me-3">--}}
+{{--                                        <div class="progress-bar {{ $color }}" role="progressbar"--}}
+{{--                                             style="width: {{ $data['total_flights'] > 0 ? ($data[$key] / $data['total_flights']) * 100 : 0 }}%"--}}
+{{--                                             aria-valuenow="{{ $data[$key] }}" aria-valuemin="0" aria-valuemax="100">--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                                <div class="w-35px">--}}
+{{--                                    <span class="text-gray-500 fw-semibold ms-3">--}}
+{{--                                    {{ $data[$key] }}--}}
+{{--                                </span>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        @endforeach--}}
+{{--                    </div>--}}
 
                 </div>
 

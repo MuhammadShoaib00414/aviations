@@ -168,7 +168,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/cpm-data-parse', [PDFController::class, 'showAddPSMForm'])->name('cpm.data.parse');
     Route::get('/flight-data-parse', [PDFController::class, 'AddPSMForm'])->name('flight.data.parse');
-    
+
 
     Route::get('/parse-psm-data/{type?}', [PDFController::class, 'parsePSMData']);
 
@@ -367,6 +367,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::group(['middleware' => 'auth'], function () {
             Route::get('/hr/staff', [StaffController::class, 'index'])->name('staff.index')->middleware('can:Staff List');
             Route::get('get-employee-data', [StaffController::class, 'getEmployeeData'])->name('get-employee-data');
+            Route::get('get-deleteStaff-data', [StaffController::class, 'getDeleteStaffData']);
+            Route::get('get-terminateStaff-data', [StaffController::class, 'getTerminatedStaffData']);
             // ->middleware('can:Staff List Create');
             Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Add New Staff');
             Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store');
