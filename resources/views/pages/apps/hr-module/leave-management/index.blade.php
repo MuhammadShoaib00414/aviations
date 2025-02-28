@@ -582,10 +582,19 @@
                 }
 
 
-                $('.date-filter-form').on('submit', function(e) {
-                    e.preventDefault(); // Prevent the form from refreshing the page
-                    pendingLeaveTable.ajax.reload(); // Reload DataTable with new filter
-                });
+                // $('.date-filter-form').on('submit', function (e) {
+                //     e.preventDefault();
+                //     pendingLeaveTable.ajax.reload();
+                //     overrideLeaveTable.ajax.reload();
+                //     inLineLeaveTable.ajax.reload();
+                //     approvedLeaveTable.ajax.reload();
+                //     declinedLeaveTable.ajax.reload();
+                //     voidLeaveTable.ajax.reload();
+                //     allLeaveTable.ajax.reload();
+                // });
+
+
+
 
                 // End of Pending Leave Table
 
@@ -619,6 +628,10 @@
                         ajax: {
                             url: "{{ url('override-leaves') }}",
                             type: "GET",
+                            data: function (d) {
+                                d.from_date = $('input[name="from_date"]').val();
+                                d.to_date = $('input[name="to_date"]').val();
+                            }
                         },
                         columns: [{
                                 data: 'DT_RowIndex',
@@ -715,6 +728,10 @@
                         ajax: {
                             url: "{{ url('inline-leaves') }}",
                             type: "GET",
+                            data: function (d) {
+                                d.from_date = $('input[name="from_date"]').val();
+                                d.to_date = $('input[name="to_date"]').val();
+                            }
                         },
                         columns: [{
                                 data: 'DT_RowIndex',
@@ -810,6 +827,10 @@
                         ajax: {
                             url: "{{ url('approved-leaves') }}",
                             type: "GET",
+                            data: function (d) {
+                                d.from_date = $('input[name="from_date"]').val();
+                                d.to_date = $('input[name="to_date"]').val();
+                            }
                         },
                         columns: [{
                                 data: 'DT_RowIndex',
@@ -905,6 +926,10 @@
                         ajax: {
                             url: "{{ url('declined-leaves') }}",
                             type: "GET",
+                            data: function (d) {
+                                d.from_date = $('input[name="from_date"]').val();
+                                d.to_date = $('input[name="to_date"]').val();
+                            }
                         },
                         columns: [{
                                 data: 'DT_RowIndex',
@@ -1000,6 +1025,10 @@
                         ajax: {
                             url: "{{ url('void-leaves') }}",
                             type: "GET",
+                            data: function (d) {
+                                d.from_date = $('input[name="from_date"]').val();
+                                d.to_date = $('input[name="to_date"]').val();
+                            }
                         },
                         columns: [{
                                 data: 'DT_RowIndex',
@@ -1089,6 +1118,10 @@
                         ajax: {
                             url: "{{ url('all-leaves') }}",
                             type: "GET",
+                            data: function (d) {
+                                d.from_date = $('input[name="from_date"]').val();
+                                d.to_date = $('input[name="to_date"]').val();
+                            }
                         },
                         columns: [{
                                 data: 'DT_RowIndex',
@@ -1152,6 +1185,46 @@
                         ],
                     });
                 }
+
+                $('.date-filter-form').on('submit', function (e) {
+                    e.preventDefault();
+
+                    let fromDate = $('input[name="from_date"]').val();
+                    let toDate = $('input[name="to_date"]').val();
+
+                    function reloadTable(table) {
+                        if ($.fn.DataTable.isDataTable(table)) {
+                            $(table).DataTable().ajax.reload(null, false); // False means pagination reset نہ ہو
+                        }
+                    }
+
+                    reloadTable('#pendingLeaveTable');
+                    reloadTable('#overrideLeaveTable');
+                    reloadTable('#inLineLeaveTable');
+                    reloadTable('#approvedLeaveTable');
+                    reloadTable('#declinedLeaveTable');
+                    reloadTable('#voidLeaveTable');
+                    reloadTable('#allLeaveTable');
+                });
+
+                $('#resetFilters').on('click', function () {
+                    $('input[name="from_date"]').val('');
+                    $('input[name="to_date"]').val('');
+
+                    function reloadTable(table) {
+                        if ($.fn.DataTable.isDataTable(table)) {
+                            $(table).DataTable().ajax.reload(null, false);
+                        }
+                    }
+
+                    reloadTable('#pendingLeaveTable');
+                    reloadTable('#overrideLeaveTable');
+                    reloadTable('#inLineLeaveTable');
+                    reloadTable('#approvedLeaveTable');
+                    reloadTable('#declinedLeaveTable');
+                    reloadTable('#voidLeaveTable');
+                    reloadTable('#allLeaveTable');
+                });
 
             });
         </script>
