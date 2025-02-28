@@ -119,36 +119,6 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
-            /*$('#founded').datetimepicker({
-                format: 'Y-m-d H:i',
-                timepicker: true,
-                todayButton: true,
-            });
-            $('#commenced').datetimepicker({
-                format: 'Y-m-d H:i',
-                timepicker: true,
-                todayButton: true,
-            });*/
-            // var contactCounter = {{ $contact_airline->count() }};
-            // $('#addContact').on('click', function(e) {
-            //     e.preventDefault();
-            //     var clonedRow = $('.contact-row').first().clone();
-            //     clonedRow.find('input').val('');
-            //     $('#contact-container').append(clonedRow);
-            //     $('.remove-contact').show();
-            //     contactCounter++;
-            // });
-
-
-            // $(document).on('click', '.remove-contact', function(e) {
-            //     e.preventDefault();
-            //     if (contactCounter > 0) {
-            //         $(this).closest('.contact-row').remove();
-            //         contactCounter--;
-            //     }
-            // });
-
-
             $('#updateGeneralForm').on('submit', function(e) {
                 e.preventDefault();
                 var icao_data = $('#icao_data').val();
@@ -160,7 +130,7 @@
                 $('#iata_save_data').val(iata_data);
                 $('#callsign_save_data').val(callsign_data);
                 $('#iata_form_save_data').val(iata_form);
-                $('#btnGeneral').prop('disabled', true).text('Saving...');
+                $('#btnGeneral').prop('disabled', true);
                 var formData = new FormData(this);
 
                 $.ajax({
@@ -173,8 +143,7 @@
                         if (response.success) {
                             $.get('/get-flash-message', function(flasherHtml) {
                                 $('#flash-message-container').html(flasherHtml);
-                                $('#btnGeneral').prop('disabled', false).text(
-                                    'Save Changes');
+                                $('#btnGeneral').prop('disabled', false);
 
                             });
                         } else {
@@ -182,7 +151,7 @@
                         }
                     },
                     error: function(xhr) {
-                        $('#btnGeneral').prop('disabled', false).text('Save Changes');
+                        $('#btnGeneral').prop('disabled', false);
                     }
                 });
             });

@@ -186,7 +186,7 @@
                ajax: "{{ route('admin.operators.list') }}",
                 columns: [
                     {data: 'DT_RowIndex', searchable: false, orderable: true, class: 'fw-bold p-0'},
-                    { data: 'name', name: 'name', class: 'text-center' },
+                    { data: 'name', name: 'name' },
                     { data: 'iata', name: 'iata', class: 'text-center' },
                     { data: 'icao', name: 'icao', class: 'text-center' },
                     {
