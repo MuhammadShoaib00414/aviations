@@ -2550,7 +2550,6 @@ class StaffController extends Controller
         $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
         $departments = Department::get()->pluck('name', 'id');
         $positionName = Department::get()->pluck('name', 'id');
-        //$designations = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
         $employee = Employee::find($id);
 
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
@@ -2647,10 +2646,6 @@ class StaffController extends Controller
 
         // End Employee Leave Request
 
-        // Show Attandanc
-        //            $attendances = Attendance::where('employee_id', $id)
-        //                ->with(['employee']) // Load related data
-        //                ->get();
 
 
         $designations = Position::get()->pluck('name', 'id');
@@ -2924,8 +2919,8 @@ class StaffController extends Controller
 
         return response()->json([
             'data' => $mappedData,
-            "recordsTotal" => count($mappedData),  // ✅ Fix total records
-            "recordsFiltered" => count($mappedData), // ✅ Fix filtered records
+            "recordsTotal" => count($mappedData),
+            "recordsFiltered" => count($mappedData),
         ]);
     }
     // Staff License Approval
