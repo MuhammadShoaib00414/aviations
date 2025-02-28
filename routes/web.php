@@ -132,7 +132,7 @@ Auth::routes();
 
 Route::get('email-test', function () {
     $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
-    $flights = \App\Models\Admin\Flight::whereNotNull('atd')->where('id',45399)->orderBy('id', 'DESC')->get();
+    $flights = \App\Models\Admin\Flight::whereNotNull('atd')->orderBy('id', 'DESC')->limit(18)->get();
 
     foreach ($flights as $key => $flight) {
         $handling_airport_id = "";
@@ -149,7 +149,6 @@ Route::get('email-test', function () {
             ])->first();
             
             if (!empty($EmailNotificationFhr)) {
-
                 // Prepare Email Details
                 $details = [
                     'email' => json_decode($EmailNotificationFhr->emails),
