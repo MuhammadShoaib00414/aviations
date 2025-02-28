@@ -81,6 +81,7 @@
         padding: 1px 11px !important;
     }
 </style>
+
 <div class="modal fade modal" tabindex="-1" id="kt_modal_scrollable_2" style="z-index: 9999;">
     <div class="modal-dialog modal-xl modal-dialog-scrollable mobileModal" style="width: 52%;">
         <div class="modal-content popupHtmlContent"></div>
