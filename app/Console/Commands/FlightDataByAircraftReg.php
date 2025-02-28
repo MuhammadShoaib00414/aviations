@@ -46,9 +46,8 @@ class FlightDataByAircraftReg extends Command
             Log::info("Starting create flight using FlightDataByAircraftReg: ".$flight->id.' '.$flight->flight_info);
             getFlightDataByAircraftReg($flight->id);
         }
-
-        $host = $_SERVER['HTTP_HOST'];
-        if ($host == "dh.avsysdev.com") {
+        
+        if (config('app.url') == "https://dh.avsysdev.com") {
             //New logic
             $startDate = Carbon::yesterday()->startOfDay();
             $endDate = Carbon::today()->endOfDay();
