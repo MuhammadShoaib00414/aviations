@@ -122,7 +122,8 @@
                         }
                     },
                     columns: [
-                        { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                        // { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                        {data: 'no', name: 'no', orderable: false, searchable: false},
                         { data: 'picture', name: 'picture', orderable: false, searchable: false },
                         { data: 'first_name', name: 'first_name' },
                         { data: 'last_name', name: 'last_name' },
