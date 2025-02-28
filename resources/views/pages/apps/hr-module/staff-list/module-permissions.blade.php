@@ -243,7 +243,6 @@
 
         });
         $(document).ready(function () {
-            alert('as');
             $('#submitSelection').on('click', function () {
                 alert('ass');
                 const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs as an array
