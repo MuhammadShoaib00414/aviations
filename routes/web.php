@@ -132,7 +132,7 @@ Auth::routes();
 
 Route::get('email-test', function () {
     $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
-    $flights = \App\Models\Admin\Flight::whereNotNull('atd')->where('id',47647)->orderBy('id', 'DESC')->get();
+    $flights = \App\Models\Admin\Flight::whereNotNull('atd')->where('id',45399)->orderBy('id', 'DESC')->get();
 
     foreach ($flights as $key => $flight) {
         $handling_airport_id = "";
@@ -147,36 +147,8 @@ Route::get('email-test', function () {
                 'airline_id' => $flight->airline_id,
                 'airport_id' => $handling_airport_id
             ])->first();
-
+            
             if (!empty($EmailNotificationFhr)) {
-                // Get FHR Report Data
-                $fhrReportData = app('App\Http\Controllers\FhrController')->fhrReport($flight->id, new \Illuminate\Http\Request());
-                // Convert FHR Report Data to Array (with null checks)
-                $fhrReportDataArray = [
-                    'flight' => $fhrReportData->flight->toArray(),
-                    'fhr' => $fhrReportData->fhr ? $fhrReportData->fhr->toArray() : [],
-                    'pts' => $fhrReportData->pts ? $fhrReportData->pts->toArray() : [],
-                    'totalTimeOnLand' => $fhrReportData->totalTimeOnLand,
-                    'totalCleaningTime' => $fhrReportData->totalCleaningTime,
-                    'totalBoardingTime' => $fhrReportData->totalBoardingTime,
-                    'inbound_pairing_flight' => $fhrReportData->inbound_pairing_flight ? $fhrReportData->inbound_pairing_flight->toArray() : null,
-                    'outbound_pairing_flight' => $fhrReportData->outbound_pairing_flight ? $fhrReportData->outbound_pairing_flight->toArray() : null,
-                    'totalFuelingTime' => $fhrReportData->totalFuelingTime,
-                    'totalLoadingTime' => $fhrReportData->totalLoadingTime,
-                    'totalUnloadingTime' => $fhrReportData->totalUnloadingTime,
-                    'totalCateringTime' => $fhrReportData->totalCateringTime,
-                    'totalLandMinute' => $fhrReportData->totalLandMinute,
-                    'totalCleaningMinute' => $fhrReportData->totalCleaningMinute,
-                    'totalBoardingMinute' => $fhrReportData->totalBoardingMinute,
-                    'totalFuelingMinute' => $fhrReportData->totalFuelingMinute,
-                    'totalLoadingMinute' => $fhrReportData->totalLoadingMinute,
-                    'totalUnloadingMinute' => $fhrReportData->totalUnloadingMinute,
-                    'trc' => $fhrReportData->trc ? $fhrReportData->trc->toArray() : [],
-                    'staffs' => $fhrReportData->staffs ? $fhrReportData->staffs->toArray() : [],
-                    'flight_details' => $fhrReportData->flight_details,
-                    'staff_option' => $fhrReportData->staff_option ? $fhrReportData->staff_option->toArray() : null,
-                    'airline_operation_type' => $fhrReportData->airline_operation_type,
-                ];
 
                 // Prepare Email Details
                 $details = [

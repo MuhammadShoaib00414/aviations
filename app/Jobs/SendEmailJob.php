@@ -61,18 +61,23 @@ class SendEmailJob implements ShouldQueue
     public function handle()
     {
         try {
-            $email = new TestMail(['flight_id'=>$this->details['flight_id']]);
+            if (!isset($this->details['email'])) {
+                Log::error('Email is missing in SendEmailJob.');
+                return;
+            }
+    
+            $email = new TestMail(['flight_id' => $this->details['flight_id'] ?? null]);
             Mail::to($this->details['email'])->queue($email);
         } catch (\Exception $e) {
-            // Log the error
-            Log::error('Error in SendEmailJob: ' . $e->getMessage());
-
-            // Send a simple email without the FHR report
-            $fallbackEmail = new TestMail();
+            Log::error('Error in SendEmailJob: ', ['exception' => $e]);
+    
+            // Send a simple fallback email
+            $fallbackEmail = new TestMail(['flight_id' => $this->details['flight_id'] ?? null]);
             Mail::to($this->details['email'])->send($fallbackEmail);
-
+    
             Log::info('Fallback email sent due to error in FHR report generation.');
         }
     }
+    
 
 }
