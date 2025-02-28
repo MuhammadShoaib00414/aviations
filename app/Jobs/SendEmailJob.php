@@ -16,62 +16,63 @@ use Illuminate\Queue\InteractsWithQueue;
 
 use Illuminate\Queue\SerializesModels;
 
-use App\Mail\SendEmailTest;
+use App\Mail\TestMail;
 
 use Mail;
+use Illuminate\Support\Facades\Log;
+use PDF;
+use App\Models\Admin\Flight;
+use Illuminate\Http\Request;
 
   
 
 class SendEmailJob implements ShouldQueue
-
 {
-
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-  
-
-    protected $details;
-
-  
+    public $details;
 
     /**
-
      * Create a new job instance.
-
      *
-
      * @return void
-
      */
 
     public function __construct($details)
-
     {
 
         $this->details = $details;
-
     }
 
   
 
     /**
-
      * Execute the job.
-
      *
-
      * @return void
-
      */
 
+    // public function handle()
+    // {
+    //     $email = new TestMail();
+    //     Mail::to($this->details['email'])->queue($email->delay(now()->addMinutes($this->details['delay'])));
+    //     // Mail::to($this->details['email'])->send($email);
+    // }
     public function handle()
-
     {
+        try {
+            $email = new TestMail(['flight_id'=>$this->details['flight_id']]);
+            Mail::to($this->details['email'])->queue($email);
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error in SendEmailJob: ' . $e->getMessage());
 
-        $email = new SendEmailTest();
+            // Send a simple email without the FHR report
+            $fallbackEmail = new TestMail();
+            Mail::to($this->details['email'])->send($fallbackEmail);
 
-        Mail::to($this->details['email'])->send($email);
-
+            Log::info('Fallback email sent due to error in FHR report generation.');
+        }
     }
 
 }

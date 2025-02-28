@@ -15,25 +15,15 @@
         </div>
     </div>
     <main class="container-fluid">
-        <div class="row">
-            <div class="col-12 ps-0">
+        <div class="row pe-0">
+            <div class="col-12 px-0">
 
 
                 <div class="tab-pane fade active show" id="filter" role="tabpanel"
                      aria-labelledby="flightsTab-tab">
                     <div class="add-search row align-items-center">
-                        <div class="row mt-2">
-                            <div class="col ms-0 searchCol">
-                                <div class="d-flex align-items-center position-relative my-1">
-                                    <i>
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
-                                    <input type="text" data-kt-docs-table-filter="search" id="readSearchField" name="search"
-                                           class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                                </div>
-                            </div>
-                            <div class="col-sm-5 mt-1 m-t-1">
+                        <div class="row mt-2 pe-0">
+                            <div class="col mt-1 m-t-1 pe-0">
                                 <div class="d-flex justify-content-end exportBtns">
                                     <button type="button" class="btn btn-primary btn-sm w-95px"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
@@ -109,6 +99,7 @@
                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                 fixedHeader: true,
                 scrollX: true,
+                dom: 'lfrtip',
                 fixedColumns: {
                     leftColumns:3,
                 },
