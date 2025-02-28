@@ -126,7 +126,7 @@
             initializeLicenseApprovalDataTable();
         });
 
-        function initializeLicenseApprovalDataTable(airportId = null) {
+        function initializeLicenseApprovalDataTable() {
             if ($.fn.DataTable.isDataTable('#attachLicensesTable')) {
                 $('#attachLicensesTable').DataTable().destroy();
             }
