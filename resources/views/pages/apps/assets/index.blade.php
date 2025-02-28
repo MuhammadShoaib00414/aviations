@@ -118,7 +118,7 @@
                 <table class="table dataTable no-footer mt-4 tableStandard" id="assetTable">
                     <thead>
                         <tr>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset ID</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Type</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Name</th>
@@ -1730,7 +1730,7 @@
                     allowClear: true
                 });
 
-              
+
             });
 
 

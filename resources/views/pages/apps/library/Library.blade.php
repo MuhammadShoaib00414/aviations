@@ -665,7 +665,7 @@
                         {
                             data: 'document',
                             name: 'attachments',
-                            class: 'text-nowrap',
+                            class: 'text-nowrap text-center',
                             @can('Attach')
                                 render: function(data, type, row, meta) {
                                     if (data === null) {
