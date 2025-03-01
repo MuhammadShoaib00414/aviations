@@ -125,7 +125,7 @@ Auth::routes();
 //                 dispatch(new App\Jobs\SendEmailJob($details));
 //                 dd('done');
 //             }
-        
+
 //         }
 //     }
 // });
@@ -1110,7 +1110,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //department
         Route::get('/departments/create', [DepartmentController::class, 'create'])->name('departments.create');
         Route::post('/departments', [DepartmentController::class, 'store'])->name('departments.store');
-        Route::put('/update/{id}', [DepartmentController::class, 'update'])->name('departments.update');
+        Route::get('/departments/{id}/edit', [DepartmentController::class, 'edit']);
+        Route::post('/update/{id}', [DepartmentController::class, 'update'])->name('departments.update');
         Route::delete('/departments/{id}', [DepartmentController::class, 'destroy'])->name('departments.destroy');
         Route::get('/department/{id}/sub-departments', [DepartmentController::class, 'getSubDepartments'])->name('departments.sub_departments');
 

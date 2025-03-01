@@ -2640,7 +2640,7 @@ class StaffController extends Controller
         $day_off = EmployeeOffDay::where('employee_id', $id)->first();
         $user = \Auth::user();
 
-        $readAndSigns = ReadAndSign::with('library')->where('employee_id', $employee->id)->get();
+//        $readAndSigns = ReadAndSign::with('library')->where('employee_id', $employee->id)->get();
 
 
         $data = $this->staffservice(Crypt::encrypt($id));
@@ -2790,7 +2790,6 @@ class StaffController extends Controller
                     'finalApprovalApprovedLeaves',
                     'finalApprovalDeclinedLeaves',
                     'day_off',
-                    'readAndSigns',
                     'handlingairports'
                 ),
                 $staffserviceData,
