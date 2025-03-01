@@ -219,14 +219,6 @@
                                 $currentYear = date('Y');
                                 ?>
                                 <div class="d-flex">
-                                    {{-- <input class="form-check-input w-17px h-15px mt-1-3" id="year_checkbox"
-                                        type="radio"> --}}
-                                    {{-- <select class="input  rounded h-25px ms-2" id="year">
-                                        <option disabled selected>Select Year</option>
-                                        <option value="2023">2023</option>
-                                        <option value="2024">2024</option>
-                                        <option value="2025">2025</option>
-                                    </select> --}}
                                     <input type="radio" name="dateToggle"
                                         class="form-check-input w-17px h-15px mt-1-3" id="fromToRadioyear" checked>
                                     <select name="year" id="yearSelect" class="input rounded h-25px">
@@ -242,22 +234,6 @@
                                     <label class=" fs-7 my-0 ms-2">Month</label>
                                 </div>
                                 <div class="d-flex">
-
-                                    {{-- <select class="input  rounded h-25px   " data-control="select2" id="month">
-                                        <option disabled selected>Select Month</option>
-                                        <option value="01">January</option>
-                                        <option value="02">February</option>
-                                        <option value="03">March</option>
-                                        <option value="04">April</option>
-                                        <option value="05">May</option>
-                                        <option value="06">June</option>
-                                        <option value="07">July</option>
-                                        <option value="08">August</option>
-                                        <option value="09">September</option>
-                                        <option value="10">October</option>
-                                        <option value="11">November</option>
-                                        <option value="12">December</option>
-                                    </select> --}}
                                     <select name="month" id="monthSelect" class="input rounded h-25px ">
                                         <option value="" selected disabled>Select Month</option>
                                         <option value="1">January</option>
@@ -280,13 +256,6 @@
                                     <label class=" fs-7 my-0 ms-2">Period</label>
                                 </div>
                                 <div class="d-flex">
-
-                                    {{-- <select class="input  rounded h-25px" id="period">
-                                        <option disabled selected>Select</option>
-                                        <option value="1-15">1 to 15 Days</option>
-                                        <option value="16-30">16 to 30 Days</option>
-                                    </select> --}}
-
                                     <select id="periodSelect" class="input rounded h-25px">
                                         <option value="" selected disabled>Select Period</option>
                                     </select>
