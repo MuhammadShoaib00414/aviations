@@ -315,7 +315,6 @@
                                             PDF</a>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
                     </div>
@@ -533,19 +532,19 @@
                 },
                 columns: [{
                         data: 'date',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'detail',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'airline',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'service',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'pln_start_datetime',
@@ -553,7 +552,7 @@
                     },
                     {
                         data: 'act_start_datetime',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'pln_release_datetime',
@@ -569,7 +568,7 @@
                     },
                     {
                         data: 'rmks',
-                        class: 'text-center'
+                        class: 'text-start'
                     }
                 ],
                 createdRow: function(row, data, dataIndex) {
