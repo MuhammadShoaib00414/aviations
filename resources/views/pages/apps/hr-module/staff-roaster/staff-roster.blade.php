@@ -8,11 +8,11 @@
                 transform: translateY(0%) scale(0.8);
             }
 
-            .tableStandard td,
+            /* .tableStandard td,
             #tabgeneral td,
             .airlineDetailsTable td {
                 text-align: center;
-            }
+            } */
 
             .select2-results__option {
                 font-size: 12px
