@@ -488,6 +488,7 @@
 <script src="./script.js"></script>
 @push('scripts')
     <script>
+
         $(document).ready(function() {
             $(document).on('click', '#delImage', function(e) {
                 e.preventDefault(); // Prevent default form submission or behavior
