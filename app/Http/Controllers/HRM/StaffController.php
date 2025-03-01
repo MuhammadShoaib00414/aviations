@@ -3255,7 +3255,37 @@ class StaffController extends Controller
         $from_date = $request->from_date ? Carbon::parse($request->from_date) : Carbon::now()->subDays(30);
         //        dd($from_date);
         $to_date = $request->to_date ? Carbon::parse($request->to_date) : Carbon::now();
-
+        $currentYear = Carbon::now()->year;
+    
+        // Apply year filter if provided
+        if ($request->has('year') && !empty($request->year)) {
+            $from_date = Carbon::parse($request->year . '-01-01');
+            $to_date = Carbon::parse($request->year . '-12-31');
+        }
+        
+        // Apply month filter if provided
+        if ($request->has('month') && !empty($request->month)) {
+            $from_date = Carbon::parse(($request->year ?? $currentYear) . '-' . $request->month . '-01');
+            $to_date = $from_date->copy()->endOfMonth();
+        }
+        
+        // Apply period filter if provided
+        if ($request->has('period') && !empty($request->period)) {
+            $period = $request->period;
+            if (str_contains($period, 'monthly')) {
+                $from_date = Carbon::parse(($request->year ?? $currentYear) . '-' . $request->month . '-01');
+                $to_date = $from_date->copy()->endOfMonth();
+            }
+            if (str_contains($period, 'bi-monthly-1-15')) {
+                $from_date = Carbon::parse(($request->year ?? $currentYear) . '-' . $request->month . '-01');
+                $to_date = Carbon::parse(($request->year ?? $currentYear) . '-' . $request->month . '-15 23:59:59');
+            }
+            if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
+                $endOfMonth = $matches[1];
+                $from_date = Carbon::parse(($request->year ?? $currentYear) . '-' . $request->month . '-16');
+                $to_date = Carbon::parse(($request->year ?? $currentYear) . '-' . $request->month . '-' . $endOfMonth . ' 23:59:59');
+            }
+        }
         $from_date_leave = $from_date->copy();
         $to_date_leave = $to_date->copy();
 

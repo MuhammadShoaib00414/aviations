@@ -198,9 +198,10 @@
                                     <button type="button" class="submitButton" data-bs-dismiss="modal"
                                         aria-label="Close">Cancel</button>
                                     <!-- Delete button -->
-                                    <form action="{{ route('hr.public-holiday.destroy', $data->id) }}" @csrf
-                                        @method('DELETE') <button type="submit" class="submitButton submitButton-red">
-                                        Delete</button>
+                                    <form action="{{ route('hr.public-holiday.destroy', $data->id) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="submitButton submitButton-red">Delete</button>
                                     </form>
                                 </div>
                             </div>
