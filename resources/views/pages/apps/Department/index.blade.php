@@ -219,9 +219,10 @@
                                                     </a>
                                                 @endcan
                                                 @can('Department Edit')
-                                                    <button type="button" class="editBtn h-25px w-65px"
-                                                        data-bs-toggle="modal"
-                                                        data-bs-target="#editDepartment{{ $department->id }}">Edit</button>
+                                                        <button type="button" class="editBtn depEditBtn h-25px w-65px" data-id="{{$department->id }}">Edit</button>
+{{--                                                    <button type="button" class="editBtn h-25px w-65px"--}}
+{{--                                                        data-bs-toggle="modal"--}}
+{{--                                                        data-bs-target="#editDepartment{{ $department->id }}">Edit</button>--}}
                                                 @endcan
                                                 @if ($department->sub_department)
                                                     <button type="button" class="bg-primary-active text-white border-0"
@@ -243,99 +244,8 @@
 
                                             </div>
                                         </td>
-                                        <form action="{{ route('admin.departments.update', $department->id) }}"
-                                            method="POST">
-                                            @csrf
-                                            @method('PUT')
-                                            <div class="modal fade" id="editDepartment{{ $department->id }}"
-                                                tabindex="-1" role="dialog"
-                                                aria-labelledby="editDepartmentLabel{{ $department->id }}"
-                                                aria-hidden="true">
-                                                <div class="modal-dialog" role="document">
-                                                    <div class="modal-content bg-light">
-                                                        <div class="modal-header darkbluebg text-white px-2 py-0">
-                                                            <h5 class="modal-title fs-6 text-white fw-light">
-                                                                <img class="py-2 px-1"
-                                                                    src="{{ asset('assets/media/modal-icon.png') }}"
-                                                                    height="35px">
-                                                                Edit Department
-                                                            </h5>
-                                                            <button type="button"
-                                                                class="close w-30px rounded-circle deleteBtn"
-                                                                data-bs-dismiss="modal" aria-label="Close">
-                                                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                                            </button>
-                                                        </div>
-                                                        <div class="modal-body py-2">
-                                                            <div class="row">
-                                                                <div class="col-sm-12 d-flex mt-4">
-                                                                    <label class="w-175px">Name</label>
-                                                                    <div class="input-group w-75">
 
-                                                                        <input type="text" class="input rounded"
-                                                                            id="name" name="name"
-                                                                            value="{{ $department->name }}">
-                                                                    </div>
-                                                                </div>
 
-                                                                <div class="col-sm-12 d-flex mt-4">
-                                                                    <label class="w-175px">abbr</label>
-                                                                    <div class="input-group w-75">
-
-                                                                        <input type="text" class="input rounded"
-                                                                               id="abbr" name="abbr"
-                                                                               value="{{ $department->abbr }}">
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col-sm-12 d-flex mt-4">
-                                                                    <label class="w-150px">Library</label>
-                                                                    <div class="input-group w-25px ps-2">
-                                                                        <input class="input rounded h-20px w-20px"
-                                                                            type="checkbox" id="library" name="library"
-                                                                            {{ $department->library ? 'checked' : '' }}
-                                                                            value="1">
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col-sm-12 d-flex mt-4">
-
-                                                                    <label class="w-150px" for="sub_department">Sub
-                                                                        Department</label>
-                                                                    <div class="input-group w-25px ps-2">
-
-                                                                        <input class="input rounded h-20px w-20px"
-                                                                            type="checkbox" id="toggleInputButton"
-                                                                            name="sub_department"
-                                                                            {{ $department->sub_department ? 'checked' : '' }}
-                                                                            value="1">
-                                                                    </div>
-                                                                </div>
-                                                                <div id="toggleInput">
-                                                                    <div class="row">
-                                                                        <div class="col-sm-12 d-flex mt-4">
-                                                                            <label class="w-175px"
-                                                                                for="sub_department_name">Sub Department
-                                                                                Name</label>
-                                                                            <div class="input-group w-75">
-                                                                                <input type="text"
-                                                                                    class="input rounded"
-                                                                                    id="sub_department_name"
-                                                                                    name="sub_department_name"
-                                                                                    value="{{ $department->subDepartments->first()->name ?? '' }}">
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="modal-footer pt-0">
-                                                            <button type="submit"
-                                                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
-                                                                Changes<i class="fa-save fa-solid"></i></button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </form>
                                         <!-- Delete confirmation modal -->
 
                                         <div class="modal fade" id="confirmDelete{{ $department->id }}" tabindex="-1"
@@ -1458,6 +1368,93 @@
         @endcan
     </div>
 
+
+
+    <div class="modal fade" id="editDepartment" tabindex="-1" role="dialog" aria-labelledby="editDepartmentLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content bg-light">
+                        <form id="editdepartmentrForm">
+                            @csrf
+
+                            <input type="hidden" id="dep_id">
+                        <div class="modal-header darkbluebg text-white px-2 py-0">
+                            <h5 class="modal-title fs-6 text-white fw-light">
+                                <img class="py-2 px-1"
+                                     src="{{ asset('assets/media/modal-icon.png') }}"
+                                     height="35px">
+                                Edit Department
+                            </h5>
+                            <button type="button"
+                                    class="close w-30px rounded-circle deleteBtn"
+                                    data-bs-dismiss="modal" aria-label="Close">
+                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                            </button>
+                        </div>
+                        <div class="modal-body py-2">
+                            <div class="row">
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-175px">Name</label>
+                                    <div class="input-group w-75">
+
+                                        <input type="text" class="input rounded"
+                                               id="name" name="name">
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-175px">abbr</label>
+                                    <div class="input-group w-75">
+
+                                        <input type="text" class="input rounded"
+                                               id="abbr" name="abbr">
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-150px">Library</label>
+                                    <div class="input-group w-25px ps-2">
+                                        <input class="input rounded h-20px w-20px"
+                                               type="checkbox" id="library" name="library">
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-4">
+
+                                    <label class="w-150px" for="sub_department">Sub
+                                        Department</label>
+                                    <div class="input-group w-25px ps-2">
+
+                                        <input class="input rounded h-20px w-20px"
+                                               type="checkbox" id="toggleInputButton"
+                                               name="sub_department">
+                                    </div>
+                                </div>
+                                <div id="toggleInput">
+                                    <div class="row">
+                                        <div class="col-sm-12 d-flex mt-4">
+                                            <label class="w-175px"
+                                                   for="sub_department_name">Sub Department
+                                                Name</label>
+                                            <div class="input-group w-75">
+                                                <input type="text"
+                                                       class="input rounded"
+                                                       id="sub_department_name"
+                                                       name="sub_department_name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer pt-0">
+                            <button type="button"
+                                    class="submitButton updateDepBtn h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                                Changes<i class="fa-save fa-solid"></i></button>
+                        </div>
+                        </form>
+                    </div>
+                </div>
+    </div>
+
+
     <div class="modal fade" id="subDepartment" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
@@ -1620,6 +1617,9 @@
             </div>
         </div>
     </form>
+
+
+
     @push('scripts')
         <script type="text/javascript">
             var example = $('#example').DataTable({
@@ -1792,6 +1792,68 @@
                     form.attr('action', '/sub-departments/' + subDepartmentId);
                 });
             });
+
+            $(document).on('click', '.depEditBtn', function () {
+
+                var id = $(this).data('id');
+                $.ajax({
+                    url: '/departments/' + id + '/edit', // Ensure this route exists
+                    type: 'GET',
+                    success: function (response) {
+                        if (response) {
+                            $('#dep_id').val(response.id);
+                            $('#name').val(response.name);
+                            $('#abbr').val(response.abbr);
+                            $('#library').prop('checked', response.library);
+                            $('#toggleInputButton').prop('checked', response.sub_department);
+
+                            if (response.sub_department) {
+                                $('#toggleInput').show();
+                                $('#sub_department_name').val(response.sub_department_name);
+                            } else {
+                                $('#toggleInput').hide();
+                                $('#sub_department_name').val('');
+                            }
+
+                            $('#editDepartment').modal('show');
+                        } else {
+                            alert('Department not found!');
+                        }
+                    },
+                    error: function () {
+                        alert('Error fetching department data');
+                    }
+                });
+            });
+
+            $(document).on('click', '.updateDepBtn', function () {
+                var id = $('#dep_id').val();
+                var formData = {
+                    _token: $('input[name="_token"]').val(),
+                    name: $('#name').val(),
+                    abbr: $('#abbr').val(),
+                    library: $('#library').prop('checked') ? 1 : 0,
+                    sub_department: $('#toggleInputButton').prop('checked') ? 1 : 0,
+                    sub_department_name: $('#sub_department_name').val(),
+                };
+
+                $.ajax({
+                    url: '/update/' + id,
+                    type: 'POST',
+                    data: formData,
+                    success: function (response) {
+
+                        $('#editDepartment').modal('hide');
+                        location.reload();
+
+                    },
+                    error: function () {
+                        alert('Error processing request.');
+                    }
+                });
+            });
+
+
             $(document).on('click', '.deleteBtnsub', function(event) {
                 var subDepartmentId = $(this).data('subdepartment-id');
                 var subDepartmentName = $(this).data('name');
@@ -1822,15 +1884,6 @@
             });
         </script>
 
-        {{--            <script> --}}
-        {{--                $(document).ready(function() { --}}
-        {{--                    var currentUrl = window.location.href; --}}
-        {{--                    $('.nav-link').each(function() { --}}
-        {{--                        if (this.href === currentUrl) { --}}
-        {{--                            $(this).addClass('active'); --}}
-        {{--                        } --}}
-        {{--                    }); --}}
-        {{--                }); --}}
-        {{--            </script> --}}
+
     @endpush
 </x-default-layout>
