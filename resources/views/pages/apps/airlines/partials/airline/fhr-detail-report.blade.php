@@ -89,10 +89,15 @@
                 </div> --}}
             </div>
         </div>
+        @php
+            $logo = \App\Models\ClientConfiguration::first();
+        @endphp
         <div class="col-2 text-end">
             <div class="d-flex align-items-end justify-content-end flex-column">
                 <div class="fw-bold fs-5">
-                    <img src="{{ asset('storage/uploads/sample/logo_gsrm.png') }}" height="50px">
+                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
+                        class="mh-70px mw-150px">
+                    {{-- <img src="{{ asset('storage/uploads/sample/logo_gsrm.png') }}" height="50px"> --}}
                 </div>
                 <div class="redTime fs-2 fw-semibold">
                     GSRM
@@ -2115,6 +2120,70 @@
 </x-default-layout>
 
 <script>
+
+    document.getElementById('exportBtn').addEventListener('click', async function() {
+        const graphImage = await captureGraph();
+
+        // Convert base64 to Blob
+        const blob = base64ToBlob(graphImage, 'image/png');
+
+        // Create FormData and append the file
+        const formData = new FormData();
+        formData.append('graphImage', blob, 'graph.png');
+
+        // Submit the form via AJAX
+        fetch("{{ route('admin.fhrdetailexport.flights', $flight->id) }}", {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute(
+                    'content')
+            }
+        }).then(response => {
+            if (response.ok) {
+                // Trigger file download
+                return response.blob();
+            } else {
+                throw new Error('Export failed');
+            }
+        }).then(blob => {
+            // Create a link element to trigger the download
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'FlightReport_' + new Date().toISOString().slice(0, 10) + '.xlsx';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }).catch(error => {
+            console.error('Error:', error);
+        });
+    });
+
+    function captureGraph() {
+        return new Promise((resolve, reject) => {
+            html2canvas(document.querySelector("#kt_charts_6")).then(canvas => {
+                const image = canvas.toDataURL("image/png");
+                resolve(image);
+            }).catch(err => {
+                reject(err);
+            });
+        });
+    }
+
+    function base64ToBlob(base64, mimeType) {
+        const byteCharacters = atob(base64.split(',')[1]);
+        const byteNumbers = new Array(byteCharacters.length);
+        for (let i = 0; i < byteCharacters.length; i++) {
+            byteNumbers[i] = byteCharacters.charCodeAt(i);
+        }
+        const byteArray = new Uint8Array(byteNumbers);
+        return new Blob([byteArray], {
+            type: mimeType
+        });
+    }
+
     var KTChartsWidget60 = function() {
         var chart = {
             self: null,
