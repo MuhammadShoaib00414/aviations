@@ -116,6 +116,8 @@
                             <option value="PSM">PSM</option>
                             <option value="PTM">PTM</option>
                             <option value="PAL">PAL</option>
+                            <option value="PNL">PNL</option>
+                            <option value="PRL">PRL</option>
                             <option value="CAL">CAL</option>
                         </select>
                     </div>

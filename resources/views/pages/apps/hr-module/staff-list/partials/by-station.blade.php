@@ -1,7 +1,7 @@
 <ul class="nav nav-tabs nav-line-tabs" role="tablist">
     <li class="nav-item-inner" role="presentation">
         <a role="tab" aria-selected="true" href="#byStation_all" data-bs-toggle="tab"
-           class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
+           class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative active"
            tabindex="-1"> All
             <span class="underline"></span>
         </a>
