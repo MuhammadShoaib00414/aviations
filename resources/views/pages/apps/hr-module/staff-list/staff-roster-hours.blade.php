@@ -285,16 +285,16 @@
                                 class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
                                 <thead class="">
                                     <tr>
-                                        <th colspan="">Total Office Duties Planned Hours</th>
-                                        <th colspan="">Total Office Duties Actual Hours</th>
-                                        <th colspan="">Total Planned Hours</th>
-                                        <th colspan="">Total Actual Hours</th>
-                                        <th colspan="">Total Total Planned Hours</th>
-                                        <th colspan="">Total Total Actual Hours</th>
-                                        <th colspan="">Normal Hours</th>
-                                        <th colspan="">Night Shift (NS)</th>
-                                        <th colspan="">Weekend (WE)</th>
-                                        <th colspan="">Public Holiday (PH)</th>
+                                        <th class="align-middle  ">Total Office Duties Planned Hours</th>
+                                        <th class="align-middle  ">Total Office Duties Actual Hours</th>
+                                        <th class="align-middle  ">Total Planned Hours</th>
+                                        <th class="align-middle  ">Total Actual Hours</th>
+                                        <th class="align-middle  ">Total Total Planned Hours</th>
+                                        <th class="align-middle  ">Total Total Actual Hours</th>
+                                        <th class="align-middle  ">Normal Hours</th>
+                                        <th class="align-middle  ">Night Shift (NS)</th>
+                                        <th class="align-middle  ">Weekend (WE)</th>
+                                        <th class="align-middle  ">Public Holiday (PH)</th>
 
 
                                     </tr>
@@ -371,19 +371,19 @@
                 },
                 columns: [{
                         data: 'date',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'detail',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'airline',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'service',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'pln_start_datetime',
@@ -391,7 +391,7 @@
                     },
                     {
                         data: 'act_start_datetime',
-                        class: 'text-center'
+                        class: 'text-start'
                     },
                     {
                         data: 'pln_release_datetime',
@@ -407,7 +407,7 @@
                     },
                     {
                         data: 'rmks',
-                        class: 'text-center'
+                        class: 'text-start'
                     }
                 ],
                 createdRow: function(row, data, dataIndex) {
