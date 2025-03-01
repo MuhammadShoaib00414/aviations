@@ -396,16 +396,23 @@ class FhrController extends Controller
         $totalCateringMinute = $catering_end > $catering_start ? ($catering_end - $catering_start) / 60 : 0;
         $totalCateringTime = gmdate('H:i', max(0, $catering_end - $catering_start));
 
-
-        // dd($outbound_pairing_flight);
-
+        $airlineLogoPath = null;
+        if ($flight && $flight->airline->picture) {
+            $airlineLogoPath = public_path('storage/airline_img/' . $flight->airline->picture);
+        }
+        $companyLogoPath = null;
+        $companyLogoPath = \App\Models\ClientConfiguration::first();
+        if ($companyLogoPath && $companyLogoPath->logo_path) {
+            $companyLogoPath = public_path($companyLogoPath->logo_path); // Use the path directly from the database
+        }
+        
         $data = compact(
             'flight', 'fhr','pts','totalCleaningTime','totalCateringMinute',
                 'totalBoardingTime','inbound_pairing_flight','outbound_pairing_flight'
             ,'totalTimeOnLand','totalFuelingTime','totalLoadingTime','totalUnloadingTime',
             'totalCateringTime','totalLandMinute','totalCleaningMinute','totalBoardingMinute',
             'totalFuelingMinute','totalLoadingMinute','totalUnloadingMinute','trc','staffs',
-             'flight_details','staff_option','airline_operation_type'
+             'flight_details','staff_option','airline_operation_type', 'airlineLogoPath', 'companyLogoPath'
         );
         if (!file_exists(public_path('images'))) {
             mkdir(public_path('images'), 0777, true);

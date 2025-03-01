@@ -30,6 +30,7 @@
                     role="tab" tabindex="-1">{{ $library->name }} </a>
             </div>
         </div>
+        
         <h5>
             Created On {{ date('d M y H:i', strtotime($library->created_at)) }}
         </h5>

@@ -1,4 +1,4 @@
-<link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
+<link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet"/>
 
 <div id="flash-message-container"></div>
 
@@ -14,84 +14,94 @@
     <div class="col-xl-12">
         <div class="card p-5">
             <div class="card-body p-0">
-                <div class="row justify-content-center pb-3">
-                    <!-- Airline Dropdown -->
-                    <div class="col-lg-2 col-sm-6 mx-2">
-                        <label class="ps-2">Airline</label>
-                        <div class="d-flex">
-                            <div class="input-group justify-content-center">
-                                <select autocomplete="off" class="input rounded" onchange="fetchAirportsByAirlines()"
-                                    name="airline_id[]" data-close-on-select="false" data-placeholder="Select Options"
-                                    data-allow-clear="true" id="airline-select" multiple="multiple">
-                                    <option value="select-all" class="airline-option">select all</option>
-                                    @foreach ($airlines as $airline)
-                                        <option value="{{ $airline->id }}" class="airline-option"
-                                            data-icao="{{ $airline->icao }}"
-                                            data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
-                                            <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
-                                            <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
-                                    @endforeach
-                                </select>
 
+
+                <form id="selectionForm">
+                    <div class="row justify-content-center pb-3">
+                        <!-- Airline Dropdown -->
+                        <div class="col-lg-2 col-sm-6 mx-2">
+                            <label class="ps-2">Airline</label>
+                            <div class="d-flex">
+                                <div class="input-group justify-content-center">
+                                    <select autocomplete="off" class="input rounded" onchange="fetchAirportsByAirlines()"
+                                            name="airline_id[]" data-close-on-select="false"
+                                            data-placeholder="Select Options" data-allow-clear="true" id="airline-select"
+                                            multiple="multiple">
+                                        <option value="select-all" class="airline-option">select all</option>
+                                        @foreach ($airlines as $airline)
+                                            <option value="{{ $airline->id }}" class="airline-option"
+                                                    data-icao="{{ $airline->icao }}"
+                                                    data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                                <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                                <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
+                                        @endforeach
+                                    </select>
+
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-
-                    <!-- Airport Dropdown -->
-                    <div class="col-lg-2 col-sm-6 mx-2  ">
-                        <label class="ps-2">Airport</label>
-                        <div class="airport-dropdown"></div>
-                        <div class="d-flex airport-dropdown-hide">
-                            <div class="input-group justify-content-center">
-                                <select class="input rounded h-25px" id="airport-select" name="airport_id[]"
-                                    onchange="fetchAirlinesByAirports()" data-close-on-select="false"
-                                    data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
-                                    <option value="select-all">Select All</option>
-                                    @foreach ($handlingairports as $codes)
-                                        <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
-                                            data-iata="{{ $codes->iata_code }}">
-                                            {{ $codes->iata_code }} | {{ $codes->icao_code }}
-                                        </option>
-                                    @endforeach
-                                </select>
+                        <!-- Airport Dropdown -->
+                        <div class="col-lg-2 col-sm-6 mx-2  ">
+                            <label class="ps-2">Airport</label>
+                            <div class="airport-dropdown"></div>
+                            <div class="d-flex airport-dropdown-hide">
+                                <div class="input-group justify-content-center">
+                                    <select class="input rounded h-25px" id="airport-select" name="airport_id[]"
+                                            onchange="fetchAirlinesByAirports()" data-close-on-select="false"
+                                            data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
+                                        <option value="select-all">Select All</option>
+                                        @foreach ($handlingairports as $codes)
+                                            <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
+                                                    data-iata="{{ $codes->iata_code }}">
+                                                {{ $codes->iata_code }} | {{ $codes->icao_code }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="col mx-2 mt-5">
-                        <button type="button" id="submitSelection"
-                            class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center float-end me-0">
-                            Save
-                            <i class="fa-save fa-solid"></i>
-                        </button>
+                        <!-- Submit Button -->
+                        <div class="col mx-2 mt-5">
+                            <button type="submit" id="submitSelection"
+                                    class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center float-end me-0">
+                                Save
+                                <i class="fa-save fa-solid"></i>
+                            </button>
+                        </div>
                     </div>
-                </div>
+                </form>
+
+
+
                 <div class="row">
                     <div class="col-xl-12">
                         <div class="data-tables table-responsive align-middle">
                             <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
-                                id="kt_table_handling_airline_service_01">
+                                   id="kt_table_handling_airline_service_01">
                                 <thead>
-                                    <tr>
-                                        <th>Airline</th>
-                                        <th>Airports</th>
-                                    </tr>
+                                <tr>
+{{--                                    <th>No</th>--}}
+                                    <th>Airline</th>
+                                    <th>Airports</th>
+{{--                                    <th>Action</th>--}}
+                                </tr>
                                 </thead>
                                 <tbody>
 
-                                    @foreach ($employeeAirlineAirport as $airline)
-                                        <tr>
-                                            <td class="ms-15 text-center">{{ $airline['airline_name'] }}</td>
+                                @foreach ($employeeAirlineAirport as $airline)
+                                    <tr>
+                                        <td class="ms-15 text-center">{{ $airline['airline_name'] }}</td>
 
-                                            <td class="text-center">
-                                                @foreach ($airline['airports'] as $airport)
-                                                    <span class="me-1">{{ $airport }}</span>
-                                                @endforeach
-                                                <span class="me-1 airport-badges"></span>
-                                            </td>
-                                        </tr>
-                                    @endforeach
+                                        <td class="text-center">
+                                            @foreach ($airline['airports'] as $airport)
+                                                <span class="me-1">{{ $airport }}</span>
+                                            @endforeach
+                                            <span class="me-1 airport-badges"></span>
+                                        </td>
+                                    </tr>
+                                @endforeach
                                 </tbody>
                             </table>
 
@@ -108,7 +118,7 @@
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             formatselection();
 
         });
@@ -117,7 +127,6 @@
             dropdownAutoWidth: true,
             templateResult: formatAirlineOption,
             templateSelection: formatAirlineOption,
-            //closeOnSelect: false // Allow multiple selections without closing the dropdown
         });
 
         function formatAirlineOption(option) {
@@ -138,7 +147,7 @@
             return $option;
         }
 
-        $('#airline-select').on('select2:select', function(e) {
+        $('#airline-select').on('select2:select', function (e) {
             const selectedValue = e.params.data.id;
             const $select = $(this);
             if (selectedValue === "select-all") {
@@ -148,69 +157,21 @@
             }
         });
 
-        $('#airline-select').on('change', function() {
+        $('#airline-select').on('change', function () {
             const $select = $(this);
             const numSelected = $select.select2('data').length;
             const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
             $select.find('option[value="select-all"]').prop('selected', allSelected);
             if (numSelected > 0) {
-                $select.next('span.select2').find('ul').html(function() {
+                $select.next('span.select2').find('ul').html(function () {
                     return `<li class="select2-selection__choice">${numSelected} selected</li>`;
                 });
             }
         });
 
-        function initializeMultiSelect() {
-            $('.multiselect').multiselect({
-                columns: 1,
-                texts: {
-                    placeholder: 'Select',
-                    search: 'Search'
-                },
-                search: true,
-                selectAll: true
-            });
-        }
-
-        function initDateTimePicker() {
-            $(".datetimepicker-input").datetimepicker({
-                format: 'Y-m-d H:i',
-                step: 5,
-                closeOnDateSelect: true,
-                onChangeDateTime: function(ct, $i) {
-                    var formattedDate = moment(ct).format("DD H:mm");
-                    if (formattedDate !== "Invalid date") {
-                        $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
-                    }
-                    $(this).parent().find('.datetimepicker-view.active').css({
-                        'display': 'flex',
-                        'align-items': 'center'
-                    });
-                    $(this).parent().find('.datetimepicker-view.active').removeClass('active');
-                    $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
-                }
-            });
-        }
-        initDateTimePicker();
-        $('.dmyDatepicker').datetimepicker({
-            format: 'd-M-Y',
-            timepicker: false
-        });
-        $(document).ready(function() {
-            $('.multiselect').multiselect({
-                columns: 1,
-                texts: {
-                    placeholder: 'Select',
-                    search: 'Search'
-                },
-                search: true,
-                selectAll: true
-            });
-
-        });
 
 
-        $(document).ready(function() {
+        $(document).ready(function () {
             // Initialize the first table
             if (!$.fn.DataTable.isDataTable('#kt_table_handling_airline_service_01')) {
                 var staffList1 = $('#kt_table_handling_airline_service_01').DataTable({
@@ -232,19 +193,17 @@
                     }
                 });
 
-                $('#search-input').on('keyup', function() {
+                $('#search-input').on('keyup', function () {
                     staffList1.search($(this).val()).draw();
                 });
             }
 
+            $('#selectionForm').submit(function (event) {
+                event.preventDefault();
 
-        });
-        $(document).ready(function() {
-            $('#submitSelection').on('click', function() {
-                const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs as an array
-                const selectedAirports = $('#airport-select').val(); // Get selected airport IDs as an array
-                console.log('selectedAirlines:', selectedAirlines);
-                console.log('selectedAirports:', selectedAirports);
+                const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs as an array--}}
+                const selectedAirports = $('#airport-select').val();
+
                 if (!selectedAirlines || selectedAirlines.length === 0 || !selectedAirports ||
                     selectedAirports.length === 0) {
                     alert('Please select at least one airline and one airport.');
@@ -261,7 +220,7 @@
                         _token: "{{ csrf_token() }}" // CSRF token for security
                     },
                     dataType: 'json',
-                    success: function(response) {
+                    success: function (response) {
                         if (response.success) {
                             const airlineBadgesContainer = $('.airline-badges');
                             const airportBadgesContainer = $('.airport-badges');
@@ -269,10 +228,10 @@
                             airlineBadgesContainer.empty(); // Clear current airline badges
                             airportBadgesContainer.empty(); // Clear current airport badges
 
-                            $.get('/get-flash-message', function(flasherHtml) {
+                            $.get('/get-flash-message', function (flasherHtml) {
                                 $('#flash-message-container').html(flasherHtml);
                             });
-                            setTimeout(function() {
+                            setTimeout(function () {
                                 window.location.reload();
                             }, 5000);
 
@@ -285,11 +244,14 @@
                             // alert(response.message); // Error message
                         }
                     },
-                    error: function(xhr) {
+                    error: function (xhr) {
                         // alert('An error occurred: ' + (xhr.responseJSON.message || 'Unable to process request.'));
                     }
                 });
+
+
             });
+
         });
 
         function fetchAirportsByAirlines() {
@@ -317,7 +279,7 @@
                     _token: "{{ csrf_token() }}"
                 },
                 dataType: 'json',
-                success: function(response) {
+                success: function (response) {
                     console.log('AJAX response received:', response);
 
                     // Clear and create a new select element
@@ -353,10 +315,10 @@
                     formatselection();
                     console.log('Dropdown populated and Select2 initialized.');
                 },
-                error: function(xhr, status, error) {
+                error: function (xhr, status, error) {
                     console.error('Error fetching airports:', error);
                 },
-                complete: function() {
+                complete: function () {
                     console.log('fetchAirportsByAirlines() - END');
                 }
             });
@@ -399,7 +361,7 @@
             }
 
 
-            $('#airport-select').on('select2:select', function(e) {
+            $('#airport-select').on('select2:select', function (e) {
                 const selectedValue = e.params.data.id;
                 const $select = $(this);
                 if (selectedValue === "select-all") {
@@ -410,7 +372,7 @@
                 }
             });
 
-            $('#airport-select').on('change', function() {
+            $('#airport-select').on('change', function () {
                 const $select = $(this);
                 const numSelected = $select.select2('data').length;
                 const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
@@ -418,7 +380,7 @@
                 $select.find('option[value="select-all"]').prop('selected', allSelected);
 
                 if (numSelected > 0) {
-                    $select.next('span.select2').find('ul').html(function() {
+                    $select.next('span.select2').find('ul').html(function () {
                         return `<li class="select2-selection__choice">${numSelected} selected</li>`;
                     });
                 }
@@ -445,14 +407,12 @@
                     _token: "{{ csrf_token() }}"
                 },
                 dataType: 'json',
-                success: function(response) {
+                success: function (response) {
                     console.log('AJAX response received:', response);
                     const airlineDropdown = $('#airline-select');
 
                     airlineDropdown.empty(); // Clear old options
-                    airlineDropdown.append(
-                        '<option value="select-all" class="airline-option">Select All</option>'
-                        ); // Add "Select All"
+                    airlineDropdown.append('<option value="select-all" class="airline-option">Select All</option>'); // Add "Select All"
 
                     if (response.airlines && response.airlines.length > 0) {
                         console.log('Populating airline dropdown.');
@@ -470,10 +430,10 @@
                     // **Reinitialize Select2** after modifying dropdown
                     airlineDropdown.select2();
                 },
-                error: function(xhr, status, error) {
+                error: function (xhr, status, error) {
                     console.error('Error fetching airlines:', error);
                 },
-                complete: function() {
+                complete: function () {
                     console.log('fetchAirlinesByAirports() - END');
                 }
             });

@@ -21,6 +21,7 @@
                     </div>
                     <div class="col-lg-2 col-sm-6">
                         <button type="submit" class="submitButton h-25px">Submit</button>
+                        <button type="button" id="resetFilters" class="submitButton h-25px ms-2">Reset</button>
                     </div>
                 </div>
             </form>
