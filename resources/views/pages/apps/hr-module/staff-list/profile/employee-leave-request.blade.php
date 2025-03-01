@@ -34,39 +34,39 @@
                 </li>
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
-                       role="tab" aria-selected="false" href="#OverrideLeaves" data-bs-toggle="tab" tabindex="-1">
+                       role="tab" aria-selected="false" href="#OverrideLeaves" data-bs-toggle="tab" tabindex="-1" id="overrideLeavesTab">
                         Review Overriden
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
-                       role="tab" aria-selected="false" href="#In-LineLeaves" data-bs-toggle="tab" tabindex="-1">
+                       role="tab" aria-selected="false" href="#In-LineLeaves" data-bs-toggle="tab" tabindex="-1" id="inlineLeavesTab">
                         In-Line
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
-                       role="tab" aria-selected="false" href="#ApprovedLeaves" data-bs-toggle="tab" tabindex="-1">
+                       role="tab" aria-selected="false" href="#ApprovedLeaves" data-bs-toggle="tab" tabindex="-1" id="approvedLeavesTab">
                         Approved
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#DeclinedLeaves" data-bs-toggle="tab"
-                       tabindex="-1">
+                       tabindex="-1" id="declinedLeavesTab">
                         Declined
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab"
-                       tabindex="-1">
+                       tabindex="-1" id="voidLeavesTab">
                         Void
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
-                       role="tab" aria-selected="false" href="#AllLeaves" data-bs-toggle="tab" tabindex="-1">
+                       role="tab" aria-selected="false" href="#AllLeaves" data-bs-toggle="tab" tabindex="-1" id="allLeavesTab">
                         All
                     </a>
                 </li>
@@ -75,7 +75,7 @@
                 <div class="tab-pane fade show active " id="pendingLeaves" role="tabpanel"
                      aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive  mt-3">
-                        <table class="table table-bordered border-dark mt-0 align-middle">
+                        <table class="table table-bordered border-dark mt-0 align-middle" id="pendingLeaveTable">
                             <thead class="text-center">
                             <tr>
                                 <th class="align-middle px-5">No</th>
@@ -96,165 +96,6 @@
 
 
                             <tbody>
-                            @php
-                                $userId = \Auth::user()->id;
-                                    $isFirstApprover = App\Models\LeaveApproval::where(
-                                        'leave_approved_by', $userId,)->exists();
-
-                                    $isFinalApprover = App\Models\LeaveApproval::where(
-                                        'final_approver',$userId,)->exists();
-
-                                    $isOverrideApprover = App\Models\LeaveApproval::where(
-                                     'leave_override',$userId,)->exists();
-                            @endphp
-
-                            @if($isFirstApprover || $isOverrideApprover)
-
-                                @if(count($pendingLeaves) == 0)
-                                    <tr>
-                                        <td colspan="12" class="text-center">No pending leave requests found.</td>
-                                    </tr>
-                                @else
-                                    @php $i = 1;@endphp
-                                    @foreach($pendingLeaves as $leaveApproval)
-                                        @php
-                                            $leave = $leaveApproval->leave;
-                                            $employee = $leave->employee;
-                                        @endphp
-                                        <tr>
-                                            <td>{{ $i++ }}</td>
-                                            <td>
-                                                <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8"
-                                                     data-bs-toggle="modal" data-bs-target="#UserApprovalDetails"
-                                                     data-leave-id="{{ $leave->id }}">
-                                                    See Approval
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div class="label-warning-ActStaff text-light text-center rounded w-75px"
-                                                     data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                                     data-leave-id="{{ $leave->id }}">
-                                                    {{ $leaveApproval->status }}
-                                                </div>
-                                            </td>
-                                            <td>{{ $leave->leaveType?->title }}</td>
-                                            <td>{{ \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') }} - {{ \Carbon\Carbon::parse($leave->end_date)->format('d-M-y') }}</td>
-                                            <td>{{ $leave->total_leave_days }}</td>
-                                            <td>{{ $employee->name }}</td>
-                                            <td>
-                                                @php
-                                                    $airport_name = DB::table('airports')
-                                                        ->where('id', $leave->employees->user->airport_id)
-                                                        ->first();
-
-                                                    echo $airport_name ? $airport_name->iata_code : 'N/A';
-                                                @endphp
-                                            </td>
-                                            <td>
-                                                @if ($leave->leave_attachment)
-                                                    <a href="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                                       download="{{ $leave->leave_attachment }}">
-                                                        <i class="fa fa-download">
-                                                            <img src="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                                                 style="width:20%" alt="">
-                                                        </i>
-                                                    </a>
-                                                @else
-                                                    <span>N/A</span>
-                                                @endif
-                                            </td>
-                                            <td>{{ $leave->leave_reason }}</td>
-                                            <td>{{ \Carbon\Carbon::parse($leave->updated_at)->format('d-M-y') }}</td>
-                                            <td class="Action">
-
-                                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                                    <button type="button"
-                                                            class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
-                                                            data-bs-toggle="modal" data-bs-target="#manageaction"
-                                                            data-id="{{ $leave->id }}">Manage</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                @endif
-                            @else
-                                @if(count($pendingApprovalDeclineLeaves) == 0)
-                                    <tr>
-                                        <td colspan="12" class="text-center">No pending leave requests found.</td>
-                                    </tr>
-                                @else
-                                    @php $i = 1;@endphp
-                                    @foreach($pendingApprovalDeclineLeaves as $leaveApproval)
-                                        @php
-                                            $leave = $leaveApproval->leave;
-                                            $employee = $leave->employee;
-                                        @endphp
-                                        <tr>
-                                            <td>{{ $i++ }}</td>
-                                            <td>
-                                                <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8"
-                                                     data-bs-toggle="modal" data-bs-target="#UserApprovalDetails"
-                                                     data-leave-id="{{ $leave->id }}">
-                                                    See Approval
-                                                </div>
-                                            </td>
-                                            <td>
-                                                @if($leaveApproval->status == 'Approved' || $leaveApproval->status == 'Declined')
-                                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px"
-                                                         data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                                         data-leave-id="{{ $leave->id }}">
-                                                        Pending
-                                                    </div>
-                                                @else
-                                                    <div class="redBtn text-light text-center rounded w-75px"
-                                                         data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                                         data-leave-id="{{ $leave->id }}">
-                                                        {{ $leaveApproval->status }}
-                                                    </div>
-                                                @endif
-                                            </td>
-                                            <td>{{ $leave->leaveType?->title }}</td>
-                                            <td>{{ \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') }} - {{ \Carbon\Carbon::parse($leave->end_date)->format('d-M-y') }}</td>
-                                            <td>{{ $leave->total_leave_days }}</td>
-                                            <td>{{ $employee->name }}</td>
-                                            <td>
-                                                @php
-                                                    $airport_name = DB::table('airports')
-                                                        ->where('id', $leave->employees->user->airport_id)
-                                                        ->first();
-
-                                                    echo $airport_name ? $airport_name->iata_code : 'N/A';
-                                                @endphp
-                                            </td>
-                                            <td>
-                                                @if ($leave->leave_attachment)
-                                                    <a href="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                                       download="{{ $leave->leave_attachment }}">
-                                                        <i class="fa fa-download">
-                                                            <img src="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                                                 style="width:20%" alt="">
-                                                        </i>
-                                                    </a>
-                                                @else
-                                                    <span>N/A</span>
-                                                @endif
-                                            </td>
-                                            <td>{{ $leave->leave_reason }}</td>
-                                            <td>{{ \Carbon\Carbon::parse($leave->updated_at)->format('d-M-y') }}</td>
-                                            <td class="Action">
-
-                                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                                    <button type="button"
-                                                            class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
-                                                            data-bs-toggle="modal" data-bs-target="#manageaction"
-                                                            data-id="{{ $leave->id }}">Manage</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                @endif
-                            @endif
-
 
 
                             </tbody>
@@ -356,7 +197,7 @@
         </div>
 
 
-        <div class="modal fade" id="UserApprovalDetails" tabindex="-1" role="dialog"
+        <div class="modal fade" id="UserApprovalDetailsModel" tabindex="-1" role="dialog"
              aria-labelledby="toddlersLabel" aria-hidden="true">
             <div class="modal-dialog modal-lg" role="document">
                 <div class="modal-content bg-light">
@@ -394,7 +235,7 @@
             </div>
         </div>
         <!-- HTML code -->
-        <div class="modal fade" id="PendingLeavesDetails" tabindex="-1" role="dialog"
+        <div class="modal fade" id="PendingLeavesDetailsModel" tabindex="-1" role="dialog"
              aria-labelledby="toddlersLabel" aria-hidden="true">
             <div class="modal-dialog modal-lg" role="document">
                 <div class="modal-content bg-light">
@@ -434,7 +275,7 @@
 
         <div class="tab-pane fade" id="OverrideLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
-                <table class="table table-bordered border-dark mt-0 align-middle">
+                <table class="table table-bordered border-dark mt-0 align-middle" id="overrideLeaveTable">
                     <thead class="text-center">
                     <tr>
                         <th class="align-middle px-5">No</th>
@@ -452,91 +293,6 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @if(count($reviewOverridenLeaves) == 0)
-                        <tr>
-                            <td colspan="12" class="text-center"> No review overriden leave requests found.</td>
-                        </tr>
-                    @else
-                        @php $i = 1; @endphp
-                        @foreach($reviewOverridenLeaves as $leaveApproval)
-                            @php
-                                $leave = $leaveApproval->leave;
-                                $employee = $leave->employee;
-                                $leave_override = App\Models\LeaveApproval::where('leave_override', \Auth::user()->id)->first();
-
-                            @endphp
-                            <tr>
-                                <td>{{ $i++ }}</td>
-                                <td>
-                                    <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8"
-                                         data-bs-toggle="modal" data-bs-target="#UserApprovalDetails"
-                                         data-leave-id="{{ $leave->id }}">
-                                        See Approval
-                                    </div>
-                                </td>
-                                <td>
-                                    @if($leaveApproval->status == 'Approved')
-                                        <div class="greenBtn text-light text-center rounded w-75px"
-                                             data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                             data-leave-id="{{ $leave->id }}">
-                                            {{ $leaveApproval->status }}
-                                        </div>
-                                    @elseif($leaveApproval->status == 'Declined')
-                                        <div class="redBtn text-light text-center rounded w-75px"
-                                             data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                             data-leave-id="{{ $leave->id }}">
-                                            {{ $leaveApproval->status }}
-                                        </div>
-                                    @elseif($leaveApproval->status == 'review-required')
-                                        <div class="bg-info text-center text-light px-2 rounded text-nowrap"
-                                             data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                             data-leave-id="{{ $leave->id }}">
-                                            Review Required
-                                        </div>
-                                    @endif
-                                </td>
-                                <td>{{ $leave->leaveType?->title }}</td>
-                                <td>{{ \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') }} - {{ \Carbon\Carbon::parse($leave->end_date)->format('d-M-y') }}</td>
-                                <td>{{ $leave->total_leave_days }}</td>
-                                <td>{{ $employee->name }}</td>
-                                <td>
-                                    @php
-                                        $airport_name = DB::table('airports')
-                                            ->where('id', $leave->employees->user->airport_id)
-                                            ->first();
-
-                                        echo $airport_name ? $airport_name->iata_code : 'N/A';
-                                    @endphp
-                                </td>
-                                <td>
-                                    @if ($leave->leave_attachment)
-                                        <a href="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                           download="{{ $leave->leave_attachment }}">
-                                            <i class="fa fa-download">
-                                                <img src="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                                     style="width:20%" alt="">
-                                            </i>
-                                        </a>
-                                    @else
-                                        <span>N/A</span>
-                                    @endif
-                                </td>
-                                <td>{{ $leave->leave_reason }}</td>
-
-                                <td>{{ \Carbon\Carbon::parse($leaveApproval->updated_at)->format('d-M-y') }}</td>
-                                <td>
-                                    @if($leave_override)
-                                        <div class="btn-group btn-group-sx" role="group">
-                                            <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
-                                                    data-bs-toggle="modal" data-bs-target="#manageaction"
-                                                    data-id="{{ $leaveApproval->leave_id }}">Manage</button>
-                                        </div>
-                                    @endif
-                                </td>
-
-                            </tr>
-                        @endforeach
-                    @endif
 
                     </tbody>
                 </table>
@@ -606,7 +362,7 @@
         </div>
         <div class="tab-pane fade " id="In-LineLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
-                <table class="table table-bordered border-dark mt-0 align-middle">
+                <table class="table table-bordered border-dark mt-0 align-middle" id="inLineLeaveTable">
                     <thead class="text-center">
                     <tr>
                         <th class="align-middle px-5">No</th>
@@ -625,65 +381,6 @@
                     </thead>
                     <tbody>
 
-                    @if(count($inlineLeaves) == 0)
-                        <tr>
-                            <td colspan="12" class="text-center">No in-line leave requests found.</td>
-                        </tr>
-                    @else
-                        @php $i = 1; @endphp
-                        @foreach($inlineLeaves as $leaveApproval)
-                            @php
-                                $leave = $leaveApproval->leave;
-                                $employee = $leave->employee;
-                            @endphp
-                            <tr>
-                                <td>{{ $i++ }}</td>
-                                <td>
-                                    <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8"
-                                         data-bs-toggle="modal" data-bs-target="#UserApprovalDetails"
-                                         data-leave-id="{{ $leave->id }}">
-                                        See Approval
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px"
-                                         data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                         data-leave-id="{{ $leave->id }}">
-                                        {{ $leaveApproval->status }}
-                                    </div>
-                                </td>
-                                <td>{{ $leave->leaveType?->title }}</td>
-                                <td>{{ \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') }} - {{ \Carbon\Carbon::parse($leave->end_date)->format('d-M-y') }}</td>
-                                <td>{{ $leave->total_leave_days }}</td>
-                                <td>{{ $employee->name }}</td>
-                                <td>
-                                    @php
-                                        $airport_name = DB::table('airports')
-                                            ->where('id', $leave->employees->user->airport_id)
-                                            ->first();
-
-                                        echo $airport_name ? $airport_name->iata_code : 'N/A';
-                                    @endphp
-                                </td>
-                                <td>
-                                    @if ($leave->leave_attachment)
-                                        <a href="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                           download="{{ $leave->leave_attachment }}">
-                                            <i class="fa fa-download">
-                                                <img src="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                                     style="width:20%" alt="">
-                                            </i>
-                                        </a>
-                                    @else
-                                        <span>N/A</span>
-                                    @endif
-                                </td>
-                                <td>{{ $leave->leave_reason }}</td>
-                                <td>{{ \Carbon\Carbon::parse($leave->updated_at)->format('d-M-y') }}</td>
-
-                            </tr>
-                        @endforeach
-                    @endif
                     </tbody>
                 </table>
 
@@ -692,7 +389,7 @@
         </div>
         <div class="tab-pane fade " id="ApprovedLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
-                <table class="table table-bordered border-dark mt-0 align-middle">
+                <table class="table table-bordered border-dark mt-0 align-middle" id="approvedLeaveTable">
                     <thead class="text-center">
                     <tr>
                         <th class="align-middle px-5">No</th>
@@ -711,225 +408,14 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @if(count($approvedLeaves) == 0)
-                        <tr>
-                            <td colspan="12" class="text-center">No approved leave requests found.</td>
-                        </tr>
-                    @else
-                        @php $i = 1;
-                        $final_approver = App\Models\LeaveApproval::where('final_approver', \Auth::user()->id)->first();
-                        $leave_override = App\Models\LeaveApproval::where('leave_override', \Auth::user()->id)->first();
 
-                        @endphp
-                        @if($final_approver)
-                            @foreach($finalApprovalApprovedLeaves as $leaveApproval)
-                                @php
-                                    $leave = $leaveApproval->leave;
-                                    $employee = $leave->employee;
-                                @endphp
-                                <tr>
-                                    <td>{{ $i++ }}</td>
-                                    <td>
-                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8"
-                                             data-bs-toggle="modal" data-bs-target="#UserApprovalDetails"
-                                             data-leave-id="{{ $leave->id }}">
-                                            See Approval
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="greenBtn text-light text-center rounded w-75px"
-                                             data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                             data-leave-id="{{ $leave->id }}">
-                                            {{ $leaveApproval->status }}
-                                        </div>
-                                    </td>
-                                    <td>{{ $leave->leaveType?->title }}</td>
-                                    <td>{{ \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') }} - {{ \Carbon\Carbon::parse($leave->end_date)->format('d-M-y') }}</td>
-                                    <td>{{ $leave->total_leave_days }}</td>
-                                    <td>{{ $employee->name }}</td>
-                                    <td>
-                                        @php
-                                            $airport_name = DB::table('airports')
-                                                ->where('id', $leave->employees->user->airport_id)
-                                                ->first();
-
-                                            echo $airport_name ? $airport_name->iata_code : 'N/A';
-                                        @endphp
-                                    </td>
-                                    <td>
-                                        @if ($leave->leave_attachment)
-                                            <a href="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                               download="{{ $leave->leave_attachment }}">
-                                                <i class="fa fa-download">
-                                                    <img src="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                                         style="width:20%" alt="">
-                                                </i>
-                                            </a>
-                                        @else
-                                            <span>N/A</span>
-                                        @endif
-                                    </td>
-                                    <td>{{ $leave->leave_reason }}</td>
-
-
-                                    <td>{{ \Carbon\Carbon::parse($leaveApproval->updated_at)->format('d-M-y') }}</td>
-
-
-                                </tr>
-                            @endforeach
-                        @else
-                            @foreach($approvedLeaves as $leaveApproval)
-                                @php
-                                    $leave = $leaveApproval->leave;
-                                    $employee = $leave->employee;
-                                @endphp
-                                <tr>
-                                    <td>{{ $i++ }}</td>
-                                    <td>
-                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8"
-                                             data-bs-toggle="modal" data-bs-target="#UserApprovalDetails"
-                                             data-leave-id="{{ $leave->id }}">
-                                            See Approval
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="greenBtn text-light text-center rounded w-75px"
-                                             data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                             data-leave-id="{{ $leave->id }}">
-                                            {{ $leaveApproval->status }}
-                                        </div>
-                                    </td>
-                                    <td>{{ $leave->leaveType?->title }}</td>
-                                    <td>{{ \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') }} - {{ \Carbon\Carbon::parse($leave->end_date)->format('d-M-y') }}</td>
-                                    <td>{{ $leave->total_leave_days }}</td>
-                                    <td>{{ $employee->name }}</td>
-                                    <td>
-                                        @php
-                                            $airport_name = DB::table('airports')
-                                                ->where('id', $leave->employees->user->airport_id)
-                                                ->first();
-
-                                            echo $airport_name ? $airport_name->iata_code : 'N/A';
-                                        @endphp
-                                    </td>
-                                    <td>
-                                        @if ($leave->leave_attachment)
-                                            <a href="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                               download="{{ $leave->leave_attachment }}">
-                                                <i class="fa fa-download">
-                                                    <img src="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                                         style="width:20%" alt="">
-                                                </i>
-                                            </a>
-                                        @else
-                                            <span>N/A</span>
-                                        @endif
-                                    </td>
-                                    <td>{{ $leave->leave_reason }}</td>
-
-
-                                    <td>{{ \Carbon\Carbon::parse($leaveApproval->updated_at)->format('d-M-y') }}</td>
-
-
-                                    <td class="Action">
-                                        @php
-
-                                            $currentApproval = App\Models\LeaveApproval::where('leave_approved_by', \Auth::user()->id)->first();
-                                            $final_approver = App\Models\LeaveApproval::where('final_approver', \Auth::user()->id)->first();
-                                            $leave_override = App\Models\LeaveApproval::where('leave_override', \Auth::user()->id)->first();
-
-                                        @endphp
-
-                                        @if($final_approver && $leaveApproval->level==1)
-                                            <div class="btn-group btn-group-sx" role="group">
-                                                <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
-                                                        data-bs-toggle="modal" data-bs-target="#manageaction"
-                                                        data-id="{{ $leaveApproval->leave_id }}">Manage</button>
-                                            </div>
-                                        @endif
-                                        @if($leave_override)
-                                            <div class="btn-group btn-group-sx" role="group">
-                                                <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
-                                                        data-bs-toggle="modal" data-bs-target="#manageaction"
-                                                        data-id="{{ $leaveApproval->leave_id }}">Manage</button>
-                                            </div>
-                                        @endif
-
-                                    </td>
-                                </tr>
-                            @endforeach
-                        @endif
-
-                    @endif
                     </tbody>
                 </table>
-            </div>
-            <div class="modal fade" id="approvedLeavesDetails" tabindex="-1" role="dialog"
-                 aria-labelledby="toddlersLabel" aria-hidden="true">
-                <div class="modal-dialog modal-lg" role="document">
-                    <div class="modal-content bg-light">
-                        <div class="modal-header darkbluebg text-white py-1 px-2">
-                            <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
-                                Veronica Kusova | Annual Leave | Period: 07-Jul-24 - 15-Jul-2024
-                            </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
-                                    data-bs-dismiss="modal" aria-label="Close">
-                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                            </button>
-                        </div>
-                        <div class="modal-body">
-
-                            <div class="data-table table-responsive">
-                                <table class="table table-bordered border-dark mt-0 align-middle">
-                                    <thead class="text-center">
-                                    <tr>
-                                        <th class="align-middle px-5">No</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Pending With
-                                        </th>
-                                        <th class="align-middle px-5">Station</th>
-                                        <th class="align-middle px-5">Position</th>
-                                        <th class="align-middle px-5">Message</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                        <th class="align-middle px-5">Status</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Norbert Ricokzi</td>
-                                        <td>HDQ</td>
-                                        <td nowrap="nowrap">Quality Compliance</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="label-warning-PlnStaff text-light rounded w-75px">
-                                                Approved</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Aquil Saleh</td>
-                                        <td>HAM</td>
-                                        <td nowrap="nowrap">Station Manager</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="bg-info text-light rounded w-100px">Review
-                                                Override</div>
-                                        </td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
         <div class="tab-pane fade " id="DeclinedLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
-                <table class="table table-bordered border-dark mt-0 align-middle">
+                <table class="table table-bordered border-dark mt-0 align-middle" id="declinedLeaveTable">
                     <thead class="text-center">
                     <tr>
                         <th class="align-middle px-5">No</th>
@@ -947,332 +433,16 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @if(count($declinedLeaves) == 0)
-                        <tr>
-                            <td colspan="12" class="text-center">No declined leave requests found.</td>
-                        </tr>
-                    @else
-                        @php
-                            $i = 1;
-                            $final_approver = App\Models\LeaveApproval::where('final_approver', \Auth::user()->id)->first();
-                            $leave_override = App\Models\LeaveApproval::where('leave_override', \Auth::user()->id)->first();
-                        @endphp
 
-                        @if($final_approver)
-                            @foreach($finalApprovalDeclinedLeaves as $leaveApproval)
-                                @php
-                                    $leave = $leaveApproval->leave;
-                                    $employee = $leave->employee;
-
-                                @endphp
-                                <tr>
-                                    <td>{{ $i++ }}</td>
-                                    <td>
-                                        <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8"
-                                             data-bs-toggle="modal" data-bs-target="#UserApprovalDetails"
-                                             data-leave-id="{{ $leave->id }}">
-                                            See Approval
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="bg-danger  text-light text-center rounded w-75px"
-                                             data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                             data-leave-id="{{ $leave->id }}">
-                                            {{ $leaveApproval->status }}
-                                        </div>
-                                    </td>
-                                    <td>{{ $leave->leaveType?->title }}</td>
-                                    <td>{{ \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') }} - {{ \Carbon\Carbon::parse($leave->end_date)->format('d-M-y') }}</td>
-                                    <td>{{ $leave->total_leave_days }}</td>
-                                    <td>{{ $employee->name }}</td>
-                                    <td>
-                                        @php
-                                            $airport_name = DB::table('airports')
-                                                ->where('id', $leave->employees->user->airport_id)
-                                                ->first();
-                                        @endphp
-                                        {{ $airport_name ? $airport_name->iata_code : 'N/A' }}
-                                    </td>
-                                    <td>
-                                        @if ($leave->leave_attachment)
-                                            <a href="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                               download="{{ $leave->leave_attachment }}">
-                                                <i class="fa fa-download">
-                                                    <img src="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                                         style="width:20%" alt="">
-                                                </i>
-                                            </a>
-                                        @else
-                                            <span>N/A</span>
-                                        @endif
-                                    </td>
-                                    <td>{{ $leave->leave_reason }}</td>
-                                    <td>{{ \Carbon\Carbon::parse($leaveApproval->updated_at)->format('d-M-y') }}</td>
-
-                                </tr>
-                            @endforeach
-                        @else
-                            @foreach($declinedLeaves as $leaveApproval)
-                                @php
-                                    $leave = $leaveApproval->leave;
-                                    $employee = $leave->employee;
-
-                                @endphp
-                                <tr>
-                                    <td>{{ $i++ }}</td>
-                                    <td>
-                                        <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8"
-                                             data-bs-toggle="modal" data-bs-target="#UserApprovalDetails"
-                                             data-leave-id="{{ $leave->id }}">
-                                            See Approval
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="bg-danger  text-light text-center rounded w-75px"
-                                             data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                             data-leave-id="{{ $leave->id }}">
-                                            {{ $leaveApproval->status }}
-                                        </div>
-                                    </td>
-                                    <td>{{ $leave->leaveType?->title }}</td>
-                                    <td>{{ \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') }} - {{ \Carbon\Carbon::parse($leave->end_date)->format('d-M-y') }}</td>
-                                    <td>{{ $leave->total_leave_days }}</td>
-                                    <td>{{ $employee->name }}</td>
-                                    <td>
-                                        @php
-                                            $airport_name = DB::table('airports')
-                                                ->where('id', $leave->employees->user->airport_id)
-                                                ->first();
-                                        @endphp
-                                        {{ $airport_name ? $airport_name->iata_code : 'N/A' }}
-                                    </td>
-                                    <td>
-                                        @if ($leave->leave_attachment)
-                                            <a href="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                               download="{{ $leave->leave_attachment }}">
-                                                <i class="fa fa-download">
-                                                    <img src="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                                         style="width:20%" alt="">
-                                                </i>
-                                            </a>
-                                        @else
-                                            <span>N/A</span>
-                                        @endif
-                                    </td>
-                                    <td>{{ $leave->leave_reason }}</td>
-                                    <td>{{ \Carbon\Carbon::parse($leaveApproval->updated_at)->format('d-M-y') }}</td>
-                                    <td class="Action">
-                                        @php
-                                            $leave_override = App\Models\LeaveApproval::where('leave_override', \Auth::user()->id)->first();
-                                        @endphp
-                                        @if($leave_override)
-                                            <div class="btn-group btn-group-sx" role="group">
-                                                <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
-                                                        data-bs-toggle="modal" data-bs-target="#manageaction"
-                                                        data-id="{{ $leaveApproval->leave_id }}">Manage</button>
-                                            </div>
-                                        @endif
-                                    </td>
-                                </tr>
-                            @endforeach
-                        @endif
-                    @endif
                     </tbody>
                 </table>
 
             </div>
-            <div class="modal fade" id="declinedLeavesDetails" tabindex="-1" role="dialog"
-                 aria-labelledby="toddlersLabel" aria-hidden="true">
-                <div class="modal-dialog modal-lg" role="document">
-                    <div class="modal-content bg-light">
-                        <div class="modal-header darkbluebg text-white py-1 px-2">
-                            <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
-                                Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
-                            </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
-                                    data-bs-dismiss="modal" aria-label="Close">
-                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                            </button>
-                        </div>
-                        <div class="modal-body">
 
-                            <div class="data-table table-responsive">
-                                <table class="table table-bordered border-dark mt-0 align-middle">
-                                    <thead class="text-center">
-                                    <tr>
-                                        <th class="align-middle px-5">No</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Pending With
-                                        </th>
-                                        <th class="align-middle px-5">Station</th>
-                                        <th class="align-middle px-5">Position</th>
-                                        <th class="align-middle px-5">Message</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                        <th class="align-middle px-5">Status</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Dominica Doruch</td>
-                                        <td>HDQ</td>
-                                        <td nowrap="nowrap">Quality Compliance</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="bg-danger text-light rounded w-75px">
-                                                Declined</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Aquil Saleh</td>
-                                        <td>HAM</td>
-                                        <td nowrap="nowrap">Station Manager</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="bg-info text-light rounded w-100px">Review
-                                                Override</div>
-                                        </td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="tab-pane fade " id="CancelledLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="data-table table-responsive  mt-3">
-                <table class="table table-bordered border-dark mt-0 align-middle">
-                    <thead class="text-center">
-                    <tr>
-                        <th class="align-middle px-5">No</th>
-                        {{-- <th class="align-middle px-5">Status</th> --}}
-                        <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
-                        <th class="align-middle px-5">Requests</th>
-                        <th class="align-middle px-5">Period</th>
-                        <th class="align-middle px-5">Days</th>
-                        <th class="align-middle px-5">Employee</th>
-                        <th class="align-middle px-5">Station</th>
-                        <th class="align-middle px-5">Document</th>
-                        <th class="align-middle px-5">Reasons</th>
-                        {{-- <th class="align-middle px-5" nowrap="nowrap">Status Notes</th> --}}
-                        <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
-                        <th class="align-middle px-5">Actions</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-
-                    <tr>
-                        <td>1</td>
-                        <td></td>
-                        <td class="d-flex justify-content-center">
-                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal"
-                                                data-bs-target="#cancelledLeavesDetails">Unpaid Leave</a></td>
-                        <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
-                        <td>10</td>
-                        <td nowrap="nowrap">Joerg Ruediger</td>
-                        <td>HAM</td>
-                        <td></td>
-                        <td nowrap="nowrap">Summer Holiday Vacation</td>
-                        <td nowrap="nowrap">Declined By Norbert Rakoczi, 29 Jan 24 07:32</td>
-                        <td>29 Jan 24 07:32</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td></td>
-                        <td>
-                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal"
-                                                data-bs-target="#cancelledLeavesDetails">Annual Leave</a></td>
-                        <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
-                        <td>8</td>
-                        <td nowrap="nowrap">Veronica Kusova</td>
-                        <td>MUC</td>
-                        <td></td>
-                        <td nowrap="nowrap">Wedding</td>
-                        <td nowrap="nowrap">Declined By Norbert Rakoczi, 09 Feb 24 11:24</td>
-                        <td>09 Feb 24 11:24</td>
-                        <td></td>
-
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="modal fade" id="cancelledLeavesDetails" tabindex="-1" role="dialog"
-                 aria-labelledby="toddlersLabel" aria-hidden="true">
-                <div class="modal-dialog modal-lg" role="document">
-                    <div class="modal-content bg-light">
-                        <div class="modal-header darkbluebg text-white py-1 px-2">
-                            <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
-                                Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
-                            </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
-                                    data-bs-dismiss="modal" aria-label="Close">
-                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                            </button>
-                        </div>
-                        <div class="modal-body">
-
-                            <div class="data-table table-responsive">
-                                <table class="table table-bordered border-dark mt-0 align-middle">
-                                    <thead class="text-center">
-                                    <tr>
-                                        <th class="align-middle px-5">No</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Pending With
-                                        </th>
-                                        <th class="align-middle px-5">Station</th>
-                                        <th class="align-middle px-5">Position</th>
-                                        <th class="align-middle px-5">Message</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                        <th class="align-middle px-5">Status</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Dominica Doruch</td>
-                                        <td>HDQ</td>
-                                        <td nowrap="nowrap">Quality Compliance</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
-                                                Cancelled</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Aquil Saleh</td>
-                                        <td>HAM</td>
-                                        <td nowrap="nowrap">Station Manager</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="bg-info text-light rounded w-100px">Review
-                                                Override</div>
-                                        </td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
         <div class="tab-pane fade " id="VoidLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
-                <table class="table table-bordered border-dark mt-0 align-middle">
+                <table class="table table-bordered border-dark mt-0 align-middle" id="voidLeaveTable">
                     <thead class="text-center">
                     <tr>
                         <th class="align-middle px-5">No</th>
@@ -1291,127 +461,14 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @if ($voidLeaves->isEmpty())
-                        <tr>
-                            <td colspan="12" class="text-center">No records found</td>
-                        </tr>
-                    @else
-                        @php
-                            $i = 1;
-                        @endphp
-                        @foreach ($voidLeaves as $leaveApproval)
-                            <tr>
-                                <td>{{ $i++ }}</td>
-                                <td>
-                                    <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8"
-                                         data-bs-toggle="modal" data-bs-target="#UserApprovalDetails"
-                                         data-leave-id="{{ $leaveApproval->id }}">
-                                        See Approval
-                                    </div>
-                                </td>
-                                <td class="text-center">
-                                    <div class="bg-dark bg-opacity-50 text-light rounded w-75px" data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                         data-leave-id="{{ $leaveApproval->leave_id }}">
-                                        {{ $leaveApproval->status }}
 
-                                    </div>
-                                </td>
-                                <td>{{ $leaveApproval->leave->leaveType->title ?? 'N/A' }}</td>
-                                <td nowrap="nowrap">
-                                    {{ \Carbon\Carbon::parse($leaveApproval->leave->start_date)->format('d-M-y') }} -
-                                    {{ \Carbon\Carbon::parse($leaveApproval->leave->end_date)->format('d-M-y') }}
-                                </td>
-                                <td>{{ $leaveApproval->leave->total_leave_days ?? 'N/A' }}</td>
-                                <td>{{ $leaveApproval->leave->employee->name ?? 'N/A' }}</td>
-                                <td>
-                                    {{ $leaveApproval->leave->employee->station->iata_code ?? 'N/A' }}
-                                </td>
-                                <td>
-                                    @if ($leaveApproval->leave->leave_attachment)
-                                        <a href="{{ asset('uploads/leave-attachment/' . $leaveApproval->leave->leave_attachment) }}"
-                                           download="{{ $leaveApproval->leave->leave_attachment }}">
-                                            <i class="fa fa-download"></i> Download
-                                        </a>
-                                    @else
-                                        N/A
-                                    @endif
-                                </td>
-                                <td>{{ $leaveApproval->leave->leave_reason ?? 'N/A' }}</td>
-                                <td nowrap="nowrap">
-                                    {{ \Carbon\Carbon::parse($leaveApproval->updated_at)->format('d-M-y') }}
-                                </td>
-                            </tr>
-                        @endforeach
-                    @endif
                     </tbody>
                 </table>
-            </div>
-            <div class="modal fade" id="voidLeavesDetails" tabindex="-1" role="dialog"
-                 aria-labelledby="toddlersLabel" aria-hidden="true">
-                <div class="modal-dialog modal-lg" role="document">
-                    <div class="modal-content bg-light">
-                        <div class="modal-header darkbluebg text-white py-1 px-2">
-                            <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
-                                Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
-                            </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
-                                    data-bs-dismiss="modal" aria-label="Close">
-                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                            </button>
-                        </div>
-                        <div class="modal-body">
-
-                            <div class="data-table table-responsive">
-                                <table class="table table-bordered border-dark mt-0 align-middle">
-                                    <thead class="text-center">
-                                    <tr>
-                                        <th class="align-middle px-5">No</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Pending With
-                                        </th>
-                                        <th class="align-middle px-5">Station</th>
-                                        <th class="align-middle px-5">Position</th>
-                                        <th class="align-middle px-5">Message</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                        <th class="align-middle px-5">Status</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Dominica Doruch</td>
-                                        <td>HDQ</td>
-                                        <td nowrap="nowrap">Quality Compliance</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
-                                                Cancelled</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Aquil Saleh</td>
-                                        <td>HAM</td>
-                                        <td nowrap="nowrap">Station Manager</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="bg-info text-light rounded w-100px">Review
-                                                Override</div>
-                                        </td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
         <div class="tab-pane fade " id="AllLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
-                <table class="table table-bordered border-dark mt-0 align-middle">
+                <table class="table table-bordered border-dark mt-0 align-middle" id="allLeaveTable">
                     <thead class="text-center">
                     <tr>
                         <th class="align-middle px-5">No</th>
@@ -1430,188 +487,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @if(count($allLeaves) == 0)
-                        <tr>
-                            <td colspan="12" class="text-center">No leave requests found.</td>
-                        </tr>
-                    @else
-                        @php $i = 1; @endphp
-                        @foreach($allLeaves as $leaveApproval)
-                            @php
-                                $leave = $leaveApproval->leave;
-                                $employee = $leave->employee;
-                                $currentApproval = App\Models\LeaveApproval::where('leave_approved_by', \Auth::user()->id)->first();
-                                $final_approver = App\Models\LeaveApproval::where('final_approver', \Auth::user()->id)->first();
-                                $leave_override = App\Models\LeaveApproval::where('leave_override', \Auth::user()->id)->first();
-                            @endphp
-                            <tr>
-                                <td>{{ $i++ }}</td>
-                                <td>
-                                    <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8"
-                                         data-bs-toggle="modal" data-bs-target="#UserApprovalDetails"
-                                         data-leave-id="{{ $leave->id }}">
-                                        See Approval
-                                    </div>
-                                </td>
-                                <td>
-                                    @if($final_approver)
-                                        @if($leaveApproval->level == 1 && $leaveApproval->status == 'Approved')
-                                            <div class="label-warning-ActStaff text-light text-center rounded w-75px"
-                                                 data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                                 data-leave-id="{{ $leave->id }}">
-                                                Pending
-                                            </div>
-                                        @elseif($leaveApproval->level == 1 && $leaveApproval->status == 'Declined')
-                                            <div class="label-warning-ActStaff text-light text-center rounded w-75px"
-                                                 data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                                 data-leave-id="{{ $leave->id }}">
-                                                Pending
-                                            </div>
-                                        @else
-                                            @if($leaveApproval->status == 'Approved')
-                                                <div class="greenBtn text-light text-center rounded w-75px"
-                                                     data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                                     data-leave-id="{{ $leave->id }}">
-                                                    {{ $leaveApproval->status }}
-                                                </div>
-                                            @endif
-                                            @if($leaveApproval->status == 'Declined')
-                                                <div class="bg-danger text-light text-center rounded w-75px"
-                                                     data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                                     data-leave-id="{{ $leave->id }}">
-                                                    {{ $leaveApproval->status }}
-                                                </div>
-                                            @endif
-                                            @if($leaveApproval->status == 'Cancelled')
-                                                <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px"
-                                                     data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                                     data-leave-id="{{ $leave->id }}">
-                                                    {{ $leaveApproval->status }}
-                                                </div>
-                                            @endif
-                                            @if($leaveApproval->status == 'review-required')
-                                                <div class="bg-info text-center text-light px-2 rounded text-nowrap"
-                                                     data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                                     data-leave-id="{{ $leave->id }}">
-                                                    Review Required
-                                                </div>
-                                            @endif
 
-                                            @if($leaveApproval->status == 'Pending')
-                                                <div class="label-warning-ActStaff text-light text-center rounded w-75px"
-                                                     data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                                     data-leave-id="{{ $leave->id }}">
-                                                    {{ $leaveApproval->status }}
-                                                </div>
-                                            @endif
-                                        @endif
-
-                                    @else
-                                        @if($leaveApproval->status == 'Approved')
-                                            <div class="greenBtn text-light text-center rounded w-75px"
-                                                 data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                                 data-leave-id="{{ $leave->id }}">
-                                                {{ $leaveApproval->status }}
-                                            </div>
-                                        @endif
-
-                                        @if($leaveApproval->status == 'Declined')
-                                            <div class="bg-danger text-light text-center rounded w-75px"
-                                                 data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                                 data-leave-id="{{ $leave->id }}">
-                                                {{ $leaveApproval->status }}
-                                            </div>
-                                        @endif
-
-                                        @if($leaveApproval->status == 'Cancelled')
-                                            <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px"
-                                                 data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                                 data-leave-id="{{ $leave->id }}">
-                                                {{ $leaveApproval->status }}
-                                            </div>
-                                        @endif
-
-                                        @if($leaveApproval->status == 'Pending')
-                                            <div class="label-warning-ActStaff text-light text-center rounded w-75px"
-                                                 data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                                 data-leave-id="{{ $leave->id }}">
-                                                {{ $leaveApproval->status }}
-                                            </div>
-                                        @endif
-
-                                        @if($leaveApproval->status == 'review-required')
-                                            <div class="bg-info text-center text-light px-2 rounded text-nowrap"
-                                                 data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                                 data-leave-id="{{ $leave->id }}">
-                                                Review Required
-                                            </div>
-                                        @endif
-                                    @endif
-                                </td>
-                                <td>{{ $leave->leaveType?->title }}</td>
-                                <td>{{ \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') }} - {{ \Carbon\Carbon::parse($leave->end_date)->format('d-M-y') }}</td>
-                                <td>{{ $leave->total_leave_days }}</td>
-                                <td>{{ $employee->name }}</td>
-                                <td>
-                                    @php
-                                        $airport_name = DB::table('airports')
-                                            ->where('id', $leave->employees->user->airport_id)
-                                            ->first();
-
-                                        echo $airport_name ? $airport_name->iata_code : 'N/A';
-                                    @endphp
-                                </td>
-                                <td>
-                                    @if ($leave->leave_attachment)
-                                        <a href="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                           download="{{ $leave->leave_attachment }}">
-                                            <i class="fa fa-download">
-                                                <img src="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                                     style="width:20%" alt="">
-                                            </i>
-                                        </a>
-                                    @else
-                                        <span>N/A</span>
-                                    @endif
-                                </td>
-                                <td>{{ $leave->leave_reason }}</td>
-                                <td>{{ \Carbon\Carbon::parse($leave->updated_at)->format('d-M-y') }}</td>
-                                <td class="Action">
-
-                                    @if($currentApproval && $leaveApproval->level ==1)
-                                        @if($leaveApproval->status != 'Cancelled' && $leaveApproval->status != 'Approved' &&
-                                            $leaveApproval->status != 'Declined' && $leaveApproval->status != 'review-required')
-                                            <div class="btn-group btn-group-sx" role="group">
-                                                <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
-                                                        data-bs-toggle="modal" data-bs-target="#manageaction"
-                                                        data-id="{{ $leave->id }}">Manage</button>
-                                            </div>
-                                        @endif
-                                    @elseif ($final_approver)
-                                        @if($leaveApproval->level == 1)
-                                            @if($leaveApproval->status != 'Cancelled' && $leaveApproval->status != 'review-required'
-                                                   && $leaveApproval->status != 'Pending' )
-                                                <div class="btn-group btn-group-sx" role="group">
-                                                    <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
-                                                            data-bs-toggle="modal" data-bs-target="#manageaction"
-                                                            data-id="{{ $leave->id }}">Manage</button>
-                                                </div>
-                                            @endif
-                                        @endif
-                                    @elseif ($leave_override)
-                                        @if($leaveApproval->status != 'Cancelled' )
-                                            <div class="btn-group btn-group-sx" role="group">
-                                                <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
-                                                        data-bs-toggle="modal" data-bs-target="#manageaction"
-                                                        data-id="{{ $leave->id }}">Manage</button>
-                                            </div>
-                                        @endif
-                                    @endif
-                                </td>
-
-                            </tr>
-                        @endforeach
-                    @endif
                     </tbody>
                 </table>
             </div>
@@ -1622,188 +498,688 @@
 
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        $('#manageaction').on('show.bs.modal', function(event) {
-            var button = $(event.relatedTarget);
-            var leaveId = button.data('id');
 
+    $(document).ready(function() {
 
-            $.ajax({
-                url: '/leave/' + leaveId + '/get-action-data',
-                method: 'GET',
-                success: function(data) {
-                    $('#employee-name').text(data.employee.name || '');
-                    $('#leave-type').text(data.leavetype.title || '');
-                    $('#applied-on').text(formatDate(data.leave.applied_on));
-                    $('#start-date').text(formatDate(data.leave.start_date));
-                    $('#end-date').text(formatDate(data.leave.end_date));
-                    $('#leave-reason').text(data.leave.leave_reason || '');
-                    $('#leave-status').text(data.leave.status || '');
-                    $('#leave-id').val(data.leave.id);
+        // Click on Employee Request Tab
+        var pendingLeaveTable;
+        $(document).on('click', '#employeeLeaveRequestTab', function() {
+            initializePendingLeavesDataTable();
+        });
+        function initializePendingLeavesDataTable() {
+            if ($.fn.DataTable.isDataTable('#pendingLeaveTable')) {
+                $('#pendingLeaveTable').DataTable().destroy();
+            }
+            pendingLeaveTable = $('#pendingLeaveTable').DataTable({
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                fixedColumns: {
+                    leftColumns: 2
                 },
-                error: function(error) {
-                    console.log(error);
-                }
-            });
-        });
+                scrollX: true,
 
-
-        $(document).ready(function() {
-            const loading = $('#loading');
-            const approveBtn = $('#approve-btn');
-            const rejectBtn = $('#reject-btn');
-            const changeBtn = $('#change-btn');
-            const saveChangeBtn = $('#save-change-btn');
-
-            function showLoading() {
-                loading.show(); // Show loading indicator
-                approveBtn.prop('disabled', true); // Disable buttons
-                rejectBtn.prop('disabled', true);
-                changeBtn.prop('disabled', true);
-                saveChangeBtn.prop('disabled', true);
-            }
-
-            function hideLoading() {
-                loading.hide(); // Hide loading indicator
-                approveBtn.prop('disabled', false); // Enable buttons
-                rejectBtn.prop('disabled', false);
-                changeBtn.prop('disabled', false);
-                saveChangeBtn.prop('disabled', false);
-            }
-
-            function submitForm(status, remark) {
-                showLoading(); // Show loading indicator and disable buttons
-
-                $.ajax({
-                    url: '/leave/changeaction',
-                    method: 'POST',
-                    data: {
-                        leave_id: $('#leave-id').val(),
-                        status: status,
-                        remark: remark, // Include the remark in the AJAX request
-                        _token: $('input[name="_token"]').val() // Include CSRF token
-                    },
-                    success: function(response) {
-                        $('#manageaction').modal('hide'); // Hide the modal on success
-                        setTimeout(function() {
-                            window.location.reload(); // Refresh the page after a delay
-                        }, 2000);
-                    },
-                    error: function(error) {
-                        alert('An error occurred. Please try again.'); // Show error message
-                        hideLoading(); // Hide loading indicator and enable buttons
+                ajax: {
+                    url: "{{ url('pending-leaves') }}",
+                    type: "GET",
+                    data: function(d) {
+                        d.from_date = $('input[name="from_date"]').val();
+                        d.to_date = $('input[name="to_date"]').val();
                     }
-                });
-            }
 
-            $('#approve-btn').on('click', function() {
-                submitForm('Approved');
+                },
+                columns: [{
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex',
+                    orderable: false,
+                    searchable: false
+                },
+                    {
+                        data: 'approval',
+                        name: 'approval',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'status',
+                        name: 'status'
+                    },
+                    {
+                        data: 'leave_type',
+                        name: 'leave_type'
+                    },
+                    {
+                        data: 'period',
+                        name: 'period'
+                    },
+                    {
+                        data: 'total_days',
+                        name: 'total_days'
+                    },
+                    {
+                        data: 'employee',
+                        name: 'employee'
+                    },
+                    {
+                        data: 'station',
+                        name: 'station'
+                    },
+                    {
+                        data: 'document',
+                        name: 'document',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'leave_reason',
+                        name: 'leave_reason'
+                    },
+                    {
+                        data: 'last_update',
+                        name: 'last_update'
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ],
+                order: [
+                    [1, 'asc']
+                ],
             });
-
-            $('#reject-btn').on('click', function() {
-                submitForm('Declined');
-            });
-
-            $('#change-btn').on('click', function() {
-                $('#leave-details').toggle();
-                $('#change-reason-container').toggle();
-            });
-
-            $('#save-change-btn').on('click', function() {
-                var newLeaveReason = $('#remark').val(); // Get the new leave reason
-
-                $('#leave-reason').text(newLeaveReason); // Update the leave reason in the table
-                $('#changeStatus').val('changeStatus'); // Set the status in the hidden input
-                submitForm('review-required', newLeaveReason); // Submit form with "review-required" status and the new remark
-            });
-        });
-
-
-        function formatDate(dateString) {
-            var options = {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            };
-            return new Date(dateString).toLocaleDateString(undefined, options);
         }
-    });
-    $(document).ready(function() {
-        $('#PendingLeavesDetails').on('show.bs.modal', function(event) {
-            var button = $(event.relatedTarget); // Button that triggered the modal
-            var leaveId = button.data('leave-id'); // Extract info from data-* attributes
-            var modal = $(this);
-            var tbody = $('#leaveDetailsTable');
 
-            // Show loading indicator
-            tbody.html('<tr><td colspan="12" class="text-center">Loading...</td></tr>');
 
-            $.ajax({
-                url: '/hr/leave-management/details/' + leaveId,
-                method: 'GET',
-                success: function(response) {
-                    tbody.empty(); // Clear loading indicator
+        // Click on Override Leave Tab
+        var overrideLeaveTable;
+        $(document).on('click', '#overrideLeavesTab', function() {
+            initializeOverrideLeavesDataTable();
+        });
+        function initializeOverrideLeavesDataTable() {
+            if ($.fn.DataTable.isDataTable('#overrideLeaveTable')) {
+                $('#overrideLeaveTable').DataTable().destroy();
+            }
+            overrideLeaveTable = $('#overrideLeaveTable').DataTable({
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                fixedColumns: {
+                    leftColumns: 2
+                },
+                scrollX: true,
 
-                    if (response.leaveDetails.length > 0) {
-                        response.leaveDetails.forEach(function(detail, index) {
-                            var statusClass =
-                                'greenBtn text-light text-center rounded w-75px';
-                            if (detail.status === 'Pending') {
-                                statusClass =
-                                    'label-warning-ActStaff text-center text-light rounded w-75px';
-                            } else if (detail.status === 'Review Required') {
-                                statusClass =
-                                    'bg-info text-light text-center px-2 rounded text-nowrap';
-                            } else if (detail.status === 'Declined') {
-                                statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
-                            } else if (detail.status === 'Cancelled') {
-                                statusClass =
-                                    'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
-                                statusText =
-                                    'Cancelled'; // Show "Declined" instead of "Reject"
-                            } else if (detail.status === 'Rejected') {
-                                statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
-                                statusText =
-                                    'Declined'; // Show "Declined" instead of "Reject"
-                            }
-
-                            var row = '<tr>' +
-                                '<td>' + (index + 1) + '</td>' +
-                                '<td>' + detail.pending_with + '</td>' +
-                                '<td>' + detail.station + '</td>' +
-                                '<td>' + detail.position + '</td>' +
-                                '<td>' + detail.message + '</td>' +
-                                '<td>' + detail.leaveType + '</td>' +
-                                '<td>' + detail.notes + '</td>' +
-                                '<td>'+ detail.remark +'</td>' +
-                                '<td>' + detail.reviewed_at + '</td>' +
-                                '<td><div class="' + statusClass + '">' + detail
-                                    .status + '</div></td>' +
-                                '</tr>';
-                            tbody.append(row);
-                        });
-
-                        modal.find('.modal-title').text(response.user_name + ' | ' +
-                            response.leave_type + ' | Period: ' + response.start_date +
-                            ' - ' + response.end_date);
-                    } else {
-                        tbody.html(
-                            '<tr><td colspan="12" class="text-center">No record found for this leave request.</td></tr>'
-                        );
+                ajax: {
+                    url: "{{ url('override-leaves') }}",
+                    type: "GET",
+                    data: function (d) {
+                        d.from_date = $('input[name="from_date"]').val();
+                        d.to_date = $('input[name="to_date"]').val();
                     }
                 },
-                error: function(xhr, status, error) {
-                    tbody.html(
-                        '<tr><td colspan="12" class="text-center text-danger">Failed to load leave details: ' +
-                        error + '</td></tr>');
-                }
+                columns: [{
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex',
+                    orderable: false,
+                    searchable: false
+                },
+                    {
+                        data: 'approval',
+                        name: 'approval',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'status',
+                        name: 'status'
+                    },
+                    {
+                        data: 'leave_type',
+                        name: 'leave_type'
+                    },
+                    {
+                        data: 'period',
+                        name: 'period'
+                    },
+                    {
+                        data: 'total_days',
+                        name: 'total_days'
+                    },
+                    {
+                        data: 'employee',
+                        name: 'employee'
+                    },
+                    {
+                        data: 'station',
+                        name: 'station'
+                    },
+                    {
+                        data: 'document',
+                        name: 'document',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'leave_reason',
+                        name: 'leave_reason'
+                    },
+                    {
+                        data: 'last_update',
+                        name: 'last_update'
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ],
+                order: [
+                    [1, 'asc']
+                ],
             });
+        }
+
+        // Click on InLine Leave Tab
+        var inLineLeaveTable;
+        $(document).on('click', '#inlineLeavesTab', function() {
+            initializeInLineLeavesDataTable();
         });
-    });
-    $(document).ready(function() {
-        $('#UserApprovalDetails').on('show.bs.modal', function(event) {
+        function initializeInLineLeavesDataTable() {
+            if ($.fn.DataTable.isDataTable('#inLineLeaveTable')) {
+                $('#inLineLeaveTable').DataTable().destroy();
+            }
+            inLineLeaveTable = $('#inLineLeaveTable').DataTable({
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                fixedColumns: {
+                    leftColumns: 2
+                },
+                scrollX: true,
+
+                ajax: {
+                    url: "{{ url('inline-leaves') }}",
+                    type: "GET",
+                    data: function (d) {
+                        d.from_date = $('input[name="from_date"]').val();
+                        d.to_date = $('input[name="to_date"]').val();
+                    }
+                },
+                columns: [{
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex',
+                    orderable: false,
+                    searchable: false
+                },
+                    {
+                        data: 'approval',
+                        name: 'approval',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'status',
+                        name: 'status'
+                    },
+                    {
+                        data: 'leave_type',
+                        name: 'leave_type'
+                    },
+                    {
+                        data: 'period',
+                        name: 'period'
+                    },
+                    {
+                        data: 'total_days',
+                        name: 'total_days'
+                    },
+                    {
+                        data: 'employee',
+                        name: 'employee'
+                    },
+                    {
+                        data: 'station',
+                        name: 'station'
+                    },
+                    {
+                        data: 'document',
+                        name: 'document',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'leave_reason',
+                        name: 'leave_reason'
+                    },
+                    {
+                        data: 'last_update',
+                        name: 'last_update'
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ],
+                order: [
+                    [1, 'asc']
+                ],
+            });
+        }
+
+        // Approved Leave Table
+        var approvedLeaveTable;
+        $(document).on('click', '#approvedLeavesTab', function() {
+            initializeApprovedLeavesDataTable();
+        });
+        function initializeApprovedLeavesDataTable() {
+            if ($.fn.DataTable.isDataTable('#approvedLeaveTable')) {
+                $('#approvedLeaveTable').DataTable().destroy();
+            }
+            approvedLeaveTable = $('#approvedLeaveTable').DataTable({
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                fixedColumns: {
+                    leftColumns: 2
+                },
+                scrollX: true,
+
+                ajax: {
+                    url: "{{ url('approved-leaves') }}",
+                    type: "GET",
+                    data: function (d) {
+                        d.from_date = $('input[name="from_date"]').val();
+                        d.to_date = $('input[name="to_date"]').val();
+                    }
+                },
+                columns: [{
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex',
+                    orderable: false,
+                    searchable: false
+                },
+                    {
+                        data: 'approval',
+                        name: 'approval',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'status',
+                        name: 'status'
+                    },
+                    {
+                        data: 'leave_type',
+                        name: 'leave_type'
+                    },
+                    {
+                        data: 'period',
+                        name: 'period'
+                    },
+                    {
+                        data: 'total_days',
+                        name: 'total_days'
+                    },
+                    {
+                        data: 'employee',
+                        name: 'employee'
+                    },
+                    {
+                        data: 'station',
+                        name: 'station'
+                    },
+                    {
+                        data: 'document',
+                        name: 'document',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'leave_reason',
+                        name: 'leave_reason'
+                    },
+                    {
+                        data: 'last_update',
+                        name: 'last_update'
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ],
+                order: [
+                    [1, 'asc']
+                ],
+            });
+        }
+
+
+        // Declined Leave Table
+        var declinedLeaveTable;
+        $(document).on('click', '#declinedLeavesTab', function() {
+            initializeDeclinedLeavesDataTable();
+        });
+        function initializeDeclinedLeavesDataTable() {
+            if ($.fn.DataTable.isDataTable('#declinedLeaveTable')) {
+                $('#declinedLeaveTable').DataTable().destroy();
+            }
+            declinedLeaveTable = $('#declinedLeaveTable').DataTable({
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                fixedColumns: {
+                    leftColumns: 2
+                },
+                scrollX: true,
+
+                ajax: {
+                    url: "{{ url('declined-leaves') }}",
+                    type: "GET",
+                    data: function (d) {
+                        d.from_date = $('input[name="from_date"]').val();
+                        d.to_date = $('input[name="to_date"]').val();
+                    }
+                },
+                columns: [{
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex',
+                    orderable: false,
+                    searchable: false
+                },
+                    {
+                        data: 'approval',
+                        name: 'approval',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'status',
+                        name: 'status'
+                    },
+                    {
+                        data: 'leave_type',
+                        name: 'leave_type'
+                    },
+                    {
+                        data: 'period',
+                        name: 'period'
+                    },
+                    {
+                        data: 'total_days',
+                        name: 'total_days'
+                    },
+                    {
+                        data: 'employee',
+                        name: 'employee'
+                    },
+                    {
+                        data: 'station',
+                        name: 'station'
+                    },
+                    {
+                        data: 'document',
+                        name: 'document',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'leave_reason',
+                        name: 'leave_reason'
+                    },
+                    {
+                        data: 'last_update',
+                        name: 'last_update'
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ],
+                order: [
+                    [1, 'asc']
+                ],
+            });
+        }
+
+        // Void Leave Table
+        var voidLeaveTable;
+        $(document).on('click', '#voidLeavesTab', function() {
+            initializeVoidLeavesDataTable();
+        });
+        function initializeVoidLeavesDataTable() {
+            if ($.fn.DataTable.isDataTable('#voidLeaveTable')) {
+                $('#voidLeaveTable').DataTable().destroy();
+            }
+            voidLeaveTable = $('#voidLeaveTable').DataTable({
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                fixedColumns: {
+                    leftColumns: 2
+                },
+                scrollX: true,
+
+                ajax: {
+                    url: "{{ url('void-leaves') }}",
+                    type: "GET",
+                    data: function (d) {
+                        d.from_date = $('input[name="from_date"]').val();
+                        d.to_date = $('input[name="to_date"]').val();
+                    }
+                },
+                columns: [{
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex',
+                    orderable: false,
+                    searchable: false
+                },
+                    {
+                        data: 'approval',
+                        name: 'approval',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'status',
+                        name: 'status'
+                    },
+                    {
+                        data: 'leave_type',
+                        name: 'leave_type'
+                    },
+                    {
+                        data: 'period',
+                        name: 'period'
+                    },
+                    {
+                        data: 'total_days',
+                        name: 'total_days'
+                    },
+                    {
+                        data: 'employee',
+                        name: 'employee'
+                    },
+                    {
+                        data: 'station',
+                        name: 'station'
+                    },
+                    {
+                        data: 'document',
+                        name: 'document',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'leave_reason',
+                        name: 'leave_reason'
+                    },
+                    {
+                        data: 'last_update',
+                        name: 'last_update'
+                    },
+                ],
+                order: [
+                    [1, 'asc']
+                ],
+            });
+        }
+
+        // All Leave Table
+        var allLeaveTable;
+        $(document).on('click', '#allLeavesTab', function() {
+            initializeAllLeavesDataTable();
+        });
+        function initializeAllLeavesDataTable() {
+            if ($.fn.DataTable.isDataTable('#allLeaveTable')) {
+                $('#allLeaveTable').DataTable().destroy();
+            }
+            allLeaveTable = $('#allLeaveTable').DataTable({
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                fixedColumns: {
+                    leftColumns: 2
+                },
+                scrollX: true,
+
+                ajax: {
+                    url: "{{ url('all-leaves') }}",
+                    type: "GET",
+                    data: function (d) {
+                        d.from_date = $('input[name="from_date"]').val();
+                        d.to_date = $('input[name="to_date"]').val();
+                    }
+                },
+                columns: [{
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex',
+                    orderable: false,
+                    searchable: false
+                },
+                    {
+                        data: 'approval',
+                        name: 'approval',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'status',
+                        name: 'status'
+                    },
+                    {
+                        data: 'leave_type',
+                        name: 'leave_type'
+                    },
+                    {
+                        data: 'period',
+                        name: 'period'
+                    },
+                    {
+                        data: 'total_days',
+                        name: 'total_days'
+                    },
+                    {
+                        data: 'employee',
+                        name: 'employee'
+                    },
+                    {
+                        data: 'station',
+                        name: 'station'
+                    },
+                    {
+                        data: 'document',
+                        name: 'document',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'leave_reason',
+                        name: 'leave_reason'
+                    },
+                    {
+                        data: 'last_update',
+                        name: 'last_update'
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ],
+                order: [
+                    [1, 'asc']
+                ],
+            });
+        }
+
+
+
+        $('#UserApprovalDetailsModel').on('show.bs.modal', function(event) {
             var button = $(event.relatedTarget); // Button that triggered the modal
             var leaveId = button.data('leave-id'); // Extract info from data-* attributes
             var modal = $(this);
@@ -1812,7 +1188,7 @@
                 url: '/hr/leave-management/user-details/' + leaveId,
                 method: 'GET',
                 success: function(response) {
-                    var tbody = $('#leaveDetailTableBodyShow');
+                    var tbody = $('#leaveDetailsTableBodyShow');
                     tbody.empty(); // Clear existing rows
 
                     if (response.leaveDetails && response.leaveDetails.length > 0) {
@@ -1881,6 +1257,119 @@
                     alert('Failed to load leave details.');
                 }
             });
+
+
         });
+
+        // Pending Leave Details
+        $('#PendingLeavesDetailsModel').on('show.bs.modal', function(event) {
+            var button = $(event.relatedTarget); // Button that triggered the modal
+            var leaveId = button.data('leave-id'); // Extract info from data-* attributes
+            var modal = $(this);
+            var tbody = $('#leaveDetailsTableBody');
+
+            // Show loading indicator
+            tbody.html('<tr><td colspan="9" class="text-center">Loading...</td></tr>');
+
+            $.ajax({
+                url: '/hr/leave-management/details/' + leaveId,
+                method: 'GET',
+                success: function(response) {
+                    tbody.empty(); // Clear loading indicator
+
+                    if (response.leaveDetails.length > 0) {
+                        response.leaveDetails.forEach(function(detail, index) {
+                            var statusClass =
+                                'greenBtn text-light text-center rounded w-75px';
+                            if (detail.status === 'Pending') {
+                                statusClass =
+                                    'label-warning-ActStaff text-center text-light rounded w-75px';
+                            } else if (detail.status === 'Review Required') {
+                                statusClass =
+                                    'bg-info text-light px-2 text-center rounded text-nowrap';
+                            } else if (detail.status === 'Declined') {
+                                statusClass =
+                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                            } else if (detail.status === 'Cancelled') {
+                                statusClass =
+                                    'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
+                                statusText =
+                                    'Cancelled'; // Show "Declined" instead of "Reject"
+                            } else if (detail.status === 'Rejected') {
+                                statusClass =
+                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                statusText =
+                                    'Declined'; // Show "Declined" instead of "Reject"
+                            }
+
+                            var row = '<tr>' +
+                                '<td>' + (index + 1) + '</td>' +
+                                '<td>' + detail.pending_with + '</td>' +
+                                '<td>' + detail.station + '</td>' +
+                                '<td>' + detail.position + '</td>' +
+                                '<td>' + detail.message + '</td>' +
+                                '<td>' + detail.leaveType + '</td>' +
+                                '<td>' + detail.notes + '</td>' +
+                                '<td>' + detail.remark + '</td>' +
+                                '<td>' + detail.reviewed_at + '</td>' +
+                                '<td><div class="' + statusClass + '">' + detail
+                                    .status + '</div></td>' +
+                                '</tr>';
+                            tbody.append(row);
+                        });
+
+                        modal.find('.modal-title').text(response.user_name + ' | ' +
+                            response.leave_type + ' | Period: ' + response.start_date +
+                            ' - ' + response.end_date);
+                    } else {
+                        tbody.html(
+                            '<tr><td colspan="9" class="text-center">No record found for this leave request.</td></tr>'
+                        );
+                    }
+                },
+                error: function(xhr, status, error) {
+                    tbody.html(
+                        '<tr><td colspan="9" class="text-center text-danger">Failed to load leave details: ' +
+                        error + '</td></tr>');
+                }
+            });
+        });
+
+        // Manage Action Modal
+        $('#manageaction').on('show.bs.modal', function(event) {
+            var button = $(event.relatedTarget);
+            var leaveId = button.data('id');
+
+
+            $.ajax({
+                url: '/leave/' + leaveId + '/get-action-data',
+                method: 'GET',
+                success: function(data) {
+                    $('#employee-name').text(data.employee.name || '');
+                    $('#leave-type').text(data.leavetype.title || '');
+                    $('#applied-on').text(formatDate(data.leave.applied_on));
+                    $('#start-date').text(formatDate(data.leave.start_date));
+                    $('#end-date').text(formatDate(data.leave.end_date));
+                    $('#leave-reason').text(data.leave.leave_reason || '');
+                    $('#leave-status').text(data.leave.status || '');
+                    $('#leave-id').val(data.leave.id);
+                },
+                error: function(error) {
+                    console.log(error);
+                }
+            });
+        });
+
+        function formatDate(dateString) {
+            var options = {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+
+
     });
+
 </script>

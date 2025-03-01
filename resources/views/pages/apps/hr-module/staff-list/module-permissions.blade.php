@@ -79,10 +79,10 @@
                     <div class="col-xl-12">
                         <div class="data-tables table-responsive align-middle">
                             <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
-                                   id="kt_table_handling_airline_service_01">
+                                   id="modulePermissionTable">
                                 <thead>
                                 <tr>
-{{--                                    <th>No</th>--}}
+                                    <th>No</th>
                                     <th>Airline</th>
                                     <th>Airports</th>
 {{--                                    <th>Action</th>--}}
@@ -90,18 +90,6 @@
                                 </thead>
                                 <tbody>
 
-                                @foreach ($employeeAirlineAirport as $airline)
-                                    <tr>
-                                        <td class="ms-15 text-center">{{ $airline['airline_name'] }}</td>
-
-                                        <td class="text-center">
-                                            @foreach ($airline['airports'] as $airport)
-                                                <span class="me-1">{{ $airport }}</span>
-                                            @endforeach
-                                            <span class="me-1 airport-badges"></span>
-                                        </td>
-                                    </tr>
-                                @endforeach
                                 </tbody>
                             </table>
 
@@ -172,12 +160,24 @@
 
 
         $(document).ready(function () {
-            // Initialize the first table
-            if (!$.fn.DataTable.isDataTable('#kt_table_handling_airline_service_01')) {
-                var staffList1 = $('#kt_table_handling_airline_service_01').DataTable({
+
+            let employeeId = "{{ $employee->id }}";
+
+            var modulePermissionTable;
+
+
+            $(document).on('click', '#modulePermissionTab', function () {
+                initializeModulePermissionDataTable();
+            });
+
+            function initializeModulePermissionDataTable() {
+                if ($.fn.DataTable.isDataTable('#modulePermissionTable')) {
+                    $('#modulePermissionTable').DataTable().destroy();
+                }
+
+                modulePermissionTable =  $('#modulePermissionTable').DataTable({
                     processing: true,
-                    searching: true,
-                    paging: true,
+                    serverSide: false,
                     pageLength: 500,
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
@@ -185,18 +185,47 @@
                     ],
                     dom: 'lfrtip',
                     fixedHeader: true,
+                    scrollX: true,
                     fixedColumns: {
-                        leftColumns: 5 // Freeze the first three columns
+                        leftColumns: 2,
                     },
-                    language: {
-                        info: "_TOTAL_ entries"
-                    }
-                });
+                    ajax: {
+                        url: "/module-permission/" + employeeId,
+                        type: 'GET',
+                    },
+                    columns: [
+                        { data: 'no', name: 'no', className: 'text-center' }, // No (Serial Number)
+                        { data: 'airline_name', name: 'airline_name', className: 'text-center' },
+                        { data: 'airports', name: 'airports', className: 'text-center' },
+                        // { data: 'action', name: 'action', orderable: false, searchable: false, className: 'text-center' }
+                    ],
 
-                $('#search-input').on('keyup', function () {
-                    staffList1.search($(this).val()).draw();
                 });
             }
+
+
+
+
+
+
+
+            $(document).on('click', '.delete-btn', function () {
+                var id = $(this).data('id');
+                alert(id);
+                if (confirm('Are you sure you want to delete this record?')) {
+                    $.ajax({
+                        url: '/employee-airlines/delete/' + id,
+                        type: 'GET',
+                        success: function (response) {
+                            alert('Record deleted successfully!');
+                            $('#modulePermissionTable').DataTable().ajax.reload();
+                        },
+                        error: function () {
+                            alert('Error deleting record!');
+                        }
+                    });
+                }
+            });
 
             $('#selectionForm').submit(function (event) {
                 event.preventDefault();
@@ -231,15 +260,13 @@
                             $.get('/get-flash-message', function (flasherHtml) {
                                 $('#flash-message-container').html(flasherHtml);
                             });
-                            setTimeout(function () {
-                                window.location.reload();
-                            }, 5000);
+
+                            modulePermissionTable.ajax.reload();
 
                             $('#airline-select').val(null).trigger(
                                 'change'); // Reset airline dropdown
                             $('#airport-select').val(null).trigger(
                                 'change'); // Reset airport dropdown
-                            // alert(response.message); // Success message
                         } else {
                             // alert(response.message); // Error message
                         }

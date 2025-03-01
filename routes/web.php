@@ -147,7 +147,7 @@ Route::get('email-test', function () {
                 'airline_id' => $flight->airline_id,
                 'airport_id' => $handling_airport_id
             ])->first();
-            
+
             if (!empty($EmailNotificationFhr)) {
                 // Prepare Email Details
                 $details = [
@@ -490,6 +490,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::post('hr/read&sign-update-last-viewed', [StaffController::class, 'updateLastViewedReadSign']);
         Route::post('hr/read&sign-update-sign-at', [StaffController::class, 'updateSignReadSign']);
+
+        Route::get('module-permission/{id}', [StaffController::class, 'getEmployeeAirlineAirports']);
+        Route::get('/employee-airlines/delete/{id}', [StaffModulePermissionController::class, 'deleteEmployeeAirline']);
+
 
 
         Route::get('/hr/my-leave/{id}', [StaffController::class, 'hrLeaveDetails']);
