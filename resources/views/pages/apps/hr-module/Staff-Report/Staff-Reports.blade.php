@@ -168,10 +168,10 @@
 
                             <div class="col mt-4  ">
                                 <label class="mb-0 ms-2">Department</label>
-                                <select class="input rounded h-25px" data-control="select2" id="department_id">
-                                    <option disabled selected>Select Department</option>
+                                <select class="input rounded h-25px" id="department_id">
+                                    <option value="" selected disabled>Select Department</option>
                                     @foreach ($departments as $department)
-                                        <option value="{{ $department->id }}">
+                                        <option value="{{ $department->id }}" data-name=" {{ $department->name }}">
                                             {{ $department->name }}
                                         </option>
                                     @endforeach
@@ -185,8 +185,10 @@
                                 <div class="d-flex">
                                     <input class="form-check-input w-17px h-15px mt-1-3 me-2" id="flightcheckbox"
                                         type="radio">
-                                    <select class="input rounded h-25px ms-2 multiselect flight_multiselect"
-                                        id="flight_id" name="flight_id[]" multiple>
+                                    <select class="input rounded h-25px ms-2 flight_multiselect"
+                                        data-close-on-select="false" data-placeholder="Select Options"
+                                        data-allow-clear="true" id="flight_id" name="flight_id[]" multiple>
+                                        <option value="select-all" class="airline-option">Select all</option>
 
                                     </select>
                                 </div>
@@ -1100,7 +1102,6 @@
                     templateResult: formatOption, // Customize option appearance
                     templateSelection: formatSelection // Customize selected item
                 });
-
                 // Format options with minimized spacing
                 function formatOption(option) {
                     if (!option.id) return option.text; // For placeholder
@@ -1117,7 +1118,6 @@
                 </div>`
                     );
                 }
-
                 // Format the selected option
                 function formatSelection(option) {
                     if (!option.id) return option.text; // For placeholder
@@ -1128,8 +1128,61 @@
                     return `${iata} | ${icao}`;
                 }
 
-            });
-            $(document).ready(function() {
+
+                $('#department_id').select2({
+                    minimumResultsForSearch: Infinity,
+                    placeholder: 'Select Department',
+                    dropdownAutoWidth: true,
+                    templateResult: formatdepartmentOption,
+                    templateSelection: formatdepartmentSelection
+                });
+
+                function formatdepartmentOption(option) {
+                    if (!option.id) return option.text;
+                    const name = $(option.element).data('name');
+                    return $(`<div><span>${name}</span></div>`);
+                }
+
+                function formatdepartmentSelection(option) {
+                    if (!option.id) return option.text;
+                    return `1 selected`;
+                }
+
+                $('#department_id').on('change', function() {
+                    $(this).select2("close");
+                });
+
+                $('#flight_id').select2({
+                    placeholder: 'Select Flight',
+                    dropdownAutoWidth: true,
+                });
+                $('#flight_id').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.val()?.length || 0;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                    }
+                });
+                $('#flight_id').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
                 $('.multiselect').multiselect({
                     columns: 1,
                     texts: {
@@ -1238,7 +1291,7 @@
                                 $('#flight_id').append(option);
                             });
 
-                            $('#flight_id').multiselect('reload');
+                            // $('#flight_id').multiselect('reload');
                         }
                     });
                     request.fail(function(jqXHR, textStatus) {

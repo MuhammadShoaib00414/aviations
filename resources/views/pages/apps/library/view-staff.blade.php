@@ -42,21 +42,6 @@
             <button class="downloadBtn blueBtn  rounded-end w-75px"
                 data-document="{{ asset('storage/attachment/' . $library->document) }}">Download</button>
         </div>
-        <div class="add-search row align-items-center">
-            <div class="row mt-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <i>
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" data-kt-docs-table-filter="search" id="viewSearchField" name="search"
-                            class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                    </div>
-                </div>
-            </div>
-
-        </div>
         <div class="data-table table-responsive align-middle mt-1">
             <table class="table align-middle tableStandard" id="kt_table_read_and_sign_library_staff">
                 <thead class="text-center">
@@ -85,6 +70,7 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                dom: 'lfrtip',
                 fixedHeader: true,
                 ajax: {
                     url: "{{ route('admin.viewStaff.index', ['id' => $library->id]) }}", // Ensure this route returns the correct data for staff

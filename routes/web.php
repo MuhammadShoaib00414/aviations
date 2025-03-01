@@ -89,6 +89,9 @@ use App\Http\Controllers\Admin\LeaveHierarchyController;
 use App\Http\Controllers\StaffModulePermissionController;
 use App\Http\Controllers\EmailNotificationGroupController;
 
+use App\Http\Controllers\EmailNotificationFhrController;
+use App\Models\EmailNotificationFhr;
+
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 /*
 |--------------------------------------------------------------------------
@@ -103,13 +106,62 @@ use App\Http\Controllers\Admin\AdminFlightNumberController;
 
 Auth::routes();
 
+// Route::get('email-test', function () {
+//     $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
+//     $flights = \App\Models\Admin\Flight::whereNotNull('atd')->orderBy('id','DESC')->get();
+//     foreach ($flights as $key => $flight) {
+//         $handling_airport_id = "";
+//         if (in_array($flight->arrival_airport_id, $h_airports)) {
+//             $handling_airport_id = $flight->arrival_airport_id;
+//         } elseif (in_array($flight->departure_airport_id, $h_airports)) {
+//             $handling_airport_id = $flight->departure_airport_id;
+//         }
+//         if (!empty($handling_airport_id)) {
+//             $EmailNotificationFhr = \App\Models\EmailNotificationFhr::where(['airline_id' => $flight->airline_id,'airport_id' => $handling_airport_id])->first();
+//             if (!empty($EmailNotificationFhr)) {
+//                 $details['email']   =   json_decode($EmailNotificationFhr->emails);
+//                 $details['delay']   =   $EmailNotificationFhr->atd_mintues;
+//                 // $details['email'] = 'fahadcse8820@gmail.com';
+//                 dispatch(new App\Jobs\SendEmailJob($details));
+//                 dd('done');
+//             }
+
+//         }
+//     }
+// });
+
 Route::get('email-test', function () {
-    $details['email'] = 'fahadcse8820@gmail.com';
-    dispatch(new App\Jobs\SendEmailJob($details));
-    dd('done');
+    $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
+    $flights = \App\Models\Admin\Flight::whereNotNull('atd')->orderBy('id', 'DESC')->limit(18)->get();
+
+    foreach ($flights as $key => $flight) {
+        $handling_airport_id = "";
+        if (in_array($flight->arrival_airport_id, $h_airports)) {
+            $handling_airport_id = $flight->arrival_airport_id;
+        } elseif (in_array($flight->departure_airport_id, $h_airports)) {
+            $handling_airport_id = $flight->departure_airport_id;
+        }
+
+        if (!empty($handling_airport_id)) {
+            $EmailNotificationFhr = \App\Models\EmailNotificationFhr::where([
+                'airline_id' => $flight->airline_id,
+                'airport_id' => $handling_airport_id
+            ])->first();
+            
+            if (!empty($EmailNotificationFhr)) {
+                // Prepare Email Details
+                $details = [
+                    'email' => json_decode($EmailNotificationFhr->emails),
+                    'delay' => $EmailNotificationFhr->atd_mintues,
+                    'flight_id' => $flight->id,
+                ];
+
+                // Dispatch Email Job
+                dispatch(new App\Jobs\SendEmailJob($details));
+            }
+        }
+    }
 });
-
-
 
 //Route::get('test-email', function () {
 //    $delayCode = App\Models\Admin\DelayCode::find(51);
@@ -616,6 +668,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/airline/delete-image/{id}', [AirlineController::class, 'deleteImage'])->name('airline.deleteImage');
 
     Route::name('admin.')->group(function () {
+        Route::resource('FHR', EmailNotificationFhrController::class);
+
         Route::resource('/admin/airports', AirportController::class);
         Route::get('/admin/airport/handling-airline', [AirportController::class, 'handling_airline'])->name('airport.handling_airline');
         Route::get('/admin/airport/all-airports', [AirportController::class, 'all_airports'])->name('airport.all_airports');
@@ -738,7 +792,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         });*/
 
         Route::view('/License-approval', 'pages.apps.emailNotification.license-approval');
-        Route::view('FHR', 'pages.apps.emailNotification.fhr');
+        // Route::view('FHR', 'pages.apps.emailNotification.fhr');
+
 
         //FlightNumber-Crud Operation
         // Route::get('/flight-numbers', [FlightNumberController::class, 'getPositions']);
@@ -1026,7 +1081,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //department
         Route::get('/departments/create', [DepartmentController::class, 'create'])->name('departments.create');
         Route::post('/departments', [DepartmentController::class, 'store'])->name('departments.store');
-        Route::put('/update/{id}', [DepartmentController::class, 'update'])->name('departments.update');
+        Route::get('/departments/{id}/edit', [DepartmentController::class, 'edit']);
+        Route::post('/update/{id}', [DepartmentController::class, 'update'])->name('departments.update');
         Route::delete('/departments/{id}', [DepartmentController::class, 'destroy'])->name('departments.destroy');
         Route::get('/department/{id}/sub-departments', [DepartmentController::class, 'getSubDepartments'])->name('departments.sub_departments');
 
@@ -1053,7 +1109,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/get-services', [LicenseApprovalController::class, 'getServices']);
         Route::post('/license-approval/add', [LicenseApprovalController::class, 'LicenseApprovalSave'])->name('licence-approval.save');
         Route::get('/license-approval/edit/{id}', [LicenseApprovalController::class, 'edit'])->name('license-approval.edit');
-        Route::any('/license-approval/update/{id}', [LicenseApprovalController::class, 'update'])->name('license-approval.update');
+        Route::put('/license-approval/update/{id}', [LicenseApprovalController::class, 'update'])->name('license-approval.update');
         Route::get('/license-approval/delete/{id}', [LicenseApprovalController::class, 'delete']);
 
         //show License Tab Data

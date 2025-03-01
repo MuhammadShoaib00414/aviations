@@ -2,7 +2,6 @@
     @section('title')
         Flight Handling Report
     @endsection
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         i.bi,
         i[class^="fonticon-"],
@@ -38,11 +37,9 @@
                 <li><a href="#">FHR</a></li>
             </ul>
         </div>
-        <form method="POST" action="{{ route('admin.fhrdetailexport.flights', $flight->id) }}" id="exportForm">
-            @csrf <!-- Add CSRF token for POST requests -->
-            <input type="hidden" name="graphImage" id="graphImage">
+        <form method="GET" action="{{ route('admin.fhrdetailexport.flights', $flight->id) }}">
             <div class="d-flex justify-content-end w-100 ">
-                <button type="button" id="exportBtn" class="btn btn-primary btn-sm w-95px me-5">
+                <button type="submit" name="export" value="1" class="btn btn-primary btn-sm w-95px me-5">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
@@ -275,7 +272,7 @@
                                         </div>
                                     @endif
 
-
+                                    
                                     @if (!empty($outbound_pairing_flight))
                                         @php
 
@@ -788,8 +785,7 @@
                                                         ($flight->pax_y_booked ?? 0);
                                                 @endphp
                                                 <div class="d-flex justify-content-center">
-                                                    <div style="background: #edeff5 !important;"
-                                                        class="w-55px h-20px">
+                                                    <div style="background: #edeff5 !important;" class="w-55px h-20px">
                                                         {{ $totalPax === 0 ? null : $totalPax }}
                                                     </div>
                                                 </div>
@@ -2124,6 +2120,7 @@
 </x-default-layout>
 
 <script>
+
     document.getElementById('exportBtn').addEventListener('click', async function() {
         const graphImage = await captureGraph();
 
@@ -2186,6 +2183,7 @@
             type: mimeType
         });
     }
+
     var KTChartsWidget60 = function() {
         var chart = {
             self: null,

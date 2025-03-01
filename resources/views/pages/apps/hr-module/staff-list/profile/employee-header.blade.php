@@ -333,66 +333,7 @@
 
     </div>
 
-    {{-- <ul class="nav nav-tabs nav-line-tabs" role="tablist">
-                <li class="nav-item-inner" role="presentation">
-                    <a href="/hr/staff/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}/edit#useradd-Readnsign"
-                        class="{{ request()->is('hr/staff/*/edit*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                        {{ __('General Info') }}
-                    </a>
-                </li>
 
-                @can('Staff List Read & Sign')
-
-                    <li class="nav-item-inner" role="presentation">
-                        <a href="/hr/read-sign/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                            class="{{ request()->is('hr/read-sign/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                            {{ __('Read & Sign') }}
-                        </a>
-                    </li>
-                @endcan
-                @can('Staff List Service')
-                    <li class="nav-item-inner" role="presentation">
-                        <a href="/staff-service/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                            class="{{ request()->is('staff-service/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                            {{ __('Services') }}
-                        </a>
-                    </li>
-                @endcan
-                @can('Staff List License Approvals')
-                    <li class="nav-item-inner" role="presentation">
-                        <a href="/hr/license-approvals/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                            class="{{ request()->is('hr/license-approvals/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                            {{ __('License Approvals') }}
-                        </a>
-                    </li>
-                @endcan
-
-                @can('Staff List License Approvals')
-                    <li class="nav-item-inner" role="presentation">
-                        <a href="/staff-modules-permissions/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                            class="{{ request()->is('staff-modules-permissions/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                            {{ __('Modules Permissions') }}
-                        </a>
-                    </li>
-                @endcan
-                <!-- @can('Staff List Modules Permissions')
-                    <li class="nav-item-inner" role="presentation">
-                        <a href="/hr/staf-modules-permissions/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                            class="{{ request()->is('hr/staf-modules-permissions/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                            {{ __('Modules Permissions') }}
-                        </a>
-                    </li>
-                @endcan -->
-                @can('Staff List Rosters / Hours')
-                    <li class="nav-item-inner" role="presentation">
-                        <a href="/hr/staff-roster-hour/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                            class="{{ request()->is('hr/staff-roster-hour/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                            {{ __('Rosters / Hours') }}
-                        </a>
-                    </li>
-                @endcan
-
-            </ul> --}}
     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
         <li class="nav-item-inner px-0" role="presentation">
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
@@ -404,7 +345,7 @@
         @can('Staff List Read & Sign')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
-                    data-bs-toggle="tab" href="#read-sign" role="tab">
+                    data-bs-toggle="tab" href="#read-sign" role="tab" id="readSignTab">
                     {{ __('Read & Sign') }}
                 </a>
             </li>
@@ -422,7 +363,7 @@
         @can('Staff List License Approvals')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
-                    data-bs-toggle="tab" href="#license-approvals" role="tab">
+                    data-bs-toggle="tab" href="#license-approvals" role="tab" id="licenseApprovalTab">
                     {{ __('License Approvals') }}
                 </a>
             </li>

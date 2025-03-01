@@ -14,7 +14,7 @@
         <div class="row">
             <div class="col px-0">
                 {{-- <h4 class="ps-12">Above 1 hr</h4> --}}
-                <div id="kt_charts_widget_603" class="h-150px w-350px">
+                <div id="kt_charts_widget_603" class="h-150px mw-350px">
                 </div>
             </div>
         </div>

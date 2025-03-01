@@ -699,6 +699,8 @@ async function fetchFlightWatchData(requestData) {
 }
 
 async function loadiTimelineToCache() {
+    sessionStorage.removeItem('timelineData');
+    return;
     let timelineDatas = {}; // Parse existing data or initialize an empty object
 
     const currentDate = new Date();
@@ -775,6 +777,7 @@ async function loadiTimelineToCache() {
 }
 
 function getTimelineData() {
+    sessionStorage.removeItem('timelineData');
     const data = sessionStorage.getItem('timelineData');
     if (data) {
         return JSON.parse(data);

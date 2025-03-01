@@ -1953,7 +1953,7 @@
                         borderRadius: 0,
                         vertical: true,
                         distributed: true, // Unique color per bar
-                        barHeight: 50,
+                        barHeight: 20,
                         dataLabels: {
                             position: 'bottom' // Consistent with KTChartsWidget6
                         }
@@ -2105,7 +2105,7 @@
                 'My Leaves': 'my_leaves',
                 'Calender': 'calender',
                 'Upcoming Holidays': 'upcoming_holidays',
-                'OTP':'OTP',
+                'On-Time Performance (OTP)':'OTP',
 
 
             };
