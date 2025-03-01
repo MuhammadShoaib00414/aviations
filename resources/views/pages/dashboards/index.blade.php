@@ -2105,7 +2105,7 @@
                 'My Leaves': 'my_leaves',
                 'Calender': 'calender',
                 'Upcoming Holidays': 'upcoming_holidays',
-                'OTP':'OTP',
+                'On-Time Performance (OTP)':'OTP',
 
 
             };

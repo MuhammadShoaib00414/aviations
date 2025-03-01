@@ -49,7 +49,7 @@ class SettingsTemplateController extends Controller
             ['title' => 'Calender', 'key' => 'calender'],
             ['title' => 'My Leaves', 'key' => 'my_leaves'],
             ['title' => 'Upcoming Holidays', 'key' => 'upcoming_holidays'],
-            ['title' => 'OTP', 'key'=>'OTP'],
+            ['title' => 'On-Time Performance (OTP)', 'key'=>'OTP'],
         ];
 
         return view('pages.apps.settings.create', [
@@ -125,6 +125,7 @@ class SettingsTemplateController extends Controller
             ['title' => 'Calender', 'key' => 'calender'],
             ['title' => 'My Leaves', 'key' => 'my_leaves'],
             ['title' => 'Upcoming Holidays', 'key' => 'upcoming_holidays'],
+            ['title' => 'On-Time Performance (OTP)', 'key'=>'OTP'],
         ];
 
         return view('pages.apps.settings.edit', [
