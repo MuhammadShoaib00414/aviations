@@ -2635,6 +2635,7 @@ class FlightWatchController extends Controller
             ->first([
                 'id',
                 'id AS flight_id',
+                'call_sign',
                 'aircraft_id',
                 'aircraft_type_id',
                 'airline_id',
@@ -5970,7 +5971,10 @@ class FlightWatchController extends Controller
                 $airport_detail = $flight_number->departureAirport?->iata_code ?? null;
                 $airport_detail .= '-' . $flight_number->arrivalAirport?->iata_code ?? null;
 
-                $response .= "<option value='" . $flight_number->id . "'>" . $flight_number->flight_info . ' ' . $airport_detail  . "</option>";
+                // $airport_detail = trim($airport_detail,'-');
+
+                $flight_info = substr($flight_number->flight_info, 2);
+                $response .= "<option value='" . $flight_number->id . "'>" . $flight_info . ' ' . $airport_detail  . "</option>";
             }
         }
         return $response;
