@@ -5420,7 +5420,6 @@ if (!function_exists('decimalToTime')) {
                 $response = $flightaware->getFlightById($flight_icao, $params);
                 if ($response['flights']) {
                     $flight_data = $response['flights'][0];
-                    Log::info('Flight Update function updateFlightTimeup '. $flight_q->flight_info.' '. $flight_q->id.' record: '.json_encode($flight_data));
                     // dd($flight_data);
                     $atd_val = $flight_q->atd;
                     $ata_val = $flight_q->ata;
@@ -5478,7 +5477,7 @@ if (!function_exists('decimalToTime')) {
                         }
                     }
 
-                    Log::info('Flight Update function updateFlightTimeup '. $flight_q->flight_info.' '. $flight_q->id.' ATD: '.$atd_val.' ATA: '.$ata_val);
+                    Log::info('Flight Update function updateFlightTimeup '. $flight_q->flight_info.' '. $flight_q->id.' ATD: '.$atd_val.' ATA: '.$ata_val.' record: '.json_encode($flight_data));
                     $update_data['is_processed']    =   5;
                     $flight_q->update($update_data);
 
