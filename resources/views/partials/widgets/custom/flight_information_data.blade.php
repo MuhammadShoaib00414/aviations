@@ -112,7 +112,8 @@
                             @foreach ($flight_numbers as $flight)
                                 @php
                                     $airport_detail = $flight->departureAirport?->iata_code ?? null;
-                                    $airport_detail .= ' - ' . $flight->arrivalAirport?->iata_code ?? null;
+                                    $airport_detail .= '-' . $flight->arrivalAirport?->iata_code ?? null;
+                                    // $airport_detail = trim($airport_detail,'-');
                                     $flight_info = substr($flight->flight_info, 2);
                                 @endphp
                                 <option @selected($flight_details['flight']['master_id'] == $flight->id) value="{{ $flight->id }}">
