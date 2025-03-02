@@ -5420,6 +5420,7 @@ if (!function_exists('decimalToTime')) {
                 $response = $flightaware->getFlightById($flight_icao, $params);
                 if ($response['flights']) {
                     $flight_data = $response['flights'][0];
+                    Log::info('Flight Update function updateFlightTimeup '. $flight_q->flight_info.' '. $flight_q->id.' record: '.json_encode($flight_data));
                     // dd($flight_data);
                     $atd_val = $flight_q->atd;
                     $ata_val = $flight_q->ata;
@@ -5447,6 +5448,28 @@ if (!function_exists('decimalToTime')) {
                         $history_data['old_ata'] = $flight_q->ata;
                     }
 
+                    if (!empty($flight_data) && !empty($flight_data['actual_off']) and ($flight_q->abn === "" || $flight_q->abn === null)) {
+                        $abn = Carbon::parse($flight_data['actual_off'])->toDateTimeString();
+                        $update_data['abn'] = $abn;
+                        $update_data['scheduled_departure_time'] = $abn;
+
+                        $history_data['abn'] = $abn;
+                        $history_data['old_abn'] = $flight_q->abn;
+                        $history_data['scheduled_departure_time'] = $abn;
+                        $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
+                    }
+
+                    if (!empty($flight_data) && !empty($flight_data['actual_on']) and ($flight_q->tdn === "" || $flight_q->tdn === null)) {
+                        $tdn = Carbon::parse($flight_data['actual_on'])->toDateTimeString();
+                        $update_data['tdn'] = $tdn;
+                        $update_data['scheduled_arrival_time'] = $tdn;
+
+                        $history_data['tdn'] = $tdn;
+                        $history_data['old_tdn'] = $flight_q->tdn;
+                        $history_data['scheduled_arrival_time'] = $tdn;
+                        $history_data['old_scheduled_arrival_time'] = $flight_q->scheduled_arrival_time;
+                    }
+
                     if (empty($flight_q->aircraft_id) && !empty($flight_data['registration'])) {
                         $aircraft = registerAircraft(str_replace('-', '', $flight_data['registration']), $flight_q->airline_id);
                         if ($aircraft && !empty($aircraft->id)) {
@@ -5456,9 +5479,10 @@ if (!function_exists('decimalToTime')) {
                     }
 
                     Log::info('Flight Update function updateFlightTimeup '. $flight_q->flight_info.' '. $flight_q->id.' ATD: '.$atd_val.' ATA: '.$ata_val);
+                    $update_data['is_processed']    =   5;
                     $flight_q->update($update_data);
 
-                    $flight_q->update(['is_processed' => 4]);
+                    // $flight_q->update(['is_processed' => 4]);
                     if ($history_data) {
                         $history_data['flight_id'] = $flight_q->id;
                         $history_data['created_at'] = now();
