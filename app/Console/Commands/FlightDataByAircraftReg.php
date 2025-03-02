@@ -54,6 +54,7 @@ class FlightDataByAircraftReg extends Command
 
             $flight = Flight::select('id','airline_id','flight_info','scheduled_departure_time','atd','ata')
                         ->where('is_processed', '<>', 5)
+                        ->where('is_processed', '<>', 4)
                         ->where('flight_datetime', '>=', $startDate)
                         ->where('flight_datetime', '<=', $endDate)
                         ->where('scheduled_departure_time', '<', Carbon::now())
