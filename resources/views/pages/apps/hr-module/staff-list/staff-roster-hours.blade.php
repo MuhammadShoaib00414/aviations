@@ -277,16 +277,16 @@
                             class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
                             <thead class="">
                                 <tr>
-                                    <th class="align-middle">Total Office Duties Planned Hours</th>
-                                    <th class="align-middle">Total Office Duties Actual Hours</th>
-                                    <th class="align-middle">Total Planned Hours</th>
-                                    <th class="align-middle">Total Actual Hours</th>
-                                    <th class="align-middle">Total Total Planned Hours</th>
-                                    <th class="align-middle">Total Total Actual Hours</th>
-                                    <th class="align-middle">Normal Hours</th>
-                                    <th class="align-middle">Night Shift (NS)</th>
-                                    <th class="align-middle">Weekend (WE)</th>
-                                    <th class="align-middle">Public Holiday (PH)</th>
+                                    <th class="align-middle text-nowrap">Total Office Duties Planned Hours</th>
+                                    <th class="align-middle text-nowrap">Total Office Duties Actual Hours</th>
+                                    <th class="align-middle text-nowrap">Total Planned Hours</th>
+                                    <th class="align-middle text-nowrap">Total Actual Hours</th>
+                                    <th class="align-middle text-nowrap">Total Total Planned Hours</th>
+                                    <th class="align-middle text-nowrap">Total Total Actual Hours</th>
+                                    <th class="align-middle text-nowrap">Normal Hours</th>
+                                    <th class="align-middle text-nowrap">Night Shift (NS)</th>
+                                    <th class="align-middle text-nowrap">Weekend (WE)</th>
+                                    <th class="align-middle text-nowrap">Public Holiday (PH)</th>
 
 
                                 </tr>
@@ -621,6 +621,7 @@
                     serverSide: false,
                     searching: true,
                     paging: true,
+                    scrollX: true,
                     pageLength: 500,
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
