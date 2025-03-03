@@ -30,16 +30,20 @@
     </style>
     <div class=" d-flex align-items-center justify-content-between">
         <div aria-label="Breadcrumb" class="steps rounded">
-            <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Admin</a></li>
-                @php
-                    $id = request('id');
-                    $GLOBALS['airline'] = $airline->where('id', $id)->first();
-                @endphp
-                <li><a href="{{ url('/admin/airlines/list/' . $id . '?mode=edit') }}" aria-current="page">Airline
-                        Details</a></li>
-                <li><a href="#">FHR</a></li>
-            </ul>
+            @php
+            $id = request('id');
+            $airline = $flight->airline;
+            $airline_id = $airline ? $airline->id : null;
+        @endphp
+        
+        <ul class="d-flex mb-0 list-style-none ps-0">
+            <li><a href="#">Admin</a></li>
+            <li><a href="{{ url('/admin/airlines/list/' . ($airline_id ?? '') . '?mode=edit') }}" aria-current="page">
+                Airline Details</a>
+            </li>
+            <li><a href="#">FHR</a></li>
+        </ul>
+        
         </div>
         <form method="GET" action="{{ route('admin.fhrdetailexport.flights', $flight->id) }}">
             <div class="d-flex justify-content-end w-100 ">

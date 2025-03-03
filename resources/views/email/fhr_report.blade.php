@@ -98,7 +98,7 @@
                             <th class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pb-1 pt-0 border-dark fw-semibold border-opacity-25"
                                 colspan="2">
                                 <i class="fa-solid text-dark mx-1 fa-plane"></i>
-                                <b>Flights Information </b>
+                                <b>Flights Informations </b>
                             </th>
                         </tr>
                         <tr>
