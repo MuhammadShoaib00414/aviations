@@ -10,7 +10,11 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" aria-current="page">FHR</a></li>
+                @php
+                    $id = request('id');
+                    $GLOBALS['airline'] = $airline->where('id', $id)->first();
+                @endphp
+                <li><a href="{{ url('/admin/airlines/list/' . $id . '?mode=edit') }}" aria-current="page">FHR</a></li>
                 <li><a href="#">FHR Settings</a></li>
             </ul>
         </div>
@@ -123,8 +127,12 @@
                                 <select name="staff_option" class="input rounded" id="staff_option">
 
                                     <option selected disabled value="">Select Staff</option>
-                                    <option value="name" {{ isset($staff_option) && $staff_option == 'name' ? 'selected' : '' }}>Name</option>
-                                    <option value="count" {{ isset($staff_option) && $staff_option == 'count' ? 'selected' : '' }}>Count</option>
+                                    <option value="name"
+                                        {{ isset($staff_option) && $staff_option == 'name' ? 'selected' : '' }}>Name
+                                    </option>
+                                    <option value="count"
+                                        {{ isset($staff_option) && $staff_option == 'count' ? 'selected' : '' }}>Count
+                                    </option>
                                 </select>
 
                             </div>
@@ -132,9 +140,9 @@
                     </div>
                 </div>
             </div>
-                <button type="submit" id="btnsla"
-                    class="submitButton h-30px float-end submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save
-                    Changes <i class="fa-save fa-solid"></i></button>
+            <button type="submit" id="btnsla"
+                class="submitButton h-30px float-end submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save
+                Changes <i class="fa-save fa-solid"></i></button>
         </form>
     </div>
 
