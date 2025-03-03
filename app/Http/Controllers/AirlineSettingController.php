@@ -46,6 +46,7 @@ class AirlineSettingController extends Controller
 
     public function edit(Request $request, $id)
     {
+        // dd($request->all());
         $airlineSetting = AirlineSetting::where('airline_id', $id)->first();
         $airline = Airline::find($id);
 
@@ -113,6 +114,7 @@ class AirlineSettingController extends Controller
 
     public function saveAirportFields(Request $request)
     {
+        // dd($request->all());
         $selectedAirports = $request->input('selected_airports', []);
         
         if (empty($selectedAirports)) {
