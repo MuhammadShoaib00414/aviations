@@ -12,25 +12,32 @@
             <div class="row">
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
-                <div class="col-lg-2 col-sm-6 mt-4 ">
-                    <label class="my-0 ms-2">From</label>
-                    <input class="datepicker input  rounded h-25px">
+                <div class="col-lg-2 col-sm-6">
+                    <label class="ps-2 mb-0 w-50px">From</label>
+                    <div class="input-group">
+                        <input type="text" id="from_date" name="from_date" autocomplete="off"
+                               class="datetimepicker-input input rounded h-25px">
+                    </div>
                 </div>
-                <div class="col-lg-2 col-sm-6 mt-4   ">
-                    <label class="my-0 ms-2">To </label>
-                    <input class="datepicker input  rounded h-25px">
+                <div class="col-lg-2 col-sm-6">
+                    <label class="ps-2 mb-0 w-50px">To</label>
+                    <div class="input-group">
+                        <input type="text" id="to_date" name="to_date" autocomplete="off"
+                               class="datetimepicker-input input rounded h-25px">
+                    </div>
                 </div>
+
             </div>
 
         </div>
         <div class="card-footer p-3">
             <div class="col-sm-12 mt-1 ">
                 <div class="d-flex justify-content-end pe-6">
-                    <button type="submit"
+                    <button type="button" id="resetFilter"
                         class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
                         Reset
                         <i class="fa-refresh  fa-solid"></i> </button>
-                    <button type="submit"
+                    <button type="button" id="searchFilter"
                         class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
                         Search <i class="fa-search  fa-solid"></i>
                     </button>
@@ -38,15 +45,7 @@
             </div>
         </div>
     </div>
-    <div class="row-mt-2">
-        <div class="add-button col-12 col-lg-2 text-md-start">
-            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                data-bs-target="#manualEntry">
-                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                Manual Entry
-            </button>
-        </div>
-    </div>
+
     <div class="row mt-2">
         <div class="col searchCol ps-4">
             <div class="d-flex align-items-center position-relative my-1">
@@ -102,123 +101,19 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td class="">1</td>
-                    <td class="">2025-02-18</td>
-                    <td class="">Monday</td>
-                    <td class="">18:07:00</td>
-                    <td class="">15:04:00</td>
-                    <td> 3.05</td>
-                    <td class="text-center">
-                        <button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></button>
-                    </td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td rowspan="2">2</td>
-                    <td rowspan="2">2025-02-19</td>
-                    <td rowspan="2">Tuesday</td>
-                    <td class="">12:11:34</td>
-                    <td class="">17:59:31</td>
-                    <td class="">5.78</td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">10:05:10</td>
-                    <td class="">11:55:02</td>
-                    <td>1.82</td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">3</td>
-                    <td class="">2025-02-20</td>
-                    <td >Wednesday</td>
-                    <td class="">10:14:23</td>
-                    <td class="">20:16:43</td>
-                    <td>10.03</td>
-                    <td class="text-center"><button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">4</td>
-                    <td class="">2025-02-18</td>
-                    <td >Thursday</td>
-                    <td class="">18:07:00</td>
-                    <td class="">15:04:00</td>
-                    <td> 3.05</td>
-                    <td class="text-center">
-                        <button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent"><i class="fa-solid fa-circle-info mt-3"
-                                style="color: rgb(71, 69, 69) !important"></i></button>
-                    </td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="totalTd text-center text-light oceanBg" colspan="4"></td>
-                    <td class="totalTd  text-light oceanBg">Total</td>
-                    <td class="totalTd  text-light oceanBg">20.68</td>
-                    <td class="totalTd  text-light oceanBg" colspan="2"></td>
-                </tr>
 
             </tbody>
+            <tfoot>
+            <tr>
+                <td class="totalTd text-center text-light oceanBg" colspan="4"></td>
+                <td class="totalTd text-light oceanBg">Total</td>
+                <td class="totalTd text-light oceanBg"></td>
+                <td class="totalTd text-light oceanBg" colspan="2"></td>
+            </tr>
+            </tfoot>
         </table>
     </div>
-    <div class="modal fade" id="manualEntry" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    <div class="modal fade" id="editmanualEntry" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
@@ -232,65 +127,67 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <div class="modal-body py-2">
-                    <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Employee</label>
-                            <div class="input-group">
-                                <select class="input  rounded h-25px">
-                                    <option>Aleksandar Caranovic</option>
-                                    <option>Alicia Okupinska</option>
-                                    <option>Alphy Mathew</option>
-                                </select>
+
+                <form id="editAttendanceForm">
+                    @csrf
+
+                    <input type="hidden" id="attendance_id">
+
+                    <div class="modal-body py-2">
+                        <div class="row">
+
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Station</label>
+                                <div class="input-group">
+                                    <select class="input  rounded h-25px" id="att_station_id">
+                                        <option value="">Select Station</option>
+                                        @foreach ($handlingairports as $codes)
+                                            <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
+                                                    data-iata="{{ $codes->iata_code }}">
+                                                {{ $codes->iata_code }} | {{ $codes->icao_code }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Station</label>
-                            <div class="input-group">
-                                <select class="input  rounded h-25px">
-                                    <option>EDDF | FRA</option>
-                                    <option>EDDH | HAM</option>
-                                    <option>EDDL | DUS</option>
-                                </select>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Date</label>
+                                <div class="input-group">
+                                    <input class="datetimepicker-input  rounded h-25px" id="date">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Date</label>
-                            <div class="input-group">
-                                <input class="datepicker input  rounded h-25px">
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-125px">Clock In</label>
+                                <div class="input-group w-80px">
+                                    <input class="input date_time  rounded h-25px input-field w-80px" id="clock_in">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-6 d-flex mt-4">
-                            <label class="w-125px">Clock In</label>
-                            <div class="input-group w-80px">
-                                <input class="input  rounded h-25px input-field kt_datepicker_8 w-80px">
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-150px text-end pe-10">Clock Out</label>
+                                <div class="input-group w-80px">
+                                    <input class="input  rounded h-25px input-field date_time w-80px" id="clock_out">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-6 d-flex mt-4">
-                            <label class="w-150px text-end pe-10">Clock Out</label>
-                            <div class="input-group w-80px">
-                                <input class="input  rounded h-25px input-field kt_datepicker_8 w-80px">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Reason</label>
+                                <div class="input-group">
+                                    <input class=" input  rounded h-25px" id="reason">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Reason</label>
-                            <div class="input-group">
-                                <input class=" input  rounded h-25px">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Remarks</label>
-                            <div class="input-group">
-                                <textarea class=" input  rounded "></textarea>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Remarks</label>
+                                <div class="input-group">
+                                    <textarea class=" input  rounded " id="remarks"></textarea>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="modal-footer pt-0">
-                    <button type="submit"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
-                            class="fa-save fa-solid"></i></button>
-                </div>
+                    <div class="modal-footer pt-0">
+                        <button type="button"
+                            class="submitButton h-30px updateAttendance submitButton-green d-flex justify-content-between align-items-center">Save<i
+                                class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -374,3 +271,231 @@
             </div>
         </div>
     </div>
+
+<script>
+
+    $(document).ready(function() {
+
+        var attendanceTable;
+
+        $(document).on('click','#attendanceTab',function(){
+            initializeattendanceDataTable();
+        });
+
+        function initializeattendanceDataTable() {
+            if ($.fn.DataTable.isDataTable('#attendanceTable')) {
+                $('#attendanceTable').DataTable().destroy();
+            }
+
+            attendanceTable = $('#attendanceTable').DataTable({
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                fixedColumns: {
+                    leftColumns: 2
+                },
+                scrollX: true,
+                ajax: {
+                    url: '/attendance-data',
+                    
+                    dataSrc: function(json) {
+                        // Store the total for later use
+                        window.totalAttendanceHours = json.totalHours;
+
+                        // Update the total in the footer if it exists
+                        if ($('.totalTd').length > 0) {
+                            $('.totalTd').filter(function() {
+                                return $(this).text() === 'Total';
+                            }).next().text(json.totalHours);
+                        }
+
+                        return json.data;
+                    }
+                },
+                columns: [
+                    { data: 'DT_RowIndex', name: 'DT_RowIndex', className: 'text-center', orderable: false, searchable: false },
+                    { data: 'date', name: 'date', className: 'text-center' },
+                    { data: 'day', name: 'day', className: 'text-center' },
+                    { data: 'clock_in', name: 'clock_in', className: 'text-center' },
+                    { data: 'clock_out', name: 'clock_out', className: 'text-center' },
+                    { data: 'total_hours', name: 'total_hours', className: 'text-center' },
+                    { data: 'attendance_info', name: 'attendance_info', className: 'text-center', orderable: false, searchable: false },
+                    { data: 'action', name: 'action', className: 'text-center', orderable: false, searchable: false }
+                ],
+                footerCallback: function(row, data, start, end, display) {
+                    var api = this.api();
+
+                    // Remove the formatting to get float data for summation
+                    var floatVal = function(i) {
+                        if (typeof i === 'string') {
+                            return parseFloat(i.replace(/[^\d.-]/g, '')) || 0;
+                        }
+                        return typeof i === 'number' ? i : 0;
+                    };
+
+                    // Calculate total hours for the current page/filter
+                    var pageTotal = api
+                        .column(5, { page: 'current' })
+                        .data()
+                        .reduce(function(a, b) {
+                            return floatVal(a) + floatVal(b);
+                        }, 0);
+
+                    // Format the total value for the current page
+                    pageTotalFormatted = pageTotal.toFixed(2);
+
+                    var displayTotal = window.totalAttendanceHours || pageTotalFormatted;
+
+                    $(api.column(4).footer()).html('Total');
+                    $(api.column(5).footer()).html(displayTotal);
+                },
+                drawCallback: function() {
+                    if (this.api().data().length === 0) {
+                        if ($('.totalTd').length > 0) {
+                            $('.totalTd').filter(function() {
+                                return $(this).text() === 'Total';
+                            }).next().text(window.totalAttendanceHours || '0.00');
+                        }
+                    }
+                },
+                language: {
+                    emptyTable: "No attendance records found",
+                    zeroRecords: "No matching records found"
+                },
+                initComplete: function() {
+
+                }
+            });
+        }
+
+
+        $('#searchFilter').on('click', function () {
+            let fromDate = $('#from_date').val();
+            let toDate = $('#to_date').val();
+
+            // Ensure DataTable is initialized
+            if ($.fn.DataTable.isDataTable('#attendanceTable')) {
+                $('#attendanceTable').DataTable().ajax.reload();
+            }
+        });
+
+        // Reset Button Click
+        $('#resetFilter').on('click', function () {
+            $('#from_date').val('');
+            $('#to_date').val('');
+
+            if ($.fn.DataTable.isDataTable('#attendanceTable')) {
+                $('#attendanceTable').DataTable().ajax.reload();
+            }
+        });
+
+        // Delete Button Click
+        $(document).on('click', '.delAttendanceBtn', function () {
+            var id = $(this).data('id');
+            if (confirm('Are you sure you want to delete this record?')) {
+                $.ajax({
+                    url: '/attendance/delete/' + id,
+                    type: 'GET',
+                    success: function (response) {
+                        if (response.success) {
+                            $('#flash-message-container').html(response.flasher);
+                            attendanceTable.ajax.reload();
+                        }else{
+                            alert('Error deleting record!');
+                        }
+
+                    },
+                    error: function () {
+                        alert('Error deleting record!');
+                    }
+                });
+            }
+        });
+
+        $(document).on('click', '.editAttendanceBtn', function () {
+            var id = $(this).data('id');
+
+            // Fetch the data using AJAX
+            $.ajax({
+                url: '/attendance/edit/' + id,
+                type: 'GET',
+
+                success: function (response) {
+
+                    // Populate modal fields
+                    $('#attendance_id').val(response.id);
+                    $('#att_station_id').val(response.station_id).trigger('change');
+                    $('#date').val(response.date);
+                    $('#clock_in').val(response.clock_in);
+                    $('#clock_out').val(response.clock_out);
+                    $('#reason').val(response.reason); // Reason
+                    $('#remarks').val(response.remarks); // Remarks
+
+                    // Open the modal
+                    $('#editmanualEntry').modal('show');
+                },
+                error: function () {
+                    alert('Error fetching data!');
+                }
+            });
+        });
+
+        $(document).on('click', '.updateAttendance', function () {
+            var id = $('#attendance_id').val();
+            var station_id = $('#att_station_id').val();
+            var date = $('#date').val();
+            var clock_in = $('#clock_in').val();
+            var clock_out = $('#clock_out').val();
+            var reason = $('#reason').val();
+            var remarks = $('#remarks').val();
+
+            $.ajax({
+                url: '/attendance/update' ,
+                type: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    id  :  id,
+                    station_id: station_id,
+                    date: date,
+                    clock_in: clock_in,
+                    clock_out: clock_out,
+                    reason: reason,
+                    remarks: remarks
+                },
+                success: function (response) {
+                    if (response.success) {
+                        $('#editmanualEntry').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
+                        attendanceTable.ajax.reload();
+                    } else {
+                        alert('Error updating operator!');
+                    }
+                },
+                error: function () {
+                    alert('Error processing request.');
+                }
+            });
+        });
+
+
+        $(".date_time").flatpickr({
+
+            enableTime: true,
+            noCalendar: true,
+            dateFormat: "H:i",
+            time_24hr: true,
+
+        });
+
+
+    });
+
+</script>

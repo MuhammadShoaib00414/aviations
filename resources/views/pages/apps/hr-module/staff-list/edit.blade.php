@@ -94,19 +94,19 @@
                         <span class="underline"></span>
                     </a>
                 </li>
+{{--                <li class="nav-item-inner ms-1" role="presentation">--}}
+{{--                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"--}}
+{{--                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"--}}
+{{--                        href="#attendance">--}}
+{{--                        {{ __('Attendance') }}--}}
+{{--                        <span class="underline"></span>--}}
+{{--                    </a>--}}
+{{--                </li>--}}
                 <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                         class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#attendance">
+                        id="attendanceTab" href="#attendance2">
                         {{ __('Attendance') }}
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#attendance2">
-                        {{ __('Attendance2') }}
                         <span class="underline"></span>
                     </a>
                 </li>

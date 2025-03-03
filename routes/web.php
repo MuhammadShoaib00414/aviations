@@ -598,6 +598,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/all-leaves', [LeaveController::class, 'allLeaves']);
 
 
+        Route::get('/attendance-data', [AttendaceController::class, 'getAttendanceProfileData']);
+        Route::get('/attendance/delete/{id}', [AttendaceController::class, 'deleteProfileAttendance']);
+        Route::get('/attendance/edit/{id}', [AttendaceController::class, 'editProfileAttendance']);
+        Route::post('/attendance/update', [AttendaceController::class, 'updateProfileAttendance']);
+
+
         // Staff Report Module
         Route::get('/staff-reports', [StaffReportController::class, 'index'])->name('staff-reports');
         Route::post('/hr/update-license-date', [StaffReportController::class, 'updateLicenseDate'])->name('updateLicenseDate');

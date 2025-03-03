@@ -3152,19 +3152,19 @@ class StaffController extends Controller
         //        dd($from_date);
         $to_date = $request->to_date ? Carbon::parse($request->to_date) : Carbon::now();
         $currentYear = Carbon::now()->year;
-    
+
         // Apply year filter if provided
         if ($request->has('year') && !empty($request->year)) {
             $from_date = Carbon::parse($request->year . '-01-01');
             $to_date = Carbon::parse($request->year . '-12-31');
         }
-        
+
         // Apply month filter if provided
         if ($request->has('month') && !empty($request->month)) {
             $from_date = Carbon::parse(($request->year ?? $currentYear) . '-' . $request->month . '-01');
             $to_date = $from_date->copy()->endOfMonth();
         }
-        
+
         // Apply period filter if provided
         if ($request->has('period') && !empty($request->period)) {
             $period = $request->period;
