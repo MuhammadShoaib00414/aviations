@@ -5132,6 +5132,7 @@
 
 
             $(document).on('click', '.saveFlightNotes', function() {
+                alert("Work");
                 var url = "{{ route('flight-watch.update_flight_note') }}";
                 var note_1 = $('#note_1').val() ?? '';
                 var note_2 = $('#note_2').val() ?? '';
