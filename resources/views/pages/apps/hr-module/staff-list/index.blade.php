@@ -95,22 +95,26 @@
 
         <li class="nav-item-inner ms-1" role="presentation">
             <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                data-bs-toggle="tab" href="#byStation" aria-selected="false" role="tab" tabindex="-1" id="byStationTab">
+                data-bs-toggle="tab" href="#byStation" aria-selected="false" role="tab" tabindex="-1"
+                id="byStationTab">
                 By Station</button>
         </li>
         <li class="nav-item-inner ms-1" role="presentation">
             <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                data-bs-toggle="tab" href="#byDepartment" aria-selected="false" role="tab" tabindex="-1" id="departmentTab">
+                data-bs-toggle="tab" href="#byDepartment" aria-selected="false" role="tab" tabindex="-1"
+                id="departmentTab">
                 By Department</button>
         </li>
         <li class="nav-item-inner ms-1" role="presentation">
             <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                data-bs-toggle="tab" href="#terminatedStaff" aria-selected="false" role="tab" tabindex="-1" id="terminateStaffTab">
+                data-bs-toggle="tab" href="#terminatedStaff" aria-selected="false" role="tab" tabindex="-1"
+                id="terminateStaffTab">
                 Terminated Staff</button>
         </li>
         <li class="nav-item-inner ms-1" role="presentation">
             <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                data-bs-toggle="tab" href="#deletedStaff" aria-selected="false" role="tab" tabindex="-1" id="deletedStaffTab">
+                data-bs-toggle="tab" href="#deletedStaff" aria-selected="false" role="tab" tabindex="-1"
+                id="deletedStaffTab">
                 Deleted Staff</button>
         </li>
     </ul>
@@ -119,7 +123,7 @@
             @include('pages.apps.hr-module.staff-list.partials.staff-data')
         </div>
         <div class="tab-pane fade" id="byStation" role="tabpanel">
-             @include('pages.apps.hr-module.staff-list.partials.by-station')
+            @include('pages.apps.hr-module.staff-list.partials.by-station')
 
         </div>
         <div class="tab-pane fade" id="byDepartment" role="tabpanel">
@@ -159,7 +163,7 @@
         // by Station
         var byStationEmployeeTable;
 
-        $(document).on('click', '#byStationTab', function () {
+        $(document).on('click', '#byStationTab', function() {
             initializeByStationEmployeeDataTable();
         });
 
@@ -173,22 +177,32 @@
                 searching: true,
                 paging: true,
                 pageLength: 500,
-                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
                 dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
-                fixedColumns: { leftColumns: 4 },
-                buttons: [
-                    {
+                fixedColumns: {
+                    leftColumns: 4
+                },
+                buttons: [{
                         extend: 'excelHtml5',
-                        title: () => "Staff-List",
-                        filename: 'Staff-List_' + new Date().toISOString().slice(0, 10),
-                        exportOptions: { columns: ':visible' }
+                        title: () => "Staff-List-By-Station",
+                        filename: 'Staff-List-By-Station_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible'
+                        }
                     },
-                    { extend: 'csvHtml5', text: 'CSV', title: () => "Staff-List" },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Staff-List-By-Station"
+                    },
                     {
                         extend: 'pdfHtml5',
-                        title: () => "Staff-List",
+                        title: () => "Staff-List-By-Station",
                         orientation: 'landscape',
                         pageSize: 'A2',
                         customize: (doc) => {
@@ -201,38 +215,117 @@
                             };
                         }
                     },
-                    { extend: 'copyHtml5', text: 'Copy to Clipboard', exportOptions: { columns: ':visible' } }
+                    {
+                        extend: 'copyHtml5',
+                        text: 'Copy to Clipboard',
+                        exportOptions: {
+                            columns: ':visible'
+                        }
+                    }
                 ],
                 ajax: {
                     url: "{{ url('get-employee-data') }}",
                     type: "GET",
-                    data: function (d) {
+                    data: function(d) {
                         d.airport_id = airportId; // Send airport ID in the request
                     }
                 },
                 columns: [
                     // { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
-                    {data: 'no', name: 'no', orderable: false, searchable: false},
-                    { data: 'picture', name: 'picture', orderable: false, searchable: false },
-                    { data: 'first_name', name: 'first_name' },
-                    { data: 'last_name', name: 'last_name' },
-                    { data: 'branch_id', name: 'branch_id' },
-                    { data: 'station', name: 'station' },
-                    { data: 'company', name: 'company' },
-                    { data: 'department', name: 'department' },
-                    { data: 'position', name: 'position' },
-                    { data: 'staff_no', name: 'staff_no' },
-                    { data: 'email', name: 'email' },
-                    { data: 'company_doj', name: 'company_doj' },
-                    { data: 'min_hours', name: 'min_hours' },
-                    { data: 'max_hours', name: 'max_hours' },
-                    { data: 'annual_leave', name: 'annual_leave' },
-                    { data: 'actions', name: 'actions', orderable: false, searchable: false }
+                    {
+                        data: 'no',
+                        name: 'no',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'picture',
+                        name: 'picture',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'first_name',
+                        name: 'first_name'
+                    },
+                    {
+                        data: 'last_name',
+                        name: 'last_name'
+                    },
+                    {
+                        data: 'branch_id',
+                        name: 'branch_id'
+                    },
+                    {
+                        data: 'station',
+                        name: 'station'
+                    },
+                    {
+                        data: 'company',
+                        name: 'company'
+                    },
+                    {
+                        data: 'department',
+                        name: 'department'
+                    },
+                    {
+                        data: 'position',
+                        name: 'position'
+                    },
+                    {
+                        data: 'staff_no',
+                        name: 'staff_no'
+                    },
+                    {
+                        data: 'email',
+                        name: 'email'
+                    },
+                    {
+                        data: 'company_doj',
+                        name: 'company_doj'
+                    },
+                    {
+                        data: 'min_hours',
+                        name: 'min_hours'
+                    },
+                    {
+                        data: 'max_hours',
+                        name: 'max_hours'
+                    },
+                    {
+                        data: 'annual_leave',
+                        name: 'annual_leave'
+                    },
+                    {
+                        data: 'actions',
+                        name: 'actions',
+                        orderable: false,
+                        searchable: false
+                    }
                 ],
             });
         }
+        // Export to CSV
+        $('.exportCsv2').on('click', function() {
+            byStationEmployeeTable.button('.buttons-csv').trigger(); // Trigger CSV export
+        });
 
-        $(document).on('click', '.filter-airport', function () {
+        // Export to Excel
+        $('.exportExcel2').on('click', function() {
+            byStationEmployeeTable.button('.buttons-excel').trigger(); // Trigger Excel export
+        });
+
+        // Export to PDF
+        $('.exportPdf2').on('click', function() {
+            byStationEmployeeTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+        });
+
+        // Trigger Copy to Clipboard
+        $('.copyToClipboard2').on('click', function() {
+            byStationEmployeeTable.button('.buttons-copy').trigger();
+        });
+
+        $(document).on('click', '.filter-airport', function() {
             var airportId = $(this).data('id'); // Get airport ID
 
             $('.filter-airport, .nav-link.subNav').removeClass('active').attr('aria-selected', 'false');
@@ -241,7 +334,7 @@
 
             initializeByStationEmployeeDataTable(airportId); // Call function
         });
-        $(document).on('click', '[href="#byStation_all"]', function () {
+        $(document).on('click', '[href="#byStation_all"]', function() {
             $('.filter-airport, .nav-link.subNav').removeClass('active').attr('aria-selected', 'false');
 
             $(this).addClass('active').attr('aria-selected', 'true');

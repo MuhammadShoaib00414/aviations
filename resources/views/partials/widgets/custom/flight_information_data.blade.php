@@ -112,7 +112,8 @@
                             @foreach ($flight_numbers as $flight)
                                 @php
                                     $airport_detail = $flight->departureAirport?->iata_code ?? null;
-                                    $airport_detail .= ' - ' . $flight->arrivalAirport?->iata_code ?? null;
+                                    $airport_detail .= '-' . $flight->arrivalAirport?->iata_code ?? null;
+                                    // $airport_detail = trim($airport_detail,'-');
                                     $flight_info = substr($flight->flight_info, 2);
                                 @endphp
                                 <option @selected($flight_details['flight']['master_id'] == $flight->id) value="{{ $flight->id }}">
@@ -5131,6 +5132,7 @@
 
 
             $(document).on('click', '.saveFlightNotes', function() {
+                alert("Work");
                 var url = "{{ route('flight-watch.update_flight_note') }}";
                 var note_1 = $('#note_1').val() ?? '';
                 var note_2 = $('#note_2').val() ?? '';

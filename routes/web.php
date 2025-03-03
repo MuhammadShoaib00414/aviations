@@ -127,14 +127,16 @@ Auth::routes();
 //                 dispatch(new App\Jobs\SendEmailJob($details));
 //                 dd('done');
 //             }
-        
+
 //         }
 //     }
 // });
 
 Route::get('email-test', function () {
     $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
+
     $flights = \App\Models\Admin\Flight::whereNotNull('atd')->where('id',45399)->orderBy('id', 'DESC')->get();
+
 
     foreach ($flights as $key => $flight) {
         $handling_airport_id = "";
@@ -151,7 +153,6 @@ Route::get('email-test', function () {
             ])->first();
             
             if (!empty($EmailNotificationFhr)) {
-
                 // Prepare Email Details
                 $details = [
                     'email' => json_decode($EmailNotificationFhr->emails),
@@ -443,7 +444,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
             Route::get('/hr/staff/service', [StaffController::class, 'StaffServices'])->name('staff-service.index');
             Route::post('/public-holiday-store', [PublicHolidayController::class, 'store'])->name('public-holiday.store');
-            Route::any('/public-holiday-delete/{id}', [PublicHolidayController::class, 'destroy'])->name('public-holiday.destroy');
+            Route::delete('/public-holiday-delete/{id}', [PublicHolidayController::class, 'destroy'])->name('public-holiday.destroy');
             Route::get('/public-holiday-edit/{id}', [PublicHolidayController::class, 'edit'])->name('public-holiday.edit');
             Route::put('/public-holiday-update/{id}', [PublicHolidayController::class, 'update'])->name('public-holiday.update');
 
@@ -493,6 +494,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::post('hr/read&sign-update-last-viewed', [StaffController::class, 'updateLastViewedReadSign']);
         Route::post('hr/read&sign-update-sign-at', [StaffController::class, 'updateSignReadSign']);
+
+        Route::get('module-permission/{id}', [StaffController::class, 'getEmployeeAirlineAirports']);
+        Route::get('/employee-airlines/delete/{id}', [StaffModulePermissionController::class, 'deleteEmployeeAirline']);
+
 
 
         Route::get('/hr/my-leave/{id}', [StaffController::class, 'hrLeaveDetails']);
@@ -1096,7 +1101,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //department
         Route::get('/departments/create', [DepartmentController::class, 'create'])->name('departments.create');
         Route::post('/departments', [DepartmentController::class, 'store'])->name('departments.store');
-        Route::put('/update/{id}', [DepartmentController::class, 'update'])->name('departments.update');
+        Route::get('/departments/{id}/edit', [DepartmentController::class, 'edit']);
+        Route::post('/update/{id}', [DepartmentController::class, 'update'])->name('departments.update');
         Route::delete('/departments/{id}', [DepartmentController::class, 'destroy'])->name('departments.destroy');
         Route::get('/department/{id}/sub-departments', [DepartmentController::class, 'getSubDepartments'])->name('departments.sub_departments');
 

@@ -679,6 +679,16 @@
         });
 
         function clearAjaxRequests() {
+            if ($.fn.DataTable.isDataTable('#all_flights1')) {
+                $('#all_flights1').DataTable().destroy();
+            }
+            if ($.fn.DataTable.isDataTable('#departure_all')) {
+                $('#departure_all').DataTable().destroy();
+            }
+            if ($.fn.DataTable.isDataTable('#arrival_all')) {
+                $('#arrival_all').DataTable().destroy();
+            }
+                    
             currentAjaxRequests.forEach(req => req.abort());
             currentAjaxRequests = []; // Reset the array
         }
@@ -691,7 +701,7 @@
         }
 
         function openModal(flightId) {
-            clearAjaxRequests();
+            startInterval();
             jQuery(".popupHtmlContent").empty();
             fetch("api/flight-watch/ajax-get-popup", {
                 headers: {
@@ -751,7 +761,7 @@
                 initializeMultiSelect();
                 initializeAirlineSelect2();
                 initDateTimePicker();
-                loadStaff(flightId);
+                // loadStaff(flightId);
             }).catch(error => {
                 console.error("There has been a problem with your fetch operation:", error);
             });
@@ -881,15 +891,12 @@
                 });
             }, 20000);// 3 minutes interval 120000
         }*/
-        let isCustomMethodRunning = false;
         async function customMethod(date, airline = [], airport = [], rangeChange = false) {
-            if (isCustomMethodRunning) return; // Prevent overlapping calls
-            isCustomMethodRunning = true; // Set the flag
 
-            if (!intervalId) {
                 startInterval();
-            }
-            $('#flightMessages').find('tbody').empty();
+            // if (!intervalId) {
+            // }
+            // $('#flightMessages').find('tbody').empty();
 
             var timeObj = timeline.getVisibleChartRange();
             if (date != undefined) {
@@ -969,11 +976,9 @@
             } catch (error) {
                 if (error.statusText !== "abort") {
                     toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
-                    isCustomMethodRunning = false;
                 }
             } finally {
                 loading.hide();
-                isCustomMethodRunning = false;
                 loadFlights(); // This is always called after request completes
             }
         }
@@ -1887,7 +1892,7 @@
                     });
                 });
                 var formData = {};
-                var inputIds = ['flight_id', 'airline_id', 'flight_number', 'call_sign', 'aircraft_type_id',
+                var inputIds = ['flight_id', 'airline_id', 'flight_number', 'call_sign', 'aircraft_type_id','note_1','note_2',
                     'aircraft_regn_id', 'gate', 'pos', 'abn', 'std', 'sta', 'etd', 'ptd',
                     'atd', 'etot', 'pta', 'eta', 'tobt', 'tdn', 'eibt', 'ata', 'tsat',
                     'aircraft_config_a', 'aircraft_config_c', 'aircraft_config_w',

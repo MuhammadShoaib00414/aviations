@@ -98,12 +98,15 @@ class PublicHolidayController extends Controller
             return redirect()->back()->with('error', 'Failed to update Public Holiday.');
         }
     }
-
-    public function destroy(PublicHoliday $publicHoliday)
+    public function destroy($id)
     {
+        $publicHoliday = PublicHoliday::find($id);
+    
+        if (!$publicHoliday) {
+            return redirect()->back()->with('error', 'Public Holiday not found.');
+        }
+    
         $publicHoliday->delete();
-
         return redirect()->back()->with('success', 'Public Holiday deleted successfully.');
-
     }
 }

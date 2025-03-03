@@ -28,16 +28,16 @@
                             @php
                                 $percentage = $data['total_flights'] > 0 ? round(($data[$key] / $data['total_flights']) * 100, 2) : 0;
                             @endphp
-                            <div class="d-flex align-items-center w-100 float-end justify-content-between">
+                            <div class="d-flex align-items-center w-100 float-end justify-content-between mt-2">
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     {{ ucfirst(str_replace('_', ' ', $key)) }}
                                 </span>
                                                     <div class="w-xxl-85px w-lg-60px w-xl-60px">
+                                                        <div class="text-gray-500 fw-semibold text-center fs-9">{{ $percentage }}%</div>
                                     <div class="progress h-6px w-100 me-3">
                                         <div class="progress-bar {{ $color }}" role="progressbar"
                                              style="width: {{ $percentage }}%"
-                                             aria-valuenow="{{ $data[$key] }}" aria-valuemin="0" aria-valuemax="100"
-                                             data-bs-toggle="tooltip" data-bs-placement="top" title="{{ $percentage }}%">
+                                             aria-valuenow="{{ $data[$key] }}" aria-valuemin="0" aria-valuemax="100">
                                         </div>
                                     </div>
                                 </div>

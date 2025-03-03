@@ -14,87 +14,82 @@
     <div class="col-xl-12">
         <div class="card p-5">
             <div class="card-body p-0">
-                <div class="row justify-content-center pb-3">
-                    <!-- Airline Dropdown -->
-                    <div class="col-lg-2 col-sm-6 mx-2">
-                        <label class="ps-2">Airline</label>
-                        <div class="d-flex">
-                            <div class="input-group justify-content-center">
-                                <select autocomplete="off" class="input rounded" onchange="fetchAirportsByAirlines()"
-                                        name="airline_id[]" data-close-on-select="false"
-                                        data-placeholder="Select Options" data-allow-clear="true" id="airline-select"
-                                        multiple="multiple">
-                                    <option value="select-all" class="airline-option">select all</option>
-                                    @foreach ($airlines as $airline)
-                                        <option value="{{ $airline->id }}" class="airline-option"
-                                                data-icao="{{ $airline->icao }}"
-                                                data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
-                                            <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
-                                            <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
-                                    @endforeach
-                                </select>
 
+
+                <form id="selectionForm">
+                    <div class="row justify-content-center pb-3">
+                        <!-- Airline Dropdown -->
+                        <div class="col-lg-2 col-sm-6 mx-2">
+                            <label class="ps-2">Airline</label>
+                            <div class="d-flex">
+                                <div class="input-group justify-content-center">
+                                    <select autocomplete="off" class="input rounded" onchange="fetchAirportsByAirlines()"
+                                            name="airline_id[]" data-close-on-select="false"
+                                            data-placeholder="Select Options" data-allow-clear="true" id="airline-select"
+                                            multiple="multiple">
+                                        <option value="select-all" class="airline-option">select all</option>
+                                        @foreach ($airlines as $airline)
+                                            <option value="{{ $airline->id }}" class="airline-option"
+                                                    data-icao="{{ $airline->icao }}"
+                                                    data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                                <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                                <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
+                                        @endforeach
+                                    </select>
+
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-
-                    <!-- Airport Dropdown -->
-                    <div class="col-lg-2 col-sm-6 mx-2  ">
-                        <label class="ps-2">Airport</label>
-                        <div class="airport-dropdown"></div>
-                        <div class="d-flex airport-dropdown-hide">
-                            <div class="input-group justify-content-center">
-                                <select class="input rounded h-25px" id="airport-select" name="airport_id[]"
-                                        onchange="fetchAirlinesByAirports()" data-close-on-select="false"
-                                        data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
-                                    <option value="select-all">Select All</option>
-                                    @foreach ($handlingairports as $codes)
-                                        <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
-                                                data-iata="{{ $codes->iata_code }}">
-                                            {{ $codes->iata_code }} | {{ $codes->icao_code }}
-                                        </option>
-                                    @endforeach
-                                </select>
+                        <!-- Airport Dropdown -->
+                        <div class="col-lg-2 col-sm-6 mx-2  ">
+                            <label class="ps-2">Airport</label>
+                            <div class="airport-dropdown"></div>
+                            <div class="d-flex airport-dropdown-hide">
+                                <div class="input-group justify-content-center">
+                                    <select class="input rounded h-25px" id="airport-select" name="airport_id[]"
+                                            onchange="fetchAirlinesByAirports()" data-close-on-select="false"
+                                            data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
+                                        <option value="select-all">Select All</option>
+                                        @foreach ($handlingairports as $codes)
+                                            <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
+                                                    data-iata="{{ $codes->iata_code }}">
+                                                {{ $codes->iata_code }} | {{ $codes->icao_code }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="col mx-2 mt-5">
-                        <button type="button" id="submitSelection"
-                                class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center float-end me-0">
-                            Save
-                            <i class="fa-save fa-solid"></i>
-                        </button>
+                        <!-- Submit Button -->
+                        <div class="col mx-2 mt-5">
+                            <button type="submit" id="submitSelection"
+                                    class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center float-end me-0">
+                                Save
+                                <i class="fa-save fa-solid"></i>
+                            </button>
+                        </div>
                     </div>
-                </div>
+                </form>
+
 
 
                 <div class="row">
                     <div class="col-xl-12">
                         <div class="data-tables table-responsive align-middle">
                             <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
-                                   id="kt_table_handling_airline_service_01">
+                                   id="modulePermissionTable">
                                 <thead>
                                 <tr>
+                                    <th>No</th>
                                     <th>Airline</th>
                                     <th>Airports</th>
+{{--                                    <th>Action</th>--}}
                                 </tr>
                                 </thead>
                                 <tbody>
 
-                                @foreach ($employeeAirlineAirport as $airline)
-                                    <tr>
-                                        <td class="ms-15 text-center">{{ $airline['airline_name'] }}</td>
-
-                                        <td class="text-center">
-                                            @foreach ($airline['airports'] as $airport)
-                                                <span class="me-1">{{ $airport }}</span>
-                                            @endforeach
-                                            <span class="me-1 airport-badges"></span>
-                                        </td>
-                                    </tr>
-                                @endforeach
                                 </tbody>
                             </table>
 
@@ -162,64 +157,27 @@
             }
         });
 
-        function initializeMultiSelect() {
-            $('.multiselect').multiselect({
-                columns: 1,
-                texts: {
-                    placeholder: 'Select',
-                    search: 'Search'
-                },
-                search: true,
-                selectAll: true
-            });
-        }
 
-        function initDateTimePicker() {
-            $(".datetimepicker-input").datetimepicker({
-                format: 'Y-m-d H:i',
-                step: 5,
-                closeOnDateSelect: true,
-                onChangeDateTime: function (ct, $i) {
-                    var formattedDate = moment(ct).format("DD H:mm");
-                    if (formattedDate !== "Invalid date") {
-                        $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
-                    }
-                    $(this).parent().find('.datetimepicker-view.active').css({
-                        'display': 'flex',
-                        'align-items': 'center'
-                    });
-                    $(this).parent().find('.datetimepicker-view.active').removeClass('active');
-                    $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
+
+        $(document).ready(function () {
+
+            let employeeId = "{{ $employee->id }}";
+
+            var modulePermissionTable;
+
+
+            $(document).on('click', '#modulePermissionTab', function () {
+                initializeModulePermissionDataTable();
+            });
+
+            function initializeModulePermissionDataTable() {
+                if ($.fn.DataTable.isDataTable('#modulePermissionTable')) {
+                    $('#modulePermissionTable').DataTable().destroy();
                 }
-            });
-        }
 
-        initDateTimePicker();
-        $('.dmyDatepicker').datetimepicker({
-            format: 'd-M-Y',
-            timepicker: false
-        });
-        $(document).ready(function () {
-            $('.multiselect').multiselect({
-                columns: 1,
-                texts: {
-                    placeholder: 'Select',
-                    search: 'Search'
-                },
-                search: true,
-                selectAll: true
-            });
-
-        });
-
-
-        $(document).ready(function () {
-            // Initialize the first table
-            if (!$.fn.DataTable.isDataTable('#kt_table_handling_airline_service_01')) {
-                var staffList1 = $('#kt_table_handling_airline_service_01').DataTable({
+                modulePermissionTable =  $('#modulePermissionTable').DataTable({
                     processing: true,
-                    searching: true,
-                    paging: true,
+                    serverSide: false,
                     pageLength: 500,
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
@@ -227,28 +185,54 @@
                     ],
                     dom: 'lfrtip',
                     fixedHeader: true,
+                    scrollX: true,
                     fixedColumns: {
-                        leftColumns: 5 // Freeze the first three columns
+                        leftColumns: 2,
                     },
-                    language: {
-                        info: "_TOTAL_ entries"
-                    }
-                });
+                    ajax: {
+                        url: "/module-permission/" + employeeId,
+                        type: 'GET',
+                    },
+                    columns: [
+                        { data: 'no', name: 'no', className: 'text-center' }, // No (Serial Number)
+                        { data: 'airline_name', name: 'airline_name', className: 'text-center' },
+                        { data: 'airports', name: 'airports', className: 'text-center' },
+                        // { data: 'action', name: 'action', orderable: false, searchable: false, className: 'text-center' }
+                    ],
 
-                $('#search-input').on('keyup', function () {
-                    staffList1.search($(this).val()).draw();
                 });
             }
 
 
-        });
-        $(document).ready(function () {
-            $('#submitSelection').on('click', function () {
-                alert('ass');
-                const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs as an array
-                const selectedAirports = $('#airport-select').val(); // Get selected airport IDs as an array
-                console.log('selectedAirlines:', selectedAirlines);
-                console.log('selectedAirports:', selectedAirports);
+
+
+
+
+
+            $(document).on('click', '.delete-btn', function () {
+                var id = $(this).data('id');
+                alert(id);
+                if (confirm('Are you sure you want to delete this record?')) {
+                    $.ajax({
+                        url: '/employee-airlines/delete/' + id,
+                        type: 'GET',
+                        success: function (response) {
+                            alert('Record deleted successfully!');
+                            $('#modulePermissionTable').DataTable().ajax.reload();
+                        },
+                        error: function () {
+                            alert('Error deleting record!');
+                        }
+                    });
+                }
+            });
+
+            $('#selectionForm').submit(function (event) {
+                event.preventDefault();
+
+                const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs as an array--}}
+                const selectedAirports = $('#airport-select').val();
+
                 if (!selectedAirlines || selectedAirlines.length === 0 || !selectedAirports ||
                     selectedAirports.length === 0) {
                     alert('Please select at least one airline and one airport.');
@@ -276,15 +260,13 @@
                             $.get('/get-flash-message', function (flasherHtml) {
                                 $('#flash-message-container').html(flasherHtml);
                             });
-                            setTimeout(function () {
-                                window.location.reload();
-                            }, 5000);
+
+                            modulePermissionTable.ajax.reload();
 
                             $('#airline-select').val(null).trigger(
                                 'change'); // Reset airline dropdown
                             $('#airport-select').val(null).trigger(
                                 'change'); // Reset airport dropdown
-                            // alert(response.message); // Success message
                         } else {
                             // alert(response.message); // Error message
                         }
@@ -293,7 +275,10 @@
                         // alert('An error occurred: ' + (xhr.responseJSON.message || 'Unable to process request.'));
                     }
                 });
+
+
             });
+
         });
 
         function fetchAirportsByAirlines() {
@@ -480,6 +465,5 @@
                 }
             });
         }
-
     </script>
 @endpush

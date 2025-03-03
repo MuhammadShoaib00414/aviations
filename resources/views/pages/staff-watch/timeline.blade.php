@@ -1,7 +1,8 @@
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="mt-0">
         <div class="row align-items-center mb-3">
-            <div class="col-lg-2 col-sm-6"> @php
+            <div class="col-lg-2 col-sm-6">
+                 @php
                 use App\Models\ClientConfiguration; // Add this line
                 $logo = ClientConfiguration::first();
             @endphp

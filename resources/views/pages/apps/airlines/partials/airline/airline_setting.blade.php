@@ -11,10 +11,14 @@
     <div class="d-flex align-items-center justify-content-between">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
+                @php
+                    $id = request('id');
+                    $GLOBALS['airline'] = $airline->where('id', $id)->first();
+                @endphp
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" aria-current="page">Airline Details</a></li>
+                <li><a href="{{ url('/admin/airlines/list/' . $id . '?mode=edit') }}" aria-current="page">Airline Details</a></li>
                 <li><a href="#">Settings</a></li>
-            </ul>
+            </ul>            
         </div>
 
     </div>
@@ -73,10 +77,11 @@
     <div class="tab-content mt-4" id="airport-fields">
         <div class="airport-form ">
             <div class="row">
-                 <div class="col-lg-3 col-sm-6">
+                <div class="col-lg-3 col-sm-6">
                     <div class="form-group mb-3">
                         <label for="delay-tolerance">Airports</label>
-                        <select name="selected_handling_airports" id="selected_handling_airports" class="form-control" multiple="multiple">
+                        <select name="selected_handling_airports" id="selected_handling_airports" class="form-control"
+                            multiple="multiple">
                             @foreach ($handling_airports as $airport)
                                 <option value="{{ $airport->id }}">{{ $airport->iata_code }}</option>
                             @endforeach
@@ -116,6 +121,8 @@
                             <option value="PSM">PSM</option>
                             <option value="PTM">PTM</option>
                             <option value="PAL">PAL</option>
+                            <option value="PNL">PNL</option>
+                            <option value="PRL">PRL</option>
                             <option value="CAL">CAL</option>
                         </select>
                     </div>
@@ -162,7 +169,8 @@
                                                 class="input rounded h-25px">
                                                 <option value="">Not Applicable</option>
                                                 <option value="L/H"
-                                                    {{ $cabin->category == 'L/H' ? 'selected' : '' }}>Long Haul</option>
+                                                    {{ $cabin->category == 'L/H' ? 'selected' : '' }}>Long Haul
+                                                </option>
                                                 <option value="S/H"
                                                     {{ $cabin->category == 'S/H' ? 'selected' : '' }}>Short Haul
                                                 </option>
@@ -787,7 +795,7 @@
 
                         category_first_class: categoryFirstClass,
                         symbol_first_class: symbolFirstClass,
-                        category_business_class : categoryBusinessClass,
+                        category_business_class: categoryBusinessClass,
 
                         symbol_business_class: symbolBusinessClass,
                         category_economy_class: categoryEconomyClass,

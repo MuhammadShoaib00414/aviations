@@ -46,21 +46,25 @@ class FlightDataByAircraftReg extends Command
             Log::info("Starting create flight using FlightDataByAircraftReg: ".$flight->id.' '.$flight->flight_info);
             getFlightDataByAircraftReg($flight->id);
         }
-
-        $host = $_SERVER['HTTP_HOST'];
-        if ($host == "dh.avsysdev.com") {
+        
+        if (config('app.url') == "https://dh.avsysdev.com") {
             //New logic
             $startDate = Carbon::yesterday()->startOfDay();
             $endDate = Carbon::today()->endOfDay();
 
+            $cutoffTime = Carbon::now()->subMinutes(15);
+
             $flight = Flight::select('id','airline_id','flight_info','scheduled_departure_time','atd','ata')
+                        ->where('is_processed', '<>', 5)
                         ->where('is_processed', '<>', 4)
                         ->where('flight_datetime', '>=', $startDate)
                         ->where('flight_datetime', '<=', $endDate)
-                        ->where('scheduled_departure_time', '<', Carbon::now())
+                        ->where('scheduled_departure_time', '<', $cutoffTime)
                         ->where(function ($query) {
                             $query->whereNull('ata')
-                                  ->orWhereNull('atd');
+                                  ->orWhereNull('atd')
+                                  ->orWhereNull('tdn')
+                                  ->orWhereNull('abn');
                         })
                         ->where(function ($query) use ($h_airports) {
                             $query->whereIn('departure_airport_id', $h_airports)

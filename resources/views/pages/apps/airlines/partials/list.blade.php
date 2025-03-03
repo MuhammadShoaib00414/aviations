@@ -74,7 +74,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" aria-current="page">Airlines</a></li>
+                <li><a href="{{ route('admin.airlines.index') }}" aria-current="page">Airlines</a></li>
                 @php
                     $id = request('id');
 

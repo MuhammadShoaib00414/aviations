@@ -32,7 +32,11 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" onclick="window.history.go(-1); return false;" aria-current="page">Airline
+                @php
+                    $id = request('id');
+                    $GLOBALS['airline'] = $airline->where('id', $id)->first();
+                @endphp
+                <li><a href="{{ url('/admin/airlines/list/' . $id . '?mode=edit') }}" aria-current="page">Airline
                         Details</a></li>
                 <li><a href="#">FHR</a></li>
             </ul>
@@ -89,10 +93,15 @@
                 </div> --}}
             </div>
         </div>
+        @php
+            $logo = \App\Models\ClientConfiguration::first();
+        @endphp
         <div class="col-2 text-end">
             <div class="d-flex align-items-end justify-content-end flex-column">
                 <div class="fw-bold fs-5">
-                    <img src="{{ asset('storage/uploads/sample/logo_gsrm.png') }}" height="50px">
+                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
+                        class="mh-70px mw-150px">
+                    {{-- <img src="{{ asset('storage/uploads/sample/logo_gsrm.png') }}" height="50px"> --}}
                 </div>
                 <div class="redTime fs-2 fw-semibold">
                     GSRM
@@ -2115,6 +2124,7 @@
 </x-default-layout>
 
 <script>
+
     var KTChartsWidget60 = function() {
         var chart = {
             self: null,

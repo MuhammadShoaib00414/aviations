@@ -35,6 +35,9 @@
         #tabreports .select2-container--bootstrap5 .select2-selection__clear {
             right: 1rem !important;
         }
+        .ms-options-wrap>.ms-options{
+            width: 300px !important;
+        }
     </style>
 @endpush
 
@@ -705,10 +708,10 @@
                     </div>
 
                     <div class="row ps-6 mb-2">
-                        <div class="col-lg-3">
+                        <div class="col-lg-3 ps-0">
                             <div class="input-group">
                                 <select name="aircraft_type_id[0][]" multiple id="aircraft_type_id"
-                                    class="multiselect">
+                                class="multiselect">
                                     @if (isset($aircraft_types) && count($aircraft_types) > 0)
                                         @foreach ($aircraft_types as $aircraft_type)
                                             <option value="{{ $aircraft_type->id }}">{{ $aircraft_type->name }}
@@ -722,14 +725,14 @@
                         <div class="col-lg-3">
                             <div class="input-group">
                                 <input type="number" min="0" name="staff_required[]" autocomplete="off"
-                                    class="input rounded" value="">
+                                    class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
                                 <input type="number" min="0" name="staff_minimum[]" autocomplete="off"
-                                    class="input rounded" value="">
+                                    class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
                         </div>
@@ -767,19 +770,19 @@
                         <div class="col-lg-3 px-0 d-flex align-items-center">
                             <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
                                 id="wide_body" value="Wide Body">
-                            <span class="fs-6 ms-2 bg-transparent text-dark" for="wide_body">Wide Body</span>
+                            <span class="fs-7 ms-2 bg-transparent text-dark" for="wide_body">Wide Body</span>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
                                 <input type="number" name="wb_staff_required" autocomplete="off"
-                                    class="input rounded" value="" min="0">
+                                    class="input rounded h-25px" value="" min="0">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
                                 <input type="number" name="wb_staff_minimum" autocomplete="off"
-                                    class="input rounded" value="" min="0">
+                                    class="input rounded h-25px" value="" min="0">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
                         </div>
@@ -788,19 +791,19 @@
                         <div class="col-lg-3 px-0 d-flex align-items-center">
                             <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
                                 id="narrow_body" value="Narrow Body">
-                            <span class="fs-6 ms-2 bg-transparent text-dark" for="narrow_body">Narrow Body</span>
+                            <span class="fs-7 ms-2 bg-transparent text-dark" for="narrow_body">Narrow Body</span>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
                                 <input type="number" name="nb_staff_required" autocomplete="off"
-                                    class="input rounded" value="" min="0">
+                                    class="input rounded h-25px" value="" min="0">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
                                 <input type="number" name="nb_staff_minimum" autocomplete="off"
-                                    class="input rounded" value="" min="0">
+                                    class="input rounded h-25px" value="" min="0">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
                         </div>
@@ -816,7 +819,7 @@
                         </div>
                     </div>
                     <div class="row ps-6 mb-2">
-                        <div class="col-lg-3">
+                        <div class="col-lg-3 ps-0">
                             <div class="input-group">
                                 <input type="number" name="passengers[]" autocomplete="off" class="input rounded"
                                     value="" min="0">
@@ -1584,7 +1587,7 @@
                 var newIndex = $('.aircraft_type_add_more').length;
                 var row_clone = row.find('.multiselect');
                 var data = `<div class="row ps-6 mb-2">
-                            <div class="col-lg-3 px-0">
+                            <div class="col-lg-3 ps-0">
                                 <div class="input-group">
                                     <select name="aircraft_type_id[${newIndex}][]" multiple id="aircraft_type_id" class="multiselect">
                                         ${aircraft_types}
@@ -1594,13 +1597,13 @@
                             </div>
                             <div class="col-lg-3">
                                 <div class="input-group">
-                                    <input type="number" min="0" name="staff_required[]" autocomplete="off" class="input rounded" value="">
+                                    <input type="number" min="0" name="staff_required[]" autocomplete="off" class="input rounded h-25px" value="">
                                     <label class="user-label">Staff Required</label>
                                 </div>
                             </div>
                             <div class="col-lg-3">
                                 <div class="input-group">
-                                    <input type="number" min="0" name="staff_minimum[]" autocomplete="off" class="input rounded" value="">
+                                    <input type="number" min="0" name="staff_minimum[]" autocomplete="off" class="input rounded h-25px" value="">
                                     <label class="user-label">Staff Minimum</label>
                                 </div>
                             </div>
