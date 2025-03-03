@@ -555,7 +555,7 @@
                 // Initialize Select2 for flight numbers (with tags)
                 $('#flight-no-not-parse').select2({
                     tags: true, // Enable tagging
-                    tokenSeparators: [',', ' '], // Allow comma and space as separators
+                    tokenSeparators: [','], // Allow comma and space as separators
                     placeholder: 'Enter flight numbers',
                     width: '100%'
                 });
@@ -793,6 +793,7 @@
                         category_economy_class: categoryEconomyClass,
                         category_premium_economy: categoryPremiumEconomy,
                         symbol_premium_economy: symbolPremiumEconomy,
+                        symbol_economy_class: symbolEconomyClass,
 
                         // ... (other cabin data)
                     };

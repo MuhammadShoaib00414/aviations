@@ -80,7 +80,7 @@
     </div>
 
     <div class="card my-2">
-        <form action="{{ route('admin.flight-tracker.index') }}" id="searchForm">
+        <form action="{{ route('occ.flight-tracker.index') }}" id="searchForm">
             <div class="card-body py-3 px-5">
                 <div class="row justify-content-center">
                     <h4 class="text-muted">Filter Criteria</h4>

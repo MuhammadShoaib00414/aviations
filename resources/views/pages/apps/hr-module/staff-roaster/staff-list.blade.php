@@ -54,7 +54,7 @@
                 <a role="tab" aria-selected="{{ request()->has('key') ? 'true' : 'false' }}" href="#LoadAndPublish"
                     data-bs-toggle="tab"
                     class="{{ request()->has('key') ? 'active nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0' : 'nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0' }}">
-                    Load And Publishpppppppppppppppp
+                    Load And Publish
                 </a>
             </li>
         </ul>
