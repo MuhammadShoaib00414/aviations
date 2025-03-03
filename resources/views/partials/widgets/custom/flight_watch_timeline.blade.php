@@ -1892,7 +1892,7 @@
                     });
                 });
                 var formData = {};
-                var inputIds = ['flight_id', 'airline_id', 'flight_number', 'call_sign', 'aircraft_type_id',
+                var inputIds = ['flight_id', 'airline_id', 'flight_number', 'call_sign', 'aircraft_type_id','note_1','note_2',
                     'aircraft_regn_id', 'gate', 'pos', 'abn', 'std', 'sta', 'etd', 'ptd',
                     'atd', 'etot', 'pta', 'eta', 'tobt', 'tdn', 'eibt', 'ata', 'tsat',
                     'aircraft_config_a', 'aircraft_config_c', 'aircraft_config_w',
