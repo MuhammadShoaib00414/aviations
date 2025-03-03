@@ -32,7 +32,11 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" onclick="window.history.go(-1); return false;" aria-current="page">Airline
+                @php
+                    $id = request('id');
+                    $GLOBALS['airline'] = $airline->where('id', $id)->first();
+                @endphp
+                <li><a href="{{ url('/admin/airlines/list/' . $id . '?mode=edit') }}" aria-current="page">Airline
                         Details</a></li>
                 <li><a href="#">FHR</a></li>
             </ul>
@@ -272,7 +276,7 @@
                                         </div>
                                     @endif
 
-                                    
+
                                     @if (!empty($outbound_pairing_flight))
                                         @php
 
@@ -785,7 +789,8 @@
                                                         ($flight->pax_y_booked ?? 0);
                                                 @endphp
                                                 <div class="d-flex justify-content-center">
-                                                    <div style="background: #edeff5 !important;" class="w-55px h-20px">
+                                                    <div style="background: #edeff5 !important;"
+                                                        class="w-55px h-20px">
                                                         {{ $totalPax === 0 ? null : $totalPax }}
                                                     </div>
                                                 </div>
@@ -2120,7 +2125,6 @@
 </x-default-layout>
 
 <script>
-
     document.getElementById('exportBtn').addEventListener('click', async function() {
         const graphImage = await captureGraph();
 
