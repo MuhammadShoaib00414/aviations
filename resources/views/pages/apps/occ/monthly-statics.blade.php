@@ -153,6 +153,8 @@
             </div>
         </div>
     </div>
+    <div id="errorMessage" style="display: none; color: red; margin-bottom: 10px;"></div>
+
     <div class="data-table table-responsive" id="tableContainer" style="display: none;">
         <table id="monthlyStaticsTable" class="table  dataTable mt-4 tableStandard">
             <thead>
@@ -366,10 +368,20 @@
                         d.toDate = $('#toDate').val(); // Ensure this is passed correctly
                         d.includeSSR = $('#includeSSR').is(':checked') ? 1 :
                             0; // Ensure this is passed correctly
+                            $('#errorMessage').hide(); 
+
                     },
                     error: function(xhr, error, thrown) {
+                        const response = xhr.responseJSON;
+                        if (response && response.error) {
+                            $('#errorMessage').text(response.message).show(); 
+                            $('#tableContainer').hide(); 
+
+                        } else {
+                            $('#errorMessage').text('An unexpected error occurred.').show();
+                        }
                         console.log('Error:', xhr
-                            .responseText); // Log the error message for debugging
+                            .responseText); 
                     }
                 },
                 buttons: [{
