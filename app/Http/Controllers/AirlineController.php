@@ -5243,8 +5243,9 @@ class AirlineController extends Controller
             $delayCodeGroups = DelayCodeGroup::all();
             $emailNotificationGroups = EmailNotificationGroup::all();
             $contact_airline = AirlineContact::where('airline_id', $id)->get();
-            $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)->get();
-
+            $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)
+            ->whereNotNull('name') // Exclude records where name is NULL
+            ->get();
 
             $staffAirlineSlaIds = DB::table('staff_airport')
                 ->where('airline_id', $id)
@@ -5329,8 +5330,9 @@ class AirlineController extends Controller
         $delayCodeGroups = DelayCodeGroup::all();
         $emailNotificationGroups = EmailNotificationGroup::all();
         $contact_airline = ContactGeneral::where('airline_id', $id)->get();
-        $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)->get();
-
+        $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)
+        ->whereNotNull('name') // Exclude records where name is NULL
+        ->get();
         $staffAirlineSlaIds = DB::table('staff_airline_slas')
             ->where('airline_id', $id)
             ->groupBy('staff_id')
