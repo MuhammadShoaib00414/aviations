@@ -867,7 +867,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //library-crud
         Route::get('/Library', [LibraryController::class, 'index'])->name('library.index_main');
         Route::get('/Library/airline', [LibraryController::class, 'airlines_index'])->name('library.airlines')->middleware('can:Library Airline View');
-        Route::get('/fold-structure', [LibraryController::class, 'get_folders'])->middleware('can:Folder Structure View');
+        Route::get('/fold-structure', [LibraryController::class, 'get_folders'])->name('fold-structure-get')->middleware('can:Folder Structure View');
         Route::post('library/upload_document', [LibraryController::class, 'uploadDocument'])->name('upload_document');
         Route::post('library/library_save', [LibraryController::class, 'storeLibrary'])->name('store_library')->middleware('can:Add Library Create');
         Route::get('/add-library', [LibraryController::class, 'show_library'])->name('show_library')->middleware('can:Add Library Create');
