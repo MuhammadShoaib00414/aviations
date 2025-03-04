@@ -254,7 +254,6 @@
 
         });
 
-
         function fetchAirportsByAirlines() {
             console.log('fetchAirportsByAirlines() - START');
             const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs
@@ -439,6 +438,5 @@
                 }
             });
         }
-
     </script>
 @endpush
