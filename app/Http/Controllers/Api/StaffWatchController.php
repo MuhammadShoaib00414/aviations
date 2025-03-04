@@ -1854,6 +1854,7 @@ $getStaffSequencesLinesAll = StaffSequence::whereNull('employee_id')
     ->whereNotNull('sla_id')
     ->select('row')
     ->groupBy('row')
+    ->orderBy('row')
     ->get();
 
 if ($getStaffSequencesLinesAll->isEmpty()) {
