@@ -892,7 +892,7 @@
                     },
                     error: function(xhr) {
                         const response = xhr.responseJSON;
-                        $('#tableContainer').hide(); // Hide the table
+                        $('#tableContainer').hide();
                         if (response && response.error) {
                             $('#errorMessage').text(response.message).show(); // Show error message
                         } else {
@@ -906,8 +906,8 @@
                                 'No data available. Please adjust your filters.').show();
                             return []; // Return empty data
                         }
-                        $('#errorMessage').hide(); // Hide error message
-                        $('#tableContainer').show(); // Show the table
+                        $('#errorMessage').hide(); 
+                        $('#tableContainer').show();
                         return json.data;
                     }
                 },
