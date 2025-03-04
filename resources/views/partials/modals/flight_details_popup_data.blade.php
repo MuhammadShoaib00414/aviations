@@ -131,14 +131,21 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-4 cityInfo">
+                <div class="col-md-3 cityInfo">
                     <div class="city" style="font-weight: 900;color:black" id="dept-city-country">
                         {{ $flight_details['departure_airport']['city'] }},
                         {{ $flight_details['departure_airport']['country']['name'] }}</div>
                     <div class="airport" id="dept-airport">{{ $flight_details['departure_airport']['name'] }}</div>
                 </div>
-                <div class="col-md-4"></div>
-                <div class="col-md-4 pe-2 cityInfo" style="text-align:end">
+                <div class="col-md-6">
+                    @if(!empty($flight_details['flight']['note_1']))
+                        <p class="text-danger mb-0">{{$flight_details['flight']['note_1']}}</p>
+                    @endif
+                    @if(!empty($flight_details['flight']['note_2']))
+                        <p class="text-danger mb-0">{{$flight_details['flight']['note_2']}}</p>
+                    @endif
+                </div>
+                <div class="col-md-3 pe-2 cityInfo" style="text-align:end">
                     <div class="city" style="font-weight: 900;color:black" id="arrv-city-country">
                         {{ $flight_details['arrival_airport']['city'] }},
                         {{ $flight_details['arrival_airport']['country']['name'] }}</div>

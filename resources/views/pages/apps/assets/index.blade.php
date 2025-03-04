@@ -207,8 +207,10 @@
                 <table class="table dataTable no-footer mt-4 tableStandard" id="EquipnmentTable">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5 w-1" rowspan="2">No</th>
-                            <th class="text-center align-middle text-nowrap px-5" colspan="13">Equipment
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Equipment ID</th>
+
+                            <th class="text-center align-middle text-nowrap px-5" colspan="12">Equipment
                                 Identification
                             </th>
                             <th class="text-center align-middle text-nowrap px-5" colspan="5">Ownership and
@@ -216,15 +218,11 @@
                             <th class="text-center align-middle text-nowrap px-5" colspan="4">Specifications</th>
                             <th class="text-center align-middle text-nowrap px-5" colspan="3">Financial Details
                             </th>
-                            {{-- <th class="text-center align-middle text-nowrap px-5" colspan="4">Maintenance and --}}
-                            {{-- Safety</th> --}}
-                            {{-- <th class="text-center align-middle text-nowrap px-5" colspan="3">Usage Tracking</th> --}}
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Equipment Status</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Action</th>
 
                         </tr>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5">Equipment ID</th>
                             <th class="text-center align-middle text-nowrap px-5">Equipment Type</th>
                             <th class="text-center align-middle text-nowrap px-5">Owner/Company Name</th>
                             <th class="text-center align-middle text-nowrap px-5">Equipment Name</th>
@@ -249,14 +247,6 @@
                             <th class="text-center align-middle text-nowrap px-5">Purchase Cost</th>
                             <th class="text-center align-middle text-nowrap px-5">Current Value</th>
                             <th class="text-center align-middle text-nowrap px-5">Asset Life Span</th>
-                            {{-- <th class="text-center align-middle text-nowrap px-5">Last Maintenance Date</th> --}}
-                            {{-- <th class="text-center align-middle text-nowrap px-5">Maintenance Schedule</th> --}}
-                            {{-- <th class="text-center align-middle text-nowrap px-5">Condition</th> --}}
-                            {{-- <th class="text-center align-middle text-nowrap px-5">Tracking Number</th> --}}
-                            {{-- <th class="text-center align-middle text-nowrap px-5">Operating Hours</th> --}}
-                            {{-- <th class="text-center align-middle text-nowrap px-5">Mileage/Usage Count</th> --}}
-                            {{-- <th class="text-center align-middle text-nowrap px-5">Fuel Consumption</th> --}}
-
                         </tr>
                     </thead>
                     <tbody>
@@ -2133,13 +2123,19 @@
                             },
                             defaultContent: ''
                         }
-                    ]
+                    ],
+                    initComplete: function() {
+                        // Adjust header alignment after table is fully loaded
+                        $(window).trigger('resize');
+                        this.api().columns.adjust();
+                    }
                 });
 
                 var table = $('#EquipnmentTable').DataTable();
                 $('#search-input-EquipTable').on('keyup', function() {
                     table.search(this.value).draw();
                 });
+                
             });
 
             $(document).ready(function() {

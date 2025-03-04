@@ -343,8 +343,8 @@
 
                         <!-- License Approval -->
                         <div class="menu-item pt-1">
-                            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('License-approval') ? 'active' : '' }}"
-                               href="{{ url('License-approval') }}" target="_blank">
+                            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('license-approval') ? 'active' : '' }}"
+                               href="{{ url('license-approval') }}" target="_blank">
                                 <span class="menu-bullet ms-8">
                                     <span class="bullet bullet-dot"></span>
                                 </span>

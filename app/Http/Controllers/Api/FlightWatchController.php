@@ -2636,6 +2636,8 @@ class FlightWatchController extends Controller
                 'id',
                 'id AS flight_id',
                 'call_sign',
+                'note_1',
+                'note_2',
                 'aircraft_id',
                 'aircraft_type_id',
                 'airline_id',
@@ -4761,7 +4763,8 @@ class FlightWatchController extends Controller
                 if ($flight->created_by_email == 0) {
                     $flight->created_by_email = 3;
                 }
-
+                $flight->note_1     =   $request->note_1??null;
+                $flight->note_2     =   $request->note_2??null;
                 $flight->airline_id = $request->airline_id ?? null;
                 $flight->master_id = $flight_number->id ?? null;
                 $flight->flight_number_id = $flight_number->id ?? null;

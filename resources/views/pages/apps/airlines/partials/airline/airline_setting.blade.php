@@ -801,6 +801,7 @@
                         category_economy_class: categoryEconomyClass,
                         category_premium_economy: categoryPremiumEconomy,
                         symbol_premium_economy: symbolPremiumEconomy,
+                        symbol_economy_class: symbolEconomyClass,
 
                         // ... (other cabin data)
                     };

@@ -6,6 +6,7 @@ use Illuminate\Support\Str;
 use Spatie\Permission\Models\Role;
 use App\Mail\DelayNotificationMail;
 use Flasher\Laravel\Facade\Flasher;
+use App\Models\EmailNotificationFhr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
@@ -41,7 +42,6 @@ use App\Http\Controllers\HRM\CompanyController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
 use App\Http\Controllers\AircraftTypeController;
 use App\Http\Controllers\FlightNumberController;
-use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 use App\Http\Controllers\HRM\DocumentController;
 use App\Http\Controllers\HRM\EmployeeController;
 use App\Http\Controllers\HRM\LocationController;
@@ -55,15 +55,15 @@ use App\Http\Controllers\AirlineSettingController;
 use App\Http\Controllers\AssetInventoryController;
 use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\Auth\TwoFactorController;
+use App\Http\Controllers\HRM\DepartmentController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\SystemSecurityController;
 use App\Http\Controllers\Admin\AttendaceController;
 use App\Http\Controllers\Admin\LeaveTypeController;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\HRM\StaffReportController;
-use App\Http\Controllers\LicenseApprovalController;
 
-use App\Http\Controllers\Admin\DepartmentController;
+use App\Http\Controllers\LicenseApprovalController;
 
 use App\Http\Controllers\Admin\TurnAroundController;
 
@@ -86,13 +86,17 @@ use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
 
 use App\Http\Controllers\Admin\LeaveHierarchyController;
-use App\Http\Controllers\StaffModulePermissionController;
-use App\Http\Controllers\EmailNotificationGroupController;
-
 use App\Http\Controllers\EmailNotificationFhrController;
-use App\Models\EmailNotificationFhr;
+use App\Http\Controllers\StaffModulePermissionController;
 
+use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
+
+
+use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
+
+use App\Http\Controllers\LicenseApprovalEmailNotifiController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -132,7 +136,9 @@ Auth::routes();
 
 Route::get('email-test', function () {
     $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
-    $flights = \App\Models\Admin\Flight::whereNotNull('atd')->orderBy('id', 'DESC')->limit(18)->get();
+
+    $flights = \App\Models\Admin\Flight::whereNotNull('atd')->where('id',45399)->orderBy('id', 'DESC')->get();
+
 
     foreach ($flights as $key => $flight) {
         $handling_airport_id = "";
@@ -144,7 +150,7 @@ Route::get('email-test', function () {
 
         if (!empty($handling_airport_id)) {
             $EmailNotificationFhr = \App\Models\EmailNotificationFhr::where([
-                'airline_id' => $flight->airline_id,
+                'airline_id' => $flight->airline_id,    
                 'airport_id' => $handling_airport_id
             ])->first();
 
@@ -240,8 +246,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/create-flight-schedule/{id}', [FlightScheduleController::class, 'createFlightSchedule'])->name('occ.createFlightSchedule')->middleware('can:Single Flight Detail Create');
         Route::post('/save-flight-schedule', [FlightScheduleController::class, 'saveFlightSchedule'])->name('occ.saveFlightSchedule')->middleware('can:Create Schedule Create');
         Route::view('/flight-history', 'pages.apps.flight-tracker.flight-history');
-
-
     });
 
     Route::prefix('flight')->group(function () {
@@ -270,10 +274,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings.live-traffic');
 
     // Route::name('Irops.')->group(function() {
-//     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction');
-//     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction1');
-//     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction2');
-// });
+    //     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction');
+    //     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction1');
+    //     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction2');
+    // });
 
 
     Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('occ.opsreport');
@@ -443,7 +447,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::delete('/public-holiday-delete/{id}', [PublicHolidayController::class, 'destroy'])->name('public-holiday.destroy');
             Route::get('/public-holiday-edit/{id}', [PublicHolidayController::class, 'edit'])->name('public-holiday.edit');
             Route::put('/public-holiday-update/{id}', [PublicHolidayController::class, 'update'])->name('public-holiday.update');
-
         });
 
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
@@ -544,13 +547,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/location', LocationController::class);
         Route::resource('/hr/companies', CompanyController::class);
 
-        Route::resource('/hr/department', MainDepartmentController::class);
+        Route::resource('/hr/department', DepartmentController::class);
         Route::resource('/hr/designation', DesignationController::class);
         Route::resource('/hr/document', DocumentController::class);
 
-        Route::get('/Shifts', [MainDepartmentController::class, 'shift_index'])->name('shift.index')->middleware('can:Departments Shifts');
-        Route::post('/Shifts/store', [MainDepartmentController::class, 'shift_store'])->name('shift.store');
-        Route::put('/Shifts/{id}/update', [MainDepartmentController::class, 'shift_update'])->name('shift.update');
+        Route::get('/Shifts', [DepartmentController::class, 'shift_index'])->name('shift.index')->middleware('can:Departments Shifts');
+        Route::post('/Shifts/store', [DepartmentController::class, 'shift_store'])->name('shift.store');
+        Route::put('/Shifts/{id}/update', [DepartmentController::class, 'shift_update'])->name('shift.update');
 
         // Attendance TimeIn & TimeOut
         Route::post('/time-in', [AttendaceController::class, 'timeIn'])->name('time.in');
@@ -561,9 +564,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::get('/hr-attendance-report', [AttendaceController::class, 'attendanceReport']);
         Route::get('/attendance/data', [AttendaceController::class, 'getAttendanceData'])->name('attendance.data');
-//        Route::view('/Hr-attendance', 'pages.apps.attendance.index');
+        //        Route::view('/Hr-attendance', 'pages.apps.attendance.index');
 
-//        Route::get('/hr/attendance/latest', [AttendaceController::class, 'getLatestAttendance'])->name('attendance.latest');
+        //        Route::get('/hr/attendance/latest', [AttendaceController::class, 'getLatestAttendance'])->name('attendance.latest');
 
 
         Route::resource('/hr/working-hours', WorkinghourConroller::class);
@@ -671,8 +674,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::resource('/otp-network', NetworkOTPController::class);
         Route::resource('otpnetwork', OTPNetworkController::class);
-
-
     });
 
     Route::delete('/airline/delete-image/{id}', [AirlineController::class, 'deleteImage'])->name('airline.deleteImage');
@@ -729,7 +730,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::match(['get', 'post'], 'admin/airline/list/{id}', [GeneralController::class, 'update'])->name('airline.general');
         Route::get('/admin/airline/service', [AirlineController::class, 'airline_service'])->name('airline-service.index');
 
-       // Other Operator
+        // Other Operator
         Route::get('/other-operators/list', [OtherOperatorController::class, 'index'])->name('operators.list');
         Route::post('/operators/store', [OtherOperatorController::class, 'store'])->name('operators.store');
         Route::get('/operators/delete/{id}', [OtherOperatorController::class, 'delete'])->name('operators.delete');
@@ -740,7 +741,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         //Airline Fhr
         Route::get('/airline-fhr/{id}/available-periods', [MonthlyStaticsController::class, 'getAvailablePeriods'])
-    ->name('admin.airlineFHR.availablePeriods');
+            ->name('admin.airlineFHR.availablePeriods');
+        Route::get('/airline-ops/available-periods', [OpsReportController::class, 'getAvailablePeriods'])
+            ->name('admin.airlineOPS.availablePeriods');
         //        Route::get('/admin/airline/fhr/{id}', [MonthlyStaticsController::class, 'getAirlineFhrData'])->name('airline-fhr.index');
         Route::get('/airline-fhr-data/{id}', [MonthlyStaticsController::class, 'getAirlineFHRData'])->name('airlineFHR.data');
         Route::get('/airline-fhr-data-export/{id}', [MonthlyStaticsController::class, 'getAirlineFHRDataExport'])->name('fhrexport.flights');
@@ -748,7 +751,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/airline-fhr-data-daily-export/{id}', [MonthlyStaticsController::class, 'getAirlineFHRDataDailyExport'])->name('fhrdailyexport.flights');
         // Route::get('/fhr-detail-export/{id}', [FhrController::class, 'fhrReportExport'])->name('fhrdetailexport.flights');
         Route::post('/admin/fhr-detail-export/flights/{id}', [FhrController::class, 'fhrReportExport'])
-    ->name('fhrdetailexport.flights');
+            ->name('fhrdetailexport.flights');
 
         //Delaycode-Crud Operation
         Route::get('/admin/airline/delaycodes', [DelayCodeController::class, 'index'])->name('airline.delaycodes.index');
@@ -801,8 +804,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
             return view('pages.apps.airlines.partials.airline.airline_fhr_setting');
         });*/
 
-        Route::view('/License-approval', 'pages.apps.emailNotification.license-approval');
+        // Route::view('/License-approval', 'pages.apps.emailNotification.license-approval');
         // Route::view('FHR', 'pages.apps.emailNotification.fhr');
+        // Route::get('/License-approval', [LicenseApprovalEmailNotifiController ::class, 'index'])->name('license-approvals.index');
+        // Route::post('/license-approvals', [LicenseApprovalEmailNotifiController::class, 'store'])->name('license-approvals.store');
+        // Route::get('/license-approvals/{id}/edit', [LicenseApprovalEmailNotifiController::class, 'edit'])->name('license-approvals.edit');
+        // Route::put('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'update'])->name('license-approvals.update');
+        // Route::delete('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'destroy'])->name('license-approvals.destroy');
+ 
+            Route::get('/license-approval', [LicenseApprovalEmailNotifiController::class, 'index'])->name('license-approvals.index');
+            Route::post('/license-approvals', [LicenseApprovalEmailNotifiController::class, 'store'])->name('license-approvals.store');
+            Route::get('/license-approvals/{id}/edit', [LicenseApprovalEmailNotifiController::class, 'edit'])->name('license-approvals.edit');
+            Route::put('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'update'])->name('license-approvals.update');
+            Route::delete('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'destroy'])->name('license-approvals.destroy');
+
 
 
         //FlightNumber-Crud Operation
@@ -836,8 +851,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/admin/services/create', [ServiceController::class, 'create'])->name('services.create')->middleware('can:Services Create');
         Route::post('admin/airline/service/add', [ServiceController::class, 'store'])->name('services.store');
         Route::get('/admin/services/edit/{id}', [ServiceController::class, 'edit'])->name('services.edit');
-        Route::delete('/admin/airline/service/delete/{id}', [ServiceController::class, 'delete'])->name('airline-service.delete')->middleware('can:Services Delete');
-        ;
+        Route::delete('/admin/airline/service/delete/{id}', [ServiceController::class, 'delete'])->name('airline-service.delete')->middleware('can:Services Delete');;
         Route::get('/admin/airline/service/edit/{id}', [ServiceController::class, 'edit'])->name('airline-service.edit')->middleware('can:Services Edit');
 
         //SLA-Crud Operation
@@ -1194,7 +1208,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('/airlines/{id}', [TelephoneDirectoryController::class, 'showdata'])->name('telephone-directory.show');
             Route::get('/airlines/{id}/edit', [TelephoneDirectoryController::class, 'showdata'])->name('telephone-directory.edit');
             Route::put('/airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline'])->name('telephone-directory.update-airline');
-           Route::delete('/airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline'])->name('telephone-directory.delete-airline');
+            Route::delete('/airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline'])->name('telephone-directory.delete-airline');
 
             // Airport Routes
             Route::post('/airports/store', [TelephoneDirectoryController::class, 'storeAirports'])->name('telephone-directory.store-airport');
@@ -1942,28 +1956,28 @@ Route::get('lir', function () {
     createFlightSchedule($new_message);
 });
 
-Route::get('test',function(){
-    $h_airports = \App\Models\Admin\Airport::where('handling_airport',1)->orderBy('iata_code','ASC')->pluck('id')->toArray();
+Route::get('test', function () {
+    $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->orderBy('iata_code', 'ASC')->pluck('id')->toArray();
 
     $startDate = Carbon::yesterday()->startOfDay();
     $endDate = Carbon::today()->endOfDay();
 
-    $flight = \App\Models\Admin\Flight::select('id','airline_id','flight_info','scheduled_departure_time','atd','ata')
-                ->where('is_processed', '<>', 4)
-                ->where('flight_datetime', '>=', $startDate)
-                ->where('flight_datetime', '<=', $endDate)
-                ->where('scheduled_departure_time', '<', Carbon::now())
-                ->where(function ($query) {
-                    $query->whereNull('ata')
-                          ->orWhereNull('atd');
-                })
-                ->where(function ($query) use ($h_airports) {
-                    $query->whereIn('departure_airport_id', $h_airports)
-                          ->orWhereIn('arrival_airport_id', $h_airports);
-                })
-                ->whereHas('airline')
-                ->orderBy('scheduled_departure_time', 'asc')
-                ->first();
+    $flight = \App\Models\Admin\Flight::select('id', 'airline_id', 'flight_info', 'scheduled_departure_time', 'atd', 'ata')
+        ->where('is_processed', '<>', 4)
+        ->where('flight_datetime', '>=', $startDate)
+        ->where('flight_datetime', '<=', $endDate)
+        ->where('scheduled_departure_time', '<', Carbon::now())
+        ->where(function ($query) {
+            $query->whereNull('ata')
+                ->orWhereNull('atd');
+        })
+        ->where(function ($query) use ($h_airports) {
+            $query->whereIn('departure_airport_id', $h_airports)
+                ->orWhereIn('arrival_airport_id', $h_airports);
+        })
+        ->whereHas('airline')
+        ->orderBy('scheduled_departure_time', 'asc')
+        ->first();
     if (!empty($flight)) {
         updateFlightTimeup($flight->id);
     }
