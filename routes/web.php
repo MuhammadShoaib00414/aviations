@@ -27,6 +27,7 @@ use App\Http\Controllers\LibraryController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\AircraftController;
 use App\Http\Controllers\HRM\UserController;
+use App\Http\Controllers\AssetsInvController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DelayCodeController;
 use App\Http\Controllers\HRM\AssetController;
@@ -61,13 +62,13 @@ use App\Http\Controllers\SystemSecurityController;
 use App\Http\Controllers\Admin\AttendaceController;
 use App\Http\Controllers\Admin\LeaveTypeController;
 use App\Http\Controllers\HRM\DesignationController;
+
 use App\Http\Controllers\HRM\StaffReportController;
 
 use App\Http\Controllers\LicenseApprovalController;
 
+
 use App\Http\Controllers\Admin\TurnAroundController;
-
-
 use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\SettingsTemplateController;
 use App\Http\Controllers\Admin\FlightStaffController;
@@ -76,26 +77,26 @@ use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\ClientconfigrationController;
 use App\Http\Controllers\MasterAircraftTypeController;
 use App\Http\Controllers\Occ\FlightScheduleController;
-use App\Http\Controllers\Occ\MonthlyStaticsController;
 
+use App\Http\Controllers\Occ\MonthlyStaticsController;
 use App\Http\Controllers\TelephoneDirectoryController;
 use App\Http\Controllers\Admin\FlightTrackerController;
 use App\Http\Controllers\Admin\OtherOperatorController;
 use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\Apps\RoleManagementController;
-use App\Http\Controllers\Apps\UserManagementController;
 
+use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\Admin\LeaveHierarchyController;
 use App\Http\Controllers\EmailNotificationFhrController;
-use App\Http\Controllers\StaffModulePermissionController;
 
+use App\Http\Controllers\StaffModulePermissionController;
 use App\Http\Controllers\EmailNotificationGroupController;
+
+
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 
-
-use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
-
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
+use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -356,8 +357,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/get-positions', [EquipmentsController::class, 'getPositions']);
     Route::get('/get-employees', [EquipmentsController::class, 'getEmployees']);
 
-    Route::get('/asset-inventory/data', [AssetInventoryController::class, 'getAssignments'])->name('asset.inventory.data');
-    Route::get('/Admin-Inventory', [AssetInventoryController::class, 'index'])->name('asset.inventory');
+    Route::get('/asset-inventory/data', [AssetsInvController::class, 'getAssignments'])->name('asset.inventory.data');
+    Route::get('/Admin-Inventory', [AssetsInvController::class, 'index'])->name('asset.inventory');
     Route::get('/Billing-Report', [BillingReportController::class, 'index'])->name('billingreport');
     Route::get('/Billing-Report-data', [BillingReportController::class, 'getBillingReportData'])->name('billing.report.data');
     Route::get('/export-billing-report', [BillingReportController::class, 'exportBillingReport'])->name('export.flights');
@@ -877,7 +878,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //library-crud
         Route::get('/Library', [LibraryController::class, 'index'])->name('library.index_main');
         Route::get('/Library/airline', [LibraryController::class, 'airlines_index'])->name('library.airlines')->middleware('can:Library Airline View');
-        Route::get('/fold-structure', [LibraryController::class, 'get_folders'])->middleware('can:Folder Structure View');
+        Route::get('/fold-structure', [LibraryController::class, 'get_folders'])->name('fold-structure-get')->middleware('can:Folder Structure View');
         Route::post('library/upload_document', [LibraryController::class, 'uploadDocument'])->name('upload_document');
         Route::post('library/library_save', [LibraryController::class, 'storeLibrary'])->name('store_library')->middleware('can:Add Library Create');
         Route::get('/add-library', [LibraryController::class, 'show_library'])->name('show_library')->middleware('can:Add Library Create');
