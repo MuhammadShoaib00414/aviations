@@ -1853,6 +1853,7 @@ $getStaffSequencesLinesAll = StaffSequence::whereNull('employee_id')
     ->where('date', $date)
     ->whereNotNull('sla_id')
     ->select('row')
+    ->where('row',1)
     ->groupBy('row')
     ->orderBy('row')
     ->get();
