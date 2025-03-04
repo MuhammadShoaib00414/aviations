@@ -47,16 +47,7 @@
     </div>
 
     <div class="row mt-2">
-        <div class="col searchCol ps-4">
-            <div class="d-flex align-items-center position-relative my-1">
-                <i>
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
-                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                    class="input rounded py-2 w-250px ps-4" placeholder="Search">
-            </div>
-        </div>
+
         <div class="col-sm-5 mt-1 pe-4">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
@@ -305,20 +296,6 @@
                 scrollX: true,
                 ajax: {
                     url: '/attendance-data',
-                    
-                    dataSrc: function(json) {
-                        // Store the total for later use
-                        window.totalAttendanceHours = json.totalHours;
-
-                        // Update the total in the footer if it exists
-                        if ($('.totalTd').length > 0) {
-                            $('.totalTd').filter(function() {
-                                return $(this).text() === 'Total';
-                            }).next().text(json.totalHours);
-                        }
-
-                        return json.data;
-                    }
                 },
                 columns: [
                     { data: 'DT_RowIndex', name: 'DT_RowIndex', className: 'text-center', orderable: false, searchable: false },
@@ -333,7 +310,7 @@
                 footerCallback: function(row, data, start, end, display) {
                     var api = this.api();
 
-                    // Remove the formatting to get float data for summation
+                    // Function to remove formatting and convert to float
                     var floatVal = function(i) {
                         if (typeof i === 'string') {
                             return parseFloat(i.replace(/[^\d.-]/g, '')) || 0;
@@ -343,36 +320,22 @@
 
                     // Calculate total hours for the current page/filter
                     var pageTotal = api
-                        .column(5, { page: 'current' })
+                        .column(5, { page: 'current' }) // Column index 5 (Total Hours)
                         .data()
                         .reduce(function(a, b) {
                             return floatVal(a) + floatVal(b);
                         }, 0);
 
-                    // Format the total value for the current page
-                    pageTotalFormatted = pageTotal.toFixed(2);
-
+                    // Format the total value for display
+                    var pageTotalFormatted = pageTotal.toFixed(2);
                     var displayTotal = window.totalAttendanceHours || pageTotalFormatted;
 
-                    $(api.column(4).footer()).html('Total');
-                    $(api.column(5).footer()).html(displayTotal);
+                    // Correctly target footer columns
+                    $(api.column(4).footer()).html('<strong>Total</strong>'); // "Total" text in column 5
+                    $(api.column(5).footer()).html(`<strong>${displayTotal}</strong>`); // Total hours in column 6
                 },
-                drawCallback: function() {
-                    if (this.api().data().length === 0) {
-                        if ($('.totalTd').length > 0) {
-                            $('.totalTd').filter(function() {
-                                return $(this).text() === 'Total';
-                            }).next().text(window.totalAttendanceHours || '0.00');
-                        }
-                    }
-                },
-                language: {
-                    emptyTable: "No attendance records found",
-                    zeroRecords: "No matching records found"
-                },
-                initComplete: function() {
 
-                }
+
             });
         }
 
@@ -383,7 +346,7 @@
 
             // Ensure DataTable is initialized
             if ($.fn.DataTable.isDataTable('#attendanceTable')) {
-                $('#attendanceTable').DataTable().ajax.reload();
+                attendanceTable.ajax.reload();
             }
         });
 

@@ -30,12 +30,12 @@
                                     type="radio"> --}}
                             <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-2"
                                 id="fromToRadio">
-                            <input class="datepicker  input  rounded h-25px ms-2" id="from_date">
+                            <input class="datetimepicker-input  input  rounded h-25px ms-2" id="from_date">
                         </div>
                     </div>
                     <div class="col  ">
                         <label class="my-0 ms-2">To </label>
-                        <input class="datepicker input  rounded h-25px" id="to_date">
+                        <input class="datetimepicker-input input  rounded h-25px" id="to_date">
                     </div>
                     <div class="col ">
                         <div>

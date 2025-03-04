@@ -992,138 +992,407 @@ class StaffController extends Controller
 
     }
 
-    public function edit($id)
-    {
-        $id = Crypt::decrypt($id);
-
-        // if (\Auth::user()->can('Edit Employee')) {
-        $documents = Document::where('created_by', \Auth::user()->id)->get();
-        $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-        $departments = Department::get()->pluck('name', 'id');
-        $positionName = Department::get()->pluck('name', 'id');
-        //$designations = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-        $employee = Employee::find($id);
-
-        $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
-        $assets = Asset::where('employee_id', '=', $id)->get();
-        $userDetail = Employee::with('user', 'airports')->find($id);
-        // Employee Leave Request
-        $user = \Auth::user();
-
-        $pendingLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('status', 'Pending')
-            ->where('level', 1)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-        $pendingApprovalDeclineLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('final_approver', $user->id);
-        })
-            ->where(function ($query) {
-                $query->where('status', 'Approved')
-                    ->orWhere('status', 'Declined');
-            })
-            ->where('level', 1)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $reviewOverridenLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('final_approver', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('level', 3)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $inlineLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('final_approver', $user->id);
-        })
-            ->where('status', 'Pending')
-            ->where('level', 1)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $approvedLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('final_approver', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('status', 'Approved')
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $finalApprovalApprovedLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('final_approver', $user->id);
-        })
-            ->where('status', 'Approved')
-            ->where('level', 2)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $declinedLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('final_approver', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('status', 'Declined')
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $finalApprovalDeclinedLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('final_approver', $user->id);
-        })
-            ->where('status', 'Declined')
-            ->where('level', 2)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $voidLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('final_approver', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('status', 'Cancelled')
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-        $allLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('final_approver', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-
-
-
-        $designations = Position::get()->pluck('name', 'id');
-        // dd($designations);
-        $reportto = Employee::with('user')->where('id', $userDetail->report_id)->first();
-
-        $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '=', null)
-            ->where('to_date_time', '=', null)
-            ->orderByRaw("FIELD(days, 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')")
-            ->orderBy('time_index')
-            ->get();
-
-        $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '!=', null)
-            ->orwhere('to_date_time', '!=', null)
-            ->orderBy('time_index')
-            ->get();
-        //     dd($employeenotavailabilityDate,$id);
-        $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)
-            ->where(function ($query) {
-                $query->where('from_date_time', '!=', null)
-                    ->orWhere('to_date_time', '!=', null);
-            })
-            ->orderBy('time_index')
-            ->get();
-        // dd($employeenotavailabilityDate,$id);
-        $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
-
+//    public function edit($id)
+//    {
+//        $id = Crypt::decrypt($id);
+//
+//        // if (\Auth::user()->can('Edit Employee')) {
+//        $documents = Document::where('created_by', \Auth::user()->id)->get();
+//        $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+//        $departments = Department::get()->pluck('name', 'id');
+//        $positionName = Department::get()->pluck('name', 'id');
+//        //$designations = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+//        $employee = Employee::find($id);
+//
+//        $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
+//        $assets = Asset::where('employee_id', '=', $id)->get();
+//        $userDetail = Employee::with('user', 'airports')->find($id);
+//        // Employee Leave Request
+//        $user = \Auth::user();
+//
+//        $pendingLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('leave_approved_by', $user->id)
+//                ->orWhere('leave_override', $user->id);
+//        })
+//            ->where('status', 'Pending')
+//            ->where('level', 1)
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//        $pendingApprovalDeclineLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('final_approver', $user->id);
+//        })
+//            ->where(function ($query) {
+//                $query->where('status', 'Approved')
+//                    ->orWhere('status', 'Declined');
+//            })
+//            ->where('level', 1)
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//        $reviewOverridenLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('leave_approved_by', $user->id)
+//                ->orWhere('final_approver', $user->id)
+//                ->orWhere('leave_override', $user->id);
+//        })
+//            ->where('level', 3)
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//        $inlineLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('final_approver', $user->id);
+//        })
+//            ->where('status', 'Pending')
+//            ->where('level', 1)
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//        $approvedLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('leave_approved_by', $user->id)
+//                ->orWhere('final_approver', $user->id)
+//                ->orWhere('leave_override', $user->id);
+//        })
+//            ->where('status', 'Approved')
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//        $finalApprovalApprovedLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('final_approver', $user->id);
+//        })
+//            ->where('status', 'Approved')
+//            ->where('level', 2)
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//        $declinedLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('leave_approved_by', $user->id)
+//                ->orWhere('final_approver', $user->id)
+//                ->orWhere('leave_override', $user->id);
+//        })
+//            ->where('status', 'Declined')
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//        $finalApprovalDeclinedLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('final_approver', $user->id);
+//        })
+//            ->where('status', 'Declined')
+//            ->where('level', 2)
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//        $voidLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('leave_approved_by', $user->id)
+//                ->orWhere('final_approver', $user->id)
+//                ->orWhere('leave_override', $user->id);
+//        })
+//            ->where('status', 'Cancelled')
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//        $allLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('leave_approved_by', $user->id)
+//                ->orWhere('final_approver', $user->id)
+//                ->orWhere('leave_override', $user->id);
+//        })
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//
+//
+//
+//        $designations = Position::get()->pluck('name', 'id');
+//        // dd($designations);
+//        $reportto = Employee::with('user')->where('id', $userDetail->report_id)->first();
+//
+//        $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '=', null)
+//            ->where('to_date_time', '=', null)
+//            ->orderByRaw("FIELD(days, 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')")
+//            ->orderBy('time_index')
+//            ->get();
+//
+//        $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '!=', null)
+//            ->orwhere('to_date_time', '!=', null)
+//            ->orderBy('time_index')
+//            ->get();
+//        //     dd($employeenotavailabilityDate,$id);
+//        $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)
+//            ->where(function ($query) {
+//                $query->where('from_date_time', '!=', null)
+//                    ->orWhere('to_date_time', '!=', null);
+//            })
+//            ->orderBy('time_index')
+//            ->get();
+//        // dd($employeenotavailabilityDate,$id);
+//        $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
+//
+////        $allLeaveQuery = LocalLeave::query()
+////            ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+////            ->where('hrm_leaves.employee_id', $id)
+////            ->select('hrm_leaves.*', \DB::raw('MAX(leave_approvals.leave_approved_by) as leave_approved_by')) // Using MAX to handle the non-aggregated column
+////            ->withTrashed()
+////            ->groupBy('hrm_leaves.id'); // Group by hrm_leaves.id to ensure unique results
+////
+////        $allLeave = $allLeaveQuery->get(); // Execute the query and retrieve the results
+//
+//        $airports = DB::table('airports')->where('handling_airport', 1)->get();
+//        $companies = Company::where('status', 1)->get();
+//
+//        $employees_airport = Employee::whereHas('airports', function ($query) {
+//            $query->where('handling_airport', 1);
+//        })->with('airports')->get();
+//
+//        $allAirports = Airport::where('handling_airport', 1)
+//            ->orwhere('handling_airport', 2)->get();
+//        $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
+//        $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
+//
+//        $reportToPositionId = $userDetail->report_id;
+//
+//        //   Fetch employees reporting to these positions
+//        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)
+//            // ->where('user_id','!=',$id)
+//            ->first();
+//        $leavetypes = LeaveType::get();
+//        $day_off = EmployeeOffDay::where('employee_id', $id)->first();
+//        $user = \Auth::user();
+//
+//
+//        if ($user->type === 'user') {
+//            return view('pages.apps.hr-module.staff-list.user-profile.user-view-profile', compact(
+//                'positionName',
+//                'employeesReportingTo',
+//                'employeeassets',
+//                'users',
+//                'allAirports',
+//                'employees_airport',
+//                'companies',
+//                'reportto',
+//                'airports',
+//                'leaves',
+//                'employeenotavailability',
+//                'employeenotavailabilityDate',
+//                'userDetail',
+//                'assets',
+//                'employee',
+//                'employeesId',
+//                'branches',
+//                'departments',
+//                'designations',
+//                'documents',
+//                'leavetypes',
+//                'pendingLeaves',
+//                'pendingApprovalDeclineLeaves',
+//                'reviewOverridenLeaves',
+//                'inlineLeaves',
+//                'approvedLeaves',
+//                'declinedLeaves',
+//                'voidLeaves',
+//                'allLeaves',
+//                'finalApprovalApprovedLeaves',
+//                'finalApprovalDeclinedLeaves',
+//                'day_off'
+//            ));
+//        } elseif ($user->type === 'roaster') {
+//            return view('pages.apps.hr-module.staff-list.roaster-profile.roaster-view-profile', compact(
+//                'positionName',
+//                'employeesReportingTo',
+//                'employeeassets',
+//                'users',
+//                'allAirports',
+//                'employees_airport',
+//                'companies',
+//                'reportto',
+//                'airports',
+//                'leaves',
+//                'employeenotavailability',
+//                'employeenotavailabilityDate',
+//                'userDetail',
+//                'assets',
+//                'employee',
+//                'employeesId',
+//                'branches',
+//                'departments',
+//                'designations',
+//                'documents',
+//                'leavetypes',
+//                'pendingLeaves',
+//                'pendingApprovalDeclineLeaves',
+//                'reviewOverridenLeaves',
+//                'inlineLeaves',
+//                'approvedLeaves',
+//                'declinedLeaves',
+//                'voidLeaves',
+//                'allLeaves',
+//                'finalApprovalApprovedLeaves',
+//                'finalApprovalDeclinedLeaves',
+//                'day_off'
+//            ));
+//        } else {
+//            return view('pages.apps.hr-module.staff-list.edit', compact(
+//                'positionName',
+//                'employeesReportingTo',
+//                'employeeassets',
+//                'users',
+//                'allAirports',
+//                'employees_airport',
+//                'companies',
+//                'reportto',
+//                'airports',
+//                'leaves',
+//                'employeenotavailability',
+//                'employeenotavailabilityDate',
+//                'userDetail',
+//                'assets',
+//                'employee',
+//                'employeesId',
+//                'branches',
+//                'departments',
+//                'designations',
+//                'documents',
+//                'leavetypes',
+//                'pendingLeaves',
+//                'pendingApprovalDeclineLeaves',
+//                'reviewOverridenLeaves',
+//                'inlineLeaves',
+//                'approvedLeaves',
+//                'declinedLeaves',
+//                'voidLeaves',
+//                'allLeaves',
+//                'finalApprovalApprovedLeaves',
+//                'finalApprovalDeclinedLeaves',
+//                'day_off'
+//            ));
+//        }
+//    }
+//    public function userProile($id)
+//    {
+//        // return view('pages.apps.hr-module.staff-profile.user-profile');
+//        $id = Crypt::decrypt($id);
+//
+//        // if (\Auth::user()->can('Edit Employee')) {
+//        $documents = Document::where('created_by', \Auth::user()->id)->get();
+//        $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+//        $departments = Department::get()->pluck('name', 'id');
+//        $positionName = Department::get()->pluck('name', 'id');
+//        //$designations = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+//        $employee = Employee::find($id);
+//
+//        $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
+//        $assets = Asset::where('employee_id', '=', $id)->get();
+//        $userDetail = Employee::with('user', 'airports')->find($id);
+//        // Employee Leave Request
+//        $user = \Auth::user();
+//
+//        $pendingLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('leave_approved_by', $user->id)
+//                ->orWhere('leave_override', $user->id);
+//        })
+//            ->where('status', 'Pending')
+//            ->where('level', 1)
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//        $pendingApprovalDeclineLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('final_approver', $user->id);
+//        })
+//            ->where(function ($query) {
+//                $query->where('status', 'Approved')
+//                    ->orWhere('status', 'Declined');
+//            })
+//            ->where('level', 1)
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//        $reviewOverridenLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('leave_approved_by', $user->id)
+//                ->orWhere('final_approver', $user->id)
+//                ->orWhere('leave_override', $user->id);
+//        })
+//            ->where('level', 3)
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//        $inlineLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('final_approver', $user->id);
+//        })
+//            ->where('status', 'Pending')
+//            ->where('level', 1)
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//        $approvedLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('leave_approved_by', $user->id)
+//                ->orWhere('final_approver', $user->id)
+//                ->orWhere('leave_override', $user->id);
+//        })
+//            ->where('status', 'Approved')
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//        $finalApprovalApprovedLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('final_approver', $user->id);
+//        })
+//            ->where('status', 'Approved')
+//            ->where('level', 2)
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//        $declinedLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('leave_approved_by', $user->id)
+//                ->orWhere('final_approver', $user->id)
+//                ->orWhere('leave_override', $user->id);
+//        })
+//            ->where('status', 'Declined')
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//        $finalApprovalDeclinedLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('final_approver', $user->id);
+//        })
+//            ->where('status', 'Declined')
+//            ->where('level', 2)
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//        $voidLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('leave_approved_by', $user->id)
+//                ->orWhere('final_approver', $user->id)
+//                ->orWhere('leave_override', $user->id);
+//        })
+//            ->where('status', 'Cancelled')
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//        $allLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('leave_approved_by', $user->id)
+//                ->orWhere('final_approver', $user->id)
+//                ->orWhere('leave_override', $user->id);
+//        })
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
+//
+//        // End Employee Leave Request
+//
+//        // Show Attandanc
+//        //            $attendances = Attendance::where('employee_id', $id)
+//        //                ->with(['employee']) // Load related data
+//        //                ->get();
+//
+//
+//        $designations = Position::get()->pluck('name', 'id');
+//        // dd($designations);
+//        $reportto = Employee::with('user')->where('id', $userDetail->report_id)->first();
+//
+//        $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '=', null)
+//            ->where('to_date_time', '=', null)
+//            ->orderByRaw("FIELD(days, 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')")
+//            ->orderBy('time_index')
+//            ->get();
+//
+//        $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '!=', null)
+//            ->orwhere('to_date_time', '!=', null)
+//            ->orderBy('time_index')
+//            ->get();
+//
+//        $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
+//
 //        $allLeaveQuery = LocalLeave::query()
 //            ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
 //            ->where('hrm_leaves.employee_id', $id)
@@ -1132,336 +1401,67 @@ class StaffController extends Controller
 //            ->groupBy('hrm_leaves.id'); // Group by hrm_leaves.id to ensure unique results
 //
 //        $allLeave = $allLeaveQuery->get(); // Execute the query and retrieve the results
-
-        $airports = DB::table('airports')->where('handling_airport', 1)->get();
-        $companies = Company::where('status', 1)->get();
-
-        $employees_airport = Employee::whereHas('airports', function ($query) {
-            $query->where('handling_airport', 1);
-        })->with('airports')->get();
-
-        $allAirports = Airport::where('handling_airport', 1)
-            ->orwhere('handling_airport', 2)->get();
-        $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
-        $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
-
-        $reportToPositionId = $userDetail->report_id;
-
-        //   Fetch employees reporting to these positions
-        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)
-            // ->where('user_id','!=',$id)
-            ->first();
-        $leavetypes = LeaveType::get();
-        $day_off = EmployeeOffDay::where('employee_id', $id)->first();
-        $user = \Auth::user();
-
-
-        if ($user->type === 'user') {
-            return view('pages.apps.hr-module.staff-list.user-profile.user-view-profile', compact(
-                'positionName',
-                'employeesReportingTo',
-                'employeeassets',
-                'users',
-                'allAirports',
-                'employees_airport',
-                'companies',
-                'reportto',
-                'airports',
-                'leaves',
-                'employeenotavailability',
-                'employeenotavailabilityDate',
-                'userDetail',
-                'assets',
-                'employee',
-                'employeesId',
-                'branches',
-                'departments',
-                'designations',
-                'documents',
-                'leavetypes',
-                'pendingLeaves',
-                'pendingApprovalDeclineLeaves',
-                'reviewOverridenLeaves',
-                'inlineLeaves',
-                'approvedLeaves',
-                'declinedLeaves',
-                'voidLeaves',
-                'allLeaves',
-                'finalApprovalApprovedLeaves',
-                'finalApprovalDeclinedLeaves',
-                'day_off'
-            ));
-        } elseif ($user->type === 'roaster') {
-            return view('pages.apps.hr-module.staff-list.roaster-profile.roaster-view-profile', compact(
-                'positionName',
-                'employeesReportingTo',
-                'employeeassets',
-                'users',
-                'allAirports',
-                'employees_airport',
-                'companies',
-                'reportto',
-                'airports',
-                'leaves',
-                'employeenotavailability',
-                'employeenotavailabilityDate',
-                'userDetail',
-                'assets',
-                'employee',
-                'employeesId',
-                'branches',
-                'departments',
-                'designations',
-                'documents',
-                'leavetypes',
-                'pendingLeaves',
-                'pendingApprovalDeclineLeaves',
-                'reviewOverridenLeaves',
-                'inlineLeaves',
-                'approvedLeaves',
-                'declinedLeaves',
-                'voidLeaves',
-                'allLeaves',
-                'finalApprovalApprovedLeaves',
-                'finalApprovalDeclinedLeaves',
-                'day_off'
-            ));
-        } else {
-            return view('pages.apps.hr-module.staff-list.edit', compact(
-                'positionName',
-                'employeesReportingTo',
-                'employeeassets',
-                'users',
-                'allAirports',
-                'employees_airport',
-                'companies',
-                'reportto',
-                'airports',
-                'leaves',
-                'employeenotavailability',
-                'employeenotavailabilityDate',
-                'userDetail',
-                'assets',
-                'employee',
-                'employeesId',
-                'branches',
-                'departments',
-                'designations',
-                'documents',
-                'leavetypes',
-                'pendingLeaves',
-                'pendingApprovalDeclineLeaves',
-                'reviewOverridenLeaves',
-                'inlineLeaves',
-                'approvedLeaves',
-                'declinedLeaves',
-                'voidLeaves',
-                'allLeaves',
-                'finalApprovalApprovedLeaves',
-                'finalApprovalDeclinedLeaves',
-                'day_off'
-            ));
-        }
-    }
-    public function userProile($id)
-    {
-        // return view('pages.apps.hr-module.staff-profile.user-profile');
-        $id = Crypt::decrypt($id);
-
-        // if (\Auth::user()->can('Edit Employee')) {
-        $documents = Document::where('created_by', \Auth::user()->id)->get();
-        $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-        $departments = Department::get()->pluck('name', 'id');
-        $positionName = Department::get()->pluck('name', 'id');
-        //$designations = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-        $employee = Employee::find($id);
-
-        $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
-        $assets = Asset::where('employee_id', '=', $id)->get();
-        $userDetail = Employee::with('user', 'airports')->find($id);
-        // Employee Leave Request
-        $user = \Auth::user();
-
-        $pendingLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('status', 'Pending')
-            ->where('level', 1)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-        $pendingApprovalDeclineLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('final_approver', $user->id);
-        })
-            ->where(function ($query) {
-                $query->where('status', 'Approved')
-                    ->orWhere('status', 'Declined');
-            })
-            ->where('level', 1)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $reviewOverridenLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('final_approver', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('level', 3)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $inlineLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('final_approver', $user->id);
-        })
-            ->where('status', 'Pending')
-            ->where('level', 1)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $approvedLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('final_approver', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('status', 'Approved')
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $finalApprovalApprovedLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('final_approver', $user->id);
-        })
-            ->where('status', 'Approved')
-            ->where('level', 2)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $declinedLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('final_approver', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('status', 'Declined')
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $finalApprovalDeclinedLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('final_approver', $user->id);
-        })
-            ->where('status', 'Declined')
-            ->where('level', 2)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $voidLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('final_approver', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('status', 'Cancelled')
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-        $allLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('final_approver', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        // End Employee Leave Request
-
-        // Show Attandanc
-        //            $attendances = Attendance::where('employee_id', $id)
-        //                ->with(['employee']) // Load related data
-        //                ->get();
-
-
-        $designations = Position::get()->pluck('name', 'id');
-        // dd($designations);
-        $reportto = Employee::with('user')->where('id', $userDetail->report_id)->first();
-
-        $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '=', null)
-            ->where('to_date_time', '=', null)
-            ->orderByRaw("FIELD(days, 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')")
-            ->orderBy('time_index')
-            ->get();
-
-        $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '!=', null)
-            ->orwhere('to_date_time', '!=', null)
-            ->orderBy('time_index')
-            ->get();
-
-        $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
-
-        $allLeaveQuery = LocalLeave::query()
-            ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
-            ->where('hrm_leaves.employee_id', $id)
-            ->select('hrm_leaves.*', \DB::raw('MAX(leave_approvals.leave_approved_by) as leave_approved_by')) // Using MAX to handle the non-aggregated column
-            ->withTrashed()
-            ->groupBy('hrm_leaves.id'); // Group by hrm_leaves.id to ensure unique results
-
-        $allLeave = $allLeaveQuery->get(); // Execute the query and retrieve the results
-
-        $airports = DB::table('airports')->where('handling_airport', 1)->get();
-        $companies = Company::where('status', 1)->get();
-
-        $employees_airport = Employee::whereHas('airports', function ($query) {
-            $query->where('handling_airport', 1);
-        })->with('airports')->get();
-        $allAirports = Airport::where('handling_airport', 1)->get();
-        $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
-        $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
-
-        $reportToPositionId = $userDetail->report_id;
-
-        //   Fetch employees reporting to these positions
-        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)
-            // ->where('user_id','!=',$id)
-            ->first();
-        // dd($employeesReportingTo);
-
-        $leavetypes = LeaveType::get();
-
-        $day_off = EmployeeOffDay::where('employee_id', $id)->first();
-        return view('pages.apps.hr-module.staff-profile.user-profile', compact(
-            'positionName',
-            'allLeave',
-            'employeesReportingTo',
-            'employeeassets',
-            'users',
-            'allAirports',
-            'employees_airport',
-            'companies',
-            'reportto',
-            'airports',
-            'leaves',
-            'employeenotavailability',
-            'employeenotavailabilityDate',
-            'userDetail',
-            'assets',
-            'employee',
-            'employeesId',
-            'branches',
-            'departments',
-            'designations',
-            'documents',
-            'leavetypes',
-            'pendingLeaves',
-            'pendingApprovalDeclineLeaves',
-            'reviewOverridenLeaves',
-            'inlineLeaves',
-            'approvedLeaves',
-            'declinedLeaves',
-            'voidLeaves',
-            'allLeaves',
-            'finalApprovalApprovedLeaves',
-            'finalApprovalDeclinedLeaves',
-            'day_off'
-        ));
-        // } else {
-        //     return redirect()->back()->with('error', __('Permission denied.'));
-        // }
-    }
+//
+//        $airports = DB::table('airports')->where('handling_airport', 1)->get();
+//        $companies = Company::where('status', 1)->get();
+//
+//        $employees_airport = Employee::whereHas('airports', function ($query) {
+//            $query->where('handling_airport', 1);
+//        })->with('airports')->get();
+//        $allAirports = Airport::where('handling_airport', 1)->get();
+//        $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
+//        $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
+//
+//        $reportToPositionId = $userDetail->report_id;
+//
+//        //   Fetch employees reporting to these positions
+//        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)
+//            // ->where('user_id','!=',$id)
+//            ->first();
+//        // dd($employeesReportingTo);
+//
+//        $leavetypes = LeaveType::get();
+//
+//        $day_off = EmployeeOffDay::where('employee_id', $id)->first();
+//        return view('pages.apps.hr-module.staff-profile.user-profile', compact(
+//            'positionName',
+//            'allLeave',
+//            'employeesReportingTo',
+//            'employeeassets',
+//            'users',
+//            'allAirports',
+//            'employees_airport',
+//            'companies',
+//            'reportto',
+//            'airports',
+//            'leaves',
+//            'employeenotavailability',
+//            'employeenotavailabilityDate',
+//            'userDetail',
+//            'assets',
+//            'employee',
+//            'employeesId',
+//            'branches',
+//            'departments',
+//            'designations',
+//            'documents',
+//            'leavetypes',
+//            'pendingLeaves',
+//            'pendingApprovalDeclineLeaves',
+//            'reviewOverridenLeaves',
+//            'inlineLeaves',
+//            'approvedLeaves',
+//            'declinedLeaves',
+//            'voidLeaves',
+//            'allLeaves',
+//            'finalApprovalApprovedLeaves',
+//            'finalApprovalDeclinedLeaves',
+//            'day_off'
+//        ));
+//        // } else {
+//        //     return redirect()->back()->with('error', __('Permission denied.'));
+//        // }
+//    }
 
     public function modulepermission($id)
     {
@@ -2489,11 +2489,10 @@ class StaffController extends Controller
         $employee = Employee::find($id);
 
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
-        $assets = Asset::where('employee_id', '=', $id)->get();
         $userDetail = Employee::with('user', 'airports')->find($id);
         $airlines = Airline::all();
 
-
+        $licenseApprovals  = LicenseApproval::select('id', 'name')->get();
 
 
         $designations = Position::get()->pluck('name', 'id');
@@ -2518,17 +2517,7 @@ class StaffController extends Controller
             })
             ->orderBy('time_index')
             ->get();
-        // dd($employeenotavailabilityDate,$id);
-        $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
 
-        $allLeaveQuery = LocalLeave::query()
-            ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
-            ->where('hrm_leaves.employee_id', $id)
-            ->select('hrm_leaves.*', \DB::raw('MAX(leave_approvals.leave_approved_by) as leave_approved_by')) // Using MAX to handle the non-aggregated column
-            ->withTrashed()
-            ->groupBy('hrm_leaves.id'); // Group by hrm_leaves.id to ensure unique results
-
-        $allLeave = $allLeaveQuery->get(); // Execute the query and retrieve the results
 
         $airports = DB::table('airports')->where('handling_airport', 1)->get();
         $companies = Company::where('status', 1)->get();
@@ -2567,25 +2556,13 @@ class StaffController extends Controller
             'userDetail' => $data['userDetail'],
         ];
 
-        $lcdata = $this->hrLicenseApprovals(Crypt::encrypt($id));
 
-        $lcAproval = [
-            'licenseApprovals' => $lcdata['licenseApprovals'],
-            'attachLicenses' => $lcdata['attachLicenses'],
-        ];
-
-
-        $staffroster = $this->staffRosterHour(Crypt::encrypt($id));
-        $staffrosterdata = [
-            'rosterEmployees' => $staffroster['rosterEmployees'],
-        ];
 
         $handlingairports = DB::table('airports')->where('handling_airport', 1)->get();
 
         if ($user->type === 'user') {
             return view('pages.apps.hr-module.staff-list.user-profile.user-view-profile', compact(
                 'positionName',
-                'allLeave',
                 'employeesReportingTo',
                 'employeeassets',
                 'users',
@@ -2594,11 +2571,9 @@ class StaffController extends Controller
                 'companies',
                 'reportto',
                 'airports',
-                'leaves',
                 'employeenotavailability',
                 'employeenotavailabilityDate',
                 'userDetail',
-                'assets',
                 'employee',
                 'employeesId',
                 'branches',
@@ -2606,12 +2581,12 @@ class StaffController extends Controller
                 'designations',
                 'documents',
                 'leavetypes',
-                'day_off'
+                'day_off',
+                'licenseApprovals'
             ));
         } elseif ($user->type === 'roaster') {
             return view('pages.apps.hr-module.staff-list.roaster-profile.roaster-view-profile', compact(
                 'positionName',
-                'allLeave',
                 'employeesReportingTo',
                 'employeeassets',
                 'users',
@@ -2620,11 +2595,9 @@ class StaffController extends Controller
                 'companies',
                 'reportto',
                 'airports',
-                'leaves',
                 'employeenotavailability',
                 'employeenotavailabilityDate',
                 'userDetail',
-                'assets',
                 'employee',
                 'employeesId',
                 'branches',
@@ -2632,13 +2605,13 @@ class StaffController extends Controller
                 'designations',
                 'documents',
                 'leavetypes',
-                'day_off'
+                'day_off',
+                'licenseApprovals'
             ));
         } else {
             return view('pages.apps.hr-module.staff-list.staffprofile', array_merge(
                 compact(
                     'positionName',
-                    'allLeave',
                     'employeesReportingTo',
                     'employeeassets',
                     'users',
@@ -2647,11 +2620,9 @@ class StaffController extends Controller
                     'companies',
                     'reportto',
                     'airports',
-                    'leaves',
                     'employeenotavailability',
                     'employeenotavailabilityDate',
                     'userDetail',
-                    'assets',
                     'employee',
                     'employeesId',
                     'branches',
@@ -2661,14 +2632,74 @@ class StaffController extends Controller
                     'leavetypes',
                     'day_off',
                     'handlingairports',
-                    'airlines'
+                    'airlines',
+                    'licenseApprovals'
                 ),
                 $staffserviceData,
-                $lcAproval,
-                $staffrosterdata
+
             ));
         }
         // return view('pages.apps.hr-module.staff-list.staffprofile', compact('userDetail', 'employee', 'employeesId', 'employeesReportingTo', 'readAndSigns'));
+    }
+
+
+    public function getLeaveEntitlementData(Request $request)
+    {
+        $user_id = Auth::user()->id;
+        $employee_id = Employee::where('user_id', $user_id)->first()->id;
+
+        $leaves = LocalLeave::where('employee_id', $employee_id)
+            ->with(['employees', 'leaveType'])
+            ->get();
+
+        $leaveData = [];
+        $previousBalances = [];
+
+        foreach ($leaves as $leave) {
+            $year = \Carbon\Carbon::parse($leave->created_at)->format('Y');
+            $leaveType = $leave->leave_type_id;
+
+            if (!isset($previousBalances[$leaveType])) {
+                $previousBalances[$leaveType] = 0;
+            }
+
+            if (!isset($leaveData[$year][$leaveType])) {
+                $leaveData[$year][$leaveType] = [
+                    'year' => $year,
+                    'entitlement' => $leave->leaveType->days ?? 0,
+                    'leave_type' => $leave->leaveType->title ?? '-',
+                    'pending' => 0,
+                    'used' => 0,
+                    'carry_forward' => $previousBalances[$leaveType],
+                    'balance' => 0,
+                ];
+            }
+
+            if ($leave->status == 'Approved') {
+                $leaveData[$year][$leaveType]['used'] += $leave->total_leave_days;
+            } else {
+                $leaveData[$year][$leaveType]['pending'] += $leave->total_leave_days;
+            }
+
+            $leaveData[$year][$leaveType]['balance'] =
+                $leaveData[$year][$leaveType]['entitlement']
+                - $leaveData[$year][$leaveType]['used']
+                + $leaveData[$year][$leaveType]['carry_forward'];
+
+            $previousBalances[$leaveType] = $leaveData[$year][$leaveType]['balance'];
+        }
+
+        // Flatten the array for DataTables
+        $flattenedData = [];
+        foreach ($leaveData as $year => $types) {
+            foreach ($types as $type) {
+                $flattenedData[] = $type;
+            }
+        }
+
+        return DataTables::of($flattenedData)
+            ->addIndexColumn()
+            ->make(true);
     }
 
     public function getEmployeeAirlineAirports(Request $request, $id)

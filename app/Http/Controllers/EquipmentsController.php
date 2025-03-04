@@ -721,6 +721,7 @@ if ($EquipmentsAssign) {
 
         $equipments = EquipmentAssignment::where('employee_id', $employee_id)
             ->with(['equipment', 'employee', 'department', 'position'])
+            ->where('accountability', 'no')
             ->get();
 
         return datatables()->of($equipments)
@@ -788,6 +789,105 @@ if ($EquipmentsAssign) {
             ->make(true);
 
     }
+
+    public function getAccountableEquipment()
+    {
+
+        $user_id = Auth::user()->id;
+        $employee_id = Employee::where('user_id', $user_id)->first()->id;
+
+        $equipments = EquipmentAssignment::where('employee_id', $employee_id)
+            ->with(['equipment', 'employee', 'department', 'position'])
+            ->where('accountability', 'yes')
+            ->get();
+
+        return datatables()->of($equipments)
+            ->addIndexColumn() // Adds automatic numbering
+            ->addColumn('equipment_id', function ($row) {
+                return $row->equipment->equipment_id ?? '-';
+            })
+            ->addColumn('equipment_type', function ($row) {
+                return $row->equipment->equipmentType->name ?? '-';
+            })
+            ->addColumn('equipment_name', function ($row) {
+                return $row->equipment->equipment_name ?? '-';
+            })
+            ->addColumn('model', function ($row) {
+                return $row->equipment->model ?? '-';
+            })
+            ->addColumn('serial_number', function ($row) {
+                return $row->equipment->serial_number ?? '-';
+            })
+            ->addColumn('registration_number', function ($row) {
+                return $row->equipment->registration_number ?? '-';
+            })
+            ->addColumn('purchase_date', function ($row) {
+                return $row->equipment->purchase_date ? date('d-M-y', strtotime($row->equipment->purchase_date)) : '-';
+            })
+            ->addColumn('assigned_by', function ($row) {
+                return optional(Employee::find($row->equipment->authorised_by))->name ?? '-';
+            })
+            ->addColumn('attachment', function ($row) {
+                $fileName = $row->equipment->registration_number;
+                if ($fileName && Storage::exists("attachments/{$fileName}")) {
+                    return '<img src="' . asset("storage/attachments/{$fileName}") . '" alt="Attachment" class="img-fluid" style="max-width: 100px; height: auto;">';
+                }
+                return '-';
+            })
+            ->addColumn('last_maintenance_date', function ($row) {
+                return $row->equipment->last_maintenance_date ? date('d-M-y', strtotime($row->equipment->last_maintenance_date)) : '-';
+            })
+            ->addColumn('maintenance_schedule', function ($row) {
+                return $row->equipment->maintenance_schedule ?? '-';
+            })
+            ->addColumn('condition', function ($row) {
+                return $row->equipment->condition ?? '-';
+            })
+            ->addColumn('tracking_number', function ($row) {
+                return $row->equipment->tracking_number ?? '-';
+            })
+            ->addColumn('status', function ($row) {
+                return $row->equipment->status ?? '-';
+            })
+
+            ->addColumn('action', function ($row) {
+                return '<div class="btn-group btn-group-sm" role="group">
+                <button class="editBtn rounded w-80px accountableEdit"
+                        data-bs-target="#markMaintainance"
+                        data-bs-toggle="modal"
+                        data-id="' . $row->id . '">Edit</button>
+            </div>';
+            })
+
+            ->rawColumns(['attachment', 'action']) // Ensures raw HTML is rendered
+            ->make(true);
+    }
+
+    public function equipmentMarkMaintenance(Request $request)
+    {
+        $assignment = EquipmentAssignment::where('id', $request->equipment_id)->select('equipment_id')->first();
+
+        $equipment = Equipment::where('id', $assignment->equipment_id)->first();
+        $equipment->last_maintenance_date = $request->last_maintenance_date;
+        $equipment->maintenance_schedule = $request->maintenance_schedule;
+        $equipment->condition = $request->condition;
+        $equipment->tracking_number = $request->tracking_number;
+        $equipment->status = $request->status;
+        $equipment->save();
+
+        Flasher::addSuccess('Equipment maintenance details updated successfully!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
+
+
+    }
+
+
+
+
 
     public function storeEquipmentMarkHours(Request $request)
     {
