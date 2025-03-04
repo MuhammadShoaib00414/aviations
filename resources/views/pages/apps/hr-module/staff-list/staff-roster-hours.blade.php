@@ -20,50 +20,24 @@
 
         <div class="card p-5">
             <form id="dateRangeForm">
-                <div class="row align-items-center">
-                    {{-- <div class="col-lg-2 col-sm-6">
-                            <label class="ps-2 mb-0 w-60px">Period</label>
-                            <select id="period" class="input rounded h-25px">
-                                <option selected="" disabled="">Select Period</option>
-                                <option value="1">Period 1</option>
-                                <option value="2">Period 2</option>
-                                <option value="3">Period 3</option>
-                                <option value="4">Period 4</option>
-                            </select>
-                        </div>
-                        <div class="col-lg-2 col-sm-6">
-                            <label class="ps-2 mb-0 w-50px">From</label>
-                            <div class="input-group">
-                                <input type="text" id="from_date" name="from_date" autocomplete="off"
-                                    class="datetimepicker-input input rounded h-25px">
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-6">
-                            <label class="ps-2 mb-0 w-50px">To</label>
-                            <div class="input-group">
-                                <input type="text" id="to_date" name="to_date" autocomplete="off"
-                                    class="datetimepicker-input input rounded h-25px">
-                            </div>
-                        </div> --}}
-                    <div class="col mt-4 ">
+                <div class="row">
+                    <div class="col">
                         <div>
                             <label class=" fs-7 my-0 ms-lg-9">From</label>
                         </div>
                         <div class="d-flex">
                             {{-- <input class="form-check-input w-17px h-15px mt-1-3" id="from_checkbox"
                                     type="radio"> --}}
-                            <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
+                            <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-2"
                                 id="fromToRadio">
                             <input class="datepicker  input  rounded h-25px ms-2" id="from_date">
                         </div>
                     </div>
-                    <div class="col mt-4   ">
+                    <div class="col  ">
                         <label class="my-0 ms-2">To </label>
                         <input class="datepicker input  rounded h-25px" id="to_date">
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col mt-4  ">
+                    <div class="col ">
                         <div>
                             <label class=" fs-7 my-0 ms-lg-9">Year</label>
                         </div>
@@ -71,7 +45,7 @@
                         $currentYear = date('Y');
                         ?>
                         <div class="d-flex">
-                            <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
+                            <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-2 me-3"
                                 id="fromToRadioyear" checked>
                             <select name="year" id="yearSelect" class="input rounded h-25px">
                                 <option value="" selected disabled>Select Year</option>
@@ -81,7 +55,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col mt-4  ">
+                    <div class="col ">
                         <div>
                             <label class=" fs-7 my-0 ms-2">Month</label>
                         </div>
@@ -103,7 +77,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col mt-4   ">
+                    <div class="col  ">
                         <div>
                             <label class=" fs-7 my-0 ms-2">Period</label>
                         </div>
@@ -113,7 +87,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col-lg-6 col-sm-6 mt-3">
+                    <div class="col mt-3">
                         <button type="submit" class="submitButton float-end mb-0">Submit</button>
                     </div>
                 </div>
@@ -139,15 +113,9 @@
             <div class="tab-content ">
                 <div class="tab-pane fade show active " id="roster" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row">
-                        <div class="col ms-0 searchCol">
-                            <div class="d-flex align-items-center position-relative my-1">
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-4" placeholder="Search ">
-                            </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
+                        <div class="col mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
                                     data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
@@ -159,20 +127,18 @@
                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                                     data-kt-menu="true">
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                            clipboard</a>
+                                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
+                                            Clipboard</button>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                            Excel</a>
+                                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to
+                                            Excel</button>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                            CSV</a>
+                                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                            PDF</a>
+                                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                                     </div>
                                 </div>
 
@@ -207,15 +173,9 @@
                 </div>
                 <div class="tab-pane fade " id="office" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row">
-                        <div class="col ms-0 searchCol">
-                            <div class="d-flex align-items-center position-relative my-1">
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-4" placeholder="Search ">
-                            </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
+                        <div class="col mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm  me-3"
+                                <button type="button" class="btn btn-primary btn-sm"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
@@ -279,15 +239,9 @@
                 </div>
                 <div class="tab-pane fade " id="total" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row">
-                        <div class="col ms-0 searchCol">
-                            <div class="d-flex align-items-center position-relative my-1">
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-4" placeholder="Search ">
-                            </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
+                        <div class="col mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm  me-3"
+                                <button type="button" class="btn btn-primary btn-sm"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
@@ -299,20 +253,20 @@
                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                                     data-kt-menu="true">
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                            clipboard</a>
+                                        <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
+                                            Clipboard</button>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                            Excel</a>
+                                        <button class="menu-link px-3 tableExportBtns exportExcel2">Export to
+                                            Excel</button>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                            CSV</a>
+                                        <button class="menu-link px-3 tableExportBtns exportCsv2">Export to
+                                            CSV</button>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                            PDF</a>
+                                        <button class="menu-link px-3 tableExportBtns exportPdf2">Export to
+                                            PDF</button>
                                     </div>
                                 </div>
                             </div>
@@ -323,16 +277,16 @@
                             class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
                             <thead class="">
                                 <tr>
-                                    <th colspan="">Total Office Duties Planned Hours</th>
-                                    <th colspan="">Total Office Duties Actual Hours</th>
-                                    <th colspan="">Total Planned Hours</th>
-                                    <th colspan="">Total Actual Hours</th>
-                                    <th colspan="">Total Total Planned Hours</th>
-                                    <th colspan="">Total Total Actual Hours</th>
-                                    <th colspan="">Normal Hours</th>
-                                    <th colspan="">Night Shift (NS)</th>
-                                    <th colspan="">Weekend (WE)</th>
-                                    <th colspan="">Public Holiday (PH)</th>
+                                    <th class="align-middle text-nowrap">Total Office Duties Planned Hours</th>
+                                    <th class="align-middle text-nowrap">Total Office Duties Actual Hours</th>
+                                    <th class="align-middle text-nowrap">Total Planned Hours</th>
+                                    <th class="align-middle text-nowrap">Total Actual Hours</th>
+                                    <th class="align-middle text-nowrap">Total Total Planned Hours</th>
+                                    <th class="align-middle text-nowrap">Total Total Actual Hours</th>
+                                    <th class="align-middle text-nowrap">Normal Hours</th>
+                                    <th class="align-middle text-nowrap">Night Shift (NS)</th>
+                                    <th class="align-middle text-nowrap">Weekend (WE)</th>
+                                    <th class="align-middle text-nowrap">Public Holiday (PH)</th>
 
 
                                 </tr>
@@ -359,14 +313,14 @@
     </div>
 </div>
 <script type="text/javascript">
-//         document.addEventListener("DOMContentLoaded", function () {
-//     const tab = document.querySelector('[href="#rosters-hours"]');
-//  console.log(tab);
-//     tab.addEventListener("shown.bs.tab", function () {
-//         console.log("tab");
-//         loadDutiesData();
-//     });
-// });
+    //         document.addEventListener("DOMContentLoaded", function () {
+    //     const tab = document.querySelector('[href="#rosters-hours"]');
+    //  console.log(tab);
+    //     tab.addEventListener("shown.bs.tab", function () {
+    //         console.log("tab");
+    //         loadDutiesData();
+    //     });
+    // });
     document.addEventListener("DOMContentLoaded", function() {
         const yearSelect = document.getElementById("yearSelect");
         const monthSelect = document.getElementById("monthSelect");
@@ -502,13 +456,15 @@
             loadTotalData(formData);
 
         });
+        var rosterHoursDuties; // Declare globally
 
         function loadDutiesData(formData) {
             if ($.fn.DataTable.isDataTable('#rosterTable')) {
                 $('#rosterTable').DataTable().destroy(); // Destroy previous instance if it exists
             }
-            $('#rosterTable').DataTable({
+            rosterHoursDuties = $('#rosterTable').DataTable({ // Assign to global variable
                 processing: true,
+                serverSide: false,
                 searching: true,
                 paging: true,
                 pageLength: 500,
@@ -516,11 +472,48 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
                     leftColumns: 3
                 },
+                buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Roster-Hours-Duties",
+                        filename: 'Roster-Hours-Duties_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Roster-Hours-Duties"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Roster-Hours-Duties",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
                 ajax: {
                     url: '/get-profile-roster-duties',
                     type: 'GET',
@@ -572,19 +565,49 @@
                     }
                 ],
                 createdRow: function(row, data, dataIndex) {
-                    // Check if the act_start_datetime indicates "Day Off"
                     if (data.act_start_datetime === 'Day Off') {
-                        $(row).addClass('day-off'); // Add class for Day Off
-                    }
-                    // Check if the act_start_datetime indicates "On Leave"
-                    else if (data.act_start_datetime === 'On Leave') {
-                        $(row).addClass('on-leave'); // Add class for On Leave
+                        $(row).addClass('day-off');
+                    } else if (data.act_start_datetime === 'On Leave') {
+                        $(row).addClass('on-leave');
                     }
                 }
             });
-
         }
 
+        // Ensure that rosterHoursDuties is initialized before the export buttons are clicked
+        $('.exportCsv').on('click', function() {
+            if (rosterHoursDuties) {
+                rosterHoursDuties.button('.buttons-csv').trigger();
+            } else {
+                console.error("DataTable is not initialized yet.");
+            }
+        });
+
+        $('.exportExcel').on('click', function() {
+            if (rosterHoursDuties) {
+                rosterHoursDuties.button('.buttons-excel').trigger();
+            } else {
+                console.error("DataTable is not initialized yet.");
+            }
+        });
+
+        $('.exportPdf').on('click', function() {
+            if (rosterHoursDuties) {
+                rosterHoursDuties.button('.buttons-pdf').trigger();
+            } else {
+                console.error("DataTable is not initialized yet.");
+            }
+        });
+
+        $('.copyToClipboard').on('click', function() {
+            if (rosterHoursDuties) {
+                rosterHoursDuties.button('.buttons-copy').trigger();
+            } else {
+                console.error("DataTable is not initialized yet.");
+            }
+        });
+
+        var rosterHoursTotal;
 
         function loadTotalData(formData) {
             $('a[href="#total"]').on('shown.bs.tab', function() {
@@ -593,8 +616,19 @@
                     $('#totalDutiesTable').DataTable()
                         .destroy(); // Destroy previous instance if it exists
                 }
-
-                $('#totalDutiesTable').DataTable({
+                rosterHoursTotal = $('#totalDutiesTable').DataTable({
+                    processing: true,
+                    serverSide: false,
+                    searching: true,
+                    paging: true,
+                    scrollX: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
                     ajax: {
                         url: '/get-total-roster-hours',
                         type: 'GET',
@@ -603,6 +637,43 @@
                             console.error('Error fetching total duties data:', error);
                         }
                     },
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Total-Roster-Hours",
+                            filename: 'Total-Roster-Hours_' + new Date().toISOString()
+                                .slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Total-Roster-Hours"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Total-Roster-Hours",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     columns: [{
                             data: 'total_office_planned_hours',
                             class: 'text-center'
@@ -648,5 +719,25 @@
 
             });
         }
+        // Export to CSV
+        $('.exportCsv2').on('click', function() {
+            rosterHoursTotal.button('.buttons-csv').trigger(); // Trigger CSV export
+        });
+
+        // Export to Excel
+        $('.exportExcel2').on('click', function() {
+            rosterHoursTotal.button('.buttons-excel').trigger(); // Trigger Excel export
+        });
+
+        // Export to PDF
+        $('.exportPdf2').on('click', function() {
+            rosterHoursTotal.button('.buttons-pdf').trigger(); // Trigger PDF export
+        });
+
+        // Trigger Copy to Clipboard
+        $('.copyToClipboard2').on('click', function() {
+            rosterHoursTotal.button('.buttons-copy').trigger();
+        });
+
     });
 </script>

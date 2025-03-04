@@ -602,6 +602,7 @@ function drawVisualization() {
 }*/
 
 function startInterval() {
+    clearAjaxRequests();
     if (intervalId) {
         clearInterval(intervalId);
     }
@@ -672,8 +673,11 @@ async function fetchFlightWatchData(requestData) {
 
     // loading.show();
     try {
-        const data = await $.ajax(requestData);
-
+        // const data = await $.ajax(requestData);
+        let currentAjaxRequest = $.ajax(requestData);
+        currentAjaxRequests.push(currentAjaxRequest);
+        const data = await currentAjaxRequest;
+                
         if (typeof data.success !== "undefined") {
             var jsonData = data.jsonData,
                 flights = prepareDataForTimeline(jsonData, true);
@@ -699,10 +703,11 @@ async function fetchFlightWatchData(requestData) {
 }
 
 async function loadiTimelineToCache() {
+    sessionStorage.removeItem('timelineData');
     let timelineDatas = {}; // Parse existing data or initialize an empty object
 
     const currentDate = new Date();
-    for (let i = -1; i <= 2; i++) { // Adjusted to -1 (yesterday) to +2 (two days after)
+    for (let i = -1; i <= 1; i++) { // Adjusted to -1 (yesterday) to +2 (two days after)
         const newDate = new Date(currentDate);
         newDate.setDate(currentDate.getDate() + i);
 
@@ -711,7 +716,6 @@ async function loadiTimelineToCache() {
         if (timelineDatas[formattedDate]) {
             continue;
         }
-
         try {
             // Create the request objects for the three endpoints
             const requestRange = $.ajax({
@@ -768,6 +772,7 @@ async function loadiTimelineToCache() {
                 toastr.error("One of the requests failed.", "Error!", MESSAGE_DANGER, messageBlock);
             }
         } catch (error) {
+            console.log(error);
             // Handle any errors from the AJAX requests
             toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
         }

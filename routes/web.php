@@ -92,7 +92,11 @@ use App\Http\Controllers\StaffModulePermissionController;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 
+
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
+
+use App\Http\Controllers\LicenseApprovalEmailNotifiController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -132,7 +136,9 @@ Auth::routes();
 
 Route::get('email-test', function () {
     $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
-    $flights = \App\Models\Admin\Flight::whereNotNull('atd')->orderBy('id', 'DESC')->limit(18)->get();
+
+    $flights = \App\Models\Admin\Flight::whereNotNull('atd')->where('id',45399)->orderBy('id', 'DESC')->get();
+
 
     foreach ($flights as $key => $flight) {
         $handling_airport_id = "";
@@ -144,7 +150,7 @@ Route::get('email-test', function () {
 
         if (!empty($handling_airport_id)) {
             $EmailNotificationFhr = \App\Models\EmailNotificationFhr::where([
-                'airline_id' => $flight->airline_id,
+                'airline_id' => $flight->airline_id,    
                 'airport_id' => $handling_airport_id
             ])->first();
 
@@ -488,6 +494,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('hr/read&sign-update-last-viewed', [StaffController::class, 'updateLastViewedReadSign']);
         Route::post('hr/read&sign-update-sign-at', [StaffController::class, 'updateSignReadSign']);
 
+        Route::get('module-permission/{id}', [StaffController::class, 'getEmployeeAirlineAirports']);
+        Route::get('/employee-airlines/delete/{id}', [StaffModulePermissionController::class, 'deleteEmployeeAirline']);
+
+
 
         Route::get('/hr/my-leave/{id}', [StaffController::class, 'hrLeaveDetails']);
 
@@ -788,8 +798,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
             return view('pages.apps.airlines.partials.airline.airline_fhr_setting');
         });*/
 
-        Route::view('/License-approval', 'pages.apps.emailNotification.license-approval');
+        // Route::view('/License-approval', 'pages.apps.emailNotification.license-approval');
         // Route::view('FHR', 'pages.apps.emailNotification.fhr');
+        // Route::get('/License-approval', [LicenseApprovalEmailNotifiController ::class, 'index'])->name('license-approvals.index');
+        // Route::post('/license-approvals', [LicenseApprovalEmailNotifiController::class, 'store'])->name('license-approvals.store');
+        // Route::get('/license-approvals/{id}/edit', [LicenseApprovalEmailNotifiController::class, 'edit'])->name('license-approvals.edit');
+        // Route::put('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'update'])->name('license-approvals.update');
+        // Route::delete('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'destroy'])->name('license-approvals.destroy');
+ 
+            Route::get('/license-approval', [LicenseApprovalEmailNotifiController::class, 'index'])->name('license-approvals.index');
+            Route::post('/license-approvals', [LicenseApprovalEmailNotifiController::class, 'store'])->name('license-approvals.store');
+            Route::get('/license-approvals/{id}/edit', [LicenseApprovalEmailNotifiController::class, 'edit'])->name('license-approvals.edit');
+            Route::put('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'update'])->name('license-approvals.update');
+            Route::delete('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'destroy'])->name('license-approvals.destroy');
+
 
 
         //FlightNumber-Crud Operation

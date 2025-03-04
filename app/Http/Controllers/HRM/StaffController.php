@@ -2491,96 +2491,8 @@ class StaffController extends Controller
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $assets = Asset::where('employee_id', '=', $id)->get();
         $userDetail = Employee::with('user', 'airports')->find($id);
-        // Employee Leave Request
-        $user = \Auth::user();
+        $airlines = Airline::all();
 
-        $pendingLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('status', 'Pending')
-            ->where('level', 1)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-        $pendingApprovalDeclineLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('final_approver', $user->id);
-        })
-            ->where(function ($query) {
-                $query->where('status', 'Approved')
-                    ->orWhere('status', 'Declined');
-            })
-            ->where('level', 1)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $reviewOverridenLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('final_approver', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('level', 3)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $inlineLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('final_approver', $user->id);
-        })
-            ->where('status', 'Pending')
-            ->where('level', 1)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $approvedLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('final_approver', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('status', 'Approved')
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $finalApprovalApprovedLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('final_approver', $user->id);
-        })
-            ->where('status', 'Approved')
-            ->where('level', 2)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $declinedLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('final_approver', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('status', 'Declined')
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $finalApprovalDeclinedLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('final_approver', $user->id);
-        })
-            ->where('status', 'Declined')
-            ->where('level', 2)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        $voidLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('final_approver', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('status', 'Cancelled')
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-        $allLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('final_approver', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
-
-        // End Employee Leave Request
 
 
 
@@ -2640,7 +2552,6 @@ class StaffController extends Controller
         $day_off = EmployeeOffDay::where('employee_id', $id)->first();
         $user = \Auth::user();
 
-//        $readAndSigns = ReadAndSign::with('library')->where('employee_id', $employee->id)->get();
 
 
         $data = $this->staffservice(Crypt::encrypt($id));
@@ -2662,24 +2573,13 @@ class StaffController extends Controller
             'licenseApprovals' => $lcdata['licenseApprovals'],
             'attachLicenses' => $lcdata['attachLicenses'],
         ];
-        $staffmodules = new StaffModulePermissionController();
-        $staffmodulesData = $staffmodules->index($id);
 
-        $staffmoduledata = [
-            'employeeAirlineAirport' => $staffmodulesData['employeeAirlineAirport'],
-            'airlines' => $staffmodulesData['airlines'],
-            'airlineData' => $staffmodulesData['airlineData'],
-            'services' => $staffmodulesData['services'],
-            // 'instance' => $staffmodulesData['instance'],
-        ];
 
         $staffroster = $this->staffRosterHour(Crypt::encrypt($id));
         $staffrosterdata = [
             'rosterEmployees' => $staffroster['rosterEmployees'],
         ];
-        // dd([ $staffserviceData,
-        // $lcAproval,
-        // $staffmoduledata]);
+
         $handlingairports = DB::table('airports')->where('handling_airport', 1)->get();
 
         if ($user->type === 'user') {
@@ -2706,16 +2606,6 @@ class StaffController extends Controller
                 'designations',
                 'documents',
                 'leavetypes',
-                'pendingLeaves',
-                'pendingApprovalDeclineLeaves',
-                'reviewOverridenLeaves',
-                'inlineLeaves',
-                'approvedLeaves',
-                'declinedLeaves',
-                'voidLeaves',
-                'allLeaves',
-                'finalApprovalApprovedLeaves',
-                'finalApprovalDeclinedLeaves',
                 'day_off'
             ));
         } elseif ($user->type === 'roaster') {
@@ -2742,16 +2632,6 @@ class StaffController extends Controller
                 'designations',
                 'documents',
                 'leavetypes',
-                'pendingLeaves',
-                'pendingApprovalDeclineLeaves',
-                'reviewOverridenLeaves',
-                'inlineLeaves',
-                'approvedLeaves',
-                'declinedLeaves',
-                'voidLeaves',
-                'allLeaves',
-                'finalApprovalApprovedLeaves',
-                'finalApprovalDeclinedLeaves',
                 'day_off'
             ));
         } else {
@@ -2779,26 +2659,42 @@ class StaffController extends Controller
                     'designations',
                     'documents',
                     'leavetypes',
-                    'pendingLeaves',
-                    'pendingApprovalDeclineLeaves',
-                    'reviewOverridenLeaves',
-                    'inlineLeaves',
-                    'approvedLeaves',
-                    'declinedLeaves',
-                    'voidLeaves',
-                    'allLeaves',
-                    'finalApprovalApprovedLeaves',
-                    'finalApprovalDeclinedLeaves',
                     'day_off',
-                    'handlingairports'
+                    'handlingairports',
+                    'airlines'
                 ),
                 $staffserviceData,
                 $lcAproval,
-                $staffmoduledata,
                 $staffrosterdata
             ));
         }
         // return view('pages.apps.hr-module.staff-list.staffprofile', compact('userDetail', 'employee', 'employeesId', 'employeesReportingTo', 'readAndSigns'));
+    }
+
+    public function getEmployeeAirlineAirports(Request $request, $id)
+    {
+        $employeeAirlineAirport = StaffAirport::with('airport', 'airline')
+            ->where('employee_id', $id)
+            ->get()
+            ->groupBy('airline_id')
+            ->values(); // Ensure indexed array
+
+        $data = [];
+        foreach ($employeeAirlineAirport as $index => $group) {
+            $data[] = [
+                'id' => $group->first()->id,
+                'no' => $index + 1,
+                'airline_name' => $group->first()->airline->name,
+                'airports' => implode(', ', array_unique($group->map(fn($item) => $item->airport->iata_code . ' | ' . $item->airport->icao_code)->toArray())),
+            ];
+        }
+
+        return DataTables::of($data)
+//            ->addColumn('action', function ($row) {
+//                return '<button class="btn btn-danger btn-sm delete-btn" data-id="' . $row['id'] . '">Delete</button>';
+//            })
+//            ->rawColumns(['action'])
+            ->toJson();
     }
 
     public function updateLastViewedReadSign(Request $request)
