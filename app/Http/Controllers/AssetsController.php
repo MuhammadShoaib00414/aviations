@@ -902,6 +902,5 @@ class AssetsController extends Controller
                 return $row->usage_purpose ?? '-';
             })
             ->make(true);
-
     }
 }
