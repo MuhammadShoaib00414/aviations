@@ -1853,7 +1853,6 @@ $getStaffSequencesLinesAll = StaffSequence::whereNull('employee_id')
     ->where('date', $date)
     ->whereNotNull('sla_id')
     ->select('row')
-    ->where('row',1)
     ->groupBy('row')
     ->orderBy('row')
     ->get();
@@ -1941,6 +1940,7 @@ $unassignedServices = StaffSequence::whereNull('employee_id')
     ->where('airport_id', $airport_id)
     ->where('date', $date)
     ->whereNotNull('sla_id')
+    ->orderBy('row')
     ->get();
 
 foreach ($unassignedServices as $service) {
