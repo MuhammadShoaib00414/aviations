@@ -236,19 +236,12 @@ class StaffController extends Controller
 
     public function getEmployeeData(Request $request)
     {
-//        $authUser = Auth::user();
-
-//        $authUser=Auth::user()->role;
-
-//        $authUser = Auth::user()->load(['role', 'employee']);
-
+//        dd($request->all());
 
         $authUser = Auth::user()->load([
             'role:id,name,role_level',
             'employee:id,user_id,first_name,last_name'
         ]);
-
-//        dd($authUser);
 
         if (!$authUser->role) {
             Flasher::addError('Error: Please assign a role to the user.');
@@ -257,21 +250,7 @@ class StaffController extends Controller
 
         $roleLevel = $authUser->role->role_level;
         $airportId = $authUser->airport_id;
-//        dd($authUser);
-
-
-      // user id get krni
-//        $employee = Employee::with('user.role')->where('user_id', $authUser->id)->first();
-
-//        if (!$employee?->user?->role) {
-//            Flasher::addError('Error: Please assign a role to the user.');
-//            return response()->json(['error' => 'Role not found'], 403);
-//        }
-
-//        $roleLevel = $employee->user->role->role_level;
-//        $airportId = $employee->user->airport_id;
-
-
+;
         $employeesQuery = Employee::select(['id', 'first_name','last_name', 'branch_id', 'company_doj',
             'min_hours', 'max_hours', 'annual_leave','email','employee_id','airport_id','company_id','department_id',
             'user_id','gender','address','designation_id'
@@ -294,10 +273,16 @@ class StaffController extends Controller
             $employeesQuery->where('airport_id', request()->airport_id);
         }
 
-        $employees = $employeesQuery->get();
+        if ($request->has('department_id') && $request->department_id) {
+          $employeesQuery->where('department_id', $request->department_id);
+        }
+
+//        $employees = $employeesQuery->get();
 //        $employees = $employeesQuery->take(50)->get();
 
-//        $employees = $employeesQuery->paginate(50);
+        $employees = $employeesQuery->paginate(50);
+
+
 
 
         // Data formatting
