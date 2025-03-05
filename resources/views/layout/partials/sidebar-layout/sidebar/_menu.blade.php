@@ -426,7 +426,7 @@
                  $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
              if($hasPermission){
              @endphp
-                 <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.library.index_main') ? 'active' : '' }}"
+                 <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.library.index_main') || request()->routeIs('admin.readAndSign.index') || request()->routeIs('admin.viewStaff.index') || request()->routeIs('admin.fold-structure-get') || request()->routeIs('admin.show_library')  ? 'active' : '' }}"
                   href="{{ url('/open-library') }}"
                  target="_blank">
              <span class="menu-bullet ms-8">
@@ -509,8 +509,8 @@
         if($hasPermission){
         @endphp
         <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('roles') ? 'active' : ''}}"
-            href="{{url('roles')}}" target="_blank">
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('roles*') ? 'active' : '' }}"
+                href="{{url('roles')}}" target="_blank">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
                 </span>
@@ -521,8 +521,8 @@
         }
         @endphp
         <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('Admin-setting') ? 'active' : ''}}"
-            href="{{url('settings')}}" target="_blank">
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('settings*') ? 'active' : '' }}"
+                href="{{url('settings')}}" target="_blank">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
                 </span>
