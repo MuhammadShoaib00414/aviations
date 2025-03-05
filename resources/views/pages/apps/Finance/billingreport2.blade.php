@@ -996,7 +996,7 @@
                         data: 'delay_type',
                         render: function(data, type, row) {
                             if (data) {
-                                return `${row.delay_type} ${row.delay_code}`;
+                                return ` <span class="text-danger">${row.delay_type} ${row.delay_code} </span>`;
                             }
                             return data || '';
                         },

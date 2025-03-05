@@ -861,6 +861,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/admin/airline/sla-service/configSubmit', [SlaController::class, 'configSubmit'])->name('airline.sla-service.configSubmit');
         Route::post('/admin/airline/sla-service/configUpdate', [SlaController::class, 'configUpdate'])->name('airline.sla-service.configUpdate');
 
+        Route::view('/Aircraft-test', 'pages.apps.aircraft-type.test');
         Route::resource('/admin/aircraft', AircraftController::class);
         Route::resource('/admin/aircraft-type', AircraftTypeController::class);
         Route::get('/admin/aircraft-type', [AircraftTypeController::class, 'index'])->name('aircraft-type.index');
