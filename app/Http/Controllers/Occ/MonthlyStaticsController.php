@@ -39,14 +39,19 @@ class MonthlyStaticsController extends Controller
     public function getMonthlyStaticsData(Request $request)
     {
         $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
-
+        if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
+            return response()->json([
+                'error' => true,
+                'message' => 'Airline selection is mandatory. Please select an airline.'
+            ], 400);
+        }
         $flights = Flight::query()
             ->with([
                 'flightNumber:id,flight_number',
                 'departureAirport:id,iata_code',
                 'arrivalAirport:id,iata_code',
                 'aircraft.aircraftType:id,icao',
-                'aircraft',
+                // 'aircraft',
                 'flightDelays',
                 'airline:id,name',
                 'chat_ssr',
@@ -58,12 +63,7 @@ class MonthlyStaticsController extends Controller
 
         $flights->whereIn('departure_airport_id', $handlingAirportIds);
 
-        if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
-            return response()->json([
-                'error' => true,
-                'message' => 'Airline selection is mandatory. Please select an airline.'
-            ], 400);
-        }
+
 
         if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
             $airlinesIds = is_array($request->airlines_ids) ? $request->airlines_ids : [$request->airlines_ids];

@@ -34,7 +34,21 @@ class OpsReportController extends Controller
     {
 
         // dd($request->all());
-
+        $filters = [
+            'fromDate' => $request->fromDate,
+            'toDate' => $request->toDate,
+            'year' => $request->year,
+            'month' => $request->month,
+            'yearly' => $request->yearly,
+            'monthly' => $request->monthly,
+            'quarterly' => $request->quarterly,
+            'weekly' => $request->weekly,
+            'daily' => $request->daily,
+            'singleyear' => $request->singleyear,
+            'airlines_ids' => $request->airlines_ids,
+            'airport_iata' => $request->airport_iata,
+            'singlemonth' => $request->singlemonth,
+        ];
         $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
 
@@ -44,7 +58,7 @@ class OpsReportController extends Controller
                 'departureAirport:id,iata_code',
                 'arrivalAirport:id,iata_code',
                 'aircraft.aircraftType:id,icao',
-                'aircraft',
+                // 'aircraft',
                 'flightDelays',
                 'airline:id,name',
                 'flightSequence:id,paired_id,flight_id',
@@ -56,6 +70,12 @@ class OpsReportController extends Controller
             if ($depart !== 'all') {
                 $flights->whereIn($depart, $handlingAirportIds);
             }
+        }
+        if (empty(array_filter($filters))) {
+            $yesterday = date('Y-m-d 00:00:00', strtotime('-1 day'));
+            $today = date('Y-m-d 23:59:59', strtotime('-1 day'));
+
+            $flights->whereBetween('flight_datetime', [$yesterday, $today]);
         }
         if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
             $flights->whereIn('airline_id', $request->airlines_ids);

@@ -907,6 +907,9 @@ ${year}
                 ],
             });
         }
+        initializeDataTable();
+        $('#tableContainer').show();
+
         var table = $('#OpsTable').DataTable();
 
         $('#search').on('keyup', function() {

@@ -1,7 +1,7 @@
 <div class=" h-md-100" id="otp_by_airline">
     <div class="card card-flush h-md-100 mb-5 mb-xl-10 ">
         <!--begin::Header-->
-        <div class="card-header pt-0">
+        <div class="card-header px-xxl-8 px-lg-4 pt-0">
             <h3 class="card-title align-items-start flex-column">
                 <span class="card-label fw-bold text-dark me-0">OTP By Airline - Departure</span>
                 <span class="text-gray-400 mt-1 fw-semibold fs-6">Total : {{ array_sum(array_column($departureAirlineData, 'total_flights')) }} Flights</span>
