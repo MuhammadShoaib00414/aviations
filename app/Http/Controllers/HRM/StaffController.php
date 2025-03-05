@@ -236,17 +236,40 @@ class StaffController extends Controller
 
     public function getEmployeeData(Request $request)
     {
-        $authUser = Auth::user();
+//        $authUser = Auth::user();
 
-        $employee = Employee::with('user.role')->where('user_id', $authUser->id)->first();
+//        $authUser=Auth::user()->role;
 
-        if (!$employee?->user?->role) {
+//        $authUser = Auth::user()->load(['role', 'employee']);
+
+
+        $authUser = Auth::user()->load([
+            'role:id,name,role_level',
+            'employee:id,user_id,first_name,last_name'
+        ]);
+
+//        dd($authUser);
+
+        if (!$authUser->role) {
             Flasher::addError('Error: Please assign a role to the user.');
             return response()->json(['error' => 'Role not found'], 403);
         }
 
-        $roleLevel = $employee->user->role->role_level;
-        $airportId = $employee->user->airport_id;
+        $roleLevel = $authUser->role->role_level;
+        $airportId = $authUser->airport_id;
+//        dd($authUser);
+
+
+      // user id get krni
+//        $employee = Employee::with('user.role')->where('user_id', $authUser->id)->first();
+
+//        if (!$employee?->user?->role) {
+//            Flasher::addError('Error: Please assign a role to the user.');
+//            return response()->json(['error' => 'Role not found'], 403);
+//        }
+
+//        $roleLevel = $employee->user->role->role_level;
+//        $airportId = $employee->user->airport_id;
 
 
         $employeesQuery = Employee::select(['id', 'first_name','last_name', 'branch_id', 'company_doj',
@@ -272,6 +295,9 @@ class StaffController extends Controller
         }
 
         $employees = $employeesQuery->get();
+//        $employees = $employeesQuery->take(50)->get();
+
+//        $employees = $employeesQuery->paginate(50);
 
 
         // Data formatting

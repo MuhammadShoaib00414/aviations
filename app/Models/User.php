@@ -105,7 +105,12 @@ class User extends Authenticatable
     {
         return $this->hasOne(Role::class, 'name', 'type');
     }
-    
+
+    public function employee()
+    {
+        return $this->hasOne(Employee::class, 'user_id', 'id');
+    }
+
     public function getProfilePhotoUrlAttribute()
     {
         if ($this->profile_photo_path) {
@@ -157,6 +162,6 @@ class User extends Authenticatable
         return date($settings['site_date_format'], strtotime($date));
     }
 
-   
+
 
 }
