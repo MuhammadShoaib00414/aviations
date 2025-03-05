@@ -5,6 +5,11 @@
     @section('breadcrumbs')
         {{ Breadcrumbs::render('dashboard') }}
     @endsection
+    <style>
+        #kt_app_toolbar.app-toolbar.py-4{
+            padding-left: 1.75rem;
+        }
+    </style>
     <script>
         const sections = @json($sections);
     </script>
@@ -17,7 +22,7 @@
     {{--
     <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
     <script src="assets/plugins/global/plugins.bundle.js"></script> --}}
-    <div class="card-toolbar justify-content-end d-flex px-1 pb-6">
+    <div class="card-toolbar justify-content-end d-flex px-8 pb-6">
         <input class="border-0 bg-light fs-8" placeholder="Pick date rage" id="kt_daterangepicker_4"/>
 
         <i class="ki-duotone ki-calendar-8 fs-1 me-0"><span class="path1"></span><span
@@ -25,7 +30,7 @@
                 class="path5"></span><span class="path6"></span></i>
 
     </div>
-    <div class="row g-5 g-xl-3 pb-10 ">
+    <div class="row g-5 g-xl-3 pb-10 ps-5">
 
 
 
@@ -161,11 +166,11 @@
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
-                <div class="card-body pt-0 pb-0 max-height-scrool ps-5">
+                <div class="card-body pt-0 pb-0 max-height-scrool px-5">
                     <!--begin::Header-->
-                    <div class="d-flex justify-content-around align-item-center">
+                    <div class="d-flex justify-content-between align-item-center">
                         <!--begin::Section-->
-                        <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">Title</a>
+                        <a class="text-center text-dark fw-bold fs-6 me-2 w-200px">Title</a>
                         {{-- <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">DOI</a> --}}
                         <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">DEX</a>
                         <!--end::Section-->
@@ -178,12 +183,12 @@
                     @if ($licenceAproval && $licenceAproval->isNotEmpty())
                         @foreach ($licenceAproval as $license)
                             <!--begin::Item-->
-                            <div class="d-flex flex-stack">
-                                <a class="text-dark fw-bold fs-8 me-2 w-100px text-wrap">{{ $license->license->name }}</a>
+                            <div class="d-flex justify-content-between align-item-center">
+                                <a class="text-dark fw-bold fs-7 me-2 w-200px text-wrap">{{ $license->license->name }}</a>
                                 {{-- <a
                                     class="text-dark fw-bold fs-8 me-2 w-100px text-nowrap">{{ \Carbon\Carbon::parse($license->doi)->format('d M, Y') }}</a> --}}
                                 <a
-                                    class="text-dark fw-bold fs-8 me-2 w-100px text-nowrap">{{ \Carbon\Carbon::parse($license->dex)->format('d M, Y') }}</a>
+                                    class="text-dark fw-bold fs-7 me-2 w-100px text-nowrap ps-4">{{ \Carbon\Carbon::parse($license->dex)->format('d M, Y') }}</a>
                             </div>
                             <!--end::Item-->
 
