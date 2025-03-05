@@ -60,7 +60,7 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
                 @can('List')
-                    <li><a href="{{ url('/Library') }}" aria-current="page">Airline Library</a></li>
+                    <li><a href="{{ url('/airline-library-index/' . $airline->id) }}" aria-current="page">Airline Library</a></li>
                 @endcan
                 <li><a href="#" class="w-200px"> Folder Structure</a></li>
             </ul>

@@ -863,26 +863,28 @@ class AssetsController extends Controller
         return datatables()->of($assets)
             ->addIndexColumn()
             ->addColumn('asset_id', function ($row) {
-                return $row->asset->asset_id ?? '-';
+                $asset_id = $row->asset?->asset_id ?? '-';
+                return $asset_id;
             })
             ->addColumn('asset_type', function ($row) {
-                return $row->asset->assetType->name ?? '-';
+                $asset_type = $row->asset?->assetType->name ?? '-';
+                return $asset_type;
             })
             ->addColumn('asset_name', function ($row) {
-                return $row->asset->asset_name ?? '-';
+                $asset_name = $row->asset?->asset_name ?? '-';
+                return $asset_name;
             })
             ->addColumn('warranty_expiry_date', function ($row) {
-                return $row->asset->warranty_expiry_date
-                    ? date('d-M-y', strtotime($row->asset->warranty_expiry_date))
-                    : '-';
+                $asset_warranty_expiry_date = $row->asset?->warranty_expiry_date ?? '-';
+                return $asset_warranty_expiry_date;
             })
             ->addColumn('purchase_cost', function ($row) {
-                return $row->asset->purchase_cost
-                    ? '$' . number_format($row->asset->purchase_cost, 2)
-                    : '-';
+                $asset_purchase_cost = $row->asset?->purchase_cost ?? '-';
+                return $asset_purchase_cost;
             })
             ->addColumn('condition', function ($row) {
-                return $row->asset->condition ?? '-';
+                  $condition = $row->asset?->condition ?? '-';
+                  return $condition;
             })
             ->addColumn('assigned_by', function ($row) {
                 $assignedBy = Employee::where('id', $row->assigned_by)->first()->name;

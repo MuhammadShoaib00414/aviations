@@ -127,7 +127,7 @@
                             "render": function(data, type, row) {
                                 if (row.actions) {
                                     return `
-                <td style="border: 1px solid #ddd !important;">
+                <td style="border: 1px solid #ddd !important;" class="text-center">
                     <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
                         <button type="button" class="editBtn viewBtn rounded-start"
                             onclick="viewDocument('/storage/attachment/${row.actions}', '${row.read_id}')">
@@ -141,7 +141,7 @@
                 </td>
             `;
                                 } else {
-                                    return `<td style="border: 1px solid #ddd !important;">No Document Available</td>`;
+                                    return `<td style="border: 1px solid #ddd !important;" class="text-center">No Document Available</td>`;
                                 }
                             }
                         },
