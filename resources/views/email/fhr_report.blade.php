@@ -5,6 +5,115 @@
 
     <title>Flight Handling Report (FHR)</title>
     <style>
+        :root {
+            --bs-dark-rgb: 7, 20, 55;
+            --bs-border-width: 1px;
+            --bs-border-style: solid;
+            --bs-border-color: #F1F1F2;
+        }
+
+        .mt-4 {
+            margin-top: 1rem !important;
+        }
+
+        .w-150px {
+            width: 150px !important;
+        }
+
+        .w-175px {
+            width: 175px !important;
+        }
+
+        .w-250px {
+            width: 250px !important;
+        }
+
+        .ps-8 {
+            padding-left: 2rem !important;
+        }
+
+        .w-75px {
+            width: 75px !important;
+        }
+
+        .row {
+            --bs-gutter-x: 1.5rem;
+            --bs-gutter-y: 0;
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: calc(-1* var(--bs-gutter-y));
+            margin-right: calc(-0.5* var(--bs-gutter-x));
+            margin-left: calc(-0.5* var(--bs-gutter-x));
+        }
+
+
+        .col-lg-1 {
+            flex: 0 0 auto;
+            width: 8.33333333%;
+        }
+
+        .col-lg-2 {
+            flex: 0 0 auto;
+            width: 16.66666667%;
+        }
+
+        .col-lg-3 {
+            flex: 0 0 auto;
+            width: 25%;
+        }
+
+        .col-lg-4 {
+            flex: 0 0 auto;
+            width: 33.33333333%;
+        }
+
+        .col-lg-5 {
+            flex: 0 0 auto;
+            width: 41.66666667%;
+        }
+
+        .col-lg-6 {
+            flex: 0 0 auto;
+            width: 50%;
+        }
+
+        .col-lg-7 {
+            flex: 0 0 auto;
+            width: 58.33333333%;
+        }
+
+        .col-lg-8 {
+            flex: 0 0 auto;
+            width: 66.66666667%;
+        }
+
+        .col-lg-9 {
+            flex: 0 0 auto;
+            width: 75%;
+        }
+
+        .col-lg-10 {
+            flex: 0 0 auto;
+            width: 83.33333333%;
+        }
+
+        .col-lg-11 {
+            flex: 0 0 auto;
+            width: 91.66666667%;
+        }
+
+        .col-lg-12 {
+            flex: 0 0 auto;
+            width: 100%;
+        }
+
+        @media (max-width: 576px) {
+            .col-sm-12 {
+                flex: 0 0 auto;
+                width: 100%;
+            }
+        }
+
         body {
             font-family: Arial, sans-serif;
             margin: 0;
@@ -22,23 +131,14 @@
 
         .section {
             border: 1px solid #b3d9ff;
-            border-radius: 10px;
-            padding: 10px;
-            margin-bottom: 10px;
+            margin: 13px;
+            padding: 10px 0.75rem;
+            border-radius: 20px;
         }
 
         .section-title {
             font-weight: bold;
             margin-bottom: 8px;
-        }
-
-        .row {
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .col {
-            width: 48%;
         }
 
         table {
@@ -48,18 +148,7 @@
 
         td,
         th {
-            padding: 5px;
-            border: 1px solid #ddd;
-        }
-
-        .graph-bar {
-            width: 30px;
-            height: 84px;
-            background-color: #69b3ff;
-            text-align: center;
-            color: white;
-            line-height: 84px;
-            margin: 10px auto;
+            padding: 3px;
         }
 
         .header {
@@ -75,28 +164,25 @@
             font-size: 14px;
             color: #666;
         }
-.inline-table td{
-    font-size: 0.85rem !important;
 
-}
-.inline-table th{
-    font-size: 0.85rem !important;
+        .inline-table td {
+            font-size: 0.75rem !important;
 
-}
-        .icon-title {
-            font-weight: bold;
-            margin-bottom: 5px;
+        }
+
+        .inline-table th {
+            font-size: 0.85rem !important;
+
         }
 
         .fs-lg-8 {
             font-size: 0.85rem !important;
         }
-        .fs-8{
+
+        .fs-8 {
             font-size: 0.85rem !important;
         }
-        .fw-semibold {
-    font-weight: 500 !important;
-}
+
         @media (min-width: 1400px) {
             .fs-xxl-7 {
                 font-size: 0.95rem !important;
@@ -106,8 +192,118 @@
                 font-size: 1.075rem !important;
             }
         }
-        .text-start{
+
+        .text-start {
             text-align: start
+        }
+
+        .min-h-100px {
+            min-height: 100px !important;
+        }
+
+        .min-h-125px {
+            min-height: 125px !important;
+        }
+
+        .min-h-150px {
+            min-height: 150px !important;
+        }
+
+        .min-h-200px {
+            min-height: 200px !important;
+        }
+
+        .min-h-300px {
+            min-height: 300px !important;
+        }
+
+        .min-h-350px {
+            min-height: 350px !important;
+        }
+
+        .inline-table {
+            display: inline-table !important;
+        }
+
+        .mx-0 {
+            margin-right: 0rem !important;
+            margin-left: 0rem !important;
+        }
+
+        .justify-content-between {
+            justify-content: space-between !important;
+        }
+
+        .col-6 {
+            flex: 0 0 auto;
+            width: 50%;
+        }
+
+        .w-100 {
+            width: 100% !important;
+        }
+
+        .text-capitalize {
+            text-transform: capitalize !important;
+        }
+
+        .fw-semibold {
+            font-weight: 500 !important;
+        }
+
+        .pb-1 {
+            padding-bottom: 0.25rem !important;
+        }
+
+        .pt-0 {
+            padding-top: 0 !important;
+        }
+
+        .border-opacity-25 {
+            --bs-border-opacity: 0.25;
+        }
+
+        .border-dark {
+            --bs-border-opacity: 1;
+            border-color: rgba(var(--bs-dark-rgb), var(--bs-border-opacity)) !important;
+        }
+
+        .border-bottom {
+            border-bottom: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important;
+        }
+
+        table,
+        td {
+            border: 0px !important;
+            border-right: 0px !important;
+        }
+
+        .h-100 {
+            height: 100% !important;
+        }
+
+        .d-flex {
+            display: flex !important;
+        }
+
+        .w-35px {
+            width: 35px !important;
+        }
+
+        .m-0 {
+            margin: 0px !important;
+        }
+
+        @media (min-width: 992px) {
+            .ps-lg-10 {
+                padding-left: 2.5rem !important;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .ps-md-3 {
+                padding-left: 0.75rem !important;
+            }
         }
     </style>
 </head>
@@ -119,438 +315,452 @@
             <h2>Flight Handling Report (FHR)</h2>
             <div>Flight No: <strong>{{ $flight->flight_info }}</strong> | Date:
                 <strong>{{ $flight->flight_datetime ? date('d M Y', strtotime($flight->flight_datetime)) : '' }}</strong>
-                | Airport: <strong>{{ $flight->departureAirport->iata_code ?? '' }}</strong></div>
+                | Airport: <strong>{{ $flight->departureAirport->iata_code ?? '' }}</strong>
+            </div>
         </div>
 
         <div class="row">
-            <div class="col section">
-                {{-- <div class="icon-title">✈️ Flights Information</div> --}}
-                <table class=" inline-table w-100">
-                    <thead>
-                        <tr>
-                            <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pb-1 pt-0 border-dark fw-semibold border-opacity-25"
-                                colspan="2">
-                                <i class="fa-solid text-dark mx-1 fa-plane"></i>
-                                <b>Flights Information </b>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th class="pb-3"></th>
-                        </tr>
-                    </thead>
-                    <tbody>
+            <div class="col-lg-5 col-sm-12">
+                <div class="section min-h-300px">
+                    <table class=" inline-table w-100">
+                        <thead>
+                            <tr>
+                                <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pb-1 pt-0 border-dark fw-semibold border-opacity-25"
+                                    colspan="2">
+                                    <i class="fa-solid text-dark mx-1 fa-plane"></i>
+                                    <b>Flights Information </b>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th class="pb-3"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
 
 
-                        <tr>
-                            @if (!empty($airline_operation_type))
+                            <tr>
+                                @if (!empty($airline_operation_type))
 
-                                @if ($airline_operation_type === 'hub_operations')
-                                    <th class="text-center fs-xxl-6 fs-lg-8">Hub Operation</th>
-                                @elseif($airline_operation_type === 'turnaround')
-                                    <th class="text-center fs-xxl-6 fs-lg-8">Turnaround</th>
-                                @endif
-                            @elseif (!empty($inbound_pairing_flight) || !empty($outbound_pairing_flight))
-                                <th class="text-center fs-xxl-6 fs-lg-8 pb-2">Turnaround</th>
-                            @else
-                                <th class="text-center fs-xxl-6 fs-lg-8 pb-2">Departure</th>
-                            @endif
-
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="row justify-content-between mx-6">
-                                    @if (!empty($inbound_pairing_flight))
-                                        <div class="col-6">
-                                            @php
-
-                                                $aircraft = \App\Models\Admin\Aircraft::where(
-                                                    'id',
-                                                    $inbound_pairing_flight->aircraft_id,
-                                                )
-                                                    ->select('icao_code')
-                                                    ->first();
-
-                                                $depature_airport = \App\Models\Admin\Airport::where(
-                                                    'id',
-                                                    $inbound_pairing_flight->departure_airport_id,
-                                                )->value('iata_code');
-
-                                                $arrival_airport = \App\Models\Admin\Airport::where(
-                                                    'id',
-                                                    $inbound_pairing_flight->arrival_airport_id,
-                                                )->value('iata_code');
-
-                                                $aircraftType = \App\Models\Admin\AircraftType::where(
-                                                    'id',
-                                                    $inbound_pairing_flight->aircraft_type_id,
-                                                )
-                                                    ->select('icao')
-                                                    ->first();
-                                                $flight_inbound = \App\Models\Admin\Flight::find(
-                                                    $inbound_pairing_flight->flight_id,
-                                                );
-
-                                                $delay_codes = \App\Models\Admin\FlightDelays::where(
-                                                    'flight_id',
-                                                    $inbound_pairing_flight->flight_id,
-                                                )->get();
-                                                $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
-                                                $totalDelayFormatted =
-                                                    $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
-                                            @endphp
-                                            <table>
-
-                                                <tr>
-                                                    <td class="fs-xxl-7 fs-lg-8 w-100px"><b>Inbound</b></td>
-                                                    <td class="fs-xxl-7 fs-lg-8 text-nowrap">
-                                                        {{ $depature_airport }}-{{ $arrival_airport }}
-                                                    </td>
-
-                                                </tr>
-                                                <tr>
-                                                    <td class="fs-xxl-7 fs-lg-8"> Flight No</td>
-                                                    <td class="fs-xxl-7 fs-lg-8">
-                                                        {{ $inbound_pairing_flight->flight_info }}
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="fs-xxl-7 fs-lg-8">A/C Type</td>
-                                                    <td class="fs-xxl-7 fs-lg-8">{{ $aircraftType->icao }}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="fs-xxl-7 fs-lg-8"> A/C Reg</td>
-                                                    <td class="fs-xxl-7 fs-lg-8">
-                                                        {{ $aircraft ? $aircraft->icao_code : '' }}
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="fs-xxl-7 fs-lg-8 d-flex">
-                                                        <p class="mb-0 w-35px">SIBT</p>| STA
-                                                    </td>
-                                                    <td class="fs-xxl-7 fs-lg-8">
-                                                        @php
-                                                            $flight_datetime = date(
-                                                                'Y-m-d',
-                                                                strtotime($flight_inbound->flight_datetime),
-                                                            );
-                                                            $sta = $flight_inbound->sta
-                                                                ? date('Y-m-d', strtotime($flight_inbound->sta))
-                                                                : '';
-
-                                                        @endphp
-
-                                                        @if ($flight_datetime == $sta)
-                                                            {{ $flight_inbound->sta ? date('H:i', strtotime($flight_inbound->sta)) : '' }}
-                                                        @else
-                                                            {{ $flight_inbound->sta ? date('d H:i', strtotime($flight_inbound->sta)) : '' }}
-                                                        @endif
-
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="fs-xxl-7 fs-lg-8 d-flex">
-                                                        <p class="mb-0 w-35px">ALDT</p>| TDN
-                                                    </td>
-                                                    <td class="fs-xxl-7 fs-lg-8">
-                                                        {{ $flight_inbound->tdn ? date('H:i', strtotime($flight_inbound->tdn)) : '' }}
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="fs-xxl-7 fs-lg-8 d-flex">
-                                                        <p class="mb-0 w-35px">AIBT</p>| ATA
-                                                    </td>
-                                                    <td class="fs-xxl-7 fs-lg-8">
-                                                        @php
-
-                                                            $flight_datetime = date(
-                                                                'Y-m-d',
-                                                                strtotime($flight_inbound->flight_datetime),
-                                                            );
-                                                            $ata = $flight_inbound->ata
-                                                                ? date('Y-m-d', strtotime($flight_inbound->ata))
-                                                                : '';
-
-                                                        @endphp
-                                                        @if ($flight_datetime == $ata)
-                                                            {{ $flight_inbound->ata ? date('H:i', strtotime($flight_inbound->ata)) : '' }}
-                                                        @else
-                                                            {{ $flight_inbound->ata ? date('d H:i', strtotime($flight_inbound->ata)) : '' }}
-                                                        @endif
-
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    @if (!empty($totalDelayFormatted))
-                                                        <td class="fs-xxl-7 fs-lg-8 w-100px"> Arrival Delay</td>
-                                                        <td class="fs-xxl-7 fs-lg-8">{{ $totalDelayFormatted }}</td>
-                                                    @endif
-                                                </tr>
-                                            </table>
-                                        </div>
+                                    @if ($airline_operation_type === 'hub_operations')
+                                        <th class="text-center fs-xxl-6 fs-lg-8">Hub Operation</th>
+                                    @elseif($airline_operation_type === 'turnaround')
+                                        <th class="text-center fs-xxl-6 fs-lg-8">Turnaround</th>
                                     @endif
+                                @elseif (!empty($inbound_pairing_flight) || !empty($outbound_pairing_flight))
+                                    <th class="text-center fs-xxl-6 fs-lg-8 pb-2">Turnaround</th>
+                                @else
+                                    <th class="text-center fs-xxl-6 fs-lg-8 pb-2">Departure</th>
+                                @endif
 
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="row justify-content-between mx-0">
+                                        @if (!empty($inbound_pairing_flight))
+                                            <div class="col-6">
+                                                @php
 
-                                    @if (!empty($outbound_pairing_flight))
-                                        @php
+                                                    $aircraft = \App\Models\Admin\Aircraft::where(
+                                                        'id',
+                                                        $inbound_pairing_flight->aircraft_id,
+                                                    )
+                                                        ->select('icao_code')
+                                                        ->first();
 
-                                            $depature_airport = \App\Models\Admin\Airport::where(
-                                                'id',
-                                                $outbound_pairing_flight->departure_airport_id,
-                                            )->value('iata_code');
+                                                    $depature_airport = \App\Models\Admin\Airport::where(
+                                                        'id',
+                                                        $inbound_pairing_flight->departure_airport_id,
+                                                    )->value('iata_code');
 
-                                            $arrival_airport = \App\Models\Admin\Airport::where(
-                                                'id',
-                                                $outbound_pairing_flight->arrival_airport_id,
-                                            )->value('iata_code');
+                                                    $arrival_airport = \App\Models\Admin\Airport::where(
+                                                        'id',
+                                                        $inbound_pairing_flight->arrival_airport_id,
+                                                    )->value('iata_code');
 
-                                            $aircraft = \App\Models\Admin\Aircraft::where(
-                                                'id',
-                                                $outbound_pairing_flight->aircraft_id,
-                                            )
-                                                ->select('icao_code')
-                                                ->first();
-                                            $aircraftType = \App\Models\Admin\AircraftType::where(
-                                                'id',
-                                                $outbound_pairing_flight->aircraft_type_id,
-                                            )
-                                                ->select('icao')
-                                                ->first();
-                                            $flight_outbound = \App\Models\Admin\Flight::find(
-                                                $outbound_pairing_flight->flight_id,
-                                            );
-                                            $delay_codes = \App\Models\Admin\FlightDelays::where(
-                                                'flight_id',
-                                                $outbound_pairing_flight->flight_id,
-                                            )->get();
-                                            $dlCodeDisplay = $delay_codes
-                                                ->map(function ($item) {
-                                                    return $item->delay_type . '' . $item->delay_code;
-                                                })
-                                                ->implode('/');
+                                                    $aircraftType = \App\Models\Admin\AircraftType::where(
+                                                        'id',
+                                                        $inbound_pairing_flight->aircraft_type_id,
+                                                    )
+                                                        ->select('icao')
+                                                        ->first();
+                                                    $flight_inbound = \App\Models\Admin\Flight::find(
+                                                        $inbound_pairing_flight->flight_id,
+                                                    );
 
-                                            $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
-                                            $totalDelayFormatted =
-                                                $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
-                                        @endphp
-                                        <div class="col-6">
-                                            <div class="d-flex justify-content-end">
-
+                                                    $delay_codes = \App\Models\Admin\FlightDelays::where(
+                                                        'flight_id',
+                                                        $inbound_pairing_flight->flight_id,
+                                                    )->get();
+                                                    $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
+                                                    $totalDelayFormatted =
+                                                        $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
+                                                @endphp
                                                 <table>
+
                                                     <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8"><b> Outbound</b></td>
+                                                        <td class="fs-xxl-7 fs-lg-8 w-100px"><b>Inbound</b></td>
                                                         <td class="fs-xxl-7 fs-lg-8 text-nowrap">
                                                             {{ $depature_airport }}-{{ $arrival_airport }}
                                                         </td>
+
                                                     </tr>
                                                     <tr>
                                                         <td class="fs-xxl-7 fs-lg-8"> Flight No</td>
                                                         <td class="fs-xxl-7 fs-lg-8">
-                                                            {{ $flight_outbound->flight_info }}
+                                                            {{ $inbound_pairing_flight->flight_info }}
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8"> A/C Type</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">A/C Type</td>
                                                         <td class="fs-xxl-7 fs-lg-8">{{ $aircraftType->icao }}</td>
                                                     </tr>
                                                     <tr>
                                                         <td class="fs-xxl-7 fs-lg-8"> A/C Reg</td>
-                                                        <td class="fs-xxl-7 fs-lg-8">{{ $aircraft->icao_code }}</td>
+                                                        <td class="fs-xxl-7 fs-lg-8">
+                                                            {{ $aircraft ? $aircraft->icao_code : '' }}
+                                                        </td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8">SOBT | STD</td>
+                                                        <td class="fs-xxl-7 fs-lg-8 d-flex">
+                                                            <p class="m-0 w-35px">SIBT</p>| STA
+                                                        </td>
                                                         <td class="fs-xxl-7 fs-lg-8">
                                                             @php
                                                                 $flight_datetime = date(
                                                                     'Y-m-d',
-                                                                    strtotime($flight_outbound->flight_datetime),
+                                                                    strtotime($flight_inbound->flight_datetime),
                                                                 );
-                                                                $std = $flight->std
-                                                                    ? date('Y-m-d', strtotime($flight_outbound->std))
+                                                                $sta = $flight_inbound->sta
+                                                                    ? date('Y-m-d', strtotime($flight_inbound->sta))
                                                                     : '';
 
                                                             @endphp
 
-                                                            @if ($flight_datetime == $std)
-                                                                {{ $flight_outbound->std ? date('H:i', strtotime($flight_outbound->std)) : '' }}
+                                                            @if ($flight_datetime == $sta)
+                                                                {{ $flight_inbound->sta ? date('H:i', strtotime($flight_inbound->sta)) : '' }}
                                                             @else
-                                                                {{ $flight_outbound->std ? date('d H:i', strtotime($flight_outbound->std)) : '' }}
+                                                                {{ $flight_inbound->sta ? date('d H:i', strtotime($flight_inbound->sta)) : '' }}
                                                             @endif
-
 
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8">AOBT | ATD</td>
+                                                        <td class="fs-xxl-7 fs-lg-8 d-flex">
+                                                            <p class="m-0 w-35px">ALDT</p>| TDN
+                                                        </td>
+                                                        <td class="fs-xxl-7 fs-lg-8">
+                                                            {{ $flight_inbound->tdn ? date('H:i', strtotime($flight_inbound->tdn)) : '' }}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="fs-xxl-7 fs-lg-8 d-flex">
+                                                            <p class="m-0 w-35px">AIBT</p>| ATA
+                                                        </td>
                                                         <td class="fs-xxl-7 fs-lg-8">
                                                             @php
 
                                                                 $flight_datetime = date(
                                                                     'Y-m-d',
-                                                                    strtotime($flight_outbound->flight_datetime),
+                                                                    strtotime($flight_inbound->flight_datetime),
                                                                 );
-                                                                $atd = date('Y-m-d', strtotime($flight_outbound->atd));
-                                                            @endphp
-
-                                                            @if ($flight_datetime == $atd)
-                                                                {{ $flight_outbound->atd ? date('H:i', strtotime($flight_outbound->atd)) : '' }}
-                                                            @else
-                                                                {{ $flight_outbound->atd ? date('d H:i', strtotime($flight_outbound->atd)) : '' }}
-                                                            @endif
-
-                                                        </td>
-
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8">ATOT | ABN</td>
-                                                        <td class="fs-xxl-7 fs-lg-8">
-                                                            {{ $flight_outbound->abn ? date('H:i', strtotime($flight_outbound->abn)) : '' }}
-
-                                                        </td>
-                                                    </tr>
-
-                                                    <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8"> DL CODE</td>
-                                                        <td class="fs-xxl-7 fs-lg-8 text-danger"> {{ $dlCodeDisplay }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8"> DL TIME</td>
-                                                        <td class="fs-xxl-7 fs-lg-8 text-danger">
-                                                            {{ $totalDelayFormatted }}
-                                                        </td>
-                                                    </tr>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    @else
-                                        @php
-                                            $delay_codes = \App\Models\Admin\FlightDelays::where(
-                                                'flight_id',
-                                                $flight->id,
-                                            )->get();
-
-                                            $depature_airport = \App\Models\Admin\Airport::where(
-                                                'id',
-                                                $flight->departure_airport_id,
-                                            )->value('iata_code');
-
-                                            $arrival_airport = \App\Models\Admin\Airport::where(
-                                                'id',
-                                                $flight->arrival_airport_id,
-                                            )->value('iata_code');
-
-                                            $dlCodeDisplay = $delay_codes
-                                                ->map(function ($item) {
-                                                    return $item->delay_type . '' . $item->delay_code;
-                                                })
-                                                ->implode('/');
-
-                                            $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
-                                            $totalDelayFormatted =
-                                                $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
-
-                                        @endphp
-                                        <div class="col-6">
-                                            <div class="d-flex justify-content-end">
-                                                <table>
-                                                    <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8"><b> Outbound</b></td>
-                                                        <td class="fs-xxl-7 fs-lg-8 text-nowrap">
-                                                            {{ $depature_airport }}-{{ $arrival_airport }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8"> Flight No</td>
-                                                        <td class="fs-xxl-7 fs-lg-8">{{ $flight->flight_info }}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8">A/C Type</td>
-                                                        <td class="fs-xxl-7 fs-lg-8">{{ $flight->aircraftType->icao }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8">A/C Reg</td>
-                                                        <td class="fs-xxl-7 fs-lg-8">
-                                                            @if ($flight->aircraft)
-                                                                {{ $flight->aircraft->icao_code }}
-                                                            @else
-                                                            @endif
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8">SOBT | STD</td>
-                                                        <td class="fs-xxl-7 fs-lg-8">
-                                                            @php
-                                                                $flight_datetime = date(
-                                                                    'Y-m-d',
-                                                                    strtotime($flight->flight_datetime),
-                                                                );
-                                                                $std = $flight->std
-                                                                    ? date('Y-m-d', strtotime($flight->std))
+                                                                $ata = $flight_inbound->ata
+                                                                    ? date('Y-m-d', strtotime($flight_inbound->ata))
                                                                     : '';
 
                                                             @endphp
-
-                                                            @if ($flight_datetime == $std)
-                                                                {{ $flight->std ? date('H:i', strtotime($flight->std)) : '' }}
+                                                            @if ($flight_datetime == $ata)
+                                                                {{ $flight_inbound->ata ? date('H:i', strtotime($flight_inbound->ata)) : '' }}
                                                             @else
-                                                                {{ $flight->std ? date('d H:i', strtotime($flight->std)) : '' }}
-                                                            @endif
-
-
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8">AOBT | ATD</td>
-                                                        <td class="fs-xxl-7 fs-lg-8">
-                                                            @php
-
-                                                                $flight_datetime = date(
-                                                                    'Y-m-d',
-                                                                    strtotime($flight->flight_datetime),
-                                                                );
-                                                                $atd = date('Y-m-d', strtotime($flight->atd));
-                                                            @endphp
-
-                                                            @if ($flight_datetime == $atd)
-                                                                {{ $flight->atd ? date('H:i', strtotime($flight->atd)) : '' }}
-                                                            @else
-                                                                {{ $flight->atd ? date('d H:i', strtotime($flight->atd)) : '' }}
+                                                                {{ $flight_inbound->ata ? date('d H:i', strtotime($flight_inbound->ata)) : '' }}
                                                             @endif
 
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8">ATOT | ABN</td>
-                                                        <td class="fs-xxl-7 fs-lg-8">
-                                                            {{ $flight->abn ? date('H:i', strtotime($flight->abn)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8"> DL CODE</td>
-                                                        <td class="fs-xxl-7 fs-lg-8 text-danger">{{ $dlCodeDisplay }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8 w-100px"> DL TIME</td>
-                                                        <td class="fs-xxl-7 fs-lg-8 text-danger ">
-                                                            {{ $totalDelayFormatted }}
-                                                        </td>
+                                                        @if (!empty($totalDelayFormatted))
+                                                            <td class="fs-xxl-7 fs-lg-8 w-100px"> Arrival Delay</td>
+                                                            <td class="fs-xxl-7 fs-lg-8">{{ $totalDelayFormatted }}
+                                                            </td>
+                                                        @endif
                                                     </tr>
                                                 </table>
                                             </div>
-                                        </div>
-                                    @endif
+                                        @endif
 
-                                </div>
 
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                                        @if (!empty($outbound_pairing_flight))
+                                            @php
+
+                                                $depature_airport = \App\Models\Admin\Airport::where(
+                                                    'id',
+                                                    $outbound_pairing_flight->departure_airport_id,
+                                                )->value('iata_code');
+
+                                                $arrival_airport = \App\Models\Admin\Airport::where(
+                                                    'id',
+                                                    $outbound_pairing_flight->arrival_airport_id,
+                                                )->value('iata_code');
+
+                                                $aircraft = \App\Models\Admin\Aircraft::where(
+                                                    'id',
+                                                    $outbound_pairing_flight->aircraft_id,
+                                                )
+                                                    ->select('icao_code')
+                                                    ->first();
+                                                $aircraftType = \App\Models\Admin\AircraftType::where(
+                                                    'id',
+                                                    $outbound_pairing_flight->aircraft_type_id,
+                                                )
+                                                    ->select('icao')
+                                                    ->first();
+                                                $flight_outbound = \App\Models\Admin\Flight::find(
+                                                    $outbound_pairing_flight->flight_id,
+                                                );
+                                                $delay_codes = \App\Models\Admin\FlightDelays::where(
+                                                    'flight_id',
+                                                    $outbound_pairing_flight->flight_id,
+                                                )->get();
+                                                $dlCodeDisplay = $delay_codes
+                                                    ->map(function ($item) {
+                                                        return $item->delay_type . '' . $item->delay_code;
+                                                    })
+                                                    ->implode('/');
+
+                                                $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
+                                                $totalDelayFormatted =
+                                                    $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
+                                            @endphp
+                                            <div class="col-6">
+                                                <div class="d-flex justify-content-end">
+
+                                                    <table>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8"><b> Outbound</b></td>
+                                                            <td class="fs-xxl-7 fs-lg-8 text-nowrap">
+                                                                {{ $depature_airport }}-{{ $arrival_airport }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8"> Flight No</td>
+                                                            <td class="fs-xxl-7 fs-lg-8">
+                                                                {{ $flight_outbound->flight_info }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8"> A/C Type</td>
+                                                            <td class="fs-xxl-7 fs-lg-8">{{ $aircraftType->icao }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8"> A/C Reg</td>
+                                                            <td class="fs-xxl-7 fs-lg-8">{{ $aircraft->icao_code }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8">SOBT | STD</td>
+                                                            <td class="fs-xxl-7 fs-lg-8">
+                                                                @php
+                                                                    $flight_datetime = date(
+                                                                        'Y-m-d',
+                                                                        strtotime($flight_outbound->flight_datetime),
+                                                                    );
+                                                                    $std = $flight->std
+                                                                        ? date(
+                                                                            'Y-m-d',
+                                                                            strtotime($flight_outbound->std),
+                                                                        )
+                                                                        : '';
+
+                                                                @endphp
+
+                                                                @if ($flight_datetime == $std)
+                                                                    {{ $flight_outbound->std ? date('H:i', strtotime($flight_outbound->std)) : '' }}
+                                                                @else
+                                                                    {{ $flight_outbound->std ? date('d H:i', strtotime($flight_outbound->std)) : '' }}
+                                                                @endif
+
+
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8">AOBT | ATD</td>
+                                                            <td class="fs-xxl-7 fs-lg-8">
+                                                                @php
+
+                                                                    $flight_datetime = date(
+                                                                        'Y-m-d',
+                                                                        strtotime($flight_outbound->flight_datetime),
+                                                                    );
+                                                                    $atd = date(
+                                                                        'Y-m-d',
+                                                                        strtotime($flight_outbound->atd),
+                                                                    );
+                                                                @endphp
+
+                                                                @if ($flight_datetime == $atd)
+                                                                    {{ $flight_outbound->atd ? date('H:i', strtotime($flight_outbound->atd)) : '' }}
+                                                                @else
+                                                                    {{ $flight_outbound->atd ? date('d H:i', strtotime($flight_outbound->atd)) : '' }}
+                                                                @endif
+
+                                                            </td>
+
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8">ATOT | ABN</td>
+                                                            <td class="fs-xxl-7 fs-lg-8">
+                                                                {{ $flight_outbound->abn ? date('H:i', strtotime($flight_outbound->abn)) : '' }}
+
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8"> DL CODE</td>
+                                                            <td class="fs-xxl-7 fs-lg-8 text-danger">
+                                                                {{ $dlCodeDisplay }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8"> DL TIME</td>
+                                                            <td class="fs-xxl-7 fs-lg-8 text-danger">
+                                                                {{ $totalDelayFormatted }}
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        @else
+                                            @php
+                                                $delay_codes = \App\Models\Admin\FlightDelays::where(
+                                                    'flight_id',
+                                                    $flight->id,
+                                                )->get();
+
+                                                $depature_airport = \App\Models\Admin\Airport::where(
+                                                    'id',
+                                                    $flight->departure_airport_id,
+                                                )->value('iata_code');
+
+                                                $arrival_airport = \App\Models\Admin\Airport::where(
+                                                    'id',
+                                                    $flight->arrival_airport_id,
+                                                )->value('iata_code');
+
+                                                $dlCodeDisplay = $delay_codes
+                                                    ->map(function ($item) {
+                                                        return $item->delay_type . '' . $item->delay_code;
+                                                    })
+                                                    ->implode('/');
+
+                                                $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
+                                                $totalDelayFormatted =
+                                                    $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
+
+                                            @endphp
+                                            <div class="col-6">
+                                                <div class="d-flex justify-content-end">
+                                                    <table>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8"><b> Outbound</b></td>
+                                                            <td class="fs-xxl-7 fs-lg-8 text-nowrap">
+                                                                {{ $depature_airport }}-{{ $arrival_airport }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8"> Flight No</td>
+                                                            <td class="fs-xxl-7 fs-lg-8">{{ $flight->flight_info }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8">A/C Type</td>
+                                                            <td class="fs-xxl-7 fs-lg-8">
+                                                                {{ $flight->aircraftType->icao }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8">A/C Reg</td>
+                                                            <td class="fs-xxl-7 fs-lg-8">
+                                                                @if ($flight->aircraft)
+                                                                    {{ $flight->aircraft->icao_code }}
+                                                                @else
+                                                                @endif
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8">SOBT | STD</td>
+                                                            <td class="fs-xxl-7 fs-lg-8">
+                                                                @php
+                                                                    $flight_datetime = date(
+                                                                        'Y-m-d',
+                                                                        strtotime($flight->flight_datetime),
+                                                                    );
+                                                                    $std = $flight->std
+                                                                        ? date('Y-m-d', strtotime($flight->std))
+                                                                        : '';
+
+                                                                @endphp
+
+                                                                @if ($flight_datetime == $std)
+                                                                    {{ $flight->std ? date('H:i', strtotime($flight->std)) : '' }}
+                                                                @else
+                                                                    {{ $flight->std ? date('d H:i', strtotime($flight->std)) : '' }}
+                                                                @endif
+
+
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8">AOBT | ATD</td>
+                                                            <td class="fs-xxl-7 fs-lg-8">
+                                                                @php
+
+                                                                    $flight_datetime = date(
+                                                                        'Y-m-d',
+                                                                        strtotime($flight->flight_datetime),
+                                                                    );
+                                                                    $atd = date('Y-m-d', strtotime($flight->atd));
+                                                                @endphp
+
+                                                                @if ($flight_datetime == $atd)
+                                                                    {{ $flight->atd ? date('H:i', strtotime($flight->atd)) : '' }}
+                                                                @else
+                                                                    {{ $flight->atd ? date('d H:i', strtotime($flight->atd)) : '' }}
+                                                                @endif
+
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8">ATOT | ABN</td>
+                                                            <td class="fs-xxl-7 fs-lg-8">
+                                                                {{ $flight->abn ? date('H:i', strtotime($flight->abn)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8"> DL CODE</td>
+                                                            <td class="fs-xxl-7 fs-lg-8 text-danger">
+                                                                {{ $dlCodeDisplay }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fs-xxl-7 fs-lg-8 w-100px"> DL TIME</td>
+                                                            <td class="fs-xxl-7 fs-lg-8 text-danger ">
+                                                                {{ $totalDelayFormatted }}
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        @endif
+
+                                    </div>
+
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-            <div class="col">
-                <div class=" section">
+            <div class="col-lg-7 col-sm-12">
+                <div class="section min-h-150px">
                     {{-- <div class="icon-title">👥 PAX</div> --}}
                     <table class=" inline-table w-100">
                         <thead>
@@ -922,8 +1132,7 @@
                         </tbody>
                     </table>
                 </div>
-                <div class=" section">
-                    {{-- <div class="icon-title">📦 Payload</div> --}}
+                <div class="section min-h-125px pt-0">
                     <table class=" inline-table w-100">
                         <thead>
                             <tr>
@@ -1074,958 +1283,968 @@
         </div>
 
         <div class="row">
-
-
-            <div class="col section">
-                {{-- <div class="icon-title">⏱️ PTS</div> --}}
-                <div>
-                    <table class=" inline-table w-100">
-                        <thead>
-                            <tr>
-                                <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
-                                    colspan="6">
-                                    <img src="{{ asset('storage/uploads/sample/ICons/PTS.png') }}" height="25px">
-                                    <b>PTS </b>
-                                </th>
-                            </tr>
-                            <tr>
-                                <th class="pb-3"></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                    Actual Ground Time
-                                </td>
-                                <td class="text-center">
-                                    {{ $totalTimeOnLand }}
-                                </td>
-                            </tr>
-                            @if (!empty($pts->clearners_on_board) || !empty($pts->clearners_off_board))
+            <div class="col-lg-5 col-sm-12">
+                <div class="section min-h-300px">
+                    {{-- <div class="icon-title">⏱️ PTS</div> --}}
+                    <div>
+                        <table class=" inline-table w-100">
+                            <thead>
+                                <tr>
+                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
+                                        colspan="6">
+                                        <img src="{{ asset('storage/uploads/sample/ICons/PTS.png') }}"
+                                            height="25px">
+                                        <b>PTS </b>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th class="pb-3"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
                                 <tr>
                                     <td class="fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                        Cleaning
+                                        Actual Ground Time
                                     </td>
                                     <td class="text-center">
-                                        {{ $totalCleaningTime }}
+                                        {{ $totalTimeOnLand }}
                                     </td>
                                 </tr>
-                            @endif
-
-                            @if (!empty($pts->boarding_start_time) || !empty($pts->last_pax_boarding_at_gate))
-                                <tr>
-                                    <td class="fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                        Boarding
-                                    </td>
-                                    <td class="text-center">
-                                        {{ $totalBoardingTime }}
-                                    </td>
-                                </tr>
-                            @endif
-
-                            @if (!empty($pts->fueling_start) || !empty($pts->fueling_completed))
-                                <tr>
-                                    <td class="fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                        Fueling
-                                    </td>
-                                    <td class="text-center">
-                                        {{ $totalFuelingTime }}
-                                    </td>
-                                </tr>
-                            @endif
-
-                            @if (!empty($pts->first_bag_loaded) || !empty($pts->last_bag_loaded))
-                                <tr>
-                                    <td class="fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                        Cargo/Baggage Loading
-                                    </td>
-                                    <td class="text-center">
-                                        {{ $totalLoadingTime }}
-                                    </td>
-                                </tr>
-                            @endif
-
-                            @if (!empty($pts->first_bag_offloaded) || !empty($pts->last_bag_offloaded))
-                                <tr>
-                                    <td class="fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                        Cargo/Baggage Unloading
-                                    </td>
-                                    <td class="text-center">
-                                        {{ $totalUnloadingTime }}
-                                    </td>
-                                </tr>
-                            @endif
-
-                            @if (!empty($pts->catering_start) || !empty($pts->catering_end))
-                                <tr>
-                                    <td class="fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                        Catering
-                                    </td>
-                                    <td class="text-center">
-                                        {{ $totalCateringTime }}
-                                    </td>
-                                </tr>
-                            @endif
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            <div class="col section">
-                <div class="icon-title">
-                    <table class=" inline-table w-100">
-                        <thead>
-                            <tr>
-                                <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
-                                    colspan="4">
-                                    <img src="{{ asset('storage/uploads/sample/ICons/Staff.png') }}" height="25px">
-                                    <b>Staff </b>
-                                </th>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="row pt-3">
-
-                                        @php
-                                            $sortedStaffs = $staffs
-                                                ->map(function ($staff) {
-                                                    $airline_sla = \App\Models\Admin\AirlineSlaService::where(
-                                                        'id',
-                                                        $staff->service_id,
-                                                    )->first();
-
-                                                    return [
-                                                        'staff' => $staff,
-                                                        'abbr' => $airline_sla ? $airline_sla->abbr : '',
-                                                        'employees' => \App\Models\HRM\RosterServiceClient::where(
-                                                            'roster_service_id',
-                                                            $staff->id,
-                                                        )
-                                                            ->where('is_active', 1)
-                                                            ->where('sla_id', $staff->service_id)
-                                                            ->pluck('employee_id')
-                                                            ->map(
-                                                                fn($id) => \App\Models\HRM\Employee::find($id)
-                                                                    ?->first_name .
-                                                                    ' ' .
-                                                                    \App\Models\HRM\Employee::find($id)?->last_name,
-                                                            ),
-
-                                                        'employee_count' => \App\Models\HRM\RosterServiceClient::where(
-                                                            'roster_service_id',
-                                                            $staff->id,
-                                                        )
-                                                            ->where('is_active', 1)
-                                                            ->count(),
-                                                    ];
-                                                })
-                                                ->sortBy('abbr'); // Sorting by abbreviation (A to Z)
-
-                                        @endphp
-
-                                        @foreach ($sortedStaffs as $data)
-                                            <div class="col-lg-2 col-sm-6 mt-2">
-                                                <div class="fw-semibold text-start ps-xxl-10 ps-lg-10 ps-md-3">
-                                                    {{ $data['abbr'] }}
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-10 col-sm-6 mt-2">
-                                                @if (isset($staff_option) && $staff_option->field_name === 'name')
-                                                    <div class="staffName h-25px">
-                                                        {{ $data['employees']->implode(', ') }}
-                                                    </div>
-                                                @else
-                                                    <div>
-                                                        {{ $data['employee_count'] }}
-                                                    </div>
-                                                @endif
-                                            </div>
-                                        @endforeach
-
-
-                                    </div>
-                                </td>
-                            </tr>
-                        </thead>
-
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col section">
-                <div class="icon-title">
-                    <table class=" inline-table w-100">
-                        <thead>
-                            <tr>
-                                <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
-                                    colspan="2">
-                                    <img src="{{ asset('storage/uploads/sample/ICons/other.png') }}" height="20px">
-                                    <b>Other </b>
-                                </th>
-                            </tr>
-                            <tr>
-                                <th class="pb-3"></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-
-                            {{-- MBH --}}
-                            @if (!empty($pts->mhb_ahl) || !empty($pts->mhb_ahl) || !empty($pts->mhb_dhr))
-                                <tr>
-                                    <td class="d-flex justify-content-between">
-                                        <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                            MHB
-                                        </div>
-
-                                        <table>
-                                            <tbody>
-                                                @if (!empty($pts->mhb_ahl))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            AHL
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts->mhb_ahl }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                                @if (!empty($pts->mhb_ohd))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            OHD
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts->mhb_ohd }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-                                                @if (!empty($pts->mhb_dhr))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            DPR
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts->mhb_dhr }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-                            @endif
-                            {{-- MBH End --}}
-
-
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            <div class="col section">
-                <div class="icon-title">
-                    <table class=" inline-table w-100">
-                        <thead>
-                            <tr>
-                                <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
-                                    colspan="4">
-                                    <img src="{{ asset('storage/uploads/sample/ICons/Check-in-Boarding.png') }}"
-                                        height="20px">
-                                    <b>Check-In /
-                                        Boarding </b>
-                                </th>
-                            </tr>
-                            <tr>
-                                <td class="pb-3">
-
-                                </td>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @if (!empty($pts->ckin_open) || !empty($pts->ckin_closed))
-                                <tr>
-                                    <td class="d-flex justify-content-between">
-                                        <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                            Check-In
-                                        </div>
-
-                                        <table class="w-100">
-                                            <tbody>
-                                                @if (!empty($pts->ckin_open))
-                                                    <tr>
-                                                        <td class="w-250px">
-                                                            CKIN Open
-                                                        </td>
-                                                        <td class="px-5 text-end">
-                                                            {{ $pts->ckin_open ? date('H:i', strtotime($pts->ckin_open)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                                @if (!empty($pts->ckin_closed))
-                                                    <tr>
-                                                        <td class="w-250px">
-                                                            CKIN Closed
-                                                        </td>
-                                                        <td class="px-5 text-end">
-                                                            {{ $pts->ckin_closed ? date('H:i', strtotime($pts->ckin_closed)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-                            @endif
-                            {{-- GATE --}}
-                            @if (!empty($pts->gate_open) || !empty($pts->crew_at_gate))
-                                <tr>
-                                    <td class="d-flex justify-content-between">
-                                        <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                            GATE
-                                        </div>
-
-                                        <table class="w-100">
-                                            <tbody>
-                                                @if (!empty($pts->gate_open) || !empty($flight->gate))
-                                                    <tr>
-                                                        <td class="w-250px">
-                                                            Boarding Gate
-                                                        </td>
-                                                        <td class="px-5 text-end">
-                                                            {{ $flight->gate }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="w-250px">
-                                                            Gate Open
-                                                        </td>
-                                                        <td class="px-5 text-end">
-                                                            {{ date('H:i', strtotime($pts->gate_open)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                                @if (!empty($pts->crew_at_gate))
-                                                    <tr>
-                                                        <td class="w-250px">
-                                                            Crew At Gate
-                                                        </td>
-                                                        <td class="px-5 text-end">
-                                                            {{ date('H:i', strtotime($pts->crew_at_gate)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-                            @endif
-                            {{-- GATE End --}}
-                            {{-- Boarding --}}
-                            @if (!empty($pts->boarding_start_time) || !empty($pts->pre_boarding_started))
-                                <tr>
-                                    <td class="d-flex justify-content-between">
-                                        <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                            Boarding
-                                        </div>
-
-                                        <table class="w-100">
-                                            <tbody>
-                                                @if (!empty($pts->boarding_start_time))
-                                                    <tr>
-                                                        <td class="w-250px">
-                                                            Boarding Start Time
-                                                        </td>
-                                                        <td class="px-5 text-end">
-                                                            {{ $pts->boarding_start_time ? date('H:i', strtotime($pts->boarding_start_time)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                                @if (!empty($pts->pre_boarding_started))
-                                                    <tr>
-                                                        <td class="w-250px">
-                                                            Pre-Boarding Started
-                                                        </td>
-                                                        <td class="px-5 text-end">
-                                                            {{ $pts->pre_boarding_started ? date('H:i', strtotime($pts->pre_boarding_started)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-                            @endif
-                            {{-- Boarding End --}}
-                            {{-- PAX --}}
-                            <tr>
-                                @if (
-                                    !empty($pts->first_pax_on_board) ||
-                                        !empty($pts->last_pax_on_board) ||
-                                        !empty($pts->first_pax_boarding_at_gate) ||
-                                        !empty($pts->last_pax_boarding_at_gate))
-                                    <td class="d-flex justify-content-between">
-                                        <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                            PAX
-                                        </div>
-
-                                        <table class="w-100">
-                                            <tbody>
-                                                @if (!empty($pts->first_pax_boarding_at_gate) || !empty($pts->last_pax_boarding_at_gate))
-                                                    <tr>
-                                                        <td class="w-250px">
-                                                            1st PAX Boarded At Gate
-                                                        </td>
-                                                        <td class="px-5 text-end">
-                                                            {{ $pts && $pts->first_pax_boarding_at_gate ? date('H:i', strtotime($pts->first_pax_boarding_at_gate)) : '' }}
-                                                        </td>
-                                                    </tr>
-
-                                                    <tr>
-                                                        <td class="w-250px">
-                                                            Last PAX Boarded At Gate
-                                                        </td>
-                                                        <td class="px-5 text-end">
-                                                            {{ $pts && $pts->last_pax_boarding_at_gate ? date('H:i', strtotime($pts->last_pax_boarding_at_gate)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                                @if (!empty($pts->first_pax_on_board) || !empty($pts->last_pax_on_board))
-                                                    <tr>
-                                                        <td class="w-250px">
-                                                            1st PAX On Borad
-                                                        </td>
-                                                        <td class="px-5 text-end">
-                                                            {{ $pts && $pts->first_pax_on_board ? date('H:i', strtotime($pts->first_pax_on_board)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="w-250px">
-                                                            Last PAX On Borad
-                                                        </td>
-                                                        <td class="px-5 text-end">
-                                                            {{ $pts && $pts->last_pax_on_board ? date('H:i', strtotime($pts->last_pax_on_board)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                @endif
-                            </tr>
-                            {{-- PAX End --}}
-
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-          
-            <div class="col section">
-                <div class="icon-title">
-                    <table class=" inline-table w-100">
-                        <thead>
-                            <tr>
-                                <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
-                                    colspan="2">
-                                    <img src="{{ asset('storage/uploads/sample/ICons/Ramp.png') }}" height="25px">
-                                    <b>RAMP </b>
-                                </th>
-                            </tr>
-                            <tr>
-                                <th class="pb-3"></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @if (!empty($trc->before_arrival) || !empty($trc->before_departure) || !empty($trc->after_departure))
-                                <tr>
-                                    <td class="d-flex justify-content-between">
-                                        <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                            F.O.D.
-                                        </div>
-                                        <table>
-                                            <tbody>
-                                                @if (!empty($trc->before_arrival))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Before Arrival
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($trc->before_arrival)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                                @if (!empty($trc->before_departure))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Before Departure
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($trc->before_departure)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                                @if (!empty($trc->after_departure))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            After Departure
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($trc->after_departure)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-                            @endif
-                            {{-- JETWAY --}}
-                            @if (
-                                !empty($pts->jetway_steps) ||
-                                    !empty($pts->jetway_on) ||
-                                    !empty($pts->back_steps_used) ||
-                                    !empty($pts->jetway_steps_off))
-                                <tr>
-                                    <td class="d-flex justify-content-between">
-                                        <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                            Jetway
-                                        </div>
-
-                                        <table>
-                                            <tbody>
-                                                @if (!empty($pts->jetway_steps))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Jetway / Steps
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts->jetway_steps }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                                @if (!empty($pts->jetway_on))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Jetway On
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($pts->jetway_on)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-                                                @if (!empty($pts->back_steps_used))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Back Steps Used
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts->back_steps_used }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-                                                @if (!empty($pts->jetway_steps_off))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Jetway/Steps Off
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($pts->jetway_steps_off)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-                            @endif
-                            {{-- JETWAY End --}}
-
-                            {{-- PAX --}}
-                            <tr>
-                                @if (!empty($pts->first_pax_off) || !empty($pts->last_pax_off))
-                                    <td class="d-flex justify-content-between">
-                                        <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                            PAX
-                                        </div>
-
-                                        <table>
-                                            <tbody>
-                                                @if (!empty($pts->first_pax_off) || !empty($pts->last_pax_off))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            First PAX Off
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts && $pts->first_pax_off ? date('H:i', strtotime($pts->first_pax_off)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Last PAX Off
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts && $pts->last_pax_off ? date('H:i', strtotime($pts->last_pax_off)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                @endif
-                            </tr>
-                            {{-- PAX End --}}
-
-                            {{-- Cleaning --}}
-                            @if (!empty($pts->clearners_on_board) || !empty($pts->clearners_off_board))
-                                <tr>
-                                    <td class="d-flex justify-content-between">
-                                        <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                @if (!empty($pts->clearners_on_board) || !empty($pts->clearners_off_board))
+                                    <tr>
+                                        <td class="fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
                                             Cleaning
-                                        </div>
+                                        </td>
+                                        <td class="text-center">
+                                            {{ $totalCleaningTime }}
+                                        </td>
+                                    </tr>
+                                @endif
 
-                                        <table>
-                                            <tbody>
-                                                @if (!empty($pts->clearners_on_board))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Cleaners On Borad
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts && $pts->clearners_on_board ? date('H:i', strtotime($pts->clearners_on_board)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                                @if (!empty($pts->clearners_off_board))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Cleaners Off
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts && $pts->clearners_off_board ? date('H:i', strtotime($pts->clearners_off_board)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-                            @endif
-                            {{-- Cleaning End --}}
+                                @if (!empty($pts->boarding_start_time) || !empty($pts->last_pax_boarding_at_gate))
+                                    <tr>
+                                        <td class="fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            Boarding
+                                        </td>
+                                        <td class="text-center">
+                                            {{ $totalBoardingTime }}
+                                        </td>
+                                    </tr>
+                                @endif
 
-                            {{-- Fueling --}}
-                            @if (!empty($pts->fueling_start) || !empty($pts->fueling_completed))
-                                <tr>
-                                    <td class="d-flex justify-content-between">
-                                        <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                @if (!empty($pts->fueling_start) || !empty($pts->fueling_completed))
+                                    <tr>
+                                        <td class="fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
                                             Fueling
-                                        </div>
+                                        </td>
+                                        <td class="text-center">
+                                            {{ $totalFuelingTime }}
+                                        </td>
+                                    </tr>
+                                @endif
 
-                                        <table>
-                                            <tbody>
-                                                @if (!empty($pts->fueling_start))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Started
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($pts->fueling_start)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                                @if (!empty($pts->fueling_completed))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Completed
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($pts->fueling_completed)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-                            @endif
-                            {{-- Fueling End --}}
+                                @if (!empty($pts->first_bag_loaded) || !empty($pts->last_bag_loaded))
+                                    <tr>
+                                        <td class="fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            Cargo/Baggage Loading
+                                        </td>
+                                        <td class="text-center">
+                                            {{ $totalLoadingTime }}
+                                        </td>
+                                    </tr>
+                                @endif
 
+                                @if (!empty($pts->first_bag_offloaded) || !empty($pts->last_bag_offloaded))
+                                    <tr>
+                                        <td class="fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            Cargo/Baggage Unloading
+                                        </td>
+                                        <td class="text-center">
+                                            {{ $totalUnloadingTime }}
+                                        </td>
+                                    </tr>
+                                @endif
 
-                            {{-- BAGGAGE --}}
-                            @if (
-                                !empty($pts->first_bag_loaded) ||
-                                    !empty($pts->last_bag_loaded) ||
-                                    !empty($pts->first_bag_offloaded) ||
-                                    !empty($pts->last_bag_offloaded) ||
-                                    !empty($pts->bag_search_started) ||
-                                    !empty($pts->bag_search_finished) ||
-                                    !empty($pts->cabin_bags_at_checkin) ||
-                                    !empty($pts->cabin_bags_at_gate) ||
-                                    !empty($pts->gate_bags_collects_by_loading_team))
-
-                                <tr>
-                                    <td class="d-flex justify-content-between">
-                                        <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                            Baggage
-                                        </div>
-
-                                        <table>
-                                            <tbody>
-                                                @if (!empty($pts->first_bag_loaded))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            1st Bag Loaded
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts && $pts->first_bag_loaded ? date('H:i', strtotime($pts->first_bag_loaded)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-                                                @if (!empty($pts->last_bag_loaded))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Last Bag Loaded
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts && $pts->last_bag_loaded ? date('H:i', strtotime($pts->last_bag_loaded)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-                                                @if (!empty($pts->bag_search_started))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            1st Bag Offloaded
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts && $pts->first_bag_offloaded ? date('H:i', strtotime($pts->first_bag_offloaded)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-                                                @if (!empty($pts->last_bag_offloaded))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Last Bag Offloaded
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts && $pts->last_bag_offloaded ? date('H:i', strtotime($pts->last_bag_offloaded)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-                                                @if (!empty($pts->bag_search_started))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Bag Search Started
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts && $pts->bag_search_started ? date('H:i', strtotime($pts->bag_search_started)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-                                                @if (!empty($pts->bag_search_finished))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Bag Search Finished
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts && $pts->bag_search_finished ? date('H:i', strtotime($pts->bag_search_finished)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-                                                @if (!empty($pts->cabin_bags_at_checkin))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Cabin Bags At Check-In
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts && $pts->cabin_bags_at_checkin ? date('H:i', strtotime($pts->cabin_bags_at_checkin)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-                                                @if (!empty($pts->cabin_bags_at_gate))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Cabin Bags At Gate
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts && $pts->cabin_bags_at_gate ? date('H:i', strtotime($pts->cabin_bags_at_gate)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-                                                @if (!empty($pts->gate_bags_collects_by_loading_team))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Gate Bage Collect By Loading Team
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ $pts && $pts->gate_bags_collects_by_loading_team ? date('H:i', strtotime($pts->gate_bags_collects_by_loading_team)) : '' }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-
-                            @endif
-
-                            {{-- BAGGAGE ENd --}}
-
-
-
-
-                            {{-- CATERING --}}
-                            @if (!empty($pts->catering_start) || !empty($pts->catering_end))
-                                <tr>
-                                    <td class="d-flex justify-content-between">
-                                        <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                @if (!empty($pts->catering_start) || !empty($pts->catering_end))
+                                    <tr>
+                                        <td class="fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
                                             Catering
-                                        </div>
-
-                                        <table>
-                                            <tbody>
-                                                @if (!empty($pts->catering_start))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Catering Loading Started
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($pts->catering_start)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                                @if (!empty($pts->catering_end))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Catering Loading Completed
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($pts->catering_end)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-                            @endif
-                            {{-- CATERING End --}}
-
-
-                            {{-- OTHER --}}
-                            @if (
-                                !empty($pts->all_doors_closed) ||
-                                    !empty($pts->tug_connected) ||
-                                    (!empty($pts->final_walk_around) ||
-                                        !empty($pts->pilot_headset) ||
-                                        !empty($pts->ready_to_go) ||
-                                        !empty($pts->pushback)) ||
-                                    !empty($pts->loadsheet_on_board))
-
+                                        </td>
+                                        <td class="text-center">
+                                            {{ $totalCateringTime }}
+                                        </td>
+                                    </tr>
+                                @endif
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7 col-sm-12">
+                <div class="section min-h-300px">
+                    <div class="icon-title">
+                        <table class=" inline-table w-100">
+                            <thead>
                                 <tr>
-                                    <td class="d-flex justify-content-between">
-                                        <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
-                                            Other
+                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
+                                        colspan="4">
+                                        <img src="{{ asset('storage/uploads/sample/ICons/Staff.png') }}"
+                                            height="25px">
+                                        <b>Staff </b>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="row pt-3">
+
+                                            @php
+                                                $sortedStaffs = $staffs
+                                                    ->map(function ($staff) {
+                                                        $airline_sla = \App\Models\Admin\AirlineSlaService::where(
+                                                            'id',
+                                                            $staff->service_id,
+                                                        )->first();
+
+                                                        return [
+                                                            'staff' => $staff,
+                                                            'abbr' => $airline_sla ? $airline_sla->abbr : '',
+                                                            'employees' => \App\Models\HRM\RosterServiceClient::where(
+                                                                'roster_service_id',
+                                                                $staff->id,
+                                                            )
+                                                                ->where('is_active', 1)
+                                                                ->where('sla_id', $staff->service_id)
+                                                                ->pluck('employee_id')
+                                                                ->map(
+                                                                    fn($id) => \App\Models\HRM\Employee::find($id)
+                                                                        ?->first_name .
+                                                                        ' ' .
+                                                                        \App\Models\HRM\Employee::find($id)?->last_name,
+                                                                ),
+
+                                                            'employee_count' => \App\Models\HRM\RosterServiceClient::where(
+                                                                'roster_service_id',
+                                                                $staff->id,
+                                                            )
+                                                                ->where('is_active', 1)
+                                                                ->count(),
+                                                        ];
+                                                    })
+                                                    ->sortBy('abbr'); // Sorting by abbreviation (A to Z)
+
+                                            @endphp
+
+                                            @foreach ($sortedStaffs as $data)
+                                                <div class="col-lg-2 col-sm-6 mt-2">
+                                                    <div class="fw-semibold text-start ps-xxl-10 ps-lg-10 ps-md-3">
+                                                        {{ $data['abbr'] }}
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-10 col-sm-6 mt-2">
+                                                    @if (isset($staff_option) && $staff_option->field_name === 'name')
+                                                        <div class="staffName h-25px">
+                                                            {{ $data['employees']->implode(', ') }}
+                                                        </div>
+                                                    @else
+                                                        <div>
+                                                            {{ $data['employee_count'] }}
+                                                        </div>
+                                                    @endif
+                                                </div>
+                                            @endforeach
+
+
                                         </div>
-
-                                        <table>
-                                            <tbody>
-                                                @if (!empty($pts->loadsheet_on_board))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Loadsheet On Board
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($pts->loadsheet_on_board)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                                @if (!empty($pts->all_doors_closed))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            All Doors Closd
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($pts->all_doors_closed)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                                @if (!empty($pts->tug_connected))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            TUG Connected
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($pts->tug_connected)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-                                                @if (!empty($pts->final_walk_around))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Final Walk Around
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($pts->final_walk_around)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-                                                @if (!empty($pts->pilot_headset))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Pilot Headset
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($pts->pilot_headset)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-                                                @if (!empty($pts->ready_to_go))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Ready To Go
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($pts->ready_to_go)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-
-                                                @if (!empty($pts->pushback))
-                                                    <tr>
-                                                        <td class="w-175px">
-                                                            Pushback
-                                                        </td>
-                                                        <td class="ps-8 w-75px">
-                                                            {{ date('H:i', strtotime($pts->pushback)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                            </tbody>
-                                        </table>
                                     </td>
                                 </tr>
-                            @endif
-                            {{-- OTHER --}}
+                            </thead>
 
-                            {{-- MBH --}}
-                            {{-- @if (!empty($pts->mhb_ahl) || !empty($pts->mhb_ahl) || !empty($pts->mhb_dhr))
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-5 col-sm-12">
+                <div class="section min-h-300px">
+                    <div class="icon-title">
+                        <table class=" inline-table w-100">
+                            <thead>
+                                <tr>
+                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
+                                        colspan="2">
+                                        <img src="{{ asset('storage/uploads/sample/ICons/other.png') }}"
+                                            height="20px">
+                                        <b>Other </b>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th class="pb-3"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                {{-- MBH --}}
+                                @if (!empty($pts->mhb_ahl) || !empty($pts->mhb_ahl) || !empty($pts->mhb_dhr))
+                                    <tr>
+                                        <td class="d-flex justify-content-between">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                                MHB
+                                            </div>
+
+                                            <table>
+                                                <tbody>
+                                                    @if (!empty($pts->mhb_ahl))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                AHL
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts->mhb_ahl }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                    @if (!empty($pts->mhb_ohd))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                OHD
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts->mhb_ohd }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+                                                    @if (!empty($pts->mhb_dhr))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                DPR
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts->mhb_dhr }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                @endif
+                                {{-- MBH End --}}
+
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7 col-sm-12">
+                <div class="section min-h-300px">
+                    <div class="icon-title">
+                        <table class=" inline-table w-100">
+                            <thead>
+                                <tr>
+                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
+                                        colspan="4">
+                                        <img src="{{ asset('storage/uploads/sample/ICons/Check-in-Boarding.png') }}"
+                                            height="20px">
+                                        <b>Check-In /
+                                            Boarding </b>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td class="pb-3">
+
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (!empty($pts->ckin_open) || !empty($pts->ckin_closed))
+                                    <tr>
+                                        <td class="d-flex justify-content-between">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                                Check-In
+                                            </div>
+
+                                            <table class="w-100">
+                                                <tbody>
+                                                    @if (!empty($pts->ckin_open))
+                                                        <tr>
+                                                            <td class="w-250px">
+                                                                CKIN Open
+                                                            </td>
+                                                            <td class="px-5 text-end">
+                                                                {{ $pts->ckin_open ? date('H:i', strtotime($pts->ckin_open)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                    @if (!empty($pts->ckin_closed))
+                                                        <tr>
+                                                            <td class="w-250px">
+                                                                CKIN Closed
+                                                            </td>
+                                                            <td class="px-5 text-end">
+                                                                {{ $pts->ckin_closed ? date('H:i', strtotime($pts->ckin_closed)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                @endif
+                                {{-- GATE --}}
+                                @if (!empty($pts->gate_open) || !empty($pts->crew_at_gate))
+                                    <tr>
+                                        <td class="d-flex justify-content-between">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                                GATE
+                                            </div>
+
+                                            <table class="w-100">
+                                                <tbody>
+                                                    @if (!empty($pts->gate_open) || !empty($flight->gate))
+                                                        <tr>
+                                                            <td class="w-250px">
+                                                                Boarding Gate
+                                                            </td>
+                                                            <td class="px-5 text-end">
+                                                                {{ $flight->gate }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="w-250px">
+                                                                Gate Open
+                                                            </td>
+                                                            <td class="px-5 text-end">
+                                                                {{ date('H:i', strtotime($pts->gate_open)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                    @if (!empty($pts->crew_at_gate))
+                                                        <tr>
+                                                            <td class="w-250px">
+                                                                Crew At Gate
+                                                            </td>
+                                                            <td class="px-5 text-end">
+                                                                {{ date('H:i', strtotime($pts->crew_at_gate)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                @endif
+                                {{-- GATE End --}}
+                                {{-- Boarding --}}
+                                @if (!empty($pts->boarding_start_time) || !empty($pts->pre_boarding_started))
+                                    <tr>
+                                        <td class="d-flex justify-content-between">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                                Boarding
+                                            </div>
+
+                                            <table class="w-100">
+                                                <tbody>
+                                                    @if (!empty($pts->boarding_start_time))
+                                                        <tr>
+                                                            <td class="w-250px">
+                                                                Boarding Start Time
+                                                            </td>
+                                                            <td class="px-5 text-end">
+                                                                {{ $pts->boarding_start_time ? date('H:i', strtotime($pts->boarding_start_time)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                    @if (!empty($pts->pre_boarding_started))
+                                                        <tr>
+                                                            <td class="w-250px">
+                                                                Pre-Boarding Started
+                                                            </td>
+                                                            <td class="px-5 text-end">
+                                                                {{ $pts->pre_boarding_started ? date('H:i', strtotime($pts->pre_boarding_started)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                @endif
+                                {{-- Boarding End --}}
+                                {{-- PAX --}}
+                                <tr>
+                                    @if (
+                                        !empty($pts->first_pax_on_board) ||
+                                            !empty($pts->last_pax_on_board) ||
+                                            !empty($pts->first_pax_boarding_at_gate) ||
+                                            !empty($pts->last_pax_boarding_at_gate))
+                                        <td class="d-flex justify-content-between">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                                PAX
+                                            </div>
+
+                                            <table class="w-100">
+                                                <tbody>
+                                                    @if (!empty($pts->first_pax_boarding_at_gate) || !empty($pts->last_pax_boarding_at_gate))
+                                                        <tr>
+                                                            <td class="w-250px">
+                                                                1st PAX Boarded At Gate
+                                                            </td>
+                                                            <td class="px-5 text-end">
+                                                                {{ $pts && $pts->first_pax_boarding_at_gate ? date('H:i', strtotime($pts->first_pax_boarding_at_gate)) : '' }}
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td class="w-250px">
+                                                                Last PAX Boarded At Gate
+                                                            </td>
+                                                            <td class="px-5 text-end">
+                                                                {{ $pts && $pts->last_pax_boarding_at_gate ? date('H:i', strtotime($pts->last_pax_boarding_at_gate)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                    @if (!empty($pts->first_pax_on_board) || !empty($pts->last_pax_on_board))
+                                                        <tr>
+                                                            <td class="w-250px">
+                                                                1st PAX On Borad
+                                                            </td>
+                                                            <td class="px-5 text-end">
+                                                                {{ $pts && $pts->first_pax_on_board ? date('H:i', strtotime($pts->first_pax_on_board)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="w-250px">
+                                                                Last PAX On Borad
+                                                            </td>
+                                                            <td class="px-5 text-end">
+                                                                {{ $pts && $pts->last_pax_on_board ? date('H:i', strtotime($pts->last_pax_on_board)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    @endif
+                                </tr>
+                                {{-- PAX End --}}
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-5 col-sm-12">
+                <div class="section min-h-350px">
+                    <div class="icon-title">
+                        <table class=" inline-table w-100">
+                            <thead>
+                                <tr>
+                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
+                                        colspan="2">
+                                        <img src="{{ asset('storage/uploads/sample/ICons/Ramp.png') }}"
+                                            height="25px">
+                                        <b>RAMP </b>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th class="pb-3"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (!empty($trc->before_arrival) || !empty($trc->before_departure) || !empty($trc->after_departure))
+                                    <tr>
+                                        <td class="d-flex justify-content-between">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                                F.O.D.
+                                            </div>
+                                            <table>
+                                                <tbody>
+                                                    @if (!empty($trc->before_arrival))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Before Arrival
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($trc->before_arrival)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                    @if (!empty($trc->before_departure))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Before Departure
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($trc->before_departure)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                    @if (!empty($trc->after_departure))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                After Departure
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($trc->after_departure)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                @endif
+                                {{-- JETWAY --}}
+                                @if (
+                                    !empty($pts->jetway_steps) ||
+                                        !empty($pts->jetway_on) ||
+                                        !empty($pts->back_steps_used) ||
+                                        !empty($pts->jetway_steps_off))
+                                    <tr>
+                                        <td class="d-flex justify-content-between">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                                Jetway
+                                            </div>
+
+                                            <table>
+                                                <tbody>
+                                                    @if (!empty($pts->jetway_steps))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Jetway / Steps
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts->jetway_steps }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                    @if (!empty($pts->jetway_on))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Jetway On
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($pts->jetway_on)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+                                                    @if (!empty($pts->back_steps_used))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Back Steps Used
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts->back_steps_used }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+                                                    @if (!empty($pts->jetway_steps_off))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Jetway/Steps Off
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($pts->jetway_steps_off)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                @endif
+                                {{-- JETWAY End --}}
+
+                                {{-- PAX --}}
+                                <tr>
+                                    @if (!empty($pts->first_pax_off) || !empty($pts->last_pax_off))
+                                        <td class="d-flex justify-content-between">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                                PAX
+                                            </div>
+
+                                            <table>
+                                                <tbody>
+                                                    @if (!empty($pts->first_pax_off) || !empty($pts->last_pax_off))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                First PAX Off
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts && $pts->first_pax_off ? date('H:i', strtotime($pts->first_pax_off)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Last PAX Off
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts && $pts->last_pax_off ? date('H:i', strtotime($pts->last_pax_off)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    @endif
+                                </tr>
+                                {{-- PAX End --}}
+
+                                {{-- Cleaning --}}
+                                @if (!empty($pts->clearners_on_board) || !empty($pts->clearners_off_board))
+                                    <tr>
+                                        <td class="d-flex justify-content-between">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                                Cleaning
+                                            </div>
+
+                                            <table>
+                                                <tbody>
+                                                    @if (!empty($pts->clearners_on_board))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Cleaners On Borad
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts && $pts->clearners_on_board ? date('H:i', strtotime($pts->clearners_on_board)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                    @if (!empty($pts->clearners_off_board))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Cleaners Off
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts && $pts->clearners_off_board ? date('H:i', strtotime($pts->clearners_off_board)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                @endif
+                                {{-- Cleaning End --}}
+
+                                {{-- Fueling --}}
+                                @if (!empty($pts->fueling_start) || !empty($pts->fueling_completed))
+                                    <tr>
+                                        <td class="d-flex justify-content-between">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                                Fueling
+                                            </div>
+
+                                            <table>
+                                                <tbody>
+                                                    @if (!empty($pts->fueling_start))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Started
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($pts->fueling_start)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                    @if (!empty($pts->fueling_completed))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Completed
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($pts->fueling_completed)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                @endif
+                                {{-- Fueling End --}}
+
+
+                                {{-- BAGGAGE --}}
+                                @if (
+                                    !empty($pts->first_bag_loaded) ||
+                                        !empty($pts->last_bag_loaded) ||
+                                        !empty($pts->first_bag_offloaded) ||
+                                        !empty($pts->last_bag_offloaded) ||
+                                        !empty($pts->bag_search_started) ||
+                                        !empty($pts->bag_search_finished) ||
+                                        !empty($pts->cabin_bags_at_checkin) ||
+                                        !empty($pts->cabin_bags_at_gate) ||
+                                        !empty($pts->gate_bags_collects_by_loading_team))
+
+                                    <tr>
+                                        <td class="d-flex justify-content-between">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                                Baggage
+                                            </div>
+
+                                            <table>
+                                                <tbody>
+                                                    @if (!empty($pts->first_bag_loaded))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                1st Bag Loaded
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts && $pts->first_bag_loaded ? date('H:i', strtotime($pts->first_bag_loaded)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+                                                    @if (!empty($pts->last_bag_loaded))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Last Bag Loaded
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts && $pts->last_bag_loaded ? date('H:i', strtotime($pts->last_bag_loaded)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+                                                    @if (!empty($pts->bag_search_started))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                1st Bag Offloaded
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts && $pts->first_bag_offloaded ? date('H:i', strtotime($pts->first_bag_offloaded)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+                                                    @if (!empty($pts->last_bag_offloaded))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Last Bag Offloaded
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts && $pts->last_bag_offloaded ? date('H:i', strtotime($pts->last_bag_offloaded)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+                                                    @if (!empty($pts->bag_search_started))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Bag Search Started
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts && $pts->bag_search_started ? date('H:i', strtotime($pts->bag_search_started)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+                                                    @if (!empty($pts->bag_search_finished))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Bag Search Finished
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts && $pts->bag_search_finished ? date('H:i', strtotime($pts->bag_search_finished)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+                                                    @if (!empty($pts->cabin_bags_at_checkin))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Cabin Bags At Check-In
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts && $pts->cabin_bags_at_checkin ? date('H:i', strtotime($pts->cabin_bags_at_checkin)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+                                                    @if (!empty($pts->cabin_bags_at_gate))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Cabin Bags At Gate
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts && $pts->cabin_bags_at_gate ? date('H:i', strtotime($pts->cabin_bags_at_gate)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+                                                    @if (!empty($pts->gate_bags_collects_by_loading_team))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Gate Bage Collect By Loading Team
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ $pts && $pts->gate_bags_collects_by_loading_team ? date('H:i', strtotime($pts->gate_bags_collects_by_loading_team)) : '' }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+
+                                @endif
+
+                                {{-- BAGGAGE ENd --}}
+
+
+
+
+                                {{-- CATERING --}}
+                                @if (!empty($pts->catering_start) || !empty($pts->catering_end))
+                                    <tr>
+                                        <td class="d-flex justify-content-between">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                                Catering
+                                            </div>
+
+                                            <table>
+                                                <tbody>
+                                                    @if (!empty($pts->catering_start))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Catering Loading Started
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($pts->catering_start)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                    @if (!empty($pts->catering_end))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Catering Loading Completed
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($pts->catering_end)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                @endif
+                                {{-- CATERING End --}}
+
+
+                                {{-- OTHER --}}
+                                @if (
+                                    !empty($pts->all_doors_closed) ||
+                                        !empty($pts->tug_connected) ||
+                                        (!empty($pts->final_walk_around) ||
+                                            !empty($pts->pilot_headset) ||
+                                            !empty($pts->ready_to_go) ||
+                                            !empty($pts->pushback)) ||
+                                        !empty($pts->loadsheet_on_board))
+
+                                    <tr>
+                                        <td class="d-flex justify-content-between">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                                Other
+                                            </div>
+
+                                            <table>
+                                                <tbody>
+                                                    @if (!empty($pts->loadsheet_on_board))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Loadsheet On Board
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($pts->loadsheet_on_board)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                    @if (!empty($pts->all_doors_closed))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                All Doors Closd
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($pts->all_doors_closed)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                    @if (!empty($pts->tug_connected))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                TUG Connected
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($pts->tug_connected)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+                                                    @if (!empty($pts->final_walk_around))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Final Walk Around
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($pts->final_walk_around)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+                                                    @if (!empty($pts->pilot_headset))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Pilot Headset
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($pts->pilot_headset)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+                                                    @if (!empty($pts->ready_to_go))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Ready To Go
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($pts->ready_to_go)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+
+                                                    @if (!empty($pts->pushback))
+                                                        <tr>
+                                                            <td class="w-175px">
+                                                                Pushback
+                                                            </td>
+                                                            <td class="ps-8 w-75px">
+                                                                {{ date('H:i', strtotime($pts->pushback)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                @endif
+                                {{-- OTHER --}}
+
+                                {{-- MBH --}}
+                                {{-- @if (!empty($pts->mhb_ahl) || !empty($pts->mhb_ahl) || !empty($pts->mhb_dhr))
                         <tr>
                             <td class="d-flex justify-content-between">
                                 <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
@@ -2070,32 +2289,31 @@
                     </td>
                     </tr>
                     @endif --}}
-                            {{-- MBH End --}}
+                                {{-- MBH End --}}
 
 
-                        </tbody>
-                    </table>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
-            <div class="section col">
-                <div class="icon-title">
-                    <div class="tabLowerTrc1 tables-structure min-h-350px pb-0">
-                        <div
-                            class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25">
-                            <i class="fa-regular text-dark mx-1 fa-chart-bar"></i>
-                            <b>Graph </b>
+            <div class="col-lg-7 col-sm-12">
+                <div class="section min-h-350px">
+                    <div class="icon-title">
+                        <div class="tabLowerTrc1 tables-structure min-h-350px pb-0">
+                            <div
+                                class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25">
+                                <i class="fa-regular text-dark mx-1 fa-chart-bar"></i>
+                                <b>Graph </b>
+                            </div>
+                            <div id="kt_charts_6" class="min-h-300px w-100 ps-4 pe-6"></div>
                         </div>
-                        <div id="kt_charts_6" class="min-h-300px w-100 ps-4 pe-6"></div>
                     </div>
                 </div>
             </div>
         </div>
 
-
-
-        <div class="section">
-            {{-- <div class="icon-title">💬 Feedback - Check-In / Gate / Ramp / Other </div> --}}
-
+        <div class="section min-h-200px">
             <table class=" inline-table w-100">
                 <thead>
                     <tr>
@@ -2126,10 +2344,8 @@
                     @endforeach
                 </tbody>
             </table>
-
         </div>
     </div>
-
 </body>
 
 </html>

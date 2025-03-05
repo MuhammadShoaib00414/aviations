@@ -491,7 +491,7 @@
                         data: 'delay_type',
                         render: function(data, type, row) {
                             if (data) {
-                                return `${row.delay_type} ${row.delay_code}`;
+                                return ` <span class="text-danger"">${row.delay_type} ${row.delay_code} </span>`;
                             }
                             return data || '';
                         },
@@ -504,7 +504,7 @@
                             if (data && data.length === 4) {
                                 return `${data.substring(0, 2)}:${data.substring(2, 4)}`; // Format to 00:28
                             }
-                            return data || ''; // Return original value or fallback
+                            return data || ''; 
                         },
                     }, // DL Code - Time
                     {
