@@ -10,19 +10,12 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                @php
-                    $id = request('id');
-                    $GLOBALS['airline'] = $airline->where('id', $id)->first();
-                @endphp
-                <li><a href="{{ url('/admin/airlines/list/' . $id . '?mode=edit') }}" aria-current="page">FHR</a></li>
+                <li><a href="{{ url('/admin/airlines/list/' . ($airline_id ?? '') . '?mode=edit') }}" aria-current="page">FHR</a></li>
                 <li><a href="#">FHR Settings</a></li>
             </ul>
         </div>
     </div>
 
-    {{--
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    --}}
 
     <div class="card p-5 mt-4">
         <form method="POST" action="{{ route('admin.fhr-settings.saveFhrSettings', $airline_id) }}">
