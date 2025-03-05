@@ -734,19 +734,19 @@ ${year}
             periods.forEach(period => {
                 $(`#${period}ButtonContainer`).addClass('d-none');
             });
-                selectedYear = null;
-                selectedMonth = null;
-                selectedQuarter = null;
-                selectedWeek = null;
-                selectedDay = null;
-                singleyear = null;
-                selectedYear = null;
-                selectedMonth = null;
-                selectedQuarter = null;
-                selectedWeek = null;
-                selectedDay = null;
-                singleyear = null;
-            
+            selectedYear = null;
+            selectedMonth = null;
+            selectedQuarter = null;
+            selectedWeek = null;
+            selectedDay = null;
+            singleyear = null;
+            selectedYear = null;
+            selectedMonth = null;
+            selectedQuarter = null;
+            selectedWeek = null;
+            selectedDay = null;
+            singleyear = null;
+
         });
 
         function initializeDataTable() {
@@ -847,7 +847,13 @@ ${year}
                     },
                     {
                         data: 'dlcode',
-                        name: 'dlcode'
+                        name: 'dlcode',
+                        render: function(data, type, row) {
+                            if (data) {
+                                return `<span class="text-danger">${data}</span>`;
+                            }
+                            return '';
+                        }
                     },
                     {
                         data: 'delay_time',
