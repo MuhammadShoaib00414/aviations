@@ -58,6 +58,10 @@ class Service extends Model
         return self::pluck('id', 'name', 'abbr', 'position')->get()->toArray();
     }
 
+    public function servicesSlas()
+    {
+        return $this->hasMany(Sla::class, 'service_id');
+    }
 
     public function aircraft()
     {

@@ -292,11 +292,9 @@ class StaffController extends Controller
             $deleteUrl = route('hr.staff.destroy', $employee->id);
 
             if ($employee->user?->role?->role_level < $roleLevel) {
-//                $editUrl = '#';
                 $editUrl = $editUrl;
             }
 
-            // Profile Image
             $profileImage = $employee->user?->avatar
                 ? asset('uploads/avatar/' . $employee->user->avatar)
                 : asset('uploads/avatar/' . ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg'));
@@ -1663,10 +1661,8 @@ class StaffController extends Controller
 
     public function storeStaffAllServices(Request $request)
     {
-
         foreach ($request->allCheckboxes as $data) {
             $isChecked = $data['isChecked'];
-
 
             $recordData = [
                 'staff_id' => $data['userId'],
@@ -1678,10 +1674,10 @@ class StaffController extends Controller
             // Check if the record exists in the staff_airport table
 
             if ($isChecked) {
-                $employeeId = Employee::select('id')->where('user_id', $data['userId'])->first();
+                // $employeeId = Employee::select('id')->where('user_id', $data['userId'])->first();
 
                 $recordDataStaff = [
-                    'employee_id' => $employeeId->id,
+                    'employee_id' => $data['userId'],
                     'airline_id' => $data['airlineId'],
                     'airport_id' => $data['airportId'], // Include airport_id
                 ];
