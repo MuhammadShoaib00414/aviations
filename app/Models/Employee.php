@@ -68,6 +68,11 @@ class Employee extends Model
 
 
     ];
+    public function staffAirports()
+    {
+        return $this->hasMany(\App\Models\StaffAirport::class, 'employee_id');
+    }
+
     public function assignments()
     {
         return $this->hasMany(AssetAssignment::class, 'employee_id');

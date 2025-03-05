@@ -1068,10 +1068,6 @@ class FlightCommController extends Controller
         }
 
 
-
-
-
-
         if (!is_null($request->cfg_capacity_a) && $request->cfg_capacity_a != '-') {
             $capacity_a = $request->cfg_capacity_a;
             $first = 'F';

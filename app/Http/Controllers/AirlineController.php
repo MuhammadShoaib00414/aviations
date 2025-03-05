@@ -6157,33 +6157,50 @@ class AirlineController extends Controller
     {
         if ($request->ajax()) {
             $isEdit = $request->isEdit;
-            \DB::statement("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
-            $records = \App\Models\StaffAirport::query()->with('employee', 'employee.user')->where('airline_id', $airline_id)->groupBy('employee_id')->get();
-            $airport_ids = DB::table('airline_sla')->where('airline_id', $airline_id)->distinct()->pluck('airport_id')->toArray();
-            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code', 'icao_code')->whereIn('id', $airport_ids)->orderBy('iata_code', 'ASC')->get();
-            // $airport_ids = DB::table('airline_sla')->where('airline_id', $airline_id)->distinct()->pluck('airport_id')->toArray();
-            $staffServiceedit_ids = DB::table('airline_sla')
-                // ->whereIn('airport_id', $airport_ids)
-                ->where('airline_id', $airline_id)
-                ->pluck('service_id')
-                ->toArray();
+
+            $employees = Employee::with([
+                    'user',
+                    'staffAirports' => function ($query) use ($airline_id,$isEdit) {
+                        $query->with([
+                            'airport:id,iata_code,icao_code',
+                            'staffAirlineSlas' => function ($q) use ($airline_id) {
+                                $q->where('airline_id', $airline_id);
+                            }
+                        ])
+                        ->where('airline_id', $airline_id)
+                        ->when($isEdit == 0, function ($query) use ($airline_id) {
+                            // Only apply this whereHas if isEdit = 0
+                            $query->whereHas('staffAirlineSlas', function ($q) use ($airline_id) {
+                                $q->whereColumn('staff_airline_slas.airport_id', 'staff_airport.airport_id')
+                                  ->where('staff_airline_slas.airline_id', $airline_id);
+                            });
+                        });
+                    }
+                ])
+                ->get();
+
+            $checkedServices = DB::table('staff_airline_slas')
+                ->where('airline_id', $airline_id ?? 0)
+                ->get()
+                ->groupBy(function ($item) {
+                    return $item->staff_id . '_' . $item->airport_id . '_' . $item->service_id;
+                });
+
             $customOrder = ['CKIN', 'GATE', 'ADMN', 'LOFO', 'QHOST', 'ASVC', 'SPVR', 'TRC'];
             $orderByCase = [];
             foreach ($customOrder as $index => $abbr) {
                 $orderByCase[] = "WHEN abbr = '{$abbr}' THEN {$index}";
             }
             $orderByQuery = implode(' ', $orderByCase);
-            $staffServiceedit = DB::table('services')
-                ->whereIn('id', $staffServiceedit_ids)
+            
+            $services = Service::select('id', 'abbr')
+                ->whereHas('servicesSlas', function ($query) use ($airline_id) {
+                    $query->where('airline_id', $airline_id);
+                })
                 ->orderByRaw("CASE {$orderByQuery} ELSE 99 END")
                 ->get();
 
-            $servicesGroupedByUser = DB::table('staff_airline_slas')
-                ->where('airline_id', $airline_id ?? 0)
-                ->groupBy('service_id')
-                ->pluck('service_id')
-                ->toArray();
-            $tableHtml = view('pages.apps.airlines.table.approved_staff_listing', compact('records', 'h_airports', 'servicesGroupedByUser', 'staffServiceedit', 'airline_id', 'isEdit'))->render();
+            $tableHtml = view('pages.apps.airlines.table.approved_staff_listing', compact('employees', 'services', 'airline_id', 'isEdit','checkedServices'))->render();
             return response()->json(['html' => $tableHtml]);
         }
     }

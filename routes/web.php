@@ -131,6 +131,14 @@ Auth::routes();
 // });
 
 Route::get('email-test', function () {
+    $sass = App\Models\HRM\StaffAirlineSla::all();
+    foreach ($sass as $key => $sas) {
+        $e = App\Models\Employee::where('user_id',$sas->staff_id)->first();
+        $sas->update(['staff_id'=>$e->id]);
+    }
+    die();
+    // App\Models\HRM\StaffAirlineSla::update(['staff_id'])
+
     $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
     $flights = \App\Models\Admin\Flight::whereNotNull('atd')->orderBy('id', 'DESC')->limit(18)->get();
 

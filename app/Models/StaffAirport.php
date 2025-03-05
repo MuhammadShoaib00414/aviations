@@ -19,6 +19,11 @@ class StaffAirport extends Model
         'airline_id',
     ];
 
+    public function staffAirlineSlas()
+    {
+        return $this->hasMany(\App\Models\HRM\StaffAirlineSla::class, 'staff_id', 'employee_id');
+    }
+
     /**
      * Relationship with User (staff).
      */

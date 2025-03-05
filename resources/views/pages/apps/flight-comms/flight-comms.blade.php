@@ -1113,7 +1113,7 @@
             }
         </style>
     @endpush
-    <audio id="sendMessageBeepSound" src="{{ asset('assets//media/send_message.mp3') }}"></audio>
+    <audio id="sendMessageBeepSound" src=""></audio>
     <div class="container-fluid">
         <div class="row justify-content-between align-items-center mt-3 ps-2">
             <div class="col-lg-2 col-sm-6">   @php
@@ -1662,9 +1662,14 @@
             });
 
             function playSendMessageBeep() {
-                var beep = $('#sendMessageBeepSound')[0]; // Get the audio element
-                beep.currentTime = 0; // Reset the sound to the beginning
-                beep.play(); // Play the beep sound
+                var beep = new Audio("{{ asset('assets//media/send_message.mp3') }}");
+                beep.play();
+
+                // let aud = "{{ asset('assets//media/send_message.mp3') }}";
+                // $("#sendMessageBeepSound").attr('src',aud);
+                // var beep = $('#sendMessageBeepSound')[0]; // Get the audio element
+                // beep.currentTime = 0; // Reset the sound to the beginning
+                // beep.play(); // Play the beep sound
             }
 
             function toggleTabButton() {
@@ -1732,8 +1737,8 @@
                             initializeCencelledDataTable(data.cancelled_flights);
                         }
                         if (data.newMessageAlert > 0) {
-                            var beep = new Audio("{{ asset('assets/media/receive_message.mp3') }}");
-                            beep.play();
+                            var beepRec = new Audio("{{ asset('assets/media/receive_message.mp3') }}");
+                            beepRec.play();
                         }
                     }
                 });

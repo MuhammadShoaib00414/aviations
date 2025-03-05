@@ -216,7 +216,7 @@
                                                             data-airline-id="{{ $airline->id }}"
                                                             data-service-id="{{ $service->id }}"
                                                             data-airport-id="{{ $airport->id }}"
-                                                            data-user-id="{{ $userDetail->user->id }}" type="checkbox"
+                                                            data-user-id="{{ $employee->id }}" type="checkbox"
                                                             {{ $isChecked }}
                                                             {{ !$isServiceAssigned ? 'disabled' : '' }}
                                                             style="border-radius: 3px !important;" />
@@ -343,7 +343,7 @@
                                                             data-airline-id="{{ $airline->id }}"
                                                             data-service-id="{{ $service->id }}"
                                                             data-airport-id="{{ $airport->id }}"
-                                                            data-user-id="{{ $userDetail->user->id }}" type="checkbox"
+                                                            data-user-id="{{ $employee->id }}" type="checkbox"
                                                             {{ $isChecked }}
                                                             {{ !$isServiceAssigned ? 'disabled' : '' }}
                                                             style="border-radius: 3px !important;" />
