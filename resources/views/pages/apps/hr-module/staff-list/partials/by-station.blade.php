@@ -88,4 +88,177 @@
 
 </div>
 
+@push('scripts')
+    <script>
+        // by Station
+
+        var byStationEmployeeTable; // Declare globally
+
+        $(document).on('click', '#byStationTab', function() {
+            initializeByStationEmployeeDataTable();
+        });
+
+        function initializeByStationEmployeeDataTable(airportId = null) {
+            if ($.fn.DataTable.isDataTable('#byStationEmployeeTable')) {
+                $('#byStationEmployeeTable').DataTable().destroy();
+            }
+
+            let page = 1;
+            let isLoading = false;
+
+            byStationEmployeeTable = $('#byStationEmployeeTable').DataTable({
+                processing: true,
+                serverSide: false,
+                searching: true,
+                paging: false, // Disable pagination
+                scrollY: "400px",
+                scrollCollapse: true,
+                deferRender: true,
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: { leftColumns: 4 },
+                order: [[0, 'asc']],
+                buttons: [
+                    {
+                        extend: 'excelHtml5',
+                        title: () => "Staff-List-By-Station",
+                        filename: 'Staff-List-By-Station_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: { columns: ':visible' }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Staff-List-By-Station"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Staff-List-By-Station",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10];
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5',
+                        text: 'Copy to Clipboard',
+                        exportOptions: { columns: ':visible' }
+                    }
+                ],
+                columns: [
+                    { data: 'no', orderable: false, searchable: false },
+                    { data: 'picture', orderable: false, searchable: false },
+                    { data: 'first_name' },
+                    { data: 'last_name' },
+                    { data: 'branch_id' },
+                    { data: 'station' },
+                    { data: 'company' },
+                    { data: 'department' },
+                    { data: 'position' },
+                    { data: 'staff_no' },
+                    { data: 'email' },
+                    { data: 'company_doj' },
+                    { data: 'min_hours' },
+                    { data: 'max_hours' },
+                    { data: 'annual_leave' },
+                    { data: 'actions', orderable: false, searchable: false }
+                ]
+            });
+
+
+
+            function loadMoreData(airportId, resetNumbering = false) {
+                if (isLoading) return;
+                isLoading = true;
+                $("#loading").show();
+
+                $.ajax({
+                    url: `/get-employee-data?page=${page}`,
+                    type: "GET",
+                    data: { airport_id: airportId },
+                    success: function(response) {
+                        if (response.data.length > 0) {
+                            let newData = response.data.map((item, index) => {
+                                item.no = resetNumbering ? index + 1 : byStationEmployeeTable.rows().count() + index + 1;
+                                return item;
+                            });
+
+                            console.log("New Data to Add:", newData); // Debugging
+
+                            byStationEmployeeTable.clear().rows.add(newData).draw();
+                            page = resetNumbering ? 2 : page + 1;
+                        }
+                        isLoading = false;
+                        $("#loading").hide();
+                    },
+                    error: function() {
+                        isLoading = false;
+                        $("#loading").hide();
+                    }
+                });
+            }
+
+            $(document).on('click', '.filter-airport', function() {
+                var airportId = $(this).data('id');
+
+                $('.filter-airport, .nav-link.subNav').removeClass('active').attr('aria-selected', 'false');
+                $(this).addClass('active').attr('aria-selected', 'true');
+
+                initializeByStationEmployeeDataTable(airportId, true);
+            });
+
+            $(document).on('click', '[href="#byStation_all"]', function() {
+                $('.filter-airport, .nav-link.subNav').removeClass('active').attr('aria-selected', 'false');
+                $(this).addClass('active').attr('aria-selected', 'true');
+
+                initializeByStationEmployeeDataTable(null, true);
+            });
+
+
+            loadMoreData(airportId);
+
+            $('#byStationEmployeeTable_wrapper .dataTables_scrollBody').on('scroll', function() {
+                let scrollPosition = $(this).scrollTop() + $(this).height();
+                let scrollHeight = $(this)[0].scrollHeight;
+
+                if (scrollPosition >= scrollHeight - 50) {
+                    loadMoreData(airportId);
+                }
+            });
+        }
+
+
+
+
+
+
+        $('.exportCsv2').on('click', function() {
+            byStationEmployeeTable.button('.buttons-csv').trigger(); // Trigger CSV export
+        });
+
+        // Export to Excel
+        $('.exportExcel2').on('click', function() {
+            byStationEmployeeTable.button('.buttons-excel').trigger(); // Trigger Excel export
+        });
+
+        // Export to PDF
+        $('.exportPdf2').on('click', function() {
+            byStationEmployeeTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+        });
+
+        // Trigger Copy to Clipboard
+        $('.copyToClipboard2').on('click', function() {
+            byStationEmployeeTable.button('.buttons-copy').trigger();
+        });
+
+
+
+    </script>
+@endpush
 
