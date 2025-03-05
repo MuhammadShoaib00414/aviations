@@ -169,6 +169,132 @@ class AttendaceController extends Controller
         return view('pages.apps.attendance.index', compact('attendances'));
     }
 
+
+
+    // Get Attendance Report in Profile
+
+    public function getAttendanceProfileData(Request $request)
+    {
+        $user_id = Auth::user()->id;
+        $employee = Employee::where('user_id', $user_id)->select('id')->first();
+
+
+        $data = StaffAttendance::with('employee')
+            ->where('employee_id', $employee->id)
+            ->when(request()->has('from_date') && request()->has('to_date'), function ($query) {
+                $query->whereBetween('date', [request('from_date'), request('to_date')]);
+            })
+            ->get();
+
+        $totalHours = 0;
+        foreach ($data as $row) {
+            if ($row->time_in && $row->time_out) {
+                $timeIn = strtotime($row->time_in);
+                $timeOut = strtotime($row->time_out);
+                $totalHours += round(abs($timeOut - $timeIn) / 3600, 2);
+            }
+        }
+
+        $result = DataTables::of($data)
+            ->addIndexColumn() // "No" column ke liye auto-incremented index
+            ->addColumn('date', fn($row) => date('Y-m-d', strtotime($row->date)))
+            ->addColumn('day', fn($row) => date('l', strtotime($row->date))) // Weekday name
+            ->addColumn('clock_in', fn($row) => $row->time_in ?? 'N/A')
+            ->addColumn('clock_out', fn($row) => $row->time_out ?? 'N/A')
+            ->addColumn('total_hours', function ($row) {
+                if ($row->time_in && $row->time_out) {
+                    $timeIn = strtotime($row->time_in);
+                    $timeOut = strtotime($row->time_out);
+                    return round(abs($timeOut - $timeIn) / 3600, 2); // Hours difference
+                }
+                return 'N/A';
+            })
+            ->addColumn('attendance_info', function ($row) {
+                return '<button data-bs-toggle="modal" data-bs-target="#deviceInfo"
+                            class="outline-0 border-0 bg-transparent">
+                            <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
+                        </button>';
+            })
+            ->addColumn('action', function ($row) {
+                return '<div class="btn-group btn-group-sm" role="group">
+                        <button class="editBtn editAttendanceBtn rounded-start w-45px h-20px" data-id="' . $row->id . '">Edit</button>
+                        <button class="deleteBtn delAttendanceBtn rounded-end w-45px h-20px" data-id="' . $row->id . '">Delete</button>
+                    </div>';
+            })
+            ->rawColumns(['attendance_info', 'action']);
+
+            $result = $result->with([
+                'totalHours' => number_format($totalHours, 2)
+            ]);
+
+        return $result->toJson();
+
+    }
+
+    public function deleteProfileAttendance($id)
+    {
+        $attendance = StaffAttendance::find($id);
+        if (!$attendance) {
+            return response()->json(['error' => 'Record not found'], 404);
+        }
+
+        $attendance->delete();
+        Flasher::addSuccess('Attendance record deleted successfully');
+        return response()->json([
+            'flasher' =>Flasher::render(),
+            'success' => true,
+        ]);
+    }
+
+    public function editProfileAttendance($id)
+    {
+        $attendance = StaffAttendance::find($id);
+
+        if (!$attendance) {
+            return response()->json(['error' => 'Record not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $attendance->id,
+            'station_id' => $attendance->station_id,
+            'date' => date('Y-m-d', strtotime($attendance->date)),
+            'clock_in' => $attendance->time_in,
+            'clock_out' => $attendance->time_out,
+            'reason' => $attendance->reason,
+            'remarks' => $attendance->remarks,
+        ]);
+    }
+
+    public function updateProfileAttendance(Request $request)
+    {
+
+        $attendance = StaffAttendance::find($request->id);
+
+        if (!$attendance) {
+            return response()->json(['error' => 'Record not found'], 404);
+        }
+
+        $attendance->station_id = $request->station_id;
+        $attendance->date = $request->date;
+        $attendance->time_in = $request->clock_in;
+        $attendance->time_out = $request->clock_out;
+        $attendance->reason = $request->reason;
+        $attendance->remarks = $request->remarks;
+        $attendance->save();
+
+        Flasher::addSuccess('Attendance record updated successfully');
+        return response()->json([
+            'flasher' =>Flasher::render(),
+            'success' => true,
+        ]);
+
+
+    }
+
+
+
+
+
 //    public function getAttendanceData(Request $request)
 //    {
 //        if ($request->ajax()) {

@@ -151,7 +151,7 @@ Route::get('email-test', function () {
 
         if (!empty($handling_airport_id)) {
             $EmailNotificationFhr = \App\Models\EmailNotificationFhr::where([
-                'airline_id' => $flight->airline_id,    
+                'airline_id' => $flight->airline_id,
                 'airport_id' => $handling_airport_id
             ])->first();
 
@@ -498,9 +498,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('module-permission/{id}', [StaffController::class, 'getEmployeeAirlineAirports']);
         Route::get('/employee-airlines/delete/{id}', [StaffModulePermissionController::class, 'deleteEmployeeAirline']);
 
-
-
         Route::get('/hr/my-leave/{id}', [StaffController::class, 'hrLeaveDetails']);
+
+
+        Route::get('leave-entitlement-data', [StaffController::class, 'getLeaveEntitlementData']);
 
 
         //Attach License
@@ -524,6 +525,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('user-profile/assets/data', [AssetsController::class, 'getUserProfileAssets'])->name('asset-profile-data');
         Route::get('staff-equipment.data', [EquipmentsController::class, 'getStaffEquipment'])->name('staff-equipment.data');
         Route::post('/save-equipment-mark-hours', [EquipmentsController::class, 'storeEquipmentMarkHours']);
+        Route::get('accountable-equipment.data', [EquipmentsController::class, 'getAccountableEquipment']);
+
+        Route::post('store-equipment-maintenance', [EquipmentsController::class, 'equipmentMarkMaintenance'])->name('store-equipment-maintenance');
+
 
         Route::get('leave-request-data', [LeaveTypeController::class, 'getLeaveRequest'])->name('leave-request-data');
         Route::get('my-leave-information', [LeaveTypeController::class, 'getMyInformationData'])->name('my-leave-information');
@@ -600,6 +605,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/declined-leaves', [LeaveController::class, 'declinedLeaves']);
         Route::get('/void-leaves', [LeaveController::class, 'voidLeaves']);
         Route::get('/all-leaves', [LeaveController::class, 'allLeaves']);
+
+
+        Route::get('/attendance-data', [AttendaceController::class, 'getAttendanceProfileData']);
+        Route::get('/attendance/delete/{id}', [AttendaceController::class, 'deleteProfileAttendance']);
+        Route::get('/attendance/edit/{id}', [AttendaceController::class, 'editProfileAttendance']);
+        Route::post('/attendance/update', [AttendaceController::class, 'updateProfileAttendance']);
 
 
         // Staff Report Module
@@ -806,7 +817,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::get('/license-approvals/{id}/edit', [LicenseApprovalEmailNotifiController::class, 'edit'])->name('license-approvals.edit');
         // Route::put('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'update'])->name('license-approvals.update');
         // Route::delete('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'destroy'])->name('license-approvals.destroy');
- 
+
             Route::get('/license-approval', [LicenseApprovalEmailNotifiController::class, 'index'])->name('license-approvals.index');
             Route::post('/license-approvals', [LicenseApprovalEmailNotifiController::class, 'store'])->name('license-approvals.store');
             Route::get('/license-approvals/{id}/edit', [LicenseApprovalEmailNotifiController::class, 'edit'])->name('license-approvals.edit');
