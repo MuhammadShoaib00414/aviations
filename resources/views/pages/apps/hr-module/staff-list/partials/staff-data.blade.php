@@ -103,158 +103,210 @@
 
 @push('scripts')
     <script>
+        {{--$(document).ready(function() {--}}
+        {{--    var staffList = $('#employeeTable').DataTable({--}}
+        {{--        processing: true,--}}
+        {{--        serverSide: false,--}}
+        {{--        searching: true,--}}
+        {{--        paging: true,--}}
+        {{--        pageLength: 500,--}}
+        {{--        lengthMenu: [--}}
+        {{--            [10, 25, 50, 100, 500, -1],--}}
+        {{--            [10, 25, 50, 100, 500, "All"]--}}
+        {{--        ],--}}
+        {{--        dom: 'lfrtip',--}}
+        {{--        fixedHeader: true,--}}
+        {{--        scrollX: true, // Enable horizontal scrolling--}}
+        {{--        fixedColumns: {--}}
+        {{--            leftColumns: 4,--}}
+        {{--        },--}}
+        {{--        ajax: {--}}
+        {{--            url: "{{ url('get-employee-data') }}",--}}
+        {{--            type: "GET",--}}
+        {{--        },--}}
+        {{--        columns: [--}}
+        {{--            // { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },--}}
+        {{--            {--}}
+        {{--                data: 'no',--}}
+        {{--                name: 'no',--}}
+        {{--                orderable: false,--}}
+        {{--                searchable: false--}}
+        {{--            },--}}
+        {{--            {--}}
+        {{--                data: 'picture',--}}
+        {{--                name: 'picture',--}}
+        {{--                orderable: false,--}}
+        {{--                searchable: false--}}
+        {{--            },--}}
+        {{--            {--}}
+        {{--                data: 'first_name',--}}
+        {{--                name: 'first_name'--}}
+        {{--            },--}}
+        {{--            {--}}
+        {{--                data: 'last_name',--}}
+        {{--                name: 'last_name'--}}
+        {{--            },--}}
+        {{--            {--}}
+        {{--                data: 'branch_id',--}}
+        {{--                name: 'branch_id'--}}
+        {{--            },--}}
+        {{--            {--}}
+        {{--                data: 'station',--}}
+        {{--                name: 'station'--}}
+        {{--            },--}}
+        {{--            {--}}
+        {{--                data: 'company',--}}
+        {{--                name: 'company'--}}
+        {{--            },--}}
+        {{--            {--}}
+        {{--                data: 'department',--}}
+        {{--                name: 'department'--}}
+        {{--            },--}}
+        {{--            {--}}
+        {{--                data: 'position',--}}
+        {{--                name: 'position'--}}
+        {{--            },--}}
+        {{--            {--}}
+        {{--                data: 'staff_no',--}}
+        {{--                name: 'staff_no'--}}
+        {{--            },--}}
+        {{--            {--}}
+        {{--                data: 'email',--}}
+        {{--                name: 'email'--}}
+        {{--            },--}}
+        {{--            {--}}
+        {{--                data: 'company_doj',--}}
+        {{--                name: 'company_doj'--}}
+        {{--            },--}}
+        {{--            {--}}
+        {{--                data: 'min_hours',--}}
+        {{--                name: 'min_hours'--}}
+        {{--            },--}}
+        {{--            {--}}
+        {{--                data: 'max_hours',--}}
+        {{--                name: 'max_hours'--}}
+        {{--            },--}}
+        {{--            {--}}
+        {{--                data: 'annual_leave',--}}
+        {{--                name: 'annual_leave'--}}
+        {{--            },--}}
+        {{--            {--}}
+        {{--                data: 'actions',--}}
+        {{--                name: 'actions',--}}
+        {{--                orderable: false,--}}
+        {{--                searchable: false--}}
+        {{--            }--}}
+        {{--        ],--}}
+
+        {{--    });--}}
+        {{--    // Export to CSV--}}
+        {{--    // $('.exportCsv').on('click', function() {--}}
+        {{--    //     staffList.button('.buttons-csv').trigger(); // Trigger CSV export--}}
+        {{--    // });--}}
+        {{--    //--}}
+        {{--    // // Export to Excel--}}
+        {{--    // $('.exportExcel').on('click', function() {--}}
+        {{--    //     staffList.button('.buttons-excel').trigger(); // Trigger Excel export--}}
+        {{--    // });--}}
+        {{--    //--}}
+        {{--    // // Export to PDF--}}
+        {{--    // $('.exportPdf').on('click', function() {--}}
+        {{--    //     staffList.button('.buttons-pdf').trigger(); // Trigger PDF export--}}
+        {{--    // });--}}
+        {{--    //--}}
+        {{--    // // Trigger Copy to Clipboard--}}
+        {{--    // $('.copyToClipboard').on('click', function() {--}}
+        {{--    //     staffList.button('.buttons-copy').trigger();--}}
+        {{--    // });--}}
+
+        {{--});--}}
+
+
         $(document).ready(function() {
-            var staffList = $('#employeeTable').DataTable({
+            let page = 1; // Track the current page
+            let isLoading = false; // Prevent multiple AJAX requests
+
+            let staffList = $('#employeeTable').DataTable({
                 processing: true,
-                serverSide: false,
+                serverSide: false, // We handle pagination manually
                 searching: true,
-                paging: true,
-                pageLength: 500,
-                lengthMenu: [
-                    [10, 25, 50, 100, 500, -1],
-                    [10, 25, 50, 100, 500, "All"]
-                ],
+                paging: false, // Disable default pagination
+                scrollY: "400px", // Enable vertical scrolling
+                scrollCollapse: true,
+                deferRender: true,
                 dom: 'lfrtip',
                 fixedHeader: true,
-                scrollX: true, // Enable horizontal scrolling
-                fixedColumns: {
-                    leftColumns: 4,
-                },
-                buttons: [{
-                        extend: 'excelHtml5',
-                        title: () => "Staff-List",
-                        filename: 'Staff-List_' + new Date().toISOString().slice(0, 10),
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    },
-                    {
-                        extend: 'csvHtml5',
-                        text: 'CSV',
-                        title: () => "Staff-List"
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        title: () => "Staff-List",
-                        orientation: 'landscape',
-                        pageSize: 'A2',
-                        customize: (doc) => {
-                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                            doc.content[1].layout = {
-                                hLineWidth: () => 0.5,
-                                vLineWidth: () => 0.1,
-                                paddingLeft: () => 4,
-                                paddingRight: () => 4
-                            };
-                        }
-                    },
-                    {
-                        extend: 'copyHtml5', // Add Copy Button
-                        text: 'Copy to Clipboard', // Customize button text
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    }
-                ],
-                ajax: {
-                    url: "{{ url('get-employee-data') }}",
-                    type: "GET",
-                },
+                scrollX: true,
+                fixedColumns: { leftColumns: 4 },
+                order: [[0, 'asc']], // Default sorting
                 columns: [
-                    // { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
-                    {
-                        data: 'no',
-                        name: 'no',
-                        orderable: false,
-                        searchable: false
+                    { data: 'no', orderable: false, searchable: false }, // Row number column
+                    { data: 'picture', orderable: false, searchable: false },
+                    { data: 'first_name' },
+                    { data: 'last_name' },
+                    { data: 'branch_id' },
+                    { data: 'station' },
+                    { data: 'company' },
+                    { data: 'department' },
+                    { data: 'position' },
+                    { data: 'staff_no' },
+                    { data: 'email' },
+                    { data: 'company_doj' },
+                    { data: 'min_hours' },
+                    { data: 'max_hours' },
+                    { data: 'annual_leave' },
+                    { data: 'actions', orderable: false, searchable: false }
+                ]
+            });
+
+            function loadMoreData() {
+                if (isLoading) return; // Prevent extra calls
+                isLoading = true;
+                $("#loading").show();
+
+                $.ajax({
+                    url: `/get-employee-data?page=${page}`,
+                    type: "GET",
+                    success: function(response) {
+                        if (response.data.length > 0) {
+                            let currentData = staffList.rows().data().toArray();
+                            let newData = response.data.map((item, index) => {
+                                item.no = currentData.length + index + 1; // Recalculate numbering
+                                return item;
+                            });
+
+                            staffList.rows.add(newData).draw(false); // Append new data
+                            page++; // Move to next page
+                        }
+                        isLoading = false;
+                        $("#loading").hide();
                     },
-                    {
-                        data: 'picture',
-                        name: 'picture',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'first_name',
-                        name: 'first_name'
-                    },
-                    {
-                        data: 'last_name',
-                        name: 'last_name'
-                    },
-                    {
-                        data: 'branch_id',
-                        name: 'branch_id'
-                    },
-                    {
-                        data: 'station',
-                        name: 'station'
-                    },
-                    {
-                        data: 'company',
-                        name: 'company'
-                    },
-                    {
-                        data: 'department',
-                        name: 'department'
-                    },
-                    {
-                        data: 'position',
-                        name: 'position'
-                    },
-                    {
-                        data: 'staff_no',
-                        name: 'staff_no'
-                    },
-                    {
-                        data: 'email',
-                        name: 'email'
-                    },
-                    {
-                        data: 'company_doj',
-                        name: 'company_doj'
-                    },
-                    {
-                        data: 'min_hours',
-                        name: 'min_hours'
-                    },
-                    {
-                        data: 'max_hours',
-                        name: 'max_hours'
-                    },
-                    {
-                        data: 'annual_leave',
-                        name: 'annual_leave'
-                    },
-                    {
-                        data: 'actions',
-                        name: 'actions',
-                        orderable: false,
-                        searchable: false
+                    error: function() {
+                        isLoading = false;
+                        $("#loading").hide();
                     }
-                ],
+                });
+            }
 
-            });
-            // Export to CSV
-            $('.exportCsv').on('click', function() {
-                staffList.button('.buttons-csv').trigger(); // Trigger CSV export
-            });
+            // Load initial data
+            loadMoreData();
 
-            // Export to Excel
-            $('.exportExcel').on('click', function() {
-                staffList.button('.buttons-excel').trigger(); // Trigger Excel export
-            });
+            // Detect when user scrolls to the bottom
+            $('#employeeTable_wrapper .dataTables_scrollBody').on('scroll', function() {
+                let scrollPosition = $(this).scrollTop() + $(this).height();
+                let scrollHeight = $(this)[0].scrollHeight;
 
-            // Export to PDF
-            $('.exportPdf').on('click', function() {
-                staffList.button('.buttons-pdf').trigger(); // Trigger PDF export
-            });
-
-            // Trigger Copy to Clipboard
-            $('.copyToClipboard').on('click', function() {
-                staffList.button('.buttons-copy').trigger();
+                if (scrollPosition >= scrollHeight - 50) { // If close to bottom
+                    loadMoreData();
+                }
             });
 
         });
+
+
+
+
+
+
     </script>
 @endpush

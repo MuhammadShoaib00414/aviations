@@ -30,16 +30,20 @@
     </style>
     <div class=" d-flex align-items-center justify-content-between">
         <div aria-label="Breadcrumb" class="steps rounded">
-            <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Admin</a></li>
-                @php
-                    $id = request('id');
-                    $GLOBALS['airline'] = $airline->where('id', $id)->first();
-                @endphp
-                <li><a href="{{ url('/admin/airlines/list/' . $id . '?mode=edit') }}" aria-current="page">Airline
-                        Details</a></li>
-                <li><a href="#">FHR</a></li>
-            </ul>
+            @php
+            $id = request('id');
+            $airline = $flight->airline;
+            $airline_id = $airline ? $airline->id : null;
+        @endphp
+        
+        <ul class="d-flex mb-0 list-style-none ps-0">
+            <li><a href="#">Admin</a></li>
+            <li><a href="{{ url('/admin/airlines/list/' . ($airline_id ?? '') . '?mode=edit') }}" aria-current="page">
+                Airline Details</a>
+            </li>
+            <li><a href="#">FHR</a></li>
+        </ul>
+        
         </div>
         <form method="GET" action="{{ route('admin.fhrdetailexport.flights', $flight->id) }}">
             <div class="d-flex justify-content-end w-100 ">
@@ -276,7 +280,7 @@
                                         </div>
                                     @endif
 
-
+                                    
                                     @if (!empty($outbound_pairing_flight))
                                         @php
 
@@ -789,8 +793,7 @@
                                                         ($flight->pax_y_booked ?? 0);
                                                 @endphp
                                                 <div class="d-flex justify-content-center">
-                                                    <div style="background: #edeff5 !important;"
-                                                        class="w-55px h-20px">
+                                                    <div style="background: #edeff5 !important;" class="w-55px h-20px">
                                                         {{ $totalPax === 0 ? null : $totalPax }}
                                                     </div>
                                                 </div>
@@ -2125,68 +2128,6 @@
 </x-default-layout>
 
 <script>
-    document.getElementById('exportBtn').addEventListener('click', async function() {
-        const graphImage = await captureGraph();
-
-        // Convert base64 to Blob
-        const blob = base64ToBlob(graphImage, 'image/png');
-
-        // Create FormData and append the file
-        const formData = new FormData();
-        formData.append('graphImage', blob, 'graph.png');
-
-        // Submit the form via AJAX
-        fetch("{{ route('admin.fhrdetailexport.flights', $flight->id) }}", {
-            method: 'POST',
-            body: formData,
-            headers: {
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute(
-                    'content')
-            }
-        }).then(response => {
-            if (response.ok) {
-                // Trigger file download
-                return response.blob();
-            } else {
-                throw new Error('Export failed');
-            }
-        }).then(blob => {
-            // Create a link element to trigger the download
-            const url = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'FlightReport_' + new Date().toISOString().slice(0, 10) + '.xlsx';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            window.URL.revokeObjectURL(url);
-        }).catch(error => {
-            console.error('Error:', error);
-        });
-    });
-
-    function captureGraph() {
-        return new Promise((resolve, reject) => {
-            html2canvas(document.querySelector("#kt_charts_6")).then(canvas => {
-                const image = canvas.toDataURL("image/png");
-                resolve(image);
-            }).catch(err => {
-                reject(err);
-            });
-        });
-    }
-
-    function base64ToBlob(base64, mimeType) {
-        const byteCharacters = atob(base64.split(',')[1]);
-        const byteNumbers = new Array(byteCharacters.length);
-        for (let i = 0; i < byteCharacters.length; i++) {
-            byteNumbers[i] = byteCharacters.charCodeAt(i);
-        }
-        const byteArray = new Uint8Array(byteNumbers);
-        return new Blob([byteArray], {
-            type: mimeType
-        });
-    }
 
     var KTChartsWidget60 = function() {
         var chart = {

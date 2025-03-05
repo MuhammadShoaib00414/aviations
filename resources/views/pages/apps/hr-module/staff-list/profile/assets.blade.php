@@ -24,40 +24,54 @@
 
     <script>
         $(document).ready(function() {
-            $('#assetsTable').DataTable({
-                processing: true,
-                searching: true,
-                paging: true,
-                dom: 'lfrtip',
-                pageLength: 500,
-                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                fixedHeader: true,
-                scrollX: true,
-                fixedColumns: {
-                    leftColumns: 3
-                },
 
+            var assetsTable;
 
-                ajax: {
-                    url: "{{ url('user-profile/assets/data') }}",
-                    type: "GET",
-                },
-                columns: [
-                    {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
-                    {data: 'asset_id', name: 'asset_id'},
-                    {data: 'asset_type', name: 'asset_type'},
-                    {data: 'asset_name', name: 'asset_name'},
-                    {data: 'warranty_expiry_date', name: 'warranty_expiry_date'},
-                    {data: 'purchase_cost', name: 'purchase_cost'},
-                    {data: 'condition', name: 'condition'},
-                    {data: 'assigned_by', name: 'assigned_by'},
-                    {data: 'assignment_date', name: 'assignment_date'}, // Adjust based on relationship
-                    {data: 'review_date', name: 'review_date'},
-                    {data: 'usage_purpose', name: 'usage_purpose'},
-                ],
-
-                order: [[1, 'asc']], // Adjust default sorting if needed
+            $(document).on('click','#assetTab',function(){
+                initializeAssetDataTable();
             });
+
+            function initializeAssetDataTable() {
+                if ($.fn.DataTable.isDataTable('#assetsTable')) {
+                    $('#assetsTable').DataTable().destroy();
+                }
+
+                assetsTable=  $('#assetsTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    dom: 'lfrtip',
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 3
+                    },
+
+
+                    ajax: {
+                        url: "{{ url('user-profile/assets/data') }}",
+                        type: "GET",
+                    },
+                    columns: [
+                        {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
+                        {data: 'asset_id', name: 'asset_id'},
+                        {data: 'asset_type', name: 'asset_type'},
+                        {data: 'asset_name', name: 'asset_name'},
+                        {data: 'warranty_expiry_date', name: 'warranty_expiry_date'},
+                        {data: 'purchase_cost', name: 'purchase_cost'},
+                        {data: 'condition', name: 'condition'},
+                        {data: 'assigned_by', name: 'assigned_by'},
+                        {data: 'assignment_date', name: 'assignment_date'}, // Adjust based on relationship
+                        {data: 'review_date', name: 'review_date'},
+                        {data: 'usage_purpose', name: 'usage_purpose'},
+                    ],
+
+                    order: [[1, 'asc']], // Adjust default sorting if needed
+                });
+            }
+
         });
 
     </script>

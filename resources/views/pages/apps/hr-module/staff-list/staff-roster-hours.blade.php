@@ -30,12 +30,12 @@
                                     type="radio"> --}}
                             <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-2"
                                 id="fromToRadio">
-                            <input class="datepicker  input  rounded h-25px ms-2" id="from_date">
+                            <input class="datetimepicker-input  input  rounded h-25px ms-2" id="from_date">
                         </div>
                     </div>
                     <div class="col  ">
                         <label class="my-0 ms-2">To </label>
-                        <input class="datepicker input  rounded h-25px" id="to_date">
+                        <input class="datetimepicker-input input  rounded h-25px" id="to_date">
                     </div>
                     <div class="col ">
                         <div>
@@ -277,16 +277,16 @@
                             class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
                             <thead class="">
                                 <tr>
-                                    <th class="align-middle text-nowrap">Total Office Duties Planned Hours</th>
-                                    <th class="align-middle text-nowrap">Total Office Duties Actual Hours</th>
-                                    <th class="align-middle text-nowrap">Total Planned Hours</th>
-                                    <th class="align-middle text-nowrap">Total Actual Hours</th>
-                                    <th class="align-middle text-nowrap">Total Total Planned Hours</th>
-                                    <th class="align-middle text-nowrap">Total Total Actual Hours</th>
-                                    <th class="align-middle text-nowrap">Normal Hours</th>
-                                    <th class="align-middle text-nowrap">Night Shift (NS)</th>
-                                    <th class="align-middle text-nowrap">Weekend (WE)</th>
-                                    <th class="align-middle text-nowrap">Public Holiday (PH)</th>
+                                    <th class="align-middle text-nowrap px-5">Total Office Duties Planned Hours</th>
+                                    <th class="align-middle text-nowrap px-5">Total Office Duties Actual Hours</th>
+                                    <th class="align-middle text-nowrap px-5">Total Planned Hours</th>
+                                    <th class="align-middle text-nowrap px-5">Total Actual Hours</th>
+                                    <th class="align-middle text-nowrap px-5">Total Total Planned Hours</th>
+                                    <th class="align-middle text-nowrap px-5">Total Total Actual Hours</th>
+                                    <th class="align-middle text-nowrap px-5">Normal Hours</th>
+                                    <th class="align-middle text-nowrap px-5">Night Shift (NS)</th>
+                                    <th class="align-middle text-nowrap px-5">Weekend (WE)</th>
+                                    <th class="align-middle text-nowrap px-5">Public Holiday (PH)</th>
 
 
                                 </tr>

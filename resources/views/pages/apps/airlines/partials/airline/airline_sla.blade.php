@@ -35,7 +35,8 @@
         #tabreports .select2-container--bootstrap5 .select2-selection__clear {
             right: 1rem !important;
         }
-        .ms-options-wrap>.ms-options{
+
+        .ms-options-wrap>.ms-options {
             width: 300px !important;
         }
     </style>
@@ -680,7 +681,7 @@
 
 <div class="modal fade" id="serviceSettingModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content bg-light">
             <form method="POST" id="serviceSettingForm">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -688,8 +689,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Aircraft Configuration
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-toggle="modal" data-bs-target="#editservicesSla">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -708,10 +708,11 @@
                     </div>
 
                     <div class="row ps-6 mb-2">
-                        <div class="col-lg-3 ps-0">
+                        <div class="col-lg-3 mt-3 ps-0">
                             <div class="input-group">
                                 <select name="aircraft_type_id[0][]" multiple id="aircraft_type_id"
-                                class="multiselect">
+                                    class="select2 input rounded">
+                                    <option value="select-all">Select All</option>
                                     @if (isset($aircraft_types) && count($aircraft_types) > 0)
                                         @foreach ($aircraft_types as $aircraft_type)
                                             <option value="{{ $aircraft_type->id }}">{{ $aircraft_type->name }}
@@ -722,21 +723,21 @@
                                 <label class="user-label aircraft_type">A/C Type</label>
                             </div>
                         </div>
-                        <div class="col-lg-3">
+                        <div class="col-lg-3 mt-3">
                             <div class="input-group">
                                 <input type="number" min="0" name="staff_required[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
-                        <div class="col-lg-3">
+                        <div class="col-lg-3 mt-3">
                             <div class="input-group">
                                 <input type="number" min="0" name="staff_minimum[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
                         </div>
-                        <div class="col-2 px-0 d-flex">
+                        <div class="col-2 mt-3 px-0 d-flex">
                             <button type="button"
                                 class="button  px-2  border-0 bg-transparent aircraft_type_add_more">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
@@ -754,6 +755,42 @@
                                 </svg>
                             </button>
                         </div>
+                        <div class="col-3 mt-3">
+                            
+                        </div>
+                        <div class="col-3 mt-3">
+                            <div class="input-group">
+                                <input type="" min="0" name="[]" autocomplete="off"
+                                    class="input rounded h-25px" value="">
+                                <label class="user-label">Report Time</label>
+                            </div>
+                        </div>
+                        <div class="col-3 mt-3">
+                            <div class="input-group">
+                                <input type="" min="0" name="[]" autocomplete="off"
+                                    class="input rounded h-25px" value="">
+                                <label class="user-label">Release Time</label>
+                            </div>
+                        </div>
+                        <div class="col-2 mt-3 px-0 d-flex">
+                            <button type="button"
+                                class="button  px-2  border-0 bg-transparent aircraft_type_add_more">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                    <path
+                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                        stroke-width="1.5"></path>
+                                    <path d="M8 12H16" stroke-width="1.5"></path>
+                                    <path d="M12 16V8" stroke-width="1.5"></path>
+                                </svg>
+                            </button>
+                            <button type="button" class="button border-0 bg-transparent px-0 aircraft_type_remove">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <hr class="mt-4">
                     </div>
 
                     <div class="row mt-5">
@@ -864,7 +901,7 @@
                 <div class="modal-footer pt-0">
                     <button type="button"
                         class="submitButton submitButton-info d-flex justify-content-between align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close"><i class="fa-arrow-left fa-solid"></i>
+                        data-bs-toggle="modal" data-bs-target="#editservicesSla"><i class="fa-arrow-left fa-solid"></i>
                         Back</button>
                     <button type="submit"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
@@ -964,7 +1001,8 @@
                         );
                     } else {
                         $select.next("span.select2").find("ul").html('');
-             x       }
+                        x
+                    }
                 });
             }
 
@@ -1574,65 +1612,161 @@
                 }
             });
 
+            $('#aircraft_type_id').select2({
+                placeholder: "Select Aircraft Types",
+                allowClear: true,
+                dropdownAutoWidth: true
+            });
+
+            $('#aircraft_type_id').on('change', function() {
+                const $select = $(this);
+                const selectedValues = $select.val() || [];
+
+                if (selectedValues.includes("select-all")) {
+                    $select.find('option').prop('selected', true);
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false);
+                }
+
+                $select.trigger('change.select2');
+            });
+
+            $('#aircraft_type_id').on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                const allSelected = selectedOptions === allOptions.length;
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                if (anyOptionUnselected) {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                    );
+                } else {
+                    $select.next('span.select2').find('ul').html('');
+                }
+            });
             $(document).on('click', '.aircraft_type_add_more', function() {
                 var row = $(this).closest('.row');
-                var multiselect = row.find('.multiselect');
+                var select2 = row.find('.select2');
                 var aircraft_types = "";
-                multiselect.find('option').each(function() {
+
+                select2.find('option').each(function() {
                     var optionValue = $(this).val();
                     var optionText = $(this).text();
                     aircraft_types += '<option value="' + optionValue + '">' + optionText +
                         '</option>';
                 });
+
                 var newIndex = $('.aircraft_type_add_more').length;
-                var row_clone = row.find('.multiselect');
-                var data = `<div class="row ps-6 mb-2">
-                            <div class="col-lg-3 ps-0">
-                                <div class="input-group">
-                                    <select name="aircraft_type_id[${newIndex}][]" multiple id="aircraft_type_id" class="multiselect">
-                                        ${aircraft_types}
-                                    </select>
-                                    <label class="user-label aircraft_type">A/C Type</label>
-                                </div>
-                            </div>
-                            <div class="col-lg-3">
-                                <div class="input-group">
-                                    <input type="number" min="0" name="staff_required[]" autocomplete="off" class="input rounded h-25px" value="">
-                                    <label class="user-label">Staff Required</label>
-                                </div>
-                            </div>
-                            <div class="col-lg-3">
-                                <div class="input-group">
-                                    <input type="number" min="0" name="staff_minimum[]" autocomplete="off" class="input rounded h-25px" value="">
-                                    <label class="user-label">Staff Minimum</label>
-                                </div>
-                            </div>
-                            <div class="col-2 px-0 d-flex">
-                                <button type="button" class="button  px-2  border-0 bg-transparent aircraft_type_add_more">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                        <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                            stroke-width="1.5"></path>
-                                        <path d="M8 12H16" stroke-width="1.5"></path>
-                                        <path d="M12 16V8" stroke-width="1.5"></path>
-                                    </svg>
-                                </button>
-                                <button type="button" class="button border-0 bg-transparent px-0 aircraft_type_remove">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>`
-                row.after(data);
-                $('.multiselect').multiselect({
-                    columns: 1,
-                    texts: {
-                        placeholder: 'Select',
-                        search: 'Search'
-                    },
-                    search: true,
-                    selectAll: true
+
+                var newRow = `<div class="row ps-6 mb-2">
+                    <div class="col-lg-3 ps-0">
+                        <div class="input-group">
+                            <select name="aircraft_type_id[${newIndex}][]" multiple class="select2 input rounded">
+                                ${aircraft_types}
+                            </select>
+                            <label class="user-label aircraft_type">A/C Type</label>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="input-group">
+                            <input type="number" min="0" name="staff_required[]" autocomplete="off" class="input rounded h-25px" value="">
+                            <label class="user-label">Staff Required</label>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="input-group">
+                            <input type="number" min="0" name="staff_minimum[]" autocomplete="off" class="input rounded h-25px" value="">
+                            <label class="user-label">Staff Minimum</label>
+                        </div>
+                    </div>
+                    <div class="col-2 px-0 d-flex">
+                        <button type="button" class="button  px-2  border-0 bg-transparent aircraft_type_add_more">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                    stroke-width="1.5"></path>
+                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                <path d="M12 16V8" stroke-width="1.5"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="button border-0 bg-transparent px-0 aircraft_type_remove">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>`;
+
+                // Append the new row after the current row
+                row.after(newRow);
+
+                // Initialize Select2 on the newly created select element
+                row.next().find('.select2').select2({
+                    placeholder: "Select Aircraft Types",
+                    allowClear: true,
+                    width: '100%',
+                });
+
+                // Attach the change event handler to the new Select2 instance
+                row.next().find('.select2').on('change', function() {
+                    const $select = $(this);
+                    const selectedValues = $select.val() || [];
+
+                    if (selectedValues.includes("select-all")) {
+                        // If "Select All" is selected, select all other options
+                        $select.find('option').prop('selected', true);
+                    } else {
+                        // If any option is deselected, make sure "Select All" is also deselected
+                        $select.find('option[value="select-all"]').prop('selected', false);
+                    }
+
+                    // Trigger Select2 update
+                    $select.trigger('change.select2');
+                });
+
+                row.next().find('.select2').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find(
+                        'option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text(
+                            "Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text(
+                            "Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option
+                        .selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false).text(
+                            "Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
                 });
             });
 

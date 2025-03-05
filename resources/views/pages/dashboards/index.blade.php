@@ -5,6 +5,11 @@
     @section('breadcrumbs')
         {{ Breadcrumbs::render('dashboard') }}
     @endsection
+    <style>
+        #kt_app_toolbar.app-toolbar.py-4{
+            padding-left: 1.75rem;
+        }
+    </style>
     <script>
         const sections = @json($sections);
     </script>
@@ -17,7 +22,7 @@
     {{--
     <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
     <script src="assets/plugins/global/plugins.bundle.js"></script> --}}
-    <div class="card-toolbar justify-content-end d-flex px-1 pb-6">
+    <div class="card-toolbar justify-content-end d-flex px-8 pb-6">
         <input class="border-0 bg-light fs-8" placeholder="Pick date rage" id="kt_daterangepicker_4"/>
 
         <i class="ki-duotone ki-calendar-8 fs-1 me-0"><span class="path1"></span><span
@@ -25,7 +30,7 @@
                 class="path5"></span><span class="path6"></span></i>
 
     </div>
-    <div class="row g-5 g-xl-3 pb-10 ">
+    <div class="row g-5 g-xl-3 pb-10 ps-5">
 
 
 
@@ -34,7 +39,7 @@
             <!--begin::Table widget 14-->
             <div class="card h-md-100">
                 <!--begin::Header-->
-                <div class="card-header border-0 pt-0">
+                <div class="card-header border-0 pt-0 px-5">
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fw-bold text-gray-900">Safety & Security</span>
 
@@ -152,7 +157,7 @@
             <!--begin::Chart widget 24-->
             <div class="card card-flush h-md-100">
                 <!--begin::Header-->
-                <div class="card-header pb-0 pt-0">
+                <div class="card-header pb-0 pt-0 px-5">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fw-bold text-dark">License / Approval</span>
@@ -161,12 +166,12 @@
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
-                <div class="card-body pt-0 pb-0 max-height-scrool">
+                <div class="card-body pt-0 pb-0 max-height-scrool px-5">
                     <!--begin::Header-->
-                    <div class="d-flex justify-content-around align-item-center">
+                    <div class="d-flex justify-content-between align-item-center">
                         <!--begin::Section-->
-                        <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">Title</a>
-                        <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">DOI</a>
+                        <a class="text-center text-dark fw-bold fs-6 me-2 w-200px">Title</a>
+                        {{-- <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">DOI</a> --}}
                         <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">DEX</a>
                         <!--end::Section-->
                     </div>
@@ -178,12 +183,12 @@
                     @if ($licenceAproval && $licenceAproval->isNotEmpty())
                         @foreach ($licenceAproval as $license)
                             <!--begin::Item-->
-                            <div class="d-flex flex-stack">
-                                <a class="text-dark fw-bold fs-8 me-2 w-100px text-wrap">{{ $license->license->name }}</a>
+                            <div class="d-flex justify-content-between align-item-center">
+                                <a class="text-dark fw-bold fs-7 me-2 w-200px text-wrap">{{ $license->license->name }}</a>
+                                {{-- <a
+                                    class="text-dark fw-bold fs-8 me-2 w-100px text-nowrap">{{ \Carbon\Carbon::parse($license->doi)->format('d M, Y') }}</a> --}}
                                 <a
-                                    class="text-dark fw-bold fs-8 me-2 w-100px text-nowrap">{{ \Carbon\Carbon::parse($license->doi)->format('d M, Y') }}</a>
-                                <a
-                                    class="text-dark fw-bold fs-8 me-2 w-100px text-nowrap">{{ \Carbon\Carbon::parse($license->dex)->format('d M, Y') }}</a>
+                                    class="text-dark fw-bold fs-7 me-2 w-100px text-nowrap ps-4">{{ \Carbon\Carbon::parse($license->dex)->format('d M, Y') }}</a>
                             </div>
                             <!--end::Item-->
 
@@ -230,6 +235,9 @@
                 <div class="card-body pt-0 px-3 max-height-scrool">
                     <table class="table p-2 border-0">
                         <thead>
+                            <th class="fw-bold text-center px-2 pt-0">
+                                Date
+                            </th>
                         <th class="fw-bold text-center px-2 pt-0">
                             IN
                         </th>
@@ -238,9 +246,6 @@
                         </th>
                         <th class="fw-bold text-center px-2 pt-0">
                             Total
-                        </th>
-                        <th class="fw-bold text-center px-2 pt-0">
-                            Date
                         </th>
                         </thead>
                         <tbody>
@@ -268,6 +273,9 @@
                                 @endphp
                                 <tr>
                                     <td class="px-2 border-top border-dark border-opacity-25 text-center">
+                                        {{ $attendance->date }}
+                                    </td>
+                                    <td class="px-2 border-top border-dark border-opacity-25 text-center">
                                         {{ $timeIn }}
                                     </td>
                                     <td class="px-2 border-top border-dark border-opacity-25 text-center">
@@ -275,9 +283,6 @@
                                     </td>
                                     <td class="px-2 border-top border-dark border-opacity-25 text-center">
                                         {{ $totalTime }}
-                                    </td>
-                                    <td class="px-2 border-top border-dark border-opacity-25 text-center">
-                                        {{ $attendance->date }}
                                     </td>
                                 </tr>
                                 {{-- <tr>
@@ -317,7 +322,7 @@
         <!--begin::Card widget 17-->
         <div class="card card-flush h-md-100 mb-5 mb-xl-10">
             <!--begin::Header-->
-            <div class="card-header pt-0">
+            <div class="card-header px-6 pt-0">
                 <h3 class="card-title align-items-start flex-column">
                     <span class="card-label fw-bold text-gray-900">Total Searched Flights</span>
                     <span class="text-gray-500 mt-1 fw-semibold fs-6">2736 Flights</span>
@@ -463,7 +468,7 @@
             <!--begin::Chart Widget 35-->
             <div class="card card-flush  h-md-100 ">
                 <!--begin::Header-->
-                <div class="card-header pt-0">
+                <div class="card-header px-6 pt-0">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fw-bold text-dark me-0">Current Affairs</span>
@@ -473,7 +478,7 @@
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
-                <div class="card-body px-10 py-1 max-height-scrool">
+                <div class="card-body px-6 py-1 max-height-scrool">
                     <span class=" fw-semibold text-dark me-0 fs-7">Updated : Dec 22, 2023</span><br>
                     <span class="card-label fw-bold text-dark me-0 fs-5 my-10">Boeing delivers first Dreamliner to
                         China
@@ -491,7 +496,7 @@
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="today_announcement">
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
-                <div class="card-header flex-nowrap pt-0">
+                <div class="card-header flex-nowrap pt-0 px-5">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fw-bold fs-4 text-gray-800">Today's Announcement</span>
@@ -502,7 +507,7 @@
                 <!--end::Header-->
 
                 <!--begin::Body-->
-                <div class="card-body pt-0 max-height-scrool">
+                <div class="card-body pt-0 max-height-scrool px-5">
                     <!--end::Separator-->
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
@@ -570,7 +575,7 @@
             <!--begin::Chart Widget 35-->
             <div class="card card-flush  h-md-100 ">
                 <!--begin::Header-->
-                <div class="card-header pt-0">
+                <div class="card-header px-5 pt-0">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fw-bold text-dark me-0">Quick Links</span>
@@ -648,7 +653,7 @@
             <!--begin::Card widget 17-->
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
-                <div class="card-header pt-0">
+                <div class="card-header px-5 pt-0">
                     <!--begin::Title-->
                     <div class="card-title d-flex flex-column">
                         <!--begin::Info-->
@@ -671,7 +676,7 @@
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
-                <div class="card-body pt-0 max-height-scrool">
+                <div class="card-body pt-0 px-5 max-height-scrool">
                     <!--begin::Item-->
                     <div class="d-flex justify-content-between align-item-center">
                         <!--begin::Section-->
@@ -845,7 +850,7 @@
             <!--begin::Table widget 14-->
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
-                <div class="card-header border-0 pt-0">
+                <div class="card-header border-0 pt-0 px-5">
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fw-bold text-gray-900">Calender</span>
 
@@ -1560,9 +1565,9 @@
         <!--begin::Col-->
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="upcoming_holidays">
             <!--begin::Chart widget 24-->
-            <div class="card card-flush   h-lg-100">
+            <div class="card card-flush h-lg-100">
                 <!--begin::Header-->
-                <div class="card-header pb-0 pt-0">
+                <div class="card-header px-5 pb-0 pt-0">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fw-bold text-dark">Upcoming Holidays</span>
@@ -1571,7 +1576,7 @@
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
-                <div class="card-body pt-0">
+                <div class="card-body px-5 pt-0">
                     <!--begin::Header-->
                     <div class="d-flex justify-content-around align-item-center">
                         <!--begin::Section-->

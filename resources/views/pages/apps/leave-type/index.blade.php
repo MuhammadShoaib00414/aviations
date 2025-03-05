@@ -54,7 +54,7 @@
                 <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="example">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5">No</th>
+                            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th class="text-center align-middle text-nowrap px-5">{{ __('Leave Type') }}</th>
                             <th class="text-center align-middle text-nowrap px-5">{{ __('Days / Year') }}</th>
                             <th class="text-center align-middle text-nowrap px-5">{{ __('Action') }}</th>

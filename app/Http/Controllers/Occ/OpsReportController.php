@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers\Occ;
 
-use App\Http\Controllers\Controller;
+use DateTime;
+use App\Models\Admin\Flight;
+use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
-use App\Models\Admin\Flight;
-use App\Models\Admin\FlightNumber;
-use App\Models\Admin\FlightSequences;
-use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use App\Models\Admin\FlightNumber;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use App\Models\Admin\FlightSequences;
 
 class OpsReportController extends Controller
 {
@@ -27,13 +28,27 @@ class OpsReportController extends Controller
             'handling' => $handling,
             'flightno' => $flightno,
             'airlines' => $airlines,
-        ]); 
+        ]);
     }
     public function OpsReportData(Request $request)
     {
 
         // dd($request->all());
-
+        $filters = [
+            'fromDate' => $request->fromDate,
+            'toDate' => $request->toDate,
+            'year' => $request->year,
+            'month' => $request->month,
+            'yearly' => $request->yearly,
+            'monthly' => $request->monthly,
+            'quarterly' => $request->quarterly,
+            'weekly' => $request->weekly,
+            'daily' => $request->daily,
+            'singleyear' => $request->singleyear,
+            'airlines_ids' => $request->airlines_ids,
+            'airport_iata' => $request->airport_iata,
+            'singlemonth' => $request->singlemonth,
+        ];
         $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
 
@@ -43,7 +58,7 @@ class OpsReportController extends Controller
                 'departureAirport:id,iata_code',
                 'arrivalAirport:id,iata_code',
                 'aircraft.aircraftType:id,icao',
-                'aircraft',
+                // 'aircraft',
                 'flightDelays',
                 'airline:id,name',
                 'flightSequence:id,paired_id,flight_id',
@@ -56,37 +71,12 @@ class OpsReportController extends Controller
                 $flights->whereIn($depart, $handlingAirportIds);
             }
         }
-        // if ($request->has('type') && !empty($request->type)) {
-        //     $depart = $request->type;
-        //     if ($depart == 'all') {
-        //         $flights  = Flight::select()
-        //             ->with([
-        //                 'flightNumber:id,flight_number', // Add required fields for optimization
-        //                 'departureAirport:id,iata_code',
-        //                 'arrivalAirport:id,iata_code',
-        //                 'aircraft.aircraftType:id,icao',
-        //                 'aircraft',
-        //                 'flightDelays',
-        //                 'airline:id,name',
-        //                 'flightSequence:id,paired_id,flight_id',
-        //                 'flightSequence.pairedFlight:id,flight_info,std,atd,sta,ata,tdn'
-        //             ]);
-        //     } else {
-        //         $flights  = Flight::whereIn($depart, $handlingAirportIds)
-        //             ->with([
-        //                 'flightNumber:id,flight_number', // Add required fields for optimization
-        //                 'departureAirport:id,iata_code',
-        //                 'arrivalAirport:id,iata_code',
-        //                 'aircraft.aircraftType:id,icao',
-        //                 'aircraft',
-        //                 'flightDelays',
-        //                 'airline:id,name',
-        //                 'flightSequence:id,paired_id,flight_id',
-        //                 'flightSequence.pairedFlight:id,flight_info,std,atd,sta,ata,tdn'
-        //             ]);
-        //     }
-        // }
+        if (empty(array_filter($filters))) {
+            $yesterday = date('Y-m-d 00:00:00', strtotime('-1 day'));
+            $today = date('Y-m-d 23:59:59', strtotime('-1 day'));
 
+            $flights->whereBetween('flight_datetime', [$yesterday, $today]);
+        }
         if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
             $flights->whereIn('airline_id', $request->airlines_ids);
         }
@@ -118,44 +108,57 @@ class OpsReportController extends Controller
         if ($request->has('month') && !empty($request->month)) {
             $flights->whereIn(DB::raw('MONTH(flight_datetime)'), $request->month);
         }
-
         if ($request->has('monthly') && !empty($request->monthly)) {
             $flights->whereMonth('flight_datetime', $request->monthly);
         }
+        
+        // if ($request->has('monthly') && $request->has('singleyear')) {
+        //     $flights->whereMonth('flight_datetime', $request->monthly)
+        //             ->whereYear('flight_datetime', $request->singleyear);
+        // }
 
         if ($request->has('yearly') && !empty($request->yearly)) {
             $flights->whereYear('flight_datetime', $request->yearly);
         }
 
-        if ($request->has('quarterly') && !empty($request->quarterly)) {
+        if ($request->filled('quarterly') && $request->filled('singleyear')) {
             $quarters = [
                 1 => [1, 2, 3],
                 2 => [4, 5, 6],
                 3 => [7, 8, 9],
                 4 => [10, 11, 12],
             ];
-            $flights->whereIn(DB::raw('MONTH(flight_datetime)'), $quarters[$request->quarterly]);
+        
+            if (isset($quarters[$request->quarterly])) {
+                $flights->whereIn(DB::raw('MONTH(flight_datetime)'), $quarters[$request->quarterly])
+                        ->whereYear('flight_datetime', $request->singleyear);
+            }
         }
-
         if ($request->has('weekly') && !empty($request->weekly)) {
-            $weeks = [
-                1 => [1, 7],
-                2 => [8, 14],
-                3 => [15, 21],
-                4 => [22, 28],
-                5 => [29, 31]
-            ];
-            $weekRange = $weeks[$request->weekly];
-
-            $flights->whereBetween(DB::raw('DAY(flight_datetime)'), $weekRange);
+            $year = $request->singleyear ?? date('Y', strtotime($request->fromDate));
+            $weekNumber = $request->weekly;
+        
+            // Calculate the start and end dates of the week using ISO week dates
+            $startOfWeek = (new DateTime())->setISODate($year, $weekNumber)->format('Y-m-d');
+            $endOfWeek = (new DateTime($startOfWeek))->modify('+7 days')->format('Y-m-d');
+        
+            // Filter flights between the start and end dates of the week
+            $flights->whereBetween('flight_datetime', [$startOfWeek, $endOfWeek]);
         }
+
+        // if ($request->has('weekly') && !empty($request->weekly)) {
+        //     $year = $request->singleyear ?? date('Y', strtotime($request->fromDate));
+        //     $weekNumber = $request->weekly;
+
+        //     $startOfWeek = date('Y-m-d', strtotime("{$year}-01-01 + " . ($weekNumber - 1) . " weeks"));
+        //     $endOfWeek = date('Y-m-d', strtotime($startOfWeek . " +6 days"));
+
+        //     $flights->whereBetween('flight_datetime', [$startOfWeek, $endOfWeek]);
+        // }
 
         if ($request->has('daily') && !empty($request->daily)) {
             $flights->whereRaw('DAYOFWEEK(flight_datetime) = ?', [$request->daily]);
-
-            // $flights->whereRaw('DAY(flight_datetime) = ?', [$request->daily]);
         }
-
 
         //  map results
         $flightsData = $flights->get()->map(function ($flight) {
@@ -175,14 +178,14 @@ class OpsReportController extends Controller
                 'atd' => $flight->atd ? \Carbon\Carbon::parse($flight->atd)->format('H:i') : '',
                 'abn' => $flight->abn ? \Carbon\Carbon::parse($flight->abn)->format('H:i') : '',
                 'pkd' => (
-                    (int) $flight->pax_y_actual 
-                + (int) $flight->pax_inf_actual
-                + (int) $flight->pax_a_actual
-                + (int) $flight->pax_c_actual
-                + (int) $flight->pax_w_actual
-            
+                    (int) $flight->pax_y_actual
+                    + (int) $flight->pax_inf_actual
+                    + (int) $flight->pax_a_actual
+                    + (int) $flight->pax_c_actual
+                    + (int) $flight->pax_w_actual
+
                 )
-                ?: '',
+                    ?: '',
                 // 'dlcode' => $flight->flightDelays
                 //     ? $flight->flightDelays->delay_type . '-' . $flight->flightDelays->delay_code : 'N/A',
                 // 'delay_time' => $flight->flightDelays?->delay_date
@@ -190,20 +193,20 @@ class OpsReportController extends Controller
                 'dlcode'     => $flight->flightDelays->isNotEmpty()
                     ? $flight->flightDelays->first()->delay_type . '-' . $flight->flightDelays->first()->delay_code
                     : '',
-                
+
                 'delay_time' => $flight->flightDelays->isNotEmpty() && $flight->flightDelays->first()->delay_date
                     ? substr($flight->flightDelays->first()->delay_date, 0, 2) . ':' . substr($flight->flightDelays->first()->delay_date, 2, 2)
                     : '',
 
                 'pax_bkd' => (
-                    (int) $flight->pax_y_booked 
-                + (int) $flight->pax_inf_booked
-                + (int) $flight->pax_a_booked
-                + (int) $flight->pax_c_booked
-                + (int) $flight->pax_w_booked
-            
+                    (int) $flight->pax_y_booked
+                    + (int) $flight->pax_inf_booked
+                    + (int) $flight->pax_a_booked
+                    + (int) $flight->pax_c_booked
+                    + (int) $flight->pax_w_booked
+
                 )
-                ?: '',
+                    ?: '',
                 'pax_act' => trim((($flight->pax_c_actual ?? '') . '/' . ($flight->pax_y_actual ?? '')),
                     '/N/A'
                 ),
@@ -225,19 +228,114 @@ class OpsReportController extends Controller
             ];
         });
 
-        // dd($flightsData);
-
         return response()->json(['data' => $flightsData]);
-        // dd($flightsData);
-        // dd($flightsReport);
+    }
 
-        // dd($flightsReport->pluck('flightDelays'));
+    public function getAvailablePeriods(Request $request)
+    {
+        // dd($request->all());
+        if (
+            (!$request->filled('fromDate') || !$request->filled('toDate')) &&
+            (!$request->filled('year') || !$request->filled('month'))
+        ) {
+            return response()->json([], 200);
+        }
 
-        // return view('pages.apps.occ.ops-report', compact('flightsReport'));
-        // return response()->json($flightsReport);
+        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
-        // return response()->json([
-        //     'data' => $flightsData, // Use the items() method to get the actual data
-        // ]);
+
+        $flights = Flight::query()
+            ->with([
+                'flightNumber:id,flight_number',
+                'departureAirport:id,iata_code',
+                'arrivalAirport:id,iata_code',
+                'aircraft.aircraftType:id,icao',
+                'aircraft',
+                'flightDelays',
+                'airline:id,name',
+                'flightSequence:id,paired_id,flight_id',
+                'flightSequence.pairedFlight:id,flight_info,std,atd,sta,ata,tdn'
+            ]);
+        if ($request->has('type') && !empty($request->type)) {
+            $depart = $request->type;
+            if ($depart !== 'all') {
+                $flights->whereIn($depart, $handlingAirportIds);
+            }
+        }
+        // Apply filters if any
+        if ($request->has('fromDate') && !empty($request->fromDate)) {
+            $flights->where('flight_datetime', '>=', $request->fromDate);
+        }
+        if ($request->has('toDate') && !empty($request->toDate)) {
+            $flights->where('flight_datetime', '<=', $request->toDate . ' 23:59:59');
+        }
+        if ($request->has('year') && !empty($request->year)) {
+            $flights->whereIn(DB::raw('YEAR(flight_datetime)'), $request->year);
+        }
+        if ($request->has('month') && !empty($request->month)) {
+            $flights->whereIn(DB::raw('MONTH(flight_datetime)'), $request->month);
+        }
+        $availablePeriods = [
+            'days' => $flights->selectRaw('DAYOFWEEK(flight_datetime) as day')
+                ->groupBy('day')
+                ->orderBy('day')
+                ->pluck('day')
+                ->unique()
+                ->values(),
+
+            'weeks' => $flights->selectRaw('YEAR(flight_datetime) as year, WEEK(flight_datetime, 1) as week')
+                ->groupBy('year', 'week')
+                ->orderBy('year') // Sort by year first
+                ->orderBy('week') // Then sort by week within each year
+                ->get()
+                ->map(fn($item) => "Week {$item->week}, {$item->year}")
+                ->unique()
+                ->values(),
+
+            'months' => $flights->selectRaw('MONTHNAME(flight_datetime) as month, MONTH(flight_datetime) as month_number, YEAR(flight_datetime) as year')
+                ->groupBy('month', 'month_number', 'year')
+                ->orderBy('year')
+                ->orderBy('month_number')
+                ->get()
+                ->map(fn($item) => [
+                    'name' => "{$item->month} {$item->year}",
+                    'month_number' => $item->month_number,
+                    'year' => $item->year
+                ])
+                ->unique()
+                ->values(),
+
+            'quarters' => $flights->selectRaw('QUARTER(flight_datetime) as quarter, YEAR(flight_datetime) as year')
+                ->groupBy('quarter', 'year')
+                ->orderBy('year')
+                ->orderBy('quarter')
+                ->get()
+                ->map(fn($item) => [
+                    'name' => "Q{$item->quarter} ({$this->getQuarterMonths($item->quarter)}) {$item->year}",
+                    'quarter' => $item->quarter,
+                    'year' => $item->year
+                ])
+                ->unique()
+                ->values(),
+
+            'years' => $flights->selectRaw('YEAR(flight_datetime) as year')
+                ->groupBy('year')
+                ->orderBy('year')
+                ->pluck('year')
+                ->unique()
+                ->values(),
+        ];
+
+
+        return response()->json($availablePeriods);
+    }
+        private function getQuarterMonths($quarter)
+    {
+        return match ($quarter) {
+            1 => "Jan-Mar",
+            2 => "Apr-Jun",
+            3 => "Jul-Sep",
+            4 => "Oct-Dec",
+        };
     }
 }

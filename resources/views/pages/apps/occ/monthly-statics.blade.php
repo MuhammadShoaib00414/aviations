@@ -153,6 +153,8 @@
             </div>
         </div>
     </div>
+    <div id="errorMessage" style="display: none; color: red; margin-bottom: 10px;"></div>
+
     <div class="data-table table-responsive" id="tableContainer" style="display: none;">
         <table id="monthlyStaticsTable" class="table  dataTable mt-4 tableStandard">
             <thead>
@@ -366,10 +368,20 @@
                         d.toDate = $('#toDate').val(); // Ensure this is passed correctly
                         d.includeSSR = $('#includeSSR').is(':checked') ? 1 :
                             0; // Ensure this is passed correctly
+                            $('#errorMessage').hide(); 
+
                     },
                     error: function(xhr, error, thrown) {
+                        const response = xhr.responseJSON;
+                        if (response && response.error) {
+                            $('#errorMessage').text(response.message).show(); 
+                            $('#tableContainer').hide(); 
+
+                        } else {
+                            $('#errorMessage').text('An unexpected error occurred.').show();
+                        }
                         console.log('Error:', xhr
-                            .responseText); // Log the error message for debugging
+                            .responseText); 
                     }
                 },
                 buttons: [{
@@ -479,7 +491,7 @@
                         data: 'delay_type',
                         render: function(data, type, row) {
                             if (data) {
-                                return `${row.delay_type} ${row.delay_code}`;
+                                return ` <span class="text-danger"">${row.delay_type} ${row.delay_code} </span>`;
                             }
                             return data || '';
                         },
@@ -492,7 +504,7 @@
                             if (data && data.length === 4) {
                                 return `${data.substring(0, 2)}:${data.substring(2, 4)}`; // Format to 00:28
                             }
-                            return data || ''; // Return original value or fallback
+                            return data || ''; 
                         },
                     }, // DL Code - Time
                     {

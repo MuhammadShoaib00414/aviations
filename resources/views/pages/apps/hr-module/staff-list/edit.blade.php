@@ -80,7 +80,7 @@
                 <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                         class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#leave_entitlement">
+                        href="#leave_entitlement" id="entitlementTab">
                         {{ __('Leave Entitlement') }}
                         <span class="underline"></span>
                     </a>
@@ -94,19 +94,19 @@
                         <span class="underline"></span>
                     </a>
                 </li>
+{{--                <li class="nav-item-inner ms-1" role="presentation">--}}
+{{--                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"--}}
+{{--                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"--}}
+{{--                        href="#attendance">--}}
+{{--                        {{ __('Attendance') }}--}}
+{{--                        <span class="underline"></span>--}}
+{{--                    </a>--}}
+{{--                </li>--}}
                 <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                         class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#attendance">
+                        id="attendanceTab" href="#attendance2">
                         {{ __('Attendance') }}
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#attendance2">
-                        {{ __('Attendance2') }}
                         <span class="underline"></span>
                     </a>
                 </li>
@@ -121,7 +121,7 @@
                 <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                         class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#assets">
+                        href="#assets" id="assetTab">
                         {{ __('Assets') }}
                         <span class="underline"></span>
                     </a>
@@ -138,7 +138,7 @@
                 <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                         class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#AccountableEquipment">
+                        href="#AccountableEquipment" id="accountableEquipmentTab">
                         {{ __('Accountable Equipment') }}
                         <span class="underline"></span>
                     </a>
@@ -270,7 +270,7 @@
                 </div>
                 <div class="tab-pane fade" id="assets">
                     <div class="card-body">
-                        @include('pages.apps.hr-module.staff-list.profile.assets', ['assets' => $assets])
+                        @include('pages.apps.hr-module.staff-list.profile.assets')
                     </div>
                 </div>
                 <div class="tab-pane fade" id="useradd-2">
@@ -328,84 +328,7 @@
                 </div>
                 <div class="tab-pane fade" id="AccountableEquipment">
                     <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table dataTable no-footer mt-4 tableStandard">
-                                <thead>
-                                    <tr>
-                                        <th class="text-center align-middle text-nowrap px-5">No</th>
-                                        <th class="text-center align-middle text-nowrap px-5">Equipment ID</th>
-                                        <th class="text-center align-middle text-nowrap px-5">Equipment Type</th>
-                                        <th class="text-center align-middle text-nowrap px-5">Equipment Name</th>
-                                        <th class="text-center align-middle text-nowrap px-5">Model</th>
-                                        <th class="text-center align-middle text-nowrap px-5">Serial Number</th>
-                                        <th class="text-center align-middle text-nowrap px-5">Registration Number
-                                        </th>
-                                        <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
-                                        <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
-                                        <th class="text-center align-middle text-nowrap px-5">Attachment</th>
-                                        <th class="text-center align-middle text-nowrap px-5">Last Maintenance Date
-                                        </th>
-                                        <th class="text-center align-middle text-nowrap px-5">Maintenance Schedule
-                                        </th>
-                                        <th class="text-center align-middle text-nowrap px-5">Condition</th>
-                                        <th class="text-center align-middle text-nowrap px-5">Tracking Number</th>
-                                        <th class="text-center align-middle text-nowrap px-5">Status</th>
-                                        <th class="text-center align-middle text-nowrap px-5">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td class="">1</td>
-                                        <td class="">ASSET001</td>
-                                        <td class="">Ground Support Equipment</td>
-                                        <td class="">Pushback Tug</td>
-                                        <td class="">TLD TMX-150</td>
-                                        <td class="">TMX15020231234</td>
-                                        <td class="">REG12345TG</td>
-                                        <td class="">2023-01-15</td>
-                                        <td class="">Abdul Rehman Lodhi</td>
-                                        <td class="text-center"><button class="greenBtn rounded">View</button></td>
-                                        <td class="">2024-11-01</td>
-                                        <td class="">Quarterly</td>
-                                        <td class="">Good</td>
-                                        <td class="">GPS enabled</td>
-                                        <td class="">In use</td>
-                                        <td class="">
-                                            <div class="btn-group btn-group-sm" role="group">
-                                                <button class="editBtn rounded w-80px"
-                                                    data-bs-target="#markMaintainance"
-                                                    data-bs-toggle="modal">Edit</button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="">2</td>
-                                        <td class="">ASSET002</td>
-                                        <td class="">Ground Support Equipment</td>
-                                        <td class="">Aircraft Loader</td>
-                                        <td class="">Genie GTH-844</td>
-                                        <td class="">GTH84412345678</td>
-                                        <td class="">ALD22344G</td>
-                                        <td class="">2022-08-10</td>
-                                        <td class="">Abdul Rehman Lodhi</td>
-                                        <td class="text-center"><button class="greenBtn rounded">View</button></td>
-                                        <td class="">2024-07-30</td>
-                                        <td class="">Annually</td>
-                                        <td class="">Excellent</td>
-                                        <td class="">5486559</td>
-                                        <td class="">In Stock</td>
-                                        <td class="">
-                                            <div class="btn-group btn-group-sm" role="group">
-                                                <button class="editBtn rounded w-80px"
-                                                    data-bs-target="#markMaintainance"
-                                                    data-bs-toggle="modal">Edit</button>
-                                            </div>
-                                        </td>
-                                    </tr>
-
-                                </tbody>
-                            </table>
-                        </div>
+                        @include('pages.apps.hr-module.staff-list.profile.accountable-equipment')
                     </div>
                 </div>
             </div>
@@ -471,67 +394,4 @@
         </div>
     </div>
 </div>
-<div class="modal fade" id="markMaintainance" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content bg-light">
-            <form method="POST" action="{{ route('admin.airlines.store') }}">
-                @csrf
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Mark Hours
-                    </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body py-2">
-                    <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-150px">Last Maintenance Date</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off"
-                                    class="input rounded datepicker" value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-150px">Maintenance Schedule</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-150px">Condition</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-150px">Tracking Number</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-150px">Status</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer pt-0">
-                    <button type="submit"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
-                            class="fa-save fa-solid"></i></button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
+
