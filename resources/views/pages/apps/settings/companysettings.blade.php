@@ -27,11 +27,12 @@
 
 <div class="container mt-5">
     <div class="row">
-        <div class="col-1 pe-0 align-self-center">Upload Logo</div>
+        <div class="col-1 pe-0 align-self-center text-nowrap">Upload Logo</div>
         <div class="col-2"> <img id="imagePreview" class="logo-img mw-200px mh-150px"
-            src="{{ $logo ? asset($logo->logo_path) : 'https://via.placeholder.com/150' }}" alt="Default Image">
-        <!-- Hidden File Input -->
-        <input type="file" id="fileInput" style="display: none;" accept="image/*"></div>
+                src="{{ $logo ? asset($logo->logo_path) : 'https://via.placeholder.com/150' }}" alt="Default Image">
+            <!-- Hidden File Input -->
+            <input type="file" id="fileInput" style="display: none;" accept="image/*">
+        </div>
     </div>
 </div>
 
@@ -106,9 +107,10 @@
                             crop: function(event) {
                                 // Update the cropped preview
                                 const canvas = cropper.getCroppedCanvas({
-                                    width: 150,
-                                    height: 150
+                                    width: 500, // or a larger value like 500
+                                    height: 500
                                 });
+
                                 croppedPreview.src = canvas.toDataURL(
                                     'image/png');
                             }
@@ -129,8 +131,8 @@
                             function() {
                                 // Get the cropped image and update the preview
                                 const canvas = cropper.getCroppedCanvas({
-                                    width: 150,
-                                    height: 150
+                                    width: 500,
+                                    height: 500
                                 });
                                 imagePreview.src = canvas.toDataURL('image/png');
                                 editorModal.hide();
@@ -147,9 +149,10 @@
         document.getElementById('saveImage').addEventListener('click', function() {
             if (cropper) {
                 const canvas = cropper.getCroppedCanvas({
-                    width: 150,
-                    height: 150
+                    width: 500, // or a larger value like 500
+                    height: 500
                 });
+
                 canvas.toBlob(function(blob) {
                     const formData = new FormData();
                     formData.append('logo', blob, 'logo.png'); // Append the cropped image

@@ -108,9 +108,14 @@
 
             byStationEmployeeTable = $('#byStationEmployeeTable').DataTable({
                 processing: true,
-                serverSide: false,
                 searching: true,
-                paging: false, // Disable pagination
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
                 scrollY: "400px",
                 scrollCollapse: true,
                 deferRender: true,
