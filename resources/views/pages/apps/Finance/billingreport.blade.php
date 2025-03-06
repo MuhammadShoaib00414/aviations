@@ -99,13 +99,14 @@
                         </div>
                         <?php
                         $currentYear = date('Y');
+                        $endYear = date('Y') - 2;
                         ?>
                         <div class="d-flex align-items-center gap-2">
                             <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
                                 id="fromToRadioyear" checked>
                             <select name="year" id="yearSelect" class="input rounded h-25px">
-                                <option value="" selected disabled>Select Year</option>
-                                @for ($year = $currentYear; $year >= 2018; $year--)
+                                <option value="{{ $currentYear }}">{{ $currentYear }}</option>
+                                @for ($year = $currentYear - 1; $year >= $endYear; $year--)
                                     <option value="{{ $year }}">{{ $year }}</option>
                                 @endfor
                             </select>
@@ -368,11 +369,13 @@
                             </div>
                             <?php
                             $currentYear = date('Y');
+                            $endYear = date('Y') - 2;
                             ?>
                             <div class="d-flex">
                                 <select name="year" id="yearSelectexport" class="input rounded h-25px">
                                     <option value="" selected disabled>Select Year</option>
-                                    @for ($year = $currentYear; $year >= 2018; $year--)
+                                    <option value="{{ $currentYear }}">{{ $currentYear }}</option>
+                                    @for ($year = $currentYear - 1; $year >= $endYear; $year--)
                                         <option value="{{ $year }}">{{ $year }}</option>
                                     @endfor
                                 </select>

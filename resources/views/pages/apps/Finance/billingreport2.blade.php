@@ -110,15 +110,16 @@
                         </div>
                         <?php
                         $currentYear = date('Y');
+                        $endYear = date('Y') - 2;
                         ?>
                         <div class="d-flex align-items-center gap-2">
                             <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
                                 id="fromToRadioyear" checked>
                             <select name="year" id="yearSelect" class="input rounded h-25px">
                                 <option value="" selected disabled>Select Year</option>
-                                @for ($year = $currentYear; $year >= 2018; $year--)
-                                    <option value="{{ $year }}" {{ $year == $currentYear ? 'selected' : '' }}>
-                                        {{ $year }}</option>
+                                <option value="{{ $currentYear }}">{{ $currentYear }}</option>
+                                @for ($year = $currentYear - 1; $year >= $endYear; $year--)
+                                    <option value="{{ $year }}">{{ $year }}</option>
                                 @endfor
                             </select>
                         </div>
@@ -388,11 +389,13 @@
                             </div>
                             <?php
                             $currentYear = date('Y');
+                            $endYear = date('Y') - 2;
                             ?>
                             <div class="d-flex">
                                 <select name="year" id="yearSelectexport" class="input rounded h-25px">
                                     <option value="" selected disabled>Select Year</option>
-                                    @for ($year = $currentYear; $year >= 2018; $year--)
+                                    <option value="{{ $currentYear }}">{{ $currentYear }}</option>
+                                    @for ($year = $currentYear - 1; $year >= $endYear; $year--)
                                         <option value="{{ $year }}">{{ $year }}</option>
                                     @endfor
                                 </select>
@@ -451,7 +454,6 @@
                             <span class="path2"></span>
                         </i>
                     </button>
-
                 </div>
             </div>
         </div>
@@ -529,16 +531,28 @@
 
         $('#airportexport').on('change', function() {
             const $select = $(this);
-            const numSelected = $select.select2('data').length;
-            const allSelected = $select.find('option').not('[value="select-all"]').length ===
-                numSelected - 1;
+            const allOptions = $select.find('option:not([value="select-all"])');
+            const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+            const allSelected = selectedOptions === allOptions.length;
 
-            $select.find('option[value="select-all"]').prop('selected', allSelected);
+            if (allSelected) {
+                $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+            } else {
+                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+            }
 
-            if (numSelected > 1) {
-                $select.next('span.select2').find('ul').html(function() {
-                    return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-                });
+            const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+            if (anyOptionUnselected) {
+                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+            }
+
+            if (selectedOptions > 0) {
+                $select.next('span.select2').find('ul').html(
+                    `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                );
+            } else {
+                $select.next('span.select2').find('ul').html('');
             }
         });
     });
