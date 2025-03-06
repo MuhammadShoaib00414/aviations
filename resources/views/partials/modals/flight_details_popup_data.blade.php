@@ -30,6 +30,8 @@
                                     style="color:#fff;padding:5px;border-radius:3px;background-color: #032E66;font-size: 0.8rem;">
                                     Flight Aware
                                 </a>
+
+                                <a href="javascript:void(0);" class="flightAwareJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" style="color:#032E66" aria-hidden="true"></i></a>
                             </td>
                             <td class="d-flex justify-content-end">
                                 <button type="button" class="close w-30px rounded-circle deleteBtn"
