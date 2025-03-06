@@ -94,198 +94,177 @@
         $(document).ready(function() {
             // by Department
 
-            var byDepartmentEmployeeTable;
 
-            $(document).on('click', '#departmentTab', function() {
-                initializeDepartmentEmployeeDataTable();
-            });
+          var departmentTable
 
-            $(document).on('click', '.filter-department', function() {
-                var departmentId = $(this).data('id');
+        $(document).on('click', '#departmentTab', function() {
+            initializeDepartmentEmployeeDataTable();
+        });
 
-                $('.filter-department, .nav-link.subNav').removeClass('active').attr('aria-selected',
-                    'false');
-                $(this).addClass('active').attr('aria-selected', 'true');
+        $(document).on('click', '.filter-department', function() {
+            var departmentId = $(this).data('id'); // Get department ID
 
-                initializeDepartmentEmployeeDataTable(departmentId, true);
-            });
+            // Remove "active" class from all department filters
+            $('.filter-department, .nav-link.subNav').removeClass('active').attr('aria-selected',
+                'false');
 
-            $(document).on('click', '[href="#byDepartment_all"]', function() {
-                $('.filter-department, .nav-link.subNav').removeClass('active').attr('aria-selected',
-                    'false');
-                $(this).addClass('active').attr('aria-selected', 'true');
+            // Add "active" class to clicked tab
+            $(this).addClass('active').attr('aria-selected', 'true');
 
-                initializeDepartmentEmployeeDataTable(null, true);
-            });
+            // Initialize table with selected department
+            initializeDepartmentEmployeeDataTable(departmentId);
+        });
 
-            function initializeDepartmentEmployeeDataTable(departmentId = null, resetNumbering = false) {
-                if ($.fn.DataTable.isDataTable('#departmentTable')) {
-                    $('#departmentTable').DataTable().destroy();
-                }
+        $(document).on('click', '[href="#byDepartment_all"]', function() {
+            // Remove "active" from all department tabs
+            $('.filter-department, .nav-link.subNav').removeClass('active').attr('aria-selected',
+                'false');
 
-                let page = 1;
-                let isLoading = false;
+            // Mark "All" tab as active
+            $(this).addClass('active').attr('aria-selected', 'true');
 
-                byDepartmentEmployeeTable = $('#departmentTable').DataTable({
-                    processing: true,
-                    searching: true,
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
-                    dom: 'lfrtip',
-                    scrollY: "400px",
-                    scrollCollapse: true,
-                    deferRender: true,
-                    fixedHeader: true,
-                    scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 2
-                    },
-                    order: [
-                        [0, 'asc']
-                    ],
-                    buttons: [{
-                            extend: 'excelHtml5',
-                            title: () => "Staff-List-By-Department",
-                            filename: 'Staff-List-By-Department_' + new Date().toISOString().slice(0,
-                                10),
-                            exportOptions: {
-                                columns: ':visible'
-                            }
-                        },
-                        {
-                            extend: 'csvHtml5',
-                            text: 'CSV',
-                            title: () => "Staff-List-By-Department"
-                        },
-                        {
-                            extend: 'pdfHtml5',
-                            title: () => "Staff-List-By-Department",
-                            orientation: 'landscape',
-                            pageSize: 'A2',
-                            customize: (doc) => {
-                                doc.pageMargins = [10, 10, 10, 10];
-                                doc.content[1].layout = {
-                                    hLineWidth: () => 0.5,
-                                    vLineWidth: () => 0.1,
-                                    paddingLeft: () => 4,
-                                    paddingRight: () => 4
-                                };
-                            }
-                        },
-                        {
-                            extend: 'copyHtml5',
-                            text: 'Copy to Clipboard',
-                            exportOptions: {
-                                columns: ':visible'
-                            }
-                        }
-                    ],
-                    columns: [{
-                            data: 'no',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'picture',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'first_name'
-                        },
-                        {
-                            data: 'last_name'
-                        },
-                        {
-                            data: 'branch_id'
-                        },
-                        {
-                            data: 'station'
-                        },
-                        {
-                            data: 'company'
-                        },
-                        {
-                            data: 'department'
-                        },
-                        {
-                            data: 'position'
-                        },
-                        {
-                            data: 'staff_no'
-                        },
-                        {
-                            data: 'email'
-                        },
-                        {
-                            data: 'company_doj'
-                        },
-                        {
-                            data: 'min_hours'
-                        },
-                        {
-                            data: 'max_hours'
-                        },
-                        {
-                            data: 'annual_leave'
-                        },
-                        {
-                            data: 'actions',
-                            orderable: false,
-                            searchable: false
-                        }
-                    ]
-                });
+            // Show all departments (no filter)
+            initializeDepartmentEmployeeDataTable(null);
+        });
 
-                function loadMoreData(departmentId) {
-                    if (isLoading) return;
-                    isLoading = true;
-                    $("#loading").show();
-
-                    $.ajax({
-                        url: `/get-employee-data?page=${page}`,
-                        type: "GET",
-                        data: {
-                            department_id: departmentId
-                        },
-                        success: function(response) {
-                            if (response.data.length > 0) {
-                                let newData = response.data.map((item, index) => {
-                                    item.no = resetNumbering ? index + 1 :
-                                        byDepartmentEmployeeTable.rows().count() + index + 1;
-                                    return item;
-                                });
-
-                                console.log("New Data to Add:", newData);
-
-                                byDepartmentEmployeeTable.clear().rows.add(newData).draw();
-                                page = resetNumbering ? 2 : page + 1;
-                            }
-                            isLoading = false;
-                            $("#loading").hide();
-                        },
-                        error: function() {
-                            isLoading = false;
-                            $("#loading").hide();
-                        }
-                    });
-                }
-
-                loadMoreData(departmentId);
-
-                $('#departmentTable_wrapper .dataTables_scrollBody').on('scroll', function() {
-                    let scrollPosition = $(this).scrollTop() + $(this).height();
-                    let scrollHeight = $(this)[0].scrollHeight;
-
-                    if (scrollPosition >= scrollHeight - 50) {
-                        loadMoreData(departmentId);
-                    }
-                });
+        function initializeDepartmentEmployeeDataTable(departmentId = null) {
+            if ($.fn.DataTable.isDataTable('#departmentTable')) {
+                $('#departmentTable').DataTable().destroy();
             }
+            byDepartmentEmployeeTable = $('#departmentTable').DataTable({
+                processing: true,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, -1],
+                    [10, 25, 50, 100, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 2
+                },
+                buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Staff-List-By-Department",
+                        filename: 'Staff-List-By-Department_' + new Date().toISOString().slice(0,
+                            10),
+                        exportOptions: {
+                            columns: ':visible'
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Staff-List-By-Department"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Staff-List-By-Department",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10];
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5',
+                        text: 'Copy to Clipboard',
+                        exportOptions: {
+                            columns: ':visible'
+                        }
+                    }
+                ],
+                ajax: {
+                    url: "{{ url('get-employee-data') }}",
+                    type: "GET",
+                    data: function(d) {
+                        d.department_id = departmentId;
+                    }
+                },
+                columns: [
+                    // { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                    {
+                        data: 'no',
+                        name: 'no',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'picture',
+                        name: 'picture',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'first_name',
+                        name: 'first_name'
+                    },
+                    {
+                        data: 'last_name',
+                        name: 'last_name'
+                    },
+                    {
+                        data: 'branch_id',
+                        name: 'branch_id'
+                    },
+                    {
+                        data: 'station',
+                        name: 'station'
+                    },
+                    {
+                        data: 'company',
+                        name: 'company'
+                    },
+                    {
+                        data: 'department',
+                        name: 'department'
+                    },
+                    {
+                        data: 'position',
+                        name: 'position'
+                    },
+                    {
+                        data: 'staff_no',
+                        name: 'staff_no'
+                    },
+                    {
+                        data: 'email',
+                        name: 'email'
+                    },
+                    {
+                        data: 'company_doj',
+                        name: 'company_doj'
+                    },
+                    {
+                        data: 'min_hours',
+                        name: 'min_hours'
+                    },
+                    {
+                        data: 'max_hours',
+                        name: 'max_hours'
+                    },
+                    {
+                        data: 'annual_leave',
+                        name: 'annual_leave'
+                    },
+                    {
+                        data: 'actions',
+                        name: 'actions',
+                        orderable: false,
+                        searchable: false
+                    }
+                ],
+            });
+        }
 
 
 
@@ -310,9 +289,6 @@
             $('.copyToClipboard3').on('click', function() {
                 byDepartmentEmployeeTable.button('.buttons-copy').trigger();
             });
-
-
-
 
         });
     </script>

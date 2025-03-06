@@ -692,8 +692,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::name('Otp.')->group(function () {
 //        Route::view('/By-station', 'pages.apps.occ.punctuality.by-station')->name('by-station');
 
-        Route::get('/otp-by-station', [OTPNetworkController::class, 'otpByStation'])->name('by-station');
-
+        Route::get('/by-station-report', [OTPNetworkController::class, 'otpByStationReport'])->name('by-station');
+        Route::get('otp-station-data', [OTPNetworkController::class, 'filterOTPStationData']);
         Route::resource('/otp-network', NetworkOTPController::class);
         Route::resource('otpnetwork', OTPNetworkController::class);
     });
