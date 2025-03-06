@@ -2070,5 +2070,24 @@
 
         }
         //Staff
+
+        //In flight click popup
+            $(document).on('click','.flightAwareJob',function(){
+                let id = $(this).attr('data-id');
+                $.ajax({
+                    url: "{{ url('/flight-aware-job') }}",
+                    method: 'POST',
+                    data: {id:id},
+                    success: function(response) {
+                        console.log(response);
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed flightAwareJob ";
+                        toastr.error("", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            });
+        //In flight click popup
     </script>
 @endpush

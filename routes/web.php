@@ -135,13 +135,19 @@ Auth::routes();
 //     }
 // });
 
+
+Route::post('flight-aware-job', function (Illuminate\Http\Request $request) {
+    dispatch(new App\Jobs\ProcessFlightAwareJob($request->id));
+    // ->delay(now()->addMinutes(2));
+});
+
 Route::get('email-test', function () {
-    $sass = App\Models\HRM\StaffAirlineSla::all();
-    foreach ($sass as $key => $sas) {
-        $e = App\Models\Employee::where('user_id',$sas->staff_id)->first();
-        $sas->update(['staff_id'=>$e->id]);
-    }
-    die();
+    // $sass = App\Models\HRM\StaffAirlineSla::all();
+    // foreach ($sass as $key => $sas) {
+    //     $e = App\Models\Employee::where('user_id',$sas->staff_id)->first();
+    //     $sas->update(['staff_id'=>$e->id]);
+    // }
+    // die();
     // App\Models\HRM\StaffAirlineSla::update(['staff_id'])
 
     $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
