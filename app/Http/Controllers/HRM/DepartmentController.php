@@ -24,7 +24,7 @@ class DepartmentController extends Controller
         $department = Department::first();
         $branch = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
 
-        return view('pages.apps.hr-module.department.index', compact('departments', 'department', 'branch'));
+        return view('pages.apps.Department.index', compact('departments', 'department', 'branch'));
         // } else {
         // return redirect()->back()->with('error', __('Permission denied.'));
         // }

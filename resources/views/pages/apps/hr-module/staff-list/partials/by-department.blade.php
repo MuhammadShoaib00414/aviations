@@ -110,9 +110,10 @@
             // Add "active" class to clicked tab
             $(this).addClass('active').attr('aria-selected', 'true');
 
-            // Initialize table with selected department
-            initializeDepartmentEmployeeDataTable(departmentId);
-        });
+            $(document).on('click', '[href="#byDepartment_all"]', function() {
+                $('.filter-department, .nav-link.subNav').removeClass('active').attr('aria-selected',
+                    'false');
+                $(this).addClass('active').attr('aria-selected', 'true');
 
         $(document).on('click', '[href="#byDepartment_all"]', function() {
             // Remove "active" from all department tabs

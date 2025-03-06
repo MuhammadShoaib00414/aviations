@@ -141,7 +141,7 @@
 
                             </div>
 
-                            <div class="col mt-4  ">
+                            <div class="col mt-4">
                                 <label class="mb-0 ms-2">Airport</label>
                                 <select class="input rounded h-25px" id="airport_id">
                                     <option value="" selected disabled>Select airports</option>
@@ -153,7 +153,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col mt-4  ">
+                            <div class="col mt-4">
                                 <label class="mb-0 ms-2">SLA</label>
                                 <select class="input rounded h-25px multiselect" id="sla_service_id"
                                     name="sla_service_id[]" multiple>
@@ -166,7 +166,7 @@
                                 </select>
                             </div>
 
-                            <div class="col mt-4  ">
+                            <div class="col mt-4">
                                 <label class="mb-0 ms-2">Department</label>
                                 <select class="input rounded h-25px" id="department_id">
                                     <option value="" selected disabled>Select Department</option>
@@ -178,12 +178,12 @@
                                 </select>
                             </div>
 
-                            <div class="col mt-4  ">
+                            <div class="col mt-4">
                                 <div>
                                     <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
                                 </div>
                                 <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1-3 me-2" id="flightcheckbox"
+                                    <input class="form-check-input w-17px h-15px mt-1-3" id="flightcheckbox"
                                         type="radio">
                                     <select class="input rounded h-25px ms-2 flight_multiselect"
                                         data-close-on-select="false" data-placeholder="Select Options"
@@ -193,25 +193,20 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col mt-4 ">
-                                <div>
-                                    <label class=" fs-7 my-0 ms-lg-9">From</label>
-                                </div>
-                                <div class="d-flex">
-                                    {{-- <input class="form-check-input w-17px h-15px mt-1-3" id="from_checkbox"
-                                        type="radio"> --}}
-                                    <input type="radio" name="dateToggle"
-                                        class="form-check-input w-17px h-15px mt-1-3" id="fromToRadio">
-                                    <input class="datepicker  input  rounded h-25px ms-2" id="from_date">
-                                </div>
-                            </div>
-                            <div class="col mt-4   ">
-                                <label class="my-0 ms-2">To </label>
-                                <input class="datepicker input  rounded h-25px" id="to_date">
-                            </div>
+                         
                         </div>
                         <div class="row">
-                            <div class="col mt-4  ">
+                            <div class="col mt-4">
+                                <div>
+                                    <label class=" fs-7 my-0 ms-2">Period</label>
+                                </div>
+                                <div class="d-flex">
+                                    <select id="periodSelect" class="input rounded h-25px">
+                                        <option value="" selected disabled>Select Period</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col mt-4">
                                 <div>
                                     <label class=" fs-7 my-0 ms-lg-9">Year</label>
                                 </div>
@@ -221,7 +216,7 @@
                                 <div class="d-flex">
                                     <input type="radio" name="dateToggle"
                                         class="form-check-input w-17px h-15px mt-1-3" id="fromToRadioyear" checked>
-                                    <select name="year" id="yearSelect" class="input rounded h-25px">
+                                    <select name="year" id="yearSelect" class="input rounded h-25px ms-2">
                                         <option value="" selected disabled>Select Year</option>
                                         @for ($year = $currentYear; $year >= $currentYear - 2; $year--)
                                             <option value="{{ $year }}">{{ $year }}</option>
@@ -229,7 +224,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col mt-4  ">
+                            <div class="col mt-4">
                                 <div>
                                     <label class=" fs-7 my-0 ms-2">Month</label>
                                 </div>
@@ -251,20 +246,22 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col mt-4   ">
+                            <div class="col mt-4">
                                 <div>
-                                    <label class=" fs-7 my-0 ms-2">Period</label>
+                                    <label class=" fs-7 my-0 ms-lg-9">From</label>
                                 </div>
                                 <div class="d-flex">
-                                    <select id="periodSelect" class="input rounded h-25px">
-                                        <option value="" selected disabled>Select Period</option>
-                                    </select>
+                                    {{-- <input class="form-check-input w-17px h-15px mt-1-3" id="from_checkbox"
+                                        type="radio"> --}}
+                                    <input type="radio" name="dateToggle"
+                                        class="form-check-input w-17px h-15px mt-1-3" id="fromToRadio">
+                                    <input class="datepicker  input  rounded h-25px ms-2" id="from_date">
                                 </div>
                             </div>
-                            <div class="col mt-4"></div>
-                            <div class="col mt-4"></div>
-                            <div class="col mt-4"></div>
-                            <div class="col mt-4"></div>
+                            <div class="col mt-4 pe-1">
+                                <label class="my-0 ms-2">To </label>
+                                <input class="datepicker input  rounded h-25px" id="to_date">
+                            </div>
                         </div>
                     </div>
                     <div class="card-footer p-3">
@@ -283,7 +280,7 @@
                 </form>
             </div>
 
-            <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+            <ul class="nav nav-tabs nav-line-tabs mb-3 ps-5" role="tablist">
                 @can('Hours Report View')
                     <li class="nav-item-inner" role="presentation">
                         <a role="tab" aria-selected="true" href="#Hours-Report" data-bs-toggle="tab"
