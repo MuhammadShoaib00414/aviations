@@ -94,7 +94,8 @@
         $(document).ready(function() {
             // by Department
 
-        var departmentTable
+
+          var departmentTable
 
         $(document).on('click', '#departmentTab', function() {
             initializeDepartmentEmployeeDataTable();
@@ -110,10 +111,9 @@
             // Add "active" class to clicked tab
             $(this).addClass('active').attr('aria-selected', 'true');
 
-            $(document).on('click', '[href="#byDepartment_all"]', function() {
-                $('.filter-department, .nav-link.subNav').removeClass('active').attr('aria-selected',
-                    'false');
-                $(this).addClass('active').attr('aria-selected', 'true');
+            // Initialize table with selected department
+            initializeDepartmentEmployeeDataTable(departmentId);
+        });
 
         $(document).on('click', '[href="#byDepartment_all"]', function() {
             // Remove "active" from all department tabs
@@ -135,7 +135,7 @@
                 processing: true,
                 searching: true,
                 paging: true,
-                pageLength: 50,
+                pageLength: 500,
                 lengthMenu: [
                     [10, 25, 50, 100, -1],
                     [10, 25, 50, 100, "All"]
@@ -289,9 +289,6 @@
             $('.copyToClipboard3').on('click', function() {
                 byDepartmentEmployeeTable.button('.buttons-copy').trigger();
             });
-
-
-
 
         });
     </script>

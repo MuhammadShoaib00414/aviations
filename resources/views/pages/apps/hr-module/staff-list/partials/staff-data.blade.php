@@ -117,6 +117,8 @@
 
 
                 dom: 'lfrtip',
+                fixedHeader: true,
+                scrollX: true,
                 fixedColumns: {
                     leftColumns: 4,
                 },
