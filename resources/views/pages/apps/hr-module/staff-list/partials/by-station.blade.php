@@ -92,9 +92,9 @@
     <script>
         // by Station
 
-        var byStationEmployeeTable; // Declare globally
+        var byStationEmployeeTable;
 
-        $(document).on('click', '#byStationTab', function() {
+        $(document).on('click', '#byStationTab', function () {
             initializeByStationEmployeeDataTable();
         });
 
@@ -103,28 +103,29 @@
                 $('#byStationEmployeeTable').DataTable().destroy();
             }
 
-            let page = 1;
-            let isLoading = false;
-
             byStationEmployeeTable = $('#byStationEmployeeTable').DataTable({
                 processing: true,
-                serverSide: false,
                 searching: true,
-                paging: false, // Disable pagination
-                scrollY: "400px",
-                scrollCollapse: true,
-                deferRender: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
-                fixedColumns: { leftColumns: 4 },
-                order: [[0, 'asc']],
-                buttons: [
-                    {
-                        extend: 'excelHtml5',
-                        title: () => "Staff-List-By-Station",
-                        filename: 'Staff-List-By-Station_' + new Date().toISOString().slice(0, 10),
-                        exportOptions: { columns: ':visible' }
-                    },
+                fixedColumns: {
+                    leftColumns: 4
+                },
+                buttons: [{
+                    extend: 'excelHtml5',
+                    title: () => "Staff-List-By-Station",
+                    filename: 'Staff-List-By-Station_' + new Date().toISOString().slice(0, 10),
+                    exportOptions: {
+                        columns: ':visible'
+                    }
+                },
                     {
                         extend: 'csvHtml5',
                         text: 'CSV',
@@ -148,90 +149,111 @@
                     {
                         extend: 'copyHtml5',
                         text: 'Copy to Clipboard',
-                        exportOptions: { columns: ':visible' }
+                        exportOptions: {
+                            columns: ':visible'
+                        }
                     }
                 ],
-                columns: [
-                    { data: 'no', orderable: false, searchable: false },
-                    { data: 'picture', orderable: false, searchable: false },
-                    { data: 'first_name' },
-                    { data: 'last_name' },
-                    { data: 'branch_id' },
-                    { data: 'station' },
-                    { data: 'company' },
-                    { data: 'department' },
-                    { data: 'position' },
-                    { data: 'staff_no' },
-                    { data: 'email' },
-                    { data: 'company_doj' },
-                    { data: 'min_hours' },
-                    { data: 'max_hours' },
-                    { data: 'annual_leave' },
-                    { data: 'actions', orderable: false, searchable: false }
-                ]
-            });
-
-
-
-            function loadMoreData(airportId, resetNumbering = false) {
-                if (isLoading) return;
-                isLoading = true;
-                $("#loading").show();
-
-                $.ajax({
-                    url: `/get-employee-data?page=${page}`,
+                ajax: {
+                    url: "{{ url('get-employee-data') }}",
                     type: "GET",
-                    data: { airport_id: airportId },
-                    success: function(response) {
-                        if (response.data.length > 0) {
-                            let newData = response.data.map((item, index) => {
-                                item.no = resetNumbering ? index + 1 : byStationEmployeeTable.rows().count() + index + 1;
-                                return item;
-                            });
-
-                            console.log("New Data to Add:", newData); // Debugging
-
-                            byStationEmployeeTable.clear().rows.add(newData).draw();
-                            page = resetNumbering ? 2 : page + 1;
-                        }
-                        isLoading = false;
-                        $("#loading").hide();
-                    },
-                    error: function() {
-                        isLoading = false;
-                        $("#loading").hide();
+                    data: function(d) {
+                        d.airport_id = airportId; // Send airport ID in the request
                     }
-                });
-            }
-
-            $(document).on('click', '.filter-airport', function() {
-                var airportId = $(this).data('id');
-
-                $('.filter-airport, .nav-link.subNav').removeClass('active').attr('aria-selected', 'false');
-                $(this).addClass('active').attr('aria-selected', 'true');
-
-                initializeByStationEmployeeDataTable(airportId, true);
-            });
-
-            $(document).on('click', '[href="#byStation_all"]', function() {
-                $('.filter-airport, .nav-link.subNav').removeClass('active').attr('aria-selected', 'false');
-                $(this).addClass('active').attr('aria-selected', 'true');
-
-                initializeByStationEmployeeDataTable(null, true);
-            });
-
-
-            loadMoreData(airportId);
-
-            $('#byStationEmployeeTable_wrapper .dataTables_scrollBody').on('scroll', function() {
-                let scrollPosition = $(this).scrollTop() + $(this).height();
-                let scrollHeight = $(this)[0].scrollHeight;
-
-                if (scrollPosition >= scrollHeight - 50) {
-                    loadMoreData(airportId);
-                }
+                },
+                columns: [
+                    // { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                    {
+                        data: 'no',
+                        name: 'no',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'picture',
+                        name: 'picture',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'first_name',
+                        name: 'first_name'
+                    },
+                    {
+                        data: 'last_name',
+                        name: 'last_name'
+                    },
+                    {
+                        data: 'branch_id',
+                        name: 'branch_id'
+                    },
+                    {
+                        data: 'station',
+                        name: 'station'
+                    },
+                    {
+                        data: 'company',
+                        name: 'company'
+                    },
+                    {
+                        data: 'department',
+                        name: 'department'
+                    },
+                    {
+                        data: 'position',
+                        name: 'position'
+                    },
+                    {
+                        data: 'staff_no',
+                        name: 'staff_no'
+                    },
+                    {
+                        data: 'email',
+                        name: 'email'
+                    },
+                    {
+                        data: 'company_doj',
+                        name: 'company_doj'
+                    },
+                    {
+                        data: 'min_hours',
+                        name: 'min_hours'
+                    },
+                    {
+                        data: 'max_hours',
+                        name: 'max_hours'
+                    },
+                    {
+                        data: 'annual_leave',
+                        name: 'annual_leave'
+                    },
+                    {
+                        data: 'actions',
+                        name: 'actions',
+                        orderable: false,
+                        searchable: false
+                    }
+                ],
             });
         }
+
+        $(document).on('click', '.filter-airport', function () {
+            var airportId = $(this).data('id'); // Get airport ID
+
+            $('.filter-airport, .nav-link.subNav').removeClass('active').attr('aria-selected', 'false');
+
+            $(this).addClass('active').attr('aria-selected', 'true');
+
+            initializeByStationEmployeeDataTable(airportId); // Call function
+        });
+        $(document).on('click', '[href="#byStation_all"]', function () {
+            $('.filter-airport, .nav-link.subNav').removeClass('active').attr('aria-selected', 'false');
+
+            $(this).addClass('active').attr('aria-selected', 'true');
+
+            initializeByStationEmployeeDataTable(null);
+        });
+
 
 
 

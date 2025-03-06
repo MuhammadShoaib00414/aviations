@@ -311,7 +311,6 @@ class UserController extends Controller
 
     public function editprofile(Request $request)
     {
-
         $employee = Employee::where('email', $request->email)->first();
         //        $id = $employee['id'];
         $userDetail = \Auth::user();
@@ -358,6 +357,7 @@ class UserController extends Controller
                 // 'name' =>  $name,
                 'dob' => $request->input('dob'),
                 'company_doj' => $request->input('company_doj'),
+                'airport_id' => $request->input('airports_id'),
 
                 'id_card_expiry' => $request->input('id_card_expiry'),
                 'work_type' => $request->input('work_type'),
@@ -399,6 +399,7 @@ class UserController extends Controller
 
             $employee->update([
                 'tax_code' => $request->tax_code,
+                'airport_id' => $request->input('airports_id'),
                 'passport_no' => $request->passport_no,
                 'passport_doi' => $request->passport_doi,
                 'passport_dex' => $request->passport_dex,
@@ -420,61 +421,8 @@ class UserController extends Controller
             return redirect($previousUrl)->with('success', 'Profile details successfully updated.');
 
         } else if ($employee && $request->user_profile == 'not_work_availability') {
-            // Validate incoming request data
-            // $request->validate([
-            //     'to_monday' => 'nullable|date_format:H:i',
-            //     'from_monday' => 'nullable|date_format:H:i',
-            //     'to_tuesday' => 'nullable|date_format:H:i',
-            //     'from_tuesday' => 'nullable|date_format:H:i',
-            //     'to_wednesday' => 'nullable|date_format:H:i',
-            //     'from_wednesday' => 'nullable|date_format:H:i',
-            //     'to_thursday' => 'nullable|date_format:H:i',
-            //     'from_thursday' => 'nullable|date_format:H:i',
-            //     'to_friday' => 'nullable|date_format:H:i',
-            //     'from_friday' => 'nullable|date_format:H:i',
-            //     'to_saturday' => 'nullable|date_format:H:i',
-            //     'from_saturday' => 'nullable|date_format:H:i',
-            //     'to_sunday' => 'nullable|date_format:H:i',
-            //     'from_sunday' => 'nullable|date_format:H:i',
 
-            // ]);
-            // $requestData = $request->validate([
-            //     '_token' => 'required',
-            //     'days' => 'required|array',
-            //     'email' => 'required|email',
-            //     'staff_id' => 'required|integer',
-            //     'user_profile' => 'required|string',
-            // ]);
-            // $email = $requestData['email'];
-            // $staffId = $requestData['staff_id'];
-            // $userProfile = $requestData['user_profile'];
-            // EmployeeNotAvailability::where('employee_id', $staffId)
-            //     ->where('time_index', '!=', 0)
-            //     ->delete();
 
-            // // Loop through each day in the days array and recreate the entries
-            // foreach ($requestData['days'] as $day => $times) {
-            //     foreach ($times as $timeIndex => $time) {
-            //         // Validate and process each time entry
-            //         $toTime = $time['to'];
-            //         $fromTime = $time['from'];
-
-            //         EmployeeNotAvailability::updateOrCreate(
-            //             ['employee_id' => $staffId, 'days' => $day, 'time_index' => $timeIndex],
-            //             ['to' => $toTime, 'from' => $fromTime, 'time_index' => $timeIndex]
-            //         );
-            //     }
-            // }
-            // $requestData = $request->validate([
-            //     '_token' => 'required',
-            //     'days' => 'required|array',
-            //     'email' => 'required|email',
-            //     'staff_id' => 'required|integer',
-            //     'user_profile' => 'required|string',
-            //     'days.*' => ['string'], // Ensure each day's entry is an array
-            //     // 'days.*.*.from' => ['nullable', 'date_format:H:i'],
-            //     // 'days.*.*.to' => ['nullable', 'date_format:H:i'],
-            // ]);
             $validator = Validator::make(
                 $request->all(),
                 [
@@ -569,34 +517,7 @@ class UserController extends Controller
                 }
             }
 
-            // Loop through each day in the days array and recreate the entries
-            // foreach ($request->days as $day => $times) {
-            //     foreach ($times as $timeIndex => $time) {
-            //         $toTime = $time['to'];
-            //         $fromTime = $time['from'];
 
-            //         EmployeeNotAvailability::updateOrCreate(
-            //             ['employee_id' => $staffId, 'days' => $day, 'time_index' => $timeIndex],
-            //             ['to' => $toTime, 'from' => $fromTime, 'time_index' => $timeIndex]
-            //         );
-            //         $daysToFind = [$day]; // Days to search for
-            //         $matchingDates =   $this->getDatesForDaysInCurrentMonth($daysToFind);
-
-            //         $this->employeeServiceTransection->saveEmployeeHistory(
-            //             employee_id: $staffId,
-            //             date: $matchingDates, // Use the current date or a specific one
-            //             is_off: false, // Adjust as needed
-            //             is_leave: false, // Adjust as needed
-            //             is_not_available: true, // Mark as not available
-            //             is_partially_available: false, // Adjust based on your logic
-            //             partially_not_available: [
-            //                 'to' => $toTime,
-            //                 'from' => $fromTime,
-            //             ]
-            //         );
-
-            //     }
-            // }
 
             EmployeeNotAvailability::where('employee_id', $staffId)
                 ->where('time_index', '=', 2)
@@ -632,18 +553,7 @@ class UserController extends Controller
                             'time_index' => 2,
                         ]
                     );
-                    // $this->employeeServiceTransection->saveEmployeeHistory(
-                    //     employee_id: $staffId,
-                    //     date: $date, // Insert each matching date individually
-                    //     is_off: false, // Adjust as needed
-                    //     is_leave: false, // Adjust as needed
-                    //     is_not_available: true, // Mark as not available
-                    //     is_partially_available: false, // Adjust based on your logic
-                    //     partially_not_available: [
-                    //         'to' => $toTime,
-                    //         'from' => $fromTime,
-                    //     ]
-                    // );
+
 
                     foreach ($dateRange as $date) {
                         $this->employeeServiceTransection->saveEmployeeHistory(
@@ -671,19 +581,19 @@ class UserController extends Controller
         } else if ($employee && $request->user_profile == 'day_off') {
             $requestDays = $request->input('days'); // Retrieve 'days' array from request
             $employeeId = $request->input('employee_id'); // Retrieve 'employee_id'
-            
+
             $data = [
                 'off_days' => $request->days, // No need to use json_encode here
             ];
             EmployeeServiceTransections::where('employee_id', '=' ,  $request->employee_id)->where('is_off' , '=',true)->delete();
-          
+
             EmployeeOffDay::updateOrCreate(
                 ['employee_id' => $request->employee_id], // Condition to check if the record exists
                 $data // Data to update or insert
             );
             if (empty($requestDays)) {
                 return redirect($previousUrl)->with('error', 'No days provided for processing.');
-              
+
             }
             $matchingDates = $this->getDatesForDaysInCurrentMonth($requestDays);
 

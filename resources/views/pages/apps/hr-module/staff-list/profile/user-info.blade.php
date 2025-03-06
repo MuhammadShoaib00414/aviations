@@ -227,6 +227,7 @@
                         </div>
                     </div>
                     <div class="mt-6 col-lg-6 col-sm-6">
+{{--                        {{dd($userDetail->airport->pluck('id')->toArray())}}--}}
                         <div class="row w-100">
                             <div class="col-5 pe-0">
                                 {{ Form::label('airports_id', __('Select Station/Airport'), ['class' => 'text-dark']) }}<span
@@ -237,7 +238,7 @@
                                     <select name="airports_id" id="airports_id" class="input h-30px rounded">
                                         @forelse ($allAirports as $row)
                                             <option value="{{ $row->id }}"
-                                                {{ in_array($row->id, old('airports_id', $userDetail->airports->pluck('id')->toArray())) ? 'selected' : '' }}>
+                                                {{ $userDetail->airport_id == $row->id ? 'selected' : '' }}>
                                                 {{ $row->iata_code }}</option>
                                         @empty
                                             <option value="">No Airports found</option>
@@ -290,7 +291,7 @@
                         </div>
                     </div>
 
-                    
+
                                 <input type="hidden" id="position_role" name="position_role" value="">
 
                     <div class="mt-6 col-lg-6 col-sm-6">
