@@ -207,7 +207,6 @@
                 <?php
                 $currentYear = date('Y');
                 $endYear = date('Y') - 2;
-                
                 ?>
                 <div class="col mx-4 mt-4">
                     <div>
@@ -218,15 +217,12 @@
                             name="filterOption" id="radio1" data-target="#selectContainer1,#selectContainer2"
                             style="margin-right: 8px;">
 
-                        <!-- Container for the first select -->
                         <div id="selectContainer1" class="input-container content"
                             style="display: none; width: 100%">
                             <select id="yearSelect1" class="input rounded h-25px" disabled>
                                 <option>Select</option>
                             </select>
                         </div>
-
-                        <!-- Container for the second select -->
                         <div id="selectContainer2" class="input-container content"
                             style="display: none; width: 100%">
                             <select name="year[]" id="yearSelect" class="input rounded h-25px  multiselect"

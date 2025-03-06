@@ -638,7 +638,6 @@
                     ATtable.button('.buttons-copy').trigger();
                 });
 
-
                 // ATtable.fixedHeader.adjust();
 
                 // $(window).on('resize', function() {
