@@ -277,10 +277,10 @@ class StaffController extends Controller
           $employeesQuery->where('department_id', $request->department_id);
         }
 
-//        $employees = $employeesQuery->get();
+        $employees = $employeesQuery->get();
 //        $employees = $employeesQuery->take(50)->get();
 
-        $employees = $employeesQuery->paginate(50);
+//        $employees = $employeesQuery->paginate(50);
 
 
 
@@ -2527,6 +2527,8 @@ class StaffController extends Controller
 
 
         $airports = DB::table('airports')->where('handling_airport', 1)->get();
+//        dd($airports);
+
         $companies = Company::where('status', 1)->get();
 
         $employees_airport = Employee::whereHas('airports', function ($query) {
@@ -2535,6 +2537,7 @@ class StaffController extends Controller
 
         $allAirports = Airport::where('handling_airport', 1)
             ->orwhere('handling_airport', 2)->get();
+
         $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
         $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
 
