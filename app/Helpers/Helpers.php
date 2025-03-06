@@ -5590,52 +5590,52 @@ if (!function_exists('decimalToTime')) {
                     }
 
                     //New
-                    if (empty($flight_q->aircraft_type_id) && !empty($flight_data['aircraft_type'])) {
-                        $aircraft_type = AircraftType::where('airline_id', $flight_q->airline_id)
-                            ->where(function ($q) use ($flight_data) {
-                                $q->where('icao', $flight_data['aircraft_type'])->orWhere('iata_name', $flight_data['aircraft_type']);
-                            })->first();
-                        if ($aircraft_type) {
-                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+                        if (empty($flight_q->aircraft_type_id) && !empty($flight_data['aircraft_type'])) {
+                            $aircraft_type = AircraftType::where('airline_id', $flight_q->airline_id)
+                                ->where(function ($q) use ($flight_data) {
+                                    $q->where('icao', $flight_data['aircraft_type'])->orWhere('iata_name', $flight_data['aircraft_type']);
+                                })->first();
+                            if ($aircraft_type) {
+                                $update_data['aircraft_type_id'] = $aircraft_type->id;
 
-                            $history_data['aircraft_type_id'] = $aircraft_type->id;
-                            $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
-                        } else {
-                            $aircraft_type = AircraftType::create([
-                                'airline_id' => $flight_q->airline_id,
-                                'icao' => $flight_data['aircraft_type'],
-                            ]);
-                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+                                $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                            } else {
+                                $aircraft_type = AircraftType::create([
+                                    'airline_id' => $flight_q->airline_id,
+                                    'icao' => $flight_data['aircraft_type'],
+                                ]);
+                                $update_data['aircraft_type_id'] = $aircraft_type->id;
 
-                            $history_data['aircraft_type_id'] = $aircraft_type->id;
-                            $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                            }
                         }
-                    }
 
-                    if (empty($flight_q->call_sign) && !empty($flight_data['atc_ident'])) {
-                        $update_data['call_sign'] = $flight_data['atc_ident'];
+                        if (empty($flight_q->call_sign) && !empty($flight_data['atc_ident'])) {
+                            $update_data['call_sign'] = $flight_data['atc_ident'];
 
-                        $history_data['call_sign'] = $flight_data['atc_ident'];
-                        $history_data['old_call_sign'] = $flight_q->call_sign;
-                    }
+                            $history_data['call_sign'] = $flight_data['atc_ident'];
+                            $history_data['old_call_sign'] = $flight_q->call_sign;
+                        }
 
-                    if (empty($flight_q->gate) && !empty($flight_data['gate_destination'])) {
-                        $update_data['gate'] = $flight_data['gate_destination'];
+                        if (empty($flight_q->gate) && !empty($flight_data['gate_destination'])) {
+                            $update_data['gate'] = $flight_data['gate_destination'];
 
-                        $history_data['gate'] = $flight_data['gate_destination'];
-                        $history_data['old_gate'] = $flight_q->gate;
-                    }
+                            $history_data['gate'] = $flight_data['gate_destination'];
+                            $history_data['old_gate'] = $flight_q->gate;
+                        }
 
-                    if (empty($flight_q->gate_dep) && !empty($flight_data['gate_origin'])) {
-                        $update_data['gate_dep'] = $flight_data['gate_origin'];
+                        if (empty($flight_q->gate_dep) && !empty($flight_data['gate_origin'])) {
+                            $update_data['gate_dep'] = $flight_data['gate_origin'];
 
-                        $history_data['gate_dep'] = $flight_data['gate_origin'];
-                        $history_data['old_gate_dep'] = $flight_q->gate_dep;
-                    }
+                            $history_data['gate_dep'] = $flight_data['gate_origin'];
+                            $history_data['old_gate_dep'] = $flight_q->gate_dep;
+                        }
                     //New
 
                     Log::info('Flight Update updateFlightByFlightAwareJob ID:'.$flight_q->id.' FN:'.$flight_q->flight_info.' record: '.json_encode($update_data));
-                    $update_data['is_processed']    =   10;
+                    // $update_data['is_processed']    =   10;
                     $flight_q->update($update_data);
                     if ($history_data) {
                         $history_data['flight_id'] = $flight_q->id;
@@ -5647,12 +5647,12 @@ if (!function_exists('decimalToTime')) {
                 } else {
                     dispatch(new App\Jobs\ProcessFlightAwareJob($flight->id))->delay(now()->addMinutes(10));
                     Log::error('Failed Update updateFlightByFlightAwareJob: ' . $flight_q->flight_info);
-                    $flight_q->update(['is_processed' => 10]);
+                    // $flight_q->update(['is_processed' => 10]);
                 }
             }catch (Exception $e) {
                 dispatch(new App\Jobs\ProcessFlightAwareJob($flight->id))->delay(now()->addMinutes(10));
                 Log::error('Error occurred in updateFlightByFlightAwareJob: '. $flight_q->flight_info . $e->getMessage());
-                $flight_q->update(['is_processed' => 10]);
+                // $flight_q->update(['is_processed' => 10]);
             }
         }
     }
