@@ -136,7 +136,14 @@ Auth::routes();
 // });
 
 
+Route::get('flight-aware', function () {
+    getFlightData(307);
+    die();
+    updateFlightByFlightAwareJob(307);
+});
+
 Route::post('flight-aware-job', function (Illuminate\Http\Request $request) {
+
     dispatch(new App\Jobs\ProcessFlightAwareJob($request->id));
     // ->delay(now()->addMinutes(2));
 });
