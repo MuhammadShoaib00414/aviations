@@ -298,7 +298,7 @@
                 let scrollPosition = $(this).scrollTop() + $(this).height();
                 let scrollHeight = $(this)[0].scrollHeight;
 
-                if (scrollPosition >= scrollHeight - 20) { // If close to bottom
+                if (scrollPosition >= scrollHeight / 2) { // If close to bottom
                     loadMoreData();
                 }
             });
