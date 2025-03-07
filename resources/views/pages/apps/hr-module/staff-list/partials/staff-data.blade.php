@@ -233,7 +233,7 @@
                 serverSide: false, // We handle pagination manually
                 searching: true,
                 paging: false, // Disable default pagination
-                scrollY: "400px", // Enable vertical scrolling
+                scrollY: "600px", // Enable vertical scrolling
                 scrollCollapse: true,
                 deferRender: true,
                 dom: 'lfrtip',
