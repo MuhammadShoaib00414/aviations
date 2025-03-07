@@ -311,7 +311,11 @@ class UserController extends Controller
 
     public function editprofile(Request $request)
     {
+
         $employee = Employee::where('email', $request->email)->first();
+        $employee->airport_id = $request->airports_id;
+        $employee->save();
+
         //        $id = $employee['id'];
         $userDetail = \Auth::user();
         $employeeUser = User::find($employee->user_id);
@@ -357,8 +361,6 @@ class UserController extends Controller
                 // 'name' =>  $name,
                 'dob' => $request->input('dob'),
                 'company_doj' => $request->input('company_doj'),
-                'airport_id' => $request->input('airports_id'),
-
                 'id_card_expiry' => $request->input('id_card_expiry'),
                 'work_type' => $request->input('work_type'),
                 'phone' => $request->input('phone'),
@@ -383,6 +385,8 @@ class UserController extends Controller
 
 
 
+
+
             // Sync the selected airports with the employee
             // $employee->airports()->sync($selectedAirportIds);
 
@@ -399,7 +403,6 @@ class UserController extends Controller
 
             $employee->update([
                 'tax_code' => $request->tax_code,
-                'airport_id' => $request->input('airports_id'),
                 'passport_no' => $request->passport_no,
                 'passport_doi' => $request->passport_doi,
                 'passport_dex' => $request->passport_dex,

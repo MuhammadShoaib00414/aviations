@@ -74,6 +74,12 @@
         .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
             margin-top: 3px;
         }
+        @media (min-width: 992px) {
+    .col-lg-2_5 {
+        flex: 0 0 auto;
+        width: 20%;
+    }
+}
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -122,7 +128,7 @@
                         <div class="row">
                             <h4 class="text-muted">Filter Criteria</h4>
                             <hr class="m-0">
-                            <div class="col mt-4">
+                            <div class="col-lg-2_5 col-sm-6 mt-4">
                                 <label class="mb-0 ms-2">Airline</label>
 
                                 <select autocomplete="off" class="input rounded" name="airline_ids[]"
@@ -141,7 +147,7 @@
 
                             </div>
 
-                            <div class="col mt-4">
+                            <div class="col-lg-2_5 col-sm-6 mt-4 ps-10">
                                 <label class="mb-0 ms-2">Airport</label>
                                 <select class="input rounded h-25px" id="airport_id">
                                     <option value="" selected disabled>Select airports</option>
@@ -153,7 +159,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col mt-4">
+                            <div class="col-lg-2_5 col-sm-6 mt-4 ps-10">
                                 <label class="mb-0 ms-2">SLA</label>
                                 <select class="input rounded h-25px multiselect" id="sla_service_id"
                                     name="sla_service_id[]" multiple>
@@ -166,7 +172,7 @@
                                 </select>
                             </div>
 
-                            <div class="col mt-4">
+                            <div class="col-lg-2_5 col-sm-6 mt-4 ps-10">
                                 <label class="mb-0 ms-2">Department</label>
                                 <select class="input rounded h-25px" id="department_id">
                                     <option value="" selected disabled>Select Department</option>
@@ -178,14 +184,14 @@
                                 </select>
                             </div>
 
-                            <div class="col mt-4">
+                            <div class="col-lg-2_5 col-sm-6 mt-4">
                                 <div>
                                     <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
                                 </div>
                                 <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1-3" id="flightcheckbox"
+                                    <input class="form-check-input w-17px h-15px mt-1-3 me-2" id="flightcheckbox"
                                         type="radio">
-                                    <select class="input rounded h-25px ms-2 flight_multiselect"
+                                    <select class="input rounded h-25px flight_multiselect"
                                         data-close-on-select="false" data-placeholder="Select Options"
                                         data-allow-clear="true" id="flight_id" name="flight_id[]" multiple>
                                         <option value="select-all" class="airline-option">Select all</option>
@@ -196,7 +202,7 @@
                          
                         </div>
                         <div class="row">
-                            <div class="col mt-4">
+                            <div class="col-lg-2_5 col-sm-6 mt-4">
                                 <div>
                                     <label class=" fs-7 my-0 ms-2">Period</label>
                                 </div>
@@ -206,7 +212,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col mt-4">
+                            <div class="col-lg-2_5 col-sm-6 mt-4">
                                 <div>
                                     <label class=" fs-7 my-0 ms-lg-9">Year</label>
                                 </div>
@@ -224,7 +230,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col mt-4">
+                            <div class="col-lg-2_5 col-sm-6 mt-4 ps-10">
                                 <div>
                                     <label class=" fs-7 my-0 ms-2">Month</label>
                                 </div>
@@ -246,7 +252,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col mt-4">
+                            <div class="col-lg-2_5 col-sm-6 mt-4">
                                 <div>
                                     <label class=" fs-7 my-0 ms-lg-9">From</label>
                                 </div>
@@ -258,7 +264,7 @@
                                     <input class="datepicker  input  rounded h-25px ms-2" id="from_date">
                                 </div>
                             </div>
-                            <div class="col mt-4 pe-1">
+                            <div class="col-lg-2_5 col-sm-6 mt-4 ps-10">
                                 <label class="my-0 ms-2">To </label>
                                 <input class="datepicker input  rounded h-25px" id="to_date">
                             </div>
