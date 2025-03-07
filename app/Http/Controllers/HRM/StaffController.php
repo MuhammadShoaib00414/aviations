@@ -280,7 +280,7 @@ class StaffController extends Controller
 //        $employees = $employeesQuery->get();
 //        $employees = $employeesQuery->take(50)->get();
 
-        $employees = $employeesQuery->paginate(50);
+        $employees = $employeesQuery->paginate(200);
 
 
 
