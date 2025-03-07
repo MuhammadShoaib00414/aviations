@@ -65,7 +65,7 @@
                             multiple="multiple">
                             <option value="select-all">Select All</option>
                             @foreach ($airports as $codes)
-                                <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"
+                                <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
                                     data-iata="{{ $codes->iata_code }}">
                                     {{ $codes->icao_code }} | {{ $codes->iata_code }}
                                 </option>
@@ -81,9 +81,8 @@
                             <option value="Departure">Departure</option>
                             <option value="Arrival">Arrival</option>
                         </select>
-
-
                     </div>
+
                     <div class="col-lg-2 col-sm-6 mt-4 ">
                         <div>
                             <label class=" fs-7 my-0 ms-lg-9">From</label>
@@ -292,6 +291,75 @@
         <script>
 
 
+            $(document).ready(function () {
+                var currentYear = new Date().getFullYear();
+                var currentMonth = new Date().getMonth() + 1; // Get current month (1-12)
+                var daysInMonth = new Date(currentYear, currentMonth, 0).getDate(); // Get total days in month
+
+                // Set default selected values on page load
+                $('#yearSelect').val(currentYear); // Select current year
+                $('#monthSelect').val(currentMonth); // Select current month
+                $('#periodSelect option:first').prop('selected', true); // Auto-select first period option
+
+                // Set default bi-monthly option
+                var biMonthly2Option = document.getElementById('biMonthly2Option');
+                if (biMonthly2Option) {
+                    biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${currentYear}-${currentMonth}`;
+                }
+
+                function toggleDateFields() {
+                    if ($('#fromToRadio').is(':checked')) {
+                        // Enable date inputs and clear year/month/period selects
+                        $('#fromDate, #toDate').prop('disabled', false).val('');
+                        $('#yearSelect, #monthSelect, #periodSelect').prop('disabled', true).val('');
+                    } else if ($('#fromToRadioyear').is(':checked')) {
+                        // Enable year/month/period selects and clear date inputs
+                        $('#fromDate, #toDate').prop('disabled', true).val('');
+                        $('#yearSelect, #monthSelect, #periodSelect').prop('disabled', false);
+
+                        // Set default values again if cleared
+                        if (!$('#yearSelect').val()) $('#yearSelect').val(currentYear);
+                        if (!$('#monthSelect').val()) $('#monthSelect').val(currentMonth);
+
+                        // **Force select the first period option**
+                        if (!$('#periodSelect').val() || $('#periodSelect').val() === "") {
+                            $('#periodSelect option:first').prop('selected', true);
+                        }
+
+                        // Update bi-monthly option dynamically
+                        daysInMonth = new Date($('#yearSelect').val(), $('#monthSelect').val(), 0).getDate();
+                        if (biMonthly2Option) {
+                            biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${$('#yearSelect').val()}-${$('#monthSelect').val()}`;
+                        }
+                    }
+                }
+
+                // Set initial state on page load
+                $('#fromToRadioyear').prop('checked', true); // Ensure "Year" is selected by default
+                toggleDateFields();
+
+                // Listen for changes on radio buttons
+                $('input[name="dateToggle"]').change(function () {
+                    toggleDateFields();
+                });
+
+                // Update bi-monthly option when year or month is changed
+                $('#yearSelect, #monthSelect').change(function () {
+                    daysInMonth = new Date($('#yearSelect').val(), $('#monthSelect').val(), 0).getDate();
+                    if (biMonthly2Option) {
+                        biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${$('#yearSelect').val()}-${$('#monthSelect').val()}`;
+                    }
+                });
+            });
+
+
+
+            $('.dateFilter').datetimepicker({
+                format: 'd-M-Y',
+                timepicker: false,
+            });
+
+
         $('.multiselect').multiselect({
             columns: 1,
             texts: {
@@ -478,6 +546,8 @@
 
         <script>
             $(document).ready(function () {
+
+
                 $("#optFilterForm").submit(function (event) {
                     event.preventDefault(); // Default submit ko rokna
 
