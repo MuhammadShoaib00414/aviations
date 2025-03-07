@@ -410,24 +410,11 @@ class StaffController extends Controller
             $query->where('department_id', $request->department_id);
         }
 
-<<<<<<< Updated upstream
-//        $employees = $employeesQuery->get();
-//        $employees = $employeesQuery->take(50)->get();
-
-        $employees = $employeesQuery->paginate(100);
-
-
-
-
-        // Data formatting
-        $data = $employees->map(function ($employee, $key) use ($request, $roleLevel) {
-=======
         // ✅ Fetch records with pagination (500 per page)
         $employees = $query->paginate(500);
 
         // ✅ Transform Data (FAST)
         $data = $employees->map(function ($employee, $key) use ($roleLevel) {
->>>>>>> Stashed changes
             $editUrl = route('hr.profile.user', Crypt::encrypt($employee->id));
             $impersonateUrl = route('hr.user.admin.impersonate', $employee->user_id);
             $deleteUrl = route('hr.staff.destroy', $employee->id);
@@ -493,6 +480,7 @@ class StaffController extends Controller
             ]
         ]);
     }
+
 
 
     public function getDeleteStaffData(Request $request)
