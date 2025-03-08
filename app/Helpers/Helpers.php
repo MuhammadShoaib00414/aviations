@@ -5782,12 +5782,12 @@ if (!function_exists('decimalToTime')) {
                         CrawlerHistory::create($history_data);
                     }
                 } else {
-                    dispatch(new App\Jobs\ProcessFlightAwareJob($flight->id))->delay(now()->addMinutes(10));
+                    dispatch(new App\Jobs\ProcessFlightAwareJob($flight_q->id))->delay(now()->addMinutes(10));
                     Log::error('Failed Update updateFlightByFlightAwareJob: ' . $flight_q->flight_info);
                     // $flight_q->update(['is_processed' => 10]);
                 }
             }catch (Exception $e) {
-                dispatch(new App\Jobs\ProcessFlightAwareJob($flight->id))->delay(now()->addMinutes(10));
+                dispatch(new App\Jobs\ProcessFlightAwareJob($flight_q->id))->delay(now()->addMinutes(10));
                 Log::error('Error occurred in updateFlightByFlightAwareJob: '. $flight_q->flight_info . $e->getMessage());
                 // $flight_q->update(['is_processed' => 10]);
             }
