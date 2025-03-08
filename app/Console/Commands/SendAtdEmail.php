@@ -37,8 +37,8 @@ class SendAtdEmail extends Command
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
         $flights = Flight::whereNotNull('atd')
-            // ->where('flight_datetime', '>=', $startDate)
-            // ->where('flight_datetime', '<=', $endDate)
+            ->where('flight_datetime', '>=', $startDate)
+            ->where('flight_datetime', '<=', $endDate)
             ->where(function ($query) use ($h_airports) {
                 $query->whereIn('departure_airport_id', $h_airports)
                       ->orWhereIn('arrival_airport_id', $h_airports);

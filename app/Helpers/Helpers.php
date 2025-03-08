@@ -5011,11 +5011,11 @@ if (!function_exists('decimalToTime')) {
                                 $history_data['scheduled_departure_time'] = $abn;
                                 $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
                             }
-
+                            $update_atd = "";
                             if (!empty($flight_data) && !empty($flight_data['actual_out']) and ($flight_q->atd === "" || $flight_q->atd === null)) {
                                 $atd = Carbon::parse($flight_data['actual_out'])->toDateTimeString();
                                 $update_data['atd'] = $atd;
-
+                                $update_atd = $atd;
                                 $history_data['atd'] = $atd;
                                 $history_data['old_atd'] = $flight_q->atd;
                             }
@@ -5118,9 +5118,43 @@ if (!function_exists('decimalToTime')) {
                                 $update_data['codeshares_iata'] = implode(',', $flight_data['codeshares_iata']);
                             }
 
+                            $update_data['scrapper_failed'] = 2;
                             $flight_q->update($update_data);
+                            
+                            //Email send for atd add
+                            if (!empty($update_atd)) {
+                                $handling_airport_id = "";
+                                if (in_array($flight_q->arrival_airport_id, $h_airports)) {
+                                    $handling_airport_id = $flight_q->arrival_airport_id;
+                                } elseif (in_array($flight_q->departure_airport_id, $h_airports)) {
+                                    $handling_airport_id = $flight_q->departure_airport_id;
+                                }
+
+                                if (!empty($handling_airport_id)) {
+                                    $EmailNotificationFhr = \App\Models\EmailNotificationFhr::where([
+                                        'airline_id' => $flight_q->airline_id,
+                                        'airport_id' => $handling_airport_id
+                                    ])->first();
+
+                                    if (!empty($EmailNotificationFhr)) {
+                                        $details = [
+                                            'email' => json_decode($EmailNotificationFhr->emails),
+                                            // 'delay' => $EmailNotificationFhr->atd_mintues,
+                                            'flight_id' => $flight_q->id,
+                                        ];
+                                        $flight_q->update(['atd_email_send'=>2]);
+                                        // Dispatch Email Job
+                                        dispatch(new App\Jobs\SendEmailJob($details))->delay(now()->addMinutes($EmailNotificationFhr->atd_mintues));
+                                        Log::info("SendAtdEmail for Flight#".$flight_q->id.' Flight Number#'.$flight_q->flight_info);
+                                    } else {
+                                        $flight_q->update(['atd_email_send'=>1]); //Skip
+                                    }
+                                }
+                            }
+                            //Email send for atd add
+                            
                             Log::info('getFlightDataAPI called #' . $flight_q->id);
-                            $flight_q->update(['scrapper_failed' => 2]);
+                            // $flight_q->update(['scrapper_failed' => 2]);
 
                             if ($history_data) {
                                 $history_data['flight_id'] = $flight_id;
@@ -5376,6 +5410,38 @@ if (!function_exists('decimalToTime')) {
                                 $update_data['is_processed'] = 2;
                                 $flight_q->update($update_data);
 
+                                //Email send for atd add
+                                if (!empty($atd_val)) {
+                                    $handling_airport_id = "";
+                                    if (in_array($flight_q->arrival_airport_id, $h_airports)) {
+                                        $handling_airport_id = $flight_q->arrival_airport_id;
+                                    } elseif (in_array($flight_q->departure_airport_id, $h_airports)) {
+                                        $handling_airport_id = $flight_q->departure_airport_id;
+                                    }
+
+                                    if (!empty($handling_airport_id)) {
+                                        $EmailNotificationFhr = \App\Models\EmailNotificationFhr::where([
+                                            'airline_id' => $flight_q->airline_id,
+                                            'airport_id' => $handling_airport_id
+                                        ])->first();
+
+                                        if (!empty($EmailNotificationFhr)) {
+                                            $details = [
+                                                'email' => json_decode($EmailNotificationFhr->emails),
+                                                // 'delay' => $EmailNotificationFhr->atd_mintues,
+                                                'flight_id' => $flight_q->id,
+                                            ];
+                                            $flight_q->update(['atd_email_send'=>2]);
+                                            // Dispatch Email Job
+                                            dispatch(new App\Jobs\SendEmailJob($details))->delay(now()->addMinutes($EmailNotificationFhr->atd_mintues));
+                                            Log::info("SendAtdEmail for Flight#".$flight_q->id.' Flight Number#'.$flight_q->flight_info);
+                                        } else {
+                                            $flight_q->update(['atd_email_send'=>1]); //Skip
+                                        }
+                                    }
+                                }
+                                //Email send for atd add
+
                                 // $flight_q->update(['is_processed' => 2]);
                                 if ($history_data) {
                                     $history_data['flight_id'] = $flight_q->id;
@@ -5481,6 +5547,38 @@ if (!function_exists('decimalToTime')) {
                     $update_data['is_processed']    =   5;
                     $flight_q->update($update_data);
 
+                    //Email send for atd add
+                    if (!empty($atd_val)) {
+                        $handling_airport_id = "";
+                        if (in_array($flight_q->arrival_airport_id, $h_airports)) {
+                            $handling_airport_id = $flight_q->arrival_airport_id;
+                        } elseif (in_array($flight_q->departure_airport_id, $h_airports)) {
+                            $handling_airport_id = $flight_q->departure_airport_id;
+                        }
+
+                        if (!empty($handling_airport_id)) {
+                            $EmailNotificationFhr = \App\Models\EmailNotificationFhr::where([
+                                'airline_id' => $flight_q->airline_id,
+                                'airport_id' => $handling_airport_id
+                            ])->first();
+
+                            if (!empty($EmailNotificationFhr)) {
+                                $details = [
+                                    'email' => json_decode($EmailNotificationFhr->emails),
+                                    // 'delay' => $EmailNotificationFhr->atd_mintues,
+                                    'flight_id' => $flight_q->id,
+                                ];
+                                $flight_q->update(['atd_email_send'=>2]);
+                                // Dispatch Email Job
+                                dispatch(new App\Jobs\SendEmailJob($details))->delay(now()->addMinutes($EmailNotificationFhr->atd_mintues));
+                                Log::info("SendAtdEmail for Flight#".$flight_q->id.' Flight Number#'.$flight_q->flight_info);
+                            } else {
+                                $flight_q->update(['atd_email_send'=>1]); //Skip
+                            }
+                        }
+                    }
+                    //Email send for atd add
+
                     // $flight_q->update(['is_processed' => 4]);
                     if ($history_data) {
                         $history_data['flight_id'] = $flight_q->id;
@@ -5534,10 +5632,10 @@ if (!function_exists('decimalToTime')) {
                         $history_data['std'] = Carbon::parse($flight_data['scheduled_out'])->toDateTimeString();
                         $history_data['old_std'] = $flight_q->std;
                     }
-
+                    $update_atd = "";
                     if (!empty($flight_data) && !empty($flight_data['actual_out']) and ($flight_q->atd === "" || $flight_q->atd === null)) {
                         $atd = Carbon::parse($flight_data['actual_out'])->toDateTimeString();
-                        
+                        $update_atd = $atd;
                         $update_data['atd'] = $atd;
                         $update_data['update_atd'] = 1;
                         $history_data['atd'] = $atd;
@@ -5643,6 +5741,39 @@ if (!function_exists('decimalToTime')) {
                     Log::info('Flight Update updateFlightByFlightAwareJob ID:'.$flight_q->id.' FN:'.$flight_q->flight_info.' record: '.json_encode($update_data));
                     // $update_data['is_processed']    =   10;
                     $flight_q->update($update_data);
+
+                    //Email send for atd add
+                    if (!empty($update_atd)) {
+                        $handling_airport_id = "";
+                        if (in_array($flight_q->arrival_airport_id, $h_airports)) {
+                            $handling_airport_id = $flight_q->arrival_airport_id;
+                        } elseif (in_array($flight_q->departure_airport_id, $h_airports)) {
+                            $handling_airport_id = $flight_q->departure_airport_id;
+                        }
+
+                        if (!empty($handling_airport_id)) {
+                            $EmailNotificationFhr = \App\Models\EmailNotificationFhr::where([
+                                'airline_id' => $flight_q->airline_id,
+                                'airport_id' => $handling_airport_id
+                            ])->first();
+
+                            if (!empty($EmailNotificationFhr)) {
+                                $details = [
+                                    'email' => json_decode($EmailNotificationFhr->emails),
+                                    // 'delay' => $EmailNotificationFhr->atd_mintues,
+                                    'flight_id' => $flight_q->id,
+                                ];
+                                $flight_q->update(['atd_email_send'=>2]);
+                                // Dispatch Email Job
+                                dispatch(new App\Jobs\SendEmailJob($details))->delay(now()->addMinutes($EmailNotificationFhr->atd_mintues));
+                                Log::info("SendAtdEmail for Flight#".$flight_q->id.' Flight Number#'.$flight_q->flight_info);
+                            } else {
+                                $flight_q->update(['atd_email_send'=>1]); //Skip
+                            }
+                        }
+                    }
+                    //Email send for atd add
+
                     if ($history_data) {
                         $history_data['flight_id'] = $flight_q->id;
                         $history_data['created_at'] = now();
