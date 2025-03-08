@@ -707,8 +707,8 @@
                         </div>
                     </div>
 
-                    <div class="row ps-6 mb-2">
-                        <div class="col-lg-3 mt-3 ps-0">
+                    <div class="row ps-5 mb-2">
+                        <div class="col-lg-2 mt-3">
                             <div class="input-group">
                                 <select name="aircraft_type_id[0][]" multiple id="aircraft_type_id"
                                     class="select2 input rounded">
@@ -723,21 +723,35 @@
                                 <label class="user-label aircraft_type">A/C Type</label>
                             </div>
                         </div>
-                        <div class="col-lg-3 mt-3">
+                        <div class="col-lg-2 mt-3">
                             <div class="input-group">
                                 <input type="number" min="0" name="staff_required[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
-                        <div class="col-lg-3 mt-3">
+                        <div class="col-lg-2 mt-3">
                             <div class="input-group">
                                 <input type="number" min="0" name="staff_minimum[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
                         </div>
-                        <div class="col-2 mt-3 px-0 d-flex">
+                        <div class="col-2 mt-3">
+                            <div class="input-group">
+                                <input type="" min="0" name="[]" autocomplete="off"
+                                    class="input rounded h-25px" value="">
+                                <label class="user-label">Report Time</label>
+                            </div>
+                        </div>
+                        <div class="col-2 mt-3">
+                            <div class="input-group">
+                                <input type="" min="0" name="[]" autocomplete="off"
+                                    class="input rounded h-25px" value="">
+                                <label class="user-label">Release Time</label>
+                            </div>
+                        </div>
+                        <div class="col-2 mt-1 px-0 d-flex align-items-center">
                             <button type="button"
                                 class="button  px-2  border-0 bg-transparent aircraft_type_add_more">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
@@ -754,18 +768,29 @@
                                         d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
                                 </svg>
                             </button>
+                            <button class="submitButton my-0 text-nowrap" data-bs-toggle="collapse"
+                            data-bs-target="#collapseConfig"
+                            aria-expanded="false"
+                            aria-controls="collapseConfig" type="button">Config</button>
                         </div>
-                        <div class="col-3 mt-3">
-                            
+                    </div>
+                    <div class="row ps-5 collapse"
+                    id="collapseConfig">
+                        <div class="col-lg-2 mt-3">
+                            <div class="input-group">
+                                <input type="number" min="0" name="staff_required[]" autocomplete="off"
+                                    class="input rounded h-25px" value="">
+                                <label class="user-label">Staff Required</label>
+                            </div>
                         </div>
-                        <div class="col-3 mt-3">
+                        <div class="col-2 mt-3">
                             <div class="input-group">
                                 <input type="" min="0" name="[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Report Time</label>
                             </div>
                         </div>
-                        <div class="col-3 mt-3">
+                        <div class="col-2 mt-3">
                             <div class="input-group">
                                 <input type="" min="0" name="[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
@@ -860,7 +885,7 @@
                             <div class="input-group">
                                 <input type="number" name="passengers[]" autocomplete="off" class="input rounded"
                                     value="" min="0">
-                                <label class="user-label">Passengers</label>
+                                <label class="user-label">No of Booked Passengers</label>
                             </div>
                         </div>
                         <div class="col-lg-3">
@@ -1613,7 +1638,7 @@
             });
 
             $('#aircraft_type_id').select2({
-                placeholder: "Select Aircraft Types",
+                placeholder: "Select A/C Type",
                 allowClear: true,
                 dropdownAutoWidth: true
             });
@@ -1715,7 +1740,7 @@
 
                 // Initialize Select2 on the newly created select element
                 row.next().find('.select2').select2({
-                    placeholder: "Select Aircraft Types",
+                    placeholder: "Select A/C Type",
                     allowClear: true,
                     width: '100%',
                 });
