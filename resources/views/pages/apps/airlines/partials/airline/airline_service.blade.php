@@ -186,14 +186,18 @@
                         }
                     }
                 ],
-                        ordering: true, // Enable ordering globally
-                        order: [], // Remove default ordering
+                        ordering: true, 
+                        order: [], 
                         columnDefs: [{
-                                targets: 0, // First column (No.)
-                                orderable: false // Disable ordering for first column
+                                targets: 0, 
+                                orderable: false 
                             },
                             {
-                                targets: '_all', // All other columns
+                                targets: 4, 
+                                orderable: false 
+                            },
+                            {
+                                targets: '_all', 
                                 orderable: true
                             }
                         ],
