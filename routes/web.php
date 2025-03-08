@@ -157,11 +157,23 @@ Route::get('email-test', function () {
     // }
     // die();
     // App\Models\HRM\StaffAirlineSla::update(['staff_id'])
+    $startDate = Carbon::yesterday()->startOfDay();
+    $endDate = Carbon::today()->endOfDay();
 
     $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
-    $flights = \App\Models\Admin\Flight::whereNotNull('atd')->where('id',45399)->orderBy('id', 'DESC')->get();
-
+    $flights = \App\Models\Admin\Flight::whereNotNull('atd')
+        ->where('flight_datetime', '>=', $startDate)
+        ->where('flight_datetime', '<=', $endDate)
+        ->where(function ($query) use ($h_airports) {
+            $query->whereIn('departure_airport_id', $h_airports)
+                  ->orWhereIn('arrival_airport_id', $h_airports);
+        })
+        ->whereHas('airline')
+        ->where('atd_email_send',0)
+        ->orderBy('id', 'DESC')
+        ->limit(10)
+        ->get();
 
     foreach ($flights as $key => $flight) {
         $handling_airport_id = "";
@@ -178,15 +190,16 @@ Route::get('email-test', function () {
             ])->first();
 
             if (!empty($EmailNotificationFhr)) {
-                // Prepare Email Details
                 $details = [
                     'email' => json_decode($EmailNotificationFhr->emails),
-                    'delay' => $EmailNotificationFhr->atd_mintues,
+                    // 'delay' => $EmailNotificationFhr->atd_mintues,
                     'flight_id' => $flight->id,
                 ];
-
+                $flight->update(['atd_email_send'=>2]);
                 // Dispatch Email Job
-                dispatch(new App\Jobs\SendEmailJob($details));
+                dispatch(new App\Jobs\SendEmailJob($details))->delay(now()->addMinutes($EmailNotificationFhr->atd_mintues));
+            } else {
+                $flight->update(['atd_email_send'=>1]); //Skip
             }
         }
     }
