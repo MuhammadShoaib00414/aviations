@@ -5244,8 +5244,8 @@ class AirlineController extends Controller
             $emailNotificationGroups = EmailNotificationGroup::all();
             $contact_airline = AirlineContact::where('airline_id', $id)->get();
             $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)
-            ->whereNotNull('name') // Exclude records where name is NULL
-            ->get();
+                ->whereNotNull('name') // Exclude records where name is NULL
+                ->get();
 
             $staffAirlineSlaIds = DB::table('staff_airport')
                 ->where('airline_id', $id)
@@ -5331,8 +5331,8 @@ class AirlineController extends Controller
         $emailNotificationGroups = EmailNotificationGroup::all();
         $contact_airline = ContactGeneral::where('airline_id', $id)->get();
         $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)
-        ->whereNotNull('name') // Exclude records where name is NULL
-        ->get();
+            ->whereNotNull('name') // Exclude records where name is NULL
+            ->get();
         $staffAirlineSlaIds = DB::table('staff_airline_slas')
             ->where('airline_id', $id)
             ->groupBy('staff_id')
@@ -5674,61 +5674,118 @@ class AirlineController extends Controller
         $rowIndex = 0;
         $airportCount = 0;
         foreach ($airlines as $airline) {
-            $validAirportRows = [];
-            $first = true;
+           $validAirportRows = [];
+           $first = true;
             foreach ($airports as $airport) {
                 if ($first) {
                     $airportCount++;
                 }
                 $row = [
-                    'DT_RowIndex' => '', // Added for DataTable index
-                    'id' => null, // Default to null; set if necessary for first valid row
-                    'name' => null,
-                    'iata' => null,
-                    'icao' => null,
+                    'DT_RowIndex' => $rowIndex + 1, // Unique index for every row
+                    'id' => $airline->id,
+                    'name' => $airline->name, // Include in EVERY row
+                    'iata' => $airline->iata,
+                    'icao' => $airline->icao,
+                    'picture' => asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png')),
                     'airport' => '<div class="d-flex"><p class="w-30px">' . $airport->iata_code . '</p> | <p class="ms-1">' . $airport->icao_code . '</p></div>',
-                    'picture' => null,
-                    'rowspan' => 0 // Default; will update for grouped rows
                 ];
-                $first = false;
-                $hasAssignedService = false;
 
-                // Add checkboxes for each service and check if any service is assigned
                 foreach ($services as $service) {
-                    $assigned = $airline->airlineSlas()
+                    
+                    $assigned = $row['service_' . $service->id] = $airline->airlineSlas()
                         ->where('service_id', $service->id)
                         ->where('airport_id', $airport->id)
-                        ->exists();
-                    $row['service_' . $service->id] = $assigned ? true : false;
-
+                        ->exists() ? 1 : 0;
                     if ($assigned) {
                         $hasAssignedService = true;
                     }
                 }
 
-                // Only add the row if at least one service is assigned
                 if ($hasAssignedService) {
                     $validAirportRows[] = $row;
                 }
             }
 
             if (count($validAirportRows) > 0) {
-                $rowIndex++;
-                $validAirportRows[0]['DT_RowIndex'] = $rowIndex;
-                $validAirportRows[0]['id'] = $airline->id;
-                $validAirportRows[0]['name'] = $airline->name;
-                $validAirportRows[0]['iata'] = $airline->iata;
-                $validAirportRows[0]['icao'] = $airline->icao;
-                $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
-                $validAirportRows[0]['rowspan'] = count($validAirportRows);
-
+                // Assign the same index to all rows in the group
+                foreach ($validAirportRows as &$row) {
+                    $row['DT_RowIndex'] = $rowIndex + 1;
+                }
+    
                 $records = array_merge($records, $validAirportRows);
+                $rowIndex++; // Increment the index for the next group
             }
         }
         $tableHtml = view('pages.apps.airlines.table.airline_service', compact('services', 'records'))->render();
         return response()->json(['html' => $tableHtml]);
         // return response()->json($data);
     }
+
+    // public function airline_service(Request $request)
+    // {
+    //     $airlines = Airline::with(['airlineSlas'])->orderBy('name', 'asc')->get();
+    //     $services = Service::all();
+    //     $airports = Airport::where('handling_airport', 1)->get();
+
+    //     $records = [];
+    //     $rowIndex = 0;
+    //     $airportCount = 0;
+    //     foreach ($airlines as $airline) {
+    //         $validAirportRows = [];
+    //         $first = true;
+    //         foreach ($airports as $airport) {
+    //             if ($first) {
+    //                 $airportCount++;
+    //             }
+    //             $row = [
+    //                 'DT_RowIndex' => '', // Added for DataTable index
+    //                 'id' => null, // Default to null; set if necessary for first valid row
+    //                 'name' => null,
+    //                 'iata' => null,
+    //                 'icao' => null,
+    //                 'airport' => '<div class="d-flex"><p class="w-30px">' . $airport->iata_code . '</p> | <p class="ms-1">' . $airport->icao_code . '</p></div>',
+    //                 'picture' => null,
+    //                 'rowspan' => 0 // Default; will update for grouped rows
+    //             ];
+    //             $first = false;
+    //             $hasAssignedService = false;
+
+    //             // Add checkboxes for each service and check if any service is assigned
+    //             foreach ($services as $service) {
+    //                 $assigned = $airline->airlineSlas()
+    //                     ->where('service_id', $service->id)
+    //                     ->where('airport_id', $airport->id)
+    //                     ->exists();
+    //                 $row['service_' . $service->id] = $assigned ? true : false;
+
+    //                 if ($assigned) {
+    //                     $hasAssignedService = true;
+    //                 }
+    //             }
+
+    //             // Only add the row if at least one service is assigned
+    //             if ($hasAssignedService) {
+    //                 $validAirportRows[] = $row;
+    //             }
+    //         }
+
+    //         if (count($validAirportRows) > 0) {
+    //             $rowIndex++;
+    //             $validAirportRows[0]['DT_RowIndex'] = $rowIndex;
+    //             $validAirportRows[0]['id'] = $airline->id;
+    //             $validAirportRows[0]['name'] = $airline->name;
+    //             $validAirportRows[0]['iata'] = $airline->iata;
+    //             $validAirportRows[0]['icao'] = $airline->icao;
+    //             $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
+    //             $validAirportRows[0]['rowspan'] = count($validAirportRows);
+
+    //             $records = array_merge($records, $validAirportRows);
+    //         }
+    //     }
+    //     $tableHtml = view('pages.apps.airlines.table.airline_service', compact('services', 'records'))->render();
+    //     return response()->json(['html' => $tableHtml]);
+    //     // return response()->json($data);
+    // }
 
 
 
@@ -6161,24 +6218,24 @@ class AirlineController extends Controller
             $isEdit = $request->isEdit;
 
             $employees = Employee::with([
-                    'user',
-                    'staffAirports' => function ($query) use ($airline_id,$isEdit) {
-                        $query->with([
-                            'airport:id,iata_code,icao_code',
-                            'staffAirlineSlas' => function ($q) use ($airline_id) {
-                                $q->where('airline_id', $airline_id);
-                            }
-                        ])
+                'user',
+                'staffAirports' => function ($query) use ($airline_id, $isEdit) {
+                    $query->with([
+                        'airport:id,iata_code,icao_code',
+                        'staffAirlineSlas' => function ($q) use ($airline_id) {
+                            $q->where('airline_id', $airline_id);
+                        }
+                    ])
                         ->where('airline_id', $airline_id)
                         ->when($isEdit == 0, function ($query) use ($airline_id) {
                             // Only apply this whereHas if isEdit = 0
                             $query->whereHas('staffAirlineSlas', function ($q) use ($airline_id) {
                                 $q->whereColumn('staff_airline_slas.airport_id', 'staff_airport.airport_id')
-                                  ->where('staff_airline_slas.airline_id', $airline_id);
+                                    ->where('staff_airline_slas.airline_id', $airline_id);
                             });
                         });
-                    }
-                ])
+                }
+            ])
                 ->get();
 
             $checkedServices = DB::table('staff_airline_slas')
@@ -6194,7 +6251,7 @@ class AirlineController extends Controller
                 $orderByCase[] = "WHEN abbr = '{$abbr}' THEN {$index}";
             }
             $orderByQuery = implode(' ', $orderByCase);
-            
+
             $services = Service::select('id', 'abbr')
                 ->whereHas('servicesSlas', function ($query) use ($airline_id) {
                     $query->where('airline_id', $airline_id);
@@ -6202,7 +6259,7 @@ class AirlineController extends Controller
                 ->orderByRaw("CASE {$orderByQuery} ELSE 99 END")
                 ->get();
 
-            $tableHtml = view('pages.apps.airlines.table.approved_staff_listing', compact('employees', 'services', 'airline_id', 'isEdit','checkedServices'))->render();
+            $tableHtml = view('pages.apps.airlines.table.approved_staff_listing', compact('employees', 'services', 'airline_id', 'isEdit', 'checkedServices'))->render();
             return response()->json(['html' => $tableHtml]);
         }
     }
