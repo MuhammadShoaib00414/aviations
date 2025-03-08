@@ -54,7 +54,44 @@
 
         </thead>
         <tbody>
-
+              @foreach($employees as $key => $employee)
+                <tr>
+                    <td>{{ $key + 1 }}</td>
+                    <td>
+                        <img src="{{ $employee->profile_picture_url }}" width="50" height="50" class="rounded-circle">
+                    </td>
+                    <td>
+                        <a href="" class="text-black ps-2 pe-1">{{ $employee->first_name }}</a>
+                    </td>
+                    <td>
+                        <a href="" class="text-black ps-2 pe-1">{{ $employee->last_name }}</a>
+                    </td>
+                    <td>{{ $employee->branch_id ?? 'N/A' }}</td>
+                    <td>{{ $employee->airport?->iata_code ?? '' }}</td>
+                    <td>{{ $employee->staffcompany?->name ?? '' }}</td>
+                    <td>{{ $employee->department?->name ?? '' }}</td>
+                    <td>{{ $employee->position?->name ?? '' }}</td>
+                    <td>#EMP00{{ $employee->id }}</td>
+                    <td>
+                        <span>{{ $employee->user?->email }}<br>
+                        <a href="" target="_blank" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end">
+                            Login as user
+                        </a></span>
+                    </td>
+                    <td>{{ $employee->company_doj ?? 'N/A' }}</td>
+                    <td>{{ $employee->min_hours ?? 0 }}</td>
+                    <td>{{ $employee->max_hours ?? 0 }}</td>
+                    <td>{{ $employee->annual_leave ?? 0 }}</td>
+                    <td>
+                        <a href="" class="btn btn-warning btn-sm">Edit</a>
+                        <form action="" method="POST" style="display:inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            @endforeach
         </tbody>
     </table>
 </div>
@@ -103,126 +140,132 @@
 
 @push('scripts')
     <script>
-        $(document).ready(function() {
-            var staffList = $('#employeeTable').DataTable({
-                processing: true,
-                serverSide: false,
-                searching: true,
-                paging: true,
-                pageLength: 500,
-                lengthMenu: [
-                    [10, 25, 50, 100, 500, -1],
-                    [10, 25, 50, 100, 500, "All"]
-                ],
+        // $(document).ready(function() {
+        //     var staffList = $('#employeeTable').DataTable({
+        //         processing: true,
+        //         serverSide: false,
+        //         searching: true,
+        //         paging: true,
+        //         pageLength: 500,
+        //         lengthMenu: [
+        //             [10, 25, 50, 100, 500, -1],
+        //             [10, 25, 50, 100, 500, "All"]
+        //         ],
 
 
-                dom: 'lfrtip',
-                fixedHeader: true,
-                scrollX: true,
-                fixedColumns: {
-                    leftColumns: 4,
-                },
-                ajax: {
-                    url: "{{ url('get-employee-data') }}",
-                    type: "GET",
-                },
-                columns: [
-                    // { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
-                    {
-                        data: 'no',
-                        name: 'no',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'picture',
-                        name: 'picture',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'first_name',
-                        name: 'first_name'
-                    },
-                    {
-                        data: 'last_name',
-                        name: 'last_name'
-                    },
-                    {
-                        data: 'branch_id',
-                        name: 'branch_id'
-                    },
-                    {
-                        data: 'station',
-                        name: 'station'
-                    },
-                    {
-                        data: 'company',
-                        name: 'company'
-                    },
-                    {
-                        data: 'department',
-                        name: 'department'
-                    },
-                    {
-                        data: 'position',
-                        name: 'position'
-                    },
-                    {
-                        data: 'staff_no',
-                        name: 'staff_no'
-                    },
-                    {
-                        data: 'email',
-                        name: 'email'
-                    },
-                    {
-                        data: 'company_doj',
-                        name: 'company_doj'
-                    },
-                    {
-                        data: 'min_hours',
-                        name: 'min_hours'
-                    },
-                    {
-                        data: 'max_hours',
-                        name: 'max_hours'
-                    },
-                    {
-                        data: 'annual_leave',
-                        name: 'annual_leave'
-                    },
-                    {
-                        data: 'actions',
-                        name: 'actions',
-                        orderable: false,
-                        searchable: false
-                    }
-                ],
+        //         dom: 'lfrtip',
+        //         fixedHeader: true,
+        //         scrollX: true,
+        //         fixedColumns: {
+        //             leftColumns: 4,
+        //         },
+        //         ajax: {
+        //             url: "{{ url('get-employee-data') }}",
+        //             type: "GET",
+        //         },
+        //         columns: [
+        //             // { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+        //             {
+        //                 data: 'no',
+        //                 name: 'no',
+        //                 orderable: false,
+        //                 searchable: false
+        //             },
+        //             {
+        //                 data: 'picture',
+        //                 name: 'picture',
+        //                 orderable: false,
+        //                 searchable: false
+        //             },
+        //             {
+        //                 data: 'first_name',
+        //                 name: 'first_name'
+        //             },
+        //             {
+        //                 data: 'last_name',
+        //                 name: 'last_name'
+        //             },
+        //             {
+        //                 data: 'branch_id',
+        //                 name: 'branch_id'
+        //             },
+        //             {
+        //                 data: 'station',
+        //                 name: 'station'
+        //             },
+        //             {
+        //                 data: 'company',
+        //                 name: 'company'
+        //             },
+        //             {
+        //                 data: 'department',
+        //                 name: 'department'
+        //             },
+        //             {
+        //                 data: 'position',
+        //                 name: 'position'
+        //             },
+        //             {
+        //                 data: 'staff_no',
+        //                 name: 'staff_no'
+        //             },
+        //             {
+        //                 data: 'email',
+        //                 name: 'email'
+        //             },
+        //             {
+        //                 data: 'company_doj',
+        //                 name: 'company_doj'
+        //             },
+        //             {
+        //                 data: 'min_hours',
+        //                 name: 'min_hours'
+        //             },
+        //             {
+        //                 data: 'max_hours',
+        //                 name: 'max_hours'
+        //             },
+        //             {
+        //                 data: 'annual_leave',
+        //                 name: 'annual_leave'
+        //             },
+        //             {
+        //                 data: 'actions',
+        //                 name: 'actions',
+        //                 orderable: false,
+        //                 searchable: false
+        //             }
+        //         ],
 
-            });
-            // Export to CSV
-            $('.exportCsv').on('click', function() {
-                staffList.button('.buttons-csv').trigger(); // Trigger CSV export
-            });
+        //     });
+        //     // Export to CSV
+        //     $('.exportCsv').on('click', function() {
+        //         staffList.button('.buttons-csv').trigger(); // Trigger CSV export
+        //     });
 
-            // Export to Excel
-            $('.exportExcel').on('click', function() {
-                staffList.button('.buttons-excel').trigger(); // Trigger Excel export
-            });
+        //     // Export to Excel
+        //     $('.exportExcel').on('click', function() {
+        //         staffList.button('.buttons-excel').trigger(); // Trigger Excel export
+        //     });
 
-            // Export to PDF
-            $('.exportPdf').on('click', function() {
-                staffList.button('.buttons-pdf').trigger(); // Trigger PDF export
-            });
+        //     // Export to PDF
+        //     $('.exportPdf').on('click', function() {
+        //         staffList.button('.buttons-pdf').trigger(); // Trigger PDF export
+        //     });
 
-            // Trigger Copy to Clipboard
-            $('.copyToClipboard').on('click', function() {
-                staffList.button('.buttons-copy').trigger();
-            });
+        //     // Trigger Copy to Clipboard
+        //     $('.copyToClipboard').on('click', function() {
+        //         staffList.button('.buttons-copy').trigger();
+        //     });
 
-        });
+        // });
 
+
+        <script>
+    $(document).ready(function() {
+        $('#employeeTable').DataTable();
+    });
+</script>
 
 
 
