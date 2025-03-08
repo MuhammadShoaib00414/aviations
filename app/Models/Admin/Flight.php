@@ -166,6 +166,7 @@ class Flight extends Model
         'etd_sta',
         'comment',
         'c_next_week',
+        'atd_email_send',
     ];
     public function hrm_emp()
     {

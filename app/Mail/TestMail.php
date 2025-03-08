@@ -174,7 +174,7 @@ class TestMail extends Mailable
         $catering_end = strtotime($pts->catering_end ?? '00:00:00');
         $totalCateringMinute = $catering_end > $catering_start ? ($catering_end - $catering_start) / 60 : 0;
         $totalCateringTime = gmdate('H:i', max(0, $catering_end - $catering_start));
-
+        $flight->update(['atd_email_send' => 3]);
         $htmlContent = View::make('email.fhr_report', compact('flight', 'fhr','pts','totalCleaningTime','totalCateringMinute',
                 'totalBoardingTime','inbound_pairing_flight','outbound_pairing_flight'
             ,'totalTimeOnLand','totalFuelingTime','totalLoadingTime','totalUnloadingTime',

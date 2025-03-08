@@ -41,6 +41,10 @@ class Kernel extends ConsoleKernel
         $schedule->command('app:update-missing-data-flightaware')->everyMinute();
 
         $schedule->command('app:flight-data-by-aircraft-reg')->everyTwoMinutes();
+        
+        $schedule->command('app:app:send-atd-email')->everyTwoMinutes();
+
+
         // $schedule->command('app:flight-data-by-aircraft-reg-7-days')->everyMinute(); //7-03-2025
 
         // $schedule->command('app:update-schedule-missing-data')->everyMinute(); //7-03-2025
