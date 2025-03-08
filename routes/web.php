@@ -625,6 +625,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/attendance/delete/{id}', [AttendaceController::class, 'deleteProfileAttendance']);
         Route::get('/attendance/edit/{id}', [AttendaceController::class, 'editProfileAttendance']);
         Route::post('/attendance/update', [AttendaceController::class, 'updateProfileAttendance']);
+        Route::post('attendance_manual_entry', [AttendaceController::class, 'attandanceManualEntry']);
+        Route::get('/get-employee-airport/{id}', [AttendaceController::class, 'getEmployeeAirport']);
+
 
 
         // Staff Report Module

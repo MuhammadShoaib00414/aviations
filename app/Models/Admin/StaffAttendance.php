@@ -13,6 +13,7 @@ class StaffAttendance extends Model
 
     protected $fillable = [
         'employee_id',
+        'station_id',
         'date',
         'time_in',
         'time_out',
@@ -21,6 +22,8 @@ class StaffAttendance extends Model
         'device_name',
         'ip_address',
         'status',
+        'reason',
+        'remarks',
         'created_by',
         'updated_by',
     ];
