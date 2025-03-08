@@ -1,3 +1,4 @@
+
 <table class="table dataTable no-footer mt-4 tableStandard" id="attendanceTable">
     <thead>
     <tr>
@@ -17,7 +18,6 @@
     </thead>
     <tbody>
     @php
-
         $employeeGroups = $attendances->flatten()->groupBy('employee_id');
         $currentCounter = 1;
     @endphp
@@ -50,6 +50,11 @@
                         <td rowspan="{{ $groupCount }}">{{ $currentCounter }}</td>
                         <td rowspan="{{ $groupCount }}">{{ $date }}</td>
                         <td rowspan="{{ $groupCount }}">{{ $dayName }}</td>
+                    @else
+                        <!-- Hidden cells for DataTables to maintain column count -->
+                        <td style="display:none;"></td>
+                        <td style="display:none;"></td>
+                        <td style="display:none;"></td>
                     @endif
                     <td>{{ $employeeName }}</td>
                     <td>{{ $attendance->station ?? 'FRA' }}</td>
@@ -66,12 +71,9 @@
                     </td>
                     <td class="text-center">
                         <div class="btn-group btn-group-sm" role="group">
-                            @can('Shifts Edit')
-                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            @endcan
-                            @can('Shifts Delete')
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                            @endcan
+                            <button class="editBtn editAttendanceBtn rounded-start w-45px h-20px" data-id="{{$attendance->id}}">Edit</button>
+                            <button class="deleteBtn delAttendanceBtn rounded-end w-45px h-20px" data-id="{{$attendance->id}}">Delete</button>
+
                         </div>
                     </td>
                 </tr>
@@ -81,11 +83,19 @@
         @endforeach
 
         <!-- Employee Total row after each employee's records -->
-        <tr>
-            <td class="totalTd text-center text-light oceanBg" colspan="6"></td>
+        <tr class="summary-row">
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="totalTd text-light oceanBg"></td>
             <td class="totalTd text-center text-light oceanBg">{{ $employeeName }} Total</td>
             <td class="totalTd text-light oceanBg">{{ number_format($employeeTotal, 2) }}</td>
-            <td class="totalTd text-light oceanBg" colspan="4"></td>
+            <td class="totalTd  text-light oceanBg"></td>
+            <td></td>
+            <td></td>
+            <td></td>
         </tr>
     @endforeach
     </tbody>

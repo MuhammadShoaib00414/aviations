@@ -160,13 +160,51 @@ class AttendaceController extends Controller
 
     public function attendanceReport(Request $request)
     {
-        $attendances = StaffAttendance::with('employee')
-            ->orderBy('employee_id', 'asc')
-            ->get()
-            ->groupBy(function ($attendance) {
-                return $attendance->date . '_' . $attendance->employee_id;
-            });
-        return view('pages.apps.attendance.index', compact('attendances'));
+        $employees = Employee::select('id', 'name')->get();
+        return view('pages.apps.attendance.index',compact('employees'));
+    }
+
+
+    // Get Airport Against Employee
+    public function getEmployeeAirport($id)
+    {
+
+        $employee = Employee::where('id', $id)
+            ->select('airport_id')
+            ->with('airport:id,iata_code')
+            ->first();
+        if ($employee && $employee->airport) {
+            return response()->json([
+                'airport_id' => $employee->airport_id,
+                'iata' => $employee->airport->iata_code
+            ]);
+
+
+        }
+        return response()->json(['airport' => 'Not found'], 404);
+    }
+
+    //  Store Attendance Admin side
+
+    public function attandanceManualEntry(Request $request)
+    {
+
+
+        StaffAttendance::create([
+            'employee_id' => $request->employee_id,
+            'station_id' => $request->airport_id,
+            'date' => $request->date,
+            'time_in' => $request->clock_in,
+            'time_out' => $request->clock_out,
+            'reason' => $request->reason,
+            'remarks' => $request->remarks,
+        ]);
+
+        Flasher::addSuccess('Attendance record updated successfully');
+        return response()->json([
+            'flasher' =>Flasher::render(),
+            'success' => true,
+        ]);
     }
 
 
@@ -223,9 +261,9 @@ class AttendaceController extends Controller
             })
             ->rawColumns(['attendance_info', 'action']);
 
-            $result = $result->with([
-                'totalHours' => number_format($totalHours, 2)
-            ]);
+        $result = $result->with([
+            'totalHours' => number_format($totalHours, 2)
+        ]);
 
         return $result->toJson();
 
@@ -233,6 +271,7 @@ class AttendaceController extends Controller
 
     public function deleteProfileAttendance($id)
     {
+
         $attendance = StaffAttendance::find($id);
         if (!$attendance) {
             return response()->json(['error' => 'Record not found'], 404);
@@ -256,7 +295,8 @@ class AttendaceController extends Controller
 
         return response()->json([
             'id' => $attendance->id,
-            'station_id' => $attendance->station_id,
+            'employee_id' => $attendance->employee_id,
+            'airport_id' => $attendance->station_id,
             'date' => date('Y-m-d', strtotime($attendance->date)),
             'clock_in' => $attendance->time_in,
             'clock_out' => $attendance->time_out,
@@ -268,12 +308,14 @@ class AttendaceController extends Controller
     public function updateProfileAttendance(Request $request)
     {
 
+
         $attendance = StaffAttendance::find($request->id);
 
         if (!$attendance) {
             return response()->json(['error' => 'Record not found'], 404);
         }
 
+        $attendance->employee_id = $request->employee_id;
         $attendance->station_id = $request->station_id;
         $attendance->date = $request->date;
         $attendance->time_in = $request->clock_in;
@@ -295,106 +337,18 @@ class AttendaceController extends Controller
 
 
 
-//    public function getAttendanceData(Request $request)
-//    {
-//        if ($request->ajax()) {
-//            $attendances = StaffAttendance::with('employee')
-//                ->orderBy('employee_id', 'asc')
-//                ->get()
-//                ->groupBy(function ($attendance) {
-//                    return $attendance->date . '_' . $attendance->employee_id;
-//                });
-//
-//            $flattenedData = [];
-//            foreach ($attendances as $group) {
-//                foreach ($group as $index => $row) {
-//                    $flattenedData[] = [
-//                        'id' => $row->id,
-//                        'date' => $row->date,
-//                        'day' => date('l', strtotime($row->date)),
-//                        'staff_name' => $row->employee->name ?? 'N/A',
-//                        'station' => 'FRA' ?? 'N/A',
-//                        'time_in' => $row->time_in,
-//                        'time_out' => $row->time_out,
-//                        'total_hours' => $row->time_in && $row->time_out ? round((strtotime($row->time_out) - strtotime($row->time_in)) / 3600, 2) : 'N/A',
-//                        'updated_by' => $row->updated_by ?? '-',
-//                        'updated_at' => $row->updated_at ? date('Y-m-d H:i:s', strtotime($row->updated_at)) : '-',
-//                        'attendance_info' => '<button data-bs-toggle="modal" data-bs-target="#deviceInfo" class="outline-0 border-0 bg-transparent">
-//                                            <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
-//                                         </button>',
-//                        'action' => '<div class="btn-group btn-group-sm" role="group">
-//                                        <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-//
-//                                        <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-//
-//                                </div>',
-//                        'rowspan' => $index === 0 ? count($group) : 0 // Only the first entry of each group gets rowspan
-//                    ];
-//                }
-//            }
-//
-//            return response()->json(['data' => $flattenedData]);
-//        }
-//    }
 
 
-
-
-
-//    public function getAttendanceData(Request $request)
-//    {
-//        $attendances = StaffAttendance::with('employee')->get()->groupBy('date');
-//
-//        $formattedAttendances = $attendances->map(function ($attendanceGroup, $groupKey) {
-//            $first = $attendanceGroup->first();
-//            $rowspan = $attendanceGroup->count();
-//
-//            return [
-//                'id' => $first->id,
-//                'date' => $first->date,
-//                'day' => date('l', strtotime($first->date)),
-//                'rowspan' => $rowspan,
-//                'records' => $attendanceGroup->map(function ($attendance) {
-//                    return [
-//                        'employee_name' => $attendance->employee->name ?? 'N/A',
-//                        'station' => $attendance->station ?? 'N/A',
-//                        'time_in' => $attendance->time_in ?? 'N/A',
-//                        'time_out' => $attendance->time_out ?? 'N/A',
-//                        'hours_worked' => ($attendance->time_in && $attendance->time_out)
-//                            ? number_format((strtotime($attendance->time_out) - strtotime($attendance->time_in)) / 3600, 2)
-//                            : 'N/A',
-//                        'updated_by' => $attendance->updated_by ?? 'N/A',
-//                        'updated_at' => $attendance->updated_at ? $attendance->updated_at->format('Y-m-d H:i:s') : 'N/A',
-//                        'attendance_info' => '<button data-bs-toggle="modal" data-bs-target="#deviceInfo" class="outline-0 border-0 bg-transparent">
-//                                            <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
-//                                         </button>',
-//                        'action' => '<div class="btn-group btn-group-sm" role="group">
-//                                        <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-//
-//                                        <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-//
-//                                </div>',
-//
-//                    ];
-//                })->values(),
-//            ];
-//        })->values();
-//
-//        return response()->json($formattedAttendances);
-//    }
-
-
-
-    public function getAttendanceData()
-    {
+    public function getAttendanceData() {
         $attendances = StaffAttendance::with('employee')
+            ->orderBy('date', 'asc')
             ->orderBy('employee_id', 'asc')
             ->get()
             ->groupBy(function ($attendance) {
                 return $attendance->date . '_' . $attendance->employee_id;
             });
 
-
+        // Pass the data to the view
         $html = view('pages.apps.attendance.partials.attendance_rows', compact('attendances'))->render();
 
         return response()->json(['html' => $html]);

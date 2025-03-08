@@ -2,6 +2,10 @@
     @section('title')
         Attendance
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
     <style>
         #attendanceTable tr {
             background: white !important
@@ -10,6 +14,8 @@
         #attendanceTable td {
             border: 1px solid #ddd !important
         }
+
+
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -57,11 +63,11 @@
             <div class="col-sm-12 mt-1 ">
                 <div class="d-flex justify-content-end pe-6">
                     <button type="submit"
-                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
+                            class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
                         Reset
                         <i class="fa-refresh  fa-solid"></i> </button>
                     <button type="submit"
-                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                            class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
                         Search <i class="fa-search  fa-solid"></i>
                     </button>
                 </div>
@@ -71,56 +77,47 @@
     <div class="row-mt-2">
         <div class="add-button col-12 col-lg-2 text-md-start">
             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                data-bs-target="#manualEntry">
+                    data-bs-target="#manualEntry">
                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                 Manual Entry
             </button>
         </div>
     </div>
     <div class="row mt-2">
-        <div class="col searchCol ps-4">
-            <div class="d-flex align-items-center position-relative my-1">
-                <i>
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
-                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                    class="input rounded py-2 w-250px ps-4" placeholder="Search">
-            </div>
-        </div>
-        <div class="col-sm-5 mt-1 pe-4">
-            <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                    data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-exit-up fs-2">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
-                    Export
-                </button>
-                <div id="kt_datatable_export_menu"
-                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                    data-kt-menu="true">
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+
+        {{--        <div class="col-sm-5 mt-1 pe-4">--}}
+        {{--            <div class="d-flex justify-content-end exportBtns">--}}
+        {{--                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"--}}
+        {{--                    data-kt-menu-placement="bottom-end">--}}
+        {{--                    <i class="ki-duotone ki-exit-up fs-2">--}}
+        {{--                        <span class="path1"></span>--}}
+        {{--                        <span class="path2"></span>--}}
+        {{--                    </i>--}}
+        {{--                    Export--}}
+        {{--                </button>--}}
+        {{--                <div id="kt_datatable_export_menu"--}}
+        {{--                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"--}}
+        {{--                    data-kt-menu="true">--}}
+        {{--                    <div class="menu-item px-3">--}}
+        {{--                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>--}}
+        {{--                    </div>--}}
+        {{--                    <div class="menu-item px-3">--}}
+        {{--                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>--}}
+        {{--                    </div>--}}
+        {{--                    <div class="menu-item px-3">--}}
+        {{--                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>--}}
+        {{--                    </div>--}}
+        {{--                    <div class="menu-item px-3">--}}
+        {{--                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>--}}
+        {{--                    </div>--}}
+        {{--                </div>--}}
+        {{--            </div>--}}
+        {{--        </div>--}}
     </div>
     <div class="data-table table-responsive">
         <div id="airline-service-container">
             <table class="table dataTable no-footer mt-4 tableStandard" id="attendanceTable">
-            <thead>
+                <thead>
                 <tr>
                     <th class="text-center align-middle text-nowrap px-5">No</th>
                     <th class="text-center align-middle text-nowrap px-5">Date</th>
@@ -135,66 +132,16 @@
                     <th class="text-center align-middle text-nowrap px-5">Attendance Info</th>
                     <th class="text-center align-middle text-nowrap px-5">Action</th>
                 </tr>
-            </thead>
-            <tbody>
+                </thead>
+                <tbody>
 
 
-
-
-{{--            @foreach ($attendances as $groupKey => $attendanceGroup)--}}
-{{--                @php--}}
-{{--                    $first = $attendanceGroup->first();--}}
-{{--                    $rowspan = $attendanceGroup->count();--}}
-{{--                @endphp--}}
-
-{{--                @foreach ($attendanceGroup as $index => $attendance)--}}
-{{--                    <tr>--}}
-{{--                        @if ($index === 0)--}}
-{{--                            <td rowspan="{{ $rowspan }}">{{ $loop->parent->index + 1 }}</td>--}}
-{{--                            <td rowspan="{{ $rowspan }}">{{ $first->date }}</td>--}}
-{{--                            <td rowspan="{{ $rowspan }}">{{ date('l', strtotime($first->date)) }}</td>--}}
-{{--                        @endif--}}
-{{--                        <td> {{ $attendance->employee->name }}</td>--}}
-
-{{--                        <td>{{ $attendance->station  }}</td>--}}
-{{--                        <td>{{ $attendance->time_in }}</td>--}}
-{{--                        <td>{{ $attendance->time_out }}</td>--}}
-{{--                        <td>--}}
-{{--                            @if ($attendance->time_in && $attendance->time_out)--}}
-{{--                                {{ number_format((strtotime($attendance->time_out) - strtotime($attendance->time_in)) / 3600, 2) }}--}}
-{{--                            @else--}}
-{{--                                N/A--}}
-{{--                            @endif--}}
-{{--                        </td>--}}
-{{--                        <td>{{ $attendance->updated_by }}</td>--}}
-{{--                        <td>{{ $attendance->updated_at }}</td>--}}
-{{--                        <td class="text-center">--}}
-{{--                            <button data-bs-toggle="modal" data-bs-target="#deviceInfo"--}}
-{{--                                    class="outline-0 border-0 bg-transparent">--}}
-{{--                                <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>--}}
-{{--                            </button>--}}
-{{--                        </td>--}}
-{{--                        <td class="text-center">--}}
-{{--                            <div class="btn-group btn-group-sm" role="group">--}}
-{{--                                @can('Shifts Edit')--}}
-{{--                                    <button class="editBtn rounded-start w-45px h-20px">Edit</button>--}}
-{{--                                @endcan--}}
-{{--                                @can('Shifts Delete')--}}
-{{--                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>--}}
-{{--                                @endcan--}}
-{{--                            </div>--}}
-{{--                        </td>--}}
-{{--                    </tr>--}}
-{{--                @endforeach--}}
-{{--            @endforeach--}}
-
-
-            </tbody>
-        </table>
+                </tbody>
+            </table>
         </div>
     </div>
     <div class="modal fade" id="manualEntry" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
+         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -203,74 +150,159 @@
                         Manual Entry
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                            aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <div class="modal-body py-2">
-                    <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Employee</label>
-                            <div class="input-group">
-                                <select class="input  rounded h-25px">
-                                    <option>Aleksandar Caranovic</option>
-                                    <option>Alicia Okupinska</option>
-                                    <option>Alphy Mathew</option>
-                                </select>
+                <form id="addform">
+                    @csrf
+                    <div class="modal-body py-2">
+
+                        <div class="row">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Employee</label>
+                                <div class="input-group">
+                                    <select class="input  rounded h-25px employee_id" name="employee_id" id="employee_id" data-control="select2" >
+                                        <option value="" selected>Select Employee</option>
+                                        @foreach($employees as $employee)
+                                            <option value="{{ $employee->id }}">{{ $employee->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Station</label>
+                                <div class="input-group">
+                                    <input type="hidden" name="airport_id">
+                                    <input class="input rounded h-25px" name="iata" readonly>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Date</label>
+                                <div class="input-group">
+                                    <input class="datepicker input rounded h-25px" name="date">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-125px">Clock In</label>
+                                <div class="input-group w-80px">
+                                    <input class="input  rounded h-25px input-field date_time w-80px" name="clock_in" >
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-150px text-end pe-10">Clock Out</label>
+                                <div class="input-group w-80px">
+                                    <input class="input  rounded h-25px input-field date_time w-80px" name="clock_out">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Reason</label>
+                                <div class="input-group">
+                                    <input class=" input  rounded h-25px" name="reason">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Remarks</label>
+                                <div class="input-group">
+                                    <textarea class=" input  rounded " name="remarks" ></textarea>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Station</label>
-                            <div class="input-group">
-                                <select class="input  rounded h-25px">
-                                    <option>EDDF | FRA</option>
-                                    <option>EDDH | HAM</option>
-                                    <option>EDDL | DUS</option>
-                                </select>
+
+                    </div>
+                    <div class="modal-footer pt-0">
+                        <button type="submit"
+                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                                class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editmanualEntry" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Edit Manual Entry
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <form id="editAttendanceForm">
+                    @csrf
+
+                    <input type="hidden" id="attendance_id">
+
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Employee</label>
+                                <div class="input-group">
+                                    <select class="input  rounded h-25px employee_id"  id="emp_id" data-control="select2" >
+                                        <option value="" selected>Select Employee</option>
+                                        @foreach($employees as $employee)
+                                            <option value="{{ $employee->id }}">{{ $employee->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Date</label>
-                            <div class="input-group">
-                                <input class="datepicker input  rounded h-25px">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Station</label>
+                                <div class="input-group">
+                                    <input type="hidden" name="airport_id" id="airport_id">
+                                    <input class="input rounded h-25px" name="iata" readonly>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-6 d-flex mt-4">
-                            <label class="w-125px">Clock In</label>
-                            <div class="input-group w-80px">
-                                <input class="input  rounded h-25px input-field kt_datepicker_8 w-80px">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Date</label>
+                                <div class="input-group">
+                                    <input class="datetimepicker-input  rounded h-25px" id="date">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-6 d-flex mt-4">
-                            <label class="w-150px text-end pe-10">Clock Out</label>
-                            <div class="input-group w-80px">
-                                <input class="input  rounded h-25px input-field kt_datepicker_8 w-80px">
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-125px">Clock In</label>
+                                <div class="input-group w-80px">
+                                    <input class="input date_time  rounded h-25px input-field w-80px" id="clock_in">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Reason</label>
-                            <div class="input-group">
-                                <input class=" input  rounded h-25px">
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-150px text-end pe-10">Clock Out</label>
+                                <div class="input-group w-80px">
+                                    <input class="input  rounded h-25px input-field date_time w-80px" id="clock_out">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Remarks</label>
-                            <div class="input-group">
-                                <textarea class=" input  rounded "></textarea>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Reason</label>
+                                <div class="input-group">
+                                    <input class=" input  rounded h-25px" id="reason">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Remarks</label>
+                                <div class="input-group">
+                                    <textarea class=" input  rounded " id="remarks"></textarea>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="modal-footer pt-0">
-                    <button type="submit"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
-                            class="fa-save fa-solid"></i></button>
-                </div>
+                    <div class="modal-footer pt-0">
+                        <button type="button"
+                                class="submitButton h-30px updateAttendance submitButton-green d-flex justify-content-between align-items-center">Save<i
+                                class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
     <div class="modal fade" id="deviceInfo" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
+         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -279,7 +311,7 @@
                         Attendance Info
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                            aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -350,164 +382,245 @@
         </div>
     </div>
 
-        @push('scripts')
-            <script>
-                $(document).ready(function () {
+    @push('scripts')
+        <script>
+            $(document).ready(function () {
 
-                    {{--let table = $('#attendanceTable').DataTable({--}}
-                    {{--    processing: true,--}}
-                    {{--    serverSide: true,--}}
-                    {{--    ajax: "{{ route('hr.attendance.data') }}",--}}
-                    {{--    columns: [--}}
-                    {{--        { data: 'id', name: 'id' },--}}
-                    {{--        { data: 'date', name: 'date' },--}}
-                    {{--        { data: 'day', name: 'day' },--}}
-                    {{--        { data: 'staff_name', name: 'staff_name' },--}}
-                    {{--        { data: 'station', name: 'station' },--}}
-                    {{--        { data: 'time_in', name: 'time_in' },--}}
-                    {{--        { data: 'time_out', name: 'time_out' },--}}
-                    {{--        { data: 'total_hours', name: 'total_hours' },--}}
-                    {{--        { data: 'updated_by', name: 'updated_by' },--}}
-                    {{--        { data: 'updated_at', name: 'updated_at' },--}}
-                    {{--        { data: 'attendance_info', name: 'attendance_info', orderable: false, searchable: false },--}}
-                    {{--        { data: 'action', name: 'action', orderable: false, searchable: false }--}}
-                    {{--    ],--}}
-                    {{--    createdRow: function (row, data, dataIndex) {--}}
-                    {{--        if (data.rowspan > 0) {--}}
-                    {{--            $('td:eq(0)', row).attr('rowspan', data.rowspan); // Date Column--}}
-                    {{--            $('td:eq(1)', row).attr('rowspan', data.rowspan); // Day Column--}}
-                    {{--            $('td:eq(2)', row).attr('rowspan', data.rowspan); // Staff Name Column--}}
-                    {{--            $('td:eq(3)', row).attr('rowspan', data.rowspan); // Station Column--}}
-                    {{--        } else {--}}
-                    {{--            $('td:eq(0)', row).remove();--}}
-                    {{--            $('td:eq(1)', row).remove();--}}
-                    {{--            $('td:eq(2)', row).remove();--}}
-                    {{--            $('td:eq(3)', row).remove();--}}
-                    {{--        }--}}
-                    {{--    }--}}
-                    {{--});--}}
-
-                    $('#attendanceTable').DataTable({
-                        processing: true,
-                        searching: true,
-                        paging: true,
-                        pageLength: 500,
-                        lengthMenu: [
-                            [10, 25, 50, 100, 500, -1],
-                            [10, 25, 50, 100, 500, "All"]
-                        ],
-                        fixedHeader: true,
-                        scrollX: true,
+                $('#manualEntry').on('shown.bs.modal', function () {
+                    $('#employee_id').select2({
+                        dropdownParent: $('#manualEntry'),
+                        placeholder: "Select Employee",
 
                     });
+                });
 
-                    $.ajax({
-                        url: "{{ route('hr.attendance.data') }}",
-                        type: 'GET',
-                        success: function(response) {
-                            $('#airline-service-container').html(response.html); // Update the table content dynamically
+                $(".date_time").flatpickr({
 
-
-
-                            // Destroy existing DataTable instance if it exists
-                            if ($.fn.DataTable.isDataTable('#attendanceTable')) {
-                                $('#attendanceTable').DataTable().destroy();
-                            }
-
-
-
-                            // Reinitialize DataTable
-                            $('#attendanceTable').DataTable({
-                                processing: true,
-                                searching: true,
-                                paging: true,
-                                pageLength: 500,
-                                lengthMenu: [
-                                    [10, 25, 50, 100, 500, -1],
-                                    [10, 25, 50, 100, 500, "All"]
-                                ],
-                                dom: 'lfrtip',
-                                fixedHeader: true,
-                                scrollX: true,
-                                fixedColumns: {
-                                    leftColumns: 3
-                                },
-                                ordering: true,
-                                order: [],
-                                columnDefs: [
-                                    {
-                                        targets: 0,
-                                        orderable: false
-                                    },
-                                    {
-                                        targets: '_all',
-                                        orderable: true
-                                    }
-                                ],
-                                // Add this line to handle the summary row
-                                rowGroup: {
-                                    dataSrc: 1
-                                },
-                                // Tell DataTables about the summary row
-                                rowCallback: function(row, data, index) {
-                                    if ($(row).hasClass('totalTd')) {
-                                        $(row).addClass('dt-body-noSort');
-                                    }
-                                }
-                            });
-                        },
-                        error: function(xhr, status, error) {
-                            console.error("AJAX Error: ", error);
-                        }
-                    });
-
-
-
-                    {{--$.ajax({--}}
-                    {{--    url: "{{ route('hr.attendance.data') }}",--}}
-                    {{--    type: 'GET',--}}
-                    {{--    success: function(response) {--}}
-                    {{--        console.log("Data received:", response);--}}
-                    {{--        // Clear and update only tbody--}}
-                    {{--        $('#attendanceTable tbody').empty().append(response.html);--}}
-
-                    {{--        // Destroy and reinitialize DataTable--}}
-                    {{--        if ($.fn.DataTable.isDataTable('#attendanceTable')) {--}}
-                    {{--            $('#attendanceTable').DataTable().destroy();--}}
-                    {{--        }--}}
-
-                    {{--        $('#attendanceTable').DataTable({--}}
-                    {{--            processing: true,--}}
-                    {{--            searching: true,--}}
-                    {{--            paging: true,--}}
-                    {{--            pageLength: 50,--}}
-                    {{--            lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],--}}
-                    {{--            dom: 'lfrtip',--}}
-                    {{--            fixedHeader: true,--}}
-                    {{--            scrollX: true,--}}
-                    {{--            ordering: true,--}}
-                    {{--            order: [],--}}
-                    {{--            columnDefs: [--}}
-                    {{--                { targets: 0, orderable: false },--}}
-                    {{--                { targets: '_all', orderable: true }--}}
-                    {{--            ]--}}
-                    {{--        });--}}
-                    {{--    },--}}
-                    {{--    error: function(xhr, status, error) {--}}
-                    {{--        console.error("AJAX Error: ", error);--}}
-                    {{--    }--}}
-                    {{--});--}}
-
-
-
-
-
-
-
+                    enableTime: true,
+                    noCalendar: true,
+                    dateFormat: "H:i",
+                    time_24hr: true,
 
                 });
-            </script>
-        @endpush
+
+                var attendanceTable
+                attendanceTable =  $('#attendanceTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    fixedHeader: true,
+                    scrollX: true,
+
+                });
+                $.ajax({
+                    url: "{{ route('hr.attendance.data') }}",
+                    type: 'GET',
+                    success: function(response) {
+                        $('#airline-service-container').html(response.html);
+
+                        // Destroy existing DataTable instance if it exists
+                        if ($.fn.DataTable.isDataTable('#attendanceTable')) {
+                            $('#attendanceTable').DataTable().destroy();
+                        }
+
+                        // Reinitialize DataTable
+                        attendanceTable= $('#attendanceTable').DataTable({
+                            processing: true,
+                            searching: true,
+                            paging: true,
+                            pageLength: 500,
+                            lengthMenu: [
+                                [10, 25, 50, 100, 500, -1],
+                                [10, 25, 50, 100, 500, "All"]
+                            ],
+                            dom: 'lfrtip',
+                            fixedHeader: true,
+                            scrollX: true,
+                            fixedColumns: {
+                                leftColumns: 3
+                            },
+                            ordering: true,
+                            order: [],
+                            columnDefs: [
+                                {
+                                    targets: 0,
+                                    orderable: false
+                                },
+                                {
+                                    targets: '_all',
+                                    orderable: true
+                                }
+                            ],
+                            // Remove rowGroup as it's not compatible with your current structure
+                            // drawCallback: function(settings) {
+                            //     // Apply styling to summary rows
+                            //     $('#attendanceTable tr.summary-row').addClass('oceanBg text-light');
+                            // }
+                        });
+
+
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("AJAX Error: ", error);
+                    }
+                });
+
+
+                // show Airport against selected Employee
+                $('.employee_id').on('change', function() {
+                    var employeeId = $(this).val();
+
+                    if (employeeId) {
+                        $.ajax({
+                            url: '/get-employee-airport/' + employeeId,
+                            type: 'GET',
+                            success: function(response) {
+                                if (response.airport_id && response.iata) {
+                                    $('input[name="iata"]').val(response.iata); // Show IATA in input field
+                                    $('input[name="airport_id"]').val(response.airport_id); // Store ID in hidden field
+                                } else {
+                                    $('input[name="iata"]').val('No airport assigned');
+                                    $('input[name="airport_id"]').val('');
+                                }
+                            },
+                            error: function() {
+                                $('input[name="iata"]').val('Not found');
+                                $('input[name="airport_id"]').val('');
+                            }
+                        });
+                    } else {
+                        $('input[name="iata"]').val('');
+                        $('input[name="airport_id"]').val('');
+                    }
+                });
+
+                // Store attendance data
+
+                $('#addform').on('submit', function(e) {
+                    e.preventDefault(); // Prevent page reload
+
+                    let formData = $(this).serialize();
+                    $.ajax({
+                        url: 'attendance_manual_entry' ,
+                        type: "POST",
+                        data: formData ,
+                        success: function (response) {
+                            if (response.success) {
+                                $('#addform')[0].reset();
+                                $('#manualEntry').modal('hide');
+                                $('#flash-message-container').html(response.flasher);
+                                location.reload();
+                            } else {
+                                alert('Error store attendance!');
+                            }
+                        },
+                        error: function () {
+                            alert('Error processing request.');
+                        }
+
+                    });
+                });
+
+                // Edit Model
+                $(document).on('click', '.editAttendanceBtn', function () {
+                    var id = $(this).data('id');
+
+                    // Fetch the data using AJAX
+                    $.ajax({
+                        url: '/attendance/edit/' + id,
+                        type: 'GET',
+
+                        success: function (response) {
+
+                            // Populate modal fields
+                            $('#attendance_id').val(response.id);
+                            $('#emp_id').val(response.employee_id).trigger('change');
+                            $('#airport_id').val(response.station_id).trigger('change');
+                            $('#date').val(response.date);
+                            $('#clock_in').val(response.clock_in);
+                            $('#clock_out').val(response.clock_out);
+                            $('#reason').val(response.reason); // Reason
+                            $('#remarks').val(response.remarks); // Remarks
+
+                            // Open the modal
+                            $('#editmanualEntry').modal('show');
+                        },
+                        error: function () {
+                            alert('Error fetching data!');
+                        }
+                    });
+                });
+
+                $(document).on('click', '.updateAttendance', function () {
+                    var id = $('#attendance_id').val();
+                    var employee_id = $('#emp_id').val();
+                    var station_id = $('#airport_id').val();
+                    var date = $('#date').val();
+                    var clock_in = $('#clock_in').val();
+                    var clock_out = $('#clock_out').val();
+                    var reason = $('#reason').val();
+                    var remarks = $('#remarks').val();
+
+                    $.ajax({
+                        url: '/attendance/update' ,
+                        type: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            id  :  id,
+                            employee_id : employee_id,
+                            station_id: station_id,
+                            date: date,
+                            clock_in: clock_in,
+                            clock_out: clock_out,
+                            reason: reason,
+                            remarks: remarks
+                        },
+                        success: function (response) {
+                            if (response.success) {
+                                $('#editmanualEntry').modal('hide');
+                                $('#flash-message-container').html(response.flasher);
+                                location.reload();
+                            } else {
+                                alert('Error updating operator!');
+                            }
+                        },
+                        error: function () {
+                            alert('Error processing request.');
+                        }
+                    });
+                });
+
+
+                $(document).on('click', '.delAttendanceBtn', function () {
+                    var id = $(this).data('id');
+                    if (confirm('Are you sure you want to delete this record?')) {
+                        $.ajax({
+                            url: '/attendance/delete/' + id,
+                            type: 'GET',
+                            success: function (response) {
+                                if (response.success) {
+                                    $('#flash-message-container').html(response.flasher);
+                                    location.reload();
+                                }else{
+                                    alert('Error deleting record!');
+                                }
+
+                            },
+                            error: function () {
+                                alert('Error deleting record!');
+                            }
+                        });
+                    }
+                });
+
+            });
+        </script>
+    @endpush
 
 </x-default-layout>
 
