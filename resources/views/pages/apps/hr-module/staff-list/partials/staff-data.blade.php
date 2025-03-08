@@ -54,42 +54,25 @@
 
         </thead>
         <tbody>
-              @foreach($employees as $key => $employee)
+
+              @foreach($data as $key => $row)
                 <tr>
-                    <td>{{ $key + 1 }}</td>
-                    <td>
-                        <img src="{{ $employee->profile_picture_url }}" width="50" height="50" class="rounded-circle">
-                    </td>
-                    <td>
-                        <a href="" class="text-black ps-2 pe-1">{{ $employee->first_name }}</a>
-                    </td>
-                    <td>
-                        <a href="" class="text-black ps-2 pe-1">{{ $employee->last_name }}</a>
-                    </td>
-                    <td>{{ $employee->branch_id ?? 'N/A' }}</td>
-                    <td>{{ $employee->airport?->iata_code ?? '' }}</td>
-                    <td>{{ $employee->staffcompany?->name ?? '' }}</td>
-                    <td>{{ $employee->department?->name ?? '' }}</td>
-                    <td>{{ $employee->position?->name ?? '' }}</td>
-                    <td>#EMP00{{ $employee->id }}</td>
-                    <td>
-                        <span>{{ $employee->user?->email }}<br>
-                        <a href="" target="_blank" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end">
-                            Login as user
-                        </a></span>
-                    </td>
-                    <td>{{ $employee->company_doj ?? 'N/A' }}</td>
-                    <td>{{ $employee->min_hours ?? 0 }}</td>
-                    <td>{{ $employee->max_hours ?? 0 }}</td>
-                    <td>{{ $employee->annual_leave ?? 0 }}</td>
-                    <td>
-                        <a href="" class="btn btn-warning btn-sm">Edit</a>
-                        <form action="" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                        </form>
-                    </td>
+                    <td>{!! $row['no'] !!}</td>
+                    <td>{!! $row['picture'] !!}</td>
+                    <td>{!! $row['first_name'] !!}</td>
+                    <td>{!! $row['last_name'] !!}</td>
+                    <td>{!! $row['branch_id'] !!}</td>
+                    <td>{!! $row['station'] !!}</td>
+                    <td>{!! $row['company'] !!}</td>
+                    <td>{!! $row['department'] !!}</td>
+                    <td>{!! $row['position'] !!}</td>
+                    <td>{!! $row['staff_no'] !!}</td>
+                    <td>{!! $row['email'] !!}</td>
+                    <td>{!! $row['company_doj'] !!}</td>
+                    <td>{!! $row['min_hours'] !!}</td>
+                    <td>{!! $row['max_hours'] !!}</td>
+                    <td>{!! $row['annual_leave'] !!}</td>
+                    <td>{!! $row['actions'] !!}</td>
                 </tr>
             @endforeach
         </tbody>
@@ -261,11 +244,26 @@
         // });
 
 
-        <script>
     $(document).ready(function() {
-        $('#employeeTable').DataTable();
+        var staffList = $('#employeeTable').DataTable({
+            processing: true,
+            serverSide: false,
+            searching: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [
+                [10, 25, 50, 100, 500, -1],
+                [10, 25, 50, 100, 500, "All"]
+            ],
+            dom: 'lfrtip',
+            fixedHeader: true,
+            scrollX: true,
+            fixedColumns: {
+                leftColumns: 4,
+            }
+        });
     });
-</script>
+
 
 
 
