@@ -48,7 +48,6 @@ class SendAtdEmail extends Command
             ->orderBy('id', 'DESC')
             ->limit(10)
             ->get();
-        Log::info(json_encode($flights));
         foreach ($flights as $key => $flight) {
             $handling_airport_id = "";
             if (in_array($flight->arrival_airport_id, $h_airports)) {
