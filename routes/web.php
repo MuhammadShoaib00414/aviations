@@ -30,6 +30,7 @@ use App\Http\Controllers\HRM\UserController;
 use App\Http\Controllers\AssetsInvController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DelayCodeController;
+use App\Http\Controllers\hierarchyController;
 use App\Http\Controllers\HRM\AssetController;
 use App\Http\Controllers\HRM\LeaveController;
 use App\Http\Controllers\HRM\StaffController;
@@ -61,13 +62,13 @@ use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\SystemSecurityController;
 use App\Http\Controllers\Admin\AttendaceController;
 use App\Http\Controllers\Admin\LeaveTypeController;
+
 use App\Http\Controllers\HRM\DesignationController;
 
 use App\Http\Controllers\HRM\StaffReportController;
 
+
 use App\Http\Controllers\LicenseApprovalController;
-
-
 use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\SettingsTemplateController;
@@ -76,25 +77,25 @@ use App\Http\Controllers\Admin\FlightWatchController;
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\ClientconfigrationController;
 use App\Http\Controllers\MasterAircraftTypeController;
-use App\Http\Controllers\Occ\FlightScheduleController;
 
+use App\Http\Controllers\Occ\FlightScheduleController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
 use App\Http\Controllers\TelephoneDirectoryController;
 use App\Http\Controllers\Admin\FlightTrackerController;
 use App\Http\Controllers\Admin\OtherOperatorController;
 use App\Http\Controllers\Admin\PublicHolidayController;
-use App\Http\Controllers\Apps\RoleManagementController;
 
+use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\Admin\LeaveHierarchyController;
-use App\Http\Controllers\EmailNotificationFhrController;
 
+use App\Http\Controllers\EmailNotificationFhrController;
 use App\Http\Controllers\StaffModulePermissionController;
+
+
 use App\Http\Controllers\EmailNotificationGroupController;
 
-
 use App\Http\Controllers\Admin\AdminFlightNumberController;
-
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 
@@ -438,7 +439,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/upload', [ClientconfigrationController::class, 'create'])->name('upload.form');
     Route::post('/upload', [ClientconfigrationController::class, 'store'])->name('upload.save');
 
-
+    Route::get('/organisation-hierarchy', [hierarchyController::class, 'hierarchy'])
+    ->name('employee.hierarchy');
     Route::name('hr.')->group(function () {
         // Route::resource('/hr/staff', StaffController::class);
 
