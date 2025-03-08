@@ -10,10 +10,51 @@
             --bs-border-width: 1px;
             --bs-border-style: solid;
             --bs-border-color: #F1F1F2;
+            --bs-dark-rgb: 7, 20, 55;
+        }
+        .border-opacity-25 {
+    --bs-border-opacity: 0.25;
+}
+.border-dark {
+    --bs-border-opacity: 1;
+    border-color: rgba(var(--bs-dark-rgb), var(--bs-border-opacity)) !important;
+}
+.border-bottom {
+    border-bottom: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important;
+}
+.border-end {
+    border-right: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important;
+}
+        .pt-3px {
+            padding-top: 3px
+        }
+
+        .text-center {
+            text-align: center !important
+        }
+
+        .mt-n1 {
+            margin-top: -0.25rem
+        }
+
+        .align-items-center {
+            align-items: center !important
         }
 
         .mt-4 {
             margin-top: 1rem !important;
+        }
+
+        .ps-lg-10 {
+            padding-left: 2.5rem !important;
+        }
+
+        .ps-lg-8 {
+            padding-left: 2rem !important;
+        }
+
+        .ps-lg-6 {
+            padding-left: 1.5rem !important;
         }
 
         .w-150px {
@@ -112,6 +153,10 @@
                 flex: 0 0 auto;
                 width: 100%;
             }
+
+            .ps-md-3 {
+                padding-left: 0.75rem !important;
+            }
         }
 
         body {
@@ -122,17 +167,15 @@
         }
 
         .container {
-            width: 750px;
-            margin: 0 auto;
             background-color: #ffffff;
             padding: 20px;
             border: 1px solid #ddd;
         }
 
         .section {
-            border: 1px solid #b3d9ff;
+            border: 1px solid #00abf1 ;
             margin: 13px;
-            padding: 10px 0.75rem;
+            padding: 3px 0.75rem;
             border-radius: 20px;
         }
 
@@ -171,7 +214,8 @@
         }
 
         .inline-table th {
-            font-size: 0.85rem !important;
+            font-size: 1rem !important;
+            height: 35px !important;
 
         }
 
@@ -243,6 +287,10 @@
             width: 100% !important;
         }
 
+        .w-100px {
+            width: 100px !important;
+        }
+
         .text-capitalize {
             text-transform: capitalize !important;
         }
@@ -293,17 +341,8 @@
         .m-0 {
             margin: 0px !important;
         }
-
-        @media (min-width: 992px) {
-            .ps-lg-10 {
-                padding-left: 2.5rem !important;
-            }
-        }
-
-        @media (min-width: 768px) {
-            .ps-md-3 {
-                padding-left: 0.75rem !important;
-            }
+        .align-middle{
+            vertical-align: middle !important
         }
     </style>
 </head>
@@ -325,14 +364,12 @@
                     <table class=" inline-table w-100">
                         <thead>
                             <tr>
-                                <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pb-1 pt-0 border-dark fw-semibold border-opacity-25"
-                                    colspan="2">
-                                    <i class="fa-solid text-dark mx-1 fa-plane"></i>
-                                    <b>Flights Information </b>
-                                </th>
-                            </tr>
-                            <tr>
-                                <th class="pb-3"></th>
+                                <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-1 pb-0 border-dark fw-semibold border-opacity-25 align-middle"
+                                colspan="2">
+                                <img src="{{ asset('storage/uploads/sample/ICons/Flight.png') }}" height="25px" class="me-2 align-middle">
+                                <b class="align-middle">Flights Information</b>
+                            </th>
+                            
                             </tr>
                         </thead>
                         <tbody>
@@ -398,7 +435,7 @@
                                                 <table>
 
                                                     <tr>
-                                                        <td class="fs-xxl-7 fs-lg-8 w-100px"><b>Inbound</b></td>
+                                                        <td class="fs-xxl-7 fs-lg-8"><b>Inbound</b></td>
                                                         <td class="fs-xxl-7 fs-lg-8 text-nowrap">
                                                             {{ $depature_airport }}-{{ $arrival_airport }}
                                                         </td>
@@ -478,7 +515,7 @@
                                                     </tr>
                                                     <tr>
                                                         @if (!empty($totalDelayFormatted))
-                                                            <td class="fs-xxl-7 fs-lg-8 w-100px"> Arrival Delay</td>
+                                                            <td class="fs-xxl-7 fs-lg-8"> Arrival Delay</td>
                                                             <td class="fs-xxl-7 fs-lg-8">{{ $totalDelayFormatted }}
                                                             </td>
                                                         @endif
@@ -741,7 +778,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td class="fs-xxl-7 fs-lg-8 w-100px"> DL TIME</td>
+                                                            <td class="fs-xxl-7 fs-lg-8"> DL TIME</td>
                                                             <td class="fs-xxl-7 fs-lg-8 text-danger ">
                                                                 {{ $totalDelayFormatted }}
                                                             </td>
@@ -765,15 +802,13 @@
                     <table class=" inline-table w-100">
                         <thead>
                             <tr>
-                                <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pb-1 pt-0 border-dark fw-semibold border-opacity-25"
+                                <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-1 pb-0 border-dark fw-semibold border-opacity-25 align-middle"
                                     colspan="10">
-                                    <i class="fa-solid fa-users fa-regular text-dark mx-1"></i>
-                                    <b>PAX
+                                    <img src="{{ asset('storage/uploads/sample/ICons/Profiles.png') }}"
+                                        height="25px" class="me-2 align-middle">
+                                    <b class="align-middle">PAX
                                     </b>
                                 </th>
-                            </tr>
-                            <tr>
-                                <th class="pb-3"></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1136,15 +1171,13 @@
                     <table class=" inline-table w-100">
                         <thead>
                             <tr>
-                                <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-1 pb-0 border-dark fw-semibold border-opacity-25"
+                                <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-1 pb-0 border-dark fw-semibold border-opacity-25 align-middle"
                                     colspan="12">
-                                    <img src="{{ asset('storage/uploads/sample/ICons/Payload.png') }}">
-                                    <b>Payload
+                                    <img src="{{ asset('storage/uploads/sample/ICons/Payload.png') }}" class="me-2 align-middle"
+                                    >
+                                    <b class="align-middle">Payload
                                     </b>
                                 </th>
-                            </tr>
-                            <tr>
-                                <th class="pb-2"></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1290,15 +1323,12 @@
                         <table class=" inline-table w-100">
                             <thead>
                                 <tr>
-                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
+                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25 align-middle"
                                         colspan="6">
-                                        <img src="{{ asset('storage/uploads/sample/ICons/PTS.png') }}"
-                                            height="25px">
-                                        <b>PTS </b>
+                                        <img src="{{ asset('storage/uploads/sample/ICons/PTS.png') }}" height="25px" class="me-2 align-middle"
+                                        >
+                                        <b class="align-middle">PTS </b>
                                     </th>
-                                </tr>
-                                <tr>
-                                    <th class="pb-3"></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -1386,11 +1416,11 @@
                         <table class=" inline-table w-100">
                             <thead>
                                 <tr>
-                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
+                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25 align-middle"
                                         colspan="4">
-                                        <img src="{{ asset('storage/uploads/sample/ICons/Staff.png') }}"
+                                        <img src="{{ asset('storage/uploads/sample/ICons/Staff.png') }}" class="me-2 align-middle"
                                             height="25px">
-                                        <b>Staff </b>
+                                        <b class="align-middle">Staff </b>
                                     </th>
                                 </tr>
                                 <tr>
@@ -1435,12 +1465,12 @@
                                             @endphp
 
                                             @foreach ($sortedStaffs as $data)
-                                                <div class="col-lg-2 col-sm-6 mt-2">
+                                                <div class="col-lg-4 col-sm-6 mt-2">
                                                     <div class="fw-semibold text-start ps-xxl-10 ps-lg-10 ps-md-3">
                                                         {{ $data['abbr'] }}
                                                     </div>
                                                 </div>
-                                                <div class="col-lg-10 col-sm-6 mt-2">
+                                                <div class="col-lg-8 col-sm-6 mt-2">
                                                     @if (isset($staff_option) && $staff_option->field_name === 'name')
                                                         <div class="staffName h-25px">
                                                             {{ $data['employees']->implode(', ') }}
@@ -1472,15 +1502,12 @@
                         <table class=" inline-table w-100">
                             <thead>
                                 <tr>
-                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
+                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25 align-middle"
                                         colspan="2">
-                                        <img src="{{ asset('storage/uploads/sample/ICons/other.png') }}"
+                                        <img src="{{ asset('storage/uploads/sample/ICons/other.png') }}" class="me-2 align-middle"
                                             height="20px">
-                                        <b>Other </b>
+                                        <b class="align-middle">Other </b>
                                     </th>
-                                </tr>
-                                <tr>
-                                    <th class="pb-3"></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -1489,7 +1516,7 @@
                                 @if (!empty($pts->mhb_ahl) || !empty($pts->mhb_ahl) || !empty($pts->mhb_dhr))
                                     <tr>
                                         <td class="d-flex justify-content-between">
-                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-6 ps-md-3 pt-3px">
                                                 MHB
                                             </div>
 
@@ -1545,25 +1572,20 @@
                         <table class=" inline-table w-100">
                             <thead>
                                 <tr>
-                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
+                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25 align-middle"
                                         colspan="4">
-                                        <img src="{{ asset('storage/uploads/sample/ICons/Check-in-Boarding.png') }}"
+                                        <img src="{{ asset('storage/uploads/sample/ICons/Check-in-Boarding.png') }}" class="me-2 align-middle"
                                             height="20px">
-                                        <b>Check-In /
+                                        <b class="align-middle">Check-In /
                                             Boarding </b>
                                     </th>
-                                </tr>
-                                <tr>
-                                    <td class="pb-3">
-
-                                    </td>
                                 </tr>
                             </thead>
                             <tbody>
                                 @if (!empty($pts->ckin_open) || !empty($pts->ckin_closed))
                                     <tr>
                                         <td class="d-flex justify-content-between">
-                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-6 pt-3px ps-md-3">
                                                 Check-In
                                             </div>
 
@@ -1598,7 +1620,7 @@
                                 @if (!empty($pts->gate_open) || !empty($pts->crew_at_gate))
                                     <tr>
                                         <td class="d-flex justify-content-between">
-                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-6 pt-3px ps-md-3">
                                                 GATE
                                             </div>
 
@@ -1642,7 +1664,7 @@
                                 @if (!empty($pts->boarding_start_time) || !empty($pts->pre_boarding_started))
                                     <tr>
                                         <td class="d-flex justify-content-between">
-                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-6 pt-3px ps-md-3">
                                                 Boarding
                                             </div>
 
@@ -1682,7 +1704,7 @@
                                             !empty($pts->first_pax_boarding_at_gate) ||
                                             !empty($pts->last_pax_boarding_at_gate))
                                         <td class="d-flex justify-content-between">
-                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-6 pt-3px ps-md-3">
                                                 PAX
                                             </div>
 
@@ -1748,22 +1770,19 @@
                         <table class=" inline-table w-100">
                             <thead>
                                 <tr>
-                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
+                                    <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25 align-middle"
                                         colspan="2">
-                                        <img src="{{ asset('storage/uploads/sample/ICons/Ramp.png') }}"
+                                        <img src="{{ asset('storage/uploads/sample/ICons/Ramp.png') }}" class="me-2 align-middle"
                                             height="25px">
-                                        <b>RAMP </b>
+                                        <b class="align-middle">RAMP </b>
                                     </th>
-                                </tr>
-                                <tr>
-                                    <th class="pb-3"></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @if (!empty($trc->before_arrival) || !empty($trc->before_departure) || !empty($trc->after_departure))
                                     <tr>
                                         <td class="d-flex justify-content-between">
-                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            <div class="w-100px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3 pt-3px">
                                                 F.O.D.
                                             </div>
                                             <table>
@@ -1811,7 +1830,7 @@
                                         !empty($pts->jetway_steps_off))
                                     <tr>
                                         <td class="d-flex justify-content-between">
-                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            <div class="w-100px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3 pt-3px">
                                                 Jetway
                                             </div>
 
@@ -1870,7 +1889,7 @@
                                 <tr>
                                     @if (!empty($pts->first_pax_off) || !empty($pts->last_pax_off))
                                         <td class="d-flex justify-content-between">
-                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            <div class="w-100px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3 pt-3px">
                                                 PAX
                                             </div>
 
@@ -1905,7 +1924,7 @@
                                 @if (!empty($pts->clearners_on_board) || !empty($pts->clearners_off_board))
                                     <tr>
                                         <td class="d-flex justify-content-between">
-                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            <div class="w-100px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3 pt-3px">
                                                 Cleaning
                                             </div>
 
@@ -1942,7 +1961,7 @@
                                 @if (!empty($pts->fueling_start) || !empty($pts->fueling_completed))
                                     <tr>
                                         <td class="d-flex justify-content-between">
-                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            <div class="w-100px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3 pt-3px">
                                                 Fueling
                                             </div>
 
@@ -1990,7 +2009,7 @@
 
                                     <tr>
                                         <td class="d-flex justify-content-between">
-                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            <div class="w-100px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3 pt-3px">
                                                 Baggage
                                             </div>
 
@@ -2110,7 +2129,7 @@
                                 @if (!empty($pts->catering_start) || !empty($pts->catering_end))
                                     <tr>
                                         <td class="d-flex justify-content-between">
-                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            <div class="w-100px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3 pt-3px">
                                                 Catering
                                             </div>
 
@@ -2156,7 +2175,7 @@
 
                                     <tr>
                                         <td class="d-flex justify-content-between">
-                                            <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                            <div class="w-100px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3 pt-3px">
                                                 Other
                                             </div>
 
@@ -2247,7 +2266,7 @@
                                 {{-- @if (!empty($pts->mhb_ahl) || !empty($pts->mhb_ahl) || !empty($pts->mhb_dhr))
                         <tr>
                             <td class="d-flex justify-content-between">
-                                <div class="w-150px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                <div class="w-100px fw-semibold ps-xxl-8 ps-lg-8 ps-md-3 pt-3px">
                                     MHB
                                 </div>
 
@@ -2302,9 +2321,9 @@
                     <div class="icon-title">
                         <div class="tabLowerTrc1 tables-structure min-h-350px pb-0">
                             <div
-                                class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25">
+                                class="fs-xxl-5 fs-lg-6 border-bottom text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25 align-middle">
                                 <i class="fa-regular text-dark mx-1 fa-chart-bar"></i>
-                                <b>Graph </b>
+                                <b class="align-middle">Graph </b>
                             </div>
                             <div id="kt_charts_6" class="min-h-300px w-100 ps-4 pe-6"></div>
                         </div>
@@ -2317,16 +2336,13 @@
             <table class=" inline-table w-100">
                 <thead>
                     <tr>
-                        <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25"
+                        <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25 align-middle"
                             colspan="2">
                             <img src="{{ asset('storage/uploads/sample/ICons/fedback.png') }}">
-                            <b>Feedback - Check-In / Gate /
+                            <b class="align-middle">Feedback - Check-In / Gate /
                                 Ramp / Other
                             </b>
                         </th>
-                    </tr>
-                    <tr>
-                        <th class="pb-3"></th>
                     </tr>
                 </thead>
                 <tbody>

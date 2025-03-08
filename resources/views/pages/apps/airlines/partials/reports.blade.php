@@ -74,7 +74,7 @@
                     </select>
                 </div>
             </div>
-            <div class="col-lg-2 col-sm-6 mt-4">
+            <div class="col-lg-2 col-sm-6 mt-4 pe-lg-2">
                 <div>
                     <label class="mb-0 ps-8">From</label>
                 </div>
@@ -85,12 +85,12 @@
                         autocomplete="off">
                 </div>
             </div>
-            <div class="col-lg-2 col-sm-6 mt-4">
+            <div class="col-lg-2 col-sm-6 mt-4 pe-lg-5">
                 <label class="mb-0 ps-2 w-65px">To </label>
                 <input placeholder="" class="input rounded h-25px datepicker" name="date_to" autocomplete="off"
                     id="dateTo">
             </div>
-            <div class="col-lg-2 col-sm-6 mt-4 from_to_show_default">
+            <div class="col-lg-2 col-sm-6 mt-4 ps-lg-0 from_to_show_default">
                 <div>
                     <label class="mb-0 ps-8">Month</label>
                 </div>
@@ -192,7 +192,7 @@
         <div class="row">
             <div class="col">
                 <div class="form-check">
-                    <input class="w-15px h-15px" type="checkbox" id="flexCheckChecked">
+                    <input class="w-15px h-15px ms-2" type="checkbox" id="flexCheckChecked">
                     <label class="mb-0 fs-5 ms-n3" for="flexCheckChecked"
                         style="transform: translateY(-8%) scale(0.8);">
                         Group by Airport
