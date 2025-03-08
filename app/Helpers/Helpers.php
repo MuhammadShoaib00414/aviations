@@ -4423,6 +4423,7 @@ if (!function_exists('decimalToTime')) {
                     $flight->update(['is_processed' => 1]);
                 }
             } else {
+                    $flight->update(['is_processed' => 2]);
                 /*if (!empty($flight->aircraft)) {
                     // echo $flight->aircraft?->icao_code;
                     // echo "<br>";
