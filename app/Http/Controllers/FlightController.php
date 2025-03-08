@@ -263,7 +263,7 @@ class FlightController extends Controller
                 ->addColumn('aircraft_type', function ($row) {
                     $aircraft_type     =   "-";
                     if (isset($row->aircraftType) && !empty($row->aircraftType)) {
-                        $aircraft_type     =   $row->aircraftType->iata_name;
+                        $aircraft_type     =  !empty($row->aircraftType->icao)?$row->aircraftType->icao:$row->aircraftType->iata_name;
                     }
                     return $aircraft_type;
                 })

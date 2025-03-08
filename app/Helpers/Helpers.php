@@ -4383,7 +4383,7 @@ if (!function_exists('decimalToTime')) {
             }
 
             $pairedFlightName = !empty($pairedFlight)?$pairedFlight->flight_info:"";
-            echo $type.$flight->flight_info."==Paired With: ".$pairedFlightName.'==='.$flight->flight_datetime.'=='.$flight->id."<br>";
+            // echo $type.$flight->flight_info."==Paired With: ".$pairedFlightName.'==='.$flight->flight_datetime.'=='.$flight->id."<br>";
             if (!empty($pairedFlight)) {
                 $existFlight = Flight::where('flight_info',$pairedFlight->flight_info)
                             ->whereDate('flight_datetime', Carbon::parse($flight->flight_datetime)->format('Y-m-d'))
@@ -4419,13 +4419,13 @@ if (!function_exists('decimalToTime')) {
                         $flight->update(['is_processed' => 1]);
 
                 } else {
-                    echo "Already Exist</br>";
+                    // echo "Already Exist</br>";
                     $flight->update(['is_processed' => 1]);
                 }
             } else {
-                if (!empty($flight->aircraft)) {
-                    echo $flight->aircraft?->icao_code;
-                    echo "<br>";
+                /*if (!empty($flight->aircraft)) {
+                    // echo $flight->aircraft?->icao_code;
+                    // echo "<br>";
                     $date   = $flight->scheduled_arrival_time;
                     $date   =  Carbon::parse($date)->format('Y-m-d');
                     try {
@@ -4517,7 +4517,7 @@ if (!function_exists('decimalToTime')) {
                 } else {
                     Log::info('getFlightDataByAircraftReg scrapper do nothing : '.$flight->id."=".$flight->flight_info);
                         $flight->update(['is_processed' => 1]);
-                }
+                }*/
             }
 
 
@@ -5316,7 +5316,6 @@ if (!function_exists('decimalToTime')) {
                           ->orWhereIn('arrival_airport_id', $h_airports);
                 })
                 ->get();
-            \Log::info("Starting Update Missing data at 12 AM ".$startDate.'--'.$endDate.'--'.count($flights));
             foreach ($flights as $key => $flight_q) {
                
                 try {
@@ -5535,12 +5534,6 @@ if (!function_exists('decimalToTime')) {
                         $history_data['old_std'] = $flight_q->std;
                     }
 
-                    if (!empty($flight_data) && !empty($flight_data['scheduled_in']) and ($flight_q->sta === "" || $flight_q->sta === null)) {
-                        $update_data['sta'] = Carbon::parse($flight_data['scheduled_in'])->toDateTimeString();
-                        $history_data['sta'] = Carbon::parse($flight_data['scheduled_in'])->toDateTimeString();
-                        $history_data['old_sta'] = $flight_q->sta;
-                    }
-
                     if (!empty($flight_data) && !empty($flight_data['actual_out']) and ($flight_q->atd === "" || $flight_q->atd === null)) {
                         $atd = Carbon::parse($flight_data['actual_out'])->toDateTimeString();
                         
@@ -5548,15 +5541,6 @@ if (!function_exists('decimalToTime')) {
                         $update_data['update_atd'] = 1;
                         $history_data['atd'] = $atd;
                         $history_data['old_atd'] = $flight_q->atd;
-                    }
-
-                    if (!empty($flight_data) && !empty($flight_data['actual_in']) and ($flight_q->ata === "" || $flight_q->ata === null)) {
-                        $ata = Carbon::parse($flight_data['actual_in'])->toDateTimeString();
-                        $update_data['ata'] = $ata;
-                        $update_data['update_ata'] = 1;
-
-                        $history_data['ata'] = $ata;
-                        $history_data['old_ata'] = $flight_q->ata;
                     }
 
                     if (!empty($flight_data) && !empty($flight_data['actual_off']) and ($flight_q->abn === "" || $flight_q->abn === null)) {
@@ -5570,6 +5554,14 @@ if (!function_exists('decimalToTime')) {
                         $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
                     }
 
+
+
+                    if (!empty($flight_data) && !empty($flight_data['scheduled_in']) and ($flight_q->sta === "" || $flight_q->sta === null)) {
+                        $update_data['sta'] = Carbon::parse($flight_data['scheduled_in'])->toDateTimeString();
+                        $history_data['sta'] = Carbon::parse($flight_data['scheduled_in'])->toDateTimeString();
+                        $history_data['old_sta'] = $flight_q->sta;
+                    }
+
                     if (!empty($flight_data) && !empty($flight_data['actual_on']) and ($flight_q->tdn === "" || $flight_q->tdn === null)) {
                         $tdn = Carbon::parse($flight_data['actual_on'])->toDateTimeString();
                         $update_data['tdn'] = $tdn;
@@ -5580,6 +5572,19 @@ if (!function_exists('decimalToTime')) {
                         $history_data['scheduled_arrival_time'] = $tdn;
                         $history_data['old_scheduled_arrival_time'] = $flight_q->scheduled_arrival_time;
                     }
+
+                    if (!empty($flight_data) && !empty($flight_data['actual_in']) and ($flight_q->ata === "" || $flight_q->ata === null)) {
+                        $ata = Carbon::parse($flight_data['actual_in'])->toDateTimeString();
+                        $update_data['ata'] = $ata;
+                        $update_data['update_ata'] = 1;
+
+                        $history_data['ata'] = $ata;
+                        $history_data['old_ata'] = $flight_q->ata;
+                    }
+
+                    
+
+                    
 
                     if (empty($flight_q->aircraft_id) && !empty($flight_data['registration'])) {
                         $aircraft = registerAircraft(str_replace('-', '', $flight_data['registration']), $flight_q->airline_id);

@@ -4,6 +4,7 @@ namespace App\Models\HRM;
 
 use App\Models\Position;
 use App\Models\HRM\Leave;
+use App\Models\Department;
 use Illuminate\Database\Eloquent\Model;
 use SebastianBergmann\CodeCoverage\Percentage;
 
@@ -69,6 +70,31 @@ class Employee extends Model
         'emergency_contact_number',
         'bypass_proxy'
     ];
+
+
+
+    public function positionhierarchy()
+    {
+        return $this->belongsTo(Position::class, 'designation_id');
+    }
+    public function subordinates()
+    {
+        return $this->hasMany(Employee::class, 'designation_id')
+            ->whereHas('designation', function ($query) {
+                $query->where('parent_id', $this->designation_id);
+            });
+    }
+    public function designationhierarchy()
+    {
+        return $this->belongsTo(Position::class, 'designation_id');
+    }
+    public function departmenthierarchy()
+    {
+        return $this->belongsTo(Department::class, 'department_id');
+    }
+
+
+
     public function reportingPosition()
     {
         return $this->belongsTo(Position::class, 'report_id');
@@ -128,7 +154,6 @@ class Employee extends Model
             } else {
                 $total_loan = $loan->amount + $total_loan;
             }
-
         }
 
         //Saturation Deduction
@@ -278,10 +303,10 @@ class Employee extends Model
 
     public function children()
     {
-        return $this->hasMany(Position::class, 'parent_id')->with('children','employees','employee');
+        return $this->hasMany(Position::class, 'parent_id')->with('children', 'employees', 'employee');
     }
-    
-    
+
+
     public function staffSequence()
     {
         return $this->hasMany(staffSequence::class, 'employee_id');
@@ -453,9 +478,6 @@ class Employee extends Model
 
     public function leave()
     {
-         return $this->hasMany( Leave::class, 'employee_id');
+        return $this->hasMany(Leave::class, 'employee_id');
     }
-
-
-
 }
