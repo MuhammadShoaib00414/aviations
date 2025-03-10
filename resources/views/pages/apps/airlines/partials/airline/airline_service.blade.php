@@ -194,7 +194,7 @@
                             },
                             {
                                 targets: 4, 
-                                orderable: false 
+                                orderable: true 
                             },
                             {
                                 targets: '_all', 
@@ -212,102 +212,6 @@
                     $('#loader').hide();
                 }
             });
-
-            /*$.ajax({
-                url: "{{ route('admin.airline-service.index') }}",
-                method: "GET",
-                success: function(data) {
-                    let tableBody = '';
-                    let noCounter = 1;
-
-                    data.forEach((row, index) => {
-                        tableBody += '<tr class="h-30px">';
-
-                        if (row.rowspan > 0) {
-                            tableBody +=
-                                `<td class="text-center" rowspan="${row.rowspan}">${noCounter++}</td>`;
-
-                            tableBody += `<td class="text-center" rowspan="${row.rowspan}">
-                        <a href="${row.picture_link}" target="_blank">
-                            ${row.picture ? '<img src="' + row.picture + '" style="max-width: 80px; max-height: 35px;">' : ''}
-                        </a>
-                    </td>`;
-
-                            tableBody +=
-                                `<td class="" rowspan="${row.rowspan}"><a href="${row.name_link}" target="_blank">${row.name ?? ''}</a></td>`;
-
-                            tableBody +=
-                                `<td class="text-center" rowspan="${row.rowspan}"><a href="${row.iata_link}" target="_blank">${row.iata ?? ''}</a></td>`;
-                            tableBody +=
-                                `<td class="text-center" rowspan="${row.rowspan}"><a href="${row.icao_link}" target="_blank">${row.icao ?? ''}</a></td>`;
-
-                        }
-
-
-                        tableBody += `<td class="d-flex text-start">${row.airport}</td>`;
-
-                        let services = @json($services);
-                        services.forEach(service => {
-                            tableBody +=
-                                `<td class="text-center checkbox-container"><input type="checkbox" ${row['service_' + service.id] ? 'checked' : ''} disabled></td>`;
-                        });
-
-                        tableBody += '</tr>';
-                    });
-                    $('#airline_service_body').html(tableBody);
-
-                    $('#kt_table_handling_airline_service').DataTable({
-                        processing: true,
-                        serverSide: true,
-                        searching: true,
-                        enableExport: true,
-                        paging: true,
-                        pageLength: 500,
-                        lengthMenu: [
-                            [10, 25, 50, 100, 500, -1],
-                            [10, 25, 50, 100, 500, "All"]
-                        ],
-                        dom: 'lfrtip',
-                        scrollX: true,
-                        fixedColumns: {
-                            leftColumns: 4,
-                        },
-                        columns: [{
-                                data: 'DT_RowIndex',
-                                className: 'text-center'
-                            },
-                            {
-                                data: 'picture',
-                                className: 'text-center',
-                                orderable: false
-                            },
-                            {
-                                data: 'name',
-                            },
-                            {
-                                data: 'iata',
-                                className: 'text-center'
-                            },
-                            {
-                                data: 'icao',
-                                className: 'text-center'
-                            },
-                            {
-                                data: 'airport',
-                                className: 'text-center'
-                            },
-                            ...services.map(service => ({
-                                data: 'service_' + service.id,
-                                className: 'text-center checkbox-container',
-                                orderable: false
-                            }))
-                        ]
-                    });
-                },
-                error: function(xhr) {
-                    console.error('Error fetching data:', xhr.responseText);
-                }
-            });*/
             // Export to CSV
             $('.exportCsv3').on('click', function() {
                 Airline_Service_tables.button('.buttons-csv').trigger(); // Trigger CSV export
