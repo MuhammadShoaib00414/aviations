@@ -18,23 +18,23 @@
         @can('Hanling Airport')
         <li class="nav-item-inner px-0" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active" data-bs-toggle="tab" href="#kt_tab_handling_airports" aria-selected="true" role="tab"
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active" data-bs-toggle="tab" href="#kt_tab_handling_airports" aria-selected="true" role="tab"
                 tabindex="-1">Handling Airports</button>
         </li>
         @endcan
         @can('Hanling Airlines')
         <li class="nav-item-inner px-0" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 kt_tab_handling_airlines px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#kt_tab_handling_airlines" id="handlingAirlines" aria-selected="false" role="tab" tabindex="-1">Handling Airlines</button>
+            <button class="nav-link top-button pt-0 pb-1 kt_tab_handling_airlines px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0" data-bs-toggle="tab" href="#kt_tab_handling_airlines" id="handlingAirlines" aria-selected="false" role="tab" tabindex="-1">Handling Airlines</button>
         </li>
         @endcan
         @can('Staff Location')
         <li class="nav-item-inner px-0" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"data-bs-toggle="tab" href="#kt_tab_staff_locations" aria-selected="false" role="tab" tabindex="-1">Staff Locations</button>
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"data-bs-toggle="tab" href="#kt_tab_staff_locations" aria-selected="false" role="tab" tabindex="-1">Staff Locations</button>
         </li>
         @endcan
         @can('All Airport')
         <li class="nav-item-inner px-0" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#kt_tab_all_airports" id="allAirportTab" aria-selected="false" role="tab" tabindex="-1">All Airports</button>
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0" data-bs-toggle="tab" href="#kt_tab_all_airports" id="allAirportTab" aria-selected="false" role="tab" tabindex="-1">All Airports</button>
         </li>
         @endcan
     </ul>

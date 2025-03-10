@@ -250,14 +250,14 @@
             @can('Single Airline Flights View')
                 <li class="nav-item-inner" role="presentation">
                     <a role="tab" aria-selected="true" href="#tabactype" data-bs-toggle="tab"
-                        class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
+                        class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0">
                         Flight
                     </a>
                 </li>
             @endcan
             @can('Single Airline Flight Messages View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         role="tab" aria-selected="false" href="#tabmess" data-bs-toggle="tab" tabindex="-1">
                         Flight Messages
                     </a>
@@ -266,7 +266,7 @@
 
             @can('Single Airline Flight PRL View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'PRL') !!} role="tab" aria-selected="false" href="#kt_tab_pane_1"
                         data-bs-toggle="tab" tabindex="-1" id="prl_tab">PRL</a>
                 </li>
@@ -274,7 +274,7 @@
 
             @can('Single Airline Flight PNL View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'PNL') !!} role="tab" aria-selected="false" href="#kt_tab_pane_2"
                         data-bs-toggle="tab" tabindex="-1" id="pnl_tab">PNL</a>
                 </li>
@@ -282,7 +282,7 @@
 
             @can('Single Airline Flight MVT View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, ['MVT', 'MVA', 'DIV']) !!} role="tab" aria-selected="false" id="mvt_tab"
                         href="#kt_tab_pane_3" data-bs-toggle="tab" tabindex="-1">MVT</a>
                 </li>
@@ -290,7 +290,7 @@
 
             @can('Single Airline Flight LDM View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'LDM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_4"
                         data-bs-toggle="tab" tabindex="-1" id="ldm_tab">LDM</a>
                 </li>
@@ -298,7 +298,7 @@
 
             @can('Single Airline Flight LIR View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'LIR') !!} role="tab" aria-selected="false" href="#kt_tab_pane_5"
                         data-bs-toggle="tab" tabindex="-1" id="lir_tab">LIR</a>
                 </li>
@@ -306,7 +306,7 @@
 
             @can('Single Airline Flight LDS View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'LDS') !!} role="tab" aria-selected="false" href="#kt_tab_pane_6"
                         data-bs-toggle="tab" tabindex="-1" id="lds_tab">LDS</a>
                 </li>
@@ -314,7 +314,7 @@
 
             @can('Single Airline Flight NOCTOC View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'NOTOC') !!} role="tab" aria-selected="false" href="#kt_tab_pane_7"
                         data-bs-toggle="tab" tabindex="-1" id="notoc_tab">NOTOC</a>
                 </li>
@@ -322,7 +322,7 @@
 
             @can('Single Airline Flight PAL CAL View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, ['PAL', 'CAL']) !!} role="tab" aria-selected="false" href="#kt_tab_pane_9"
                         data-bs-toggle="tab" tabindex="-1" id="pal_cal_tab">PAL CAL</a>
                 </li>
@@ -330,7 +330,7 @@
 
             @can('Single Airline Flight CPM View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'CPM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_8"
                         data-bs-toggle="tab" tabindex="-1" id="cpm_tab">CPM</a>
                 </li>
@@ -338,7 +338,7 @@
 
             @can('Single Airline Flight PSM View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'PSM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_10"
                         data-bs-toggle="tab" tabindex="-1" id="psm_tab">PSM</a>
                 </li>
@@ -346,7 +346,7 @@
 
             @can('Single Airline Flight PTM View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'PTM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_11"
                         data-bs-toggle="tab" tabindex="-1" id="ptm_tab">PTM</a>
                 </li>
@@ -354,7 +354,7 @@
 
             @can('Single Airline Flight UCM View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'UCM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_12"
                         data-bs-toggle="tab" tabindex="-1" id="ucm_tab">UCM</a>
                 </li>
@@ -362,7 +362,7 @@
 
             @can('Single Airline Flight TPM View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'TPM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_13"
                         data-bs-toggle="tab" tabindex="-1" id="tpm_tab">TPM</a>
                 </li>
@@ -370,7 +370,7 @@
 
             @can('Single Airline Flight CREW View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'CREW') !!} role="tab" aria-selected="false" href="#kt_tab_pane_14"
                         data-bs-toggle="tab" tabindex="-1" id="crew_tab">CREW</a>
                 </li>
@@ -378,7 +378,7 @@
 
             @can('Single Airline Flight ACDM View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'ACDM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_17"
                         data-bs-toggle="tab" tabindex="-1" id="acdm_tab">ACDM</a>
                 </li>
@@ -386,7 +386,7 @@
 
             @can('Single Airline Flight OTHS View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'OTHS') !!} role="tab" aria-selected="false" href="#kt_tab_pane_15"
                         data-bs-toggle="tab" tabindex="-1" id="oths_tab">OTHS</a>
                 </li>
@@ -394,7 +394,7 @@
 
             @can('Single Airline Flight SOD View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'SOD') !!} role="tab" aria-selected="false" href="#kt_tab_pane_16"
                         data-bs-toggle="tab" tabindex="-1" id="sod_tab">SOD</a>
                 </li>

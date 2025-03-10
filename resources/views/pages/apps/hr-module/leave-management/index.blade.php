@@ -17,7 +17,7 @@
         @can('Entitlements View')
             <li class="nav-item-inner px-0" role="presentation">
                 <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
                     id="entitlementTab" data-bs-toggle="tab" href="#tabEntitlements" aria-selected="true" role="tab"
                     tabindex="-1">
                     Entitlements</button>
@@ -26,7 +26,7 @@
 
         @can('Leave Requests View')
             <li class="nav-item-inner px-0" role="presentation">
-                <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
                     id="leaveRequestTab" data-bs-toggle="tab" href="#tabLeaveRequest" aria-selected="false" role="tab"
                     tabindex="-1">
                     Leave Requests</button>

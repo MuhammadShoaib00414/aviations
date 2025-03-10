@@ -11,7 +11,7 @@
     @endCan
 
 </div>
-<ul class="nav nav-tabs nav-line-tabs" id="myTab" role="tablist">
+<ul class="nav nav-tabs nav-line-tabs ps-5" id="myTab" role="tablist">
     @can('Services List View')
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="true" ref="#tablists" data-bs-toggle="tab"

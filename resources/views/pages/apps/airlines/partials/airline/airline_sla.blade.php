@@ -66,7 +66,7 @@
     </div>
 @endif
 
-<ul class="nav nav-tabs nav-line-tabs" id='airport-filter' role="tablist" style="border-bottom: none;">
+<ul class="nav nav-tabs nav-line-tabs ps-3" id='airport-filter' role="tablist" style="border-bottom: none;">
     <div class="d-flex w-50">
         {{-- <span role="presentation" class="mr-3 nav-item-inner">
             @can('Airline Detail All Airports')
@@ -681,7 +681,7 @@
 
 <div class="modal fade" id="serviceSettingModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-dialog modal-xl" role="document">
         <div class="modal-content bg-light">
             <form method="POST" id="serviceSettingForm">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -689,7 +689,8 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Aircraft Configuration
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-toggle="modal" data-bs-target="#editservicesSla">
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-toggle="modal"
+                        data-bs-target="#editservicesSla">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -737,45 +738,86 @@
                                 <label class="user-label">Staff Minimum</label>
                             </div>
                         </div>
-                        <div class="col-2 mt-3">
-                            <div class="input-group">
-                                <input type="" min="0" name="[]" autocomplete="off"
-                                    class="input rounded h-25px" value="">
-                                <label class="user-label">Report Time</label>
+                        <div class="col-lg-2 col-sm-6 mt-3">
+                            <div class=" d-flex">
+                                <label class="w-100px">Report Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-2 mt-3">
-                            <div class="input-group">
-                                <input type="" min="0" name="[]" autocomplete="off"
-                                    class="input rounded h-25px" value="">
-                                <label class="user-label">Release Time</label>
+                        <div class="col-lg-2 col-sm-6 mt-3">
+                            <div class=" d-flex">
+                                <label class="w-100px">Release Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-2 mt-1 px-0 d-flex align-items-center">
-                            <button type="button"
-                                class="button  px-2  border-0 bg-transparent aircraft_type_add_more">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                    <path
-                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                        stroke-width="1.5"></path>
-                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                </svg>
-                            </button>
-                            <button type="button" class="button border-0 bg-transparent px-0 aircraft_type_remove">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                </svg>
-                            </button>
-                            <button class="submitButton my-0 text-nowrap" data-bs-toggle="collapse"
-                            data-bs-target="#collapseConfig"
-                            aria-expanded="false"
-                            aria-controls="collapseConfig" type="button">Config</button>
+                        <div class="col-lg-2 col-sm-6 mt-1">
+                            <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
+                                <button type="button" class="button  px-2  border-0 bg-transparent">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                        <path
+                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                            stroke-width="1.5"></path>
+                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                    </svg>
+                                </button>
+                                <button type="button" class="button border-0 bg-transparent px-0 ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                    </svg>
+                                </button>
+                                <button class="submitButton my-0 text-nowrap" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseConfig" aria-expanded="false"
+                                    aria-controls="collapseConfig" type="button">Config</button>
+                            </div>
                         </div>
                     </div>
-                    <div class="row ps-5 collapse"
-                    id="collapseConfig">
+                    <div class="row ps-5 collapse" id="collapseConfig">
                         <div class="col-lg-2 mt-3">
                             <div class="input-group">
                                 <input type="number" min="0" name="staff_required[]" autocomplete="off"
@@ -783,37 +825,80 @@
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
-                        <div class="col-2 mt-3">
-                            <div class="input-group">
-                                <input type="" min="0" name="[]" autocomplete="off"
-                                    class="input rounded h-25px" value="">
-                                <label class="user-label">Report Time</label>
+                        <div class="col-lg-2 col-sm-6 mt-3">
+                            <div class=" d-flex">
+                                <label class="w-100px">Report Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-2 mt-3">
-                            <div class="input-group">
-                                <input type="" min="0" name="[]" autocomplete="off"
-                                    class="input rounded h-25px" value="">
-                                <label class="user-label">Release Time</label>
+                        <div class="col-lg-2 col-sm-6 mt-3">
+                            <div class=" d-flex">
+                                <label class="w-100px">Release Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-2 mt-3 px-0 d-flex">
-                            <button type="button"
-                                class="button  px-2  border-0 bg-transparent aircraft_type_add_more">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                    <path
-                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                        stroke-width="1.5"></path>
-                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                </svg>
-                            </button>
-                            <button type="button" class="button border-0 bg-transparent px-0 aircraft_type_remove">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                </svg>
-                            </button>
+                        <div class="col-lg-2 col-sm-6 mt-1">
+                            <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
+                                <button type="button" class="button  px-2  border-0 bg-transparent ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                        <path
+                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                            stroke-width="1.5"></path>
+                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                    </svg>
+                                </button>
+                                <button type="button" class="button border-0 bg-transparent px-0 ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
                         <hr class="mt-4">
                     </div>
@@ -829,46 +914,342 @@
                         </div>
                     </div>
                     <div class="row ps-6">
-                        <div class="col-lg-3 px-0 d-flex align-items-center">
+                        <div class="col-lg-2">
+                            <div class="d-flex align-items-center">
                             <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
                                 id="wide_body" value="Wide Body">
                             <span class="fs-7 ms-2 bg-transparent text-dark" for="wide_body">Wide Body</span>
+                            </div>
                         </div>
-                        <div class="col-lg-3">
+                        <div class="col-lg-2 col-sm-6">
                             <div class="input-group">
                                 <input type="number" name="wb_staff_required" autocomplete="off"
                                     class="input rounded h-25px" value="" min="0">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
-                        <div class="col-lg-3">
+                        <div class="col-lg-2 col-sm-6">
                             <div class="input-group">
                                 <input type="number" name="wb_staff_minimum" autocomplete="off"
                                     class="input rounded h-25px" value="" min="0">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
                         </div>
+                        <div class="col-lg-2 col-sm-6">
+                            <div class=" d-flex">
+                                <label class="w-100px">Report Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6">
+                            <div class=" d-flex">
+                                <label class="w-100px">Release Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6">
+                            <button class="submitButton my-0 text-nowrap float-end" data-bs-toggle="collapse"
+                                data-bs-target="#collapseConfig2" aria-expanded="false"
+                                aria-controls="collapseConfig2" type="button">Config</button>
+                        </div>
+                    </div>
+                    <div class="row ps-5 collapse" id="collapseConfig2">
+                        <div class="col-lg-2 mt-3">
+                            <div class="input-group">
+                                <input type="number" min="0" name="staff_required[]" autocomplete="off"
+                                    class="input rounded h-25px" value="">
+                                <label class="user-label">Staff Required</label>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 mt-3">
+                            <div class=" d-flex">
+                                <label class="w-100px">Report Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 mt-3">
+                            <div class=" d-flex">
+                                <label class="w-100px">Release Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 mt-1">
+                            <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
+                                <button type="button" class="button  px-2  border-0 bg-transparent ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                        <path
+                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                            stroke-width="1.5"></path>
+                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                    </svg>
+                                </button>
+                                <button type="button" class="button border-0 bg-transparent px-0 ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <hr class="mt-4">
                     </div>
                     <div class="row mt-3 ps-6">
-                        <div class="col-lg-3 px-0 d-flex align-items-center">
+                        <div class="col-lg-2 col-sm-6">
+                            <div class="d-flex align-items-center">
                             <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
                                 id="narrow_body" value="Narrow Body">
                             <span class="fs-7 ms-2 bg-transparent text-dark" for="narrow_body">Narrow Body</span>
+                            </div>
                         </div>
-                        <div class="col-lg-3">
+                        <div class="col-lg-2 col-sm-6">
                             <div class="input-group">
                                 <input type="number" name="nb_staff_required" autocomplete="off"
                                     class="input rounded h-25px" value="" min="0">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
-                        <div class="col-lg-3">
+                        <div class="col-lg-2 col-sm-6">
                             <div class="input-group">
                                 <input type="number" name="nb_staff_minimum" autocomplete="off"
                                     class="input rounded h-25px" value="" min="0">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
                         </div>
+                        <div class="col-lg-2 col-sm-6">
+                            <div class=" d-flex">
+                                <label class="w-100px">Report Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6">
+                            <div class=" d-flex">
+                                <label class="w-100px">Release Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6">
+                            <button class="submitButton my-0 text-nowrap float-end" data-bs-toggle="collapse"
+                                data-bs-target="#collapseConfig3" aria-expanded="false"
+                                aria-controls="collapseConfig3" type="button">Config</button>
+                        </div>
+                    </div>
+                    <div class="row ps-5 collapse" id="collapseConfig3">
+                        <div class="col-lg-2 mt-3">
+                            <div class="input-group">
+                                <input type="number" min="0" name="staff_required[]" autocomplete="off"
+                                    class="input rounded h-25px" value="">
+                                <label class="user-label">Staff Required</label>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 mt-3">
+                            <div class=" d-flex">
+                                <label class="w-100px">Report Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 mt-3">
+                            <div class=" d-flex">
+                                <label class="w-100px">Release Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 mt-1">
+                            <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
+                                <button type="button" class="button  px-2  border-0 bg-transparent ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                        <path
+                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                            stroke-width="1.5"></path>
+                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                    </svg>
+                                </button>
+                                <button type="button" class="button border-0 bg-transparent px-0 ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <hr class="mt-4">
                     </div>
                     <div class="row mt-5">
                         <div class="col-3 px-0 mt-2">
@@ -881,29 +1262,86 @@
                         </div>
                     </div>
                     <div class="row ps-6 mb-2">
-                        <div class="col-lg-3 ps-0">
+                        <div class="col-lg-2 col-sm-6 ps-0">
                             <div class="input-group">
                                 <input type="number" name="passengers[]" autocomplete="off" class="input rounded"
                                     value="" min="0">
                                 <label class="user-label">No of Booked Passengers</label>
                             </div>
                         </div>
-                        <div class="col-lg-3">
+                        <div class="col-lg-2 col-sm-6">
                             <div class="input-group">
                                 <input type="number" name="p_staff_required[]" autocomplete="off"
                                     class="input rounded" value="" min="0">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
-                        <div class="col-lg-3">
+                        <div class="col-lg-2 col-sm-6">
                             <div class="input-group">
                                 <input type="number" name="p_staff_minimum[]" autocomplete="off"
                                     class="input rounded" value="" min="0">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
                         </div>
-                        <div class="col-2 px-0 d-flex">
-                            <button type="button" class="button  px-2  border-0 bg-transparent addMoreBookedLoad"
+                        <div class="col-lg-2 col-sm-6">
+                            <div class=" d-flex">
+                                <label class="w-100px">Report Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6">
+                            <div class=" d-flex">
+                                <label class="w-100px">Release Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6">
+                            <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
+                                <button type="button" class="button  px-2  border-0 bg-transparent addMoreBookedLoad"
                                 fdprocessedid="n74smr">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                     <path
@@ -920,13 +1358,103 @@
                                         d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
                                 </svg>
                             </button>
+                                <button class="submitButton my-0 text-nowrap" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseConfig4" aria-expanded="false"
+                                    aria-controls="collapseConfig4" type="button">Config</button>
+                            </div>
                         </div>
+                    </div>
+                    <div class="row ps-5 collapse" id="collapseConfig4">
+                        <div class="col-lg-2 mt-3">
+                            <div class="input-group">
+                                <input type="number" min="0" name="staff_required[]" autocomplete="off"
+                                    class="input rounded h-25px" value="">
+                                <label class="user-label">Staff Required</label>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 mt-3">
+                            <div class=" d-flex">
+                                <label class="w-100px">Report Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 mt-3">
+                            <div class=" d-flex">
+                                <label class="w-100px">Release Time</label>
+                                <input type="" min="0" name="" id=""
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="optionss mt-2 align-items-center">
+                                <div class="form-check form-check-inline h-20px mx-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="" id="" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="">After Arrival</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 mt-1">
+                            <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
+                                <button type="button" class="button  px-2  border-0 bg-transparent ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                        <path
+                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                            stroke-width="1.5"></path>
+                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                    </svg>
+                                </button>
+                                <button type="button" class="button border-0 bg-transparent px-0 ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <hr class="mt-4">
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
                     <button type="button"
                         class="submitButton submitButton-info d-flex justify-content-between align-items-center"
-                        data-bs-toggle="modal" data-bs-target="#editservicesSla"><i class="fa-arrow-left fa-solid"></i>
+                        data-bs-toggle="modal" data-bs-target="#editservicesSla"><i
+                            class="fa-arrow-left fa-solid"></i>
                         Back</button>
                     <button type="submit"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
@@ -937,8 +1465,8 @@
     </div>
 </div>
 
-<div class="modal fade" id="serviceSettingEditModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-    aria-hidden="true">
+<div class="modal fade" id="serviceSettingEditModal" tabindex="-1" role="dialog"
+    aria-labelledby="toddlersLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">
             <form method="POST" id="serviceSettingEditForm">
