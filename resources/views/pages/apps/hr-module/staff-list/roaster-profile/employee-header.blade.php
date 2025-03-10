@@ -293,14 +293,14 @@
             <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a href="/hr/staff/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}/edit#useradd-Readnsign"
-                       class="{{ request()->is('hr/staff/*/edit*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                       class="{{ request()->is('hr/staff/*/edit*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 ">
                         {{ __('General Info') }}
                     </a>
                 </li>
                 @can('Staff List Service')
                 <li class="nav-item-inner" role="presentation">
                     <a href="/staff-service/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                       class="{{ request()->is('staff-service/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                       class="{{ request()->is('staff-service/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 ">
                         {{ __('Services') }}
                     </a>
                 </li>
@@ -308,7 +308,7 @@
                 @can('Staff List License Approvals')
                 <li class="nav-item-inner" role="presentation">
                     <a href="/hr/license-approvals/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                       class="{{ request()->is('hr/license-approvals/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                       class="{{ request()->is('hr/license-approvals/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 ">
                         {{ __('License Approvals') }}
                     </a>
                 </li>
@@ -317,7 +317,7 @@
 
                 <li class="nav-item-inner" role="presentation">
                     <a href="/hr/my-leave/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                       class="{{ request()->is('hr/my-leave/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                       class="{{ request()->is('hr/my-leave/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 ">
                         {{ __(' Leave Information') }}
                     </a>
                 </li>

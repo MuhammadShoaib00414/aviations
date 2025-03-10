@@ -59,7 +59,7 @@
             @foreach ($handling_airports as $index => $handling_airport)
                 <span role="presentation" class="mr-3 nav-item-inner ms-1">
                     <a role="tab" aria-selected="{{ $index == 0 ? 'true' : 'false' }}" href="javascript:void(0)"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  filter-anchor airport-tab {{ $index == 0 ? 'active' : '' }}"
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0  filter-anchor airport-tab {{ $index == 0 ? 'active' : '' }}"
                         data-airport-id="{{ $handling_airport->id }}" data-airline-id="{{ $airline->id }}"
                         id="airport-tab-{{ $handling_airport->id }}">
                         {{ $handling_airport->iata_code }}

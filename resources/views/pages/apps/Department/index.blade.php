@@ -40,7 +40,7 @@
         <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
             @can('Department View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0
                 {{ Request::is('departments') ? 'active' : '' }}"
                         href="{{ url('departments') }}">
                         Department
@@ -49,7 +49,7 @@
             @endcan
             @can('Organization View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         href="{{ url('department-organisation') }}">
                         Organization
                     </a>
@@ -57,7 +57,7 @@
             @endcan
             @can('Positions View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         href="{{ url('department-positions') }}">
                         Positions
                     </a>
@@ -65,7 +65,7 @@
             @endcan
             @can('Leave Hierarchy View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         href="{{ url('leave-hierarchy') }}">
                         Leave Hierarchy
                     </a>
@@ -73,7 +73,7 @@
             @endcan
             @can('Leave Type View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         href="{{ url('leave-type') }}">
                         Leave Type
                     </a>
@@ -81,7 +81,7 @@
             @endcan
             @can('Departments Public Holiday View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         href="{{ url('public-holiday') }}">
                         Public Holiday
                     </a>
@@ -89,7 +89,7 @@
             @endcan
             @can('Departments Shifts View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         href="{{ url('Shifts') }}">
                         Shifts
                     </a>

@@ -17,7 +17,7 @@
             @can('License List View')
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active "
                         data-bs-toggle="tab" href="#tablist" aria-selected="true" role="tab" tabindex="-1">
                         List</button>
                 </li>
@@ -26,7 +26,7 @@
             @can('License Airline View')
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         data-bs-toggle="tab" href="#tabairline" aria-selected="false" role="tab" tabindex="-1">
                         Airline</button>
                 </li>
@@ -35,7 +35,7 @@
             @can('License Airport View')
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         data-bs-toggle="tab" href="#tabairport" aria-selected="false" role="tab" tabindex="-1">
                         Airport</button>
                 </li>
@@ -44,7 +44,7 @@
             @can('License GSRM View')
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         data-bs-toggle="tab" href="#tabgsrm" aria-selected="false" role="tab" tabindex="-1">
                         GSRM</button>
                 </li>
@@ -53,7 +53,7 @@
             @can('License Others View')
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         data-bs-toggle="tab" href="#tabothers" aria-selected="false" role="tab" tabindex="-1">
                         Others</button>
                 </li>

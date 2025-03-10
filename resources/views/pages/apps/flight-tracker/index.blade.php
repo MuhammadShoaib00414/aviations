@@ -13,7 +13,6 @@
                 margin-top: 0.15rem;
                 font-weight: 500;
             }
-
             .input:focus~label,
             input:valid~label,
             select:valid~label,
@@ -194,14 +193,14 @@
             <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active "
                         data-bs-toggle="tab" href="#flights" aria-selected="true" role="tab" tabindex="-1">
                         Flights</button>
                 </li>
                 @can('Flights Messages View')
                     <li class="nav-item-inner px-0" role="presentation">
                         <button
-                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
                             data-bs-toggle="tab" href="#flightMessagesTab" aria-selected="false" role="tab"
                             tabindex="-1"> Flight Messages</button>
                     </li>
@@ -211,7 +210,7 @@
             <div class="tab-content">
                 <div class="tab-pane show active" id="flights" role="tabpanel">
 
-                    <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+                    <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
                         <li class="nav-item-inner ms-2" role="presentation">
                             <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative active"
                                 role="tab" aria-selected="false" href="#allFlightsTab" data-bs-toggle="tab"

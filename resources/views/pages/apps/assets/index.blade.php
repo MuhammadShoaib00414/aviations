@@ -31,34 +31,34 @@
             <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a role="tab" aria-selected="false" href="#Staff-Assets" data-bs-toggle="tab"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
                         tabindex="-1">Staff Assets
                     </a>
                 </li>
                 <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" href="#Equipments" data-bs-toggle="tab"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         tabindex="-1">
                         Equipments
                     </a>
                 </li>
                 {{-- <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" href="#AllAssets" data-bs-toggle="tab"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         tabindex="-1">
                         All
                     </a>
                 </li> --}}
                 <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" href="#AssetType" data-bs-toggle="tab"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         tabindex="-1">
                         Asset Type
                     </a>
                 </li>
                 <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" href="#EquipmentType" data-bs-toggle="tab"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         tabindex="-1">
                         Equipment Type
                     </a>

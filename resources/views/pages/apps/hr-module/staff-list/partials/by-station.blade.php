@@ -1,5 +1,5 @@
-<ul class="nav nav-tabs nav-line-tabs" role="tablist">
-    <li class="nav-item-inner" role="presentation">
+<ul class="nav nav-tabs nav-line-tabs ps-6" role="tablist">
+    <li class="nav-item-inner cursor-pointer" role="presentation">
         <a role="tab" aria-selected="true" href="#byStation_all" data-bs-toggle="tab"
            class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative active"
            tabindex="-1"> All
@@ -8,7 +8,7 @@
     </li>
 
     @foreach ($airports as $id => $iata_code)
-        <li class="nav-item-inner ms-1" role="presentation">
+        <li class="nav-item-inner cursor-pointer ms-1" role="presentation">
             <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative filter-airport"
                role="tab" aria-selected="false" data-id="{{ $id }}">
                 {{ $iata_code }}

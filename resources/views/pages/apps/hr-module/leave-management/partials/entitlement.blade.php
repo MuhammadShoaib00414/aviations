@@ -1,4 +1,4 @@
-<ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
+<ul class="nav nav-tabs nav-line-tabs mt-2 ps-6" role="tablist">
     <li class="nav-item-inner" role="presentation">
         <a class="active nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative" role="tab"
             aria-selected="true" href="{{ url('/hr/leave-management') }}">
