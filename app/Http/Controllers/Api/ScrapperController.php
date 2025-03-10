@@ -16,25 +16,39 @@ class ScrapperController extends Controller
 {
 	public function getFlight(Request $request)
 	{
-		$flight = Flight::where('scrapper_failed', 0)
-                ->whereNotNull('airline_id')
-                ->where(function($query) {
-                    $query->where('departure_airport_id', '')
-                            ->orWhere('departure_airport_id', 0)
-                            ->orWhere('departure_airport_id', null)
-                            ->orWhere('arrival_airport_id', '')
-                            ->orWhere('arrival_airport_id', 0)
-                            ->orWhere('arrival_airport_id', null)
-                            ->orWhereNull('std')
-                            ->orWhereNull('abn')
-                            ->orWhereNull('sta')
-                            ->orWhereNull('tdn');
-                })
-                ->where('scheduled_arrival_time', '>=', Carbon::now()->subDays(1)->toDateTimeString())
-                ->whereDoesntHave('sector_ldm')
-                // ->inRandomOrder()
-                // ->where('id',49794)
-                ->first();
+		// $flight = Flight::where('scrapper_failed', 0)
+        //         ->whereNotNull('airline_id')
+        //         ->where(function($query) {
+        //             $query->where('departure_airport_id', '')
+        //                     ->orWhere('departure_airport_id', 0)
+        //                     ->orWhere('departure_airport_id', null)
+        //                     ->orWhere('arrival_airport_id', '')
+        //                     ->orWhere('arrival_airport_id', 0)
+        //                     ->orWhere('arrival_airport_id', null)
+        //                     ->orWhereNull('std')
+        //                     ->orWhereNull('abn')
+        //                     ->orWhereNull('sta')
+        //                     ->orWhereNull('tdn');
+        //         })
+        //         ->where('scheduled_arrival_time', '>=', Carbon::now()->subDays(1)->toDateTimeString())
+        //         ->whereDoesntHave('sector_ldm')
+        //         ->orderBy('scheduled_departure_time','ASC')
+        //         ->first();
+
+        $flight = Flight::where('scrapper_failed', 0)
+            ->whereNotNull('airline_id')
+            ->where(function ($query) {
+                $query->whereIn('departure_airport_id', ['', 0, null])
+                      ->orWhereIn('arrival_airport_id', ['', 0, null])
+                      ->orWhereNull('std')
+                      ->orWhereNull('abn')
+                      ->orWhereNull('sta')
+                      ->orWhereNull('tdn');
+            })
+            ->where('scheduled_arrival_time', '>=', Carbon::now()->subDay()->toDateTimeString())
+            ->whereDoesntHave('sector_ldm')
+            ->orderBy('scheduled_departure_time', 'ASC')
+            ->first();
 
         return response()->json($flight);
 	}    
