@@ -322,7 +322,6 @@ class EquipmentsController extends Controller
     public function EquipmentAssign(Request $request){
 
         try {
-
             $validated = $request->validate([
                 'equipment_id' => 'required|exists:equipments,id',
                 'asset_location' => 'nullable|string',
