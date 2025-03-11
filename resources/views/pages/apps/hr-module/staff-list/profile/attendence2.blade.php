@@ -12,14 +12,14 @@
             <div class="row">
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
-                <div class="col-lg-2 col-sm-6">
+                <div class="col-lg-2 col-sm-6 mt-3">
                     <label class="ps-2 mb-0 w-50px">From</label>
                     <div class="input-group">
                         <input type="text" id="from_date" name="from_date" autocomplete="off"
                                class="datetimepicker-input input rounded h-25px">
                     </div>
                 </div>
-                <div class="col-lg-2 col-sm-6">
+                <div class="col-lg-2 col-sm-6 mt-3">
                     <label class="ps-2 mb-0 w-50px">To</label>
                     <div class="input-group">
                         <input type="text" id="to_date" name="to_date" autocomplete="off"
@@ -30,7 +30,7 @@
             </div>
 
         </div>
-        <div class="card-footer p-3">
+        <div class="card-footer p-1">
             <div class="col-sm-12 mt-1 ">
                 <div class="d-flex justify-content-end pe-6">
                     <button type="button" id="resetFilter"
@@ -48,7 +48,7 @@
 
     <div class="row mt-2">
 
-        <div class="col-sm-5 mt-1 pe-4">
+        <div class="col mt-1 pe-4">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
