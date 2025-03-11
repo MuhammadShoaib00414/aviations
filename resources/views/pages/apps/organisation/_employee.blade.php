@@ -10,7 +10,7 @@
         position: absolute;
         left: -1rem;
         top: -6rem;
-        bottom: 4.5rem;
+        bottom: 5.0rem;
         width: 4px;
         background-color: #3B82F6;
     }

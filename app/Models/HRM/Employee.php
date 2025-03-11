@@ -77,13 +77,22 @@ class Employee extends Model
     {
         return $this->belongsTo(Position::class, 'designation_id');
     }
+    // public function subordinates()
+    // {
+    //     return $this->hasMany(Employee::class, 'designation_id')
+    //         ->whereHas('designation', function ($query) {
+    //             $query->where('parent_id', $this->designation_id);
+    //         });
+    // }
+
     public function subordinates()
-    {
-        return $this->hasMany(Employee::class, 'designation_id')
-            ->whereHas('designation', function ($query) {
-                $query->where('parent_id', $this->designation_id);
-            });
-    }
+{
+    return $this->hasMany(Employee::class, 'designation_id')
+        ->whereHas('designation', function ($query) {
+            $query->where('parent_id', $this->designation_id);
+        })
+        ->where('airport_id', $this->airport_id); // Automatically filter by the same airport
+}
     public function designationhierarchy()
     {
         return $this->belongsTo(Position::class, 'designation_id');
