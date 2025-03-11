@@ -107,7 +107,7 @@
                 <div class="row">
                     <h4 class="text-muted">Filter Criteria</h4>
                     <hr class="m-0">
-                    <div class="col-lg-2 col-sm-6 mx-2 mt-4 ">
+                    <div class="col-lg-2 col-sm-6 mt-4 ">
                         <label class="mb-0 ps-2 w-60px" for="airline_id">Airline</label>
                         <select autocomplete="off" class="input rounded" name="airline_id" data-close-on-select="false"
                             data-placeholder="Select Airline" data-allow-clear="true" id="airline_id"
@@ -124,7 +124,7 @@
                         </select>
                     </div>
 
-                    <div class="col-lg-2 col-sm-6 mx-2 mt-4  ">
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-7">
                         <label class="mb-0 ps-2 w-60px" for="airport_id">Airport</label>
                         <select class="input rounded h-25px" id="airport_id" name="airport_id"
                             data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
@@ -138,7 +138,7 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-lg-2 col-sm-6 mx-2 mt-4 col-md-2">
+                    <div class="col-lg-2 col-sm-6 mt-4 col-md-2">
                         <div>
                             <label class=" fs-7 ms-3 mb-0 mt-1 ms-9" for="flight_no">Flight Number</label>
                         </div>
@@ -152,18 +152,18 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-2 col-sm-6 mx-2 mt-4 ">
+                    <div class="col-lg-2 col-sm-6 mt-4">
                         <div>
                             <label class=" fs-7 my-0 ms-9" for="start_date">From</label>
                         </div>
                         <div class="d-flex">
-                            <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                            <input id="start_date" name="start_date" class="datepicker  input  rounded h-25px ms-2  "
+                            <input class="form-check-input w-17px h-15px mt-1-3 me-2" type="radio">
+                            <input id="start_date" name="start_date" class="datepicker  input  rounded h-25px"
                                 value="{{ $startDate ?? date('Y-m-d') }}">
                         </div>
                     </div>
 
-                    <div class="col-lg-2 col-sm-6 mx-2 mt-4   ">
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-7">
                         <label class="my-0 ps-2" for="end_date">To </label>
                         <input id="end_date" name="end_date" class="datepicker input  rounded h-25px"
                             value="{{ $endDate ?? date('Y-m-d') }}">

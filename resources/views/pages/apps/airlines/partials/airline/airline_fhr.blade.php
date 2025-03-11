@@ -68,7 +68,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col-lg-2 col-sm-6 mt-4 ">
+                    <div class="col-lg-2 col-sm-6 mt-4 pe-lg-0 ">
                         <div>
                             <label class=" fs-7 my-0 ms-lg-9 ms-2">From</label>
                         </div>
@@ -78,12 +78,12 @@
                             <input id="fromDate" class="datepicker input rounded h-25px ms-2" name="fromDate">
                         </div>
                     </div>
-                    <div class="col-lg-2 col-sm-6 mt-4   ">
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-6">
                         <label class="my-0 ms-2">To </label>
                         <input id="toDate" class="datepicker input  rounded h-25px" name="toDate">
                     </div>
 
-                    <div class="col-lg-2 col-sm-6 mt-4">
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-6">
                         <div>
                             <label class="fs-7 my-0 ms-2">Period</label>
                         </div>
@@ -99,7 +99,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col-lg-2 col-sm-6 mt-4">
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-6">
                         <div>
                             <label class="fs-7 my-0 ms-2">Month</label>
                         </div>
@@ -137,7 +137,7 @@
                         $lastYear = $currentYear - 1;
                         $secondlastYear = $currentYear - 2;
                     @endphp
-                    <div class="col-lg-2 col-sm-6 mt-4">
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-6">
                         <div>
                             <label class="fs-7 my-0 ms-lg-9 ms-2">Year</label>
                         </div>
