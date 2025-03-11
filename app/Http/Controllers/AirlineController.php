@@ -5679,10 +5679,16 @@ class AirlineController extends Controller
             ->get();
         $airports = Airport::where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
         // dd($services);
-
+        $direction = 'airline';
+        if ($request->has('sort_column') && $request->sort_column === 'airport') {
+            $direction = $request->sort_direction ?? 'asc';
+            $airports = $airports->sortBy('iata_code', SORT_REGULAR, $direction === 'desc');
+            // dd($request->all());
+        }
         $records = [];
         $rowIndex = 0;
         $airportCount = 0;
+        if($direction == 'airline'){
         foreach ($airlines as $airline) {
             $validAirportRows = [];
             $first = true;
@@ -5692,12 +5698,12 @@ class AirlineController extends Controller
                 }
                 $row = [
                     'DT_RowIndex' => '',
-                    'id' => $airline->id,
+                    'id' => null,
                     'name' => $airline->name,
-                    'iata' => $airline->iata,
-                    'icao' => $airline->icao,
+                    'iata' => null,
+                    'icao' => null,
                     'airport' => '<div class="d-flex"><p class="w-30px">' . $airport->iata_code . '</p> | <p class="ms-1">' . $airport->icao_code . '</p></div>',
-                    'picture' => asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png')),
+                    'picture' => null,
                     'rowspan' => 0
                 ];
                 $first = false;
@@ -5722,28 +5728,85 @@ class AirlineController extends Controller
                 }
             }
 
-            // if (count($validAirportRows) > 0) {
-            //     $rowIndex++;
-            //     $validAirportRows[0]['DT_RowIndex'] = $rowIndex;
-            //     $validAirportRows[0]['id'] = $airline->id;
-            //     // $validAirportRows[0]['name'] = $airline->name;
-            //     $validAirportRows[0]['iata'] = $airline->iata;
-            //     $validAirportRows[0]['icao'] = $airline->icao;
-            //     $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
-            //     $validAirportRows[0]['rowspan'] = count($validAirportRows);
-
-            //     $records = array_merge($records, $validAirportRows);
-            // }
             if (count($validAirportRows) > 0) {
-                foreach ($validAirportRows as $index => &$row) {
-                    $row['DT_RowIndex'] = $rowIndex + $index + 1; // Assign index dynamically
-                }
-                unset($row); // Unset reference to avoid unexpected behavior
-            
+                $rowIndex++;
+                $validAirportRows[0]['DT_RowIndex'] = $rowIndex;
+                $validAirportRows[0]['id'] = $airline->id;
+                // $validAirportRows[0]['name'] = $airline->name;
+                $validAirportRows[0]['iata'] = $airline->iata;
+                $validAirportRows[0]['icao'] = $airline->icao;
+                $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
+                $validAirportRows[0]['rowspan'] = count($validAirportRows);
+
                 $records = array_merge($records, $validAirportRows);
-                $rowIndex += count($validAirportRows); // Update rowIndex for next airline
             }
+
         }
+        }else{
+            foreach ($airlines as $airline) {
+                $validAirportRows = [];
+                $first = true;
+                foreach ($airports as $airport) {
+                    if ($first) {
+                        $airportCount++;
+                    }
+                    $row = [
+                        'DT_RowIndex' => '',
+                        'id' => $airline->id,
+                        'name' => $airline->name,
+                        'iata' => $airline->iata,
+                        'icao' => $airline->icao,
+                        'airport' => '<div class="d-flex"><p class="w-30px">' . $airport->iata_code . '</p> | <p class="ms-1">' . $airport->icao_code . '</p></div>',
+                        'picture' => asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png')),
+                        'rowspan' => 0
+                    ];
+                    $first = false;
+                    $hasAssignedService = false;
+    
+                    // Add checkboxes for each service and check if any service is assigned
+                    foreach ($services as $service) {
+                        $assigned = $airline->airlineSlas()
+                            ->where('service_id', $service->id)
+                            ->where('airport_id', $airport->id)
+                            ->exists();
+                        $row['service_' . $service->id] = $assigned ? true : false;
+    
+                        if ($assigned) {
+                            $hasAssignedService = true;
+                        }
+                    }
+    
+                    // Only add the row if at least one service is assigned
+                    if ($hasAssignedService) {
+                        $validAirportRows[] = $row;
+                    }
+                }
+    
+                // if (count($validAirportRows) > 0) {
+                //     $rowIndex++;
+                //     $validAirportRows[0]['DT_RowIndex'] = $rowIndex;
+                //     $validAirportRows[0]['id'] = $airline->id;
+                //     // $validAirportRows[0]['name'] = $airline->name;
+                //     $validAirportRows[0]['iata'] = $airline->iata;
+                //     $validAirportRows[0]['icao'] = $airline->icao;
+                //     $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
+                //     $validAirportRows[0]['rowspan'] = count($validAirportRows);
+    
+                //     $records = array_merge($records, $validAirportRows);
+                // }
+                if (count($validAirportRows) > 0) {
+                    foreach ($validAirportRows as $index => &$row) {
+                        $row['DT_RowIndex'] = $rowIndex + $index + 1; // Assign index dynamically
+                    }
+                    unset($row); // Unset reference to avoid unexpected behavior
+                
+                    $records = array_merge($records, $validAirportRows);
+                    $rowIndex += count($validAirportRows); // Update rowIndex for next airline
+                }
+            }
+    }
+
+
         // dd($records);
         $tableHtml = view('pages.apps.airlines.table.airline_service', compact('services', 'records'))->render();
         return response()->json(['html' => $tableHtml]);
