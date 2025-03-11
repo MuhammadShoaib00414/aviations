@@ -10,7 +10,7 @@
         position: absolute;
         left: -1rem;
         top: -6rem;
-        bottom: 4.6rem;
+        bottom: 4.5rem;
         width: 4px;
         background-color: #3B82F6;
     }
@@ -45,10 +45,10 @@
         <div class="flex items-center space-x-6">
             <!-- Employee Image -->
             <div class="relative">
-                <img src="{{ asset('assets/img/team-2.jpg') }}" alt="Employee Picture"
+                <img src="{{ asset($employee->user?->profile_photo_path ?? 'assets/media/avatars/blank.png') }}" alt="Employee Picture"
                     class="w-16 h-16 rounded-full object-cover border-4 border-blue-100">
+                    
             </div>
-
             <!-- Employee Details -->
             <div>
                 <h2 class="font-bold text-xl text-gray-800">{{ $employee->name }}</h2>
@@ -58,6 +58,10 @@
                 <p class="text-sm text-gray-600 mt-1">
                     <span class="font-medium">Department:</span>
                     {{ $employee->departmenthierarchy?->name ?? 'No Department' }}
+                </p>
+                <p class="text-sm text-gray-600 mt-1">
+                    <span class="font-medium">Airport:</span>
+                    {{ $employee->airport?->iata_code ?? 'No Airport' }}
                 </p>
             </div>
         </div>

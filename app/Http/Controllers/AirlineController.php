@@ -5700,8 +5700,8 @@ class AirlineController extends Controller
                     'DT_RowIndex' => '',
                     'id' => null,
                     'name' => $airline->name,
-                    'iata' => null,
-                    'icao' => null,
+                    'iata' => $airline->iata,
+                    'icao' => $airline->icao,
                     'airport' => '<div class="d-flex"><p class="w-30px">' . $airport->iata_code . '</p> | <p class="ms-1">' . $airport->icao_code . '</p></div>',
                     'picture' => null,
                     'rowspan' => 0

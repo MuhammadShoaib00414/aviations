@@ -5,21 +5,51 @@ namespace App\Http\Controllers;
 use App\Models\Position;
 use App\Models\HRM\Employee;
 use Illuminate\Http\Request;
+use App\Models\Admin\Department;
 
 class hierarchyController extends Controller
 {
-    public function hierarchy()
+    public function hierarchy(Request $request)
     {
+        if($request){
+            // dd($request->all());
+            $dep_id = $request->department_id;
+        }
         // Get all positions with their parent relationships
         $positions = Position::all()->keyBy('id');
-        // dd($positions);
+        $departments = Department::all()->keyBy('id');
+        // dd($departments);
 
         // Get all employees grouped by their designation_id (position_id)
-        $employeesByPosition = Employee::with(
-            'departmenthierarchy',
-             'positionhierarchy')
-            ->get()
-            ->groupBy('designation_id');
+        // $employeesByPosition = Employee::with(
+        //     'departmenthierarchy',
+        //      'positionhierarchy')
+        //     ->get()
+        //     ->groupBy('designation_id');
+
+            if($dep_id == 'all'){
+                $employeesByPosition = Employee::with(
+                    'departmenthierarchy',
+                     'positionhierarchy')
+                    ->get()
+                    ->groupBy('designation_id');
+
+            }elseif($dep_id){
+                $employeesByPosition = Employee::with(
+                    'departmenthierarchy',
+                     'positionhierarchy')
+                     ->where('department_id', $dep_id)
+                     ->whereNull('deleted_at')
+                    ->get()
+                    ->groupBy('designation_id');
+            }else{
+                $employeesByPosition = Employee::with(
+                    'departmenthierarchy',
+                     'positionhierarchy')
+                    ->get()
+                    ->groupBy('designation_id');
+            }
+            
             // dd($employeesByPosition);
     
         // Find root positions (positions with no parent)
@@ -38,7 +68,7 @@ class hierarchyController extends Controller
         // Build the hierarchy tree
         $tree = $this->buildTree($rootEmployees, $employeesByPosition, $positions);
         // dd($tree);
-        return view('pages.apps.organisation.organisation-hierarchy', compact('tree'));
+        return view('pages.apps.organisation.organisation-hierarchy', compact('tree' , 'departments' ));
     }
     
     private function buildTree($employees, $employeesByPosition, $positions)
