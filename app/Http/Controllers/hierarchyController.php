@@ -12,20 +12,11 @@ class hierarchyController extends Controller
     public function hierarchy(Request $request)
     {
         if($request){
-            // dd($request->all());
             $dep_id = $request->department_id;
         }
         // Get all positions with their parent relationships
         $positions = Position::all()->keyBy('id');
         $departments = Department::all()->keyBy('id');
-        // dd($departments);
-
-        // Get all employees grouped by their designation_id (position_id)
-        // $employeesByPosition = Employee::with(
-        //     'departmenthierarchy',
-        //      'positionhierarchy')
-        //     ->get()
-        //     ->groupBy('designation_id');
 
             if($dep_id == 'all'){
                 $employeesByPosition = Employee::with(
@@ -45,13 +36,11 @@ class hierarchyController extends Controller
             }else{
                 $employeesByPosition = Employee::with(
                     'departmenthierarchy',
-                     'positionhierarchy')
+                     'positionhierarchy',)
                     ->get()
                     ->groupBy('designation_id');
             }
-            
-            // dd($employeesByPosition);
-    
+                
         // Find root positions (positions with no parent)
         $rootPositionIds = $positions->filter(function ($position) {
             return $position->parent_id == 0;
@@ -71,26 +60,54 @@ class hierarchyController extends Controller
         return view('pages.apps.organisation.organisation-hierarchy', compact('tree' , 'departments' ));
     }
     
-    private function buildTree($employees, $employeesByPosition, $positions)
-    {
-        return $employees->map(function ($employee) use ($employeesByPosition, $positions) {
-            // Find child positions that report to this employee's position
-            $childPositionIds = $positions->filter(function ($position) use ($employee) {
-                return $position->parent_id == $employee->designation_id;
-            })->pluck('id');
+    // private function buildTree($employees, $employeesByPosition, $positions)
+    // {
+    //     return $employees->map(function ($employee) use ($employeesByPosition, $positions) {
+    //         // Find child positions that report to this employee's position
+    //         $childPositionIds = $positions->filter(function ($position) use ($employee) {
+    //             return $position->parent_id == $employee->designation_id;
+    //         })->pluck('id');
     
-            // Get employees in child positions
-            $subordinates = collect();
-            foreach ($childPositionIds as $positionId) {
-                if (isset($employeesByPosition[$positionId])) {
-                    $subordinates = $subordinates->merge($employeesByPosition[$positionId]);
-                }
-            }
+    //         // Get employees in child positions
+    //         $subordinates = collect();
+    //         foreach ($childPositionIds as $positionId) {
+    //             if (isset($employeesByPosition[$positionId])) {
+    //                 $subordinates = $subordinates->merge($employeesByPosition[$positionId]);
+    //             }
+    //         }
     
-            // Recursively build subtree
-            $employee->subordinates = $this->buildTree($subordinates, $employeesByPosition, $positions);
+    //         // Recursively build subtree
+    //         $employee->subordinates = $this->buildTree($subordinates, $employeesByPosition, $positions);
             
-            return $employee;
-        });
-    }
+    //         return $employee;
+    //     });
+    // }
+
+    private function buildTree($employees, $employeesByPosition, $positions)
+{
+    return $employees->map(function ($employee) use ($employeesByPosition, $positions) {
+        // Find child positions that report to this employee's position
+        $childPositionIds = $positions->filter(function ($position) use ($employee) {
+            return $position->parent_id == $employee->designation_id;
+        })->pluck('id');
+
+        // Get employees in child positions
+        $subordinates = collect();
+        foreach ($childPositionIds as $positionId) {
+            if (isset($employeesByPosition[$positionId])) {
+                // Filter subordinates by the same airport as the parent employee
+                $filteredSubordinates = $employeesByPosition[$positionId]->filter(function ($subordinate) use ($employee) {
+                    return $subordinate->airport_id == $employee->airport_id;
+                });
+
+                $subordinates = $subordinates->merge($filteredSubordinates);
+            }
+        }
+
+        // Recursively build subtree
+        $employee->subordinates = $this->buildTree($subordinates, $employeesByPosition, $positions);
+
+        return $employee;
+    });
+}
 }
