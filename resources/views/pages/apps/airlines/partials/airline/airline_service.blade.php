@@ -60,13 +60,12 @@
 
 @push('scripts')
     <script>
-        
         $(document).on('click', '#airline_service', function() {
             if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
                 $('#kt_table_handling_airline_service').DataTable().destroy();
             }
 
-            Airline_Service_tables =  $('#kt_table_handling_airline_service').DataTable({
+            Airline_Service_tables = $('#kt_table_handling_airline_service').DataTable({
                 reportName: "Export Airline Handling Airports",
                 serverSide: false,
                 processing: true,
@@ -151,59 +150,85 @@
                             leftColumns: 5
                         },
                         buttons: [{
-                        extend: 'excelHtml5',
-                        title: () => "Airline Services",
-                        filename: 'Airline_Services_' + new Date().toISOString().slice(0, 10),
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    },
-                    {
-                        extend: 'csvHtml5',
-                        title: () => "Airline Information",
-                        text: 'CSV',
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        title: () => "Airline Information",
-                        orientation: 'landscape',
-                        pageSize: 'A2',
-                        customize: (doc) => {
-                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                            doc.content[1].layout = {
-                                hLineWidth: () => 0.5,
-                                vLineWidth: () => 0.1,
-                                paddingLeft: () => 4,
-                                paddingRight: () => 4
-                            };
-                        }
-                    },
-                    {
-                        extend: 'copyHtml5', // Add Copy Button
-                        text: 'Copy to Clipboard', // Customize button text
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    }
-                ],
-                        ordering: true, 
-                        order: [], 
+                                extend: 'excelHtml5',
+                                title: () => "Airline Services",
+                                filename: 'Airline_Services_' + new Date().toISOString()
+                                    .slice(0, 10),
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            },
+                            {
+                                extend: 'csvHtml5',
+                                title: () => "Airline Information",
+                                text: 'CSV',
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                title: () => "Airline Information",
+                                orientation: 'landscape',
+                                pageSize: 'A2',
+                                customize: (doc) => {
+                                    doc.pageMargins = [10, 10, 10,
+                                    10]; // Reduce margins
+                                    doc.content[1].layout = {
+                                        hLineWidth: () => 0.5,
+                                        vLineWidth: () => 0.1,
+                                        paddingLeft: () => 4,
+                                        paddingRight: () => 4
+                                    };
+                                }
+                            },
+                            {
+                                extend: 'copyHtml5', // Add Copy Button
+                                text: 'Copy to Clipboard', // Customize button text
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            }
+                        ],
+                        ordering: true,
+                        order: [],
                         columnDefs: [{
-                                targets: 0, 
-                                orderable: false 
+                                targets: 0,
+                                orderable: false
                             },
                             {
-                                targets: 4, 
-                                orderable: true 
+                                targets: 4,
+                                orderable: true
                             },
                             {
-                                targets: '_all', 
+                                targets: '_all',
                                 orderable: true
                             }
                         ],
+                        initComplete: function() {
+                    // Add order event listener for the Airport column (index 4)
+                    this.api().on('order.dt', (e, settings, order) => {
+                        const columnIndex = order[0].col; // Index of the sorted column
+                        // console.log(columnIndex);
+                        if (order[0].col >= 4) { // Check if sorted by Airport column
+                            const sortColumn = 'airport';
+                            const direction = order[0].dir; // 'asc' or 'desc'
+                            fetchSortedAirportData(direction , sortColumn); // Fetch sorted data
+                            console.log(direction , sortColumn);
+                        }
+                    });
+                },
+                //         initComplete: function() {
+                //     // Add order event listener for the Airport column (index 4)
+                //     this.api().on('order.dt', (e, settings, order) => {
+                //         if (order[0].col === 4) { // Check if sorted by Airport column
+                //             const direction = order[0].dir; // 'asc' or 'desc'
+                //             fetchSortedAirportData(direction); // Fetch sorted data
+                //             console.log(direction);
+                //         }
+                //     });
+                // },
 
                     });
                 },
+
                 error: function(error) {
                     console.error("Error fetching data", error);
                     $('#loader').hide();
@@ -232,5 +257,230 @@
                 Airline_Service_tables.button('.buttons-copy').trigger();
             });
         });
+
+        function fetchSortedAirportData(direction ,sortColumn) {
+    $.ajax({
+        url: "{{ route('admin.airline-service.index') }}",
+        method: 'GET',
+        data: {
+            sort_column: sortColumn, // Tell server to sort by airport
+            sort_direction: direction // 'asc' or 'desc'
+        },
+        beforeSend: function() {
+            $('#loader').show();
+        },
+        success: function(response) {
+            // Clear existing data and redraw table
+            $('#airline-service-container').html(response.html);
+            if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
+                        $('#kt_table_handling_airline_service').DataTable().destroy();
+                    }
+                    Airline_Service_tables = $('#kt_table_handling_airline_service').DataTable({
+                        reportName: "Export Airline Handling Airports",
+                        serverSide: false,
+                        processing: true,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        scrollX: true,
+                        fixedColumns: {
+                            leftColumns: 5
+                        },
+                        buttons: [{
+                                extend: 'excelHtml5',
+                                title: () => "Airline Services",
+                                filename: 'Airline_Services_' + new Date().toISOString()
+                                    .slice(0, 10),
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            },
+                            {
+                                extend: 'csvHtml5',
+                                title: () => "Airline Information",
+                                text: 'CSV',
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                title: () => "Airline Information",
+                                orientation: 'landscape',
+                                pageSize: 'A2',
+                                customize: (doc) => {
+                                    doc.pageMargins = [10, 10, 10,
+                                    10]; // Reduce margins
+                                    doc.content[1].layout = {
+                                        hLineWidth: () => 0.5,
+                                        vLineWidth: () => 0.1,
+                                        paddingLeft: () => 4,
+                                        paddingRight: () => 4
+                                    };
+                                }
+                            },
+                            {
+                                extend: 'copyHtml5', // Add Copy Button
+                                text: 'Copy to Clipboard', // Customize button text
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            }
+                        ],
+                        ordering: true,
+                        order: [],
+                        columnDefs: [{
+                                targets: 0,
+                                orderable: false
+                            },
+                            {
+                                targets: 4,
+                                orderable: true
+                            },
+                            {
+                                targets: '_all',
+                                orderable: true
+                            }
+                        ],
+                        initComplete: function() {
+                    // Add order event listener for the Airport column (index 4)
+                    this.api().on('order.dt', (e, settings, order) => {
+                        const columnIndex = order[0].col; // Index of the sorted column
+                        // console.log(columnIndex);
+                        if (order[0].col <= 3) { // Check if sorted by Airport column
+                            const sortColumn = 'airline';
+                            const direction = order[0].dir; // 'asc' or 'desc'
+                            fetchSortedAirlineData(direction , sortColumn); // Fetch sorted data
+                            console.log(direction , sortColumn);
+                        }
+                    });
+                },
+
+                    });
+                },
+        error: function(error) {
+            console.error("Error fetching sorted data", error);
+        },
+        complete: function() {
+            $('#loader').hide();
+        }
+    });
+}
+function fetchSortedAirlineData(direction ,sortColumn) {
+    $.ajax({
+        url: "{{ route('admin.airline-service.index') }}",
+        method: 'GET',
+        data: {
+            sort_column: sortColumn, // Tell server to sort by airport
+            sort_direction: direction // 'asc' or 'desc'
+        },
+        beforeSend: function() {
+            $('#loader').show();
+        },
+        success: function(response) {
+            // Clear existing data and redraw table
+            $('#airline-service-container').html(response.html);
+            if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
+                        $('#kt_table_handling_airline_service').DataTable().destroy();
+                    }
+                    Airline_Service_tables = $('#kt_table_handling_airline_service').DataTable({
+                        reportName: "Export Airline Handling Airports",
+                        serverSide: false,
+                        processing: true,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        scrollX: true,
+                        fixedColumns: {
+                            leftColumns: 5
+                        },
+                        buttons: [{
+                                extend: 'excelHtml5',
+                                title: () => "Airline Services",
+                                filename: 'Airline_Services_' + new Date().toISOString()
+                                    .slice(0, 10),
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            },
+                            {
+                                extend: 'csvHtml5',
+                                title: () => "Airline Information",
+                                text: 'CSV',
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                title: () => "Airline Information",
+                                orientation: 'landscape',
+                                pageSize: 'A2',
+                                customize: (doc) => {
+                                    doc.pageMargins = [10, 10, 10,
+                                    10]; // Reduce margins
+                                    doc.content[1].layout = {
+                                        hLineWidth: () => 0.5,
+                                        vLineWidth: () => 0.1,
+                                        paddingLeft: () => 4,
+                                        paddingRight: () => 4
+                                    };
+                                }
+                            },
+                            {
+                                extend: 'copyHtml5', // Add Copy Button
+                                text: 'Copy to Clipboard', // Customize button text
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            }
+                        ],
+                        ordering: true,
+                        order: [],
+                        columnDefs: [{
+                                targets: 0,
+                                orderable: false
+                            },
+                            {
+                                targets: 4,
+                                orderable: true
+                            },
+                            {
+                                targets: '_all',
+                                orderable: true
+                            }
+                        ],
+                        initComplete: function() {
+                    // Add order event listener for the Airport column (index 4)
+                    this.api().on('order.dt', (e, settings, order) => {
+                        const columnIndex = order[0].col; // Index of the sorted column
+                        // console.log(columnIndex);
+                        if (order[0].col >= 4) { // Check if sorted by Airport column
+                            const sortColumn = 'airport';
+                            const direction = order[0].dir; // 'asc' or 'desc'
+                            fetchSortedAirportData(direction , sortColumn); // Fetch sorted data
+                            console.log(direction , sortColumn);
+                        }
+                    });
+                },
+
+                    });
+                },
+        error: function(error) {
+            console.error("Error fetching sorted data", error);
+        },
+        complete: function() {
+            $('#loader').hide();
+        }
+    });
+}
     </script>
 @endpush
