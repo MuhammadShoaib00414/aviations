@@ -892,6 +892,41 @@
                     row.find('.toField').val(endTime);
                 });
             });
+
+            document.addEventListener('DOMContentLoaded', function () {
+                // Function to handle checkbox change event
+                function handleCheckboxChange(checkbox, rowsId) {
+                    checkbox.addEventListener('change', function () {
+                        const rows = document.getElementById(rowsId).querySelectorAll('.dynamicRow');
+                        if (!checkbox.checked) {
+                            rows.forEach(row => {
+                                // Set category to "Not Applicable"
+                                const categorySelect = row.querySelector('select');
+                                categorySelect.value = '';
+
+                                // Clear symbol input
+                                const symbolInput = row.querySelector('input[type="text"]');
+                                symbolInput.value = '';
+                            });
+                        }
+                    });
+                }
+
+                // Attach event listeners to all checkboxes
+                const checkboxes = [
+                    { checkboxId: 'firstClassCheckbox', rowsId: 'firstClassRows' },
+                    { checkboxId: 'businessClassCheckbox', rowsId: 'businessClassRows' },
+                    { checkboxId: 'premiumEconomyCheckbox', rowsId: 'premiumEconomyRows' },
+                    { checkboxId: 'economyClassCheckbox', rowsId: 'economyClassRows' }
+                ];
+
+                checkboxes.forEach(item => {
+                    const checkbox = document.getElementById(item.checkboxId);
+                    if (checkbox) {
+                        handleCheckboxChange(checkbox, item.rowsId);
+                    }
+                });
+            });
         </script>
     @endpush
 

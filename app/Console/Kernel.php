@@ -23,7 +23,8 @@ class Kernel extends ConsoleKernel
         // $schedule->command('app:flight-sequences '.$today->copy()->subDays(2)->toDateString())->everyFiveMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->subDay(1)->toDateString())->everyFiveMinutes();
         $schedule->command('app:flight-sequences '.$today->toDateString())->everyThreeMinutes();
-
+        // $schedule->command('send:license-reminders')->daily();
+        $schedule->command('send:license-reminders')->everyMinute();
         $schedule->command('auto-timeout:employees')->hourly();
 
         $schedule->command('app:future-flight-sequences')->everyThirtyMinutes();

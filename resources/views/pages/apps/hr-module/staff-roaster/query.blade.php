@@ -573,10 +573,18 @@
                             {
                                 data: null,
                                 render: function(data, type, row) {
-                                    return `<div class="btn-group btn-group-sm">
-                                <button class="editBtn editQueryModel rounded-start w-45px h-25px" data-bs-toggle="modal"  data-id="${row.id}">Edit</button>
-                                <button class="deleteBtn delQueryData rounded-end w-45px h-25px" data-id="${row.id}">Delete</button></div>`;
-                                }
+                                let buttons = '';
+
+                                @can('Query Edit')
+                                    buttons += `<button class="editBtn editQueryModel rounded-start w-45px h-25px" data-bs-toggle="modal" data-id="${row.id}">Edit</button>`;
+                                @endcan
+
+                                @can('Query Delete')
+                                    buttons += `<button class="deleteBtn delQueryData rounded-end w-45px h-25px" data-id="${row.id}">Delete</button>`;
+                                @endcan
+
+                                return `<div class="btn-group btn-group-sm">${buttons}</div>`;
+                            }
                             }
                         ],
                         drawCallback: function() {
