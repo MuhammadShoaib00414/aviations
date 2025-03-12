@@ -8,7 +8,7 @@
 </div>
 @endCan
 
-<ul class="nav nav-tabs nav-line-tabs" role="tablist">
+<ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
     @can('Airline Operator')
     <li class="nav-item-inner" role="presentation">
         <a role="tab" aria-selected="true" href="#tabactype" data-bs-toggle="tab"

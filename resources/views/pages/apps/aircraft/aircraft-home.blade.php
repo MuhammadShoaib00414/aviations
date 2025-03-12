@@ -19,19 +19,19 @@
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
         <li class="nav-item-inner px-0" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active "
                 role="tab" aria-selected="true" href="#aircraft_main" data-bs-toggle="tab" tabindex="-1">
                 Aircraft</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 ms-3 "
                 role="tab" aria-selected="false" href="#aircraft_fleet" data-bs-toggle="tab" tabindex="-1">
                 Fleet</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 ms-3 "
                 role="tab" aria-selected="false" href="#aircraft_sub-fleet" data-bs-toggle="tab" tabindex="-1">
                 Sub Fleet</button>
         </li>

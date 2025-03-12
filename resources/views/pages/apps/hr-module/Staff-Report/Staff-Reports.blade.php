@@ -93,7 +93,7 @@
         @can('Roster & Hours Report View')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" href="#Roster-&-Hours-Reports" data-bs-toggle="tab"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active">
                     Roster & Hours Reports
                 </a>
             </li>
@@ -102,7 +102,7 @@
         @can('Expiry Report View')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#Expiry-Reports" data-bs-toggle="tab"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     id="airline_info" tabindex="-1">
                     Expiry Report
                 </a>
@@ -112,7 +112,7 @@
         @can('Expiry Summary Report View')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#Expiry-Summary-Report" data-bs-toggle="tab"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     id="airline_service" tabindex="-1">
                     Expiry Summary Report
                 </a>

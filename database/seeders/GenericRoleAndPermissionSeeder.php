@@ -584,7 +584,8 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         ],
                         'Query' => [
                             'View',
-                            'Edit'
+                            'Edit',
+                            'Delete'
                         ],
                         'Condition' => [
                             'Create',

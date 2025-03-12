@@ -21,25 +21,6 @@ class LicenseApprovalEmailNotifiController extends Controller
      */
     public function store(Request $request)
     {
-        // $validator = Validator::make($request->all(), [
-        //     'name' => 'required|string|max:255',
-        //     'type' => 'required|string|max:255',
-        //     'email_addresses' => 'required|string',
-        //     'reminder_period' => 'required|integer|in:7,14,30,60,90',
-        //     'daily_reminder' => 'boolean',
-        //     'disabled' => 'boolean',
-        //     'email_subject' => 'nullable|string|max:255',
-        //     'cc' => 'nullable|string|max:255',
-        //     'bcc' => 'nullable|string|max:255',
-        //     'email_body' => 'nullable|string',
-        //     'notes' => 'nullable|string',
-        // ]);
-
-        // if ($validator->fails()) {
-        //     return redirect()->back()
-        //         ->withErrors($validator)
-        //         ->withInput();
-        // }
 
         LicenseApprovalEmailNotifi::create([
             'name' => $request->name,
@@ -75,25 +56,6 @@ class LicenseApprovalEmailNotifiController extends Controller
     {
         $licenseApproval = LicenseApprovalEmailNotifi::findOrFail($id);
 
-        // $validator = Validator::make($request->all(), [
-        //     'name' => 'required|string|max:255',
-        //     'type' => 'required|string|max:255',
-        //     'email_addresses' => 'required|string',
-        //     'reminder_period' => 'required|integer|in:7,14,30,60,90',
-        //     'daily_reminder' => 'boolean',
-        //     'disabled' => 'boolean',
-        //     'email_subject' => 'nullable|string|max:255',
-        //     'cc' => 'nullable|string|max:255',
-        //     'bcc' => 'nullable|string|max:255',
-        //     'email_body' => 'nullable|string',
-        //     'notes' => 'nullable|string',
-        // ]);
-
-        // if ($validator->fails()) {
-        //     return redirect()->back()
-        //         ->withErrors($validator)
-        //         ->withInput();
-        // }
 
         $licenseApproval->update([
             'name' => $request->name,

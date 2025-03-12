@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\Api\FlightWatchController;
 
 use App\Http\Controllers\Api\StaffWatchController;
+use App\Http\Controllers\Api\ScrapperController;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\OrganizationController;
@@ -128,3 +130,16 @@ Route::post('/flight-watch/create-div', [FlightWatchController::class, 'update_d
 Route::get('/turn-around/ajax-get-range', [TurnAroundController::class, 'getTurnAroundData']);
 
 Route::get('/get-positions-hierarchy', [OrganizationController::class, 'getPositionsHierarchy']);
+
+
+/***************************
+Flight update scrapper apis
+***************************/
+Route::middleware('guest')->prefix('v1')->as('api.')->group(function () {
+   Route::post('/scrapper/get-flight', [ScrapperController::class, 'getFlight']);
+   Route::post('/scrapper/update-flight', [ScrapperController::class, 'updateFlight']);
+});
+
+/***************************
+Flight update scrapper apis
+***************************/

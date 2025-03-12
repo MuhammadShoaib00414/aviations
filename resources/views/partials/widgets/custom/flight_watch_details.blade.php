@@ -1,25 +1,25 @@
 <div class="fleetwatch_form">
     <ul class="nav nav-tabs nav-line-tabs fs-6 p-0" id="flight_watch_main_tab" role="tablist">
         <li class="nav-item-inner px-0" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 flightwatchTab ms-1 text-dark rounded border-0 active "
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 lightwatchTab ms-2 text-dark rounded border-0 active "
                 id="flightMessagesTab-tab_1" data-bs-toggle="tab" data-bs-target="#flightMessagesTab_1" type="button"
                 role="tab" aria-controls="home" aria-selected="false" tabindex="-1">
                 Flights</button>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 flightwatchTab ms-1 text-dark rounded border-0"
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 lightwatchTab ms-2 text-dark rounded border-0"
                 id="flightMessagesTab-tab" data-bs-toggle="tab" data-bs-target="#flightMessagesTab" type="button"
                 role="tab" aria-controls="home" aria-selected="false" tabindex="-1">
                 Flight Messages</button>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 flightwatchTab ms-1 text-dark rounded border-0"
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 lightwatchTab ms-2 text-dark rounded border-0"
                 id="flightInformationTab-tab" data-bs-toggle="tab" data-bs-target="#flightInformationTab" type="button"
                 role="tab" aria-controls="home" aria-selected="true"> Flight
                 Information</button>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 flightwatchTab ms-1 text-dark rounded border-0"
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 lightwatchTab ms-2 text-dark rounded border-0"
                 id="mvtTab-tab" data-bs-toggle="tab" data-bs-target="#mvtTab" type="button" role="tab"
                 aria-controls="home" aria-selected="false" tabindex="-1">MVT</button>
         </li>

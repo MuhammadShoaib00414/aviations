@@ -86,7 +86,7 @@
                         </select>
                     </div>
 
-                    <div class="col-lg-2 col-sm-6 mt-4">
+                    <div class="col-lg-2 col-sm-6 mt-4 pe-0">
                         <div>
                             <label class="mb-0 ps-8">From</label>
                         </div>
@@ -97,7 +97,7 @@
                                 autocomplete="off">
                         </div>
                     </div>
-                    <div class="col-lg-2 col-sm-6 mt-4">
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-7">
                         <label class="mb-0 ps-2 w-65px">To </label>
                         <input class="input rounded h-25px datepicker" name="date_to" autocomplete="off" id="dateTo">
                     </div>
@@ -117,7 +117,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col-lg-2 col-sm-6 mt-4">
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-7">
                         <div>
                             <label class="mb-0 ps-2 w-65px">Year</label>
                         </div>
@@ -132,7 +132,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col-lg-2 col-sm-6 mt-4 d-flex justify-content-center align-items-center flex-column">
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-7">
                         <label class="mb-0 ps-2 w-100">Period</label>
                         <select class="input rounded h-25px" id="tabSelector" name="period">
                             <option value="yearly" {{ $defaultPeriod == 'yearly' ? 'selected' : '' }}>Yearly</option>

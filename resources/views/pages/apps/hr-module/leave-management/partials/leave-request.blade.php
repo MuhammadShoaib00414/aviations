@@ -13,21 +13,23 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 d-flex">
-                        <div class="w-60px mt-2">To</div>
+                        <div class="w-35px mt-2">To</div>
                         <div class="input-group mt-2">
                             <input required type="text" name="to_date" autocomplete="off"
                                    class="input rounded h-25px datepicker" value="{{ $to_date ?? '' }}">
                         </div>
                     </div>
-                    <div class="col-lg-2 col-sm-6">
-                        <button type="submit" class="submitButton h-25px">Submit</button>
-                        <button type="button" id="resetFilters" class="submitButton h-25px ms-2">Reset</button>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="d-flex">
+                            <button type="submit" class="submitButton submitButton-green h-25px">Submit</button>
+                            <button type="button" id="resetFilters" class="submitButton submitButton-red h-25px ms-2">Reset</button>
+                        </div>
                     </div>
                 </div>
             </form>
 
         </div>
-        <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
+        <ul class="nav nav-tabs nav-line-tabs mt-2 ps-5" role="tablist">
             <li class="nav-item-inner ms-1" role="presentation">
                 <a class="active nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                    role="tab" aria-selected="false" href="#pendingLeaves" data-bs-toggle="tab" tabindex="-1">

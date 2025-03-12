@@ -13,7 +13,6 @@
                 margin-top: 0.15rem;
                 font-weight: 500;
             }
-
             .input:focus~label,
             input:valid~label,
             select:valid~label,
@@ -108,7 +107,7 @@
                 <div class="row">
                     <h4 class="text-muted">Filter Criteria</h4>
                     <hr class="m-0">
-                    <div class="col-lg-2 col-sm-6 mx-2 mt-4 ">
+                    <div class="col-lg-2 col-sm-6 mt-4 ">
                         <label class="mb-0 ps-2 w-60px" for="airline_id">Airline</label>
                         <select autocomplete="off" class="input rounded" name="airline_id" data-close-on-select="false"
                             data-placeholder="Select Airline" data-allow-clear="true" id="airline_id"
@@ -125,7 +124,7 @@
                         </select>
                     </div>
 
-                    <div class="col-lg-2 col-sm-6 mx-2 mt-4  ">
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-7">
                         <label class="mb-0 ps-2 w-60px" for="airport_id">Airport</label>
                         <select class="input rounded h-25px" id="airport_id" name="airport_id"
                             data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
@@ -139,7 +138,7 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-lg-2 col-sm-6 mx-2 mt-4 col-md-2">
+                    <div class="col-lg-2 col-sm-6 mt-4 col-md-2">
                         <div>
                             <label class=" fs-7 ms-3 mb-0 mt-1 ms-9" for="flight_no">Flight Number</label>
                         </div>
@@ -153,18 +152,18 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-2 col-sm-6 mx-2 mt-4 ">
+                    <div class="col-lg-2 col-sm-6 mt-4">
                         <div>
                             <label class=" fs-7 my-0 ms-9" for="start_date">From</label>
                         </div>
                         <div class="d-flex">
-                            <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                            <input id="start_date" name="start_date" class="datepicker  input  rounded h-25px ms-2  "
+                            <input class="form-check-input w-17px h-15px mt-1-3 me-2" type="radio">
+                            <input id="start_date" name="start_date" class="datepicker  input  rounded h-25px"
                                 value="{{ $startDate ?? date('Y-m-d') }}">
                         </div>
                     </div>
 
-                    <div class="col-lg-2 col-sm-6 mx-2 mt-4   ">
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-7">
                         <label class="my-0 ps-2" for="end_date">To </label>
                         <input id="end_date" name="end_date" class="datepicker input  rounded h-25px"
                             value="{{ $endDate ?? date('Y-m-d') }}">
@@ -194,14 +193,14 @@
             <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active "
                         data-bs-toggle="tab" href="#flights" aria-selected="true" role="tab" tabindex="-1">
                         Flights</button>
                 </li>
                 @can('Flights Messages View')
                     <li class="nav-item-inner px-0" role="presentation">
                         <button
-                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
                             data-bs-toggle="tab" href="#flightMessagesTab" aria-selected="false" role="tab"
                             tabindex="-1"> Flight Messages</button>
                     </li>
@@ -211,7 +210,7 @@
             <div class="tab-content">
                 <div class="tab-pane show active" id="flights" role="tabpanel">
 
-                    <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+                    <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
                         <li class="nav-item-inner ms-2" role="presentation">
                             <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative active"
                                 role="tab" aria-selected="false" href="#allFlightsTab" data-bs-toggle="tab"
