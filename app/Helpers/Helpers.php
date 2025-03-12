@@ -5474,7 +5474,7 @@ if (!function_exists('getFlightDataApi')) {
 
                     $response = $responseData->json();
                   
-                    $currentDate = '2025-03-11';//date('Y-m-d'); // Get today's date in 'YYYY-MM-DD' format
+                    $currentDate = date('Y-m-d'); // Get today's date in 'YYYY-MM-DD' format
 
                     // Filter flights matching today's date
                     $todayFlights = array_values(array_filter($response['data'], function ($flight) use ($currentDate) {
@@ -5660,7 +5660,7 @@ if (!function_exists('getFlightDataApi')) {
                         $flight_q->update($update_data);
                         Log::info('getFlightDataAPI called #' . $flight_q->id);
                         $flight_q->update(['scrapper_failed' => 2]);
-// dd($history_data);
+
                         // Log the history data before creating CrawlerHistory
                         Log::info('Flight Data:', $update_data);
                         Log::info('History Data:', $history_data);
@@ -5671,13 +5671,10 @@ if (!function_exists('getFlightDataApi')) {
                             $history_data['updated_at'] = now();
                             $history_data['function_name'] = 'getFlightDataApi';
 
-                            // Ensure all required fields are present
-                            // if (isset($history_data['departure_airport_id']) && isset($history_data['arrival_airport_id'])) {
-                                CrawlerHistory::create($history_data);
-                                Log::info('Crawler history created for flight #' . $flight_id);
-                            // } else {
-                            //     Log::error('Required fields missing in history_data for flight #' . $flight_id);
-                            // }
+                           
+                            CrawlerHistory::create($history_data);
+                            Log::info('Crawler history created for flight #' . $flight_id);
+                        
                         }
                     } else {
                         $flight_q->update(['scrapper_failed' => 3]);
