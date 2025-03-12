@@ -199,9 +199,7 @@
                 });
 
                 $(document).on('click', '#entitlementTab', function() {
-                    if ($.fn.DataTable.isDataTable('#entitlementTable')) {
-                        $('#entitlementTable').DataTable().destroy();
-                    }
+                    entitlementsTable.ajax.reload();
                 });
 
                 $(document).on('click', '.filter-airport', function() {

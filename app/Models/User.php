@@ -30,6 +30,7 @@ class User extends Authenticatable
         'gender',
         'dob',
         'doj',
+        'airport_id',
         'location_id',
         'work_type',
         'designated_approver',
