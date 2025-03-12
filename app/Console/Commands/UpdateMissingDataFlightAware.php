@@ -7,6 +7,8 @@ use Illuminate\Console\Command;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 
+
+
 class UpdateMissingDataFlightAware extends Command
 {
     /**
@@ -29,12 +31,13 @@ class UpdateMissingDataFlightAware extends Command
     public function handle()
     {
         $flight = Flight::where('scrapper_failed', 1)
-                ->whereNotNull('airline_id')
-                ->where('scheduled_arrival_time', '>=', Carbon::now()->subDays(1)->toDateTimeString())
-                ->whereDoesntHave('sector_ldm')
-                ->first();
-        if($flight && function_exists('getFlightDataApi')) {
-            Log::info("Starting Update Missing Data Command using FlightAware API for Flight#".$flight->id);
+            ->whereNotNull('airline_id')
+            ->where('scheduled_arrival_time', '>=', Carbon::now()->subDays(1)->toDateTimeString())
+            ->whereDoesntHave('sector_ldm')
+            ->first();
+        if ($flight && function_exists('getFlightDataApi')) {
+            
+            Log::info("Starting Update Missing Data Command using FlightAware API for Flight#" . $flight->id);
             getFlightDataApi($flight->id);
         }
 
