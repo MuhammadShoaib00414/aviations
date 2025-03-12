@@ -7,6 +7,7 @@ use App\Models\Admin\Airport;
 use App\Models\Admin\Flight;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\CrawlerHistory;
+use App\Models\Admin\IMAPMsgs;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
@@ -47,6 +48,109 @@ class ScrapperController extends Controller
             ->first();
 
         return response()->json($flight);
+    }
+
+    public function getFlight7DaysCreation(Request $request)
+    {
+        $h_airports = Airport::where('handling_airport', 1)
+            ->orderBy('iata_code', 'ASC')
+            ->pluck('id')
+            ->toArray();
+
+        $startDate = Carbon::today()->subDays(6);
+        $endDate = Carbon::today()->subDay();
+
+        $flight = Flight::select(
+            'id',
+            'airline_id',
+            'master_id',
+            'flight_day',
+            'flight_datetime',
+            'flight_info',
+            'scheduled_departure_time',
+            'scheduled_arrival_time',
+            'departure_airport_id',
+            'arrival_airport_id',
+            'aircraft_id',
+            'aircraft_type_id',
+            'created_at'
+        )
+            ->whereNotNull('airline_id')
+            ->whereBetween('flight_datetime', [$startDate, $endDate])
+
+            ->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                    ->orWhereIn('arrival_airport_id', $h_airports);
+            })
+            ->where('c_next_week', 0)
+            ->where('status', 'Active')
+            ->orderBy('scheduled_departure_time', 'ASC')
+            ->first();
+        if (!empty($flight)) {
+            $givenDate = Carbon::parse($flight->flight_datetime); // Example given date
+            $nextDate = $givenDate->copy()->addWeek(); // Get the same day in the next week
+
+            $exist_flight = Flight::where('flight_datetime', $nextDate->toDateTimeString())
+                ->where('flight_info', $flight->flight_info)
+                ->where('master_id', $flight->master_id)
+                ->exists();
+            if (!$exist_flight) {
+                return response()->json($flight);
+            } else {
+                $flight->update(['c_next_week' => 3]);
+            }
+        }
+    }
+
+    public function flightCreation7Days(Request $request)
+    {
+        $result     =   $request->all();
+        if (isset($result) && count($result) > 0) {
+            $call_function  =   $result['call_function'];
+            $flight   =   Flight::where('id',$result['flight_id'])->first();
+
+            if (isset($result['result_failed'])) {
+                $flight->update(['c_next_week' => 2]);
+                return;
+            }
+
+            Log::info("flightCreation7Days record: ".json_encode($result));
+
+            $flight_info = strtolower(str_replace([' ', '-'], '', $flight->flight_info));
+
+            $my_time = Carbon::now('UTC');
+            $time = $my_time->toDateTimeString();
+            $message_datetime = $time;
+            $message_id = '000';
+            $message_subject = 'scrapper entry';
+            $message_source = 'scrapper';
+            $message_received = $time;
+            $message_body = "CRF\n" . $flight_info;
+
+            $message_type = IMAPMsgs::getMsgType($message_body);
+            if (empty($message_type)) {
+                $message_type = Str::before($message_body, "\n");
+            }
+            if (IMAPMsgs::where(['message' => $message_body])->whereDate('received_datetime', $my_time->format('Y-m-d'))->count() == 0) {
+                $new_message = IMAPMsgs::create([
+                    'message_type' => trim($message_type),
+                    'message_no' => $message_id,
+                    'message' => $message_body,
+                    'source' => $message_source,
+                    'subject' => $message_subject,
+                    'attachment' => "",
+                    'received_datetime' => $message_received,
+                    'created_at' => Carbon::now('UTC')->toDateTimeString(),
+                ]);
+                createFlightSchedule($new_message);
+            }
+
+            $givenDate = Carbon::parse($flight->flight_datetime); // Example given date
+            $nextDate = $givenDate->copy()->addWeek(); // Get the same day in the next week
+            
+            Log::info("New flight create flightCreation7Days : " . $flight->flight_datetime . "==" . $nextDate->toDateTimeString() . '==' . $flight->flight_info);
+            $flight->update(['c_next_week' => 1]);
+        }
     }
 
 	public function updateFlight(Request $request)

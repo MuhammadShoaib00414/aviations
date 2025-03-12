@@ -138,6 +138,8 @@ Flight update scrapper apis
 Route::middleware('guest')->prefix('v1')->as('api.')->group(function () {
    Route::post('/scrapper/get-flight', [ScrapperController::class, 'getFlight']);
    Route::post('/scrapper/3-hours-get-flight', [ScrapperController::class, 'getFlight3Hours']);
+   Route::post('/scrapper/7-days-creation-get-flight', [ScrapperController::class, 'getFlight7DaysCreation']);
+   Route::post('/scrapper/7-days-creation-flights', [ScrapperController::class, 'flightCreation7Days']);
    Route::post('/scrapper/update-flight', [ScrapperController::class, 'updateFlight']);
 });
 
