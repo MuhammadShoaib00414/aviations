@@ -719,7 +719,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::get('/by-station-report', [OTPNetworkController::class, 'otpByStationReport'])->name('by-station');
         Route::get('otp-station-data', [OTPNetworkController::class, 'filterOTPStationData']);
-        Route::resource('/otp-network', NetworkOTPController::class);
+
+        Route::get('/otp-network-report', [OTPNetworkController::class, 'otpNetworkReport'])->name('otp-network-report');
+
+
         Route::resource('otpnetwork', OTPNetworkController::class);
     });
 

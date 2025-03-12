@@ -1,0 +1,594 @@
+<x-default-layout>
+    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    @section('title')
+        OTP-Network
+    @endsection
+    <style>
+        label {
+            display: inline-block;
+            max-width: 100%;
+            margin-bottom: 5px;
+            margin-top: 0.15rem;
+            font-weight: 500;
+        }
+
+        .input:focus ~ label,
+        input:valid ~ label,
+        select:valid ~ label,
+        textarea:valid ~ label {
+            display: inline-block !important;
+            max-width: 100% !important;
+            font-weight: 500 !important;
+            color: black;
+            transform: translateY(0%) scale(0.8);
+        }
+
+        .mt-1-3 {
+            margin-top: 0.35rem
+        }
+
+        .card {
+            --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
+        }
+    </style>
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">OCC</a></li>
+                <li><a href="#" aria-current="page">OTP</a></li>
+                <li><a href="#">Network</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="filterForm">
+
+        <form id="optFilterForm">
+            <div class="card my-2">
+                <div class="card-body py-3 px-5">
+                    <div class="row justify-content-center">
+                        <h4 class="text-muted">Filter Criteria</h4>
+                        <hr class="m-0">
+                        <div class="col mx-4 mt-4 ">
+                            <label class="mb-0 w-60px">Airline</label>
+                            <select autocomplete="off" class="input rounded" name="airline[]" data-close-on-select="false"
+                                    data-placeholder="Select Options" data-allow-clear="true" id="airline" multiple="multiple">
+                                <option value="select-all" class="airline-option">select all</option>
+                                @foreach ($airlines as $airline)
+                                    <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}"
+                                            data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                        <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                        <span>{{ $airline->icao }}</span> | {{ $airline->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+
+                        </div>
+
+                        <div class="col mx-4 mt-4  ">
+                            <label class="mb-0 w-60px">Airport</label>
+                            <select class="input rounded h-25px" id="airport" name="airport[]"
+                                    data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
+                                    multiple="multiple">
+                                <option value="select-all">Select All</option>
+                                @foreach ($airports as $codes)
+                                    <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
+                                            data-iata="{{ $codes->iata_code }}">
+                                        {{ $codes->icao_code }} | {{ $codes->iata_code }}
+                                    </option>
+                                @endforeach
+                            </select>
+
+                        </div>
+                        <div class="col-lg-2 col-sm-6 mt-4  ">
+                            <label class="mb-0 w-60px ms-2">Type</label>
+                            <select class="input rounded h-25px type" name="type">
+                                <option value="All" selected>All</option>
+                                <option value="Departure">Departure</option>
+                                <option value="Arrival">Arrival</option>
+                            </select>
+                        </div>
+
+                        <div class="col-lg-2 col-sm-6 mt-4 ">
+                            <div>
+                                <label class=" fs-7 my-0 ms-lg-9">From</label>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
+                                       id="fromToRadio">
+                                <input type="text" class="datepicker input rounded h-25px ms-2" name="date_from"
+                                       id="fromDate" disabled>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 mt-4   ">
+                            <label class="my-0 ms-2">To </label>
+                            <input type="text" class="datepicker input rounded h-25px" id="toDate" name="date_to"
+                                   disabled>
+                        </div>
+
+{{--                        <div class="col-lg-2 col-sm-6 mt-4 ">--}}
+{{--                            <label class="mb-0 w-60px">Sector</label>--}}
+{{--                            <select class="input rounded h-25px ms-2 multiselect" name="itinerary[]" id="itern" multiple>--}}
+{{--                                @foreach ($itineraries as $item)--}}
+{{--                                    <option value="{{ $item }}">{{ $item }}</option>--}}
+{{--                                @endforeach--}}
+{{--                            </select>--}}
+
+{{--                        </div>--}}
+
+                    </div>
+
+                    <div class="row ">
+
+
+                        <div class="col-lg-2 col-sm-6 mt-4  ">
+                            <div>
+                                <label class=" fs-7 my-0 ms-2">Year</label>
+                            </div>
+                            <?php
+                            $currentYear = date('Y');
+                            ?>
+                            <div class="d-flex align-items-center gap-2">
+                                <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
+                                       id="fromToRadioyear" checked>
+                                <select name="year" id="yearSelect" class="input rounded h-25px">
+                                    <option value="" selected disabled>Select Year</option>
+                                    @for ($year = $currentYear; $year >= 2018; $year--)
+                                        <option value="{{ $year }}">{{ $year }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 mt-4  ">
+                            <div>
+                                <label class=" fs-7 my-0 ms-2">Month</label>
+                            </div>
+                            <div class="d-flex">
+                                {{-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio"> --}}
+                                <select name="month" id="monthSelect" class="input rounded h-25px ">
+                                    <option value="" selected disabled>Select Month</option>
+                                    <option value="1">Jan</option>
+                                    <option value="2">Feb</option>
+                                    <option value="3">Mar</option>
+                                    <option value="4">Apr</option>
+                                    <option value="5">May</option>
+                                    <option value="6">Jun</option>
+                                    <option value="7">Jul</option>
+                                    <option value="8">Aug</option>
+                                    <option value="9">Sep</option>
+                                    <option value="10">Oct</option>
+                                    <option value="11">Nov</option>
+                                    <option value="12">Dec</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 mt-4">
+                            <div>
+                                <label class=" fs-7 my-0 ms-2">Period</label>
+                            </div>
+                            <div class="d-flex">
+                                <select id="periodSelect" name="period" class="input rounded h-25px">
+                                    <option value="" selected disabled>Select Period</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer p-3">
+                    <div class="col-sm-12 mt-1 ">
+                        <div class="d-flex justify-content-end pe-6">
+                            <button type="submit"
+                                    class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6">
+                                Reset
+                                <i class="fa-refresh  fa-solid"></i></button>
+                            <button type="submit"
+                                    class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                                Generate
+                                <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
+                                     viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
+                                     preserveAspectRatio="xMidYMid meet">
+
+                                    <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
+                                       fill="#ffff">
+                                        <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
+                                        40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
+                                        -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
+                                        20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
+                                        45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
+                                        -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
+                                        293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z"></path>
+                                        <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
+                                        49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
+                                        -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
+                                        96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
+                                        -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
+                                        24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
+                                        -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
+                                        115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
+                                        <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
+                                        -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
+                                        -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
+                                        -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
+                                        202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
+                                        105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
+                                        154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
+                                        -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
+                                        -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
+                                        23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z"></path>
+                                    </g>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+
+
+    <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
+        <li class="nav-item-inner px-0" role="presentation">
+            <button
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                data-bs-toggle="tab" href="#dashboard" aria-selected="true" role="tab" tabindex="-1">
+                Dashboard
+            </button>
+        </li>
+        <li class="nav-item-inner px-0" role="presentation">
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    data-bs-toggle="tab" id="service_sla" href="#delayedflights" aria-selected="false" role="tab"
+                    tabindex="-1">
+                Delayed Flights
+            </button>
+        </li>
+    </ul>
+    <div class="tab-content">
+        <div class="tab-pane show active" id="dashboard" role="tabpanel" aria-labelledby="flightsTab-tab">
+            <div class="row">
+                <div class="col-6 mt-4">
+                    @include('pages.apps.occ.punctuality.partials.punctuality-table')
+
+                </div>
+                <div class="col-6 mt-4">
+                    @include('pages.apps.occ.punctuality.partials.delay-table')
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6 mt-4">
+                    <div class="BlueBg px-2 py-1 text-light">Punctuality</div>
+                    <div id="kt_charts_widget_27_5" class="min-h-auto mb-3 h-250px"></div>
+                </div>
+                <div class="col-6 mt-4">
+                    <div class="BlueBg px-2 py-1 text-light">Reasons Of Delay</div>
+                    <div class="card-body pt-2 pb-4">
+                        <div class="d-flex justify-content-center w-100">
+                            <div class="d-flex fs-6 fw-semibold align-items-center">
+                                <div class="bullet w-8px h-6px rounded-2 bg-danger me-3"></div>
+                                <div class="text-gray-500 flex-grow-1 me-4">BA RA</div>
+                            </div>
+                            <div class="d-flex fs-6 fw-semibold align-items-center my-3">
+                                <div class="bullet w-8px h-6px rounded-2 bg-success me-3"></div>
+                                <div class="text-gray-500 flex-grow-1 me-4">BA GA</div>
+                            </div>
+                            <div class="d-flex fs-6 fw-semibold align-items-center">
+                                <div class="bullet w-8px h-6px rounded-2 me-3" style="background-color: #E4E6EF">
+                                </div>
+                                <div class="text-gray-500 flex-grow-1 me-4">Others</div>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-center me-5 pt-2">
+                            <div id="kt_card_widget_4_chart" style="min-width: 200px; min-height: 200px"
+                                 data-kt-size="200" data-kt-line="50">
+                                <span></span>
+                                <canvas height="20" width="10"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane fade " id="delayedflights" role="tabpanel" aria-labelledby="flightsTab-tab">
+            @include('pages.apps.occ.punctuality.partials.delay-flights')
+        </div>
+    </div>
+
+
+    @push('scripts')
+        <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
+        <script>
+
+
+            $(document).ready(function () {
+                var currentYear = new Date().getFullYear();
+                var currentMonth = new Date().getMonth() + 1; // Get current month (1-12)
+                var daysInMonth = new Date(currentYear, currentMonth, 0).getDate(); // Get total days in month
+
+                // Set default selected values on page load
+                $('#yearSelect').val(currentYear); // Select current year
+                $('#monthSelect').val(currentMonth); // Select current month
+                $('#periodSelect option:first').prop('selected', true); // Auto-select first period option
+
+                // Set default bi-monthly option
+                var biMonthly2Option = document.getElementById('biMonthly2Option');
+                if (biMonthly2Option) {
+                    biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${currentYear}-${currentMonth}`;
+                }
+
+                function toggleDateFields() {
+                    if ($('#fromToRadio').is(':checked')) {
+                        // Enable date inputs and clear year/month/period selects
+                        $('#fromDate, #toDate').prop('disabled', false).val('');
+                        $('#yearSelect, #monthSelect, #periodSelect').prop('disabled', true).val('');
+                    } else if ($('#fromToRadioyear').is(':checked')) {
+                        // Enable year/month/period selects and clear date inputs
+                        $('#fromDate, #toDate').prop('disabled', true).val('');
+                        $('#yearSelect, #monthSelect, #periodSelect').prop('disabled', false);
+
+                        // Set default values again if cleared
+                        if (!$('#yearSelect').val()) $('#yearSelect').val(currentYear);
+                        if (!$('#monthSelect').val()) $('#monthSelect').val(currentMonth);
+
+                        // **Force select the first period option**
+                        if (!$('#periodSelect').val() || $('#periodSelect').val() === "") {
+                            $('#periodSelect option:first').prop('selected', true);
+                        }
+
+                        // Update bi-monthly option dynamically
+                        daysInMonth = new Date($('#yearSelect').val(), $('#monthSelect').val(), 0).getDate();
+                        if (biMonthly2Option) {
+                            biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${$('#yearSelect').val()}-${$('#monthSelect').val()}`;
+                        }
+                    }
+                }
+
+                // Set initial state on page load
+                $('#fromToRadioyear').prop('checked', true); // Ensure "Year" is selected by default
+                toggleDateFields();
+
+                // Listen for changes on radio buttons
+                $('input[name="dateToggle"]').change(function () {
+                    toggleDateFields();
+                });
+
+                // Update bi-monthly option when year or month is changed
+                $('#yearSelect, #monthSelect').change(function () {
+                    daysInMonth = new Date($('#yearSelect').val(), $('#monthSelect').val(), 0).getDate();
+                    if (biMonthly2Option) {
+                        biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${$('#yearSelect').val()}-${$('#monthSelect').val()}`;
+                    }
+                });
+            });
+
+
+            $('.dateFilter').datetimepicker({
+                format: 'd-M-Y',
+                timepicker: false,
+            });
+
+
+            $('.multiselect').multiselect({
+                columns: 1,
+                texts: {
+                    placeholder: 'Select',
+                    search: 'Search'
+                },
+                search: true,
+                selectAll: true
+            });
+            $('#airline').select2({
+
+                dropdownAutoWidth: true,
+                templateResult: formatAirlineOption,
+                templateSelection: formatAirlineOption,
+                //closeOnSelect: false // Allow multiple selections without closing the dropdown
+            });
+
+            function formatAirlineOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "select all") {
+                    var $option = $('<div class="airline-option">Select All</div>');
+                } else {
+                    var $option = $(
+                        '<div class="airline-option">' +
+                        '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                        '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                        option.text.split('|')[2].trim() +
+                        '</div>'
+                    );
+                }
+                return $option;
+            }
+
+            $('#airline').on('select2:select', function (e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+            $('#airline').on('change', function () {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.val()?.length || 0;
+                const allSelected = selectedOptions === allOptions.length;
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                }
+            });
+
+
+            $('#airport').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatAirportOption,
+                templateSelection: formatAirportSelection,
+                closeOnSelect: false
+            });
+
+            function formatAirportOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "Select All") {
+                    return $('<div class="airport-option">Select All</div>');
+                } else {
+                    return $(
+                        '<div class="airport-option">' +
+                        '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                        '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                        '</div>'
+                    );
+                }
+            }
+
+
+            function formatAirportSelection(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "Select All") {
+                    return "Select All";
+                } else {
+                    return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
+                }
+            }
+
+            $('#airport').on('select2:select', function (e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+
+            $('#airport').on('change', function () {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.val()?.length || 0;
+                const allSelected = selectedOptions === allOptions.length;
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                }
+            });
+
+            document.addEventListener("DOMContentLoaded", function () {
+                const monthSelect = document.getElementById('monthSelect');
+                const yearSelect = document.getElementById('yearSelect');
+                const periodSelect = document.getElementById('periodSelect');
+
+                const currentDate = new Date();
+                const currentYear = currentDate.getFullYear();
+                const currentMonth = currentDate.getMonth() + 1;
+                const currentDay = currentDate.getDate();
+
+                yearSelect.value = currentYear;
+                monthSelect.value = currentMonth;
+
+                function updatePeriodOptions(selectedYear, selectedMonth) {
+                    periodSelect.innerHTML = '<option value="" selected disabled>Select Period</option>';
+
+                    const daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
+
+                    const monthlyOption = document.createElement('option');
+                    monthlyOption.value = `monthly-${selectedYear}-${selectedMonth}`;
+                    monthlyOption.textContent = 'Monthly';
+                    periodSelect.appendChild(monthlyOption);
+
+                    const biMonthly1Option = document.createElement('option');
+                    biMonthly1Option.value = `bi-monthly-1-15-${selectedYear}-${selectedMonth}`;
+                    biMonthly1Option.textContent = 'Bi-Monthly 1-15';
+                    periodSelect.appendChild(biMonthly1Option);
+
+                    const biMonthly2Option = document.createElement('option');
+                    biMonthly2Option.value = `bi-monthly-16-${daysInMonth}-${selectedYear}-${selectedMonth}`;
+                    biMonthly2Option.textContent = `Bi-Monthly 16-${daysInMonth}`;
+                    periodSelect.appendChild(biMonthly2Option);
+
+                    if (selectedYear === currentYear && selectedMonth === currentMonth) {
+                        if (currentDay <= 15) {
+                            biMonthly1Option.selected = true;
+                        } else {
+                            biMonthly2Option.selected = true;
+                        }
+                    }
+                }
+
+
+                yearSelect.addEventListener('change', function () {
+                    const selectedYear = parseInt(this.value) || currentYear;
+                    const selectedMonth = parseInt(monthSelect.value) || currentMonth;
+                    updatePeriodOptions(selectedYear, selectedMonth);
+                });
+
+                monthSelect.addEventListener('change', function () {
+                    const selectedMonth = parseInt(this.value) || currentMonth;
+                    const selectedYear = parseInt(yearSelect.value) || currentYear;
+                    updatePeriodOptions(selectedYear, selectedMonth);
+                });
+
+                updatePeriodOptions(currentYear, currentMonth);
+            });
+        </script>
+
+        <script>
+
+            $(document).ready(function () {
+
+                $.ajax({
+                    url: "otp-data", // Laravel API endpoint
+                    type: "GET",
+                    data: formData,
+                    dataType: "json",
+
+                    success: function (response) {
+                        console.log("Chart Data:", response.chart);
+
+                        // Update table HTML dynamically
+                        $("#tableContainer").html(response.table);
+
+                        // Update charts
+                        // updateCharts(response.chart);
+
+                        var airportLabels = response.chart.airportLabels;
+
+                        // Update charts
+                        loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green', response.chart.on_time, airportLabels);
+                        loadStationGraph('kt_charts_widget_38chart_1', 'Within 15 min', '--bs-blue', response.chart.within_15_mins, airportLabels);
+                        loadStationGraph('kt_charts_widget_38chart_2', 'Within 30 min', '--bs-orange', response.chart.within_30_mins, airportLabels);
+                        loadStationGraph('kt_charts_widget_38chart_3', 'Above 1 hr', '--bs-pink', response.chart.above_60_mins, airportLabels);
+                    },
+                    error: function () {
+                        console.log("Request failed");
+                    }
+                });
+
+            });
+
+        </script>
+
+    @endpush
+</x-default-layout>
