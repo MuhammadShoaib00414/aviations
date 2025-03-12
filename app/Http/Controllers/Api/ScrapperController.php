@@ -16,25 +16,6 @@ class ScrapperController extends Controller
 {
 	public function getFlight(Request $request)
 	{
-		// $flight = Flight::where('scrapper_failed', 0)
-        //         ->whereNotNull('airline_id')
-        //         ->where(function($query) {
-        //             $query->where('departure_airport_id', '')
-        //                     ->orWhere('departure_airport_id', 0)
-        //                     ->orWhere('departure_airport_id', null)
-        //                     ->orWhere('arrival_airport_id', '')
-        //                     ->orWhere('arrival_airport_id', 0)
-        //                     ->orWhere('arrival_airport_id', null)
-        //                     ->orWhereNull('std')
-        //                     ->orWhereNull('abn')
-        //                     ->orWhereNull('sta')
-        //                     ->orWhereNull('tdn');
-        //         })
-        //         ->where('scheduled_arrival_time', '>=', Carbon::now()->subDays(1)->toDateTimeString())
-        //         ->whereDoesntHave('sector_ldm')
-        //         ->orderBy('scheduled_departure_time','ASC')
-        //         ->first();
-
         $flight = Flight::where('scrapper_failed', 0)
             ->whereNotNull('airline_id')
             ->where(function ($query) {
@@ -53,15 +34,35 @@ class ScrapperController extends Controller
         return response()->json($flight);
 	}    
 
+    public function getFlight3Hours(Request $request)
+    {
+        $currentDateTime = Carbon::now();
+
+        // Calculate the time 3 hours from now
+        $threeHoursFromNow = $currentDateTime->copy()->addHours(3);
+
+        // Query flights within the next 3 hours
+        $flight = Flight::whereBetween('scheduled_departure_time', [$currentDateTime, $threeHoursFromNow])
+            ->where('sdt_three_hours',0)
+            ->first();
+
+        return response()->json($flight);
+    }
+
 	public function updateFlight(Request $request)
 	{
 		$result 	=	$request->all();
 		if (isset($result) && count($result) > 0) {
+
+            $call_function  =   $result['call_function'];
+            $flag           =   $result['flag'];
+            $status         =   $result['status'];
+
 			Log::info("Update flight ".json_encode($result));
 			$flight_q 	=	Flight::where('id',$result['flight_id'])->first();
 
-			if (isset($result['scrapper_failed'])) {
-				$flight_q->update(['scrapper_failed' => $result['scrapper_failed']]);
+			if (isset($result['result_failed'])) {
+				$flight_q->update([$flag => $status]);
 				return;
 			}
 
@@ -89,12 +90,20 @@ class ScrapperController extends Controller
             }
 
             if(!empty($flight_q->departure_airport_id) && $flight_q->departure_airport_id ===  $arrival_airport_id) {
-                $flight_q->update(['scrapper_failed' => 3]);
+                if ($call_function == "UpdateMissingData") {
+                    $flight_q->update(['scrapper_failed' => 3]);
+                } elseif ($call_function == "UpdateFlightSTDThreeHoursData") {
+                    $flight_q->update(['sdt_three_hours' => 3]);
+                }
                 return;
             }
 
             if(!empty($flight_q->arrival_airport_id) && $flight_q->arrival_airport_id ===  $departure_airport_id) {
-                $flight_q->update(['scrapper_failed' => 3]);
+                if ($call_function == "UpdateMissingData") {
+                    $flight_q->update(['scrapper_failed' => 3]);
+                } elseif ($call_function == "UpdateFlightSTDThreeHoursData") {
+                    $flight_q->update(['sdt_three_hours' => 3]);
+                }
                 return;
             }
 
@@ -138,17 +147,24 @@ class ScrapperController extends Controller
                 $history_data['old_cancellation_reason'] = $flight_q->cancellation_reason;
             }
 
-            if (!empty($std) && $std != "—" && ($flight_q->std === "" || $flight_q->std === null)) {
-                $update_data['std'] = $result['date']." ".$std;
-
-                if($flight_q->created_by_email === 0){
-                    $update_data['created_by_email'] = 13;
-                }else if($flight_q->created_by_email === 1){
-                    $update_data['created_by_email'] = 13;
+            if ($call_function == "UpdateMissingData") {
+                if (!empty($std) && $std != "—" && ($flight_q->std === "" || $flight_q->std === null)) {
+                    $update_data['std'] = $result['date']." ".$std;
+                    if($flight_q->created_by_email === 0){
+                        $update_data['created_by_email'] = 13;
+                    }else if($flight_q->created_by_email === 1){
+                        $update_data['created_by_email'] = 13;
+                    }
+                    $history_data['std'] = $result['date']." ".$std;
+                    $history_data['old_std'] = $flight_q->std;
                 }
+            } else {
+                if (!empty($std)) {
+                    $update_data['std'] = $result['date'] . " " . $std;
 
-                $history_data['std'] = $result['date']." ".$std;
-                $history_data['old_std'] = $flight_q->std;
+                    $history_data['std'] = $result['date'] . " " . $std;
+                    $history_data['old_std'] = $flight_q->std;
+                }
             }
 
             if (!empty($abn) && $abn != "—" && ($flight_q->abn === "" || $flight_q->abn === null)) {
@@ -162,11 +178,20 @@ class ScrapperController extends Controller
                 $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
             }
 
-            if (!empty($sta) && $sta != "—" && ($flight_q->sta === "" || $flight_q->sta === null)) {
-                $update_data['sta'] = $result['date']." ".$sta;
+            if ($call_function == "UpdateMissingData") {
+                if (!empty($sta) && $sta != "—" && ($flight_q->sta === "" || $flight_q->sta === null)) {
+                    $update_data['sta'] = $result['date']." ".$sta;
 
-                $history_data['sta'] = $result['date']." ".$sta;
-                $history_data['old_sta'] = $flight_q->sta;
+                    $history_data['sta'] = $result['date']." ".$sta;
+                    $history_data['old_sta'] = $flight_q->sta;
+                }
+            } else {
+                if (!empty($sta) && $sta != "—") {
+                    $update_data['sta'] = $result['date'] . " " . $sta;
+
+                    $history_data['sta'] = $result['date'] . " " . $sta;
+                    $history_data['old_sta'] = $flight_q->sta;
+                }
             }
 
             if (!empty($tdn) && $tdn != "—" && ($flight_q->tdn === "" || $flight_q->tdn === null)) {
@@ -190,7 +215,6 @@ class ScrapperController extends Controller
                     $history_data['is_processed'] = 0;
                 }
             }
-
 
             if(!empty($result['aircraft'])) {
                 $aircraft_type = AircraftType::where('airline_id', $flight_q->airline_id)
@@ -216,8 +240,10 @@ class ScrapperController extends Controller
                 }
             }
 
+            $update_data[$flag] =   $status;
+
             $flight_q->update($update_data);
-            $flight_q->update(['scrapper_failed' => 2]);
+            // $flight_q->update([$flag => $status]);
 
             // if($flight_id_hex) {
             //     $flightRadarUrl = 'https://data-live.flightradar24.com/clickhandler/?version=1.5&flight='.$flight_id_hex;
@@ -268,7 +294,7 @@ class ScrapperController extends Controller
                 $history_data['flight_id'] = $flight_id;
                 $history_data['created_at'] = now();
                 $history_data['updated_at'] = now();
-                $history_data['function_name'] = 'getFlightData';
+                $history_data['function_name'] = $call_function;
                 CrawlerHistory::create($history_data);
             }
 
