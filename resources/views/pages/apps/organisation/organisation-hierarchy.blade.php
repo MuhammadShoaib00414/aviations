@@ -18,7 +18,7 @@
     </style>
 <div class="row">
     <form action="{{ route('employee.hierarchy') }}" method="GET">
-        <div class="col-sm-6 d-flex mt-4">
+        <div class="col-sm-6 d-flex mt-5">
             <label class="w-125px">Select Department</label>
             <div class="input-group w-225px">
                 <select name="department_id" id="department-select" class="input rounded w-225px">
@@ -35,7 +35,7 @@
     </form>
 </div>
 
-    <h1 class="text-lg font-bold mb-6">Employee Hierarchy</h1>
+    <h1 class="text-lg font-bold mt-4 mb-6">Employee Hierarchy</h1>
     <div class="flex space-x-5 overflow-x-auto" style="position: relative">
         @foreach ($tree as $employee)
             @include('pages.apps.organisation._employee', ['employee' => $employee])

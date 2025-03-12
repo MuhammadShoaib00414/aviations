@@ -1114,7 +1114,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Aircraft Configuration
+                        SLA Configuration
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-toggle="modal"
                         data-bs-target="#editservicesSla">
