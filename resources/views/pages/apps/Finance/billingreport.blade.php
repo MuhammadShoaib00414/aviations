@@ -65,7 +65,7 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col mt-4  ">
+                    <div class="col mt-4 ps-lg-5">
                         <label class="mb-0 w-60px ms-2">Airport</label>
                         <select class="input rounded h-25px" id="airport" name="airport_iata_code[]"
                             data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
@@ -79,7 +79,7 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col mt-4 ">
+                    <div class="col mt-4">
                         <div>
                             <label class=" fs-7 my-0 ms-lg-9">From</label>
                         </div>
@@ -89,11 +89,11 @@
                             <input type="text" class="datepicker input rounded h-25px ms-2" id="fromDate" disabled>
                         </div>
                     </div>
-                    <div class="col mt-4   ">
+                    <div class="col mt-4 ps-lg-5">
                         <label class="my-0 ms-2">To </label>
                         <input type="text" class="datepicker input rounded h-25px" id="toDate" disabled>
                     </div>
-                    <div class="col mt-4  ">
+                    <div class="col mt-4">
                         <div>
                             <label class=" fs-7 my-0 ms-lg-9 ms-2">Year</label>
                         </div>
@@ -112,7 +112,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col mt-4  ">
+                    <div class="col mt-4 ps-lg-5">
                         <div>
                             <label class=" fs-7 my-0 ms-2">Month</label>
                         </div>
@@ -135,7 +135,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col mt-4   ">
+                    <div class="col mt-4 ps-lg-5">
                         <div>
                             <label class=" fs-7 my-0 ms-2">Period</label>
                         </div>

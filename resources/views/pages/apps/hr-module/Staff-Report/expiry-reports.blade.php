@@ -14,7 +14,7 @@
     </div>
 </div>
 
-<ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+<ul class="nav nav-tabs nav-line-tabs mb-3 ps-5" role="tablist">
     <li class="nav-item-inner" role="presentation">
         <a role="tab" aria-selected="true" href="#dailyReminder" data-bs-toggle="tab"
             class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent active">

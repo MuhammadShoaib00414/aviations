@@ -243,25 +243,25 @@
     <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
         <li class="nav-item-inner px-0" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  active"
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0  active"
                 data-bs-toggle="tab" href="#tabuldm" aria-selected="true" role="tab" tabindex="-1">
                 ULD Movements</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                 data-bs-toggle="tab" href="#tabulds" aria-selected="false" role="tab" tabindex="-1">
                 ULD Stock By Type</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                 data-bs-toggle="tab" href="#tabuldi" aria-selected="false" role="tab" tabindex="-1">
                 ULD Stock By ID</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                 data-bs-toggle="tab" href="#tabuldus" aria-selected="false" role="tab" tabindex="-1">
                 ULD Search</button>
         </li>

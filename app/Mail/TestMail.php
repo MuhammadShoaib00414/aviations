@@ -112,7 +112,7 @@ class TestMail extends Mailable
                     })
                     ->whereNotNull('airline_id')
                     ->orderBy('scheduled_departure_time', 'DESC')
-                    ->first();
+                    ->first(); 
             }
 
         }
