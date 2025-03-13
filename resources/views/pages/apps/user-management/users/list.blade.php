@@ -58,7 +58,7 @@
                 <div class="row justify-content-center">
                     <h4 class="text-muted">Filter Criteria</h4>
                     <hr class="m-0">
-                    <div class="col mx-4 mt-4">
+                    <div class="col me-4 mt-4">
                         <label class="ms-2 mb-0">First Name</label>
                         <input class="input rounded h-25px" name="employee_first_name" id="input4"
                             value="{{ request('employee_first_name') }}">
