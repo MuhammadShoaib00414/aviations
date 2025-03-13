@@ -98,7 +98,13 @@ class SingleMonthSheet implements FromCollection, WithTitle, WithHeadings , With
                 'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
             ],
         ]);
-    
+
+        $sheet->getStyle('I3:I1000')->applyFromArray([
+            'font' => [
+                'color' => ['rgb' => 'FF0000'], // Set font color to red
+            ],
+        ]);
+
         $sheet->getStyle('L1:O1')->applyFromArray([
             'font' => [
                 'bold' => true,

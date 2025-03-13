@@ -92,7 +92,11 @@ class SingleMonthFhrSheet implements FromCollection, WithTitle, WithHeadings, Wi
                 ],
             ]);
         }
-
+        $sheet->getStyle('M3:M1000')->applyFromArray([
+            'font' => [
+                'color' => ['rgb' => 'FF0000'], // Set font color to red
+            ],
+        ]);
         $sheet->getStyle('A1:S1')->applyFromArray([
             'font' => [
                 'bold' => true,
