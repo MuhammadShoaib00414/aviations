@@ -49,6 +49,7 @@ use App\Http\Controllers\HRM\EmployeeController;
 use App\Http\Controllers\HRM\LocationController;
 use App\Http\Controllers\BillingReportController;
 use App\Http\Controllers\Occ\OpsReportController;
+use App\Http\Controllers\Occ\PtsReportController;
 use App\Http\Controllers\StaffLocationController;
 use App\Http\Controllers\Admin\PositionController;
 use App\Http\Controllers\AdminDelayCodeController;
@@ -61,13 +62,13 @@ use App\Http\Controllers\HRM\DepartmentController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\SystemSecurityController;
 use App\Http\Controllers\Admin\AttendaceController;
+
 use App\Http\Controllers\Admin\LeaveTypeController;
 
 use App\Http\Controllers\HRM\DesignationController;
 
+
 use App\Http\Controllers\HRM\StaffReportController;
-
-
 use App\Http\Controllers\LicenseApprovalController;
 use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\RolesPermissionsController;
@@ -76,25 +77,25 @@ use App\Http\Controllers\Admin\FlightStaffController;
 use App\Http\Controllers\Admin\FlightWatchController;
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\ClientconfigrationController;
-use App\Http\Controllers\MasterAircraftTypeController;
 
+use App\Http\Controllers\MasterAircraftTypeController;
 use App\Http\Controllers\Occ\FlightScheduleController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
 use App\Http\Controllers\TelephoneDirectoryController;
 use App\Http\Controllers\Admin\FlightTrackerController;
 use App\Http\Controllers\Admin\OtherOperatorController;
-use App\Http\Controllers\Admin\PublicHolidayController;
 
+use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
-use App\Http\Controllers\Admin\LeaveHierarchyController;
 
+use App\Http\Controllers\Admin\LeaveHierarchyController;
 use App\Http\Controllers\EmailNotificationFhrController;
+
+
 use App\Http\Controllers\StaffModulePermissionController;
 
-
 use App\Http\Controllers\EmailNotificationGroupController;
-
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
@@ -282,7 +283,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/create-flight-schedule/{id}', [FlightScheduleController::class, 'createFlightSchedule'])->name('occ.createFlightSchedule')->middleware('can:Single Flight Detail Create');
         Route::post('/save-flight-schedule', [FlightScheduleController::class, 'saveFlightSchedule'])->name('occ.saveFlightSchedule')->middleware('can:Create Schedule Create');
         Route::view('/flight-history', 'pages.apps.flight-tracker.flight-history');
+            // Route::view('/PTS-report', 'pages.apps.occ.pts-report')->name('occ.PTS-report');
+        Route::get('/pts-report',[PtsReportController::class, 'index'])->name('occ.PTS-report');
+        Route::get('/pts-report-data', [PtsReportController::class, 'getPtsData'])->name('pts.report.data');
     });
+
 
     Route::prefix('flight')->group(function () {
         // Route::view('/Flights','pages.apps.flights-admin.index');
@@ -297,7 +302,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/Pax-report', 'pages.apps.occ.pax-report')->name('occ.pax-report');
     Route::view('/Pax-detailed-report', 'pages.apps.occ.pax-detailed')->name('occ.pax-detailed-report');
     Route::view('/Pax-transfer-report', 'pages.apps.occ.pax-transfer-report')->name('occ.pax-transfer-report');
-    Route::view('/PTS-report', 'pages.apps.occ.pts-report')->name('occ.PTS-report');
     Route::view('/Scm-report', 'pages.apps.occ.scm-report')->name('occ.Scm-report');
     Route::view('/Uld-report', 'pages.apps.occ.uld-report')->name('occ.Uld-report');
 

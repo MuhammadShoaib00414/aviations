@@ -376,7 +376,6 @@
                         if (response && response.error) {
                             $('#errorMessage').text(response.message).show(); 
                             $('#tableContainer').hide(); 
-
                         } else {
                             $('#errorMessage').text('An unexpected error occurred.').show();
                         }
