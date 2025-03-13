@@ -1310,7 +1310,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('occ.*') || requ
         <div class="menu-item pt-1">
 
             <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('occ.PTS-report') ? 'active' : '' }}"
-             href="{{url('PTS-report')}}"
+             href="{{url('/occ/pts-report')}}"
                 target="_blank">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>

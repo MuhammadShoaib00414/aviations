@@ -936,7 +936,6 @@ ${year}
 
             $('#airport').multiselect('reset');
             $('#airline_id').multiselect('reset');
-            $('#includeSSR').prop('checked', false);
             $('#type').val('departure_airport_id');
             $('#itern').multiselect('reset');
             $('#flightnumber').multiselect('reset');
