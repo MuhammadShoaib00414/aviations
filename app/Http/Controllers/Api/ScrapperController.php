@@ -50,6 +50,20 @@ class ScrapperController extends Controller
         return response()->json($flight);
     }
 
+    public function getFlight1Hour(Request $request)
+    {
+        $currentDateTime = Carbon::now();
+
+        $thirtyMinutesNow = $currentDateTime->copy()->addMinutes(30);
+
+        $flight = Flight::whereBetween('scheduled_departure_time', [$currentDateTime, $thirtyMinutesNow])
+            ->where('sdt_one_hour',0)
+            ->first();
+        
+        return response()->json($flight);
+
+    }
+
     public function getFlight7DaysCreation(Request $request)
     {
         $h_airports = Airport::where('handling_airport', 1)
@@ -198,6 +212,8 @@ class ScrapperController extends Controller
                     $flight_q->update(['scrapper_failed' => 3]);
                 } elseif ($call_function == "UpdateFlightSTDThreeHoursData") {
                     $flight_q->update(['sdt_three_hours' => 3]);
+                } elseif ($call_function == "UpdateFlightSTDOneHourData") {
+                    $flight_q->update(['sdt_one_hour' => 3]);
                 }
                 return;
             }
@@ -207,6 +223,8 @@ class ScrapperController extends Controller
                     $flight_q->update(['scrapper_failed' => 3]);
                 } elseif ($call_function == "UpdateFlightSTDThreeHoursData") {
                     $flight_q->update(['sdt_three_hours' => 3]);
+                } elseif ($call_function == "UpdateFlightSTDOneHourData") {
+                    $flight_q->update(['sdt_one_hour' => 3]);
                 }
                 return;
             }
