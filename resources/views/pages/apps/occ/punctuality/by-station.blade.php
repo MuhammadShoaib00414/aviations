@@ -60,7 +60,7 @@
                             </select>
                         </div>
 
-                        <div class="col-lg-2 col-sm-6 mt-4  ">
+                        <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
                             <label class="mb-0 w-60px ms-2">Airport</label>
                             <select class="input rounded h-25px" id="airport" name="airport[]"
                                 data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
@@ -76,7 +76,7 @@
 
                         </div>
 
-                        <div class="col-lg-2 col-sm-6 mt-4  ">
+                        <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
                             <label class="mb-0 w-60px ms-2">Type</label>
                             <select class="input rounded h-25px type" name="type">
                                 <option value="All" selected>All</option>
@@ -85,7 +85,7 @@
                             </select>
                         </div>
 
-                        <div class="col-lg-2 col-sm-6 mt-4 ">
+                        <div class="col-lg-2 col-sm-6 mt-4">
                             <div>
                                 <label class=" fs-7 my-0 ms-lg-9">From</label>
                             </div>
@@ -96,13 +96,13 @@
                                     id="fromDate" disabled>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-sm-6 mt-4   ">
+                        <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
                             <label class="my-0 ms-2">To </label>
                             <input type="text" class="datepicker input rounded h-25px" id="toDate" name="date_to"
                                 disabled>
                         </div>
-                        <div class="col-lg-2 col-sm-6 mt-4 ">
-                            <label class="mb-0 w-60px">Sector</label>
+                        <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
+                            <label class="mb-0 w-60px ms-2">Sector</label>
                             <select class="input rounded h-25px ms-2 multiselect" name="itinerary[]" id="itern"
                                 multiple>
                                 @foreach ($itineraries as $item)
@@ -113,28 +113,17 @@
                         </div>
                     </div>
                     <div class="row ">
-
-
-                        <div class="col-lg-2 col-sm-6 mt-4  ">
+                        <div class="col-lg-2 col-sm-6 mt-4">
                             <div>
-                                <label class=" fs-7 my-0 ms-2">Year</label>
+                                <label class=" fs-7 my-0 ms-2">Period</label>
                             </div>
-                            <?php
-                            $currentYear = date('Y');
-                            $endYear = date('Y') - 2;
-                            ?>
-                            <div class="d-flex align-items-center gap-2">
-                                <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
-                                    id="fromToRadioyear" checked>
-                                <select name="year" id="yearSelect" class="input rounded h-25px">
-                                    <option value="{{ $currentYear }}">{{ $currentYear }}</option>
-                                    @for ($year = $currentYear - 1; $year >= $endYear; $year--)
-                                        <option value="{{ $year }}">{{ $year }}</option>
-                                    @endfor
+                            <div class="d-flex">
+                                <select id="periodSelect" name="period" class="input rounded h-25px">
+                                    <option value="" selected disabled>Select Period</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-sm-6 mt-4  ">
+                        <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
                             <div>
                                 <label class=" fs-7 my-0 ms-2">Month</label>
                             </div>
@@ -157,16 +146,27 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-sm-6 mt-4">
+
+                        <div class="col-lg-2 col-sm-6 mt-4 ">
                             <div>
-                                <label class=" fs-7 my-0 ms-2">Period</label>
+                                <label class=" fs-7 my-0 ms-lg-7">Year</label>
                             </div>
-                            <div class="d-flex">
-                                <select id="periodSelect" name="period" class="input rounded h-25px">
-                                    <option value="" selected disabled>Select Period</option>
+                            <?php
+                            $currentYear = date('Y');
+                            $endYear = date('Y') - 2;
+                            ?>
+                            <div class="d-flex align-items-center gap-2">
+                                <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
+                                    id="fromToRadioyear" checked>
+                                <select name="year" id="yearSelect" class="input rounded h-25px">
+                                    <option value="{{ $currentYear }}">{{ $currentYear }}</option>
+                                    @for ($year = $currentYear - 1; $year >= $endYear; $year--)
+                                        <option value="{{ $year }}">{{ $year }}</option>
+                                    @endfor
                                 </select>
                             </div>
                         </div>
+
                     </div>
                 </div>
                 <div class="card-footer p-3">
@@ -231,28 +231,40 @@
     <div class="card-body d-flex  py-0 px-3">
 
         <div class="row">
-            <div class="col px-0">
-                <h4 class="ps-9">On-Time</h4>
-                <div id="kt_charts_widget_38chart" class="h-150px w-325px">
+            <div class="col ps-0">
+                <div class="card m-2 ms-0">
+
+                    <h4 class="p-5">On-Time</h4>
+                    <div id="kt_charts_widget_38chart" class="h-200px w-400px">
+                    </div>
                 </div>
 
             </div>
-            <div class="col px-0">
-                <h4 class="ps-9">Within 30 min</h4>
-                <div id="kt_charts_widget_38chart_2" class="h-150px w-325px">
+            <div class="col ps-0">
+                <div class="card m-2 ms-0">
+
+                    <h4 class="p-5">Within 30 min</h4>
+                    <div id="kt_charts_widget_38chart_2" class="h-200px w-400px">
+                    </div>
                 </div>
             </div>
         </div>
         <div class="row">
-            <div class="col px-0">
-                <h4 class="ps-9">Within 15 min</h4>
-                <div id="kt_charts_widget_38chart_1" class="h-150px w-325px">
+            <div class="col pe-0">
+                <div class="card m-2 me-0">
+
+                    <h4 class="p-5">Within 15 min</h4>
+                    <div id="kt_charts_widget_38chart_1" class="h-200px w-400px">
+                    </div>
                 </div>
 
             </div>
-            <div class="col px-0">
-                <h4 class="ps-9">Above 1 hr</h4>
-                <div id="kt_charts_widget_38chart_3" class="h-150px w-325px">
+            <div class="col pe-0">
+                <div class="card m-2 me-0">
+
+                    <h4 class="p-5">Above 1 hr</h4>
+                    <div id="kt_charts_widget_38chart_3" class="h-200px w-400px">
+                    </div>
                 </div>
             </div>
         </div>
@@ -264,19 +276,19 @@
     {{--        <div class="col-lg-4 col-sm-12 mt-4 px-1"> --}}
     {{--            <div class="card pt-4 ps-0 pe-2 pb-0"> --}}
     {{--                <h4 class="ps-9">On-Time</h4> --}}
-    {{--                <div id="kt_charts_widget_38chart" class="h-150px w-325px"> --}}
+    {{--                <div id="kt_charts_widget_38chart" class="h-200px w-400px"> --}}
     {{--            </div> --}}
     {{--        </div> --}}
     {{--        <div class="col-lg-4 col-sm-12 mt-4 px-1"> --}}
     {{--            <div class="card pt-4 ps-0 pe-2 pb-0"> --}}
     {{--                <h4 class="ps-4 mb-0">Within 15 mins</h4> --}}
-    {{--                <div id="kt_charts_widget_38chart_1" class="h-150px w-325px"> --}}
+    {{--                <div id="kt_charts_widget_38chart_1" class="h-200px w-400px"> --}}
     {{--            </div> --}}
     {{--        </div> --}}
     {{--        <div class="col-lg-4 col-sm-12 mt-4 px-1"> --}}
     {{--            <div class="card pt-4 ps-0 pe-2 pb-0"> --}}
     {{--                <h4 class="ps-4 mb-0">Within 30 mins</h4> --}}
-    {{--                <div id="kt_charts_widget_38chart_2" class="h-150px w-325px"> --}}
+    {{--                <div id="kt_charts_widget_38chart_2" class="h-200px w-400px"> --}}
     {{--            </div> --}}
     {{--        </div> --}}
     {{--        <div class="col-lg-4 col-sm-12 mt-4 px-1"> --}}
@@ -288,7 +300,7 @@
     {{--        <div class="col-lg-4 col-sm-12 mt-4 px-1"> --}}
     {{--            <div class="card py-4 ps-0 pe-2 pb-0"> --}}
     {{--                <h4 class="ps-4 mb-0">Above 1 hr</h4> --}}
-    {{--                <div id="kt_charts_widget_38chart_3" class="h-150px w-325px"> --}}
+    {{--                <div id="kt_charts_widget_38chart_3" class="h-200px w-400px"> --}}
     {{--            </div> --}}
     {{--        </div> --}}
     {{--    </div> --}}
