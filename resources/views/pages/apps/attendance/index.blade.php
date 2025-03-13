@@ -26,6 +26,9 @@
         </div>
     </div>
     <div class="card my-2">
+
+      <form id="filterAttendanceForm">
+
         <div class="card-body py-3 px-5">
             <div class="row">
                 <h4 class="text-muted">Filter Criteria</h4>
@@ -34,18 +37,20 @@
 
                 <div class="col-lg-2 col-sm-6 mt-4  ">
                     <label class="mb-0 ms-2">Employee</label>
-                    <select class="input  rounded h-25px">
-                        <option>Aleksandar Caranovic</option>
-                        <option>Alicia Okupinska</option>
-                        <option>Alphy Mathew</option>
+                    <select class="input  rounded h-25px" name="employee_id"  data-control="select2" >
+                        <option value="" selected>Select Employee</option>
+                        @foreach($employees as $employee)
+                            <option value="{{ $employee->id }}">{{ $employee->name }}</option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="col-lg-2 col-sm-6 mt-4  ">
                     <label class="mb-0 ms-2">Station</label>
-                    <select class="input  rounded h-25px">
-                        <option>EDDF | FRA</option>
-                        <option>EDDH | HAM</option>
-                        <option>EDDL | DUS</option>
+                    <select class="input  rounded h-25px" name="airport_id" id="airport_id" data-control="select2" >
+                        <option value="" selected>Select Airport</option>
+                        @foreach($airports as $airport)
+                            <option value="{{ $airport->id }}">{{ $airport->icao_code }} | {{$airport->iata_code}}</option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="col-lg-2 col-sm-6 mt-4 ">
@@ -63,7 +68,7 @@
             <div class="col-sm-12 mt-1 ">
                 <div class="d-flex justify-content-end pe-6">
                     <button type="submit"
-                            class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
+                            class="submitButton resetForm h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
                         Reset
                         <i class="fa-refresh  fa-solid"></i> </button>
                     <button type="submit"
@@ -73,6 +78,7 @@
                 </div>
             </div>
         </div>
+      </form>
     </div>
     <div class="row-mt-2">
         <div class="add-button col-12 col-lg-2 text-md-start">
@@ -417,59 +423,100 @@
                     scrollX: true,
 
                 });
-                $.ajax({
-                    url: "{{ route('hr.attendance.data') }}",
-                    type: 'GET',
-                    success: function(response) {
-                        $('#airline-service-container').html(response.html);
 
-                        // Destroy existing DataTable instance if it exists
-                        if ($.fn.DataTable.isDataTable('#attendanceTable')) {
-                            $('#attendanceTable').DataTable().destroy();
-                        }
+                // Filter Data
+                $('#filterAttendanceForm').on('submit', function(e) {
+                    e.preventDefault();
 
-                        // Reinitialize DataTable
-                        attendanceTable= $('#attendanceTable').DataTable({
-                            processing: true,
-                            searching: true,
-                            paging: true,
-                            pageLength: 500,
-                            lengthMenu: [
-                                [10, 25, 50, 100, 500, -1],
-                                [10, 25, 50, 100, 500, "All"]
-                            ],
-                            dom: 'lfrtip',
-                            fixedHeader: true,
-                            scrollX: true,
-                            fixedColumns: {
-                                leftColumns: 3
-                            },
-                            ordering: true,
-                            order: [],
-                            columnDefs: [
-                                {
-                                    targets: 0,
-                                    orderable: false
-                                },
-                                {
-                                    targets: '_all',
-                                    orderable: true
-                                }
-                            ],
-                            // Remove rowGroup as it's not compatible with your current structure
-                            // drawCallback: function(settings) {
-                            //     // Apply styling to summary rows
-                            //     $('#attendanceTable tr.summary-row').addClass('oceanBg text-light');
-                            // }
-                        });
+                    // Get form values
+                    var employeeId = $('select[name="employee_id"]').val();
+                    var airportId = $('select[name="airport_id"]').val();
+                    var fromDate = $('input.datepicker').eq(0).val();
+                    var toDate = $('input.datepicker').eq(1).val();
 
-
-                    },
-                    error: function(xhr, status, error) {
-                        console.error("AJAX Error: ", error);
-                    }
+                    // Fetch filtered data
+                    fetchAttendanceData(employeeId, airportId, fromDate, toDate);
                 });
 
+                // Reset form fields
+                $('.resetForm').on('click', function(e) {
+                    e.preventDefault();
+
+                    // Reset form fields
+                    $('select[name="employee_id"]').val('').trigger('change');
+                    $('select[name="airport_id"]').val('').trigger('change');
+                    $('input.datepicker').val('');
+
+                    // Fetch all data (without filters)
+                    fetchAttendanceData('', '', '', '');
+                });
+
+
+
+                // Initialize Table with default data
+                fetchAttendanceData('', '', '', '');
+
+
+                function fetchAttendanceData(employeeId, airportId, fromDate, toDate) {
+                    $.ajax({
+                        url: "{{ route('hr.attendance.data') }}",
+                        type: 'GET',
+                        data: {
+                            employee_id: employeeId,
+                            airport_id: airportId,
+                            from_date: fromDate,
+                            to_date: toDate
+                        },
+                        success: function (response) {
+                            $('#airline-service-container').html(response.html);
+
+                            // Destroy existing DataTable instance if it exists
+                            if ($.fn.DataTable.isDataTable('#attendanceTable')) {
+                                $('#attendanceTable').DataTable().destroy();
+                            }
+
+                            // Reinitialize DataTable
+                            attendanceTable = $('#attendanceTable').DataTable({
+                                processing: true,
+                                searching: true,
+                                paging: true,
+                                pageLength: 500,
+                                lengthMenu: [
+                                    [10, 25, 50, 100, 500, -1],
+                                    [10, 25, 50, 100, 500, "All"]
+                                ],
+                                dom: 'lfrtip',
+                                fixedHeader: true,
+                                scrollX: true,
+                                fixedColumns: {
+                                    leftColumns: 3
+                                },
+                                ordering: true,
+                                order: [],
+                                columnDefs: [
+                                    {
+                                        targets: 0,
+                                        orderable: false
+                                    },
+                                    {
+                                        targets: '_all',
+                                        orderable: true
+                                    }
+                                ],
+                                // Remove rowGroup as it's not compatible with your current structure
+                                // drawCallback: function(settings) {
+                                //     // Apply styling to summary rows
+                                //     $('#attendanceTable tr.summary-row').addClass('oceanBg text-light');
+                                // }
+                            });
+
+
+                        },
+                        error: function (xhr, status, error) {
+                            console.error("AJAX Error: ", error);
+                        }
+                    });
+                }
 
                 // show Airport against selected Employee
                 $('.employee_id').on('change', function() {

@@ -97,32 +97,14 @@ class StaffController extends Controller
 
         // Select only necessary columns
         $employeesQuery = Employee::select([
-            'id',
-            'first_name',
-            'last_name',
-            'branch_id',
-            'company_doj',
-            'min_hours',
-            'max_hours',
-            'annual_leave',
-            'email',
-            'employee_id',
-            'airport_id',
-            'company_id',
-            'department_id',
-            'user_id',
-            'gender',
-            'address',
-            'designation_id'
+            'id', 'first_name', 'last_name', 'branch_id', 'company_doj', 'min_hours', 'max_hours',
+            'annual_leave', 'email', 'employee_id', 'airport_id', 'company_id', 'department_id', 'user_id',
+            'gender', 'address', 'designation_id'
         ])
             ->with([
-                'staffcompany:id,name',
-                'airport:id,iata_code',
-                'department:id,name',
-                'position:id,name',
-                'user:id,email,avatar,is_active,is_disable',
-                'user.role:id,role_level'
-            ]);
+                'staffcompany:id,name', 'airport:id,iata_code', 'department:id,name', 'position:id,name',
+                'user:id,email,avatar,is_active,is_disable', 'user.role:id,role_level'
+            ])->whereNull('deleted_at');
 
         if ($roleLevel > 2) {
             $employeesQuery->whereHas('user.role', function ($query) use ($roleLevel) {
@@ -746,7 +728,7 @@ class StaffController extends Controller
     //             return [
     //                 'no' => $key + 1, // ✅ Maintain numbering
     //                 'picture' => "<span class='theme-avtar'>
-    //                 <a href='" . route('hr.profile.user', Crypt::encrypt($employee->id)) . "' 
+    //                 <a href='" . route('hr.profile.user', Crypt::encrypt($employee->id)) . "'
     //                    class='text-white rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
     //                     <img id='blah' width='35' src='{$profileImage}' />
     //                 </a>
@@ -1097,7 +1079,7 @@ class StaffController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all());
+
         // dd(\Auth::user()->can('Staff List Create'));
         // if (\Auth::user()->can('Staff List Create')) {
         $validator = \Validator::make(
@@ -1106,19 +1088,8 @@ class StaffController extends Controller
                 'first_name' => 'required',
                 'last_name' => 'required',
                 'name' => 'required',
-                // 'dob' => 'required',
-                // 'company_doj' => 'required',
-                // 'gender' => 'required',
-                // 'phone' => 'required',
-                // 'address' => 'required',
                 'email' => 'required|unique:users',
-                // 'password' => 'required',
-                // 'report_id' => 'required',
                 'airports_id' => 'required',
-                // 'city' => 'required',
-                // 'department_id' => 'required',
-                // 'designation_id' => 'required',
-                // 'document.*' => 'required',
             ]
         );
         if ($validator->fails()) {
@@ -1203,6 +1174,7 @@ class StaffController extends Controller
                 'user_id' => $user->id,
                 'name' => $request['name'],
                 'first_name' => $request['first_name'],
+                'airport_id' => $request['airports_id'],
                 'last_name' => $request['last_name'],
                 'company' => $request['contractor'] == 0 ? $request['company'] : null,
                 'company_id' => $request['contractor'] == 1 ? $request['company_id'] : null,
@@ -2347,6 +2319,7 @@ class StaffController extends Controller
     public function destroy($id)
     {
 
+
         // if (Auth::user()->can('Delete Employee')) {
         $employee = Employee::findOrFail($id);
         $user = User::where('id', '=', $employee->user_id)->first();
@@ -3065,6 +3038,7 @@ class StaffController extends Controller
 
         $allAirports = Airport::where('handling_airport', 1)
             ->orwhere('handling_airport', 2)->get();
+
 
         $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
         $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
