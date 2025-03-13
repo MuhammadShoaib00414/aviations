@@ -217,12 +217,14 @@
 <tr>
                     <td>{{ $employeeCounter++ }}</td>
                     <td>
-                        <a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($staff_data->id)]) }}">
+                        
+                        <a href="
+                        {{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($staff_data->id)]) }}">
                             {{ $staff_data->first_name }}
                         </a>
                     </td>
                     <td>
-                        <a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($staff_data->id)]) }}">
+                        <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($staff_data->id)]) }}">
                             {{ $staff_data->last_name }}
                         </a>
                     </td>
@@ -239,6 +241,7 @@
         </table>
 
     </div>
+    {{-- <a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($staff_data->id)]) }}"> --}}
 
 
     @push('scripts')
