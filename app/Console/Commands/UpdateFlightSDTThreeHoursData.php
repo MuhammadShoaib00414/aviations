@@ -30,16 +30,16 @@ class UpdateFlightSDTThreeHoursData extends Command
     {
         $currentDateTime = Carbon::now();
 
-        // Calculate the time 3 hours from now
         $threeHoursFromNow = $currentDateTime->copy()->addHours(3);
 
-        // Query flights within the next 3 hours
         $flight = Flight::select('id')->whereBetween('scheduled_departure_time', [$currentDateTime, $threeHoursFromNow])
             ->where('sdt_three_hours',0)
             ->first();
         
         if($flight && function_exists('getFlightSDTThreeHoursData')) {
-            getFlightSDTThreeHoursData($flight->id);
+            $callFrom   =   'UpdateFlightSDTThreeHoursData';
+            updateFlightStackDataApi($flight->id,$callFrom);
+            // getFlightSDTThreeHoursData($flight->id);
         }
 
         return Command::SUCCESS;

@@ -5475,8 +5475,10 @@ if (!function_exists('updateFlightStackDataApi')) {
                     $response = $responseData->json();
 
                     if (count($response['data']) < 1) {
-                        if ($callFrom == "updateFlightStackDataApi") {
+                        if ($callFrom == "UpdateMissingData") {
                             $flight_q->update(['scrapper_failed' => 3]);
+                        } elseif ($callFrom == "UpdateFlightSDTThreeHoursData") {
+                            $flight_q->update(['sdt_three_hours' => 3]);
                         }
                         return;
                     }
@@ -5501,15 +5503,19 @@ if (!function_exists('updateFlightStackDataApi')) {
                         }
 
                         if (!empty($flight_q->departure_airport_id) && $flight_q->departure_airport_id === $arrival_airport_id) {
-                            if ($callFrom == "updateFlightStackDataApi") {
+                            if ($callFrom == "UpdateMissingData") {
                                 $flight_q->update(['scrapper_failed' => 3]);
+                            } elseif ($callFrom == "UpdateFlightSDTThreeHoursData") {
+                                $flight_q->update(['sdt_three_hours' => 3]);
                             }
                             return;
                         }
 
                         if (!empty($flight_q->arrival_airport_id) && $flight_q->arrival_airport_id === $departure_airport_id) {
-                            if ($callFrom == "updateFlightStackDataApi") {
+                            if ($callFrom == "UpdateMissingData") {
                                 $flight_q->update(['scrapper_failed' => 3]);
+                            } elseif ($callFrom == "UpdateFlightSDTThreeHoursData") {
+                                $flight_q->update(['sdt_three_hours' => 3]);
                             }
                             return;
                         }
@@ -5656,29 +5662,36 @@ if (!function_exists('updateFlightStackDataApi')) {
                         // if (empty($flight_q->codeshares_iata) && !empty($flight_data['flight']['iata'])) {
                         //     $update_data['codeshares_iata'] = $flight_data['flight']['iata'];
                         // }
-                        if ($callFrom == "updateFlightStackDataApi") {
+                        if ($callFrom == "UpdateMissingData") {
                             $update_data['scrapper_failed'] =   2;
+                        } elseif ($callFrom == "UpdateFlightSDTThreeHoursData") {
+                            $update_data['sdt_three_hours'] =   1;
                         }
                         $flight_q->update($update_data);
-                        Log::info('Flight ID# ' . $flight_q->id.' Flight Num# '.$flight_q->flight_info.' updated by updateFlightStackDataApi.');
+                        Log::info('Flight ID# ' . $flight_q->id.' Flight Num# '.$flight_q->flight_info.' updated by updateFlightStackDataApi '.$callFrom);
 
                         if ($history_data) {
                             $history_data['flight_id'] = $flight_id;
                             $history_data['created_at'] = now();
                             $history_data['updated_at'] = now();
-                            $history_data['function_name'] = 'getFlightDataApi';
+                            $history_data['function_name'] = $callFrom;
                             CrawlerHistory::create($history_data);
                         }
                     } else {
-                        if ($callFrom == "updateFlightStackDataApi") {
-                            $update_data['scrapper_failed'] =   3;
+                        if ($callFrom == "UpdateMissingData") {
+                            $flight_q->update(['scrapper_failed' => 3]);
+                        } elseif ($callFrom == "UpdateFlightSDTThreeHoursData") {
+                            $flight_q->update(['sdt_three_hours' => 3]);
                         }
+                        Log::info('Missing scrap through updateFlightStackDataApi Flight ID# ' . $flight_q->id.' Flight Num# '.$flight_q->flight_info);
                     }
                 }
             }
         } catch (Exception $e) {
-            if ($callFrom == "updateFlightStackDataApi") {
+            if ($callFrom == "UpdateMissingData") {
                 $flight_q->update(['scrapper_failed' => 3]);
+            } elseif ($callFrom == "UpdateFlightSDTThreeHoursData") {
+                $flight_q->update(['sdt_three_hours' => 3]);
             }
             Log::error('Error occurred in updateFlightStackDataApi : ' . $e->getMessage());
         }

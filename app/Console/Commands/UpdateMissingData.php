@@ -46,7 +46,7 @@ class UpdateMissingData extends Command
             ->orderBy('scheduled_departure_time', 'ASC')
             ->first();
         if($flight && function_exists('updateFlightStackDataApi')) {
-            $callFrom   =   'updateFlightStackDataApi';
+            $callFrom   =   'UpdateMissingData';
             updateFlightStackDataApi($flight->id,$callFrom);
         }
 
