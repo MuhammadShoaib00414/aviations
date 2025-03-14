@@ -38,10 +38,10 @@
 
         <div class="card my-2">
             <div class="card-body py-3 px-5">
-                <div class="row justify-content-center">
+                <div class="row">
                     <h4 class="text-muted">Filter Criteria</h4>
                     <hr class="m-0">
-                    <div class="col mx-4 mt-4 ">
+                    <div class="col-lg-2 col-sm-6 mt-4 ">
                         <label class="mb-0 w-60px ms-2">Airline</label>
                         <select autocomplete="off" class="input rounded" name="airlines_ids[]"
                             data-close-on-select="false" data-placeholder="Select Airline" data-allow-clear="true"
@@ -58,7 +58,7 @@
                         </select>
                     </div>
 
-                    <div class="col mx-4 mt-4  ">
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
                         <label class="mb-0 w-60px ms-2">Airport</label>
                         <select class="input rounded h-25px" id="airport" name="airport_iata_code[]"
                             data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
@@ -72,7 +72,7 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col mx-4 mt-4  ">
+                    <div class="col-lg-2 col-sm-6 mt-4  ">
                         <div>
                             <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Type</label>
                         </div>
@@ -86,7 +86,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col mx-4 mt-4  ">
+                    <div class="col-lg-2 col-sm-6 mt-4  ">
                         <div>
                             <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Sector</label>
                         </div>
@@ -113,9 +113,9 @@
 
                         </div>
                     </div>
-                    <div class="col mx-4 mt-4  ">
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
                         <div>
-                            <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
+                            <label class=" fs-7 ms-3 mb-0 mt-1 ms-2">Flight Number</label>
                         </div>
                         <div class="d-flex">
                             <select class="input rounded h-25px multiselect" id="flightnumber" name="flight_number[]"
@@ -128,35 +128,17 @@
                             </select>
                         </div>
                     </div>
-                </div>
-                <div class="row justify-content-center">
-                    <div class="col mx-4 mt-4 ">
-                        <div>
-                            <label class=" fs-7 my-0 ms-lg-9">From</label>
-                        </div>
-                        <div class="d-flex">
-                            <input class="form-check-input w-17px h-15px mt-1-3 radio-filter" type="radio"
-                                name="filterOption" id="datepickerRadio" data-target="#fromDate,#toDate">
-                            <input value="{{ old('fromDate') }}" id="fromDate" name="fromDate"
-                                class="datepicker input rounded h-25px ms-2" disabled>
-                        </div>
-                    </div>
-                    <div class="col mx-4 mt-4   ">
-                        <label class="my-0 ms-2">To </label>
-                        <input id="toDate" name="toDate" class="datepicker input  rounded h-25px" disabled>
-                    </div>
-
                     <?php
                     $currentYear = date('Y');
                     $endYear = date('Y') - 2;
                     ?>
-                    <div class="col mx-4 mt-4  ">
+                    <div class="col-lg-2 col-sm-6 mt-4  ">
                         <div>
                             <label class=" fs-7 my-0 ms-lg-9">Year</label>
                         </div>
                         <div class="d-flex">
-                            <input type="radio"
-                                class="form-check-input w-17px h-15px mt-1-3 me-2" name="filterOption" id="fromToRadioyear" checked>
+                            <input type="radio" class="form-check-input w-17px h-15px mt-1-3 me-2" name="filterOption"
+                                id="fromToRadioyear" checked>
                             <select name="year" id="yearSelect" class="input rounded h-25px">
                                 <option value="" selected disabled>Select Year</option>
                                 <option value="{{ $currentYear }}">{{ $currentYear }}</option>
@@ -166,9 +148,11 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col mx-4 mt-4  ">
+                </div>
+                <div class="row">
+                    <div class="col-lg-2 col-sm-6 mt-4">
                         <div>
-                            <label class=" fs-7 my-0 ms-lg-9">Month</label>
+                            <label class=" fs-7 my-0 ms-2">Month</label>
                         </div>
                         <div class="d-flex">
                             <select name="month" id="monthSelect" class="input rounded h-25px ">
@@ -189,7 +173,9 @@
                         </div>
                     </div>
 
-                    <div class="col mx-4 mt-4   ">
+
+
+                    <div class="col-lg-2 col-sm-6 mt-4">
                         <div>
                             <label class=" fs-7 my-0 ms-lg-9">Period</label>
                         </div>
@@ -200,7 +186,21 @@
                             </select>
                         </div>
                     </div>
-
+                    <div class="col-lg-2 col-sm-6 mt-4 ">
+                        <div>
+                            <label class=" fs-7 my-0 ms-lg-9">From</label>
+                        </div>
+                        <div class="d-flex">
+                            <input class="form-check-input w-17px h-15px mt-1-3 radio-filter" type="radio"
+                                name="filterOption" id="datepickerRadio" data-target="#fromDate,#toDate">
+                            <input value="{{ old('fromDate') }}" id="fromDate" name="fromDate"
+                                class="datepicker input rounded h-25px ms-2" disabled>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
+                        <label class="my-0 ms-2">To </label>
+                        <input id="toDate" name="toDate" class="datepicker input  rounded h-25px" disabled>
+                    </div>
                 </div>
             </div>
             <div class="card-footer p-3">
@@ -256,11 +256,8 @@
     </form>
 
     <div class="row mt-2">
-        <div class="col searchCol ps-12">
-
-        </div>
-        <div class="col-sm-5 mt-1 ">
-            <div class="d-flex justify-content-end exportBtns pe-9">
+        <div class="col mt-1 ">
+            <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
@@ -319,35 +316,36 @@
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">ATA</th>
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">ATD</th>
                     <th class="text-center align-middle text-nowrap px-5" colspan="2">Delay Code</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">JETWAY/STEPS</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">JETWAY ON </th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">FIRST PAX OFF</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">LAST PAX OFF</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">CLEANERS ON BOARD</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2"> FUELLING STARTED</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">PRE-BOARDING STARTED</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">CLEANERS OFF</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2"> PILOT HEADSET</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2"> BOARD PAX</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">ALL PAX ON BOARD</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2"> GATEBAGS COLLECTED BY
-                        LOADING TEAM</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">LOADSHEET ONBOARD</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">ALL DOORS CLOSED</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">TUG CONNECTED</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2"> JETWAY OFF</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">PUSHBACK</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">FINAL WALK AROUND</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2"> ALL DOORS & PANELS ARE
-                        CLOSED</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2"> BACK STEPS USED</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">CABIN BAGS AT CHECK-IN</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2"> CABIN BAGS AT GATE</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">CKIN OPEN</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2"> CKIN CLOSE</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Jetway/Steps</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Jetway On</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">First Pax Off</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Last Pax Off</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Cleaners On Board</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Fuelling Started</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Pre Boarding Started</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Cleaners Off</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Pilot Headset</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Board Pax</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">All Pax On Board</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Gate Bags Collected By
+                        Loading Team</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Loadsheet Onboard</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">All Doors Closed</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Tug Connected</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Jetway Off</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Pushback</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Final Walk Around</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">All Doors & Panels Are Closed
+                    </th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Back Steps Used</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Cabin Bags At Check-In</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Cabin Bags At Gate</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Ckin Open</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Ckin Close</th>
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">MHB AHL</th>
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">MHB OHD</th>
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">MHB DPR</th>
+
                 </tr>
                 <tr>
                     <th class="text-center align-middle text-nowrap px-10">Code</th>
@@ -382,7 +380,7 @@
                 fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
-                    leftColumns: 3, 
+                    leftColumns: 3,
                 },
                 ajax: {
                     url: '/occ/pts-report-data',
@@ -402,8 +400,8 @@
                     error: function(xhr, status, error) {
                         const response = xhr.responseJSON;
                         if (response && response.error) {
-                            $('#errorMessage').text(response.message).show(); 
-                            $('#tableContainer').hide(); 
+                            $('#errorMessage').text(response.message).show();
+                            $('#tableContainer').hide();
 
                         } else {
                             $('#errorMessage').text('An unexpected error occurred.').show();
@@ -412,8 +410,10 @@
                         console.log('❌ Response Text:', xhr.responseText);
                     }
                 },
-                columns: [
-                    {data: 'flight_datetime',name: 'flight_datetime'}, // Date
+                columns: [{
+                        data: 'flight_datetime',
+                        name: 'flight_datetime'
+                    }, // Date
                     {
                         data: 'departure_airport_code',
                         name: 'departure_airport_code'
