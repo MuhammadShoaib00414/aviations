@@ -5557,21 +5557,21 @@ if (!function_exists('updateFlightStackDataApi')) {
                             $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
                         }
 
-                        if (!empty($flight_data) && !empty($flight_data['departure']['actual']) and ($flight_q->atd === "" || $flight_q->atd === null)) {
-                            $atd = Carbon::parse($flight_data['departure']['actual'])->toDateTimeString();
-                            $update_data['atd'] = $atd;
+                        // if (!empty($flight_data) && !empty($flight_data['departure']['actual']) and ($flight_q->atd === "" || $flight_q->atd === null)) {
+                        //     $atd = Carbon::parse($flight_data['departure']['actual'])->toDateTimeString();
+                        //     $update_data['atd'] = $atd;
 
-                            $history_data['atd'] = $atd;
-                            $history_data['old_atd'] = $flight_q->atd;
-                        }
+                        //     $history_data['atd'] = $atd;
+                        //     $history_data['old_atd'] = $flight_q->atd;
+                        // }
 
-                        if (!empty($flight_data) && !empty($flight_data['arrival']['actual']) and ($flight_q->ata === "" || $flight_q->ata === null)) {
-                            $ata = Carbon::parse($flight_data['arrival']['actual'])->toDateTimeString();
-                            $update_data['ata'] = $ata;
+                        // if (!empty($flight_data) && !empty($flight_data['arrival']['actual']) and ($flight_q->ata === "" || $flight_q->ata === null)) {
+                        //     $ata = Carbon::parse($flight_data['arrival']['actual'])->toDateTimeString();
+                        //     $update_data['ata'] = $ata;
 
-                            $history_data['ata'] = $ata;
-                            $history_data['old_ata'] = $flight_q->ata;
-                        }
+                        //     $history_data['ata'] = $ata;
+                        //     $history_data['old_ata'] = $flight_q->ata;
+                        // }
 
                         if (!empty($flight_data) && !empty($flight_data['arrival']['scheduled']) && ($flight_q->sta === "" || $flight_q->sta === null)) {
                             $update_data['sta'] = Carbon::parse($flight_data['arrival']['scheduled'])->toDateTimeString();
