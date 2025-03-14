@@ -5479,6 +5479,8 @@ if (!function_exists('updateFlightStackDataApi')) {
                             $flight_q->update(['scrapper_failed' => 3]);
                         } elseif ($callFrom == "UpdateFlightSDTThreeHoursData") {
                             $flight_q->update(['sdt_three_hours' => 3]);
+                        } elseif ($callFrom == "UpdateFlightSDTOneHourData") {
+                            $flight_q->update(['sdt_one_hour' => 3]);
                         }
                         return;
                     }
@@ -5666,6 +5668,8 @@ if (!function_exists('updateFlightStackDataApi')) {
                             $update_data['scrapper_failed'] =   2;
                         } elseif ($callFrom == "UpdateFlightSDTThreeHoursData") {
                             $update_data['sdt_three_hours'] =   1;
+                        } elseif ($callFrom == "UpdateFlightSDTOneHourData") {
+                            $update_data['sdt_one_hour'] =   1;
                         }
                         $flight_q->update($update_data);
                         Log::info('Flight ID# ' . $flight_q->id.' Flight Num# '.$flight_q->flight_info.' updated by updateFlightStackDataApi '.$callFrom);
@@ -5682,6 +5686,8 @@ if (!function_exists('updateFlightStackDataApi')) {
                             $flight_q->update(['scrapper_failed' => 3]);
                         } elseif ($callFrom == "UpdateFlightSDTThreeHoursData") {
                             $flight_q->update(['sdt_three_hours' => 3]);
+                        } elseif ($callFrom == "UpdateFlightSDTOneHourData") {
+                            $flight_q->update(['sdt_one_hour' => 3]);
                         }
                         Log::info('Missing scrap through updateFlightStackDataApi Flight ID# ' . $flight_q->id.' Flight Num# '.$flight_q->flight_info);
                     }
@@ -5692,6 +5698,8 @@ if (!function_exists('updateFlightStackDataApi')) {
                 $flight_q->update(['scrapper_failed' => 3]);
             } elseif ($callFrom == "UpdateFlightSDTThreeHoursData") {
                 $flight_q->update(['sdt_three_hours' => 3]);
+            } elseif ($callFrom == "UpdateFlightSDTOneHourData") {
+                $flight_q->update(['sdt_one_hour' => 3]);
             }
             Log::error('Error occurred in updateFlightStackDataApi : ' . $e->getMessage());
         }
