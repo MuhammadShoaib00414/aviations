@@ -139,6 +139,8 @@ Auth::routes();
 
 
 Route::get('flight-aware', function () {
+    
+    getFlightStackDataApi(49738);
     getFlightData(307);
     die();
     updateFlightByFlightAwareJob(307);
