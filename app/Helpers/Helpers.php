@@ -5448,10 +5448,10 @@ if (!function_exists('getFlightDataApi')) {
 
 
 if (!function_exists('updateFlightStackDataApi')) {
-    function updateFlightStackDataApi($flight_id)
+    function updateFlightStackDataApi($flight_id,$callFrom = "")
     {
+        $flight_q = Flight::with('airline')->where('id', $flight_id)->first();
         try {
-            $flight_q = Flight::where('id', $flight_id)->first();
             $update_data = [];
             $history_data = [];
 
@@ -5461,7 +5461,6 @@ if (!function_exists('updateFlightStackDataApi')) {
                     $flight_no = $flight_q->flight_info;
                     $flight_icao = $airline->icao . explode(' ', $flight_no)[1] ?? "";
                     $flight_iata = str_replace(' ', '', $flight_q->flight_info);
-                    $currentDate = date('Y-m-d'); // Get today's date in 'YYYY-MM-DD' format
 
                     $responseData = Http::get('https://api.aviationstack.com/v1/flights', [
                         'access_key'    =>  '9ee23b6f23ad36fc127100bad5e4cb0d',
@@ -5474,7 +5473,11 @@ if (!function_exists('updateFlightStackDataApi')) {
                     }
 
                     $response = $responseData->json();
+
                     if (count($response['data']) < 1) {
+                        if ($callFrom == "updateFlightStackDataApi") {
+                            $flight_q->update(['scrapper_failed' => 3]);
+                        }
                         return;
                     }
                     $todayFlight = $response['data'][0];
@@ -5498,12 +5501,16 @@ if (!function_exists('updateFlightStackDataApi')) {
                         }
 
                         if (!empty($flight_q->departure_airport_id) && $flight_q->departure_airport_id === $arrival_airport_id) {
-                            $flight_q->update(['scrapper_failed' => 3]);
+                            if ($callFrom == "updateFlightStackDataApi") {
+                                $flight_q->update(['scrapper_failed' => 3]);
+                            }
                             return;
                         }
 
                         if (!empty($flight_q->arrival_airport_id) && $flight_q->arrival_airport_id === $departure_airport_id) {
-                            $flight_q->update(['scrapper_failed' => 3]);
+                            if ($callFrom == "updateFlightStackDataApi") {
+                                $flight_q->update(['scrapper_failed' => 3]);
+                            }
                             return;
                         }
 
@@ -5649,8 +5656,9 @@ if (!function_exists('updateFlightStackDataApi')) {
                         // if (empty($flight_q->codeshares_iata) && !empty($flight_data['flight']['iata'])) {
                         //     $update_data['codeshares_iata'] = $flight_data['flight']['iata'];
                         // }
-
-                        $update_data['scrapper_failed'] =   2;
+                        if ($callFrom == "updateFlightStackDataApi") {
+                            $update_data['scrapper_failed'] =   2;
+                        }
                         $flight_q->update($update_data);
                         Log::info('Flight ID# ' . $flight_q->id.' Flight Num# '.$flight_q->flight_info.' updated by updateFlightStackDataApi.');
 
@@ -5662,12 +5670,16 @@ if (!function_exists('updateFlightStackDataApi')) {
                             CrawlerHistory::create($history_data);
                         }
                     } else {
-                        $flight_q->update(['scrapper_failed' => 3]);
+                        if ($callFrom == "updateFlightStackDataApi") {
+                            $update_data['scrapper_failed'] =   3;
+                        }
                     }
                 }
             }
         } catch (Exception $e) {
-            $flight_q->update(['scrapper_failed' => 3]);
+            if ($callFrom == "updateFlightStackDataApi") {
+                $flight_q->update(['scrapper_failed' => 3]);
+            }
             Log::error('Error occurred in updateFlightStackDataApi : ' . $e->getMessage());
         }
     }
