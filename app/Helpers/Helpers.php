@@ -5448,7 +5448,6 @@ if (!function_exists('getFlightDataApi')) {
 
 
 if (!function_exists('updateFlightStackDataApi')) {
-
     function updateFlightStackDataApi($flight_id)
     {
         try {
@@ -5475,18 +5474,12 @@ if (!function_exists('updateFlightStackDataApi')) {
                     }
 
                     $response = $responseData->json();
-                    dd($response);
+                    if (count($response['data']) < 1) {
+                        return;
+                    }
+                    $todayFlight = $response['data'][0];
 
-                    // Filter flights matching today's date
-                    $todayFlights = array_values(array_filter($response['data'], function ($flight) use ($currentDate) {
-                        return $flight['flight_date'] === $currentDate;
-                    }));
-
-                    // Ensure result always has index 0
-                    $todayFlight = !empty($todayFlights) ? $todayFlights[0] : null;
-                
                     if ($todayFlight) {
-                        // dd($todayFlight);
                         $flight_data = $todayFlight;
                         $departure_airport_id = 0;
                         $arrival_airport_id = 0;
@@ -5530,9 +5523,7 @@ if (!function_exists('updateFlightStackDataApi')) {
                         if (!empty($flight_data) && !empty($flight_data['departure']['scheduled']) and ($flight_q->std === "" || $flight_q->std === null)) {
                             $update_data['std'] = Carbon::parse($flight_data['departure']['scheduled'])->toDateTimeString();
 
-                            if ($flight_q->created_by_email === 0) {
-                                $update_data['created_by_email'] = 13;
-                            } else if ($flight_q->created_by_email === 1) {
+                            if ($flight_q->created_by_email === 0 || $flight_q->created_by_email === 1) {
                                 $update_data['created_by_email'] = 13;
                             }
 
@@ -5659,24 +5650,16 @@ if (!function_exists('updateFlightStackDataApi')) {
                         //     $update_data['codeshares_iata'] = $flight_data['flight']['iata'];
                         // }
 
+                        $update_data['scrapper_failed'] =   2;
                         $flight_q->update($update_data);
-                        Log::info('getFlightDataAPI called #' . $flight_q->id);
-                        $flight_q->update(['scrapper_failed' => 2]);
-
-                        // Log the history data before creating CrawlerHistory
-                        Log::info('Flight Data:', $update_data);
-                        Log::info('History Data:', $history_data);
+                        Log::info('Flight ID# ' . $flight_q->id.' Flight Num# '.$flight_q->flight_info.' updated by updateFlightStackDataApi.');
 
                         if ($history_data) {
                             $history_data['flight_id'] = $flight_id;
                             $history_data['created_at'] = now();
                             $history_data['updated_at'] = now();
                             $history_data['function_name'] = 'getFlightDataApi';
-
-                           
                             CrawlerHistory::create($history_data);
-                            Log::info('Crawler history created for flight #' . $flight_id);
-                        
                         }
                     } else {
                         $flight_q->update(['scrapper_failed' => 3]);
@@ -5685,7 +5668,7 @@ if (!function_exists('updateFlightStackDataApi')) {
             }
         } catch (Exception $e) {
             $flight_q->update(['scrapper_failed' => 3]);
-            Log::error('Error occurred in getFlightDataApi function : ' . $e->getMessage());
+            Log::error('Error occurred in updateFlightStackDataApi : ' . $e->getMessage());
         }
     }
 }
