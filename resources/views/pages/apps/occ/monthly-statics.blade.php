@@ -31,6 +31,10 @@
         #tabreports .select2-container--bootstrap5 .select2-selection__clear {
             right: 1rem !important;
         }
+
+        .table>thead {
+            height: 25px !important;
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -48,7 +52,7 @@
                 <div class="row justify-content-center">
                     <h4 class="text-muted">Filter Criteria</h4>
                     <hr class="m-0">
-                    <div class="col mx-4 mt-4 ">
+                    <div class="col me-4 mt-4 ">
                         <label class="mb-0 w-60px ms-2">Airline</label>
                         <select autocomplete="off" class="input rounded" name="airlines_ids[]"
                             data-close-on-select="false" data-placeholder="Select Airline" data-allow-clear="true"
@@ -162,10 +166,10 @@
                     <th rowspan="3" class="px-4 align-middle">Date</th>
                     <th rowspan="3" class="px-4 align-middle text-nowrap">Station</th>
                     <th rowspan="3" class="px-4 align-middle text-nowrap">DEP FLT No</th>
-                    <th rowspan="3" class="px-4 align-middle">TO</th>
+                    <th rowspan="3" class="px-4 align-middle">To</th>
                     <th rowspan="3" class="px-4 align-middle">STD</th>
                     <th rowspan="3" class="px-4 align-middle text-nowrap">ARR FLT No</th>
-                    <th rowspan="3" class="px-4 align-middle ">FROM</th>
+                    <th rowspan="3" class="px-4 align-middle ">From</th>
                     <th rowspan="3" class="px-4 align-middle">STA</th>
                     <th rowspan="3" class="px-4 align-middle text-nowrap">A/C Reg</th>
                     <th rowspan="3" class="px-4 align-middle text-nowrap">A/C Type</th>
@@ -286,7 +290,7 @@
         dropdownAutoWidth: true,
         templateResult: formatAirlineOption,
         templateSelection: formatAirlineOption,
-        closeOnSelect: false 
+        closeOnSelect: false
     });
 
     function formatAirlineOption(option) {
@@ -368,19 +372,19 @@
                         d.toDate = $('#toDate').val(); // Ensure this is passed correctly
                         d.includeSSR = $('#includeSSR').is(':checked') ? 1 :
                             0; // Ensure this is passed correctly
-                            $('#errorMessage').hide(); 
+                        $('#errorMessage').hide();
 
                     },
                     error: function(xhr, error, thrown) {
                         const response = xhr.responseJSON;
                         if (response && response.error) {
-                            $('#errorMessage').text(response.message).show(); 
-                            $('#tableContainer').hide(); 
+                            $('#errorMessage').text(response.message).show();
+                            $('#tableContainer').hide();
                         } else {
                             $('#errorMessage').text('An unexpected error occurred.').show();
                         }
                         console.log('Error:', xhr
-                            .responseText); 
+                            .responseText);
                     }
                 },
                 buttons: [{
@@ -503,7 +507,7 @@
                             if (data && data.length === 4) {
                                 return `${data.substring(0, 2)}:${data.substring(2, 4)}`; // Format to 00:28
                             }
-                            return data || ''; 
+                            return data || '';
                         },
                     }, // DL Code - Time
                     {
