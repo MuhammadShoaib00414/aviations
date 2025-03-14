@@ -5590,7 +5590,7 @@ if (!function_exists('updateFlightStackDataApi')) {
                             $aircraft_type = AircraftType::where('airline_id', $flight_q->airline_id)
                                 ->where(function ($q) use ($flight_data) {
                                     $q->where('icao', $flight_data['aircraft']['icao'])
-                                        ->orWhere('iata', $flight_data['aircraft']['iata']);
+                                        ->orWhere('iata_name', $flight_data['aircraft']['iata']);
                                 })->first();
 
                             if ($aircraft_type) {
@@ -5601,7 +5601,7 @@ if (!function_exists('updateFlightStackDataApi')) {
                                 $aircraft_type = AircraftType::create([
                                     'airline_id' => $flight_q->airline_id,
                                     'icao' => $flight_data['aircraft']['icao'],
-                                    'iata' => $flight_data['aircraft']['iata'],
+                                    'iata_name' => $flight_data['aircraft']['iata'],
                                 ]);
 
                                 $update_data['aircraft_type_id'] = $aircraft_type->id;
