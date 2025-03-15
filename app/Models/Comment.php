@@ -9,6 +9,6 @@ class Comment extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['comment', 'resource_name', 'document', 'date', 'status'];
+    protected $fillable = ['comment', 'resource_name', 'document', 'date', 'status','completed_date','deadline','modules'];
 
 }
