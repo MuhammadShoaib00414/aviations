@@ -308,6 +308,7 @@
 
                         </div>
 
+                        {{--Arrival Service Content--}}
                         <div class="row arrivalServiceContent border border-dark rounded mt-3 mb-2 p-1">
                             <div class="col no-left-padding ">
                                 <div class="serviceHead d-flex mb-2">
@@ -413,9 +414,8 @@
                                     </div>
                                     <div class="col-lg-2 col-sm-6 mt-1 pe-5">
                                         <div class=" px-0 d-flex justify-content-end">
-                                            <button type="button" class="button  px-2  border-0 bg-transparent"
-                                                data-bs-toggle="collapse" data-bs-target="#collapseConfigMain"
-                                                aria-expanded="false" aria-controls="collapseConfigMain">
+                                            <button id="arivalAddBtn" type="button" class="button  px-2  border-0 bg-transparent"
+                                                aria-expanded="false">
                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                                     class="icon">
                                                     <path
@@ -425,7 +425,7 @@
                                                     <path d="M12 16V8" stroke-width="1.5"></path>
                                                 </svg>
                                             </button>
-                                            <button type="button" class="button border-0 bg-transparent px-0 ">
+                                            <button type="button" id="arivalMinusBtn" class="button border-0 bg-transparent px-0 ">
                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                                     class="iconMinus">
                                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -435,133 +435,14 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="row collapse mt-3" id="collapseConfigMain">
-                                    <div class="col-1">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                            stroke-width="1.5" stroke="currentColor" class="h-25px">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="m16.49 12 3.75 3.75m0 0-3.75 3.75m3.75-3.75H3.74V4.499" />
-                                        </svg>
-                                    </div>
-                                    <div class="col-11 ps-0">
-                                        <div class="row">
-                                            <div class="col-5 no-left-padding ">
-                                                <div class="input-group">
-                                                    <input type="number" name="arr_staff_req" autocomplete="off"
-                                                        class="input rounded w-225px" value="">
-                                                    <label class="user-label">Staff Required</label>
-                                                </div>
-                                                <br>
-                                                <div class=" d-flex">
-                                                    <label class="w-125px">Report Time</label>
-                                                    <input type="number" id="arr_report_time" name="arr_report_time"
-                                                        autocomplete="off"
-                                                        class="rounded-start rounded-0 h-25px w-lg-65px">
-                                                    <a
-                                                        class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                            viewBox="0 0 24 24" stroke-width="1.5"
-                                                            stroke="currentColor" class="w-6 h-6 h-20px ">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                            </path>
-                                                        </svg>
-                                                    </a>
-                                                </div>
 
-                                                <div class="optionss mt-2 d-flex align-items-center">
-                                                    <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
-                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0"
-                                                            type="radio" name="arr_report_type"
-                                                            id="arr_report_time_check_b" value="Before Arrival">
-                                                        <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px"
-                                                            for="arr_report_time_check_b">Before Arrival</label>
-                                                    </div>
-                                                    <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
-                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-1"
-                                                            type="radio" name="arr_report_type"
-                                                            id="arr_report_time_check_a" value="After Arrival">
-                                                        <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px"
-                                                            for="arr_report_time_check_a">After Arrival</label>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-5 no-left-padding ">
-                                                <div class="input-group">
-                                                    {{-- <input type="number" name="arr_staff_min" autocomplete="off"
-                                                    class="input rounded w-225px" value="">
-                                                <label class="user-label">Staff Minimum</label> --}}
-                                                </div>
-                                                <br>
-                                                <div class=" d-flex mt-7">
-                                                    <label class="w-125px">Release Time</label>
-                                                    <input type="number" id="arr_release_time"
-                                                        name="arr_release_time" autocomplete="off"
-                                                        class="rounded-start rounded-0 h-25px w-lg-65px">
-                                                    <a
-                                                        class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                            viewBox="0 0 24 24" stroke-width="1.5"
-                                                            stroke="currentColor" class="w-6 h-6 h-20px ">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                            </path>
-                                                        </svg>
-                                                    </a>
-                                                </div>
-                                                <div class="optionss mt-2 d-flex align-items-center">
-                                                    <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
-                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0"
-                                                            type="radio" name="arr_release_type"
-                                                            id="arr_release_time_check_b" value="Before Arrival">
-                                                        <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px"
-                                                            for="arr_release_time_check_b">Before Arrival</label>
-                                                    </div>
-                                                    <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
-                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-1"
-                                                            type="radio" name="arr_release_type"
-                                                            id="arr_release_time_check_a" value="After Arrival">
-                                                        <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px"
-                                                            for="arr_release_time_check_a">After Arrival</label>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-2 col-sm-6 mt-1 pe-5">
-                                                <div class=" px-0 d-flex justify-content-end">
-                                                    <button type="button"
-                                                        class="button  px-2  border-0 bg-transparent"
-                                                        data-bs-toggle="collapse" data-bs-target="#collapseConfigMain"
-                                                        aria-expanded="false" aria-controls="collapseConfigMain">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                            class="icon">
-                                                            <path
-                                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                                stroke-width="1.5"></path>
-                                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                                        </svg>
-                                                    </button>
-                                                    <button type="button"
-                                                        class="button border-0 bg-transparent px-0 ">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                            class="iconMinus">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                                        </svg>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                {{--Child Row--}}
+                                <div id="arrivalChildContainer"></div>
+                                {{--Child Data--}}
                             </div>
                         </div>
 
+                        {{-- Departure Service Content--}}
                         <div class="row departureServiceContent border border-dark rounded mt-3 mb-2 p-1">
                             <div class="col no-left-padding">
                                 <div class="serviceHead d-flex mb-2">
@@ -672,9 +553,8 @@
                                     </div>
                                     <div class="col-lg-2 col-sm-6 mt-1 pe-5">
                                         <div class=" px-0 d-flex justify-content-end">
-                                            <button type="button" class="button  px-2  border-0 bg-transparent"
-                                                data-bs-toggle="collapse" data-bs-target="#collapseConfigMain2"
-                                                aria-expanded="false" aria-controls="collapseConfigMain2">
+                                            <button id="depAddBtn" type="button" class="button  px-2  border-0 bg-transparent"
+                                                aria-expanded="false">
                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                                     class="icon">
                                                     <path
@@ -684,7 +564,7 @@
                                                     <path d="M12 16V8" stroke-width="1.5"></path>
                                                 </svg>
                                             </button>
-                                            <button type="button" class="button border-0 bg-transparent px-0 ">
+                                            <button id="depMinusBtn" type="button" class="button border-0 bg-transparent px-0 ">
                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                                     class="iconMinus">
                                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -694,133 +574,14 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="row collapse mt-3" id="collapseConfigMain2">
-                                    <div class="col-1">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                            stroke-width="1.5" stroke="currentColor" class="h-25px">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="m16.49 12 3.75 3.75m0 0-3.75 3.75m3.75-3.75H3.74V4.499" />
-                                        </svg>
-                                    </div>
-                                    <div class="col-11 ps-0">
-                                        <div class="row">
-                                            <div class="col-5 no-left-padding ">
-                                                <div class="input-group">
-                                                    <input type="number" name="arr_staff_req" autocomplete="off"
-                                                        class="input rounded w-225px" value="">
-                                                    <label class="user-label">Staff Required</label>
-                                                </div>
-                                                <br>
-                                                <div class=" d-flex">
-                                                    <label class="w-125px">Report Time</label>
-                                                    <input type="number" id="arr_report_time" name="arr_report_time"
-                                                        autocomplete="off"
-                                                        class="rounded-start rounded-0 h-25px w-lg-65px">
-                                                    <a
-                                                        class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                            viewBox="0 0 24 24" stroke-width="1.5"
-                                                            stroke="currentColor" class="w-6 h-6 h-20px ">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                            </path>
-                                                        </svg>
-                                                    </a>
-                                                </div>
 
-                                                <div class="optionss mt-2 d-flex align-items-center">
-                                                    <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
-                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0"
-                                                            type="radio" name="dep_release_type"
-                                                            id="dep_release_time_check_b" value="Before Departure">
-                                                        <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
-                                                            for="dep_release_time_check_b">Before Departure</label>
-                                                    </div>
-                                                    <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
-                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-1"
-                                                            type="radio" name="dep_release_type"
-                                                            id="dep_release_time_check_a" value="After Departure">
-                                                        <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px"
-                                                            for="dep_release_time_check_a">After Departure</label>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                {{-- Child  Data--}}
+                                <div id="depChildContainer"></div>
 
-                                            <div class="col-5 no-left-padding ">
-                                                <div class="input-group">
-                                                    {{-- <input type="number" name="arr_staff_min" autocomplete="off"
-                                                    class="input rounded w-225px" value="">
-                                                <label class="user-label">Staff Minimum</label> --}}
-                                                </div>
-                                                <br>
-                                                <div class=" d-flex mt-7">
-                                                    <label class="w-125px">Release Time</label>
-                                                    <input type="number" id="arr_release_time"
-                                                        name="arr_release_time" autocomplete="off"
-                                                        class="rounded-start rounded-0 h-25px w-lg-65px">
-                                                    <a
-                                                        class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                            viewBox="0 0 24 24" stroke-width="1.5"
-                                                            stroke="currentColor" class="w-6 h-6 h-20px ">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                            </path>
-                                                        </svg>
-                                                    </a>
-                                                </div>
-                                                <div class="optionss mt-2 d-flex align-items-center">
-                                                    <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
-                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0"
-                                                            type="radio" name="dep_release_type"
-                                                            id="dep_release_time_check_b" value="Before Departure">
-                                                        <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
-                                                            for="dep_release_time_check_b">Before Departure</label>
-                                                    </div>
-                                                    <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
-                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-1"
-                                                            type="radio" name="dep_release_type"
-                                                            id="dep_release_time_check_a" value="After Departure">
-                                                        <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px"
-                                                            for="dep_release_time_check_a">After Departure</label>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-2 col-sm-6 mt-1 pe-5">
-                                                <div class=" px-0 d-flex justify-content-end">
-                                                    <button type="button"
-                                                        class="button  px-2  border-0 bg-transparent"
-                                                        data-bs-toggle="collapse" data-bs-target="#collapseConfigMain"
-                                                        aria-expanded="false" aria-controls="collapseConfigMain">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                            class="icon">
-                                                            <path
-                                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                                stroke-width="1.5"></path>
-                                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                                        </svg>
-                                                    </button>
-                                                    <button type="button"
-                                                        class="button border-0 bg-transparent px-0 ">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                            class="iconMinus">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                                        </svg>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </div>
 
+                        {{-- Turnaround Service Content--}}
                         <div class="row turnaroundServiceContent border border-dark rounded mt-3 mb-2 p-1">
                             <div class="col no-left-padding">
                                 <div class="serviceHead d-flex mb-2">
@@ -931,9 +692,8 @@
                                     </div>
                                     <div class="col-lg-2 col-sm-6 mt-1 pe-5">
                                         <div class=" px-0 d-flex justify-content-end">
-                                            <button type="button" class="button  px-2  border-0 bg-transparent"
-                                                data-bs-toggle="collapse" data-bs-target="#collapseConfigMain3"
-                                                aria-expanded="false" aria-controls="collapseConfigMain3">
+                                            <button id="turnAddBtn" type="button" class="button  px-2  border-0 bg-transparent"
+                                                aria-expanded="false">
                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                                     class="icon">
                                                     <path
@@ -943,7 +703,7 @@
                                                     <path d="M12 16V8" stroke-width="1.5"></path>
                                                 </svg>
                                             </button>
-                                            <button type="button" class="button border-0 bg-transparent px-0 ">
+                                            <button id="turnMinusBtn" type="button" class="button border-0 bg-transparent px-0 ">
                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                                     class="iconMinus">
                                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -953,130 +713,10 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="row collapse mt-3" id="collapseConfigMain3">
-                                    <div class="col-1">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                            stroke-width="1.5" stroke="currentColor" class="h-25px">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="m16.49 12 3.75 3.75m0 0-3.75 3.75m3.75-3.75H3.74V4.499" />
-                                        </svg>
-                                    </div>
-                                    <div class="col-11 ps-0">
-                                        <div class="row">
-                                            <div class="col-5 no-left-padding ">
-                                                <div class="input-group">
-                                                    <input type="number" name="arr_staff_req" autocomplete="off"
-                                                        class="input rounded w-225px" value="">
-                                                    <label class="user-label">Staff Required</label>
-                                                </div>
-                                                <br>
-                                                <div class=" d-flex">
-                                                    <label class="w-125px">Report Time</label>
-                                                    <input type="number" id="arr_report_time" name="arr_report_time"
-                                                        autocomplete="off"
-                                                        class="rounded-start rounded-0 h-25px w-lg-65px">
-                                                    <a
-                                                        class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                            viewBox="0 0 24 24" stroke-width="1.5"
-                                                            stroke="currentColor" class="w-6 h-6 h-20px ">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                            </path>
-                                                        </svg>
-                                                    </a>
-                                                </div>
 
-                                                <div class="optionss mt-2 d-flex align-items-center">
-                                                    <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
-                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0"
-                                                            type="radio" name="arr_report_type"
-                                                            id="arr_report_time_check_b" value="Before Arrival">
-                                                        <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px"
-                                                            for="arr_report_time_check_b">Before Arrival</label>
-                                                    </div>
-                                                    <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
-                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-1"
-                                                            type="radio" name="arr_report_type"
-                                                            id="arr_report_time_check_a" value="After Arrival">
-                                                        <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px"
-                                                            for="arr_report_time_check_a">After Arrival</label>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                {{--Child Data--}}
+                                <div id="turnChildContainer"></div>
 
-                                            <div class="col-5 no-left-padding ">
-                                                <div class="input-group">
-                                                    {{-- <input type="number" name="arr_staff_min" autocomplete="off"
-                                                    class="input rounded w-225px" value="">
-                                                <label class="user-label">Staff Minimum</label> --}}
-                                                </div>
-                                                <br>
-                                                <div class=" d-flex mt-7">
-                                                    <label class="w-125px">Release Time</label>
-                                                    <input type="number" id="arr_release_time"
-                                                        name="arr_release_time" autocomplete="off"
-                                                        class="rounded-start rounded-0 h-25px w-lg-65px">
-                                                    <a
-                                                        class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                            viewBox="0 0 24 24" stroke-width="1.5"
-                                                            stroke="currentColor" class="w-6 h-6 h-20px ">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                            </path>
-                                                        </svg>
-                                                    </a>
-                                                </div>
-                                                <div class="optionss mt-2 d-flex align-items-center">
-                                                    <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
-                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0"
-                                                            type="radio" name="dep_release_type"
-                                                            id="dep_release_time_check_b" value="Before Departure">
-                                                        <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
-                                                            for="dep_release_time_check_b">Before Departure</label>
-                                                    </div>
-                                                    <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
-                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-1"
-                                                            type="radio" name="dep_release_type"
-                                                            id="dep_release_time_check_a" value="After Departure">
-                                                        <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px"
-                                                            for="dep_release_time_check_a">After Departure</label>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-2 col-sm-6 mt-1 pe-5">
-                                                <div class=" px-0 d-flex justify-content-end">
-                                                    <button type="button"
-                                                        class="button  px-2  border-0 bg-transparent"
-                                                        data-bs-toggle="collapse" data-bs-target="#collapseConfigMain"
-                                                        aria-expanded="false" aria-controls="collapseConfigMain">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                            class="icon">
-                                                            <path
-                                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                                stroke-width="1.5"></path>
-                                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                                        </svg>
-                                                    </button>
-                                                    <button type="button"
-                                                        class="button border-0 bg-transparent px-0 ">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                            class="iconMinus">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                                        </svg>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
 
                         </div>
@@ -1979,6 +1619,448 @@
 
 @push('scripts')
     <script>
+
+        {{--Arrival Service Append Child--}}
+        document.getElementById("arivalAddBtn").addEventListener("click", function () {
+            let arrivalChildContainer = document.getElementById("arrivalChildContainer");
+            let rowIndex = arrivalChildContainer.children.length;
+
+            // Check if max limit reached
+            if (arrivalChildContainer.children.length >= 3) {
+                alert("Maximum 3 child rows allowed!");
+                return;
+            }
+
+            let newChild = document.createElement("div");
+            newChild.classList.add("row", "mt-3");
+            newChild.innerHTML = `
+
+                 <div class="row mt-3">
+                    <div class="col-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke-width="1.5" stroke="currentColor" class="h-25px">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="m16.49 12 3.75 3.75m0 0-3.75 3.75m3.75-3.75H3.74V4.499" />
+                        </svg>
+                    </div>
+
+                    <div class="col-11 ps-0">
+                        <div class="row">
+                            <div class="col-5 no-left-padding ">
+                                <div class="input-group">
+                                    <input type="number" name="arr_child_staff_req[]" autocomplete="off" id="arr_child_staff_req"
+                                        class="input rounded w-225px" value="">
+                                    <label class="user-label">Staff Required</label>
+                                </div>
+                                <br>
+                                <div class=" d-flex">
+                                    <label class="w-125px">Report Time</label>
+                                    <input type="number" id="arr_child_report_time" name="arr_child_report_time[]"
+                                        autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-65px">
+                                    <a
+                                        class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                            viewBox="0 0 24 24" stroke-width="1.5"
+                                            stroke="currentColor" class="w-6 h-6 h-20px ">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                            </path>
+                                        </svg>
+                                    </a>
+                                </div>
+
+                                <div class="optionss mt-2 d-flex align-items-center">
+                                     <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                        type="radio" name="arr_child_report_type_${rowIndex}[]"
+                                        id="arr_child_report_time_check_b_${rowIndex}" value="Before Arrival">
+                                         <label
+                                        class="form-check-label serviceLabel bg-transparent w-100px"
+                                        for="arr_child_report_time_check_b_${rowIndex}">Before Arrival</label>
+                                    </div>
+
+                                     <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                            type="radio" name="arr_child_report_type_${rowIndex}[]"
+                                            id="arr_child_report_time_check_a_${rowIndex}" value="After Arrival">
+                                        <label
+                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                            for="arr_child_report_time_check_a_${rowIndex}">After Arrival</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-5 no-left-padding ">
+
+                                <div class=" d-flex mt-7">
+                                    <label class="w-125px">Release Time</label>
+                                    <input type="number" id="arr_release_time"
+                                        name="arr_child_release_time[]" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-65px">
+                                    <a
+                                        class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                            viewBox="0 0 24 24" stroke-width="1.5"
+                                            stroke="currentColor" class="w-6 h-6 h-20px ">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                            </path>
+                                        </svg>
+                                    </a>
+                                </div>
+                                <div class="optionss mt-2 d-flex align-items-center">
+
+                                    <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                            type="radio" name="arr_child_release_type_${rowIndex}[]"
+                                            id="arr_child_release_time_check_b_${rowIndex}" value="Before Arrival">
+                                        <label
+                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                            for="arr_child_release_time_check_b_${rowIndex}">Before Arrival</label>
+                                    </div>
+
+
+                                    <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                            type="radio" name="arr_child_release_type_${rowIndex}[]"
+                                            id="arr_child_release_time_check_a_${rowIndex}" value="After Arrival">
+                                        <label
+                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                            for="arr_child_release_time_check_a_${rowIndex}">After Arrival</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                 </div>
+            `;
+
+            // Append to modal body
+            arrivalChildContainer.appendChild(newChild);
+
+
+        });
+        document.getElementById("arivalMinusBtn").addEventListener("click", function () {
+            let arrivalChildContainer = document.getElementById("arrivalChildContainer");
+
+            if (arrivalChildContainer.children.length > 0) {
+                arrivalChildContainer.removeChild(arrivalChildContainer.lastElementChild);
+            }
+        });
+        // End Arrival Service Append Child
+
+
+        // Departure Service Append Child
+        document.getElementById("depAddBtn").addEventListener("click", function () {
+            let depChildContainer = document.getElementById("depChildContainer");
+            let rowIndex = depChildContainer.children.length;
+
+            // Check if max limit reached
+            if (depChildContainer.children.length >= 3) {
+                alert("Maximum 3 child rows allowed!");
+                return;
+            }
+
+            let newChild = document.createElement("div");
+            newChild.classList.add("row", "mt-3");
+            newChild.innerHTML = `
+
+                  <div class="row mt-3">
+                                    <div class="col-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.5" stroke="currentColor" class="h-25px">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="m16.49 12 3.75 3.75m0 0-3.75 3.75m3.75-3.75H3.74V4.499" />
+                                        </svg>
+                                    </div>
+                                    <div class="col-11 ps-0">
+                                        <div class="row">
+                                            <div class="col-5 no-left-padding ">
+                                                <div class="input-group">
+                                                    <input type="number" name="dep_child_staff_req[]" autocomplete="off"
+                                                        class="input rounded w-225px" value="">
+                                                    <label class="user-label">Staff Required</label>
+                                                </div>
+                                                <br>
+                                                <div class=" d-flex">
+                                                    <label class="w-125px">Report Time</label>
+                                                    <input type="number" id="dep_child_report_time" name="dep_child_report_time[]"
+                                                        autocomplete="off"
+                                                        class="rounded-start rounded-0 h-25px w-lg-65px">
+                                                    <a
+                                                        class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                            viewBox="0 0 24 24" stroke-width="1.5"
+                                                            stroke="currentColor" class="w-6 h-6 h-20px ">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                                            </path>
+                                                        </svg>
+                                                    </a>
+                                                </div>
+
+                                                <div class="optionss mt-2 d-flex align-items-center">
+
+                                                    <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                                            type="radio" name="dep_child_report_type_${rowIndex}[]"
+                                                            id="dep_child_report_type_${rowIndex}" value="Before Departure">
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                            for="dep_child_report_type_${rowIndex}">Before Departure</label>
+                                                    </div>
+
+
+                                                    <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                                            type="radio" name="dep_child_report_type_${rowIndex}[]"
+                                                            id="dep_child_report_time_a_${rowIndex}" value="After Departure">
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                                            for="dep_child_report_time_a_${rowIndex}">After Departure</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-5 no-left-padding ">
+
+                                                <div class=" d-flex mt-7">
+                                                    <label class="w-125px">Release Time</label>
+                                                    <input type="number" id="arr_release_time"
+                                                        name="dep_child_release_time[]" autocomplete="off"
+                                                        class="rounded-start rounded-0 h-25px w-lg-65px">
+                                                    <a
+                                                        class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                            viewBox="0 0 24 24" stroke-width="1.5"
+                                                            stroke="currentColor" class="w-6 h-6 h-20px ">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                                            </path>
+                                                        </svg>
+                                                    </a>
+                                                </div>
+                                                <div class="optionss mt-2 d-flex align-items-center">
+
+
+                                                    <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                                            type="radio" name="dep_child_release_type_${rowIndex}[]"
+                                                            id="dep_child_release_time_check_b_${rowIndex}" value="Before Departure">
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                            for="dep_child_release_time_check_b_${rowIndex}">Before Departure</label>
+                                                    </div>
+
+                                                    <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                                            type="radio" name="dep_child_release_type_${rowIndex}[]"
+                                                            id="dep_child_release_time_check_a_${rowIndex}" value="After Departure">
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                                            for="dep_child_release_time_check_a_${rowIndex}">After Departure</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+    `;
+
+            // Append to modal body
+            depChildContainer.appendChild(newChild);
+
+
+        });
+        document.getElementById("depMinusBtn").addEventListener("click", function () {
+            let depChildContainer = document.getElementById("depChildContainer");
+
+            if (depChildContainer.children.length > 0) {
+                depChildContainer.removeChild(depChildContainer.lastElementChild);
+            }
+        });
+        // End Departure Service Apped Child
+
+        // Turnaround Service Append Child
+        document.getElementById("turnAddBtn").addEventListener("click", function () {
+            let turnChildContainer = document.getElementById("turnChildContainer");
+            let rowIndex = turnChildContainer.children.length;
+
+            // Check if max limit reached
+            if (turnChildContainer.children.length >= 3) {
+                alert("Maximum 3 child rows allowed!");
+                return;
+            }
+
+            let newChild = document.createElement("div");
+            newChild.classList.add("row", "mt-3");
+            newChild.innerHTML = `
+                 <div class="row mt-3">
+                        <div class="col-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="1.5" stroke="currentColor" class="h-25px">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="m16.49 12 3.75 3.75m0 0-3.75 3.75m3.75-3.75H3.74V4.499" />
+                            </svg>
+                        </div>
+                        <div class="col-11 ps-0">
+                                        <div class="row">
+                                            <div class="col-5 no-left-padding ">
+                                                <div class="input-group">
+                                                    <input type="number" name="turn_child_staff_req[]" autocomplete="off"
+                                                        class="input rounded w-225px" value="">
+                                                    <label class="user-label">Staff Required</label>
+                                                </div>
+                                                <br>
+                                                <div class=" d-flex">
+                                                    <label class="w-125px">Report Time</label>
+                                                    <input type="number" id="turn_child_report_time" name="turn_child_report_time[]"
+                                                        autocomplete="off"
+                                                        class="rounded-start rounded-0 h-25px w-lg-65px">
+                                                    <a
+                                                        class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                            viewBox="0 0 24 24" stroke-width="1.5"
+                                                            stroke="currentColor" class="w-6 h-6 h-20px ">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                                            </path>
+                                                        </svg>
+                                                    </a>
+                                                </div>
+
+                                                <div class="optionss mt-2 d-flex align-items-center">
+
+
+                                                    <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                                            type="radio" name="turn_child_report_type_${rowIndex}[]"
+                                                            id="turn_child_report_time_check_b_${rowIndex}" value="Before Arrival">
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                                            for="turn_child_report_time_check_b_${rowIndex}">Before Arrival</label>
+                                                    </div>
+
+
+                                                    <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                                            type="radio" name="turn_child_report_type_${rowIndex}[]"
+                                                            id="turn_child_report_time_check_a_${rowIndex}" value="After Arrival">
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                                            for="turn_child_report_time_check_a_${rowIndex}">After Arrival</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                <div class="col-5 no-left-padding ">
+                                    <div class="input-group">
+                                </div>
+                                <br>
+                                <div class=" d-flex mt-7">
+                                    <label class="w-125px">Release Time</label>
+                                    <input type="number" id="arr_release_time"
+                                        name="turn_child_release_time[]" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-65px">
+                                    <a
+                                        class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                            viewBox="0 0 24 24" stroke-width="1.5"
+                                            stroke="currentColor" class="w-6 h-6 h-20px ">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                            </path>
+                                        </svg>
+                                    </a>
+                                </div>
+                                <div class="optionss mt-2 d-flex align-items-center">
+
+
+
+                                    <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                            type="radio" name="turn_child_release_type_${rowIndex}[]"
+                                            id="turn_child_release_time_check_b_${rowIndex}" value="Before Departure">
+                                        <label
+                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                            for="turn_child_release_time_check_b_${rowIndex}">Before Departure</label>
+                                    </div>
+
+
+
+                                    <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                            type="radio" name="turn_child_release_type_${rowIndex}[]"
+                                            id="turn_child_release_time_check_a_${rowIndex}" value="After Departure">
+                                        <label
+                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                            for="turn_child_release_time_check_a_${rowIndex}">After Departure</label>
+                                    </div>
+                                </div>
+                        </div>
+                </div>
+            </div>
+            </div>
+
+`;
+
+            // Append to modal body
+            turnChildContainer.appendChild(newChild);
+
+
+        });
+        document.getElementById("turnMinusBtn").addEventListener("click", function () {
+            let turnChildContainer = document.getElementById("turnChildContainer");
+
+            if (turnChildContainer.children.length > 0) {
+                turnChildContainer.removeChild(turnChildContainer.lastElementChild);
+            }
+        });
+
+
+
+        document.addEventListener("input", function (event) {
+            if (event.target.matches('[name="arr_child_staff_req[]"]')) {
+                let parentStaffReq = document.querySelector('[name="arr_staff_req"]').value;
+                let childStaffReq = event.target.value;
+
+                if (parseInt(childStaffReq) > parseInt(parentStaffReq)) {
+                    alert("Child Staff Required cannot be greater than Parent Staff Required!");
+                    event.target.value = parentStaffReq; // Reset child value to max allowed
+                }
+            }
+
+            // Check if dep child staff required is greater than parent staff required
+            if (event.target.name.startsWith("dep_child_staff_req")) {
+                let parentStaff = document.querySelector("input[name='dep_staff_req']").value;
+                if (parseInt(event.target.value) > parseInt(parentStaff)) {
+                    alert("Child staff required cannot be greater than parent staff required!");
+                    event.target.value = parentStaff;
+                }
+            }
+
+            if (event.target.name.startsWith("turn_child_staff_req")) {
+                let parentStaff = document.querySelector("input[name='turn_staff_req']").value;
+                if (parseInt(event.target.value) > parseInt(parentStaff)) {
+                    alert("Child staff required cannot be greater than parent staff required!");
+                    event.target.value = parentStaff;
+                }
+            }
+
+
+        });
+
+
+
+    </script>
+
+
+
+    <script>
         $(document).ready(function() {
             function initializeSelect2(selector, formatOption, formatSelection) {
                 $(selector).select2({
@@ -2417,6 +2499,23 @@
                         $('input[name="arr_release_type"][value="' + data
                             .arr_release_type + '"]').prop('checked', true);
 
+                         console.log(data.has_child === 1);
+
+                        // if(data.has_child === 1) {
+                        //     populateArrivalData(data);
+                        //     populateDepartureData(data);
+                        //     populateTurnaroundData(data);
+                        // }
+
+                        if (data.has_child === 1) {
+                            populateArrivalData(data);
+                            populateDepartureData(data);
+                            populateTurnaroundData(data);
+                        } else {
+                            $("#arrivalChildContainer, #depChildContainer, #turnChildContainer").html('');
+                        }
+
+
                         // if(data.departure_service != 1){
                         //     $(".departureServiceContent").hide();
                         // } else {
@@ -2467,7 +2566,413 @@
                 });
             });
 
+
+            // Arrival Data
+            function populateArrivalData(data) {
+
+                let arrivalChildContainer = document.getElementById("arrivalChildContainer");
+                arrivalChildContainer.innerHTML = '';
+
+                if (data.has_child === 1 && data.child_rows && data.child_rows.arrival) {
+
+                    if (data.child_rows.arrival) {
+
+                        const entryCount = data.child_rows.arrival.staff_req.length;
+
+                        for (let index = 0; index < entryCount; index++) {
+                            let newChild = document.createElement("div");
+                            newChild.classList.add("row", "mt-3");
+                            newChild.innerHTML = `
+
+                              <div class="row mt-3">
+                                    <div class="col-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.5" stroke="currentColor" class="h-25px">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="m16.49 12 3.75 3.75m0 0-3.75 3.75m3.75-3.75H3.74V4.499" />
+                                        </svg>
+                                    </div>
+                                    <div class="col-11 ps-0">
+                                        <div class="row">
+                                            <div class="col-5 no-left-padding ">
+                                                <div class="input-group">
+                                                    <input type="number" name="arr_child_staff_req[]" autocomplete="off"
+                                                        class="input rounded w-225px" value="${data.child_rows.arrival.staff_req[index] || ''}">
+                                                    <label class="user-label">Staff Required</label>
+                                                </div>
+                                                <br>
+                                                <div class=" d-flex">
+                                                    <label class="w-125px">Report Time</label>
+                                                    <input type="number" id="arr_child_report_time" name="arr_child_report_time[]"
+                                                        autocomplete="off" value="${data.child_rows.arrival.report_time[index] || ''}"
+                                                        class="rounded-start rounded-0 h-25px w-lg-65px">
+                                                    <a
+                                                        class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                            viewBox="0 0 24 24" stroke-width="1.5"
+                                                            stroke="currentColor" class="w-6 h-6 h-20px ">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                                            </path>
+                                                        </svg>
+                                                    </a>
+                                                </div>
+
+                                                <div class="optionss mt-2 d-flex align-items-center">
+                                                    <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                                            type="radio" name="arr_child_report_type_${index}[]"  ${data.child_rows.arrival.report_type[index] === 'Before Arrival' ? 'checked' : ''}
+                                                            id="arr_child_report_time_check_b_${index}" value="Before Arrival">
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                                            for="arr_child_report_time_check_b_${index}">Before Arrival</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                                            type="radio" name="arr_child_report_type_${index}[]" ${data.child_rows.arrival.report_type[index] === 'After Arrival' ? 'checked' : ''}
+                                                            id="arr_child_report_time_check_a_${index}" value="After Arrival">
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                                            for="arr_child_report_time_check_a_${index}">After Arrival</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-5 no-left-padding ">
+
+                                            <div class=" d-flex mt-7">
+                                                <label class="w-125px">Release Time</label>
+                                                <input type="number" id="arr_release_time"
+                                                    name="arr_child_release_time[]" autocomplete="off"
+                                                    class="rounded-start rounded-0 h-25px w-lg-65px" value="${data.child_rows.arrival.release_time[index] || ''}">
+                                                <a
+                                                    class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                        viewBox="0 0 24 24" stroke-width="1.5"
+                                                        stroke="currentColor" class="w-6 h-6 h-20px ">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                                        </path>
+                                                    </svg>
+                                                </a>
+                                            </div>
+                                            <div class="optionss mt-2 d-flex align-items-center">
+                                                <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                                        type="radio" name="arr_child_release_type_${index}[]" ${data.child_rows.arrival.release_type[index] === 'Before Arrival' ? 'checked' : ''}
+                                                        id="arr_child_release_time_check_b_${index}" value="Before Arrival">
+                                                    <label
+                                                        class="form-check-label serviceLabel bg-transparent w-100px"
+                                                        for="arr_child_release_time_check_b_${index}">Before Arrival</label>
+                                                </div>
+                                                <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                                        type="radio" name="arr_child_release_type_${index}[]" ${data.child_rows.arrival.report_type[index] === 'After Arrival' ? 'checked' : ''}
+                                                        id="arr_child_release_time_check_a_${index}" value="After Arrival">
+                                                    <label
+                                                        class="form-check-label serviceLabel bg-transparent w-100px"
+                                                        for="arr_child_release_time_check_a_${index}">After Arrival</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                            arrivalChildContainer.appendChild(newChild);
+                        }
+                    }
+
+                }
+
+            }
+
+            // Departure Data
+            function populateDepartureData(data) {
+
+                let departureChildContainer = document.getElementById("depChildContainer");
+                departureChildContainer.innerHTML = '';
+
+                if (data.has_child === 1 && data.child_rows && data.child_rows.departure) {
+
+                    if (data.child_rows.departure) {
+                        const entryCount = data.child_rows.departure.staff_min.length;
+
+                        for (let index = 0; index < entryCount; index++) {
+                            let newChild = document.createElement("div");
+                            newChild.classList.add("row", "mt-3");
+                            newChild.innerHTML = `
+
+                              <div class="row mt-3">
+                                    <div class="col-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.5" stroke="currentColor" class="h-25px">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="m16.49 12 3.75 3.75m0 0-3.75 3.75m3.75-3.75H3.74V4.499" />
+                                        </svg>
+                                    </div>
+                                    <div class="col-11 ps-0">
+                                        <div class="row">
+                                            <div class="col-5 no-left-padding ">
+                                                <div class="input-group">
+                                                    <input type="number" name="dep_child_staff_req[]" autocomplete="off"
+                                                        class="input rounded w-225px" value="${data.child_rows.departure.staff_req[index] || ''}">
+                                                    <label class="user-label">Staff Required</label>
+                                                </div>
+                                                <br>
+                                                <div class=" d-flex">
+                                                    <label class="w-125px">Report Time</label>
+                                                    <input type="number" id="dep_child_report_time" name="dep_child_report_time[]"
+                                                        autocomplete="off" value="${data.child_rows.departure.report_time[index] || ''}"
+                                                        class="rounded-start rounded-0 h-25px w-lg-65px">
+                                                    <a
+                                                        class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                            viewBox="0 0 24 24" stroke-width="1.5"
+                                                            stroke="currentColor" class="w-6 h-6 h-20px ">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                                            </path>
+                                                        </svg>
+                                                    </a>
+                                                </div>
+
+                                                <div class="optionss mt-2 d-flex align-items-center">
+                                                    <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                                               type="radio" name="dep_child_report_type_${index}[]" ${data.child_rows.departure.report_type[index] === 'Before Departure' ? 'checked' : ''}
+                                                               id="dep_child_report_type_${index}" value="Before Departure">
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                            for="dep_child_report_type_${index}">Before Departure</label>
+                                                    </div>
+
+                                                    <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                                        <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                                            type="radio" name="dep_child_report_type_${index}" ${data.child_rows.departure.report_type[index] === 'After Departure' ? 'checked' : ''}
+                                                            id="dep_child_report_time_check_a_${index}" value="After Departure">
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                                            for="dep_child_report_time_check_a_${index}">After Departure</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-5 no-left-padding ">
+
+                                            <div class=" d-flex mt-7">
+                                                <label class="w-125px">Release Time</label>
+                                                <input type="number" id="dep_release_time"
+                                                    name="dep_child_release_time[]" autocomplete="off"
+                                                    class="rounded-start rounded-0 h-25px w-lg-65px" value="${data.child_rows.departure.release_time[index] || ''}">
+                                                <a
+                                                    class=" pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                        viewBox="0 0 24 24" stroke-width="1.5"
+                                                        stroke="currentColor" class="w-6 h-6 h-20px ">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                                        </path>
+                                                    </svg>
+                                                </a>
+                                            </div>
+                                            <div class="optionss mt-2 d-flex align-items-center">
+
+
+
+                                                <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                                        type="radio" name="dep_child_release_type_${index}[]" ${data.child_rows.departure.release_type[index] === 'Before Departure' ? 'checked' : ''}
+                                                        id="dep_child_release_time_check_b_${index}" value="Before Departure">
+                                                    <label
+                                                        class="form-check-label serviceLabel bg-transparent w-100px"
+                                                        for="dep_child_release_time_check_b_${index}">Before Departure</label>
+                                                </div>
+                                                <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                                        type="radio" name="dep_child_release_type_${index}[]" ${data.child_rows.departure.release_type[index] === 'After Departure' ? 'checked' : ''}
+                                                        id="dep_child_release_time_check_a_${index}" value="After Departure">
+                                                    <label
+                                                        class="form-check-label serviceLabel bg-transparent w-100px"
+                                                        for="dep_child_release_time_check_a_${index}">After Departure</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                            departureChildContainer.appendChild(newChild);
+                        }
+                    }
+
+                }
+
+            }
+
+            // Turnaround Data
+            function populateTurnaroundData(data) {
+                let turnaroundChildContainer = document.getElementById("turnChildContainer");
+                turnaroundChildContainer.innerHTML = '';
+
+                if (data.has_child === 1 && data.child_rows && data.child_rows.turnaround) {
+                    if (data.child_rows.turnaround) {
+                        const entryCount = data.child_rows.turnaround.staff_req.length;
+
+                        for (let index = 0; index < entryCount; index++) {
+                            let newChild = document.createElement("div");
+                            newChild.classList.add("row", "mt-3");
+                            newChild.innerHTML = `
+                  <div class="row mt-3">
+                        <div class="col-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="1.5" stroke="currentColor" class="h-25px">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="m16.49 12 3.75 3.75m0 0-3.75 3.75m3.75-3.75H3.74V4.499" />
+                            </svg>
+                        </div>
+                        <div class="col-11 ps-0">
+                            <div class="row">
+                                <div class="col-5 no-left-padding ">
+                                    <div class="input-group">
+                                        <input type="number" name="turn_child_staff_req[]" autocomplete="off"
+                                            class="input rounded w-225px" value="${data.child_rows.turnaround.staff_req[index] || ''}">
+                                        <label class="user-label">Staff Required</label>
+                                    </div>
+                                    <br>
+                                    <div class="d-flex">
+                                        <label class="w-125px">Report Time</label>
+                                        <input type="number" name="turn_child_report_time[]" autocomplete="off"
+                                            value="${data.child_rows.turnaround.report_time[index] || ''}"
+                                            class="rounded-start rounded-0 h-25px w-lg-65px">
+                                        <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                viewBox="0 0 24 24" stroke-width="1.5"
+                                                stroke="currentColor" class="w-6 h-6 h-20px ">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                                </path>
+                                            </svg>
+                                        </a>
+                                    </div>
+
+                                    <div class="optionss mt-2 d-flex align-items-center">
+
+
+                                        <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                                type="radio" name="turn_child_report_type_${index}"  ${data.child_rows.turnaround.report_type[index] === 'Before Arrival' ? 'checked' : ''}
+                                                id="turn_child_report_time_check_b_${index}" value="Before Turnaround">
+                                            <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                for="turn_child_report_time_check_b_${index}">Before Arrival</label>
+                                        </div>
+                                        <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                                type="radio" name="turn_child_report_type_${index}" ${data.child_rows.turnaround.report_type[index] === 'After Arrival' ? 'checked' : ''}
+                                                id="turn_child_report_time_check_a_${index}" value="After Turnaround">
+                                            <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                for="turn_child_report_time_check_a_${index}">After Arrival</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-5 no-left-padding ">
+                                    <div class=" d-flex mt-7">
+                                        <label class="w-125px">Release Time</label>
+                                        <input type="number" name="turn_child_release_time[]" autocomplete="off"
+                                            class="rounded-start rounded-0 h-25px w-lg-65px" value="${data.child_rows.turnaround.release_time[index] || ''}">
+                                        <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                viewBox="0 0 24 24" stroke-width="1.5"
+                                                stroke="currentColor" class="w-6 h-6 h-20px ">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                                </path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                    <div class="optionss mt-2 d-flex align-items-center">
+                                        <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                                type="radio" name="turn_child_release_type_${index}[]" ${data.child_rows.turnaround.release_type[index] === 'Before Departure' ? 'checked' : ''}
+                                                id="turn_child_release_time_check_b_${index}" value="Before Turnaround">
+                                            <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                for="turn_child_release_time_check_b_${index}">Before Departure</label>
+                                        </div>
+                                        <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                                type="radio" name="turn_child_release_type_${index}[]" ${data.child_rows.turnaround.release_type[index] === 'After Departure' ? 'checked' : ''}
+                                                id="turn_child_release_time_check_a_${index}" value="After Turnaround">
+                                            <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                for="turn_child_release_time_check_a_${index}">After Departure</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                            turnaroundChildContainer.appendChild(newChild);
+                        }
+                    }
+                }
+            }
+
+
+
+
+
+
+
+
+
             $(document).on('click', '#btnservice_airport', function() {
+
+                let arrchildReportTypes = [];
+                let arrchildReleaseTypes = [];
+
+                for (let i = 0; i < $('#arrivalChildContainer').children().length; i++) {
+                    // Get the checked radio button values for this row
+                    let reportType = $(`input[name="arr_child_report_type_${i}[]"]:checked`).val() || '';
+                    let releaseType = $(`input[name="arr_child_release_type_${i}[]"]:checked`).val() || '';
+
+                    // Add values to arrays
+                    arrchildReportTypes.push(reportType);
+                    arrchildReleaseTypes.push(releaseType);
+                }
+
+                let depchildReportTypes = [];
+                let depchildReleaseTypes = [];
+
+                for (let i = 0; i < $('#depChildContainer').children().length; i++) {
+                    // Get the checked radio button values for this row
+                    let reportType = $(`input[name="dep_child_report_type_${i}[]"]:checked`).val() || '';
+                    let releaseType = $(`input[name="dep_child_release_type_${i}[]"]:checked`).val() || '';
+
+                    // Add values to arrays
+                    depchildReportTypes.push(reportType);
+                    depchildReleaseTypes.push(releaseType);
+                }
+
+                let turnchildReportTypes = [];
+                let turnchildReleaseTypes = [];
+
+                for (let i = 0; i < $('#turnChildContainer').children().length; i++) {
+                    // Get the checked radio button values for this row
+                    let reportType = $(`input[name="turn_child_report_type_${i}[]"]:checked`).val() || '';
+                    let releaseType = $(`input[name="turn_child_release_type_${i}[]"]:checked`).val() || '';
+
+                    // Add values to arrays
+                    turnchildReportTypes.push(reportType);
+                    turnchildReleaseTypes.push(releaseType);
+                }
+
+
                 $.ajax({
                     url: "{{ route('admin.airline.update', ['id' => ':id']) }}".replace(':id',
                         fetchedId),
@@ -2487,6 +2992,14 @@
                         arr_release_time: $('input[name="arr_release_time"]').val(),
                         arr_release_type: $('input[name="arr_release_type"]:checked').val(),
 
+                        // Child Data
+                        arr_child_staff_req: $('input[name="arr_child_staff_req[]"]').map(function() { return $(this).val(); }).get(),
+                        arr_child_report_time: $('input[name="arr_child_report_time[]"]').map(function() { return $(this).val(); }).get(),
+                        arr_child_report_type: arrchildReportTypes,
+                        arr_child_release_time: $('input[name="arr_child_release_time[]"]').map(function() { return $(this).val(); }).get(),
+                        arr_child_release_type: arrchildReleaseTypes,
+
+
                         departure_service: $('input[name="departure_service"]:checked').val(),
                         dep_staff_req: $('input[name="dep_staff_req"]').val(),
                         dep_staff_min: $('input[name="dep_staff_min"]').val(),
@@ -2495,14 +3008,29 @@
                         dep_release_time: $('input[name="dep_release_time"]').val(),
                         dep_release_type: $('input[name="dep_release_type"]:checked').val(),
 
+                        // dep Child Data
+                        dep_child_staff_req: $('input[name="dep_child_staff_req[]"]').map(function() { return $(this).val(); }).get(),
+                        dep_child_report_time: $('input[name="dep_child_report_time[]"]').map(function() { return $(this).val(); }).get(),
+                        dep_child_report_type: depchildReportTypes,
+                        dep_child_release_time: $('input[name="dep_child_release_time[]"]').map(function() { return $(this).val(); }).get(),
+                        dep_child_release_type: depchildReleaseTypes,
+
                         turnaround_service: $('input[name="turnaround_service"]:checked').val(),
                         turn_staff_req: $('input[name="turn_staff_req"]').val(),
                         turn_staff_min: $('input[name="turn_staff_min"]').val(),
                         turn_report_time: $('input[name="turn_report_time"]').val(),
                         turn_report_type: $('input[name="turn_report_type"]:checked').val(),
                         turn_release_time: $('input[name="turn_release_time"]').val(),
-                        turn_release_type: $('input[name="turn_release_type"]:checked')
-                            .val(),
+                        turn_release_type: $('input[name="turn_release_type"]:checked').val(),
+
+                        // Turn Child Data
+                        turn_child_staff_req: $('input[name="turn_child_staff_req[]"]').map(function() { return $(this).val(); }).get(),
+                        turn_child_report_time: $('input[name="turn_child_report_time[]"]').map(function() { return $(this).val(); }).get(),
+                        turn_child_report_type: turnchildReportTypes,
+                        turn_child_release_time: $('input[name="turn_child_release_time[]"]').map(function() { return $(this).val(); }).get(),
+                        turn_child_release_type: turnchildReleaseTypes,
+
+
 
                         effective_from: $('#effective_from').val(),
                         effective_to: $('#effective_to').val(),

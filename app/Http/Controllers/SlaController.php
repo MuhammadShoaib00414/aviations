@@ -343,6 +343,8 @@ class SlaController extends Controller
         $id = $request->input('id');
         $slaService = AirlineSlaService::where('id', $id)->first();
 
+        $slaService->child_rows = json_decode($slaService->child_service_data, true);
+
 
         return response()->json($slaService);
     }
@@ -373,6 +375,8 @@ class SlaController extends Controller
     }
     public function update(Request $request, $id)
     {
+
+
         $request->validate([
             'name' => 'nullable',
             'abbr' => 'nullable',
@@ -397,6 +401,64 @@ class SlaController extends Controller
             'arr_report_time' => 'nullable',
             'arr_release_time' => 'nullable',
         ]);
+
+        $arr_service= $request->input('arrival_service');
+        $dep_service= $request->input('departure_service');
+        $turn_service= $request->input('turnaround_service');
+
+        $servicesData = [];
+        $hasChild = 0;
+
+        if ($arr_service == "1") {
+            $arrivalData = [
+                'staff_req' => $request->input('arr_child_staff_req', []),
+                'report_time' => $request->input('arr_child_report_time', []),
+                'report_type' => $request->input('arr_child_report_type', []),
+                'release_time' => $request->input('arr_child_release_time', []),
+                'release_type' => $request->input('arr_child_release_type', []),
+            ];
+
+            if (!empty(array_filter($arrivalData))) {
+                $hasChild = 1;
+            }
+            $servicesData['arrival'] = $arrivalData;
+
+        }
+
+        // Departure Data (Only if departure_service is "1")
+        if ($dep_service == "1") {
+            $deptureData = [
+                'staff_req' => $request->input('dep_child_staff_req', []),
+                'report_time' => $request->input('dep_child_report_time', []),
+                'report_type' => $request->input('dep_child_report_type', []),
+                'release_time' => $request->input('dep_child_release_time', []),
+                'release_type' => $request->input('dep_child_release_type', []),
+            ];
+
+            if (!empty(array_filter($deptureData))) {
+                $hasChild = 1;
+            }
+            $servicesData['departure'] = $deptureData;
+        }
+
+        // Turnaround Data (Only if turnaround_service is "1")
+        if ($turn_service == "1") {
+            $turnaroundData = [
+                'staff_req' => $request->input('turn_child_staff_req', []),
+                'report_time' => $request->input('turn_child_report_time', []),
+                'report_type' => $request->input('turn_child_report_type', []),
+                'release_time' => $request->input('turn_child_release_time', []),
+                'release_type' => $request->input('turn_child_release_type', []),
+            ];
+
+            if (!empty(array_filter($turnaroundData))) {
+                $hasChild = 1;
+            }
+            $servicesData['turnaround'] = $turnaroundData;
+
+        }
+
+
 
 
         $airlineSlaService = AirlineSlaService::find($id);
@@ -436,6 +498,9 @@ class SlaController extends Controller
             'arr_report_type' => $isArrivalServiceNo ? null : $request->input('arr_report_type'),
             'arr_release_time' => $isArrivalServiceNo ? null : $request->input('arr_release_time'),
             'arr_release_type' => $isArrivalServiceNo ? null : $request->input('arr_release_type'),
+
+            'has_child' => $hasChild,
+            'child_service_data' => json_encode($servicesData),
         ]);
 
         Flasher::addSuccess('Airline SLA service updated successfully!');
