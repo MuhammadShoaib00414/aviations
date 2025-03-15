@@ -170,8 +170,8 @@
         <div class="tab-pane fade" id="Equipments" role="tabpanel">
             <div class="row">
                 <div class="add-button  col-11  col-lg-3 mt-1 text-md-start">
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                        data-bs-target="#addNewEquipment">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addmewequip"
+                        data-bs-toggle="modal" data-bs-target="#addNewEquipment">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                         Add New Equipment
                     </button>
@@ -808,7 +808,7 @@
                                         value="" name="authorised_by"> --}}
                                             <select autocomplete="off" class="input rounded h-25px"
                                                 name="authorised_by" id="authselect2">
-                                                <option value="" selected disabled>Select Staff</option>
+                                                {{-- <option value="" selected disabled>Select Staff</option> --}}
                                                 @foreach ($employee as $item)
                                                     <option value="{{ $item->id }}">{{ $item->name }}</option>
                                                 @endforeach
@@ -822,7 +822,7 @@
                                         value="" name="purchased_by"> --}}
                                             <select autocomplete="off" class="input rounded h-25px" name="order_by"
                                                 id="orderselect2">
-                                                <option value="" selected disabled>Select Staff</option>
+                                                {{-- <option value="" selected disabled>Select Staff</option> --}}
                                                 @foreach ($employee as $item)
                                                     <option value="{{ $item->id }}">{{ $item->name }}</option>
                                                 @endforeach
@@ -837,7 +837,7 @@
                                         value="" name="purchased_by"> --}}
                                             <select autocomplete="off" class="input rounded h-25px" name="receive_by"
                                                 id="reciveselect2">
-                                                <option value="" selected disabled>Select Staff</option>
+                                                {{-- <option value="" selected disabled>Select Staff</option> --}}
                                                 @foreach ($employee as $item)
                                                     <option value="{{ $item->id }}">{{ $item->name }}</option>
                                                 @endforeach
@@ -950,13 +950,13 @@
 
                     </div>
                     <div class="modal-footer pt-0">
-                        <button type="submit" disabled
+                        <button type="submit" disabled id="nextEquipBtn"
                             class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButton">
                             Next
                             <i class="fa-arrow-right fa-solid"></i>
                         </button>
                         <button type="submit" id="BtnSubmit"
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
+                            class=" euipsbmbtn submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
                             Save
                             <i class="fa-save fa-solid"></i>
                         </button>
@@ -1402,7 +1402,7 @@
                                         </div>
                                     </div>
 
-                                    <input type="hidden" name="equipment_id" id="equipment_id_new"
+                                    <input type="hidden" name="equipment_ids" id="equipment_id_new"
                                         value="" />
 
 
@@ -1840,19 +1840,16 @@
             $(document).ready(function() {
                 $('#authselect2').select2({
                     dropdownParent: $('#addNewEquipment'),
-                    placeholder: "Select Staff",
                     allowClear: true
                 });
 
                 $('#orderselect2').select2({
                     dropdownParent: $('#addNewEquipment'),
-                    placeholder: "Select Staff",
                     allowClear: true
                 });
 
                 $('#reciveselect2').select2({
                     dropdownParent: $('#addNewEquipment'),
-                    placeholder: "Select Staff",
                     allowClear: true
                 });
 
@@ -1938,11 +1935,15 @@
                 $("#flexRadioDefault4").on("change", function() {
                     if ($(this).is(":checked")) {
                         $(".nextButton").removeClass("disabled").removeAttr("disabled");
+                        $(".euipsbmbtn").addClass("disabled").attr("disabled", "true");
+
                     }
                 });
                 $("#flexRadioDefault3").on("change", function() {
                     if ($(this).is(":checked")) {
                         $(".nextButton").addClass("disabled").attr("disabled", "true");
+                        $(".euipsbmbtn").removeClass("disabled").removeAttr("disabled");
+
                     }
                 });
                 $('#assignToStaff').on('click', function() {
@@ -1956,6 +1957,13 @@
                     // 
                     $('#BackBtn').removeClass('d-none');
                     $('#typeBackBtn').removeClass('d-none');
+                });
+
+                $('#addmewequip').on('click', function() {
+                    sessionStorage.removeItem('assignEquipData'); // Clear stored data
+
+                    // $('#BackBtn').removeClass('d-none');
+                    // $('#typeBackBtn').removeClass('d-none');
                 });
                 $('input[name="flexCheckstaff"]').on('change', function() {
                     if ($(this).is(':checked')) {
@@ -2375,11 +2383,11 @@
                                     $('#allocateEquipmentStaff').modal('show');
 
                                     $('#equipment_id_new').val(response.equipment_id);
-                                    $('#asset_location').val(response.asset_location);
-                                    $('#departmentid').val(response.department_id);
-                                    $('#positionid').val(response.position_id);
-                                    $('#employeeid').val(response.employee_id);
-                                    $('#assignment_date').val(response.assignment_date);
+                                    // $('#asset_location').val(response.asset_location);
+                                    // $('#departmentid').val(response.department_id);
+                                    // $('#positionid').val(response.position_id);
+                                    // $('#employeeid').val(response.employee_id);
+                                    // $('#assignment_date').val(response.assignment_date);
                                     $('#addNewEquipment').modal('hide');
                                     sessionStorage.setItem('equipFormData', JSON.stringify(response
                                         .data));
@@ -2449,14 +2457,12 @@
                             $('#purchase_costeq').val(equipData.purchase_cost);
                             $('#current_value').val(equipData.current_value);
                             $('#asset_life_span').val(equipData.asset_life_span);
-                            if (assetData.allocate_now == "1") {
-                                $('#flexRadioDefault2').prop('checked', true);
-                                $('#nextAssetButton').prop('disabled', false);
+                            if (equipData.allocate_now == "1") {
+                                $('#flexRadioDefault4').prop('checked', true);
+                                $('#nextEquipBtn').prop('disabled', false);
+                                // $('#addNewEquipment #euipsbmbtn').prop('disabled', true);
                             }
-
                             // $('#asset_id').val(assetData.asset_id);
-
-                            // Check "allocate now" if applicable
                             $('#flexRadioDefault4').prop('checked', equipData.allocate_now2 == "1");
 
                         } catch (error) {
@@ -2467,9 +2473,10 @@
 
                 $('#allocateEquipmentStaff').on('hidden.bs.modal', function() {
                     $('#equipmentassign')[0].reset();
-                    $('#departmentid').empty();
-                    $('#positionid').empty();
-                    $('#employeeid').empty();
+                    $('#departmentid').val('').trigger('change');
+                    $('#positionid').val('').trigger('change');
+                    $('#employeeid').val('').trigger('change');
+
                     $('#equipment_id').val('');
                     $('.text-danger').text('');
                     $("#BtnSubmit").prop("disabled", false);
@@ -2486,15 +2493,72 @@
                     $("#BtnSubmit").prop("disabled", false);
                 });
 
+                $('#BackBtn').on('click', function() {
+                    let formData = {};
+                    $('#equipmentassign :input').each(function() {
+                        let name = $(this).attr('name');
+                        if (name) {
+                            formData[name] = $(this).val();
+                        }
+                    });
+                    sessionStorage.setItem('assignEquipData', JSON.stringify(formData));
+                    let assetData = JSON.parse(sessionStorage.getItem('assignEquipData'));
+                    console.log('equip', assetData);
+                });
+
+
+                $('#nextEquipBtn').click(function() {
+                    let savedData = sessionStorage.getItem('assignEquipData');
+                    if (savedData) {
+                        try {
+                            let assetData = JSON.parse(savedData);
+                            console.log(assetData);
+                            $('#asset_location').val(assetData.asset_location).trigger('change');
+                            $('#departmentid').val(assetData.department_id).trigger('change');
+                            $('#positionid').val(assetData.position_id).trigger('change');
+                            $('#employeeid').val(assetData.employee_id).trigger('change');
+
+                            $('input[name="equipment_id"]').val(assetData.equipment_id);
+                            $('input[name="assignment_date"]').val(assetData.assignment_date);
+                            // $('#allocateStaff').find('input[name="assigning_date"]').val(rowData.usage_purpose ||
+                            // '');
+                        } catch (error) {
+                            console.error("Invalid JSON in sessionStorage:", error);
+                        }
+                    }
+                });
 
                 $('#EquipnmentTable').on('click', '.editequipment', function() {
-                    const equipmentid = $(this).data('id');
-                    $('#eqEditModalTitle').text('Update Equipment');
+                    const rowData = $('#EquipnmentTable').DataTable().row($(this).closest('tr')).data();
+                    console.log('Row Data:', rowData);
+                    // $('#BackBtnassign').addClass('d-none');
+                    sessionStorage.removeItem('assignEquipData');
+                    
+                    if (rowData) {
+                        $('#allocateEquipmentStaff').find('select[name="asset_location"]').val(rowData.asset_location ||
+                            '').trigger('change');
+                        $('#allocateEquipmentStaff').find('select[name="department_id"]').val(rowData.departmentid || '')
+                            .trigger('change');
+                        $('#allocateEquipmentStaff').find('select[name="position_id"]').val(rowData.positionid || '')
+                            .trigger('change');
+                        $('#allocateEquipmentStaff').find('select[name="employee_id"]').val(rowData.employeeid || '')
+                            .trigger('change');
 
-                    $.get(`/equipment/${equipmentid}/edit`, function(data) {
+                        $('#allocateEquipmentStaff').find('input[name="assignment_date"]').val(rowData.assignment_date || '');
+                    } else {
+                        console.error('Failed to fetch row data.');
+                    }
+                });
+
+
+
+                function loadEquiptData(storedEuiptId) {
+                    $('#eqEditModalTitle').text('Update Equipment');
+                    const equipmentid = storedEuiptId;
+
+                $.get(`/equipment/${equipmentid}/edit`, function(data) {
                         console.log(data); // Ensure `data.id` exists
                         $('#Equipment_ID').val(data.id);
-                        // $('textarea[name="comment"]').val(data.comment);
                         $('select[name="equipment_type"]').val(data.equipment_type);
                         $('input[name="equipment"]').val(data.equipment_id);
                         $('input[name="Equipment_name"]').val(data.equipment_name);
@@ -2505,9 +2569,49 @@
                         $('input[name="QR_code"]').val(data.qr_code);
                         $('input[name="Purchase_date"]').val(data.purchase_date);
                         $('input[name="Warranty_date"]').val(data.warranty_date);
-                        $('select[name="authorised_by"]').val(data.authorised_by);
-                        $('select[name="order_by"]').val(data.order_by);
-                        $('select[name="receive_by"]').val(data.receive_by);
+                        $('select[name="authorised_by"]').val(data.authorised_by).trigger('change');
+                        $('select[name="order_by"]').val(data.order_by).trigger('change');
+                        $('select[name="receive_by"]').val(data.receive_by).trigger('change');
+                        $('input[name="year_of_manufacture"]').val(data.year_of_manufacture);
+                        $('textarea[name="details"]').val(data.details);
+                        $('input[name="fuel_type"]').val(data.fuel_type);
+                        $('input[name="operational_use"]').val(data.operational_use);
+                        $('input[name="purchase_cost"]').val(data.purchase_cost);
+                        $('input[name="current_value"]').val(data.current_value);
+                        $('input[name="asset_life_span"]').val(data.asset_life_span);
+                    });
+                    $('#addNewEquipment').modal('show');
+
+            }
+
+            // Attach to click event
+            $(document).on('click', '#BackBtn', function() {
+                let storedEuiptId = sessionStorage.getItem('tempEquipId');
+                console.log('back',storedEuiptId);
+                loadEquiptData(storedEuiptId);
+            });
+
+                $('#EquipnmentTable').on('click', '.editequipment', function() {
+                    const equipmentid = $(this).data('id');
+                    $('#eqEditModalTitle').text('Update Equipment');
+                    sessionStorage.setItem('tempEquipId', $(this).data('id'));
+
+                    $.get(`/equipment/${equipmentid}/edit`, function(data) {
+                        console.log(data); // Ensure `data.id` exists
+                        $('#Equipment_ID').val(data.id);
+                        $('select[name="equipment_type"]').val(data.equipment_type);
+                        $('input[name="equipment"]').val(data.equipment_id);
+                        $('input[name="Equipment_name"]').val(data.equipment_name);
+                        $('input[name="Company_name"]').val(data.company_name);
+                        $('input[name="Model"]').val(data.model);
+                        $('input[name="Serial_number"]').val(data.serial_number);
+                        $('input[name="Registration_number"]').val(data.registration_number);
+                        $('input[name="QR_code"]').val(data.qr_code);
+                        $('input[name="Purchase_date"]').val(data.purchase_date);
+                        $('input[name="Warranty_date"]').val(data.warranty_date);
+                        $('select[name="authorised_by"]').val(data.authorised_by).trigger('change');
+                        $('select[name="order_by"]').val(data.order_by).trigger('change');
+                        $('select[name="receive_by"]').val(data.receive_by).trigger('change');
                         $('input[name="year_of_manufacture"]').val(data.year_of_manufacture);
                         $('textarea[name="details"]').val(data.details);
                         $('input[name="fuel_type"]').val(data.fuel_type);
@@ -3122,9 +3226,6 @@
                     try {
                         let assetData = JSON.parse(savedData);
                         console.log(assetData);
-                        // $('#assigning_date').val(assetData.assigning_date);
-                        // $('#review_date').val(assetData.review_date);
-                        // $('#usage_purpose').val(assetData.usage_purpose);
                         $('#employee_id').val(assetData.employee_id).trigger('change');
                         $('#department_id').val(assetData.department_id).trigger('change');
                         $('#position_id').val(assetData.position_id).trigger('change');
@@ -3132,10 +3233,6 @@
                         $('#flexCheckDefault2').prop('checked', assetData.flexCheckstaff === "1");
                         $('#flexCheckDefault').prop('checked', assetData.flexCheckAccountability === "1");
                         $('input[name="asset_id_new"]').val(assetData.asset_id_new);
-                        // $('input[name="department_id"]').val(assetData.department_id);
-                        // $('input[name="position_id"]').val(assetData.position_id);
-                        // $('input[name="staff_id"]').val(assetData.staff_id);
-                        // $('input[name="employee_id"]').val(assetData.employee_id).trigger('change');
                         $('input[name="assigning_date"]').val(assetData.assigning_date);
                         $('input[name="review_date"]').val(assetData.review_date);
                         $('input[name="usage_purpose"]').val(assetData.usage_purpose);
