@@ -51,8 +51,6 @@ class PtsReportController extends Controller
             ->whereHas('Pts');
         
 
-        // $flights->whereIn('departure_airport_id', $handlingAirportIds);
-
         if ($request->has('type') && !empty($request->type)) {
             $depart = $request->type;
             if ($depart !== 'all') {

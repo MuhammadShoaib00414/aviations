@@ -43,11 +43,12 @@
             </li>
             <li><a href="#">FHR</a></li>
         </ul>
-        
         </div>
-        <form method="GET" action="{{ route('admin.fhrdetailexport.flights', $flight->id) }}">
+        <form method="POST" action="{{ route('admin.fhrdetailexport.flights', $flight->id) }}" id="exportForm">
+            @csrf <!-- Add CSRF token for POST requests -->
+            <input type="hidden" name="graphImage" id="graphImage">
             <div class="d-flex justify-content-end w-100 ">
-                <button type="submit" name="export" value="1" class="btn btn-primary btn-sm w-95px me-5">
+                <button type="button" id="exportBtn" class="btn btn-primary btn-sm w-95px me-5">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
@@ -2126,8 +2127,72 @@
         </div>
     </div>
 </x-default-layout>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <script>
+document.getElementById('exportBtn').addEventListener('click', async function(event) {
+    event.preventDefault(); // Prevent the default form submission
+
+    // Capture the graph image
+    const graphImage = await captureGraph();
+
+    // Convert base64 to Blob
+    const blob = base64ToBlob(graphImage, 'image/png');
+
+    // Create FormData and append the file
+    const formData = new FormData();
+    formData.append('graphImage', blob, 'graph.png');
+    formData.append('_token', document.querySelector('meta[name="csrf-token"]').getAttribute('content')); // Add CSRF token
+
+    // Submit the form via AJAX
+    fetch("{{ route('admin.fhrdetailexport.flights', $flight->id) }}", {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+        }
+    }).then(response => {
+        if (response.ok) {
+            // Trigger file download
+            return response.blob();
+        } else {
+            throw new Error('Export failed');
+        }
+    }).then(blob => {
+        // Create a link element to trigger the download
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'FlightReport_' + new Date().toISOString().slice(0, 10) + '.xlsx';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+    }).catch(error => {
+        console.error('Error:', error);
+    });
+});
+
+function captureGraph() {
+    return new Promise((resolve, reject) => {
+        html2canvas(document.querySelector("#kt_charts_6")).then(canvas => {
+            const image = canvas.toDataURL("image/png");
+            resolve(image);
+        }).catch(err => {
+            reject(err);
+        });
+    });
+}
+
+function base64ToBlob(base64, mimeType) {
+    const byteCharacters = atob(base64.split(',')[1]);
+    const byteNumbers = new Array(byteCharacters.length);
+    for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+    }
+    const byteArray = new Uint8Array(byteNumbers);
+    return new Blob([byteArray], { type: mimeType });
+}
 
     var KTChartsWidget60 = function() {
         var chart = {
