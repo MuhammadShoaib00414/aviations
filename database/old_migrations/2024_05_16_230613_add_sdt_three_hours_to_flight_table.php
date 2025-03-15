@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('flights', function (Blueprint $table) {
             if (!Schema::hasColumn('flights', 'sdt_three_hours')) {
-                $table->tinyInteger('sdt_three_hours')->after('scrapper_failed')->default(0);;
+                $table->tinyInteger('sdt_three_hours')->after('scrapper_failed')->default(0);
             }
         });
     }
