@@ -703,7 +703,6 @@ async function fetchFlightWatchData(requestData) {
 }
 
 async function loadiTimelineToCache() {
-    alert("Work");
     let timelineDatas = {}; // Parse existing data or initialize an empty object
 
     const currentDate = new Date();

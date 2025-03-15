@@ -5487,7 +5487,7 @@ if (!function_exists('updateFlightStackDataApi')) {
                         return;
                     }
                     $todayFlight = $response['data'][0];
-
+                    dd($todayFlight);
                     if ($todayFlight) {
                         $flight_data = $todayFlight;
                         $departure_airport_id = 0;
