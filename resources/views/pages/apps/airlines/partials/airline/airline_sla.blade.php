@@ -474,14 +474,16 @@
                                                         <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                                             type="radio" name="arr_report_type"
                                                             id="arr_report_time_check_b" value="Before Arrival">
-                                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
                                                             for="arr_report_time_check_b">Before Arrival</label>
                                                     </div>
                                                     <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                                         <input class="h-15px w-15px form-check-input serviceCheck ms-1"
                                                             type="radio" name="arr_report_type"
                                                             id="arr_report_time_check_a" value="After Arrival">
-                                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
                                                             for="arr_report_time_check_a">After Arrival</label>
                                                     </div>
                                                 </div>
@@ -515,14 +517,16 @@
                                                         <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                                             type="radio" name="arr_release_type"
                                                             id="arr_release_time_check_b" value="Before Arrival">
-                                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
                                                             for="arr_release_time_check_b">Before Arrival</label>
                                                     </div>
                                                     <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                                         <input class="h-15px w-15px form-check-input serviceCheck ms-1"
                                                             type="radio" name="arr_release_type"
                                                             id="arr_release_time_check_a" value="After Arrival">
-                                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
                                                             for="arr_release_time_check_a">After Arrival</label>
                                                     </div>
                                                 </div>
@@ -611,14 +615,16 @@
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                                     type="radio" name="dep_report_type"
                                                     id="dep_report_time_check_b" value="Before Departure">
-                                                <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                <label
+                                                    class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                     for="dep_report_time_check_b">Before Departure</label>
                                             </div>
                                             <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-1"
                                                     type="radio" name="dep_report_type"
                                                     id="dep_report_time_check_a" value="After Departure">
-                                                <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                <label
+                                                    class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                     for="dep_report_time_check_a">After Departure</label>
                                             </div>
                                         </div>
@@ -651,7 +657,8 @@
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                                     type="radio" name="dep_release_type"
                                                     id="dep_release_time_check_b" value="Before Departure">
-                                                <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                <label
+                                                    class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                     for="dep_release_time_check_b">Before Departure</label>
                                             </div>
                                             <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
@@ -726,14 +733,16 @@
                                                         <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                                             type="radio" name="dep_release_type"
                                                             id="dep_release_time_check_b" value="Before Departure">
-                                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                             for="dep_release_time_check_b">Before Departure</label>
                                                     </div>
                                                     <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                                         <input class="h-15px w-15px form-check-input serviceCheck ms-1"
                                                             type="radio" name="dep_release_type"
                                                             id="dep_release_time_check_a" value="After Departure">
-                                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
                                                             for="dep_release_time_check_a">After Departure</label>
                                                     </div>
                                                 </div>
@@ -767,14 +776,16 @@
                                                         <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                                             type="radio" name="dep_release_type"
                                                             id="dep_release_time_check_b" value="Before Departure">
-                                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                             for="dep_release_time_check_b">Before Departure</label>
                                                     </div>
                                                     <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                                         <input class="h-15px w-15px form-check-input serviceCheck ms-1"
                                                             type="radio" name="dep_release_type"
                                                             id="dep_release_time_check_a" value="After Departure">
-                                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
                                                             for="dep_release_time_check_a">After Departure</label>
                                                     </div>
                                                 </div>
@@ -905,7 +916,8 @@
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                                     type="radio" name="turn_release_type"
                                                     id="turn_release_time_check_b" value="Before Departure">
-                                                <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                <label
+                                                    class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                     for="turn_release_time_check_b">Before Departure</label>
                                             </div>
                                             <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
@@ -980,14 +992,16 @@
                                                         <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                                             type="radio" name="arr_report_type"
                                                             id="arr_report_time_check_b" value="Before Arrival">
-                                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
                                                             for="arr_report_time_check_b">Before Arrival</label>
                                                     </div>
                                                     <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                                         <input class="h-15px w-15px form-check-input serviceCheck ms-1"
                                                             type="radio" name="arr_report_type"
                                                             id="arr_report_time_check_a" value="After Arrival">
-                                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
                                                             for="arr_report_time_check_a">After Arrival</label>
                                                     </div>
                                                 </div>
@@ -1021,14 +1035,16 @@
                                                         <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                                             type="radio" name="dep_release_type"
                                                             id="dep_release_time_check_b" value="Before Departure">
-                                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                             for="dep_release_time_check_b">Before Departure</label>
                                                     </div>
                                                     <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                                         <input class="h-15px w-15px form-check-input serviceCheck ms-1"
                                                             type="radio" name="dep_release_type"
                                                             id="dep_release_time_check_a" value="After Departure">
-                                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                        <label
+                                                            class="form-check-label serviceLabel bg-transparent w-100px"
                                                             for="dep_release_time_check_a">After Departure</label>
                                                     </div>
                                                 </div>
@@ -1114,7 +1130,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Aircraft Configuration
+                        SLA Configuration
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-toggle="modal"
                         data-bs-target="#editservicesSla">
@@ -1223,7 +1239,8 @@
                         </div>
                         <div class="col-lg-1 col-sm-6 mt-1 w-150px">
                             <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
-                                <button type="button" class="button  px-2  border-0 bg-transparent addMoreBookedLoad"
+                                <button type="button"
+                                    class="button  px-2  border-0 bg-transparent addMoreBookedLoad"
                                     fdprocessedid="n74smr">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                         <path
@@ -1797,7 +1814,8 @@
                         </div>
                         <div class="col-lg-1 col-sm-6 mt-1 w-150px">
                             <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
-                                <button type="button" class="button  px-2  border-0 bg-transparent addMoreBookedLoad"
+                                <button type="button"
+                                    class="button  px-2  border-0 bg-transparent addMoreBookedLoad"
                                     fdprocessedid="n74smr">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                         <path

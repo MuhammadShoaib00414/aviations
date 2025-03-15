@@ -147,7 +147,11 @@ class SingleAirlineSheet2 implements FromCollection, WithTitle, WithHeadings, Wi
                 ],
             ]);
         }
-    
+        $sheet->getStyle('I3:I1000')->applyFromArray([
+            'font' => [
+                'color' => ['rgb' => 'FF0000'], // Set font color to red
+            ],
+        ]);
 
         $sheet->getStyle('A2:X2')->applyFromArray([
             'font' => [

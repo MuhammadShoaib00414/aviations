@@ -57,7 +57,7 @@
                         <td style="display:none;"></td>
                     @endif
                     <td>{{ $employeeName }}</td>
-                    <td>{{ $attendance->station ?? 'FRA' }}</td>
+                    <td>{{ $attendance->station->iata_code ?? 'FRA' }}</td>
                     <td>{{ $attendance->time_in ?? '' }}</td>
                     <td>{{ $attendance->time_out ?? '' }}</td>
                     <td>{{ number_format($hours, 2) }}</td>

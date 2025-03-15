@@ -79,7 +79,7 @@
                     <label class="mb-0 ps-8">From</label>
                 </div>
                 <div class="d-flex">
-                    <input id="fromToRadio" class="form-check-input radioFilter w-17px h-15px mt-1-3" type="radio"
+                    <input id="fromToRadio" class="form-check-input radioFilter w-18px h-15px mt-1-3" type="radio"
                         name="filterType" value="fromTo">
                     <input id="dateFrom" class="input rounded h-25px datepicker ms-2" name="date_from"
                         autocomplete="off">
@@ -95,7 +95,7 @@
                     <label class="mb-0 ps-8">Month</label>
                 </div>
                 <div class="d-flex">
-                    <input id="monthYearRadio" class="form-check-input me-2 radioFilter w-17px h-15px mt-1-3"
+                    <input id="monthYearRadio" class="form-check-input me-2 radioFilter w-18px h-15px mt-1-3"
                         type="radio" name="filterType" value="monhtYear" checked>
                     <select id="monthSelect" name="month[]" class="multiselect input rounded h-25px" multiple>
                         <option selected value="1">January</option>
@@ -134,7 +134,7 @@
                     <label class="mb-0 ps-8">Month</label>
                 </div>
                 <div class="d-flex">
-                    <input id="monthYearRadio" class="form-check-input me-2 w-17px h-15px mt-1-3" type="radio"
+                    <input id="monthYearRadio" class="form-check-input me-2 w-18px h-15px mt-1-3" type="radio"
                         name="filterType" checked>
                     <select id="monthSelect" name="month[]" class="multiselect input rounded h-25px" multiple>
                         <option value="1">January</option>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admin\Airport;
 use App\Models\Admin\StaffAttendance;
 use App\Models\HRM\Employee;
 use Flasher\Laravel\Facade\Flasher;
@@ -161,7 +162,9 @@ class AttendaceController extends Controller
     public function attendanceReport(Request $request)
     {
         $employees = Employee::select('id', 'name')->get();
-        return view('pages.apps.attendance.index',compact('employees'));
+        $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
+//        dd($airports);
+        return view('pages.apps.attendance.index',compact('employees','airports'));
     }
 
 
@@ -333,20 +336,43 @@ class AttendaceController extends Controller
 
     }
 
+    public function getAttendanceData(Request $request) {
 
-
-
-
-
-
-    public function getAttendanceData() {
-        $attendances = StaffAttendance::with('employee')
+        $query = StaffAttendance::
+        with([
+            'employee:id,name',
+            'station:id,iata_code'
+        ])
             ->orderBy('date', 'asc')
-            ->orderBy('employee_id', 'asc')
-            ->get()
-            ->groupBy(function ($attendance) {
-                return $attendance->date . '_' . $attendance->employee_id;
-            });
+            ->orderBy('employee_id', 'asc');
+
+        if ($request->has('employee_id') && $request->employee_id != '') {
+            $query->where('employee_id', $request->employee_id);
+        }
+
+        if ($request->has('airport_id') && $request->airport_id != '') {
+            $query->where('airport_id', $request->airport_id);
+        }
+
+        if ($request->has('from_date') && $request->from_date != '') {
+            $query->whereDate('date', '>=', $request->from_date);
+        }
+
+        if ($request->has('to_date') && $request->to_date != '') {
+            $query->whereDate('date', '<=', $request->to_date);
+        }
+
+        $attendances = $query->get();
+
+
+
+//        $attendances = StaffAttendance::with('employee')
+//            ->orderBy('date', 'asc')
+//            ->orderBy('employee_id', 'asc')
+//            ->get()
+//            ->groupBy(function ($attendance) {
+//                return $attendance->date . '_' . $attendance->employee_id;
+//            });
 
         // Pass the data to the view
         $html = view('pages.apps.attendance.partials.attendance_rows', compact('attendances'))->render();

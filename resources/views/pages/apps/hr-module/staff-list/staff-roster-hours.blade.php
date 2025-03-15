@@ -21,21 +21,15 @@
         <div class="card p-5">
             <form id="dateRangeForm">
                 <div class="row">
-                    <div class="col">
+                    <div class="col  ">
                         <div>
-                            <label class=" fs-7 my-0 ms-lg-9">From</label>
+                            <label class=" fs-7 my-0 ms-2">Period</label>
                         </div>
                         <div class="d-flex">
-                            {{-- <input class="form-check-input w-17px h-15px mt-1-3" id="from_checkbox"
-                                    type="radio"> --}}
-                            <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-2"
-                                id="fromToRadio">
-                            <input class="datetimepicker-input  input  rounded h-25px ms-2" id="from_date">
+                            <select id="periodSelect" class="input rounded h-25px">
+                                <option value="" selected disabled>Select Period</option>
+                            </select>
                         </div>
-                    </div>
-                    <div class="col  ">
-                        <label class="my-0 ms-2">To </label>
-                        <input class="datetimepicker-input input  rounded h-25px" id="to_date">
                     </div>
                     <div class="col ">
                         <div>
@@ -45,7 +39,7 @@
                         $currentYear = date('Y');
                         ?>
                         <div class="d-flex">
-                            <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-2 me-3"
+                            <input type="radio" name="dateToggle" class="form-check-input w-18px h-15px mt-2 me-3"
                                 id="fromToRadioyear" checked>
                             <select name="year" id="yearSelect" class="input rounded h-25px">
                                 <option value="" selected disabled>Select Year</option>
@@ -55,7 +49,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col ">
+                    <div class="col ps-lg-10">
                         <div>
                             <label class=" fs-7 my-0 ms-2">Month</label>
                         </div>
@@ -77,15 +71,22 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col  ">
+                 
+                    <div class="col">
                         <div>
-                            <label class=" fs-7 my-0 ms-2">Period</label>
+                            <label class=" fs-7 my-0 ms-lg-9">From</label>
                         </div>
                         <div class="d-flex">
-                            <select id="periodSelect" class="input rounded h-25px">
-                                <option value="" selected disabled>Select Period</option>
-                            </select>
+                            {{-- <input class="form-check-input w-18px h-15px mt-1-3" id="from_checkbox"
+                                    type="radio"> --}}
+                            <input type="radio" name="dateToggle" class="form-check-input w-18px h-15px mt-2"
+                                id="fromToRadio">
+                            <input class="datetimepicker-input  input  rounded h-25px ms-2" id="from_date">
                         </div>
+                    </div>
+                    <div class="col ps-lg-10">
+                        <label class="my-0 ms-2">To </label>
+                        <input class="datetimepicker-input input  rounded h-25px" id="to_date">
                     </div>
                     <div class="col mt-3">
                         <button type="submit" class="submitButton float-end mb-0">Submit</button>

@@ -4898,6 +4898,9 @@ class AirlineController extends Controller
                 ->editColumn('iata_form', function ($row) {
                     return $row->iata_form ?? '--';
                 })
+                ->editColumn('country', function ($row) {
+                    return $row->country->name ?? '--';
+                })
                 ->editColumn('contact1', function ($row) {
                     return ContactGeneral::where('airline_id', $row->id)->first()->phone_no ?? '--';
                 })

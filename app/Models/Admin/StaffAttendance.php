@@ -3,6 +3,7 @@
 namespace App\Models\Admin;
 
 use App\Models\HRM\Employee;
+use App\Models\Admin\Airport;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -31,5 +32,10 @@ class StaffAttendance extends Model
     public function employee()
     {
         return $this->belongsTo(Employee::class, 'employee_id');
+    }
+
+    public function station()
+    {
+        return $this->belongsTo(Airport::class, 'station_id', 'id');
     }
 }

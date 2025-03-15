@@ -10,7 +10,8 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="{{ url('/admin/airlines/list/' . ($airline_id ?? '') . '?mode=edit') }}" aria-current="page">FHR</a></li>
+                <li><a href="{{ url('/admin/airlines/list/' . ($airline_id ?? '') . '?mode=edit') }}"
+                        aria-current="page">FHR</a></li>
                 <li><a href="#">FHR Settings</a></li>
             </ul>
         </div>
@@ -28,15 +29,15 @@
                     @if (isset($records) && count($records) > 0)
                         @foreach ($records as $record)
                             <div class="row mt-2">
-                                <div class="col-8 p-0">
+                                <div class="col-9 p-0">
                                     <div class="input-group">
                                         <input type="text" name="fhr_fields[]" autocomplete="off"
                                             class="input rounded" value="{{ $record->field_name }}">
                                     </div>
                                 </div>
-                                <div class="col-4 ps-0">
+                                <div class="col-3 ps-0">
                                     <div class="d-flex text-end">
-                                        <button type="button" class="button ms-1 border-0 bg-transparent">
+                                        <button type="button" class="button ms-1 border-0 pe-0 bg-transparent">
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                                 class="icon addField">
                                                 <path
@@ -94,13 +95,16 @@
 
 
                 <div class="col-lg-4 col-sm-6">
-                    <label class="text-16px">Select PIS Option</label>
+                    <label class="text-16px">Select PTS Option</label>
                     <div class="row mt-2">
                         <div class="col-8 p-0">
                             <div class="input-group">
-                                <select name="pts_option[]" class="input rounded" id="pts_option" multiple>
+                                <select name="pts_option[]" class="input rounded" id="pts_option"
+                                    data-close-on-select="false" data-placeholder="Select"
+                                    data-allow-clear="true" multiple="multiple">
+                                    <option value="select-all">Select All</option>
                                     @foreach ($pts_options as $value => $pts_option)
-                                        <option value="{{ $value }}"
+                                        <option value="{{ $value }}" data-pts="{{ $pts_option }}"
                                             {{ in_array($value, $pts_records) ? 'selected' : '' }}>{{ $pts_option }}
                                         </option>
                                     @endforeach
@@ -143,6 +147,10 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
             $(document).ready(function() {
+    $('#pts_option').trigger('change'); // Triggers the change event on page load
+});
+
+            $(document).ready(function() {
                 $(document).on('click', '.addField', function() {
                     var self = $(this);
                     let rowCount = $('.row').length;
@@ -162,15 +170,77 @@
                     }
                 });
 
-                $('#pts_option').multiselect({
-                    columns: 1,
-                    texts: {
-                        placeholder: 'Select',
-                        search: 'Search'
-                    },
-                    width: '100%',
-                    search: true, // Enable search
-                    selectAll: true // Enable "Select All" option
+                // $('#').multiselect({
+                //     columns: 1,
+                //     texts: {
+                //         placeholder: 'Select',
+                //         search: 'Search'
+                //     },
+                //     width: '100%',
+                //     search: true, // Enable search
+                //     selectAll: true // Enable "Select All" option
+                // });
+                $('#pts_option').select2({
+                    dropdownAutoWidth: true,
+                templateResult: formatPTSOption,
+                templateSelection: formatPTSSelection,
+                closeOnSelect: false
+            });
+
+            function formatPTSOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "Select All") {
+                    return $('<div class="">Select All</div>');
+                } else {
+                    return $(
+                        '<div class="">' +
+                        '<span class="pts">' + option.element.dataset.pts + '</span>' +
+                        '</div>'
+                    );
+                }
+            }
+
+
+            function formatPTSSelection(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "Select All") {
+                    return "Select All";
+                } else {
+                    return option.element.dataset.pts; 
+                }
+            }
+                $('#pts_option').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $('#pts_option').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.val()?.length || 0;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("Unselect All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                    }
                 });
             });
         </script>

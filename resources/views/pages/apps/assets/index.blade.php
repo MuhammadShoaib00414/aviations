@@ -6,16 +6,20 @@
     @section('title')
         Assets
     @endsection
-<style>
-    .select2-results__options {
-    max-height: 200px; /* Adjust as needed */
-    overflow-y: auto;
-}
+    <style>
+        .select2-results__options {
+            max-height: 200px;
+            /* Adjust as needed */
+            overflow-y: auto;
+        }
 
-</style>
+        .modal-body {
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+    </style>
     <div id="flash-message-container">
         {!! Flasher::render() !!}
-        <!-- Initial message rendering if available -->
     </div>
 
     <div class=" d-flex align-items-start">
@@ -424,8 +428,37 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="addNewAsset" role="dialog" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="modal fade" id="addNewAsset" tabindex="-1" aria-labelledby="addNewAssetLabel" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-md">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
@@ -474,14 +507,14 @@
                                 <label class="w-250px">Asset ID</label>
                                 <div class="input-group">
                                     <input required="" type="text" autocomplete="off" class="input rounded"
-                                        value="" name="asset" readonly>
+                                        value="" name="asset" id="asset_id" readonly>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Asset Name</label>
                                 <div class="input-group">
                                     <input required="" type="text" autocomplete="off" class="input rounded"
-                                        value="" name="asset_name">
+                                        value="" name="asset_name" id="asset_name">
                                     <span class="text-danger" id="nameError"></span>
                                 </div>
                             </div>
@@ -489,55 +522,55 @@
                                 <label class="w-250px">Brand</label>
                                 <div class="input-group">
                                     <input type="text" autocomplete="off" class="input rounded" value=""
-                                        name="brand">
+                                        name="brand" id="brand">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Model</label>
                                 <div class="input-group">
                                     <input type="text" autocomplete="off" class="input rounded" value=""
-                                        name="model">
+                                        name="model" id="model">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Serial Number</label>
                                 <div class="input-group">
                                     <input type="text" autocomplete="off" class="input rounded" value=""
-                                        name="serial_number">
+                                        name="serial_number" id="serial_number">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Details</label>
                                 <div class="input-group">
-                                    <textarea class="input rounded" rows="1" name="details"> </textarea>
+                                    <textarea class="input rounded" rows="1" id="details" name="details"> </textarea>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Purchase Date</label>
                                 <div class="input-group">
                                     <input type="text" autocomplete="off" class="input rounded datepicker"
-                                        value="" name="purchase_date">
+                                        value="" name="purchase_date" id="purchase_date">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Warranty Date</label>
                                 <div class="input-group">
                                     <input type="text" autocomplete="off" class="input rounded datepicker"
-                                        value="" name="warranty_expiry_date">
+                                        value="" name="warranty_expiry_date" id="warranty_expiry_date">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Purchase Cost</label>
                                 <div class="input-group">
                                     <input type="text" autocomplete="off" class="input rounded" value=""
-                                        name="purchase_cost">
+                                        name="purchase_cost" id="purchase_cost">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Condition</label>
                                 <div class="input-group">
                                     <input type="text" autocomplete="off" class="input rounded" value=""
-                                        name="condition">
+                                        name="condition" id="condition">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -615,7 +648,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="submit" disabled
+                    <button type="submit" disabled value="Next"
                         class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButtonasset"
                         id="nextAssetButton">
                         Next
@@ -631,6 +664,31 @@
             </form>
         </div>
     </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <div class="modal fade" id="addNewEquipment" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
@@ -680,7 +738,8 @@
                                         <label class="w-250px">Equipment ID</label>
                                         <div class="input-group">
                                             <input required="" type="text" autocomplete="off"
-                                                class="input rounded" value="" name="equipment" readonly>
+                                                class="input rounded" value="" name="equipment"
+                                                id="equipment_idrd" readonly>
                                         </div>
                                     </div>
 
@@ -688,57 +747,58 @@
                                         <label class="w-250px">Equipment Name</label>
                                         <div class="input-group">
                                             <input required="" type="text" autocomplete="off"
-                                                class="input rounded" value="" name="Equipment_name">
+                                                class="input rounded" value="" name="Equipment_name"
+                                                id="Equipment_name">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-4">
                                         <label class="w-150px">Company Name</label>
                                         <div class="input-group w-200px h-25px">
                                             <input required="" type="text" autocomplete="off"
-                                                class="input rounded w-200px h-25px" value=""
-                                                name="Company_name">
+                                                class="input rounded" value="" name="Company_name"
+                                                id="Company_name">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-4">
                                         <label class="w-250px">Model</label>
                                         <div class="input-group">
                                             <input type="text" autocomplete="off" class="input rounded"
-                                                value="" name="Model">
+                                                value="" name="Model" id="Model">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-4">
                                         <label class="w-250px">Serial Number</label>
                                         <div class="input-group">
                                             <input type="text" autocomplete="off" class="input rounded"
-                                                value="" name="Serial_number">
+                                                value="" name="Serial_number" id="Serial_number">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-4">
                                         <label class="w-250px">Registration Number</label>
                                         <div class="input-group">
                                             <input type="text" autocomplete="off" class="input rounded"
-                                                value="" name="Registration_number">
+                                                value="" name="Registration_number" id="Registration_number">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-4">
                                         <label class="w-250px">QR Code</label>
                                         <div class="input-group">
                                             <input type="text" autocomplete="off" class="input rounded"
-                                                value="" name="QR_code">
+                                                value="" name="QR_code" id="QR_code">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-4">
                                         <label class="w-250px">Purchase Date</label>
                                         <div class="input-group">
                                             <input type="text" autocomplete="off" class="input rounded datepicker"
-                                                value="" name="Purchase_date">
+                                                value="" name="Purchase_date" id="Purchase_date">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-4">
                                         <label class="w-250px">Warranty Date</label>
                                         <div class="input-group">
                                             <input type="text" autocomplete="off" class="input rounded datepicker"
-                                                value="" name="Warranty_date">
+                                                value="" name="Warranty_date" id="Warranty_date">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-4">
@@ -799,27 +859,29 @@
                                                 <label class="w-250px">Year of Manufacture</label>
                                                 <div class="input-group">
                                                     <input type="text" autocomplete="off" class="input rounded"
-                                                        value="" name="year_of_manufacture">
+                                                        value="" name="year_of_manufacture"
+                                                        id="year_of_manufacture">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-4">
                                                 <label class="w-250px">Details</label>
                                                 <div class="input-group">
-                                                    <textarea type="text" autocomplete="off" class="input rounded" rows="1" value="" name="details"></textarea>
+                                                    <textarea type="text" id="detailseq" autocomplete="off" class="input rounded" rows="1" value=""
+                                                        name="details"></textarea>
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-4">
                                                 <label class="w-250px">Fuel Type</label>
                                                 <div class="input-group">
                                                     <input type="text" autocomplete="off" class="input rounded"
-                                                        value="" name="fuel_type">
+                                                        value="" name="fuel_type" id="fuel_type">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-4">
                                                 <label class="w-250px">Operational Use</label>
                                                 <div class="input-group">
                                                     <input type="text" autocomplete="off" class="input rounded"
-                                                        value="" name="operational_use">
+                                                        value="" name="operational_use" id="operational_use">
                                                 </div>
                                             </div>
                                         </div>
@@ -838,21 +900,21 @@
                                                 <label class="w-250px">Purchase Cost</label>
                                                 <div class="input-group">
                                                     <input type="text" autocomplete="off" class="input rounded"
-                                                        value="" name="purchase_cost">
+                                                        value="" name="purchase_cost" id="purchase_costeq">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-4">
                                                 <label class="w-250px">Current Value</label>
                                                 <div class="input-group">
                                                     <input type="text" autocomplete="off" class="input rounded"
-                                                        value="" name="current_value">
+                                                        value="" name="current_value" id="current_value">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-4">
                                                 <label class="w-250px">Asset Life Span</label>
                                                 <div class="input-group">
                                                     <input type="text" autocomplete="off" class="input rounded"
-                                                        value="" name="asset_life_span">
+                                                        value="" name="asset_life_span" id="asset_life_span">
                                                 </div>
                                             </div>
                                         </div>
@@ -903,6 +965,19 @@
             </form>
         </div>
     </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
     <div class="modal fade" id="UnassignStaff" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
@@ -1007,6 +1082,23 @@
             </div>
         </div>
     </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <div class="modal fade" id="addNewType" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -1102,6 +1194,20 @@
 
         </div>
     </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <div class="modal fade" id="allocateStaff" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -1124,7 +1230,7 @@
                     <div class="modal-body py-2">
                         <div class="d-flex mt-3">
                             <input class="h-15px w-15px" type="checkbox" name="flexCheckAccountability"
-                                id="flexCheckDefault" value="1">
+                                id="flexCheckDefault" value="">
                             <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
                                 for="flexCheckDefault">
                                 Asset Accountability
@@ -1195,7 +1301,7 @@
                         </div>
                         <div class="d-flex mt-3">
                             <input class="h-15px w-15px" type="checkbox" name="flexCheckstaff"
-                                id="flexCheckDefault2" value="1">
+                                id="flexCheckDefault2" value="">
                             <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
                                 for="flexCheckDefault">
                                 Asset assign to staff
@@ -1214,7 +1320,7 @@
                                 <label class="w-250px">Employee</label>
                                 <div class="input-group">
                                     <select autocomplete="off" class="input rounded h-25px" id="employee_id"
-                                        name="employee_id">
+                                        name="employee_id" value="">
                                         <option value="" selected disabled>Select Employee</option>
                                         @foreach ($employee as $item)
                                             <option value="{{ $item->id }}">{{ $item->name }}</option>
@@ -1248,8 +1354,8 @@
                     <div class="modal-footer pt-0">
                         <button type="button"
                             class="submitButton submitButton-info d-flex justify-content-between align-items-center"
-                            data-bs-toggle="modal" data-bs-target="#addNewAsset" id="BackBtnassign"><i
-                                class="fa-arrow-left fa-solid"></i> Back</button>
+                            {{-- data-bs-toggle="modal" data-bs-target="#addNewAsset" --}} id="BackBtnassign"><i class="fa-arrow-left fa-solid"></i>
+                            Back</button>
                         <button type="submit" id="btnsub"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                             <i class="fa-save fa-solid"></i></button>
@@ -1259,6 +1365,18 @@
             </div>
         </div>
     </div>
+
+
+
+
+
+
+
+
+
+
+
+
     <div class="modal fade" id="allocateEquipmentStaff" tabindex="-1" role="dialog"
         aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -1574,9 +1692,25 @@
                 $(".recive").select2({
                     dropdownParent: $("#addNewAsset")
                 });
+                applySelect2WithEllipsis(".auth", "#addNewAsset", 30);
+                applySelect2WithEllipsis(".order", "#addNewAsset", 30);
+                applySelect2WithEllipsis(".recive", "#addNewAsset", 30);
+
+
+
             });
 
+            function applySelect2WithEllipsis(selector, parentSelector = null, charLimit = 15) {
+                $(selector).select2({
+                    dropdownParent: parentSelector ? $(parentSelector) : null,
+                    templateSelection: function(data) {
+                        if (!data.id) return data.text;
 
+                        let text = data.text;
+                        return text.length > charLimit ? text.substring(0, charLimit) + "..." : text;
+                    }
+                });
+            }
 
             $(document).ready(function() {
 
@@ -1595,6 +1729,8 @@
                     placeholder: "Select Employee",
                     allowClear: true,
                 });
+
+
 
 
                 const allPositions = $('#positionid option').clone();
@@ -1720,7 +1856,9 @@
                     allowClear: true
                 });
 
-
+                applySelect2WithEllipsis("#authselect2", "#addNewEquipment", 20);
+                applySelect2WithEllipsis("#orderselect2", "#addNewEquipment", 20);
+                applySelect2WithEllipsis("#reciveselect2", "#addNewEquipment", 20);
             });
 
 
@@ -1783,16 +1921,18 @@
                 });
             });
 
-
             $(document).ready(function() {
                 $("#flexRadioDefault2").on("change", function() {
                     if ($(this).is(":checked")) {
                         $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
+                        $("#btnSubmit").addClass("disabled").attr("disabled", "true");
                     }
                 });
                 $("#flexRadioDefault1").on("change", function() {
                     if ($(this).is(":checked")) {
                         $(".nextButtonasset").addClass("disabled").attr("disabled", "true");
+                        $("#btnSubmit").removeClass("disabled").removeAttr("disabled");
+
                     }
                 });
                 $("#flexRadioDefault4").on("change", function() {
@@ -1812,9 +1952,29 @@
                     $('#typeBackBtn').addClass('d-none');
                 });
                 $('#addAsset').on('click', function() {
+                    sessionStorage.removeItem('assignAssetData'); // Clear stored data
+                    // 
                     $('#BackBtn').removeClass('d-none');
                     $('#typeBackBtn').removeClass('d-none');
                 });
+                $('input[name="flexCheckstaff"]').on('change', function() {
+                    if ($(this).is(':checked')) {
+                        $(this).val('1'); // Set value to 1 when checked
+                    } else {
+                        $(this).val(null); // Set value to null when unchecked
+                    }
+                });
+                $('input[name="flexCheckAccountability"]').on('change', function() {
+                    if ($(this).is(':checked')) {
+                        $(this).val('1'); // Set value to 1 when checked
+                    } else {
+                        $(this).val(null); // Set value to null when unchecked
+                    }
+                });
+                // $('#nextAssetButton').on('click', function() {
+                //     // $('#addNewAsset').addClass('d-none');
+                //     // $('#typeBackBtn').removeClass('d-none');
+                // });
             });
 
 
@@ -2103,7 +2263,7 @@
                         },
                         {
                             data: 'action',
-                            class:'text-center',
+                            class: 'text-center',
                             name: 'action',
                             render: function(data, type, row) {
                                 // Check if the asset is assigned
@@ -2125,7 +2285,6 @@
                         }
                     ],
                     initComplete: function() {
-                        // Adjust header alignment after table is fully loaded
                         $(window).trigger('resize');
                         this.api().columns.adjust();
                     }
@@ -2135,7 +2294,7 @@
                 $('#search-input-EquipTable').on('keyup', function() {
                     table.search(this.value).draw();
                 });
-                
+
             });
 
             $(document).ready(function() {
@@ -2222,6 +2381,8 @@
                                     $('#employeeid').val(response.employee_id);
                                     $('#assignment_date').val(response.assignment_date);
                                     $('#addNewEquipment').modal('hide');
+                                    sessionStorage.setItem('equipFormData', JSON.stringify(response
+                                        .data));
 
                                 }
                                 if (!response.redirect_to_assignment) {
@@ -2258,6 +2419,52 @@
 
                     });
                 });
+
+                $('#BackBtn').click(function() {
+                    let savedData = sessionStorage.getItem('equipFormData');
+
+                    if (savedData) {
+                        try {
+                            let equipData = JSON.parse(savedData); // Ensure it's valid JSON
+                            console.log(equipData);
+
+                            // Fill the first form with saved data
+                            $('#equipmentTypeDropdown').val(equipData.equipment_type);
+                            $('#equipment_idrd').val(equipData.equipment_id);
+                            $('#Equipment_name').val(equipData.Equipment_name);
+                            $('#Company_name').val(equipData.Company_name);
+                            $('#Model').val(equipData.Model);
+                            $('#Serial_number').val(equipData.Serial_number);
+                            $('#Registration_number').val(equipData.Registration_number);
+                            $('#QR_code').val(equipData.QR_code);
+                            $('#Purchase_date').val(equipData.Purchase_date);
+                            $('#Warranty_date').val(equipData.Warranty_date);
+                            $('#authselect2').val(equipData.authorised_by).trigger('change');
+                            $('#orderselect2').val(equipData.order_by).trigger('change');
+                            $('#reciveselect2').val(equipData.receive_by).trigger('change');
+                            $('#year_of_manufacture').val(equipData.year_of_manufacture);
+                            $('#detailseq').val(equipData.details);
+                            $('#fuel_type').val(equipData.fuel_type);
+                            $('#operational_use').val(equipData.operational_use);
+                            $('#purchase_costeq').val(equipData.purchase_cost);
+                            $('#current_value').val(equipData.current_value);
+                            $('#asset_life_span').val(equipData.asset_life_span);
+                            if (assetData.allocate_now == "1") {
+                                $('#flexRadioDefault2').prop('checked', true);
+                                $('#nextAssetButton').prop('disabled', false);
+                            }
+
+                            // $('#asset_id').val(assetData.asset_id);
+
+                            // Check "allocate now" if applicable
+                            $('#flexRadioDefault4').prop('checked', equipData.allocate_now2 == "1");
+
+                        } catch (error) {
+                            console.error("Invalid JSON in sessionStorage:", error);
+                        }
+                    }
+                });
+
                 $('#allocateEquipmentStaff').on('hidden.bs.modal', function() {
                     $('#equipmentassign')[0].reset();
                     $('#departmentid').empty();
@@ -2271,6 +2478,9 @@
                 $('#addNewEquipment').on('hidden.bs.modal', function() {
                     $('#eqEditModalTitle').text('Add New Equipment');
                     $('#EquipmentsForm')[0].reset();
+                    $('#authselect2').val('').trigger('change');
+                    $('#orderselect2').val('').trigger('change');
+                    $('#reciveselect2').val('').trigger('change');
                     $('#Equipment_ID').val('');
                     $('.text-danger').text('');
                     $("#BtnSubmit").prop("disabled", false);
@@ -2334,6 +2544,8 @@
                 });
             }
             refreshEquipmentTypeDropdown()
+
+
 
 
             function refreshAssetTypeDropdown() {
@@ -2716,6 +2928,20 @@
                 });
             });
         </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         <script>
             $(document).ready(function() {
                 $("#addasset").submit(function(event) {
@@ -2750,30 +2976,29 @@
                                     false);
                                 if (response.redirect_to_assignment) {
                                     $('#allocateStaff').modal('show');
-
-                                    $('#asset_id_new').val(response.asset_id_new);
-                                    $('#department_id').val(response.department_id);
-                                    $('#position_id').val(response.position_id);
-                                    $('#staff_id').val(response.staff_id);
-                                    $('#employee_id').val(response.employee_id);
-                                    $('#assigning_date').val(response.assigning_date);
-                                    $('#review_date').val(response.review_date);
-                                    $('#usage_purpose').val(response.usage_purpose);
-
-                                    $('#flexCheckDefault').prop('checked', !!response
-                                        .department_id);
-                                    $('#flexCheckDefault2').prop('checked', !!response.employee_id);
+                                    // $('input[name="asset_id_new"]').val(response.asset_id_new);
+                                    // $('input[name="department_id"]').val(response.department_id);
+                                    // $('input[name="position_id"]').val(response.position_id);
+                                    // $('input[name="staff_id"]').val(response.staff_id);
+                                    // $('input[name="employee_id"]').val(response.employee_id);
+                                    // $('input[name="assigning_date"]').val(response.assigning_date);
+                                    // $('input[name="review_date"]').val(response.review_date);
+                                    // $('input[name="usage_purpose"]').val(response.usage_purpose);
+                                    sessionStorage.setItem('assetFormData', JSON.stringify(response
+                                        .data));
 
                                 }
                                 if (!response.redirect_to_assignment) {
                                     $('#flash-message-container').html(response.flasher);
+
                                 }
 
                                 $('#addNewAsset').modal('hide');
+                                //    $('#addNewAsset').addClass('d-none');
 
                                 $("#btnSubmit").prop("disabled", false);
 
-                                $('#addasset')[0].reset();
+                                // $('#addasset')[0].reset();
                             }
 
                         },
@@ -2797,11 +3022,69 @@
                 });
             });
 
+            $('#BackBtnassign').click(function() {
+                let savedData = sessionStorage.getItem('assetFormData');
+
+                if (savedData) {
+                    try {
+                        let assetData = JSON.parse(savedData);
+                        console.log(assetData);
+
+                        $('#assetTypeDropdown').val(assetData.asset_type);
+                        $('#asset_name').val(assetData.asset_name);
+                        $('#brand').val(assetData.brand);
+                        $('#model').val(assetData.model);
+                        $('#serial_number').val(assetData.serial_number);
+                        $('#details').val(assetData.details);
+                        $('#purchase_date').val(assetData.purchase_date);
+                        $('#warranty_expiry_date').val(assetData.warranty_expiry_date);
+                        $('#purchase_cost').val(assetData.purchase_cost);
+                        $('#condition').val(assetData.condition);
+                        $('.location').val(assetData.current_location).trigger('change');
+                        $('.auth').val(assetData.authorised_by).trigger('change');
+                        $('.order').val(assetData.order_by).trigger('change');
+                        $('.recive').val(assetData.receive_by).trigger('change');
+
+                        if (assetData.allocate_now == "1") {
+                            $('#flexRadioDefault2').prop('checked', true);
+                            $('#nextAssetButton').prop('disabled', false);
+                        }
+
+                        $('#asset_id').val(assetData.asset_id);
+
+                        // Check "allocate now" if applicable
+                        $('#allocate_now').prop('checked', assetData.allocate_now == "1");
+
+                    } catch (error) {
+                        console.error("Invalid JSON in sessionStorage:", error);
+                    }
+                }
+                $('#allocateStaff').modal('hide');
+                $('#addNewAsset').modal('show');
+            });
+
+            $('#nextAssetButton').on('click', function() {
+                let formData = {};
+                $('#addasset :input').each(function() {
+                    let name = $(this).attr('name');
+                    if (name) {
+                        formData[name] = $(this).val();
+                    }
+                });
+                sessionStorage.setItem('AssetData', JSON.stringify(formData));
+                let assetData = JSON.parse(sessionStorage.getItem('AssetData'));
+                console.log('asset', assetData);
+            });
+
 
             $('#addNewAsset').on('hidden.bs.modal', function() {
-                $('#addEditModalTitle').text('Add New Asset');
+                // $('#addEditModalTitle').text('Add New Asset');
                 $('#addasset')[0].reset();
                 $('#asset_id').val('');
+                $('.order').val('').trigger('change');
+                $('.location').val('').trigger('change');
+                $('.auth').val('').trigger('change');
+                $('.recive').val('').trigger('change');
                 $('.text-danger').text('');
                 $("#btnSubmit").prop("disabled", false);
                 $("#nextAssetButton").prop("disabled", true);
@@ -2809,9 +3092,57 @@
             $('#allocateStaff').on('hidden.bs.modal', function() {
                 $('#BackBtnassign').removeClass('d-none');
                 $('#assignAssetForm')[0].reset();
+                $('#department_id').val('').trigger('change');
+                $('#position_id').val('').trigger('change');
+                $('#staff_id').val('').trigger('change');
+                $('#employee_id').val('').trigger('change');
                 $('#asset_id').val('');
                 $('.text-danger').text('');
                 $("#btnsub").prop("disabled", false);
+            });
+
+            $('#BackBtnassign').on('click', function() {
+                let formData = {};
+                $('#assignAssetForm :input').each(function() {
+                    let name = $(this).attr('name');
+                    if (name) {
+                        formData[name] = $(this).val();
+                    }
+                });
+                sessionStorage.setItem('assignAssetData', JSON.stringify(formData));
+                let assetData = JSON.parse(sessionStorage.getItem('assignAssetData'));
+                console.log('check', assetData);
+            });
+
+
+            $('#nextAssetButton').click(function() {
+                let savedData = sessionStorage.getItem('assignAssetData');
+
+                if (savedData) {
+                    try {
+                        let assetData = JSON.parse(savedData);
+                        console.log(assetData);
+                        // $('#assigning_date').val(assetData.assigning_date);
+                        // $('#review_date').val(assetData.review_date);
+                        // $('#usage_purpose').val(assetData.usage_purpose);
+                        $('#employee_id').val(assetData.employee_id).trigger('change');
+                        $('#department_id').val(assetData.department_id).trigger('change');
+                        $('#position_id').val(assetData.position_id).trigger('change');
+                        $('#staff_id').val(assetData.staff_id).trigger('change');
+                        $('#flexCheckDefault2').prop('checked', assetData.flexCheckstaff === "1");
+                        $('#flexCheckDefault').prop('checked', assetData.flexCheckAccountability === "1");
+                        $('input[name="asset_id_new"]').val(assetData.asset_id_new);
+                        // $('input[name="department_id"]').val(assetData.department_id);
+                        // $('input[name="position_id"]').val(assetData.position_id);
+                        // $('input[name="staff_id"]').val(assetData.staff_id);
+                        // $('input[name="employee_id"]').val(assetData.employee_id).trigger('change');
+                        $('input[name="assigning_date"]').val(assetData.assigning_date);
+                        $('input[name="review_date"]').val(assetData.review_date);
+                        $('input[name="usage_purpose"]').val(assetData.usage_purpose);
+                    } catch (error) {
+                        console.error("Invalid JSON in sessionStorage:", error);
+                    }
+                }
             });
         </script>
 
@@ -3065,7 +3396,7 @@
                         },
                         {
                             data: 'action',
-                            class:'text-center',
+                            class: 'text-center',
                             name: 'action',
                             render: function(data, type, row) {
 
@@ -3097,9 +3428,49 @@
             });
 
 
+            function loadAssetData(storedAssetId) {
+                $('#addEditModalTitle').text('Edit Asset');
+
+                $.ajax({
+                    url: `/assets/${storedAssetId}`,
+                    type: 'GET',
+                    success: function(response) {
+                        $('#assetId').val(response.id);
+                        $('select[name="asset_type"]').val(response.asset_type).trigger('change');
+                        $('input[name="asset"]').val(response.asset_id);
+                        $('input[name="asset_name"]').val(response.asset_name);
+                        $('input[name="brand"]').val(response.brand);
+                        $('input[name="model"]').val(response.model);
+                        $('input[name="serial_number"]').val(response.serial_number);
+                        $('textarea[name="details"]').val(response.details);
+                        $('input[name="purchase_date"]').val(response.purchase_date);
+                        $('input[name="warranty_expiry_date"]').val(response.warranty_expiry_date);
+                        // $('input[name="purchase_cost"]').val(response.purchase_cost);
+                        $('input[name="condition"]').val(response.condition);
+                        $('select[name="current_location"]').val(response.current_location).trigger('change');
+                        $('select[name="authorised_by"]').val(response.authorised_by).trigger('change');
+                        $('select[name="order_by"]').val(response.order_by).trigger('change');
+                        $('select[name="receive_by"]').val(response.receive_by).trigger('change');
+                    },
+                    error: function(xhr) {
+                        console.error('Error fetching asset details:', xhr);
+                    }
+                });
+
+                $('#addNewAsset').modal('show');
+            }
+
+            // Attach to click event
+            $(document).on('click', '#BackBtnassign', function() {
+                let storedAssetId = sessionStorage.getItem('tempAssetId');
+                console.log(storedAssetId);
+                loadAssetData(storedAssetId);
+            });
+
 
             $(document).on('click', '.editasset', function() {
                 const assetId = $(this).data('id');
+                sessionStorage.setItem('tempAssetId', $(this).data('id'));
 
 
                 $('#addEditModalTitle').text('Edit Asset');
@@ -3183,23 +3554,65 @@
                     $('#UnassignStaff').find('input[name="asset_id"]').val(rowData.id);
 
                 });
+                $('#assetTable').on('click', '.editasset', function() {
 
+                    const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
+                    console.log('Row Data:', rowData);
+                    // $('#BackBtnassign').addClass('d-none');
+                    sessionStorage.removeItem('assignAssetData'); // Clear stored data
+
+                    if (rowData) {
+
+
+                        if (rowData.department_id) {
+                            $('#flexCheckDefault').prop('checked', true).val('1'); // Check and set value to 1
+                        } else {
+                            $('#flexCheckDefault').prop('checked', false).val(''); // Uncheck and clear value
+                        }
+
+                        if (rowData.employee_id) {
+                            $('#flexCheckDefault2').prop('checked', true).val('1'); // Check and set value to 1
+                        } else {
+                            $('#flexCheckDefault2').prop('checked', false).val(''); // Uncheck and clear value
+                        }
+
+                        $('#allocateStaff').find('select[name="department_id"]').val(rowData.department_id ||
+                            '').trigger('change');
+                        $('#allocateStaff').find('select[name="position_id"]').val(rowData.position_id || '')
+                            .trigger('change');
+                        $('#allocateStaff').find('select[name="staff_id"]').val(rowData.staff_id_uni || '')
+                            .trigger('change');
+                        $('#allocateStaff').find('select[name="employee_id"]').val(rowData.employee_id || '')
+                            .trigger('change');
+                        $('#allocateStaff').find('input[name="assigning_date"]').val(rowData.usage_purpose ||
+                            '');
+                        $('#allocateStaff').find('input[name="review_date"]').val(rowData.review_date || '');
+                        $('#allocateStaff').find('input[name="usage_purpose"]').val(rowData.usage_purpose ||
+                            '');
+                        $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id || '');
+
+                    } else {
+                        console.error('Failed to fetch row data.');
+                    }
+                });
 
                 $('#assetTable').on('click', 'button[data-bs-target="#allocateStaff"]', function() {
 
                     const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
                     console.log('Row Data:', rowData);
-                    $('#BackBtnassign').addClass('d-none');
+                    // $('#BackBtnassign').addClass('d-none');
 
                     if (rowData) {
 
                         if (rowData.department_id) {
                             $('#flexCheckDefault').prop('checked', true);
+                            $(this).val('1'); // Set value to 1 when checked
                         } else {
                             $('#flexCheckDefault').prop('checked', false);
                         }
                         if (rowData.employee_id) {
                             $('#flexCheckDefault2').prop('checked', true);
+                            $(this).val('1'); // Set value to 1 when checked
                         } else {
                             $('#flexCheckDefault2').prop('checked', false);
                         }
@@ -3228,16 +3641,16 @@
 
             $(document).ready(function() {
 
-                $('#assetTable').on('click', '.editasset', function() {
+                // $('#assetTable').on('click', '.editasset', function() {
 
-                    const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
+                //     const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
 
 
-                    $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id);
-                    $('#allocateStaff').find('select[name="department_id"]').val(rowData.department);
-                    $('#allocateStaff').find('input[name="position_id"]').val(rowData.asset_name);
+                //     $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id);
+                //     $('#allocateStaff').find('select[name="department_id"]').val(rowData.department);
+                //     $('#allocateStaff').find('input[name="position_id"]').val(rowData.asset_name);
 
-                });
+                // });
 
 
                 $('#assetTable').on('click', 'button#allocateStaff', function() {

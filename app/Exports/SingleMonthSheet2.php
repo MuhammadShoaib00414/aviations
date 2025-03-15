@@ -113,6 +113,11 @@ class SingleMonthSheet2 implements FromCollection, WithTitle, WithHeadings, With
             ]);
         }
 
+        $sheet->getStyle('N3:N1000')->applyFromArray([
+            'font' => [
+                'color' => ['rgb' => 'FF0000'], // Set font color to red
+            ],
+        ]);
         
         $sheet->getStyle('A1:M1')->applyFromArray([
             'font' => [
