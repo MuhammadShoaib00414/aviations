@@ -42,6 +42,8 @@ use App\Models\Admin\CrawlerHistory;
 use Illuminate\Support\Facades\Cache;
 use App\Traits\FlightCalculations;
 use App\Models\StaffAirport;
+use GuzzleHttp\Promise;
+use Carbon\CarbonPeriod;
 
 function renderModuleRow($module)
 {
@@ -10086,4 +10088,106 @@ if (!function_exists('updateDateTimeWithTimezone')) {
 //         return $totalTimeSpent;
 //     }
 // }
+
+
+if (!function_exists('scrappedfetchFlights')) {
+    function scrappedfetchFlights($departure, $arrival, $airline, $from_date, $to_date)
+    {
+        set_time_limit(0); 
+        $from_date = Carbon::createFromFormat('m/d/Y', $from_date);
+        $to_date = Carbon::createFromFormat('m/d/Y', $to_date);
+        $period = CarbonPeriod::create($from_date, $to_date);
+        $client = new Client();
+        $flights = [];
+        $promises = [];
+        foreach ($period as $date) {
+            $date_param = $date->format('m/d/Y');
+            // Prepare POST data
+            $postData = [
+                "departure" => $departure,
+                "arrival" => $arrival,
+                "date" => $date_param,
+                "sortby" => "departure",
+                "airline" => $airline,
+                "time" => "ANY",
+                "stops" => "more",
+                "via" => "",
+                "specific_date" => "Y",
+                "codeshare" => "N",
+                "interline" => "N",
+                "source_type" => "Desktop",
+                "source_url" => "https://www.passrider.com:443/reservations/advanced-search/",
+            ];
+            // Send asynchronous request
+            $promises[$date_param] = $client->postAsync(
+                "https://www.passrider.com/wp-content/plugins/passrider-flight-schedule/results.php",
+                [
+                    'headers' => ['Content-Type' => 'application/x-www-form-urlencoded'],
+                    'form_params' => $postData,
+                ]
+            );
+        }
+
+        // Wait for all promises to complete
+        $responses = Promise\Utils::settle($promises)->wait();
+
+        // Process responses
+        foreach ($responses as $date_param => $response) {
+            if ($response['state'] === 'fulfilled') {
+                $htmlContent = $response['value']->getBody()->getContents();
+                $crawler = new Crawler($htmlContent);
+
+                // Extract flight data
+                $newFlights = $crawler->filter('#pfs-flight-results tr')->each(function ($node) use ($date_param) {
+                    $columns = $node->filter('td');
+                    if ($columns->count() < 5) {
+                        return null;
+                    }
+
+                    // Extract airline and flight info
+                    $airline = trim($columns->eq(4)->text());
+                    $parts = explode("/", $airline);
+                    $flight_info = $parts[0] ?? "";
+                    if (!empty($flight_info)) {
+                        $flight_info = preg_replace('/^(.{2})/', '$1 ', $flight_info);
+                    }
+                    $aircraft_type = $parts[1] ?? "";
+
+                    // Extract departure details
+                    $departure = trim($columns->eq(0)->text());
+                    $departureParts = explode(' ', $departure);
+                    $departure_airport = $departureParts[0] ?? "";
+                    $departure_time = $departureParts[1] ?? "";
+
+                    // Extract arrival details
+                    $arrival = trim($columns->eq(1)->text());
+                    $arrivalParts = explode(' ', $arrival);
+                    $arrival_airport = $arrivalParts[0] ?? "";
+                    $arrival_time = $arrivalParts[1] ?? "";
+
+                    return [
+                        'date' => $date_param,
+                        'departure_airport' => trim($departure_airport),
+                        'departure_time' => trim($departure_time),
+                        'arrival_airport' => trim($arrival_airport),
+                        'arrival_time' => trim($arrival_time),
+                        'duration' => trim($columns->eq(2)->text()),
+                        'flight_info' => trim($flight_info),
+                        'aircraft_type' => trim($aircraft_type),
+                    ];
+                });
+
+                // Filter out null values and merge flights
+                $newFlights = array_filter($newFlights);
+                $flights = array_merge($flights, $newFlights);
+            } else {
+                // Log errors for failed requests
+                echo "Error fetching data for date: $date_param - " . $response['reason']->getMessage() . "\n";
+            }
+        }
+
+        return $flights;
+    }
+}
+
 
