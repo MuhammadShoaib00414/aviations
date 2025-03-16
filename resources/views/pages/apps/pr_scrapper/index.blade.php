@@ -103,7 +103,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep" style="width:220px;">Passrider Scrapper</a></li>
+                <li><a href="#" class="secondStep">Pr Scrapper</a></li>
             </ul>
         </div>
     </div>
@@ -212,13 +212,19 @@
             	e.preventDefault();
             	var fields = $(this).serializeArray();
             	$.ajax({
-	                url: "{{ route('admin.gePassriderScrapperSubmit') }}",
+	                url: "{{ route('admin.prScrapperSubmit') }}",
 	                method: 'POST',
 	                data: fields,
+                    beforeSend: function() {
+                        $('#loader').show();
+                    },
 	                success: function(response) {
+                        renderFlashMessage();
+                        $('#loader').hide();
 	                    console.log(response);
 	                },
 	                error: function(xhr, status, error) {
+                        $('#loader').hide();
 	                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
 	                        .responseJSON.message : "Failed to remove flight";
 	                    toastr.error("Error", errorMessage, '');
@@ -270,6 +276,18 @@
                     '</div>'
                 );
                 return $option;
+            }
+
+            function renderFlashMessage() {
+                $.get('/get-flash-message', function(flasherHtml) {
+                    $('#flash-message-container').html(flasherHtml);
+                });
+            }
+
+            function handleError(xhr) {
+                console.error("An error occurred: ", xhr);
+                let message = xhr.responseJSON?.message || 'An unexpected error occurred.';
+                toastr.error(message);
             }
         </script>
     @endpush

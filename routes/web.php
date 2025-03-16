@@ -713,8 +713,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::name('admin.')->group(function () {
 
-        Route::get('passrider/scrapper',[ScrapperController::class,'passriderScrapper'])->name('gePassriderScrapper');
-        Route::post('passrider/scrapper',[ScrapperController::class,'passriderScrapperSubmit'])->name('gePassriderScrapperSubmit');
+        Route::get('pr/scrapper',[ScrapperController::class,'prScrapper'])->name('getPrScrapper');
+        Route::post('pr/scrapper',[ScrapperController::class,'prScrapperSubmit'])->name('prScrapperSubmit');
 
         Route::resource('FHR', EmailNotificationFhrController::class);
 
@@ -1466,8 +1466,8 @@ Route::get('pairing_flight_numbers', function () {
 });
 
 Route::get('/fn_sequences/{date}', function ($date) {
-    // futureFlightSequenceByFlightNumber();
-    flightSequenceByFlightNumber($date);
+    futureFlightSequenceByFlightNumber();
+    // flightSequenceByFlightNumber($date);
     die("Done");
 });
 
