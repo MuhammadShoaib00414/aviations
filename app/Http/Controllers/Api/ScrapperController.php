@@ -19,17 +19,18 @@ use Illuminate\Support\Facades\Log;
 use GuzzleHttp\Client;
 use GuzzleHttp\Promise;
 use Symfony\Component\DomCrawler\Crawler;
+use Flasher\Laravel\Facade\Flasher;
 
 class ScrapperController extends Controller
 {
-    public function passriderScrapper(Request $request)
+    public function prScrapper(Request $request)
     {
         $airlines = Airline::select('id','name','iata','icao')->get();
         $airports = Airport::select('id','name','iata_code','icao_code')->get();
-        return view('pages.apps.passrider_scrapper.index',compact('airlines','airports'));
+        return view('pages.apps.pr_scrapper.index',compact('airlines','airports'));
     }
 
-    public function passriderScrapperSubmit(Request $request)
+    public function prScrapperSubmit(Request $request)
     {
         $from_date  =   $request->from_date;
         $to_date    =   $request->to_date;
@@ -75,7 +76,6 @@ class ScrapperController extends Controller
             Carbon::createFromFormat('m/d/Y', $from_date),
             Carbon::createFromFormat('m/d/Y', $to_date)
         );
-        
         $flights =  [];
         $client = new Client();
         foreach ($period as $date) {
@@ -88,13 +88,44 @@ class ScrapperController extends Controller
                 "sortby" => "departure",
                 "airline" => $airline,
                 "time" => "ANY",
-                "stops" => "more",
+                "stops" => "nonstop",
                 "via" => "",
                 "specific_date" => "Y",
                 "codeshare" => "N",
                 "interline" => "N",
                 "source_type" => "Desktop",
                 "source_url" => "https://www.passrider.com:443/reservations/advanced-search/",
+                "is_premium" => false,
+                "user_email" => "", 
+                "form_id" => "flight-search",
+                "ak_bib" => 1742153592689,
+                "ak_bfs" => 1742153628730,
+                "ak_bkpc" => 7,
+                "ak_bkp" => "101,133;111;82,64;103,129;98;101,37;91,4724;",
+                "ak_bmc" => "77;219,4519;10598,-219;92,591;84,2788;110,362;101,9932;90,5077;95,618;101,338;94,371;92,947;",
+                "ak_bmcc" => 12,
+                "ak_bmk" => 0,
+                "ak_bck"=> 0,
+                "ak_bmmc" => 12,
+                "ak_btmc" => 0,
+                "ak_bsc" => 6,
+                "ak_bte" => "",
+                "ak_btec" => 0,
+                "ak_bmm" => "2576,1456;931,1419;642,82;81,81;471,20;1090,9;2420,6;21,2;113,2;96,19;2329,238;2882,279;",
+                "ak_bib" => 1742153592689,
+                "ak_bfs" => 1742153642313,
+                "ak_bkpc" => 7,
+                "ak_bkp" => "101,133;111;82,64;103,129;98;101,37;91,4724;",
+                "ak_bmc" => "77;219,4519;10598,-219;92,591;84,2788;110,362;101,9932;90,5077;95,618;101,338;94,371;92,947;68,13516;",
+                "ak_bmcc" => 13,
+                "ak_bmk" => 0,
+                "ak_bck" => 0,
+                "ak_bmmc"=> 19,
+                "ak_btmc" => 0,
+                "ak_bsc" => 10,
+                "ak_bte" => "", 
+                "ak_btec" => 0,
+                "ak_bmm" => "2576,1456;931,1419;642,82;81,81;471,20;1090,9;2420,6;21,2;113,2;96,19;2329,238;2882,279;1842,385;262,47;31,1977;192,2976;230,953;271,365;114,2454;"
             ];
             $headers = [
                 'Content-Type' => 'application/x-www-form-urlencoded'
@@ -129,6 +160,13 @@ class ScrapperController extends Controller
                     $departure_time     =   $departureParts[1]??"";
 
                     $arrival  =   trim($columns->eq(1)->text());
+                    $next_day = "";
+                    if (str_contains($arrival, 'Next Day')) {
+                        $next_day = "Next Day";
+                        $arrival = str_replace("Next Day", "", $arrival);
+                        $arrival = trim($arrival);
+                    }
+
                     $arrivalParts = explode(' ',$arrival);
                     $arrival_airport  =   $arrivalParts[0]??"";
                     $arrival_time     =   $arrivalParts[1]??"";
@@ -195,6 +233,7 @@ class ScrapperController extends Controller
                             ]);
                         }
                     //Flight Number
+                    
                     $flight_exist = Flight::where([
                         'flight_info'   =>  $flight_info,
                         'departure_airport_id'  =>  $params['departure_airport_id'],
@@ -208,19 +247,38 @@ class ScrapperController extends Controller
 
                         // Adjust departure time based on timezone offset
                         if ($params['departure_timezone'] > 0) {
-                            $scheduled_departure_time->subHours($params['departure_timezone']);
+                            $time_1 = $params['departure_timezone'];
+                            $hours_1 = (int) $time_1;
+                            $minutes_1 = ($time_1 - $hours_1) * 60;
+
+                            $scheduled_departure_time->subHours($hours_1)->subMinutes($minutes_1);
                         } elseif ($params['departure_timezone'] < 0) {
-                            $scheduled_departure_time->addHours(abs($params['departure_timezone']));
+                            $time_1 = abs($params['departure_timezone']);
+                            $hours_1 = (int) $time_1;
+                            $minutes_1 = ($time_1 - $hours_1) * 60;
+
+                            $scheduled_departure_time->addHours($hours_1)->addMinutes($minutes_1);
                         }
+                        $scheduled_departure_time = $scheduled_departure_time->toDateTimeString();
 
                         // Adjust arrival time based on timezone offset
                         if ($params['arrival_timezone'] > 0) {
-                            $scheduled_arrival_time->subHours($params['arrival_timezone']);
+                            $time = $params['arrival_timezone'];
+                            $hours = (int) $time; // Extracts 5 hours
+                            $minutes = ($time - $hours) * 60; // Converts 0.50 to minutes
+
+                            $scheduled_arrival_time->subHours($hours)->subMinutes($minutes);
                         } elseif ($params['arrival_timezone'] < 0) {
-                            $scheduled_arrival_time->addHours(abs($params['arrival_timezone']));
+                            $time = abs($params['arrival_timezone']);
+                            $hours = (int) $time;
+                            $minutes = ($time - $hours) * 60;
+
+                            $scheduled_arrival_time->addHours($hours)->addMinutes($minutes);
                         }
 
-                        $scheduled_departure_time = $scheduled_departure_time->toDateTimeString();
+                        if (!empty($next_day)) {
+                            $scheduled_arrival_time->addDay();
+                        }
                         $scheduled_arrival_time = $scheduled_arrival_time->toDateTimeString();
                         
                         $flight = [
@@ -259,8 +317,14 @@ class ScrapperController extends Controller
             }
 
         }
+
         if (count($flights) > 0) {
-        return Flight::insertOrIgnore($flights);
+            $result = Flight::insertOrIgnore($flights);
+            Flasher::addSuccess('Total Flights '.$result);
+            return response()->json(['success' => 'Total Flights '.$result], 200);
+        } else {
+            Flasher::addError('No record found.');
+            return response()->json(['error' => 'No record found.'], 200);
         }
 
         return $flights;
