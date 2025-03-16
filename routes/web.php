@@ -62,7 +62,7 @@ use App\Http\Controllers\HRM\DepartmentController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\SystemSecurityController;
 use App\Http\Controllers\Admin\AttendaceController;
-
+use App\Http\Controllers\Api\ScrapperController;
 use App\Http\Controllers\Admin\LeaveTypeController;
 
 use App\Http\Controllers\HRM\DesignationController;
@@ -712,6 +712,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/airline/delete-image/{id}', [AirlineController::class, 'deleteImage'])->name('airline.deleteImage');
 
     Route::name('admin.')->group(function () {
+
+        Route::get('passrider/scrapper',[ScrapperController::class,'passriderScrapper'])->name('gePassriderScrapper');
+        Route::post('passrider/scrapper',[ScrapperController::class,'passriderScrapperSubmit'])->name('gePassriderScrapperSubmit');
 
         Route::resource('FHR', EmailNotificationFhrController::class);
 
