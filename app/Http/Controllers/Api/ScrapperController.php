@@ -27,7 +27,11 @@ class ScrapperController extends Controller
     {
         $airlines = Airline::select('id','name','iata','icao')->get();
         $airports = Airport::select('id','name','iata_code','icao_code')->get();
-        return view('pages.apps.pr_scrapper.index',compact('airlines','airports'));
+        $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code')
+                ->where('handling_airport', 1)
+                ->get();
+
+        return view('pages.apps.pr_scrapper.index',compact('airlines','airports','handling_airports'));
     }
 
     public function prScrapperSubmit(Request $request)
@@ -41,25 +45,36 @@ class ScrapperController extends Controller
         if (!empty($getAirline)) {
             $airline    =   $getAirline->iata;
         }
-        
-        $arrival    =   "";
-        $arrival_timezone = 0;
-        $arrival_airport_id     =   $request->arrival;
-        $getArrivalAirport = Airport::select('id','iata_code','timezone')->where('id',$arrival_airport_id)->first();
-        if (!empty($getArrivalAirport)) {
-            $arrival    =   $getArrivalAirport->iata_code;
-            $arrival_timezone = $getArrivalAirport->timezone;
-        }
 
 
-        $departure    =   "";
-        $departure_timezone    =   0;
-        $departure_airport_id     =   $request->departure;
-        $getDepAirport = Airport::select('id','iata_code','timezone')->where('id',$departure_airport_id)->first();
-        if (!empty($getDepAirport)) {
-            $departure    =   $getDepAirport->iata_code;
-            $departure_timezone = $getDepAirport->timezone;
+        $arrival                =   "";
+        $arrival_timezone       =   0;
+        $arrival_airport_id     =   0;
+        if ($request->arrival == "LON") {
+            $arrival    =   $request->arrival;
+        } else {
+            $arrival_airport_id     =   $request->arrival;
+            $getArrivalAirport = Airport::select('id','iata_code','timezone')->where('id',$arrival_airport_id)->first();
+            if (!empty($getArrivalAirport)) {
+                $arrival    =   $getArrivalAirport->iata_code;
+                $arrival_timezone = $getArrivalAirport->timezone;
+            }
         }
+
+        $departure              =   "";
+        $departure_timezone     =   0;
+        $departure_airport_id   =   0;
+        if ($request->departure == "LON") {
+            $departure    =   $request->departure;
+        } else {
+            $departure_airport_id     =   $request->departure;
+            $getDepAirport = Airport::select('id','iata_code','timezone')->where('id',$departure_airport_id)->first();
+            if (!empty($getDepAirport)) {
+                $departure    =   $getDepAirport->iata_code;
+                $departure_timezone = $getDepAirport->timezone;
+            }
+        }
+
 
         $params     =   [
             'airline_id'    =>  $airline_id,
@@ -67,6 +82,12 @@ class ScrapperController extends Controller
             'arrival_airport_id' => $arrival_airport_id,
             'arrival_timezone'    =>  $arrival_timezone,
             'departure_timezone'    =>  $departure_timezone,
+            'departure' =>  $departure,
+            'arrival'   =>  $arrival,
+            'lcy_id'    =>  499,
+            'lcy_timezone'  => 0.00,    
+            'lhr_id'    =>  503,
+            'lhr_timezone'  =>  0.00,  
         ];
 
         $from_date = Carbon::createFromFormat('Y-m-d', $from_date)->format('m/d/Y');
@@ -147,16 +168,16 @@ class ScrapperController extends Controller
                     $airline    =   trim($columns->eq(4)->text());
                     $parts = explode("/", $airline);
 
-                    $flight_info = $parts[0]??"";
+                    $flight_info = trim($parts[0], '*')??"";
                     if (!empty($flight_info)) {
                         $flight_info = preg_replace('/^(.{2})/', '$1 ', $flight_info);
                     }
-                    
                     $aircraft_type = $parts[1]??"";
+                    $ac_type = $aircraft_type;
 
                     $departure  =   trim($columns->eq(0)->text());
                     $departureParts = explode(' ',$departure);
-                    $departure_airport  =   $departureParts[0]??"";
+                    $departure_airport  =   trim($departureParts[0])??"";
                     $departure_time     =   $departureParts[1]??"";
 
                     $arrival  =   trim($columns->eq(1)->text());
@@ -168,7 +189,7 @@ class ScrapperController extends Controller
                     }
 
                     $arrivalParts = explode(' ',$arrival);
-                    $arrival_airport  =   $arrivalParts[0]??"";
+                    $arrival_airport  =   trim($arrivalParts[0])??"";
                     $arrival_time     =   $arrivalParts[1]??"";
 
                     //Aircraft Type
@@ -214,10 +235,32 @@ class ScrapperController extends Controller
                         }
                     //Aircraft Type
 
+                    $departure_airport_id   =   0;
+                    if ($params['departure'] == "LON") {
+                        if ($departure_airport == "LCY") {
+                            $departure_airport_id = $params['lcy_id'];
+                        } elseif ($departure_airport == "LHR") {
+                            $departure_airport_id = $params['lhr_id'];
+                        }
+                    } else {
+                        $departure_airport_id   =   $params['departure_airport_id'];
+                    }
+
+                    $arrival_airport_id   =   0;
+                    if ($params['arrival'] == "LON") {
+                        if ($arrival_airport == "LCY") {
+                            $arrival_airport_id = $params['lcy_id'];
+                        } elseif ($arrival_airport == "LHR") {
+                            $arrival_airport_id = $params['lhr_id'];
+                        }
+                    } else {
+                        $arrival_airport_id     =   $params['arrival_airport_id'];
+                    }
+                    
                     //Flight Number
                         $master_id  =   0;
                         $flight_number = FlightNumber::where('flight_info', $flight_info)
-                            ->where(['airline_id' => $params['airline_id'],'departure_airport_id'=>$params['departure_airport_id'],'arrival_airport_id'=>$params['arrival_airport_id']])
+                            ->where(['airline_id' => $params['airline_id'],'departure_airport_id'=>$departure_airport_id,'arrival_airport_id'=>$arrival_airport_id])
                             ->first();
                         if (!empty($flight_number)) {
                             $master_id =    $flight_number->id;
@@ -226,8 +269,8 @@ class ScrapperController extends Controller
                                 'flight_info' => $flight_info,
                                 'airline_id' => $params['airline_id'],
                                 'flight_sector_id' => 0,
-                                'departure_airport_id' => $params['departure_airport_id'],
-                                'arrival_airport_id' => $params['arrival_airport_id'],
+                                'departure_airport_id' => $departure_airport_id,
+                                'arrival_airport_id' => $arrival_airport_id,
                                 'created_at' => Carbon::now()->toDateTimeString(),
                                 'updated_at' => Carbon::now()->toDateTimeString(),
                             ]);
@@ -236,8 +279,8 @@ class ScrapperController extends Controller
                     
                     $flight_exist = Flight::where([
                         'flight_info'   =>  $flight_info,
-                        'departure_airport_id'  =>  $params['departure_airport_id'],
-                        'arrival_airport_id'    =>  $params['arrival_airport_id'],
+                        'departure_airport_id'  =>  $departure_airport_id,
+                        'arrival_airport_id'    =>  $arrival_airport_id,
                         'airline_id'            =>  $params['airline_id'],
                         'flight_datetime'       =>  $params['date'].' 00:00:00',
                     ])->exists();
@@ -246,35 +289,41 @@ class ScrapperController extends Controller
                         $scheduled_arrival_time = Carbon::parse($params['date'] . ' ' . trim($arrival_time));
 
                         // Adjust departure time based on timezone offset
-                        if ($params['departure_timezone'] > 0) {
-                            $time_1 = $params['departure_timezone'];
-                            $hours_1 = (int) $time_1;
-                            $minutes_1 = ($time_1 - $hours_1) * 60;
+                            if ($params['departure'] != "LON") {
+                                if ($params['departure_timezone'] > 0) {
+                                    $time_1 = $params['departure_timezone'];
+                                    $hours_1 = (int) $time_1;
+                                    $minutes_1 = ($time_1 - $hours_1) * 60;
 
-                            $scheduled_departure_time->subHours($hours_1)->subMinutes($minutes_1);
-                        } elseif ($params['departure_timezone'] < 0) {
-                            $time_1 = abs($params['departure_timezone']);
-                            $hours_1 = (int) $time_1;
-                            $minutes_1 = ($time_1 - $hours_1) * 60;
+                                    $scheduled_departure_time->subHours($hours_1)->subMinutes($minutes_1);
+                                } elseif ($params['departure_timezone'] < 0) {
+                                    $time_1 = abs($params['departure_timezone']);
+                                    $hours_1 = (int) $time_1;
+                                    $minutes_1 = ($time_1 - $hours_1) * 60;
 
-                            $scheduled_departure_time->addHours($hours_1)->addMinutes($minutes_1);
-                        }
-                        $scheduled_departure_time = $scheduled_departure_time->toDateTimeString();
+                                    $scheduled_departure_time->addHours($hours_1)->addMinutes($minutes_1);
+                                }
+                            }
+                            $scheduled_departure_time = $scheduled_departure_time->toDateTimeString();
+                        // Adjust departure time based on timezone offset
 
                         // Adjust arrival time based on timezone offset
-                        if ($params['arrival_timezone'] > 0) {
-                            $time = $params['arrival_timezone'];
-                            $hours = (int) $time; // Extracts 5 hours
-                            $minutes = ($time - $hours) * 60; // Converts 0.50 to minutes
+                            if ($params['arrival'] != "LON") {
+                                if ($params['arrival_timezone'] > 0) {
+                                    $time = $params['arrival_timezone'];
+                                    $hours = (int) $time; // Extracts 5 hours
+                                    $minutes = ($time - $hours) * 60; // Converts 0.50 to minutes
 
-                            $scheduled_arrival_time->subHours($hours)->subMinutes($minutes);
-                        } elseif ($params['arrival_timezone'] < 0) {
-                            $time = abs($params['arrival_timezone']);
-                            $hours = (int) $time;
-                            $minutes = ($time - $hours) * 60;
+                                    $scheduled_arrival_time->subHours($hours)->subMinutes($minutes);
+                                } elseif ($params['arrival_timezone'] < 0) {
+                                    $time = abs($params['arrival_timezone']);
+                                    $hours = (int) $time;
+                                    $minutes = ($time - $hours) * 60;
 
-                            $scheduled_arrival_time->addHours($hours)->addMinutes($minutes);
-                        }
+                                    $scheduled_arrival_time->addHours($hours)->addMinutes($minutes);
+                                }
+                            }
+                        // Adjust arrival time based on timezone offset
 
                         if (!empty($next_day)) {
                             $scheduled_arrival_time->addDay();
@@ -284,8 +333,8 @@ class ScrapperController extends Controller
                         $flight = [
                             'master_id'             =>  $master_id,
                             'flight_info'           =>  $flight_info,
-                            'departure_airport_id'  =>  $params['departure_airport_id'],
-                            'arrival_airport_id'    =>  $params['arrival_airport_id'],
+                            'departure_airport_id'  =>  $departure_airport_id,
+                            'arrival_airport_id'    =>  $arrival_airport_id,
                             'airline_id'            =>  $params['airline_id'],
                             'aircraft_type_id'      =>  $aircraft_type_id,
                             'scheduled_departure_time'  =>  $scheduled_departure_time,
@@ -294,21 +343,13 @@ class ScrapperController extends Controller
                             'flight_datetime'       =>  $params['date'].' 00:00:00',
                             'std'   =>  $scheduled_departure_time,
                             'sta'   =>  $scheduled_arrival_time,
+                            'departure_airport' =>  $departure_airport,
+                            'arrival_airport' =>  $arrival_airport,
+                            'ac_type' =>  $ac_type,
                         ];
-                        \Log::info(json_encode($flight));
+
                         return $flight;
                     }
-
-                    // return [
-                    //     'date'  =>  $date_param,
-                    //     'departure_airport' => trim($departure_airport),
-                    //     'departure_time' => trim($departure_time),
-                    //     'arrival_airport' => trim($arrival_airport),
-                    //     'arrival_time' => trim($arrival_time),
-                    //     'duration' => trim($columns->eq(2)->text()),
-                    //     'flight_info' => trim($flight_info),
-                    //     'aircraft_type' => trim($aircraft_type),
-                    // ];
                 });
                 $newFlights = array_filter($newFlights);
                 $flights = array_merge($flights, array_filter($newFlights));
@@ -319,15 +360,59 @@ class ScrapperController extends Controller
         }
 
         if (count($flights) > 0) {
-            $result = Flight::insertOrIgnore($flights);
-            Flasher::addSuccess('Total Flights '.$result);
-            return response()->json(['success' => 'Total Flights '.$result], 200);
+            /*$flight = [
+                'master_id'             =>  $master_id,
+                'flight_info'           =>  $flight_info,
+                'departure_airport_id'  =>  $departure_airport_id,
+                'arrival_airport_id'    =>  $arrival_airport_id,
+                'airline_id'            =>  $params['airline_id'],
+                'aircraft_type_id'      =>  $aircraft_type_id,
+                'scheduled_departure_time'  =>  $scheduled_departure_time,
+                'scheduled_arrival_time'  =>  $scheduled_arrival_time,
+                'flight_day'            =>  Carbon::parse($params['date'])->day,
+                'flight_datetime'       =>  $params['date'].' 00:00:00',
+                'std'   =>  $scheduled_departure_time,
+                'sta'   =>  $scheduled_arrival_time,
+            ];*/
+            // $result = Flight::insertOrIgnore($flights);
+            // Flasher::addSuccess('Total Flights '.$result);
+            return response()->json($flights);
         } else {
-            Flasher::addError('No record found.');
+            // Flasher::addError('No record found.');
             return response()->json(['error' => 'No record found.'], 200);
         }
 
         return $flights;
+    }
+
+    public function prScrapperSave(Request $request)
+    {
+        $flights = $request->all(); // Get all request data
+    
+        if (is_string($flights)) {
+            $flights = json_decode($flights, true);
+        }
+
+        $bulkInsertData = [];
+        foreach ($flights as $flight) {
+            $bulkInsertData[] = [
+                'master_id'             =>  $flight['master_id'],
+                'flight_info'           =>  $flight['flight_info'],
+                'departure_airport_id'  =>  $flight['departure_airport_id'],
+                'arrival_airport_id'    =>  $flight['arrival_airport_id'],
+                'airline_id'            =>  $flight['airline_id'],
+                'aircraft_type_id'      =>  $flight['aircraft_type_id'],
+                'scheduled_departure_time'  =>  $flight['scheduled_departure_time'],
+                'scheduled_arrival_time'  =>  $flight['scheduled_arrival_time'],
+                'flight_day'            =>  $flight['flight_day'],
+                'flight_datetime'       =>  $flight['flight_datetime'],
+                'std'   =>  $flight['scheduled_departure_time'],
+                'sta'   =>  $flight['scheduled_arrival_time'],
+            ];
+        }
+        $result = Flight::insertOrIgnore($bulkInsertData);
+        Flasher::addSuccess('Total Flights '.$result);
+        return response()->json($bulkInsertData);
     }
 
 	public function getFlight(Request $request)
