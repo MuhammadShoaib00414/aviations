@@ -51,9 +51,11 @@ class AirlineSlaService extends Model
         'arr_release_type',
         'arr_report_time_check',
         'arr_release_time_check',
-        
+
         'type',
         'status',
+        'has_child',
+        'child_service_data',
     ];
 
     public function airlineSlaServiceConfigs()
@@ -70,40 +72,40 @@ class AirlineSlaService extends Model
         if ($rawTime === null) {
             return null;
         }
-    
+
         $carbonTime = Carbon::parse($rawTime);
         return $carbonTime->format('H:i');
     }
-    
+
     // public function getTurnReportTimeAttribute($value)
     // {
     //     return $this->formatTimeAttribute($this->attributes['turn_report_time']);
     // }
-    
+
     // public function getTurnReleaseTimeAttribute($value)
     // {
     //     return $this->formatTimeAttribute($this->attributes['turn_release_time']);
     // }
-    
+
     // public function getDepReportTimeAttribute($value)
     // {
     //     return $this->formatTimeAttribute($this->attributes['dep_report_time']);
     // }
-    
+
     // public function getDepReleaseTimeAttribute($value)
     // {
     //     return $this->formatTimeAttribute($this->attributes['dep_release_time']);
     // }
-    
+
     // public function getArrReportTimeAttribute($value)
     // {
     //     return $this->formatTimeAttribute($this->attributes['arr_report_time']);
     // }
-    
+
     // public function getArrReleaseTimeAttribute($value)
     // {
     //     return $this->formatTimeAttribute($this->attributes['arr_release_time']);
     // }
-    
-    
+
+
 }
