@@ -25,34 +25,35 @@ class FlightReportExport implements FromView, WithStyles, WithTitle ,WithEvents
 
     public function styles(Worksheet $sheet)
     {
-        $styleArray = [
-            'borders' => [
-                'allBorders' => [ // Apply to all sides
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => 'FFFFFF'], // White border
-                ],
-            ],
-        ];
         
-        $sheet->getStyle('A1:P90')->applyFromArray($styleArray);
-        $styleArray = [
-            'borders' => [
-                'outline' => [
-                    'borderStyle' => Border::BORDER_THICK,
-                    'color' => ['argb' => '000000'], // Black color for the border
-                ],
-            ],
+        // $styleArray = [
+        //     'borders' => [
+        //         'allBorders' => [ // Apply to all sides
+        //             'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+        //             'color' => ['argb' => 'FFFFFF'], // White border
+        //         ],
+        //     ],
+        // ];
+        
+        // $sheet->getStyle('A1:P90')->applyFromArray($styleArray);
+        // $styleArray = [
+        //     'borders' => [
+        //         'outline' => [
+        //             'borderStyle' => Border::BORDER_THICK,
+        //             'color' => ['argb' => '000000'], // Black color for the border
+        //         ],
+        //     ],
             
-        ];
-        $sheet->getStyle('A9:D19')->applyFromArray($styleArray);
-        $sheet->getStyle('F9:P19')->applyFromArray($styleArray);
-        $sheet->getStyle('A21:D27')->applyFromArray($styleArray);
-        $sheet->getStyle('F21:P27')->applyFromArray($styleArray);
-        $sheet->getStyle('A29:D37')->applyFromArray($styleArray);
-        $sheet->getStyle('F29:P37')->applyFromArray($styleArray);
-        $sheet->getStyle('A39:D51')->applyFromArray($styleArray);
-        $sheet->getStyle('F39:P51')->applyFromArray($styleArray);
-        $sheet->getStyle('A53:P85')->applyFromArray($styleArray);
+        // ];
+        // $sheet->getStyle('A9:D19')->applyFromArray($styleArray);
+        // $sheet->getStyle('F9:P19')->applyFromArray($styleArray);
+        // $sheet->getStyle('A21:D27')->applyFromArray($styleArray);
+        // $sheet->getStyle('F21:P27')->applyFromArray($styleArray);
+        // $sheet->getStyle('A29:D37')->applyFromArray($styleArray);
+        // $sheet->getStyle('F29:P37')->applyFromArray($styleArray);
+        // $sheet->getStyle('A39:D51')->applyFromArray($styleArray);
+        // $sheet->getStyle('F39:P51')->applyFromArray($styleArray);
+        // $sheet->getStyle('A53:P85')->applyFromArray($styleArray);
 
         // $styleArray = [
         //     'borders' => [
