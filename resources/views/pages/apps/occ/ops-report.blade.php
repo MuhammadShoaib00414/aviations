@@ -69,7 +69,7 @@
             <div class="row justify-content-center">
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
-                <div class="col mx-4 mt-4 ">
+                <div class="col me-4 mt-4 ">
                     <label class="mb-0 w-60px ms-2">Airline</label>
                     <select autocomplete="off" class="input rounded" name="airlines_ids[]" data-close-on-select="false"
                         data-placeholder="Select Airline" data-allow-clear="true" id="airline_id" multiple="multiple">
@@ -157,7 +157,7 @@
                 </div>
             </div>
             <div class="row justify-content-center">
-                <div class="col mx-4 mt-4">
+                <div class="col me-4 mt-4">
                     <div>
                         <label class="fs-7 my-0 ms-2">Period</label>
                     </div>
@@ -936,7 +936,6 @@ ${year}
 
             $('#airport').multiselect('reset');
             $('#airline_id').multiselect('reset');
-            $('#includeSSR').prop('checked', false);
             $('#type').val('departure_airport_id');
             $('#itern').multiselect('reset');
             $('#flightnumber').multiselect('reset');

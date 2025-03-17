@@ -13,7 +13,7 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 d-flex">
-                        <div class="w-60px mt-2">To</div>
+                        <div class="w-35px mt-2">To</div>
                         <div class="input-group mt-2">
                             <input required type="text" name="to_date" autocomplete="off"
                                    class="input rounded h-25px datepicker" value="{{ $to_date ?? '' }}">
@@ -31,35 +31,35 @@
         </div>
         <ul class="nav nav-tabs nav-line-tabs mt-2 ps-5" role="tablist">
             <li class="nav-item-inner ms-1" role="presentation">
-                <a class="active nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                <a class="active nav-link subNav rounded-0 p-1 cursor-pointer fs-6 mt-2  text-dark border-0 position-relative"
                    role="tab" aria-selected="false" href="#pendingLeaves" data-bs-toggle="tab" tabindex="-1">
                     Pending
                     <span class="underline"></span>
                 </a>
             </li>
             <li class="nav-item-inner ms-1" role="presentation">
-                <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" role="tab"
+                <a class="nav-link subNav rounded-0 p-1 cursor-pointer fs-6 mt-2  text-dark border-0 position-relative" role="tab"
                    aria-selected="false" href="#OverrideLeaves" data-bs-toggle="tab" tabindex="-1" id="overrideLeavesTab">
                     Review Overriden
                     <span class="underline"></span>
                 </a>
             </li>
             <li class="nav-item-inner ms-1" role="presentation">
-                <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" role="tab"
+                <a class="nav-link subNav rounded-0 p-1 cursor-pointer fs-6 mt-2  text-dark border-0 position-relative" role="tab"
                    aria-selected="false" href="#In-LineLeaves" data-bs-toggle="tab" tabindex="-1" id="inlineLeavesTab">
                     In-Line
                     <span class="underline"></span>
                 </a>
             </li>
             <li class="nav-item-inner ms-1" role="presentation">
-                <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" role="tab"
+                <a class="nav-link subNav rounded-0 p-1 cursor-pointer fs-6 mt-2  text-dark border-0 position-relative" role="tab"
                    aria-selected="false" href="#ApprovedLeaves" data-bs-toggle="tab" tabindex="-1" id="approvedLeavesTab">
                     Approved
                     <span class="underline"></span>
                 </a>
             </li>
             <li class="nav-item-inner ms-1" role="presentation">
-                <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" role="tab"
+                <a class="nav-link subNav rounded-0 p-1 cursor-pointer fs-6 mt-2  text-dark border-0 position-relative" role="tab"
                    aria-selected="false" href="#DeclinedLeaves" data-bs-toggle="tab" tabindex="-1" id="declinedLeavesTab">
                     <span class="underline"></span>
                     Declined

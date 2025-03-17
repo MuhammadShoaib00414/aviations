@@ -151,7 +151,7 @@
                 </div>
                 <div class="col mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Type</label>
+                        <label class="fs-7 ms-3 mb-0 ms-lg-9">Type</label>
                     </div>
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
@@ -164,7 +164,7 @@
                 </div>
                 <div class="col mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Sector</label>
+                        <label class="fs-7 ms-3 mb-0 ms-lg-9">Sector</label>
                     </div>
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
@@ -177,7 +177,7 @@
                 </div>
                 <div class="col mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
+                        <label class="fs-7 ms-3 mb-0 ms-lg-9">Flight Number</label>
                     </div>
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">

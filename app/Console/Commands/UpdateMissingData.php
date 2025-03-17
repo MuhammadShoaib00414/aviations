@@ -29,25 +29,25 @@ class UpdateMissingData extends Command
     public function handle()
     {
         $flight = Flight::where('scrapper_failed', 0)
-                ->whereNotNull('airline_id')
-                ->where(function($query) {
-                    $query->where('departure_airport_id', '')
-                            ->orWhere('departure_airport_id', 0)
-                            ->orWhere('departure_airport_id', null)
-                            ->orWhere('arrival_airport_id', '')
-                            ->orWhere('arrival_airport_id', 0)
-                            ->orWhere('arrival_airport_id', null)
-                            ->orWhereNull('std')
-                            ->orWhereNull('abn')
-                            ->orWhereNull('sta')
-                            ->orWhereNull('tdn');
-                })
-                ->where('scheduled_arrival_time', '>=', Carbon::now()->subDays(1)->toDateTimeString())
-                ->whereDoesntHave('sector_ldm')
-                ->first();
-        if($flight && function_exists('getFlightData')) {
-            Log::info("Starting Update Missing Data Command for Flight#".$flight->id);
-            getFlightData($flight->id);
+            ->whereNotNull('airline_id')
+            ->where(function ($query) {
+                $query->whereIn('departure_airport_id', ['', 0, null])
+                      ->orWhereIn('arrival_airport_id', ['', 0, null])
+                      ->orWhereNull('std')
+                      ->orWhereNull('abn')
+                      ->orWhereNull('sta')
+                      ->orWhereNull('tdn');
+            })
+            ->whereBetween('scheduled_arrival_time', [
+                Carbon::yesterday()->startOfDay()->toDateTimeString(),  // Yesterday 00:00:00
+                Carbon::now()->endOfDay()->toDateTimeString()           // Today 23:59:59
+            ])
+            ->whereDoesntHave('sector_ldm')
+            ->orderBy('scheduled_departure_time', 'ASC')
+            ->first();
+        if($flight && function_exists('updateFlightStackDataApi')) {
+            $callFrom   =   'UpdateMissingData';
+            updateFlightStackDataApi($flight->id,$callFrom);
         }
 
         return Command::SUCCESS;

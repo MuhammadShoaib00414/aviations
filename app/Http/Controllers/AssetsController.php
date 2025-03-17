@@ -15,6 +15,7 @@ use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Arr; // Import Arr helper
 
 class AssetsController extends Controller
 {
@@ -184,9 +185,11 @@ class AssetsController extends Controller
 
     public function NewAsset(Request $request)
     {
+
+        // dd($request->all());
         try {
             // Validate the input
-            $request->validate([
+            $validatedData = $request->validate([
                 'asset_type' => 'required|string',
                 'asset_name' => 'required|string',
                 'brand' => 'nullable|string',
@@ -231,8 +234,7 @@ class AssetsController extends Controller
             // Generate the new asset_id with a hyphen separator
             $asset_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
 
-
-            // Insert the asset into the database
+if(!$request->input('allocate_now')){
             $asset = Asset::create([
                 'asset_type' => $request->input('asset_type'), // Correct way to get input
                 'asset_id' => $asset_id, // Placeholder for now
@@ -250,21 +252,28 @@ class AssetsController extends Controller
                 'order_by' => $request->input('order_by'),
                 'receive_by' => $request->input('receive_by'),
                 'asset_status' => 'In Hand',
-
             ]);
+        }else{
+            $asset = session(['first_model_data' => array_merge($validatedData, ['asset_id' => $asset_id])]);
+            $firstModelData = session('first_model_data');
+        }
             if ($request->allocate_now) {
                 return response()->json([
                     'success' => true,
                     'redirect_to_assignment' => true,
-                    'asset_id_new' => $asset->id,
+                    'data' => $firstModelData ?? null,
+                    'asset_id_new' => $asset->id ?? NULL,
                     'message' => 'Asset created and ready for assignment!',
                 ]);
             }
+        
             Flasher::addSuccess('Asset added successfully!');
             // If not allocating, return a success message
             return response()->json([
                 'success' => true,
                 'flasher' => Flasher::render(),
+                'asset' => $asset, // Optional: Include the updated asset details
+
                 // 'message' => 'Asset created successfully!',
             ], 201);
         } catch (\Illuminate\Validation\ValidationException $e) {
@@ -275,7 +284,8 @@ class AssetsController extends Controller
                 'errors' => $e->errors(),
             ], 422);
         }
-    }
+        }
+    
 
     public function updateAsset(Request $request, $id)
     {
@@ -342,22 +352,24 @@ class AssetsController extends Controller
                 'message' => 'Asset updated successfully!',
             ]);
         }
+
         Flasher::addSuccess('Asset Updated successfully!');
 
         return response()->json([
             'success' => true,
             'flasher' => Flasher::render(),
-            'asset' => $asset, // Optional: Include the updated asset details
+            'asset' => $asset,
         ], 200);
     }
 
     public function assignAsset(Request $request)
     {
+// dd($request->all());
 
         try {
 
             $validated = $request->validate([
-                'asset_id' => 'required|exists:assets,id',
+                'asset_id' => 'nullable',
                 'flexCheckAccountability' => 'nullable',
                 'attachmentD' => 'nullable|file|mimes:jpg,png,pdf',
                 'department_id' => 'nullable|string',
@@ -405,11 +417,25 @@ class AssetsController extends Controller
                 $validated['attachmentE'] = 'attachments/' . $filename;
             }
 
-            // Determine assignment type and handle accordingly
+            $firstModelData = session('first_model_data', []); // Ensure it's always an array
+            $filteredData = Arr::except($firstModelData, ['allocate_now']);
+            
+            if (!empty($filteredData)) {
+                $firstModel = Asset::updateOrCreate($filteredData);
+
+                // $firstModel = $firstModel->id;
+                // dd($firstModel);
+
+            } else {
+                $firstModel = null;
+            }
+
+            $asset_id = $validated['asset_id'] ?? ($firstModel && isset($firstModel->id) ? $firstModel->id : null);
+// dd($asset_id);
             if ($request->flexCheckAccountability && $request->flexCheckstaff) {
                 // Both checked
                 AssetAssignment::updateOrCreate(
-                    ['asset_id' => $validated['asset_id']], // Search criteria
+                    ['asset_id' => $asset_id], // Search criteria
                     [
                         'attachmentD' => $validated['attachmentD'] ?? null,
                         'department_id' => $validated['department_id'],
@@ -428,11 +454,11 @@ class AssetsController extends Controller
                 );
 
                 // Update asset status
-                Asset::findOrFail($validated['asset_id'])->update(['asset_status' => 'Assigned to staff']);
+                Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to staff']);
             } elseif ($request->flexCheckAccountability) {
                 // Only Accountability checked
                 AssetAssignment::updateOrCreate(
-                    ['asset_id' => $validated['asset_id']], // Search criteria
+                    ['asset_id' => $asset_id] , // Search criteria
                     [
                         'attachmentD' => $validated['attachmentD'] ?? null,
                         'department_id' => $validated['department_id'],
@@ -444,11 +470,11 @@ class AssetsController extends Controller
                 );
 
                 // Update asset status
-                Asset::findOrFail($validated['asset_id'])->update(['asset_status' => 'Assigned to Department']);
+                Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to Department']);
             } elseif ($request->flexCheckstaff) {
                 // Only Staff checked
                 AssetAssignment::updateOrCreate(
-                    ['asset_id' => $validated['asset_id']], // Search criteria
+                    ['asset_id' =>$asset_id], // Search criteria
                     [
                         'attachmentE' => $validated['attachmentE'] ?? null,
                         'employee_id' => $validated['employee_id'],
@@ -463,7 +489,7 @@ class AssetsController extends Controller
                 );
 
                 // Update asset status
-                Asset::findOrFail($validated['asset_id'])->update(['asset_status' => 'Assigned to staff']);
+                Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to staff']);
             }
             Flasher::addSuccess('Asset assigned successfully!');
 

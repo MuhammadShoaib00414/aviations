@@ -52,7 +52,7 @@ Route::post('/staff-sequence-auto-assign', [StaffWatchController::class, 'staffS
 
 Route::get('/flight-watch/ajax-get-range', [FlightWatchController::class, 'getTimelineData']);
 Route::get('/flight-watch/get-flight-messages', [FlightWatchController::class, 'getFlightMessagesByDate'])->name('get_flight_message_by_date');
-//Route::get('/flight-watch/add-new-form-popup', [FlightWatchController::class, 'addNewFormPopup'])->name('addNewFormPopup');
+Route::get('/flight-watch/add-new-form-popup', [FlightWatchController::class, 'addNewFormPopup'])->name('addNewFormPopup');
 Route::post('/flight-watch/ajax-get-flight', [FlightWatchController::class, 'getFlightMessages']);
 Route::any('/flight-watch/ajax-get-popup', [FlightWatchController::class, 'getFlightPopup']);
 Route::any('/flight-watch/flight-detail', [FlightWatchController::class, 'flightDetail']);
@@ -137,6 +137,10 @@ Flight update scrapper apis
 ***************************/
 Route::middleware('guest')->prefix('v1')->as('api.')->group(function () {
    Route::post('/scrapper/get-flight', [ScrapperController::class, 'getFlight']);
+   Route::post('/scrapper/3-hours-get-flight', [ScrapperController::class, 'getFlight3Hours']);
+   Route::post('/scrapper/1-hour-get-flight', [ScrapperController::class, 'getFlight1Hour']);
+   Route::post('/scrapper/7-days-creation-get-flight', [ScrapperController::class, 'getFlight7DaysCreation']);
+   Route::post('/scrapper/7-days-creation-flights', [ScrapperController::class, 'flightCreation7Days']);
    Route::post('/scrapper/update-flight', [ScrapperController::class, 'updateFlight']);
 });
 

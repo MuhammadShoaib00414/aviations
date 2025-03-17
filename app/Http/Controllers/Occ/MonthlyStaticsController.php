@@ -33,7 +33,7 @@ class MonthlyStaticsController extends Controller
         return view('pages.apps.occ.monthly-statics', [
             'handling' => $handling,
             'airlines' => $airlines,
-        ]); // Render the Blade page
+        ]); 
     }
 
     public function getMonthlyStaticsData(Request $request)
@@ -51,7 +51,6 @@ class MonthlyStaticsController extends Controller
                 'departureAirport:id,iata_code',
                 'arrivalAirport:id,iata_code',
                 'aircraft.aircraftType:id,icao',
-                // 'aircraft',
                 'flightDelays',
                 'airline:id,name',
                 'chat_ssr',

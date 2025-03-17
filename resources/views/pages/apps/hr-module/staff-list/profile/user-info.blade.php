@@ -233,6 +233,7 @@
                                 {{ Form::label('airports_id', __('Select Station/Airport'), ['class' => 'text-dark']) }}<span
                                     class="text-danger pl-1"> *</span>
                             </div>
+
                             <div class="col-7 px-0">
                                 <div class="form-icon-user">
                                     <select name="airports_id" id="airports_id" class="input h-30px rounded">

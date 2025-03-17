@@ -20,7 +20,7 @@ use App\Models\FlightSequence;
 use App\Models\User;
 use App\Models\HRM\Roster;
 use App\Models\HRM\RosterService;
-
+use App\Models\Pts;
 
 class Flight extends Model
 {
@@ -146,6 +146,7 @@ class Flight extends Model
         'scrapper_failed',
         'sdt_three_hours',
         'sdt_one_hour',
+        'sdt_15_min',
         'note_1',
         'note_2',
         'status',
@@ -168,6 +169,10 @@ class Flight extends Model
         'c_next_week',
         'atd_email_send',
     ];
+    public function Pts()
+    {
+        return $this->hasOne(Pts::class, 'flight_id','id');
+    }
     public function hrm_emp()
     {
         return $this->hasOne(Employee::class, 'id', 'updated_by_id');

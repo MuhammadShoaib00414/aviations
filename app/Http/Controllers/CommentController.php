@@ -15,10 +15,14 @@ class CommentController extends Controller
 
 
     public function create(Request $request, $id = null){
+        // dd($request->all());
         $validated = $request->validate([
+            'assigned_by' => 'nullable|string',
+            'modules' => 'nullable|string',
             'comment' => 'required|string|max:255',
             'resource' => 'nullable|string',
             'date' => 'required|date',
+            'deadline_date' => 'required|date',
             'document' => 'nullable|file|mimes:jpg,png,pdf|max:3048',
     ]);
 
@@ -28,6 +32,8 @@ class CommentController extends Controller
     //     $file->move(public_path('comments'), $filename);
     //     $validated['document'] = 'comments/' . $filename;
     // }
+
+    
     if ($request->hasFile('document')) {
         $file = $request->file('document');
         $filename = time() . '_' . $file->getClientOriginalName();
@@ -45,9 +51,12 @@ class CommentController extends Controller
         }
 
         $comment->update([
+            'assigned_by' => $validated['assigned_by'],
+            'modules' => $validated['modules'],
             'comment' => $validated['comment'],
             'resource_name' => $validated['resource'],
             'date' => $validated['date'],
+            'deadline' => $validated['deadline_date'],
             'document' => $validated['document'] ?? $comment->document,
         ]);
 
@@ -55,9 +64,12 @@ class CommentController extends Controller
     } else {
         // Create a new comment
         Comment::create([
+            'assigned_by' => $validated['assigned_by'],
+            'modules' => $validated['modules'],
             'comment' => $validated['comment'],
             'resource_name' => $validated['resource'],
             'date' => $validated['date'],
+            'deadline' => $validated['deadline_date'],
             'document' => $validated['document'] ?? null,
         ]);
 
@@ -180,10 +192,14 @@ public function getComments(Request $request)
         return [
             'id' => $comment->id,
             'comment' => $comment->comment,
-            'resource_name' => $comment->resource_name ?? 'N/A',
-            'date' => $comment->date ?? 'N/A',
-            'document' => $comment->document ?? 'N/A',
-            'status' => $comment->status ?? 'N/A',
+            'module' => $comment->modules ?? '' ,
+            'assigned_by' => $comment->assigned_by ?? '' ,
+            'deadline' => $comment->deadline ?? '' ,
+            'resource_name' => $comment->resource_name ?? '',
+            'date' => $comment->date ?? '',
+            'complete_at' => $comment->completed_date ?? '',
+            'document' => $comment->document ?? '',
+            'status' => $comment->status ?? '',
         ];
     });
 
@@ -196,10 +212,17 @@ public function updateStatus(Request $request, $id)
     $request->validate([
         'status' => 'required|string|in:Done,Pending,In process',
     ]);
-
+    
     $comment = Comment::findOrFail($id);
     $comment->status = $request->status;
+    
+    if ($request->status === 'Done') {
+        $comment->completed_date = now()->toDateString(); 
+    }
+    
     $comment->save();
+
+
 
     return response()->json(['message' => 'Status updated successfully.']);
 }
@@ -214,14 +237,20 @@ public function edit($id)
 public function update(Request $request, $id)
 {
     $request->validate([
-        'comment' => 'required|string',
-        'resource' => 'required|string',
+        'assigned_by' => 'nullable|string',
+        'modules' => 'nullable|string',
+        'comment' => 'required|string|max:255',
+        'resource' => 'nullable|string',
         'date' => 'required|date',
-        'document' => 'nullable|file|mimes:pdf,jpg,jpeg,png', // Adjust validation as needed
+        'deadline_date' => 'required|date',
+        'document' => 'nullable|file|mimes:jpg,png,pdf|max:3048',
     ]);
 
     $comment = Comment::findOrFail($id);
     $comment->comment = $request->comment;
+    $comment->modules = $request->modules;
+    $comment->deadline = $request->deadline_date;
+    $comment->assigned_by = $request->assigned_by;
     $comment->resource_name = $request->resource;
     $comment->date = $request->date;
 

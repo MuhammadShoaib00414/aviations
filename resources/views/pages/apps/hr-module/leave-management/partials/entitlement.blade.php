@@ -1,6 +1,6 @@
 <ul class="nav nav-tabs nav-line-tabs mt-2 ps-6" role="tablist">
     <li class="nav-item-inner" role="presentation">
-        <a class="active nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative" role="tab"
+        <a class="active nav-link subNav rounded-0 p-1 cursor-pointer fs-6 mt-2 text-dark border-0 position-relative" role="tab"
             aria-selected="true" href="{{ url('/hr/leave-management') }}">
             All
             <span class="underline"></span>
@@ -9,7 +9,7 @@
     <ul class="nav">
         @foreach ($airports as $id => $iata_code)
             <li class="nav-item-inner ms-1" role="presentation">
-                <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative filter-airport"
+                <a class="nav-link subNav rounded-0 p-1 cursor-pointer fs-6 mt-2 text-dark border-0 position-relative filter-airport"
                     role="tab" aria-selected="true" data-id="{{ $id }}">
                     {{ $iata_code }}
                     <span class="underline"></span>

@@ -116,19 +116,9 @@
                 <div class="row justify-content-center">
                     <h4 class="text-muted">Filter Criteria</h4>
                     <hr class="m-0">
-                    <div class="col mx-4 mt-4 ">
+                    <div class="col me-4 mt-4 ">
                         <label class="mb-0 w-60px ms-2" for="airline_id">Airline</label>
                         <div class="input-group">
-                            {{-- <select name="airline_id" multiple id="airline_id" class="multiselect">
-                                @if (isset($airlines) && count($airlines) > 0)
-                                    @foreach ($airlines as $airline)
-                                        <option value="{{ $airline->id }}">
-                                            <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
-                                            <span>{{ $airline->icao }}</span> |
-                                            {{ $airline->name }}</option>
-                                    @endforeach
-                                @endif
-                            </select> --}}
                             <select autocomplete="off" class="input rounded" name="airline_id"
                                 data-close-on-select="false" data-placeholder="Select Options" data-allow-clear="true"
                                 id="airline_id" multiple="multiple">
@@ -142,17 +132,8 @@
                                     </option>
                                 @endforeach
                             </select>
-                            {{-- <select autocomplete="off"  name="airline_id" class="input rounded h-25px" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id" multiple="multiple">
-                                @foreach ($airlines as $airline)
-                                    <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
-                                        <span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
-                                    </option>
-                                @endforeach
-                            </select> --}}
-
                         </div>
                     </div>
-
                     <div class="col mx-4 mt-4  ">
                         <label class="mb-0 w-60px ms-2" for="airport_id">Airport</label>
                         <div class="input-group">
@@ -212,7 +193,7 @@
     </div>
 
 
-    <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
+    <ul class="nav nav-tabs nav-line-tabs mt-2 ps-3" role="tablist">
         @can('Live')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" href="#liveFlights" id="liveFlightsTab" data-bs-toggle="tab"

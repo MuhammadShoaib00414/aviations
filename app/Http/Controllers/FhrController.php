@@ -269,6 +269,7 @@ class FhrController extends Controller
 
     public function fhrReportExport($id, Request $request){
     // Validate the request
+    // $request->all();
     $request->validate([
         'graphImage' => 'required|image|mimes:png,jpg,jpeg|max:2048',
     ]);
