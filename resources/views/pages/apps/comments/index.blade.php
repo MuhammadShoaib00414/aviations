@@ -2,7 +2,12 @@
     @section('title')
         Comments
     @endsection
-
+<style>
+.red-row {
+    background-color: red !important;
+    color: red !important;
+}
+</style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -657,7 +662,28 @@
                         },
                         defaultContent: ''
                     }
-                ]
+                ],
+                createdRow: function(row, data, dataIndex) {
+            // Debugging: Log the deadline and status values
+            console.log('Deadline:', data.deadline, 'Status:', data.status);
+
+            // Get the current date (without time)
+            var currentDate = new Date();
+            currentDate.setHours(0, 0, 0, 0); // Set time to midnight to ignore time differences
+
+            // Parse the deadline date from the data
+            var deadlineDate = new Date(data.deadline);
+            deadlineDate.setHours(0, 0, 0, 0); // Set time to midnight to ignore time differences
+
+            // Debugging: Log the parsed dates
+            console.log('Current Date:', currentDate, 'Deadline Date:', deadlineDate);
+
+            // Check if the deadline is older than the current date and status is either "Pending" or "In process"
+            if (deadlineDate < currentDate && (data.status === 'Pending' || data.status === 'In process')) {
+                $(row).addClass('red-row');
+                console.log('Row colored red:', row); // Debugging
+            }
+        }
             });
       // Export to CSV
       $('.exportCsv').on('click', function() {
