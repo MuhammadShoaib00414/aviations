@@ -8842,6 +8842,8 @@ if (!function_exists('flightSequenceByFlightNumber')) {
                             ]
                         );
                     }
+                    spacesNew($startDate, $endDate);
+
                     DB::commit();
                 } catch (\Exception $e) {
                     DB::rollback();
@@ -8887,7 +8889,6 @@ if (!function_exists('flightSequenceByFlightNumber')) {
                     }
                 }*/
             //Insert Or Update in Flight Sequence Begin
-            spacesNew($startDate, $endDate);
         }
     }
 }
@@ -9189,6 +9190,8 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
                             ]
                         );
                     }
+                    spacesNew($startDate, $endDate);
+
                     DB::commit();
                 } catch (\Exception $e) {
                     DB::rollback();
@@ -9234,7 +9237,6 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
                     }
                 }*/
             //Insert Or Update in Flight Sequence Begin
-            spacesNew($startDate, $endDate);
         }
     }
 }
@@ -9256,25 +9258,27 @@ if (!function_exists('spacesNew')) {
 
         if ($airlines->isNotEmpty()) {
             $records = [];
-            
             foreach ($airlines as $airlineId) {
                 $row = 0;
-
+                $col = 1;
                 foreach ($h_airports as $h_airport) {
-                    // Fetch all flights for the airline at this airport
                     $flights = FlightSequences::where('airline_id', $airlineId)
                         ->whereBetween('flight_date', [$startDate, $endDate])
                         ->where(function ($query) use ($h_airport) {
                             $query->where('departure_airport_id', $h_airport)
                                 ->orWhere('arrival_airport_id', $h_airport);
                         })
+                        // ->orderBy('column','ASC')
                         ->orderBy('scheduled_departure_time', 'ASC')
+                        // ->orderBy('row','ASC')
                         ->orderByRaw('CAST(SUBSTRING(flight_info, 3) AS UNSIGNED)')
                         ->get();
 
-                    if ($flights->isNotEmpty()) {
+                    if (count($flights) > 0) {
+
                         foreach ($flights as $i => $flight) {
-                            if (isset($records[$flight->id])) {
+                            // echo $flight->flight_info.'.....'.$flight->row.'.....'.$flight->column."<br>";
+                            if (array_key_exists($flight->id, $records)) {
                                 continue;
                             }
 
@@ -9282,36 +9286,34 @@ if (!function_exists('spacesNew')) {
                             $col = 1;
                             $flight->row = $row;
                             $flight->column = $col;
-                            $records[$flight->id] = $flight;
-
                             $p = $flight;
-
-                            for ($j = $i + 1; $j < $flights->count(); $j++) {
+                            $records[$flight->id] = $flight;
+                            for ($j = $i + 1; $j < count($flights); $j++) {
                                 $nextFlight = $flights[$j];
-                                if (isset($records[$nextFlight->id])) {
+                                if (array_key_exists($nextFlight->id, $records)) {
                                     continue;
                                 }
-
                                 if (
                                     $nextFlight->scheduled_departure_time > $p->scheduled_arrival_time
                                     && $nextFlight->departure_airport_id == $p->arrival_airport_id
                                 ) {
                                     $filteredRecord = $flights->firstWhere('paired_id', $p->flight_id);
-                                    if ($filteredRecord) {
+                                    if (!empty($filteredRecord)) {
                                         ++$col;
                                         $filteredRecord->row = $row;
                                         $filteredRecord->column = $col;
                                         $records[$filteredRecord->id] = $filteredRecord;
                                         $p = $filteredRecord;
                                     } else {
+
                                         ++$col;
-                                        $nextFlight->row = $row;
-                                        $nextFlight->column = $col;
                                         $records[$nextFlight->id] = $nextFlight;
+                                        $records[$nextFlight->id]->row = $row;
+                                        $records[$nextFlight->id]->column = $col;
                                         $p = $nextFlight;
 
                                         $filteredRecord = $flights->firstWhere('paired_id', $p->flight_id);
-                                        if ($filteredRecord) {
+                                        if (!empty($filteredRecord)) {
                                             ++$col;
                                             $filteredRecord->row = $row;
                                             $filteredRecord->column = $col;
@@ -9319,33 +9321,32 @@ if (!function_exists('spacesNew')) {
                                             $p = $filteredRecord;
                                         }
                                     }
+
+
                                 }
                             }
+
                         }
                     }
+
                 }
             }
 
             // Bulk update all records at once
             if (!empty($records)) {
-                DB::beginTransaction();
-                try {
-                    $bulkUpdateData = [];
-                    foreach ($records as $flight) {
-                        $bulkUpdateData[] = [
-                            'id' => $flight->id,
-                            'row' => $flight->row,
-                            'column' => $flight->column,
-                        ];
-                    }
-
-                    // Perform bulk update using upsert
-                    FlightSequences::upsert($bulkUpdateData, ['id'], ['row', 'column']);
-                    DB::commit();
-                } catch (\Exception $e) {
-                    DB::rollback();
-                    throw $e;
+               
+                $bulkUpdateData = [];
+                foreach ($records as $flight) {
+                    $bulkUpdateData[] = [
+                        'id' => $flight->id,
+                        'row' => $flight->row,
+                        'column' => $flight->column,
+                    ];
                 }
+
+                // Perform bulk update using upsert
+                FlightSequences::upsert($bulkUpdateData, ['id'], ['row', 'column']);
+                
             }
         }
     }
