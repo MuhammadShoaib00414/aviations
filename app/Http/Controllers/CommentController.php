@@ -17,6 +17,7 @@ class CommentController extends Controller
     public function create(Request $request, $id = null){
         // dd($request->all());
         $validated = $request->validate([
+            'assigned_by' => 'nullable|string',
             'modules' => 'nullable|string',
             'comment' => 'required|string|max:255',
             'resource' => 'nullable|string',
@@ -50,6 +51,7 @@ class CommentController extends Controller
         }
 
         $comment->update([
+            'assigned_by' => $validated['assigned_by'],
             'modules' => $validated['modules'],
             'comment' => $validated['comment'],
             'resource_name' => $validated['resource'],
@@ -62,6 +64,7 @@ class CommentController extends Controller
     } else {
         // Create a new comment
         Comment::create([
+            'assigned_by' => $validated['assigned_by'],
             'modules' => $validated['modules'],
             'comment' => $validated['comment'],
             'resource_name' => $validated['resource'],
@@ -190,6 +193,7 @@ public function getComments(Request $request)
             'id' => $comment->id,
             'comment' => $comment->comment,
             'module' => $comment->modules ?? '' ,
+            'assigned_by' => $comment->assigned_by ?? '' ,
             'deadline' => $comment->deadline ?? '' ,
             'resource_name' => $comment->resource_name ?? '',
             'date' => $comment->date ?? '',
@@ -233,14 +237,20 @@ public function edit($id)
 public function update(Request $request, $id)
 {
     $request->validate([
-        'comment' => 'required|string',
-        'resource' => 'required|string',
+        'assigned_by' => 'nullable|string',
+        'modules' => 'nullable|string',
+        'comment' => 'required|string|max:255',
+        'resource' => 'nullable|string',
         'date' => 'required|date',
-        'document' => 'nullable|file|mimes:pdf,jpg,jpeg,png', // Adjust validation as needed
+        'deadline_date' => 'required|date',
+        'document' => 'nullable|file|mimes:jpg,png,pdf|max:3048',
     ]);
 
     $comment = Comment::findOrFail($id);
     $comment->comment = $request->comment;
+    $comment->modules = $request->modules;
+    $comment->deadline = $request->deadline_date;
+    $comment->assigned_by = $request->assigned_by;
     $comment->resource_name = $request->resource;
     $comment->date = $request->date;
 

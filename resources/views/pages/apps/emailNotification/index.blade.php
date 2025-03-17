@@ -131,42 +131,39 @@
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
-                            <label class="mb-0 w-225px">Email subject</label>
+                            <label class="mb-0 w-225px">Email Subject</label>
                             <div class="input-group mb-2">
-                                <input required="" type="text" name="" autocomplete="off"
-                                    class="input rounded" value="Flight {Flight_No} Delayed">
+                                <input required type="text" name="email_subject" autocomplete="off" class="input rounded" value="Flight {Flight_No} Delayed">
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
                             <label class="mb-0 w-225px">CC</label>
                             <div class="input-group mb-2">
-                                <input required="" type="text" name="" autocomplete="off"
-                                    class="input rounded">
+                                <input required="" type="text" name="cc" autocomplete="off" class="input rounded">
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
                             <label class="mb-0 w-225px">BC</label>
                             <div class="input-group mb-2">
-                                <input required="" type="text" name="" autocomplete="off"
-                                    class="input rounded">
+                                <input required="" type="text" name="bc" autocomplete="off" class="input rounded">
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
-                            <label class="mb-0 w-225px">Email Body</label>
-                            <div class="input-group mb-2">
-                                <textarea required="" type="text" name="details" autocomplete="off" class="input rounded ckeditor"
-                                    rows="3" id="editor1">
-                                    Dear Concerned<br>
-                                    <br>
-                                    Flight {Flight_No} has been delayed because of {delay_reason} for {delay_duration} minutes.<br>
-                                    <br>
-                                    Regards,
-
-                                    <br><br><br>
-
-                                    GSRM</textarea>
-                            </div>
+                        <label class="mb-0 w-225px">Email Body</label>
+                        <div class="input-group mb-2">
+                            <textarea required="" type="text" name="email_body" autocomplete="off" class="input rounded ckeditor" rows="3" id="editor1">
+                                Dear Concerned,<br><br>
+                                Flight {Flight_No} has been delayed.<br><br>
+                                <strong>Delay Details:</strong><br>
+                                - <strong>Delay Type:</strong> {delay_type}<br>
+                                - <strong>Delay Code:</strong> {delay_code}<br>
+                                - <strong>Delay Time:</strong> {delay_date}<br><br>
+                                Regards,<br><br>
+                                GSRM
+                            </textarea>
                         </div>
+                    </div>
+
 
 
                     </div>
@@ -235,31 +232,27 @@
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
-                            <label class="mb-0 w-225px">Email subject</label>
+                            <label class="mb-0 w-225px">Email Subject</label>
                             <div class="input-group mb-2">
-                                <input required="" type="text" name="" autocomplete="off"
-                                    class="input rounded" value="Flight {Flight_No} Delayed">
+                                <input required type="text" name="editemail_subject" autocomplete="off" class="input rounded">
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
                             <label class="mb-0 w-225px">CC</label>
                             <div class="input-group mb-2">
-                                <input required="" type="text" name="" autocomplete="off"
-                                    class="input rounded">
+                                <input required type="text" name="editcc" autocomplete="off" class="input rounded">
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
                             <label class="mb-0 w-225px">BC</label>
                             <div class="input-group mb-2">
-                                <input required="" type="text" name="" autocomplete="off"
-                                    class="input rounded">
+                                <input required type="text" name="editbc" autocomplete="off" class="input rounded">
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
                             <label class="mb-0 w-225px">Email Body</label>
                             <div class="input-group mb-2">
-                                <textarea required="" type="text" name="details" autocomplete="off" class="input rounded ckeditor"
-                                    rows="3" id="editor1">
+                                <textarea required type="text" name="editemail_body" autocomplete="off" class="input rounded ckeditor" rows="3" id="editor2">
                                     Dear Concerned<br>
                                     <br>
                                     Flight {Flight_No} has been delayed because of {delay_reason} for {delay_duration} minutes.<br>
@@ -268,7 +261,8 @@
 
                                     <br><br><br>
 
-                                    GSRM</textarea>
+                                    GSRM
+                                </textarea>
                             </div>
                         </div>
                     </div>
@@ -284,12 +278,23 @@
     @push('scripts')
         <script src="https://cdn.ckeditor.com/ckeditor5/39.0.0/classic/ckeditor.js"></script>
         <script>
-            // Initialize CKEditor 5 on all textareas with the class "ckeditor"
+            let editorInstance = null; // Store the CKEditor instance globally
+
             document.querySelectorAll('textarea.ckeditor').forEach((textarea) => {
                 ClassicEditor
                     .create(textarea)
                     .then((editor) => {
                         console.log('Editor initialized:', editor);
+                        editorInstance = editor; // Store the editor instance
+
+                        // Update the editor content when the modal is shown
+                        $('#editEmailGroupModal').on('show.bs.modal', function() {
+                            if (editorInstance) {
+                                // Fetch the email_body data from the fetched record
+                                const emailBody = $('textarea[name="editemail_body"]').val();
+                                editorInstance.setData(emailBody); // Set CKEditor content
+                            }
+                        });
                     })
                     .catch((error) => {
                         console.error('Error initializing editor:', error);
@@ -316,6 +321,10 @@
                         auto_created_flights: $('#autoCreatedFlightsSwitch').prop('checked') ? 1 : 0,
                         details: $('textarea[name="details"]').val(),
                         disabled: $('#disabledSwitch').prop('checked') ? 1 : 0,
+                        cc: $('input[name="cc"]').val(), 
+                        bc: $('input[name="bc"]').val(),
+                        email_body: $('textarea[name="email_body"]').val(), 
+                        email_subject: $('input[name="email_subject"]').val(),
                     };
                     var url = "{{ route('admin.emailNotificationGroups.store') }}";
 
@@ -517,14 +526,34 @@
 
                 function populateEditModal(data) {
                     if (data) {
+                        console.log("Data received for edit modal:", data); // Debugging: Log the data
+
+                        // Populate basic fields
                         $('input[name="editgroup_name"]').val(data.group_name);
                         $('textarea[name="editemail_addresses"]').val(data.email_addresses);
                         $('#editdivertedFlightsSwitch').prop('checked', data.diverted_flights == 1);
                         $('#editautoCreatedFlightsSwitch').prop('checked', data.auto_created_flights == 1);
                         $('textarea[name="editdetails"]').val(data.details);
                         $('#editdisabledSwitch').prop('checked', data.disabled == 1);
+
+                        // Populate new fields
+                        $('input[name="editcc"]').val(data.cc); // Populate CC field
+                        $('input[name="editbc"]').val(data.bc); // Populate BC field
+                        $('input[name="editemail_subject"]').val(data.email_subject);
+                        // Populate Email Body field
+                        $('textarea[name="editemail_body"]').val(data.email_body); // Set the value in the textarea
+
+                        // Update CKEditor content if it's initialized
+                        if (editorInstance) {
+                            editorInstance.setData(data.email_body); // Set CKEditor content
+                        } else {
+                            console.error("CKEditor instance not found.");
+                        }
+
+                        // Set the ID for the update button
                         $('#editemailbtn').data('id', data.id);
-                        $('#editEmailGroupLabel').text('Edit Email Group');
+
+                        // Show the modal
                         $('#editEmailGroupModal').modal('show');
                     } else {
                         console.error("Data is undefined or null.");
@@ -532,6 +561,17 @@
                 }
 
                 $('#editemailbtn').on('click', function() {
+                    // Check if CKEditor is initialized
+                    if (!editorInstance) {
+                        console.error("CKEditor instance is not initialized.");
+                        return;
+                    }
+
+                    // Update the <textarea> with the current content of CKEditor
+                    const updatedEmailBody = editorInstance.getData(); // Get the updated content from CKEditor
+                    $('textarea[name="editemail_body"]').val(updatedEmailBody); // Update the <textarea>
+
+                    // Prepare the form data
                     var formData = {
                         group_name: $('input[name="editgroup_name"]').val(),
                         email_addresses: $('textarea[name="editemail_addresses"]').val(),
@@ -539,13 +579,16 @@
                         auto_created_flights: $('#editautoCreatedFlightsSwitch').prop('checked') ? 1 : 0,
                         details: $('textarea[name="editdetails"]').val(),
                         disabled: $('#editdisabledSwitch').prop('checked') ? 1 : 0,
+                        cc: $('input[name="editcc"]').val(), // Add CC field
+                        bc: $('input[name="editbc"]').val(), // Add BC field
+                        email_subject: $('input[name="editemail_subject"]').val(),
+                        email_body: $('textarea[name="editemail_body"]').val(), // Add Email Body field
                     };
-                    console.log('formData:', formData);
-                    var groupId = $(this).data('id');
-                    var url = "{{ route('admin.emailNotificationGroups.update', ':id') }}".replace(':id',
-                        groupId);
 
-                    console.log(groupId);
+                    var groupId = $(this).data('id');
+                    var url = "{{ route('admin.emailNotificationGroups.update', ':id') }}".replace(':id', groupId);
+
+                    // Submit the form data via AJAX
                     $.ajax({
                         type: 'PUT',
                         url: url,

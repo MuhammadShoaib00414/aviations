@@ -68,7 +68,10 @@ class Kernel extends ConsoleKernel
 
         $schedule->command('app:schedule-arrival-time-by-etd')->everyMinute();
 
+        $schedule->command('send:delay-notifications')->everyMinute();
+
         // $schedule->command('app:update-missing-data-12am')->dailyAt('00:01');
+
     }
 
     /**
