@@ -375,8 +375,6 @@ class SlaController extends Controller
     }
     public function update(Request $request, $id)
     {
-
-
         $request->validate([
             'name' => 'nullable',
             'abbr' => 'nullable',
@@ -409,57 +407,87 @@ class SlaController extends Controller
         $servicesData = [];
         $hasChild = 0;
 
+        // Arrival Data (Only if arrival_service is "1")
         if ($arr_service == "1") {
-            $arrivalData = [
-                'staff_req' => $request->input('arr_child_staff_req', []),
-                'report_time' => $request->input('arr_child_report_time', []),
-                'report_type' => $request->input('arr_child_report_type', []),
-                'release_time' => $request->input('arr_child_release_time', []),
-                'release_type' => $request->input('arr_child_release_type', []),
-            ];
+            $arrivalData = [];
 
-            if (!empty(array_filter($arrivalData))) {
-                $hasChild = 1;
+            $staffReqs = $request->input('arr_child_staff_req', []);
+            $reportTimes = $request->input('arr_child_report_time', []);
+            $reportTypes = $request->input('arr_child_report_type', []);
+            $releaseTimes = $request->input('arr_child_release_time', []);
+            $releaseTypes = $request->input('arr_child_release_type', []);
+
+            // Loop through data and create structured objects
+            foreach ($staffReqs as $index => $staffReq) {
+                $arrivalData[] = [
+                    'staff_req' => $staffReq,
+                    'report_time' => $reportTimes[$index] ?? null,
+                    'report_type' => $reportTypes[$index] ?? null,
+                    'release_time' => $releaseTimes[$index] ?? null,
+                    'release_type' => $releaseTypes[$index] ?? null,
+                ];
             }
-            $servicesData['arrival'] = $arrivalData;
 
+            // Only add "arrival" key if data exists
+            if (!empty($arrivalData)) {
+                $hasChild = 1;
+                $servicesData['arrival'] = $arrivalData;
+            }
         }
 
         // Departure Data (Only if departure_service is "1")
         if ($dep_service == "1") {
-            $deptureData = [
-                'staff_req' => $request->input('dep_child_staff_req', []),
-                'report_time' => $request->input('dep_child_report_time', []),
-                'report_type' => $request->input('dep_child_report_type', []),
-                'release_time' => $request->input('dep_child_release_time', []),
-                'release_type' => $request->input('dep_child_release_type', []),
-            ];
+            $departureData = [];
 
-            if (!empty(array_filter($deptureData))) {
-                $hasChild = 1;
+
+            $staffReqs = $request->input('dep_child_staff_req', []);
+            $reportTimes = $request->input('dep_child_report_time', []);
+            $reportTypes = $request->input('dep_child_report_type', []);
+            $releaseTimes = $request->input('dep_child_release_time', []);
+            $releaseTypes = $request->input('dep_child_release_type', []);
+
+
+            foreach ($staffReqs as $index => $staffReq) {
+                $departureData[] = [
+                    'staff_req' => $staffReq,
+                    'report_time' => $reportTimes[$index] ?? null,
+                    'report_type' => $reportTypes[$index] ?? null,
+                    'release_time' => $releaseTimes[$index] ?? null,
+                    'release_type' => $releaseTypes[$index] ?? null,
+                ];
             }
-            $servicesData['departure'] = $deptureData;
+
+            if (!empty($departureData)) {
+                $hasChild = 1;
+                $servicesData['departure'] = $departureData;
+            }
         }
 
-        // Turnaround Data (Only if turnaround_service is "1")
+       // Turnaround Data (Only if turnaround_service is "1")
         if ($turn_service == "1") {
-            $turnaroundData = [
-                'staff_req' => $request->input('turn_child_staff_req', []),
-                'report_time' => $request->input('turn_child_report_time', []),
-                'report_type' => $request->input('turn_child_report_type', []),
-                'release_time' => $request->input('turn_child_release_time', []),
-                'release_type' => $request->input('turn_child_release_type', []),
-            ];
+            $turnaroundData = [];
 
-            if (!empty(array_filter($turnaroundData))) {
-                $hasChild = 1;
+            $staffReqs = $request->input('turn_child_staff_req', []);
+            $reportTimes = $request->input('turn_child_report_time', []);
+            $reportTypes = $request->input('turn_child_report_type', []);
+            $releaseTimes = $request->input('turn_child_release_time', []);
+            $releaseTypes = $request->input('turn_child_release_type', []);
+
+            foreach ($staffReqs as $index => $staffReq) {
+                $turnaroundData[] = [
+                    'staff_req' => $staffReq,
+                    'report_time' => $reportTimes[$index] ?? null,
+                    'report_type' => $reportTypes[$index] ?? null,
+                    'release_time' => $releaseTimes[$index] ?? null,
+                    'release_type' => $releaseTypes[$index] ?? null,
+                ];
             }
-            $servicesData['turnaround'] = $turnaroundData;
 
+            if (!empty($turnaroundData)) {
+                $hasChild = 1;
+                $servicesData['turnaround'] = $turnaroundData;
+            }
         }
-
-
-
 
         $airlineSlaService = AirlineSlaService::find($id);
         $isTurnaroundServiceNo = $request->input('turnaround_service') === '0';
