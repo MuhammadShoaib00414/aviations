@@ -2214,6 +2214,7 @@
                         {
                             data: 'attachment',
                             name: 'attachment',
+                            class: 'text-center',
                             render: function(data, type, row) {
                                 if (row.employee && data && data !== 'N/A') {
                                     return `
@@ -3409,6 +3410,7 @@
                         {
                             data: 'documentD',
                             name: 'documentD',
+                            class: 'text-center',
                             render: function(data, type, row) {
                                 if (row.department_acc && data && data !== 'N/A') {
                                     return `
@@ -3454,6 +3456,7 @@
                         {
                             data: 'documentE',
                             name: 'documentE',
+                            class: 'text-center',
                             render: function(data, type, row) {
                                 if (row.employee && data && data !== 'N/A') {
                                     return `

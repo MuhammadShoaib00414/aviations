@@ -1,8 +1,8 @@
 <div class="add-search row align-items-center mt-md-1">
     <div class="row mt-2 pe-0">
-        <div class="col-sm-6 ps-4 d-flex align-items-center">
+        <div class="col-sm-6 ps-lg-8 d-flex align-items-center">
             <input
-                class=" border border-1 border-black me-2 select-all-checkbox h-15px w-15px selectAllCheckbox Live-selectAllCheckbox"
+                class=" border border-1 border-black me-0 select-all-checkbox h-15px w-15px selectAllCheckbox Live-selectAllCheckbox"
                 flight-for="Live" type="checkbox" id="selectLiveAllCheckbox" aria-label="Select All">
             <label class="fs-5 mt-n3" for="selectLiveAllCheckbox">Select All</label>
             <button type="button" class="deleteBtn rounded h-30px fs-7 py-1 cancelFlightMultiple ms-9"
