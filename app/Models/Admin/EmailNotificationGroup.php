@@ -16,6 +16,10 @@ class EmailNotificationGroup extends Model
         'auto_created_flights',
         'details',
         'disabled',
+        'cc', 
+        'bc',
+        'email_body', 
+        'email_subject',
     ];
 
     public function delayCodes()

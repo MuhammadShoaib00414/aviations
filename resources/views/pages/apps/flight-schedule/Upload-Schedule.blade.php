@@ -37,7 +37,7 @@
             </div>
             <div class="col-sm-8 d-flex mt-4">
                 <label class=" w-175px">Excel File</label>
-                <div class="input-group me-6">
+                <div class="input-group">
                     <input id="file" name="file" type="file" class="rounded input w-200px" />
                 </div>
             </div>

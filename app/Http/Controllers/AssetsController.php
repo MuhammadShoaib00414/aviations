@@ -364,7 +364,7 @@ if(!$request->input('allocate_now')){
 
     public function assignAsset(Request $request)
     {
-
+// dd($request->all());
 
         try {
 
@@ -417,18 +417,25 @@ if(!$request->input('allocate_now')){
                 $validated['attachmentE'] = 'attachments/' . $filename;
             }
 
-            $firstModelData = session('first_model_data');
-            // dd($firstModelData);
+            $firstModelData = session('first_model_data', []); // Ensure it's always an array
             $filteredData = Arr::except($firstModelData, ['allocate_now']);
+            
+            if (!empty($filteredData)) {
+                $firstModel = Asset::updateOrCreate($filteredData);
 
-            $firstModel = Asset::updateOrCreate($filteredData);
-            $firstModel->id;
-            // dd($secondModel);
-            // Determine assignment type and handle accordingly
+                // $firstModel = $firstModel->id;
+                // dd($firstModel);
+
+            } else {
+                $firstModel = null;
+            }
+
+            $asset_id = $validated['asset_id'] ?? ($firstModel && isset($firstModel->id) ? $firstModel->id : null);
+// dd($asset_id);
             if ($request->flexCheckAccountability && $request->flexCheckstaff) {
                 // Both checked
                 AssetAssignment::updateOrCreate(
-                    ['asset_id' => $validated['asset_id'] ?? $firstModel->id], // Search criteria
+                    ['asset_id' => $asset_id], // Search criteria
                     [
                         'attachmentD' => $validated['attachmentD'] ?? null,
                         'department_id' => $validated['department_id'],
@@ -447,11 +454,11 @@ if(!$request->input('allocate_now')){
                 );
 
                 // Update asset status
-                Asset::findOrFail($validated['asset_id'] ?? $firstModel->id)->update(['asset_status' => 'Assigned to staff']);
+                Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to staff']);
             } elseif ($request->flexCheckAccountability) {
                 // Only Accountability checked
                 AssetAssignment::updateOrCreate(
-                    ['asset_id' => $validated['asset_id'] ?? $firstModel->id] , // Search criteria
+                    ['asset_id' => $asset_id] , // Search criteria
                     [
                         'attachmentD' => $validated['attachmentD'] ?? null,
                         'department_id' => $validated['department_id'],
@@ -463,11 +470,11 @@ if(!$request->input('allocate_now')){
                 );
 
                 // Update asset status
-                Asset::findOrFail($validated['asset_id']  ?? $firstModel->id )->update(['asset_status' => 'Assigned to Department']);
+                Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to Department']);
             } elseif ($request->flexCheckstaff) {
                 // Only Staff checked
                 AssetAssignment::updateOrCreate(
-                    ['asset_id' => $validated['asset_id'] ?? $firstModel->id], // Search criteria
+                    ['asset_id' =>$asset_id], // Search criteria
                     [
                         'attachmentE' => $validated['attachmentE'] ?? null,
                         'employee_id' => $validated['employee_id'],
@@ -482,7 +489,7 @@ if(!$request->input('allocate_now')){
                 );
 
                 // Update asset status
-                Asset::findOrFail($validated['asset_id'] ?? $firstModel->id)->update(['asset_status' => 'Assigned to staff']);
+                Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to staff']);
             }
             Flasher::addSuccess('Asset assigned successfully!');
 

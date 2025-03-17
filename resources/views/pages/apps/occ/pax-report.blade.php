@@ -25,6 +25,10 @@
         .card {
             --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
         }
+
+        .table>thead {
+            height: 25px !important;
+        }
     </style>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class=" d-flex align-items-start">
@@ -37,10 +41,10 @@
     </div>
     <div class="card my-2">
         <div class="card-body py-3 px-5">
-            <div class="row justify-content-center">
+            <div class="row">
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
-                <div class="col mx-4 mt-4 ">
+                <div class="col-lg-2 col-sm-6 mt-4">
                     <label class="mb-0 w-60px ms-2">Airline</label>
                     <select class="input rounded h-25px">
                         <option value="2">
@@ -147,8 +151,7 @@
                         </option>
                     </select>
                 </div>
-
-                <div class="col mx-4 mt-4  ">
+                <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
                     <label class="mb-0 w-60px ms-2">Airport</label>
                     <select class="input  rounded h-25px">
                         <option>EDDF | FRA</option>
@@ -156,9 +159,9 @@
                         <option>EDDL | DUS</option>
                     </select>
                 </div>
-                <div class="col mx-4 mt-4  ">
+                <div class="col-lg-2 col-sm-6 mt-4">
                     <div>
-                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Type</label>
+                        <label class="fs-7 ms-3 mb-0 ms-lg-9">Type</label>
                     </div>
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
@@ -169,9 +172,9 @@
                         </select>
                     </div>
                 </div>
-                <div class="col mx-4 mt-4  ">
+                <div class="col-lg-2 col-sm-6 mt-4">
                     <div>
-                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Sector</label>
+                        <label class="fs-7 ms-3 mb-0 ms-lg-9">Sector</label>
                     </div>
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
@@ -182,9 +185,9 @@
                         </select>
                     </div>
                 </div>
-                <div class="col mx-4 mt-4  ">
+                <div class="col-lg-2 col-sm-6 mt-4">
                     <div>
-                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
+                        <label class="fs-7 ms-3 mb-0 ms-lg-9">Flight Number</label>
                     </div>
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
@@ -196,21 +199,32 @@
                     </div>
                 </div>
             </div>
-            <div class="row justify-content-center">
-                <div class="col mx-4 mt-4 ">
+            <div class="row">
+                <div class="col-lg-2 col-sm-6 mt-4">
                     <div>
-                        <label class=" fs-7 my-0 ms-lg-9">From</label>
+                        <label class=" fs-7 my-0 ms-2">Period</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <input class="datepicker  input  rounded h-25px ms-2  ">
+                        <select class="input  rounded h-25px">
+                            <option>Yearly</option>
+                            <option>Monthly</option>
+                            <option>Daily</option>
+                        </select>
                     </div>
                 </div>
-                <div class="col mx-4 mt-4   ">
-                    <label class="my-0 ms-2">To </label>
-                    <input class="datepicker input  rounded h-25px" id="input4">
+                <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
+                    <div>
+                        <label class=" fs-7 my-0 ms-2">Month</label>
+                    </div>
+                    <div class="d-flex">
+                        <select class="input  rounded h-25px">
+                            <option value="flight1">Jan</option>
+                            <option value="flight2">Feb</option>
+                            <option value="flight3">Mar</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="col mx-4 mt-4  ">
+                <div class="col-lg-2 col-sm-6 mt-4">
                     <div>
                         <label class=" fs-7 my-0 ms-lg-9">Year</label>
                     </div>
@@ -223,54 +237,44 @@
                         </select>
                     </div>
                 </div>
-                <div class="col mx-4 mt-4  ">
+                <div class="col-lg-2 col-sm-6 mt-4">
                     <div>
-                        <label class=" fs-7 my-0 ms-lg-9">Month</label>
+                        <label class=" fs-7 my-0 ms-lg-9">From</label>
                     </div>
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2  ">
-                            <option value="flight1">Jan</option>
-                        <option value="flight2">Feb</option>
-                        <option value="flight3">Mar</option>
-                        </select>
+                        <input class="datepicker  input  rounded h-25px ms-2  ">
                     </div>
                 </div>
-
-                <div class="col mx-4 mt-4   ">
-                    <div>
-                        <label class=" fs-7 my-0 ms-lg-9">Period</label>
-                    </div>
-                    <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2  ">
-                            <option>Yearly</option>
-                            <option>Monthly</option>
-                            <option>Daily</option>
-                        </select>
-                    </div>
+                <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
+                    <label class="my-0 ms-2">To </label>
+                    <input class="datepicker input  rounded h-25px" id="input4">
                 </div>
-
             </div>
         </div>
         <div class="card-footer p-3">
             <div class="col-sm-12 mt-1 ">
                 <div class="d-flex justify-content-end pe-6">
-                    <button type="submit" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
+                    <button type="submit"
+                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
                         Reset
-                 <i class="fa-refresh  fa-solid"></i>   </button>
-                    <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
-                        Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px" viewBox="0 0 512.000000 512.000000" fill="white" stroke="white" preserveAspectRatio="xMidYMid meet">
+                        <i class="fa-refresh  fa-solid"></i> </button>
+                    <button type="submit"
+                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                        Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
+                            viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
+                            preserveAspectRatio="xMidYMid meet">
 
-                                        <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
-                                        <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
+                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
+                                <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
                                         40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
                                         -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
                                         20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
                                         45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
                                         -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
-                                        293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z"></path>
-                                        <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
+                                        293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z">
+                                </path>
+                                <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
                                         49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
                                         -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
                                         96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
@@ -278,7 +282,7 @@
                                         24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
                                         -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
                                         115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
-                                        <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
+                                <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
                                         -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
                                         -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
                                         -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
@@ -288,8 +292,8 @@
                                         -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
                                         -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
                                         23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z"></path>
-                                        </g>
-                                        </svg>
+                            </g>
+                        </svg>
                     </button>
                 </div>
             </div>
@@ -298,17 +302,17 @@
     <div class="row mt-2">
         <div class="col searchCol ps-12">
             <div class="d-flex align-items-center position-relative my-1">
-                <i  >
+                <i>
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                     class="input rounded py-2 w-250px ps-4" placeholder="Search">
+                    class="input rounded py-2 w-250px ps-4" placeholder="Search">
             </div>
         </div>
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns pe-9">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>

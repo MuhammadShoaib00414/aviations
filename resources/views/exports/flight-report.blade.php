@@ -34,11 +34,10 @@
         </tr>
         <tr></tr>
         <tr></tr>
-        <tr></tr>
-        <tr></tr>
         <tr>
             <th></th>
             <th colspan="3"></th>
+            <th></th>
             <th></th>
 
             <th>Flight No</th>
@@ -61,6 +60,7 @@
 <table>
     <thead>
         <tr>
+            <th></th>
             <th colspan="4" style="border: 1px solid black;"><Strong>FLIGHTS INFORMATION</Strong></th>
             <th></th>
             <th colspan="6">
@@ -70,6 +70,7 @@
 
 
         <tr>
+            <th></th>
             @if (!empty($airline_operation_type))
                 @if ($airline_operation_type === 'hub_operations')
                     <th colspan="4" style="text-align: center;"><strong>Hub Operation</strong></th>
@@ -82,13 +83,14 @@
                 <th colspan="4" style="text-align: center;"><strong>Departure</strong></th>
             @endif
             <th></th>
-            <th colspan="2"></th>
+            <th colspan="1"></th>
             {{-- FLIGHT PAX CAPACITY DETAILS START --}}
             @if ($flight->capacity_f != null)
                 <td style="text-align: center;">
                     F
                 </td>
-                {{-- @else --}}
+                @else
+                <td>F/T</td>
             @endif
 
             @if ($flight->capacity_j != null)
@@ -99,7 +101,8 @@
                 <td style="text-align: center;">
                     C
                 </td>
-                {{-- @else --}}
+                @else
+                <td>J/C/T</td>
             @endif
 
             @if ($flight->capacity_s != null)
@@ -110,7 +113,8 @@
                 <td style="text-align: center;">
                     W
                 </td>
-                {{-- @else --}}
+                @else
+                <td>S/W/T</td>
             @endif
 
             @if ($flight->capacity_m != null)
@@ -121,6 +125,7 @@
                 <td style="text-align: center;">Y</td>
             @else
                 <td>
+                    M/Y/T
                 </td>
             @endif
 
@@ -151,6 +156,7 @@
 
 
         <tr>
+            <th></th>
             {{-- INBOUND FLIGHT --}}
             @if (!empty($inbound_pairing_flight))
                 @php
@@ -205,11 +211,13 @@
 
 
             {{-- CONFIGURATION DETAILS START --}}
-            <th colspan="2">Configuration</th>
+            <th colspan="1">Configuration</th>
 
             {{-- CAPACITY F --}}
             @if ($flight->capacity_f != null)
                 <td style="text-align: center;">{{ $flight_details['flight']['capacity_f'] }}</td>
+                @else
+                <td></td>
             @endif
 
             {{-- CAPACITY J --}}
@@ -226,12 +234,13 @@
                 <td style="text-align: center;">
                     {{ $flight_details['flight']['capacity_s'] }}
                 </td>
-
                 {{-- CAPACITY W --}}
             @elseif ($flight->capacity_w != null)
                 <td style="text-align: center;">
                     {{ $flight_details['flight']['capacity_w'] }}
                 </td>
+                @else
+                <td></td>
             @endif
 
             {{-- CAPACITY M --}}
@@ -266,6 +275,7 @@
 
     <tbody>
         <tr>
+            <th></th>
             {{-- FLIGHT NO --}}
             @if (!empty($inbound_pairing_flight))
                 <td>Flight No</td>
@@ -282,7 +292,7 @@
 
             <td></td>
             {{-- BOOKED PAX START --}}
-            <td colspan="2">Booked Pax</td>
+            <td colspan="1">Booked Pax</td>
 
             {{-- CAPACITY F --}}
 
@@ -300,6 +310,8 @@
                     <td style="text-align: center;">
                         {{ $flight->pax_a_booked ?? '' }}
                     </td>
+                    @else
+                    <td></td>
                 @endif
                 {{-- CAPACITY J/C --}}
 
@@ -313,6 +325,8 @@
                     <td style="text-align: center;">
                         {{ $flight->pax_w_booked ?? '' }}
                     </td>
+                    @else
+                    <td></td>
                 @endif
 
                 {{-- CAPACITY M/Y --}}
@@ -346,6 +360,7 @@
         </tr>
 
         <tr>
+            <th></th>
             {{-- AIRCRAFT TYPE --}}
 
             @if (!empty($inbound_pairing_flight))
@@ -380,7 +395,7 @@
             <td></td>
 
             {{-- ACTUAL PAX START --}}
-            <td colspan="2">Actual Pax</td>
+            <td colspan="1">Actual Pax</td>
             @if (
                 !empty($flight->capacity_f) ||
                     !empty($flight->capacity_j) ||
@@ -397,6 +412,8 @@
                     <td style="text-align: center;">
                         {{ $flight->pax_a_actual ?? '' }}
                     </td>
+                    @else
+                    <td></td>
                 @endif
 
                 {{-- ACTUAL CAPACITY J/C --}}
@@ -411,6 +428,8 @@
                     <td style="text-align: center;">
                         {{ $flight->pax_w_actual ?? '' }}
                     </td>
+                    @else
+                    <td></td>
                 @endif
 
                 {{-- ACTUAL CAPACITY M/Y --}}
@@ -446,6 +465,7 @@
 
 
         <tr>
+            <th></th>
             {{-- AIRCRAFT REGISTRATION --}}
             @if (!empty($inbound_pairing_flight))
                 @php
@@ -483,6 +503,7 @@
 
 
         <tr>
+            <th></th>
             {{-- STA INBOUND FLIGHT --}}
 
             @if (!empty($inbound_pairing_flight))
@@ -538,9 +559,13 @@
                 </td>
             @endif
             {{-- STD CONDITION END --}}
+            <td></td>
+            <td><strong>Payload</strong></td>
+
         </tr>
 
         <tr>
+            <th></th>
             {{-- TDN INBOUND CONDITION START --}}
             @if (!empty($inbound_pairing_flight))
                 <td>ALDT | TDN</td>
@@ -586,11 +611,11 @@
 
             {{-- Payload STARTS --}}
             <td></td>
-            <td><strong>Payload</strong></td>
 
         </tr>
 
         <tr>
+            <th></th>
             {{-- ATA INBOUND CONDITION START --}}
             @if (!empty($inbound_pairing_flight))
                 @php
@@ -643,6 +668,7 @@
         </tr>
 
         <tr>
+            <th></th>
             {{-- ARRIVAL DELAY INBOUND CONDITION START --}}
             @if (!empty($inbound_pairing_flight))
                 @php
@@ -711,6 +737,7 @@
         </tr>
 
         <tr>
+            <th></th>
             <td></td>
             <td></td>
             @if (!empty($outbound_pairing_flight))
@@ -799,6 +826,7 @@
 <table>
     <thead>
         <tr>
+            <th></th>
             <th colspan="4"> <strong>PTS</strong></th>
             <th></th>
             <th colspan="4"> <strong>STAFF</strong></th>
@@ -831,6 +859,7 @@
     @endphp
     <tbody>
         <tr>
+            <th></th>
             {{-- ACTUAL GROUND TIME --}}
             <td colspan="2">Actual Ground Time</td>
             <td colspan="2">
@@ -856,6 +885,7 @@
 
         @if (!empty($pts->clearners_on_board) || !empty($pts->clearners_off_board))
             <tr>
+                <th></th>
                 <td colspan="2">Cleaning</td>
                 <td colspan="2">
                     {{ $totalCleaningTime }}
@@ -891,6 +921,7 @@
 
         @if (!empty($pts->boarding_start_time) || !empty($pts->last_pax_boarding_at_gate))
             <tr>
+                <th></th>
                 <td colspan="2">Boarding</td>
                 <td colspan="2">
                     {{ $totalBoardingTime }}
@@ -918,6 +949,7 @@
 
         @if (!empty($pts->fueling_start) || !empty($pts->fueling_completed))
             <tr>
+                <th></th>
                 <td colspan="2">Fueling</td>
                 <td colspan="2">
                     {{ $totalFuelingTime }}
@@ -945,6 +977,7 @@
 
         @if (!empty($pts->first_bag_loaded) || !empty($pts->last_bag_loaded))
             <tr>
+                <th></th>
                 <td colspan="2">Cargo/Baggage Loading</td>
                 <td colspan="2">
                     {{ $totalLoadingTime }}
@@ -972,6 +1005,7 @@
 
         @if (!empty($pts->first_bag_offloaded) || !empty($pts->last_bag_offloaded))
             <tr>
+                <th></th>
                 <td colspan="2">Cargo/Baggage Unloading</td>
                 <td colspan="2">
                     {{ $totalUnloadingTime }}
@@ -999,6 +1033,7 @@
 
         @if (!empty($pts->catering_start) || !empty($pts->catering_end))
             <tr>
+                <th></th>
                 <td colspan="2">Catering</td>
                 <td colspan="2">
                     {{ $totalCateringTime }}
@@ -1015,6 +1050,7 @@
             </tr>
         @else
             <tr>
+                <th></th>
                 @if (!empty($sortedStaffs) && isset($sortedStaffs[6]))
                     <td colspan="4"></td>
                     <td></td>
@@ -1033,6 +1069,7 @@
 <table>
     <thead>
         <tr>
+            <th></th>
             <th colspan="4"><strong>Other</strong></th>
             <th></th>
             <th><strong>Check-In / Boarding</strong></th>
@@ -1040,6 +1077,7 @@
     </thead>
     <tbody>
         <tr>
+            <th></th>
             @if (!empty($pts->mhb_ahl) || !empty($pts->mhb_ahl) || !empty($pts->mhb_dhr))
                 <td colspan="2"><strong>MHB</strong></td>
             @else
@@ -1071,6 +1109,7 @@
         </tr>
 
         <tr>
+            <th></th>
             @if (!empty($pts->mhb_ohd))
                 <td colspan="2"></td>
                 <td>OHD</td>
@@ -1094,6 +1133,7 @@
         </tr>
 
         <tr>
+            <th></th>
             @if (!empty($pts->mhb_dhr))
                 <td colspan="2"></td>
                 <td>DPR</td>
@@ -1113,6 +1153,7 @@
 
         @if (!empty($pts->crew_at_gate))
             <tr>
+                <th></th>
                 <td colspan="4"></td>
                 <td></td>
                 <td colspan="2"></td>
@@ -1124,6 +1165,7 @@
 
         @if (!empty($pts->boarding_start_time) || !empty($pts->pre_boarding_started))
             <tr>
+                <th></th>
                 <td colspan="4"></td>
                 <td></td>
                 <td colspan="2">Boarding</td>
@@ -1139,6 +1181,7 @@
 
         @if (!empty($pts->boarding_start_time) || !empty($pts->pre_boarding_started))
             <tr>
+                <th></th>
                 <td colspan="4"></td>
                 <td></td>
                 <td colspan="2"></td>
@@ -1158,6 +1201,7 @@
                 !empty($pts->first_pax_boarding_at_gate) ||
                 !empty($pts->last_pax_boarding_at_gate))
             <tr>
+                <th></th>
                 <td colspan="4"></td>
                 <td></td>
                 <td colspan="2"> PAX</td>
@@ -1170,6 +1214,7 @@
             </tr>
             @if (!empty($pts->last_pax_boarding_at_gate))
                 <tr>
+                    <th></th>
                     <td colspan="4"></td>
                     <td></td>
                     <td colspan="2"></td>
@@ -1182,6 +1227,7 @@
 
             @if (!empty($pts->first_pax_on_board))
                 <tr>
+                    <th></th>
                     <td colspan="4"></td>
                     <td></td>
                     <td colspan="2"></td>
@@ -1194,6 +1240,7 @@
 
             @if (!empty($pts->last_pax_on_board))
                 <tr>
+                    <th></th>
                     <td colspan="4"></td>
                     <td></td>
                     <td colspan="2"></td>
@@ -1211,6 +1258,7 @@
 <table>
     <thead>
         <tr>
+            <th></th>
             <th colspan="4"><strong>RAMP</strong></th>
             <th></th>
             <th colspan="7"><strong>Graph</strong></th>
@@ -1219,6 +1267,7 @@
     <tbody>
         @if (!empty($trc->before_arrival) || !empty($trc->before_departure) || !empty($trc->after_departure))
             <tr>
+                <th></th>
                 <td>F.O.D.</td>
 
                 @if (!empty($trc->before_arrival))
@@ -1229,6 +1278,7 @@
 
             @if (!empty($trc->before_departure))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Before Departure</td>
                     <td>{{ date('H:i', strtotime($trc->before_departure)) }}</td>
@@ -1237,6 +1287,7 @@
 
             @if (!empty($trc->after_departure))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">After Departure</td>
                     <td>{{ date('H:i', strtotime($trc->after_departure)) }}</td>
@@ -1252,6 +1303,7 @@
                 !empty($pts->back_steps_used) ||
                 !empty($pts->jetway_steps_off))
             <tr>
+                <th></th>
                 <td>Jetway</td>
                 @if (!empty($pts->jetway_steps))
                     <td colspan="2">Jetway / Steps</td>
@@ -1262,6 +1314,7 @@
 
             @if (!empty($pts->jetway_on))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Jetway On</td>
                     <td>{{ date('H:i', strtotime($pts->jetway_on)) }}</td>
@@ -1271,6 +1324,7 @@
 
             @if (!empty($pts->back_steps_used))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Back Steps Used</td>
                     <td>{{ $pts->back_steps_used }}</td>
@@ -1280,6 +1334,7 @@
 
             @if (!empty($pts->jetway_steps_off))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2"> Jetway/Steps Off</td>
                     <td>{{ date('H:i', strtotime($pts->jetway_steps_off)) }}</td>
@@ -1291,6 +1346,7 @@
         {{-- PAX --}}
         @if (!empty($pts->first_pax_off) || !empty($pts->last_pax_off))
             <tr>
+                <th></th>
                 <td>PAX</td>
 
                 @if (!empty($pts->first_pax_off))
@@ -1302,6 +1358,7 @@
 
             @if (!empty($pts->last_pax_off))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Last PAX Off</td>
                     <td>{{ $pts && $pts->last_pax_off ? date('H:i', strtotime($pts->last_pax_off)) : '' }}</td>
@@ -1313,6 +1370,7 @@
         {{-- Cleaning --}}
         @if (!empty($pts->clearners_on_board) || !empty($pts->clearners_off_board))
             <tr>
+                <th></th>
                 <td>Cleaning</td>
                 @if (!empty($pts->clearners_on_board))
                     <td colspan="2">Clearners On Board</td>
@@ -1324,6 +1382,7 @@
 
             @if (!empty($pts->clearners_off_board))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Cleaners Off</td>
                     <td>{{ $pts && $pts->clearners_off_board ? date('H:i', strtotime($pts->clearners_off_board)) : '' }}
@@ -1336,6 +1395,7 @@
         {{-- Fueling --}}
         @if (!empty($pts->fueling_start) || !empty($pts->fueling_completed))
             <tr>
+                <th></th>
                 <td>Fueling</td>
                 @if (!empty($pts->fueling_start))
                     <td colspan="2">Started</td>
@@ -1346,6 +1406,7 @@
 
             @if (!empty($pts->fueling_completed))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Completed</td>
                     <td>{{ date('H:i', strtotime($pts->fueling_completed)) }}</td>
@@ -1368,6 +1429,7 @@
                 !empty($pts->gate_bags_collects_by_loading_team))
 
             <tr>
+                <th></th>
                 <td>Baggage</td>
                 @if (!empty($pts->first_bag_loaded))
                     <td colspan="2">1st Bag Loaded</td>
@@ -1379,6 +1441,7 @@
 
             @if (!empty($pts->last_bag_loaded))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Last Bag Loaded</td>
                     <td>{{ $pts && $pts->last_bag_loaded ? date('H:i', strtotime($pts->last_bag_loaded)) : '' }}
@@ -1388,6 +1451,7 @@
 
             @if (!empty($pts->bag_search_started))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">1st Bag Offloaded</td>
                     <td>{{ $pts && $pts->first_bag_offloaded ? date('H:i', strtotime($pts->first_bag_offloaded)) : '' }}
@@ -1397,6 +1461,7 @@
 
             @if (!empty($pts->last_bag_offloaded))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Last Bag Offloaded</td>
                     <td>{{ $pts && $pts->last_bag_offloaded ? date('H:i', strtotime($pts->last_bag_offloaded)) : '' }}
@@ -1406,6 +1471,7 @@
 
             @if (!empty($pts->bag_search_started))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Bag Search Started</td>
                     <td>{{ $pts && $pts->bag_search_started ? date('H:i', strtotime($pts->bag_search_started)) : '' }}
@@ -1415,6 +1481,7 @@
 
             @if (!empty($pts->bag_search_finished))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Bag Search Finished</td>
                     <td>{{ $pts && $pts->bag_search_finished ? date('H:i', strtotime($pts->bag_search_finished)) : '' }}
@@ -1424,6 +1491,7 @@
 
             @if (!empty($pts->cabin_bags_at_checkin))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Cabin Bags At Check-In</td>
                     <td>{{ $pts && $pts->cabin_bags_at_checkin ? date('H:i', strtotime($pts->cabin_bags_at_checkin)) : '' }}
@@ -1433,6 +1501,7 @@
 
             @if (!empty($pts->cabin_bags_at_gate))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Cabin Bags At Gate</td>
                     <td>{{ $pts && $pts->cabin_bags_at_gate ? date('H:i', strtotime($pts->cabin_bags_at_gate)) : '' }}
@@ -1442,6 +1511,7 @@
 
             @if (!empty($pts->gate_bags_collects_by_loading_team))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Gate Bage Collect By Loading Team</td>
                     <td>{{ $pts && $pts->gate_bags_collects_by_loading_team ? date('H:i', strtotime($pts->gate_bags_collects_by_loading_team)) : '' }}
@@ -1455,6 +1525,7 @@
         {{-- CATERING --}}
         @if (!empty($pts->catering_start) || !empty($pts->catering_end))
             <tr>
+                <th></th>
                 <td>Catering</td>
 
                 @if (!empty($pts->catering_start))
@@ -1467,6 +1538,7 @@
 
             @if (!empty($pts->catering_end))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Catering Loading Completed</td>
                     <td>{{ date('H:i', strtotime($pts->catering_end)) }}</td>
@@ -1487,6 +1559,7 @@
                 !empty($pts->loadsheet_on_board))
 
             <tr>
+                <th></th>
                 <td>Other</td>
 
                 @if (!empty($pts->loadsheet_on_board))
@@ -1498,6 +1571,7 @@
 
             @if (!empty($pts->all_doors_closed))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">All Doors Closd</td>
                     <td>{{ date('H:i', strtotime($pts->all_doors_closed)) }}</td>
@@ -1506,6 +1580,7 @@
 
             @if (!empty($pts->tug_connected))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">TUG Connected</td>
                     <td>{{ date('H:i', strtotime($pts->tug_connected)) }}</td>
@@ -1514,6 +1589,7 @@
 
             @if (!empty($pts->final_walk_around))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Final Walk Around</td>
                     <td>{{ date('H:i', strtotime($pts->final_walk_around)) }}</td>
@@ -1522,6 +1598,7 @@
 
             @if (!empty($pts->pilot_headset))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Pilot Headset</td>
                     <td>{{ date('H:i', strtotime($pts->pilot_headset)) }}</td>
@@ -1530,6 +1607,7 @@
 
             @if (!empty($pts->ready_to_go))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Ready To Go</td>
                     <td>{{ date('H:i', strtotime($pts->ready_to_go)) }}</td>
@@ -1538,6 +1616,7 @@
 
             @if (!empty($pts->pushback))
                 <tr>
+                    <th></th>
                     <td></td>
                     <td colspan="2">Pushback</td>
                     <td>{{ date('H:i', strtotime($pts->pushback)) }}</td>
@@ -1551,6 +1630,7 @@
 <table style="border: 1px solid black; border-collapse: collapse;">
     <thead>
         <tr>
+            <th></th>
             <th colspan="16" style="border: 1px solid black;">
                 <strong>Feedback - Check-In / Gate /
                     Ramp / Other</strong>
@@ -1561,6 +1641,7 @@
         @foreach ($fhr as $record)
             <tr></tr>
             <tr>
+                <td></td>
                 <td colspan="16">
                     <strong><label>{{ $record->name }}</label></strong>
                 </td>
@@ -1574,6 +1655,7 @@
 
             @foreach ($chunks as $chunk)
                 <tr>
+                    <td></td>
                     <td colspan="16">
                         <textarea style="width: 100%; height: auto; min-height: 50px; white-space: pre-wrap;">{{ $chunk }}</textarea>
                     </td>

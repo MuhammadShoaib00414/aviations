@@ -55,8 +55,12 @@ class EmailNotificationGroupController extends Controller
             'auto_created_flights' => 'boolean',
             'details' => 'string|nullable',
             'disabled' => 'boolean',
+            'cc' => 'string|nullable',
+            'bc' => 'string|nullable',
+            'email_body' => 'string|nullable',
+            'email_subject' => 'string|nullable', 
         ]);
-
+    
         try {
             $emailNotificationGroup = new EmailNotificationGroup([
                 'group_name' => $request->input('group_name'),
@@ -65,19 +69,22 @@ class EmailNotificationGroupController extends Controller
                 'auto_created_flights' => $request->input('auto_created_flights', false),
                 'details' => $request->input('details'),
                 'disabled' => $request->input('disabled', false),
+                'cc' => $request->input('cc'),
+                'bc' => $request->input('bc'),
+                'email_body' => $request->input('email_body'),
+                'email_subject' => $request->input('email_subject'), 
             ]);
-
+    
             $emailNotificationGroup->save();
-
+    
             Flasher::addSuccess('Email Notification Group created successfully!');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
             ];
-
+    
             return response()->json($response);
-
-
+    
         } catch (\Exception $e) {
             Flasher::addError('An error occurred while creating the email notification group.');
             $response = [
@@ -90,31 +97,51 @@ class EmailNotificationGroupController extends Controller
 
     public function update(Request $request, $id)
     {
-        $emailNotificationGroup = EmailNotificationGroup::find($id);
-
-        if (!$emailNotificationGroup) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Email notification group not found.',
-            ], 404);
-        }
-
-        $emailNotificationGroup->update([
-            'group_name' => $request->input('group_name'),
-            'email_addresses' => $request->input('email_addresses'),
-            'diverted_flights' => $request->input('diverted_flights'),
-            'auto_created_flights' => $request->input('auto_created_flights'),
-            'details' => $request->input('details'),
-            'disabled' => $request->input('disabled'),
+        $request->validate([
+            'group_name' => 'required|string|max:255',
+            'email_addresses' => 'required|string',
+            'diverted_flights' => 'boolean',
+            'auto_created_flights' => 'boolean',
+            'details' => 'string|nullable',
+            'disabled' => 'boolean',
+            'cc' => 'string|nullable',
+            'bc' => 'string|nullable',
+            'email_body' => 'string|nullable',
+            'email_subject' => 'string|nullable', // Add validation for email_subject
         ]);
-
-        Flasher::addSuccess('Email Notification Group Updated successfully!');
-        $response = [
-            'flasher' => Flasher::render(),
-            'success' => true,
-        ];
-
-        return response()->json($response);
+    
+        try {
+            $emailNotificationGroup = EmailNotificationGroup::findOrFail($id);
+    
+            $emailNotificationGroup->update([
+                'group_name' => $request->input('group_name'),
+                'email_addresses' => $request->input('email_addresses'),
+                'diverted_flights' => $request->input('diverted_flights', false),
+                'auto_created_flights' => $request->input('auto_created_flights', false),
+                'details' => $request->input('details'),
+                'disabled' => $request->input('disabled', false),
+                'cc' => $request->input('cc'),
+                'bc' => $request->input('bc'),
+                'email_body' => $request->input('email_body'),
+                'email_subject' => $request->input('email_subject'), // Add email_subject field
+            ]);
+    
+            Flasher::addSuccess('Email Notification Group updated successfully!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+    
+            return response()->json($response);
+    
+        } catch (\Exception $e) {
+            Flasher::addError('An error occurred while updating the email notification group.');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => false,
+            ];
+            return response()->json($response);
+        }
     }
 
 
