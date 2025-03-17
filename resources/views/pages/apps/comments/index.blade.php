@@ -2,6 +2,12 @@
     @section('title')
         Comments
     @endsection
+<style>
+.red-row {
+    background-color: red !important;
+    color: red !important;
+}
+</style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -118,20 +124,22 @@
     </div>
     <!-- Device Data Table -->
     <div class="data-table table-responsive">
-        <table class="table dataTable no-footer mt-4 tableStandard" id="commentsTable">
-            <thead>
-                <tr>
-                    <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                    <th class="text-center align-middle text-nowrap px-5 w-25">Comment</th>
-                    <th class="text-center align-middle text-nowrap px-5">Resource Name</th>
-                    <th class="text-center align-middle text-nowrap px-5">Date</th>
-                    <th class="text-center align-middle text-nowrap px-5">Document</th>
-                    <th class="text-center align-middle text-nowrap px-5">Status</th>
-                    <th class="text-center align-middle text-nowrap px-5">Action</th>
-                </tr>
-            </thead>
-
-        </table>
+<table class="table dataTable no-footer mt-4 tableStandard" id="commentsTable">
+    <thead>
+        <tr>
+            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+            <th class="text-center align-middle text-nowrap px-5 w-25">Comment</th>
+            <th class="text-center align-middle text-nowrap px-5">Resource</th>
+            <th class="text-center align-middle text-nowrap px-5">Module</th>
+            <th class="text-center align-middle text-nowrap px-5">Date</th>
+            <th class="text-center align-middle text-nowrap px-5">Document</th>
+            <th class="text-center align-middle text-nowrap px-5">Deadline</th>
+            <th class="text-center align-middle text-nowrap px-5">Status</th>
+            <th class="text-center align-middle text-nowrap px-5">Done On</th>
+            <th class="text-center align-middle text-nowrap px-5">Action</th>
+        </tr>
+    </thead>
+</table>
     </div>
     <div class="card mt-4 p-5">
         <h4>Documents View</h4>
@@ -172,9 +180,15 @@
                     <div class="modal-body py-2">
                         <div class="row">
                             <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Modules</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off"
+                                    class="input rounded" value="" name="modules">     
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
                                 <input type="hidden" id="commentId" name="id" value="">
                                 <!-- Hidden ID field -->
-
                                 <label class="w-175px">Comment</label>
                                 <div class="input-group">
                                     <textarea required="" type="text" autocomplete="off" class="input rounded" value="" name="comment"></textarea>
@@ -200,10 +214,18 @@
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Date</label>
+                                <label class="w-175px">Assign Date</label>
                                 <div class="input-group">
                                     <input required="" type="text" autocomplete="off"
                                         class="input rounded datetimepicker" value="" name="date">
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Deadline</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off"
+                                        class="input rounded datetimepicker" value="" name="deadline_date">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -527,7 +549,7 @@
                 ],
                 dom: 'lfrtip',
                 fixedHeader: true,
-                scrollX: true,
+                // scrollX: true,
                 ajax: function(data, callback) {
                     // Get filter values
                     var resource = $('#resourceFilter')
@@ -553,18 +575,26 @@
                         }
                     });
                 },
-                columns: [{
-                        data: 'id',
-                        name: 'id'
-                    },
+                columns: [ {
+        data: null, // No direct data source
+        name: 'index',
+        render: function(data, type, row, meta) {
+            return meta.row + 1; // meta.row starts from 0, so add 1
+        }
+    },
                     {
                         data: 'comment',
                         name: 'comment',
-                        class: 'text-wrap'
+                        class: 'text-wrap',
+                       
                     },
                     {
                         data: 'resource_name',
                         name: 'resource_name'
+                    },             
+                    {
+                        data: 'module',
+                        name: 'module'
                     },
                     {
                         data: 'date',
@@ -590,6 +620,10 @@
                         defaultContent: '',
                     },
                     {
+                        data: 'deadline',
+                        name: 'deadline'
+                    },
+                    {
                         data: 'status',
                         name: 'status',
                         render: function(data, type, row) {
@@ -602,7 +636,12 @@
         `;
                         },
                         defaultContent: ''
-                    }, {
+                    }, 
+                    {
+                        data: 'complete_at',
+                        name: 'complete_at'
+                    },
+                    {
                         data: 'action',
                         name: 'action',
                         render: function(data, type, row) {
@@ -623,7 +662,28 @@
                         },
                         defaultContent: ''
                     }
-                ]
+                ],
+                createdRow: function(row, data, dataIndex) {
+            // Debugging: Log the deadline and status values
+            console.log('Deadline:', data.deadline, 'Status:', data.status);
+
+            // Get the current date (without time)
+            var currentDate = new Date();
+            currentDate.setHours(0, 0, 0, 0); // Set time to midnight to ignore time differences
+
+            // Parse the deadline date from the data
+            var deadlineDate = new Date(data.deadline);
+            deadlineDate.setHours(0, 0, 0, 0); // Set time to midnight to ignore time differences
+
+            // Debugging: Log the parsed dates
+            console.log('Current Date:', currentDate, 'Deadline Date:', deadlineDate);
+
+            // Check if the deadline is older than the current date and status is either "Pending" or "In process"
+            if (deadlineDate < currentDate && (data.status === 'Pending' || data.status === 'In process')) {
+                $(row).addClass('red-row');
+                console.log('Row colored red:', row); // Debugging
+            }
+        }
             });
       // Export to CSV
       $('.exportCsv').on('click', function() {

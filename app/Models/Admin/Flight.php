@@ -146,6 +146,7 @@ class Flight extends Model
         'scrapper_failed',
         'sdt_three_hours',
         'sdt_one_hour',
+        'sdt_15_min',
         'note_1',
         'note_2',
         'status',

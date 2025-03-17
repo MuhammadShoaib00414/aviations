@@ -352,12 +352,13 @@ if(!$request->input('allocate_now')){
                 'message' => 'Asset updated successfully!',
             ]);
         }
+
         Flasher::addSuccess('Asset Updated successfully!');
 
         return response()->json([
             'success' => true,
             'flasher' => Flasher::render(),
-            'asset' => $asset, // Optional: Include the updated asset details
+            'asset' => $asset,
         ], 200);
     }
 

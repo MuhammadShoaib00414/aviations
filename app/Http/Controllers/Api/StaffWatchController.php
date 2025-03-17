@@ -1064,32 +1064,34 @@ class StaffWatchController extends Controller
         if($jsonData){
             StaffSequence::insert($jsonData);
         }
-        $dateDate   = Carbon::parse($startDate);
-        $dayOfWeek  = $dateDate->format('l');
-        $dayOfWeek  = $dateDate->dayName;
-        $servicesDraffs = StaffSequence::with('slaService.airlineSla')
-                                    ->where('row', null)
-                                    ->where('date', $date)
-                                    ->where('airport_id', $airport_id)
-                                    ->get();
+        
+        //draff code commeted
+        // $dateDate   = Carbon::parse($startDate);
+        // $dayOfWeek  = $dateDate->format('l');
+        // $dayOfWeek  = $dateDate->dayName;
+        // $servicesDraffs = StaffSequence::with('slaService.airlineSla')
+        //                             ->where('row', null)
+        //                             ->where('date', $date)
+        //                             ->where('airport_id', $airport_id)
+        //                             ->get();
 
-        $servicesDraffs->map(function ($servicesDraff) use($dayOfWeek) {
-            $updateFromDraff = StaffSequencesDraff::where('airport_id', $servicesDraff->airport_id)
-                                                ->where('flight_no', $servicesDraff->flight_no)
-                                                ->where('sla_id', $servicesDraff->sla_id)
-                                                ->where('airline_id', $servicesDraff->airline_id)
-                                                ->where('dep_service', $servicesDraff->dep_service)
-                                                ->where('arr_service', $servicesDraff->arr_service)
-                                                ->where('turn_around_service', $servicesDraff->turn_around_service)
-                                                ->where('loop_count', $servicesDraff->loop_count)
-                                                ->where('day', $dayOfWeek)
-                                                ->first();
+        // $servicesDraffs->map(function ($servicesDraff) use($dayOfWeek) {
+        //     $updateFromDraff = StaffSequencesDraff::where('airport_id', $servicesDraff->airport_id)
+        //                                         ->where('flight_no', $servicesDraff->flight_no)
+        //                                         ->where('sla_id', $servicesDraff->sla_id)
+        //                                         ->where('airline_id', $servicesDraff->airline_id)
+        //                                         ->where('dep_service', $servicesDraff->dep_service)
+        //                                         ->where('arr_service', $servicesDraff->arr_service)
+        //                                         ->where('turn_around_service', $servicesDraff->turn_around_service)
+        //                                         ->where('loop_count', $servicesDraff->loop_count)
+        //                                         ->where('day', $dayOfWeek)
+        //                                         ->first();
 
-            if ($updateFromDraff) {
-                $servicesDraff->row = $updateFromDraff->row;
-                $servicesDraff->save();
-            }
-        });
+        //     if ($updateFromDraff) {
+        //         $servicesDraff->row = $updateFromDraff->row;
+        //         $servicesDraff->save();
+        //     }
+        // });
 
         // Fetch services ordered by flight and time
         $services = StaffSequence::with('slaService.airlineSla')
@@ -1203,7 +1205,7 @@ class StaffWatchController extends Controller
                             $rowTotalTime = calculateRowTotalTime($row);
                             $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
 
-                            if (($rowTotalTime + $newServiceTime) <= 10) {
+                            if (($rowTotalTime + $newServiceTime) <= 8) {
                                 $assignedRow = $rowNumber;
                                 break;
                             }
@@ -1220,7 +1222,7 @@ class StaffWatchController extends Controller
                         if (containsSpecificService($row, [36])) {
                             $rowTotalTime = calculateRowTotalTime($row);
                             $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-                            if (($rowTotalTime + $newServiceTime) <= 10) {
+                            if (($rowTotalTime + $newServiceTime) <= 8) {
                                 $assignedRow = $rowNumber;
                                 break;
                             }
@@ -1245,7 +1247,7 @@ class StaffWatchController extends Controller
                         if (!isGapTooLarge($lastEndTime, $timeIn) && !isOverlap($timeIn, $timeOut, $row)) {
                             $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
 
-                            if (($rowTotalTime + $newServiceTime) <= 10) {
+                            if (($rowTotalTime + $newServiceTime) <= 8) {
                                 $assignedRow = $rowNumber;
                                 break;
                             }
@@ -1285,7 +1287,7 @@ class StaffWatchController extends Controller
                             $rowTotalTime = calculateRowTotalTime($row);
                             $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
 
-                            if (($rowTotalTime + $newServiceTime) <= 10) {
+                            if (($rowTotalTime + $newServiceTime) <= 8) {
                                 $assignedRow = $rowNumber;
                                 break;
                             }
@@ -1847,124 +1849,209 @@ class StaffWatchController extends Controller
 
 
 
-// Step 1: Get all unassigned rows
-$getStaffSequencesLinesAll = StaffSequence::whereNull('employee_id')
-    ->where('airport_id', $airport_id)
-    ->where('date', $date)
-    ->whereNotNull('sla_id')
-    ->select('row')
-    ->groupBy('row')
-    ->orderBy('row')
-    ->get();
+        // Step 1: Get all unassigned rows
+        $getStaffSequencesLinesAll = StaffSequence::whereNull('employee_id')
+            ->where('airport_id', $airport_id)
+            ->where('date', $date)
+            ->whereNotNull('sla_id')
+            ->select('row')
+            ->groupBy('row')
+            ->orderBy('row')
+            ->get();
 
-if ($getStaffSequencesLinesAll->isEmpty()) {
-    Log::warning('No unassigned staff sequences found.');
-    return;
-}
 
-// Step 2: Fetch all active employees who have a valid service
-$availableEmployees = Employee::with('user.staffAirlineServices')
-    ->whereHas('user.staffAirlineServices', function ($query) use ($airport_id) {
-        $query->where('airport_id', $airport_id)->whereNotNull('service_id');
-    })
-    ->where('is_active', 1)
-    ->get();
-
-if ($availableEmployees->isEmpty()) {
-    Log::error('No available employees found.');
-    return;
-}
-
-// Step 3: Fetch already assigned employees
-$assignedEmployees = StaffSequence::whereNotNull('employee_id')
-    ->where('airport_id', $airport_id)
-    ->where('date', $date)
-    ->pluck('employee_id')
-    ->unique()
-    ->toArray();
-
-// Step 4: Assign employees to rows
-foreach ($getStaffSequencesLinesAll as $rowData) {
-    $getStaffSequencesLines = StaffSequence::whereNull('employee_id')
-        ->where('airport_id', $airport_id)
-        ->where('date', $date)
-        ->where('row', $rowData->row)
-        ->whereNotNull('sla_id')
-        ->get();
-
-    if ($getStaffSequencesLines->isEmpty()) {
-        continue;
-    }
-
-    $airline_id = $getStaffSequencesLines->first()->airline_id;
-
-    // Find a potential employee who is NOT assigned to any row
-    $assignedEmployee = null;
-
-    foreach ($availableEmployees as $employee) {
-        if (in_array($employee->id, $assignedEmployees)) {
-            continue; // Skip employees already assigned to a row
+        if ($getStaffSequencesLinesAll->isEmpty()) {
+            Log::warning('No unassigned staff sequences found.');
+            return;
         }
 
-        $canHandleAllServices = true;
+        // Step 2: Fetch all active employees who have a valid service
+        $availableEmployees = Employee::with('user.staffAirlineServices')
+            ->whereHas('user.staffAirlineServices', function ($query) use ($airport_id) {
+                $query->where('airport_id', $airport_id)->whereNotNull('service_id');
+            })
+            ->where('is_active', 1)
+            ->whereDoesntHave('staffSequence', function ($query) use ($airport_id, $date) {
+                $query->where('airport_id', $airport_id)->whereDate('date', $date);
+            })
+            ->get();
 
-        foreach ($getStaffSequencesLines as $sequence) {
-            if (!$employee->user->staffAirlineServices()
-                ->where('airline_id', $airline_id)
-                ->where('service_id', $sequence->slaService->airlineSla->service_id)
-                ->exists()) {
-                $canHandleAllServices = false;
-                break;
+        if ($availableEmployees->isEmpty()) {
+            Log::error('No available employees found.');
+            return;
+        }
+
+        // Step 3: Fetch already assigned employees
+        $assignedEmployees = StaffSequence::whereNotNull('employee_id')
+            ->where('airport_id', $airport_id)
+            ->where('date', $date)
+            ->pluck('employee_id')
+            ->unique()
+            ->toArray();
+
+
+        // Step 4: Assign employees to rows
+        foreach ($getStaffSequencesLinesAll as $rowData) {
+            $getStaffSequencesLines = StaffSequence::whereNull('employee_id')
+                ->where('airport_id', $airport_id)
+                ->where('date', $date)
+                ->where('row', $rowData->row)
+                ->whereNotNull('sla_id')
+                //->orderBy('flight_no')
+                ->get();
+
+            if ($getStaffSequencesLines->isEmpty()) {
+                continue;
+            }
+
+            $airline_id = $getStaffSequencesLines->first()->airline_id;
+
+            // Find a potential employee who is NOT assigned to any row
+            // $assignedEmployee = null;
+
+            // foreach ($availableEmployees as $employee) {
+            //     if (in_array($employee->id, $assignedEmployees)) {
+            //         continue; // Skip employees already assigned to a row
+            //     }
+
+            //     $canHandleAllServices = true;
+
+            //     foreach ($getStaffSequencesLines as $sequence) {
+            //         if (!$employee->user->staffAirlineServices()
+            //             ->where('airline_id', $airline_id)
+            //             ->where('service_id', $sequence->slaService->airlineSla->service_id)
+            //             ->exists()) {
+            //             $canHandleAllServices = false;
+            //             break;
+            //         }
+            //     }
+
+            //     if ($canHandleAllServices) {
+            //         $assignedEmployee = $employee;
+            //         break;
+            //     }
+            // }
+
+
+            $assignedEmployee = null;
+
+            foreach ($availableEmployees as $employee) {
+                if (in_array($employee->id, $assignedEmployees)) {
+                    continue; // Skip employees already assigned
+                }
+
+                $canHandleAllServices = true;
+                $canHandleAtLeastOneService = false;
+
+                foreach ($getStaffSequencesLines as $sequence) {
+                    $serviceMatch = $employee->user->staffAirlineServices()
+                        ->where('airline_id', $airline_id)
+                        ->where('service_id', $sequence->slaService->airlineSla->service_id)
+                        ->exists();
+
+                    if ($serviceMatch) {
+                        $canHandleAtLeastOneService = true; // Employee can handle at least one required service
+                    } else {
+                        $canHandleAllServices = false; // Employee cannot handle all required services
+                    }
+                }
+
+                if ($canHandleAllServices) {
+                    $assignedEmployee = $employee;
+                    break; // Assign the best match and exit loop
+                }
+            }
+            // If no employee matches **all** services, assign one who matches at least **one**
+            if (!$assignedEmployee) {
+                foreach ($availableEmployees as $employee) {
+                    if (in_array($employee->id, $assignedEmployees)) {
+                        continue;
+                    }
+
+                    foreach ($getStaffSequencesLines as $sequence) {
+                        if ($employee->user->staffAirlineServices()
+                            ->where('airline_id', $airline_id)
+                            ->where('service_id', $sequence->slaService->airlineSla->service_id)
+                            ->exists()
+                        ) {
+                            $assignedEmployee = $employee;
+                            break 2; // Assign and exit both loops
+                        }
+                    }
+                }
+            }
+
+            if ($assignedEmployee) {
+                foreach ($getStaffSequencesLines as $sequence) {
+                    StaffSequence::where('id', $sequence->id)
+                        ->update(['employee_id' => $assignedEmployee->id, 'row' => 0]);
+                }
+
+                Log::info("Assigned employee ID {$assignedEmployee->id} to row {$rowData->row}");
+                $assignedEmployees[] = $assignedEmployee->id; // Mark them as assigned
             }
         }
 
-        if ($canHandleAllServices) {
-            $assignedEmployee = $employee;
-            break;
+
+
+
+
+        // Step 5: Recheck unassigned services and assign available employees
+        $unassignedServices = StaffSequence::whereNull('employee_id')
+            ->where('airport_id', $airport_id)
+            ->where('date', $date)
+            ->whereNotNull('sla_id')
+            ->orderBy('flight_no')
+            ->get();
+
+
+
+        // Get employees who are active, belong to the airport, and are not assigned yet
+        $availableEmployees = Employee::with('user.staffAirlineServices')
+            ->whereHas('user.staffAirlineServices', function ($query) use ($airport_id) {
+                $query->where('airport_id', $airport_id)->whereNotNull('service_id');
+            })
+            ->where('is_active', 1)
+            ->whereDoesntHave('staffSequence', function ($query) use ($airport_id, $date) {
+                $query->where('airport_id', $airport_id)->whereDate('date', $date);
+            })
+            ->get();
+
+        foreach ($unassignedServices as $service) {
+            $airline_id = $service->airline_id;
+            $service_id = $service->slaService->airlineSla->service_id;
+
+
+            $assignedEmployee = null;
+
+            foreach ($availableEmployees as $employee) {
+                if (in_array($employee->id, $assignedEmployees)) {
+                    continue; // Skip already assigned employees
+                }
+
+                // Check if employee belongs to the required service
+                $serviceMatch = $employee->user->staffAirlineServices()
+                    ->where('airline_id', $airline_id)
+                    ->where('service_id', $service_id)
+                    ->exists();
+
+                if ($serviceMatch) {
+                    $assignedEmployee = $employee;
+                    break; // Assign and exit loop
+                }
+            }
+
+            // Assign only if a matching employee is found
+            if ($assignedEmployee) {
+                StaffSequence::where('id', $service->id)
+                    ->update(['employee_id' => $assignedEmployee->id, 'row' => 0]);
+
+                Log::info("Assigned employee ID {$assignedEmployee->id} to service ID {$service_id}");
+             //   $assignedEmployees[] = $assignedEmployee->id; // Mark as assigned
+            } else {
+                Log::info("No available employee found for service ID {$service_id} at airport ID {$airport_id}");
+            }
         }
-    }
-
-    if ($assignedEmployee) {
-        foreach ($getStaffSequencesLines as $sequence) {
-            StaffSequence::where('id', $sequence->id)
-                ->update(['employee_id' => $assignedEmployee->id, 'row' => 0]);
-        }
-
-        Log::info("Assigned employee ID {$assignedEmployee->id} to row {$rowData->row}");
-        $assignedEmployees[] = $assignedEmployee->id; // Mark them as assigned
-    }
-}
-
-// Step 5: Recheck unassigned services and assign available employees
-$unassignedServices = StaffSequence::whereNull('employee_id')
-    ->where('airport_id', $airport_id)
-    ->where('date', $date)
-    ->whereNotNull('sla_id')
-    ->orderBy('row')
-    ->get();
-
-foreach ($unassignedServices as $service) {
-    $airline_id = $service->airline_id;
-    $service_id = $service->slaService->airlineSla->service_id;
-
-    $availableEmployee = $availableEmployees->first(function ($emp) use ($airline_id, $service_id, $assignedEmployees) {
-        return !in_array($emp->id, $assignedEmployees) && 
-               $emp->user->staffAirlineServices()
-                   ->where('airline_id', $airline_id)
-                   ->where('service_id', $service_id)
-                   ->exists();
-    });
-
-    if ($availableEmployee) {
-        StaffSequence::where('id', $service->id)
-            ->update(['employee_id' => $availableEmployee->id, 'row' => 0]);
-
-        Log::info("Assigned employee ID {$availableEmployee->id} to unassigned service {$service_id}");
-        $assignedEmployees[] = $availableEmployee->id; // Mark them as assigned
-    }
-}
-
-Log::info("Employee assignment process completed.");
 
 
 
@@ -1976,113 +2063,256 @@ Log::info("Employee assignment process completed.");
 
 
 
+        // //Step 5: Recheck unassigned services and assign available employees
+        // $unassignedServices = StaffSequence::whereNull('employee_id')
+        //     ->where('airport_id', $airport_id)
+        //     ->where('date', $date)
+        //     ->whereNotNull('sla_id')
+        //     ->orderBy('row')
+        //     ->get();
+
+        // foreach ($unassignedServices as $service) {
+        //     $airline_id = $service->airline_id;
+        //     $service_id = $service->slaService->airlineSla->service_id;
+
+        //     $availableEmployees = Employee::with('user.staffAirlineServices')
+        //         ->whereHas('user.staffAirlineServices', function ($query) use ($airport_id) {
+        //             $query->where('airport_id', $airport_id)->whereNotNull('service_id');
+        //         })
+        //         ->where('is_active', 1)
+        //         ->whereDoesntHave('staffSequence', function ($query) use ($airport_id, $date) {
+        //             $query->where('airport_id', $airport_id)->whereDate('date', $date);
+        //         })
+        //         ->get();
+
+        //     $availableEmployee = $availableEmployees->first(function ($emp) use ($airline_id, $service_id, $assignedEmployees) {
+        //         return !in_array($emp->id, $assignedEmployees) &&
+        //             $emp->user->staffAirlineServices()
+        //             ->where('airline_id', $airline_id)
+        //             ->where('service_id', $service_id)
+        //             ->exists();
+        //     });
+
+        //     if ($availableEmployee) {
+        //         StaffSequence::where('id', $service->id)
+        //             ->update(['employee_id' => $availableEmployee->id, 'row' => 0]);
+
+        //         Log::info("Assigned employee ID {$availableEmployee->id} to unassigned service {$service_id}");
+        //         $assignedEmployees[] = $availableEmployee->id; // Mark them as assigned
+        //     }
+        // }
+
+        // Step 5: Recheck unassigned services and assign available employees
+        // $unassignedServices = StaffSequence::whereNull('employee_id')
+        //     ->where('airport_id', $airport_id)
+        //     ->where('date', $date)
+        //     ->whereNotNull('sla_id')
+        //     ->orderBy('row')
+        //     ->get();
+
+        // foreach ($unassignedServices as $service) {
+
+        //     $get_new_emp = Employee::with('user.staffAirlineServices')
+        //         ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+        //             $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
+        //         })
+        //         ->where('is_active', 1)
+        //         ->whereDoesntHave('staffSequence')
+        //         ->get();
+        //     $airline_id = $service->airline_id;
+        //     $service_id = $service->slaService->airlineSla->service_id;
+
+        //     $availableEmployee = $get_new_emp->first(function ($emp) use ($airline_id, $service_id, $assignedEmployees) {
+        //         return !in_array($emp->id, $assignedEmployees) && 
+        //             $emp->user->staffAirlineServices()
+        //                 ->where('airline_id', $airline_id)
+        //                 ->where('service_id', $service_id)
+        //                 ->exists();
+        //     });
+
+        //     if ($availableEmployee) {
+        //         $employesnnn[] = ['employee_id'=> $availableEmployee->id, 'id'=> $service->id];
+
+        //     }
+        // }
+
+        // foreach ($employesnnn as $item) {
+        //     StaffSequence::where('id', $item['id'])->update(['employee_id' => $item['employee_id'] ,'row' => 0]);
+        // }
+        Log::info("Employee assignment process completed.");
 
 
 
 
-// // Step 1: Get all unassigned rows
-// $getStaffSequencesLinesAll = StaffSequence::whereNull('employee_id')
-//     ->where('airport_id', $airport_id)
-//     ->where('date', $date)
-//     ->whereNotNull('sla_id')
-//     ->select('row')
-//     ->groupBy('row')
-//     ->get();
+        // // Step 5: Recheck unassigned services and assign available employees
+        // $unassignedServices = StaffSequence::whereNull('employee_id')
+        //     ->where('airport_id', $airport_id)
+        //     ->where('date', $date)
+        //     ->whereNotNull('sla_id')
+        //     ->orderBy('row')
+        //     ->get();
 
-// if ($getStaffSequencesLinesAll->isEmpty()) {
-//     Log::warning('No unassigned staff sequences found.');
-//     return;
-// }
+        // $assignedRows = []; // Track employees assigned per row
+        // $employesnnn = [];
 
-// // Step 2: Fetch all active employees with valid services
-// $availableEmployees = Employee::with('user.staffAirlineServices')
-//     ->whereHas('user.staffAirlineServices', function ($query) use ($airport_id) {
-//         $query->where('airport_id', $airport_id)->whereNotNull('service_id');
-//     })
-//     ->where('is_active', 1)
-//     ->get();
+        // foreach ($unassignedServices as $service) {
+            
 
-// if ($availableEmployees->isEmpty()) {
-//     Log::error('No available employees found.');
-//     return;
-// }
+        //     $airline_id = $service->airline_id;
+        //     $service_id = $service->slaService->airlineSla->service_id;
+        //     $row = $service->row;
 
-// Log::info('Total available employees: ' . count($availableEmployees));
 
-// // Step 3: Assign employees to rows
-// foreach ($getStaffSequencesLinesAll as $rowData) {
-//     $getStaffSequencesLines = StaffSequence::whereNull('employee_id')
-//         ->where('airport_id', $airport_id)
-//         ->where('date', $date)
-//         ->where('row', $rowData->row)
-//         ->whereNotNull('sla_id')
-//         ->get();
+        //     $get_new_emp = Employee::with('user.staffAirlineServices')
+        //         ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+        //             $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->whereNotNull('service_id');
+        //         })
+        //         ->where('is_active', 1)
+        //         ->whereDoesntHave('staffSequence')
+        //         ->get();
+        //     $availableEmployee = $get_new_emp->first(function ($emp) use ($airline_id, $service_id, $assignedEmployees, $assignedRows, $row) {
+        //         return !in_array($emp->id, $assignedEmployees) &&
+        //             (!isset($assignedRows[$row]) || !in_array($emp->id, $assignedRows[$row])) &&
+        //             $emp->user->staffAirlineServices()
+        //             ->where('airline_id', $airline_id)
+        //             ->where('service_id', $service_id)
+        //             ->exists();
+        //     });
 
-//     if ($getStaffSequencesLines->isEmpty()) {
-//         continue;
-//     }
+        //     if ($availableEmployee) {
+        //         $employesnnn[] = ['employee_id' => $availableEmployee->id, 'id' => $service->id];
+        //         $assignedRows[$row][] = $availableEmployee->id; // Track the assignment
+        //     }
+        // }
 
-//     $airline_id = $getStaffSequencesLines->first()->airline_id;
+        // Assign employees to services
+        // foreach ($employesnnn as $item) {
+        //     StaffSequence::where('id', $item['id'])->update(['employee_id' => $item['employee_id'], 'row' => 0]);
+        // }
 
-//     // Find a potential employee who can handle this row
-//     $assignedEmployee = null;
+        Log::info("Employee assignment process completed.");
 
-//     foreach ($availableEmployees as $employee) {
-//         $canHandleAllServices = true;
 
-//         foreach ($getStaffSequencesLines as $sequence) {
-//             if (!$employee->user->staffAirlineServices()
-//                 ->where('airline_id', $airline_id)
-//                 ->where('service_id', $sequence->slaService->airlineSla->service_id)
-//                 ->exists()) {
-//                 $canHandleAllServices = false;
-//                 break;
-//             }
-//         }
+        // Log::info("Employee assignment process completed with flight-based consistency.");
 
-//         if ($canHandleAllServices) {
-//             $assignedEmployee = $employee;
-//             break;
-//         }
-//     }
 
-//     if ($assignedEmployee) {
-//         foreach ($getStaffSequencesLines as $sequence) {
-//             StaffSequence::where('id', $sequence->id)
-//                 ->update(['employee_id' => $assignedEmployee->id, 'row' => 0]);
-//         }
 
-//         Log::info("Assigned employee ID {$assignedEmployee->id} to row {$rowData->row}");
-//     }
-// }
 
-// // Step 4: Recheck unassigned services and assign available employees
-// $unassignedServices = StaffSequence::whereNull('employee_id')
-//     ->where('airport_id', $airport_id)
-//     ->where('date', $date)
-//     ->whereNotNull('sla_id')
-//     ->get();
 
-// foreach ($unassignedServices as $service) {
-//     $airline_id = $service->airline_id;
-//     $service_id = $service->slaService->airlineSla->service_id;
 
-//     $availableEmployee = $availableEmployees->first(function ($emp) use ($airline_id, $service_id) {
-//         return $emp->user->staffAirlineServices()
-//             ->where('airline_id', $airline_id)
-//             ->where('service_id', $service_id)
-//             ->exists();
-//     });
 
-//     if ($availableEmployee) {
-//         StaffSequence::where('id', $service->id)
-//             ->update(['employee_id' => $availableEmployee->id, 'row' => 0]);
 
-//         Log::info("Assigned employee ID {$availableEmployee->id} to unassigned service {$service_id}");
-//     }
-// }
 
-// Log::info("Employee assignment process completed.");
+
+
+
+
+
+
+
+        // // Step 1: Get all unassigned rows
+        // $getStaffSequencesLinesAll = StaffSequence::whereNull('employee_id')
+        //     ->where('airport_id', $airport_id)
+        //     ->where('date', $date)
+        //     ->whereNotNull('sla_id')
+        //     ->select('row')
+        //     ->groupBy('row')
+        //     ->get();
+
+        // if ($getStaffSequencesLinesAll->isEmpty()) {
+        //     Log::warning('No unassigned staff sequences found.');
+        //     return;
+        // }
+
+        // // Step 2: Fetch all active employees with valid services
+        // $availableEmployees = Employee::with('user.staffAirlineServices')
+        //     ->whereHas('user.staffAirlineServices', function ($query) use ($airport_id) {
+        //         $query->where('airport_id', $airport_id)->whereNotNull('service_id');
+        //     })
+        //     ->where('is_active', 1)
+        //     ->get();
+
+        // if ($availableEmployees->isEmpty()) {
+        //     Log::error('No available employees found.');
+        //     return;
+        // }
+
+        // Log::info('Total available employees: ' . count($availableEmployees));
+
+        // // Step 3: Assign employees to rows
+        // foreach ($getStaffSequencesLinesAll as $rowData) {
+        //     $getStaffSequencesLines = StaffSequence::whereNull('employee_id')
+        //         ->where('airport_id', $airport_id)
+        //         ->where('date', $date)
+        //         ->where('row', $rowData->row)
+        //         ->whereNotNull('sla_id')
+        //         ->get();
+
+        //     if ($getStaffSequencesLines->isEmpty()) {
+        //         continue;
+        //     }
+
+        //     $airline_id = $getStaffSequencesLines->first()->airline_id;
+
+        //     // Find a potential employee who can handle this row
+        //     $assignedEmployee = null;
+
+        //     foreach ($availableEmployees as $employee) {
+        //         $canHandleAllServices = true;
+
+        //         foreach ($getStaffSequencesLines as $sequence) {
+        //             if (!$employee->user->staffAirlineServices()
+        //                 ->where('airline_id', $airline_id)
+        //                 ->where('service_id', $sequence->slaService->airlineSla->service_id)
+        //                 ->exists()) {
+        //                 $canHandleAllServices = false;
+        //                 break;
+        //             }
+        //         }
+
+        //         if ($canHandleAllServices) {
+        //             $assignedEmployee = $employee;
+        //             break;
+        //         }
+        //     }
+
+        //     if ($assignedEmployee) {
+        //         foreach ($getStaffSequencesLines as $sequence) {
+        //             StaffSequence::where('id', $sequence->id)
+        //                 ->update(['employee_id' => $assignedEmployee->id, 'row' => 0]);
+        //         }
+
+        //         Log::info("Assigned employee ID {$assignedEmployee->id} to row {$rowData->row}");
+        //     }
+        // }
+
+        // // Step 4: Recheck unassigned services and assign available employees
+        // $unassignedServices = StaffSequence::whereNull('employee_id')
+        //     ->where('airport_id', $airport_id)
+        //     ->where('date', $date)
+        //     ->whereNotNull('sla_id')
+        //     ->get();
+
+        // foreach ($unassignedServices as $service) {
+        //     $airline_id = $service->airline_id;
+        //     $service_id = $service->slaService->airlineSla->service_id;
+
+        //     $availableEmployee = $availableEmployees->first(function ($emp) use ($airline_id, $service_id) {
+        //         return $emp->user->staffAirlineServices()
+        //             ->where('airline_id', $airline_id)
+        //             ->where('service_id', $service_id)
+        //             ->exists();
+        //     });
+
+        //     if ($availableEmployee) {
+        //         StaffSequence::where('id', $service->id)
+        //             ->update(['employee_id' => $availableEmployee->id, 'row' => 0]);
+
+        //         Log::info("Assigned employee ID {$availableEmployee->id} to unassigned service {$service_id}");
+        //     }
+        // }
+
+        // Log::info("Employee assignment process completed.");
 
 
 
