@@ -305,11 +305,11 @@
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">Station</th>
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">DEP
                         FLT No</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">TO</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">To</th>
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">STD</th>
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">ARR
                         FLT No</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">FROM</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">From</th>
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">STA</th>
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2"> A/C Reg</th>
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">A/C Type</th>

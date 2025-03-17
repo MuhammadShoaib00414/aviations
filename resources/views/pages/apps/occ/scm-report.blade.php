@@ -16,7 +16,7 @@
             <div class="row justify-content-center">
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
-                <div class="col mx-4 mt-4 ">
+                <div class="col me-4 mt-4 ">
                     <label class="mb-0 w-60px ms-2">Airline</label>
                     <select class="input rounded h-25px">
                         <option value="2">
