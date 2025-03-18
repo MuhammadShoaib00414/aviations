@@ -101,6 +101,7 @@ use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 
 
+use Illuminate\Http\Request;
 
 
 
@@ -712,6 +713,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/airline/delete-image/{id}', [AirlineController::class, 'deleteImage'])->name('airline.deleteImage');
 
     Route::name('admin.')->group(function () {
+        Route::get('pr/scrapper-weekly', function (Request $request) {
+            $request->merge([
+                'from_date' => '2025-03-18',
+                'to_date' => '2025-03-24',
+                'airline_id' => 49,
+                'departure' => 503,
+                'arrival' => 337,
+            ]);
+
+            return app(ScrapperController::class)->prScrapperWeekly($request);
+        })->name('prScrapperWeekly');
 
         Route::get('pr/scrapper',[ScrapperController::class,'prScrapper'])->name('getPrScrapper');
         Route::post('pr/scrapper',[ScrapperController::class,'prScrapperSubmit'])->name('prScrapperSubmit');

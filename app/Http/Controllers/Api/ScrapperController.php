@@ -34,6 +34,214 @@ class ScrapperController extends Controller
         return view('pages.apps.pr_scrapper.index',compact('airlines','airports','handling_airports'));
     }
 
+    function generateRandomString($length = 13) {
+        return str_pad(rand(1, 9), 1, '0', STR_PAD_LEFT) . substr(str_shuffle(str_repeat('0123456789', $length - 1)), 0, $length - 1);
+    }
+
+
+    public function prScrapperWeekly(Request $request)
+    {
+        set_time_limit(300);
+        $from_date  =   $request->from_date;
+        $to_date    =   $request->to_date;
+
+        $from_date = Carbon::parse($request->from_date); // Start date
+        $to_date = Carbon::parse($request->to_date);     // End date
+
+        $sundays = [];
+        $sundays[] = $from_date->format('m/d/Y'); // Always include the start date
+
+        // Find the first Sunday after the start date
+        $next_sunday = $from_date->copy()->next(Carbon::SUNDAY);
+
+        while ($next_sunday->lte($to_date)) {
+            $sundays[] = $next_sunday->format('m/d/Y');
+            $next_sunday->addWeek();
+        }
+        
+
+        $airline = "";
+        $airline_id =   $request->airline_id;
+        $getAirline     =   Airline::select('id','iata')->where('id',$airline_id)->first();
+        if (!empty($getAirline)) {
+            $airline    =   $getAirline->iata;
+        }
+
+        $arrival                =   "";
+        $arrival_timezone       =   0;
+        $arrival_airport_id     =   0;
+        if ($request->arrival == "LON") {
+            $arrival    =   $request->arrival;
+        } else {
+            $arrival_airport_id     =   $request->arrival;
+            $getArrivalAirport = Airport::select('id','iata_code','timezone')->where('id',$arrival_airport_id)->first();
+            if (!empty($getArrivalAirport)) {
+                $arrival    =   $getArrivalAirport->iata_code;
+                $arrival_timezone = $getArrivalAirport->timezone;
+            }
+        }
+
+        $departure              =   "";
+        $departure_timezone     =   0;
+        $departure_airport_id   =   0;
+        if ($request->departure == "LON") {
+            $departure    =   $request->departure;
+        } else {
+            $departure_airport_id     =   $request->departure;
+            $getDepAirport = Airport::select('id','iata_code','timezone')->where('id',$departure_airport_id)->first();
+            if (!empty($getDepAirport)) {
+                $departure    =   $getDepAirport->iata_code;
+                $departure_timezone = $getDepAirport->timezone;
+            }
+        }
+
+        $params     =   [
+            'airline_id'    =>  $airline_id,
+            'departure_airport_id' => $departure_airport_id,
+            'arrival_airport_id' => $arrival_airport_id,
+            'arrival_timezone'    =>  $arrival_timezone,
+            'departure_timezone'    =>  $departure_timezone,
+            'departure' =>  $departure,
+            'arrival'   =>  $arrival,
+            'lcy_id'    =>  499,
+            'lcy_timezone'  => 0.00,    
+            'lhr_id'    =>  503,
+            'lhr_timezone'  =>  0.00,  
+        ];
+        
+        $flights =  [];
+        $scraperRecords = [];
+        $scrapedDates = [];
+
+        $c = 1;
+        for ($i=0; $i < count($sundays); $i++) { 
+            $client = new Client(['cookies' => true]);
+            $d = Carbon::parse($sundays[$i]);
+            $p_date = $d->format('m/d/Y');
+            $params['date'] =   $d->format('Y-m-d');
+           
+            $postData = [
+                "departure" => $departure,
+                "arrival" => $arrival,
+                "date" => $p_date,
+                "sortby" => "departure",
+                "airline" => $airline,
+                "time" => "ANY",
+                "stops" => "nonstop",
+                "via" => "",
+                "specific_date" => "N",
+                "codeshare" => "N",
+                "interline" => "N",
+                "source_type" => "Desktop",
+                "source_url" => "https://www.passrider.com:443/reservations/advanced-search/",
+                "is_premium" => false,
+                "user_email" => "", 
+                "form_id" => "flight-search",
+                "ak_bib" => $this->generateRandomString(),
+                "ak_bfs" => $this->generateRandomString(),
+                "ak_bkpc" => 7,
+                "ak_bkp" => "101,133;111;82,64;103,129;98;101,37;91,4724;",
+                "ak_bmc" => "77;219,4519;10598,-219;92,591;84,2788;110,362;101,9932;90,5077;95,618;101,338;94,371;92,947;",
+                "ak_bmcc" => 12,
+                "ak_bmk" => 0,
+                "ak_bck"=> 0,
+                "ak_bmmc" => 12,
+                "ak_btmc" => 0,
+                "ak_bsc" => 6,
+                "ak_bte" => "",
+                "ak_btec" => 0,
+                "ak_bmm" => "2576,1456;931,1419;642,82;81,81;471,20;1090,9;2420,6;21,2;113,2;96,19;2329,238;2882,279;",
+                "ak_bib" => $this->generateRandomString(),
+                "ak_bfs" => $this->generateRandomString(),
+                "ak_bkpc" => 7,
+                "ak_bkp" => "101,133;111;82,64;103,129;98;101,37;91,4724;",
+                "ak_bmc" => "77;219,4519;10598,-219;92,591;84,2788;110,362;101,9932;90,5077;95,618;101,338;94,371;92,947;68,13516;",
+                "ak_bmcc" => 13,
+                "ak_bmk" => 0,
+                "ak_bck" => 0,
+                "ak_bmmc"=> 19,
+                "ak_btmc" => 0,
+                "ak_bsc" => 10,
+                "ak_bte" => "", 
+                "ak_btec" => 0,
+                "ak_bmm" => "2576,1456;931,1419;642,82;81,81;471,20;1090,9;2420,6;21,2;113,2;96,19;2329,238;2882,279;1842,385;262,47;31,1977;192,2976;230,953;271,365;114,2454;"
+            ];
+            $headers = [
+                'Content-Type' => 'application/x-www-form-urlencoded'
+            ];
+            try {
+                $client_response = $client->post("https://www.passrider.com/wp-content/plugins/passrider-flight-schedule/results.php", [
+                    'headers' => $headers,
+                    'form_params' => $postData
+                ]);
+
+                $htmlContent = $client_response->getBody()->getContents();
+                $crawler = new Crawler($htmlContent);
+
+                // echo "Call Scrapper ".$p_date.' '.$c++."<br>";
+
+                $headers = $crawler->filter('#pfs-flight-results tr:first-child th')
+                ->each(function ($node, $index) use (&$scrapedDates) { // Pass $scrapedDates by reference
+                    return $index >= 5 ? trim($node->text()) : null;
+                    // if (!is_null($r)) {
+                    //     if (!in_array($r, $scrapedDates)) {
+                    //         $scrapedDates[] = $r;
+                    //         return $r;
+                    //     }
+                    // }
+                });
+
+                $filteredHeaders = array_filter($headers, fn($value) => !is_null($value));
+                
+
+                $rows = $crawler->filter('#pfs-flight-results tr')->each(function ($node) use ($filteredHeaders) {
+                    $columns = $node->filter('td');
+                    // Skip rows that don't match the filtered header count
+                    if ($columns->count() < count($filteredHeaders)) {
+                        return null;
+                    }
+                    $records = $columns->each(function ($tdNode) {
+                        // Check if the <td> has the class 'flight-day'
+                        if ($tdNode->attr('class') && str_contains($tdNode->attr('class'), 'flight-day')) {
+                            return 1; // Return 1 if it has the class 'flight-day'
+                        }
+                        return trim($tdNode->text()); // Otherwise, return trimmed text
+                    });
+                    return $records;
+                });
+
+                $rows = array_filter($rows);
+                foreach ($rows as $key => $row) {
+                    foreach ($filteredHeaders as $key => $header) {
+                        $h_date = Carbon::createFromFormat('D M d', $header)->format('Y-m-d');
+                        
+                        // if ($h_date >= $from_date->format('Y-m-d') && $h_date <= $to_date->format('Y-m-d'))  {
+                            if (isset($row[$key]) && $row[$key] == 1) {
+                                $scraperRecords[]  =   [
+                                    'date'  =>  $h_date,
+                                    'departure' => trim($row[0]),
+                                    'arrival' => trim($row[1]),
+                                    'airline' => trim($row[4]),
+                                ];
+                            }
+                        // }
+                    }
+                }
+
+            } catch (\Exception $e) {
+                echo "Error: " . $e->getMessage();
+            }
+        }
+        // echo "<pre>";
+        // $scraperRecords = collect($scraperRecords)->unique(function ($flight) {
+        //     return $flight['date'].$flight['departure'].$flight['arrival'].$flight['airline'];
+        // })->values()->all();
+
+
+        dd($scraperRecords);
+
+    }
+
     public function prScrapperSubmit(Request $request)
     {
         $from_date  =   $request->from_date;
