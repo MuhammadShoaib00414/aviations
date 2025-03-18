@@ -4943,7 +4943,7 @@ class AirlineController extends Controller
 
                     // Check if the user has permission to delete
                     if (auth()->user()->can('Airline Delete')) {
-                        $actions .= '<a target="_blank" href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn w-45px h-25px rounded-end" id="AirlineDelete" style=" padding:1px 4px;line-height:2;color:white;">Delete</a>';
+                        $actions .= '<a href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn w-45px h-25px rounded-end" id="AirlineDelete" style=" padding:1px 4px;line-height:2;color:white;">Delete</a>';
                     }
 
                     $actions .= '</div>';

@@ -46,11 +46,11 @@
         <form id="optFilterForm">
             <div class="card my-2">
                 <div class="card-body py-3 px-5">
-                    <div class="row justify-content-center">
+                    <div class="row">
                         <h4 class="text-muted">Filter Criteria</h4>
                         <hr class="m-0">
-                        <div class="col mx-4 mt-4 ">
-                            <label class="mb-0 w-60px">Airline</label>
+                        <div class="col-lg-2 col-sm-6 mt-4 ">
+                            <label class="mb-0 w-60px ms-2">Airline</label>
                             <select autocomplete="off" class="input rounded" name="airline[]" data-close-on-select="false"
                                     data-placeholder="Select Options" data-allow-clear="true" id="airline" multiple="multiple">
                                 <option value="select-all" class="airline-option">select all</option>
@@ -65,8 +65,8 @@
 
                         </div>
 
-                        <div class="col mx-4 mt-4  ">
-                            <label class="mb-0 w-60px">Airport</label>
+                        <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
+                            <label class="mb-0 w-60px ms-2">Airport</label>
                             <select class="input rounded h-25px" id="airport" name="airport[]"
                                     data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
                                     multiple="multiple">
@@ -80,7 +80,7 @@
                             </select>
 
                         </div>
-                        <div class="col-lg-2 col-sm-6 mt-4  ">
+                        <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
                             <label class="mb-0 w-60px ms-2">Type</label>
                             <select class="input rounded h-25px type" name="type">
                                 <option value="All" selected>All</option>
@@ -100,46 +100,28 @@
                                        id="fromDate" disabled>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-sm-6 mt-4   ">
+                        <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
                             <label class="my-0 ms-2">To </label>
                             <input type="text" class="datepicker input rounded h-25px" id="toDate" name="date_to"
                                    disabled>
                         </div>
 
-{{--                        <div class="col-lg-2 col-sm-6 mt-4 ">--}}
-{{--                            <label class="mb-0 w-60px">Sector</label>--}}
-{{--                            <select class="input rounded h-25px ms-2 multiselect" name="itinerary[]" id="itern" multiple>--}}
-{{--                                @foreach ($itineraries as $item)--}}
-{{--                                    <option value="{{ $item }}">{{ $item }}</option>--}}
-{{--                                @endforeach--}}
-{{--                            </select>--}}
 
-{{--                        </div>--}}
 
                     </div>
 
                     <div class="row ">
-
-
-                        <div class="col-lg-2 col-sm-6 mt-4  ">
+                        <div class="col-lg-2 col-sm-6 mt-4">
                             <div>
-                                <label class=" fs-7 my-0 ms-2">Year</label>
+                                <label class=" fs-7 my-0 ms-2">Period</label>
                             </div>
-                            <?php
-                            $currentYear = date('Y');
-                            ?>
-                            <div class="d-flex align-items-center gap-2">
-                                <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
-                                       id="fromToRadioyear" checked>
-                                <select name="year" id="yearSelect" class="input rounded h-25px">
-                                    <option value="" selected disabled>Select Year</option>
-                                    @for ($year = $currentYear; $year >= 2018; $year--)
-                                        <option value="{{ $year }}">{{ $year }}</option>
-                                    @endfor
+                            <div class="d-flex">
+                                <select id="periodSelect" name="period" class="input rounded h-25px">
+                                    <option value="" selected disabled>Select Period</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-sm-6 mt-4  ">
+                        <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
                             <div>
                                 <label class=" fs-7 my-0 ms-2">Month</label>
                             </div>
@@ -162,13 +144,21 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-sm-6 mt-4">
+                        <div class="col-lg-2 col-sm-6 mt-4  ">
                             <div>
-                                <label class=" fs-7 my-0 ms-2">Period</label>
+                                <label class=" fs-7 my-0 ms-lg-9">Year</label>
                             </div>
-                            <div class="d-flex">
-                                <select id="periodSelect" name="period" class="input rounded h-25px">
-                                    <option value="" selected disabled>Select Period</option>
+                            <?php
+                            $currentYear = date('Y');
+                            ?>
+                            <div class="d-flex align-items-center gap-2">
+                                <input type="radio" name="dateToggle" class="form-check-input w-17px h-15px mt-1-3"
+                                       id="fromToRadioyear" checked>
+                                <select name="year" id="yearSelect" class="input rounded h-25px">
+                                    <option value="" selected disabled>Select Year</option>
+                                    @for ($year = $currentYear; $year >= 2018; $year--)
+                                        <option value="{{ $year }}">{{ $year }}</option>
+                                    @endfor
                                 </select>
                             </div>
                         </div>
@@ -236,7 +226,7 @@
             </button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+            <button class="nav-link top-button pt-0 pb-1 ms-2 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
                     data-bs-toggle="tab" id="service_sla" href="#delayedflights" aria-selected="false" role="tab"
                     tabindex="-1">
                 Delayed Flights

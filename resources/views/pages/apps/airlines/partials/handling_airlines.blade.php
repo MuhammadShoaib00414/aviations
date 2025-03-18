@@ -43,13 +43,7 @@
         </a>
     </li>
     @endCan
-
-
-
 </ul>
-
-
-
 <div class="tab-content mb-2">
     <div class="tab-pane fade show active" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
         @include('pages.apps.airlines.partials.airline.airline_operator')
