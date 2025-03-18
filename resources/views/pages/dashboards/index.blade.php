@@ -23,7 +23,7 @@
     <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
     <script src="assets/plugins/global/plugins.bundle.js"></script> --}}
     <div class="card-toolbar justify-content-end d-flex px-8 pb-6">
-        <input class="border-0 bg-light fs-8" placeholder="Pick date rage" id="kt_daterangepicker_4"/>
+        <input class="border-0 bg-light fs-8 cursor-pointer" placeholder="Pick date rage" id="kt_daterangepicker_4"/>
 
         <i class="ki-duotone ki-calendar-8 fs-1 me-0"><span class="path1"></span><span
                 class="path2"></span><span class="path3"></span><span class="path4"></span><span

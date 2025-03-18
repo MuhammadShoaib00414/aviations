@@ -753,6 +753,14 @@ input[type="file"]::file-selector-button {
 .flightwatchTab.active {
     background-color: #cde7ff !important;
 }
+.lightwatchTab {
+    background-color: #cde7ff;
+    border-top: 3px solid #cde7ff !important;
+    border-radius: 0.275rem !important;
+}
+.lightwatchTab.active {
+    background-color: #cde7ff !important;
+}
 .menu-sub-indention .menu-sub:not([data-popper-placement]) {
     margin-left: 0rem !important;
 }
@@ -1067,11 +1075,11 @@ table.dataTable thead > tr > th.sorting {
 .w-285px {
     width: 285px;
 }
-.w-17px {
-    width: 17px;
-}
 .w-18px {
     width: 18px;
+}
+.w-17px {
+    width: 17px;
 }
 .w-170px {
     width: 170px;
@@ -1340,6 +1348,6 @@ div.dataTables_wrapper div.dataTables_filter label {
 .airline-option {
     width: 220px;
 }
-.nav.nav-tabs.nav-line-tabs:first-child {
-    margin-left: 0px !important;
+.nav-tabs .nav-item-inner:first-child .nav-link {
+    margin-left: 0 !important;
 }

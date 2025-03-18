@@ -200,7 +200,7 @@
         </div>
         <div class="card-footer p-3">
             <div class="col-sm-12 mt-1 ">
-                <div class="d-flex justify-content-end pe-6">
+                <div class="d-flex justify-content-end pe-2">
                     <button type="submit" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
                         Reset
                  <i class="fa-refresh  fa-solid"></i>   </button>
@@ -280,7 +280,7 @@
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
-                    <div class="d-flex justify-content-end exportBtns pe-9">
+                    <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
@@ -510,7 +510,7 @@
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
-                    <div class="d-flex justify-content-end exportBtns pe-9">
+                    <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
@@ -591,7 +591,7 @@
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
-                    <div class="d-flex justify-content-end exportBtns pe-9">
+                    <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
@@ -709,7 +709,7 @@
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
-                    <div class="d-flex justify-content-end exportBtns pe-9">
+                    <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
