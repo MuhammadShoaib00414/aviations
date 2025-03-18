@@ -145,10 +145,11 @@ class RosterController extends Controller
     public function index(Request $request)
     {
 
+       set_time_limit(0);
         if (!\Auth::user()->can('Staff Roster')) {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
-
+       
         $conditions = Condition::all();
         $flights = Flight::all();
         $employees = Employee::with(['user.airport'])->get();
@@ -187,7 +188,7 @@ class RosterController extends Controller
                 'roster_service_employee.airline_id'
 
             )->where('roster_service_employee.roster_type_id', 2)->get();
-
+          
         // Check if the encrypted key is present in the request
         $decryptedId = null;
         if ($request->has('key')) {
@@ -236,6 +237,7 @@ class RosterController extends Controller
                 abort(404, 'Invalid key.');
             }
         }
+      
         if ($request->has('staff-list')) {
             try {
                 // dd('sa');
