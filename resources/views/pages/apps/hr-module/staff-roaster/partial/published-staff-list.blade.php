@@ -240,8 +240,8 @@
                                                                 ? \Carbon\Carbon::parse($flight->sta)
                                                                 : \Carbon\Carbon::parse($flight->std);
 
-                                                        $depReportTime = intval($service->dep_report_time);
-                                                        $depReleaseTime = intval($service->dep_release_time);
+                                                        $depReportTime = $service ? intval($service->dep_report_time) : 0;
+                                                        $depReleaseTime = $service ? intval($service->dep_release_time) : 0;
                                                         $depReportInterval = CarbonInterval::minutes($depReportTime);
 
                                                         $startTime = $flightsArrivalTime
@@ -441,42 +441,29 @@
                                                                                     $roster->service->service_id,
                                                                                 )
                                                                                 ->first();
-                                                                            $flightsArrivalTime =
-                                                                                $service &&
-                                                                                $service->arrival_service == 1
-                                                                                    ? \Carbon\Carbon::parse(
-                                                                                        $flight->sta,
-                                                                                    )
-                                                                                    : \Carbon\Carbon::parse(
-                                                                                        $flight->std,
-                                                                                    );
-                                                                            $depReportTime = intval(
-                                                                                $service->dep_report_time,
-                                                                            );
-                                                                            $depReleaseTime = intval(
-                                                                                $service->dep_release_time,
-                                                                            );
-                                                                            $depReportInterval = CarbonInterval::minutes(
-                                                                                $depReportTime,
-                                                                            );
-                                                                            $startTime = $flightsArrivalTime
-                                                                                ->copy()
-                                                                                ->sub($depReportInterval);
-                                                                            $endTime =
-                                                                                $depReleaseTime && $depReleaseTime != 0
-                                                                                    ? $flightsArrivalTime
-                                                                                        ->copy()
-                                                                                        ->addMinutes($depReleaseTime)
-                                                                                    : $flightsArrivalTime;
-                                                                            $durationDifference =
-                                                                                $startTime && $endTime
-                                                                                    ? $endTime
-                                                                                        ->diff($startTime)
-                                                                                        ->format('%H:%I')
-                                                                                    : 'N/A';
+                                                                            $flightsArrivalTime = 
+                                                                                $service && $service->arrival_service == 1
+                                                                                    ? \Carbon\Carbon::parse($flight->sta)
+                                                                                    : \Carbon\Carbon::parse($flight->std);
+                                                                                    
+                                                                            $depReportTime = $service ? intval($service->dep_report_time) : 0;
+                                                                            $depReleaseTime = $service ? intval($service->dep_release_time) : 0;
+                                                                            
+                                                                            $depReportInterval = CarbonInterval::minutes($depReportTime);
+                                                                            $startTime = $flightsArrivalTime->copy()->sub($depReportInterval);
+                                                                            
+                                                                            $endTime = $depReleaseTime && $depReleaseTime != 0
+                                                                                ? $flightsArrivalTime->copy()->addMinutes($depReleaseTime)
+                                                                                : $flightsArrivalTime;
+                                                                                
+                                                                            $durationDifference = $startTime && $endTime
+                                                                                ? $endTime->diff($startTime)->format('%H:%I')
+                                                                                : 'N/A';
+                                                                                
                                                                             $formattedStartTime = $startTime
                                                                                 ? $startTime->format('j-M-y H:i')
                                                                                 : 'N/A';
+                                                                                
                                                                             $formattedEndTime = $endTime
                                                                                 ? $endTime->format('j-M-y H:i')
                                                                                 : 'N/A';
@@ -500,7 +487,7 @@
                                                                                 class="d-flex text-center">
                                                                                 <p class="mb-0 w-100px">
                                                                                     {{ $flightsArrivalTime->format('d M y H:i') }}
-                                                                                    @if ($service->arrival_service == 1)
+                                                                                    @if ($service?->arrival_service == 1)
                                                                                 </p>
                                                                                 <div
                                                                                     class="lightBlueBtn w-30px h-15px text-center">
