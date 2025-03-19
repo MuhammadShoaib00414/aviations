@@ -715,11 +715,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::name('admin.')->group(function () {
         Route::get('pr/scrapper-weekly', function (Request $request) {
             $request->merge([
-                'from_date' => '2025-03-18',
-                'to_date' => '2025-03-24',
+                'from_date' => '2025-03-19',
+                'to_date' => '2025-03-23',
                 'airline_id' => 49,
-                'departure' => 503,
-                'arrival' => 337,
+                'departure' => 503, //LHR
+                'arrival' => 337, //FRA
             ]);
 
             return app(ScrapperController::class)->prScrapperWeekly($request);

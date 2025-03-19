@@ -218,8 +218,15 @@
         </form>
 
         <div class="card-body" id="tableView" style="display: none;">
-            <div class="d-flex justify-content-end">
-                <button type="button" class="submitButton" id="saveScrapperDate">Save</button>
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 id="scrapperCounts" class="text-danger"></h3>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex justify-content-end">
+                        <button type="button" class="submitButton" id="saveScrapperDate">Save</button>
+                    </div>
+                </div>
             </div>
 
             <div class="data-table table-responsive">
@@ -258,7 +265,8 @@
                     },
 	                success: function(response) {
                         $("#tableView").css("display", "block");
-                        tableData = response;
+                        tableData = response.flights;
+                        $("#scrapperCounts").text("Total scrapper hits: " + response.scrapper_hits);
                         loadTable();
                         // renderFlashMessage();
                         $('#loader').hide();
