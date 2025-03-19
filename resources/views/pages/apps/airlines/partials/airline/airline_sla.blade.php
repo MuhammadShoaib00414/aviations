@@ -3897,19 +3897,32 @@
                     }
 
                     if (flag == true) {
-                        // var form_fields = $(this).serializeArray();
 
+                        let aircraftTypeArray = {};
+                        $("select[name^='aircraft_type_id']").each(function (index) {
+                            let selectedValues = $(this).val();
+                            if (selectedValues && selectedValues.length > 0) {
+                                aircraftTypeArray[index] = selectedValues; // Maintain proper index
+                            }
+                        });
                         $.ajax({
                             url: "{{ route('admin.airline.sla-service.configSubmit') }}",
                             method: 'POST',
-                            // data: form_fields,
-
                             data: {
                                 _token: "{{ csrf_token() }}",
 
                                 type: type_val,
                                 airline_sla_service_id : $('#airline_sla_service_id').val(),
-                                aircraft_type_id: $('#aircraft_type_id').val(),
+                                aircraft_type_id: (function () {
+                                    let aircraftTypeArray = {};
+                                    $("select[name^='aircraft_type_id']").each(function (index) {
+                                        let selectedValues = $(this).val();
+                                        if (selectedValues && selectedValues.length > 0) {
+                                            aircraftTypeArray[index] = selectedValues;
+                                        }
+                                    });
+                                    return aircraftTypeArray;
+                                })(),
                                 body_type: $('input[name="body_type"]:checked').val(),
                                 booked_load: $('#booked_load').val(),
 
