@@ -33,11 +33,9 @@
             <th style="font-size: 16px;"><strong>Flight Handling Report (FHR)</strong></th>
         </tr>
         <tr></tr>
-        <tr></tr>
         <tr>
             <th></th>
             <th colspan="3"></th>
-
             <th>Flight No</th>
             <td><strong>{{ $flight->flight_info }}</strong></td>
             <th>Date</th>
@@ -46,8 +44,6 @@
             <th>Airport</th>
             <td><strong>{{ $flight->departureAirport->iata_code ?? '' }}</strong></td>
         </tr>
-        <tr></tr>
-
     </thead>
     <tbody>
         <!-- Add your table body content here -->
@@ -59,10 +55,10 @@
     <thead>
         <tr>
             <th></th>
-            <th colspan="4"><Strong>FLIGHTS INFORMATION</Strong></th>
+            <th colspan="4" style="text-align: center"><Strong>FLIGHT INFORMATION</Strong></th>
             <th></th>
-            <th colspan="6">
-                <strong>PAX</strong>
+            <th colspan="7" style="text-align: center">
+                <strong>PASSENGER INFORMATION</strong>
             </th>
         </tr>
 
@@ -150,8 +146,6 @@
 
         </tr>
 
-
-<tr></tr>
 
         <tr>
             <th></th>
@@ -509,7 +503,7 @@
                     $flight_datetime = date('Y-m-d', strtotime($flight_inbound->flight_datetime));
                     $sta = $flight_inbound->sta ? date('Y-m-d', strtotime($flight_inbound->sta)) : '';
                 @endphp
-                <td>SIBT | STA</td>
+                <td >SIBT | STA</td>
                 <td>
                     @if ($flight_datetime == $sta)
                         {{ $flight_inbound->sta ? date('H:i', strtotime($flight_inbound->sta)) : '' }}
@@ -521,7 +515,7 @@
 
             {{-- STD OUTBOUND FLIGHT --}}
             @if (!empty($outbound_pairing_flight))
-                <td>SOBT | STD</td>
+                <td>SOBT  | STD</td>
                 <td>
                     @php
                         $flight_outbound = \App\Models\Admin\Flight::find($outbound_pairing_flight->flight_id);
@@ -620,7 +614,7 @@
                     $flight_datetime = date('Y-m-d', strtotime($flight_inbound->flight_datetime));
                     $ata = $flight_inbound->ata ? date('Y-m-d', strtotime($flight_inbound->ata)) : '';
                 @endphp
-                <td>AIBT | ATA</td>
+                <td>AIBT  | ATA</td>
                 <td>
                     @if ($flight_datetime == $ata)
                         {{ $flight_inbound->ata ? date('H:i', strtotime($flight_inbound->ata)) : '' }}
@@ -636,7 +630,7 @@
                 @php
                     $flight_outbound = \App\Models\Admin\Flight::find($outbound_pairing_flight->flight_id);
                 @endphp
-                <td>ATOT | ABN</td>
+                <td>ATOT  | ABN</td>
                 <td style="color: red;">
                     {{ $flight_outbound->abn ? date('H:i', strtotime($flight_outbound->abn)) : '' }}
                 </td>
@@ -823,15 +817,12 @@
 </table>
 <table>
     <thead>
-        <tr></tr>
-        <tr></tr>
         <tr>
             <th></th>
-            <th colspan="4"> <strong>PTS</strong></th>
+            <th colspan="4" style="text-align: center"> <strong>PTS</strong></th>
             <th></th>
-            <th colspan="4"> <strong>STAFF</strong></th>
+            <th colspan="7" style="text-align: center"> <strong>STAFF</strong></th>
         </tr>
-        <tr></tr>
     </thead>
     @php
         $sortedStaffs = $staffs
@@ -871,9 +862,10 @@
             {{-- STAFF NAME --}}
 
             @if (!empty($sortedStaffs) && isset($sortedStaffs[0]))
-                <td colspan="2">{{ $sortedStaffs[0]['abbr'] }}</td>
+                <td colspan="1">{{ $sortedStaffs[0]['abbr'] }}</td>
                 @if (isset($staff_option) && $staff_option->field_name === 'name')
-                    <td colspan="9">{{ $sortedStaffs[0]['employees']->implode(', ') }}</td>
+                <td colspan="1" style="text-align: center">{{ $sortedStaffs[0]['employee_count'] }}</td>
+                    <td colspan="5">{{ $sortedStaffs[0]['employees']->implode(' , ') }}</td>
                 @else
                     <td colspan="9">{{ $sortedStaffs[0]['employee_count'] }}</td>
                 @endif
@@ -900,20 +892,22 @@
                     @endif
                 @endforeach --}}
                 @if (!empty($sortedStaffs) && isset($sortedStaffs[1]))
-                    <td colspan="2">{{ $sortedStaffs[1]['abbr'] }}</td>
+                    <td colspan="1">{{ $sortedStaffs[1]['abbr'] }}</td>
                     @if (isset($staff_option) && $staff_option->field_name === 'name')
-                        <td colspan="9">{{ $sortedStaffs[1]['employees']->implode(', ') }}</td>
+                        <td colspan="1" style="text-align: center">{{ $sortedStaffs[1]['employee_count'] }}</td>
+                        <td colspan="5">{{ $sortedStaffs[1]['employees']->implode(' , ') }}</td>
                     @else
-                        <td colspan="9">{{ $sortedStaffs[1]['employee_count'] }}</td>
+                        <td colspan="5">{{ $sortedStaffs[1]['employee_count'] }}</td>
                     @endif
                 @endif
             </tr>
         @else
             <td colspan="5"></td>
             @if (!empty($sortedStaffs) && isset($sortedStaffs[1]))
-                <td colspan="2">{{ $sortedStaffs[1]['abbr'] }}</td>
+                <td colspan="1">{{ $sortedStaffs[1]['abbr'] }}</td>
                 @if (isset($staff_option) && $staff_option->field_name === 'name')
-                    <td colspan="9">{{ $sortedStaffs[1]['employees']->implode(', ') }}</td>
+                <td colspan="1" style="text-align: center">{{ $sortedStaffs[1]['employee_count'] }}</td>
+                <td colspan="5">{{ $sortedStaffs[1]['employees']->implode(' , ') }}</td>
                 @else
                     <td colspan="9">{{ $sortedStaffs[1]['employee_count'] }}</td>
                 @endif
@@ -929,21 +923,23 @@
                 </td>
                 <td></td>
                 @if (!empty($sortedStaffs) && isset($sortedStaffs[2]))
-                    <td colspan="2">{{ $sortedStaffs[2]['abbr'] }}</td>
+                    <td colspan="1">{{ $sortedStaffs[2]['abbr'] }}</td>
                     @if (isset($staff_option) && $staff_option->field_name === 'name')
-                        <td colspan="9">{{ $sortedStaffs[2]['employees']->implode(', ') }}</td>
+                        <td colspan="1" style="text-align: center">{{ $sortedStaffs[2]['employee_count'] }}</td>
+                        <td colspan="5">{{ $sortedStaffs[2]['employees']->implode(' , ') }}</td>
                     @else
-                        <td colspan="9">{{ $sortedStaffs[2]['employee_count'] }}</td>
+                        <td colspan="5">{{ $sortedStaffs[2]['employee_count'] }}</td>
                     @endif
                 @endif
             </tr>
         @else
             @if (!empty($sortedStaffs) && isset($sortedStaffs[2]))
-                <td colspan="2">{{ $sortedStaffs[2]['abbr'] }}</td>
+                <td colspan="1">{{ $sortedStaffs[2]['abbr'] }}</td>
                 @if (isset($staff_option) && $staff_option->field_name === 'name')
-                    <td colspan="9">{{ $sortedStaffs[2]['employees']->implode(', ') }}</td>
+                    <td colspan="1" style="text-align: center">{{ $sortedStaffs[2]['employee_count'] }}</td>
+                    <td colspan="5">{{ $sortedStaffs[2]['employees']->implode(' , ') }}</td>
                 @else
-                    <td colspan="9">{{ $sortedStaffs[2]['employee_count'] }}</td>
+                    <td colspan="5">{{ $sortedStaffs[2]['employee_count'] }}</td>
                 @endif
             @endif
         @endif
@@ -957,21 +953,23 @@
                 </td>
                 <td></td>
                 @if (!empty($sortedStaffs) && isset($sortedStaffs[3]))
-                    <td colspan="2">{{ $sortedStaffs[3]['abbr'] }}</td>
+                    <td colspan="1">{{ $sortedStaffs[3]['abbr'] }}</td>
                     @if (isset($staff_option) && $staff_option->field_name === 'name')
-                        <td colspan="9">{{ $sortedStaffs[3]['employees']->implode(', ') }}</td>
+                    <td colspan="1" style="text-align: center">{{ $sortedStaffs[3]['employee_count'] }}</td>
+                        <td colspan="5">{{ $sortedStaffs[3]['employees']->implode(' , ') }}</td>
                     @else
-                        <td colspan="9">{{ $sortedStaffs[3]['employee_count'] }}</td>
+                        <td colspan="5">{{ $sortedStaffs[3]['employee_count'] }}</td>
                     @endif
                 @endif
             </tr>
         @else
             @if (!empty($sortedStaffs) && isset($sortedStaffs[3]))
-                <td colspan="2">{{ $sortedStaffs[3]['abbr'] }}</td>
+                <td colspan="1">{{ $sortedStaffs[3]['abbr'] }}</td>
                 @if (isset($staff_option) && $staff_option->field_name === 'name')
-                    <td colspan="9">{{ $sortedStaffs[3]['employees']->implode(', ') }}</td>
+                <td colspan="1" style="text-align: center">{{ $sortedStaffs[3]['employee_count'] }}</td>
+                    <td colspan="5">{{ $sortedStaffs[3]['employees']->implode(' , ') }}</td>
                 @else
-                    <td colspan="9">{{ $sortedStaffs[3]['employee_count'] }}</td>
+                    <td colspan="5">{{ $sortedStaffs[3]['employee_count'] }}</td>
                 @endif
             @endif
         @endif
@@ -985,11 +983,12 @@
                 </td>
                 <td></td>
                 @if (!empty($sortedStaffs) && isset($sortedStaffs[4]))
-                    <td colspan="2">{{ $sortedStaffs[4]['abbr'] }}</td>
+                    <td colspan="1">{{ $sortedStaffs[4]['abbr'] }}</td>
                     @if (isset($staff_option) && $staff_option->field_name === 'name')
-                        <td colspan="9">{{ $sortedStaffs[4]['employees']->implode(', ') }}</td>
+                        <td colspan="1" style="text-align: center">{{ $sortedStaffs[4]['employee_count'] }}</td>
+                        <td colspan="5">{{ $sortedStaffs[4]['employees']->implode(' , ') }}</td>
                     @else
-                        <td colspan="9">{{ $sortedStaffs[4]['employee_count'] }}</td>
+                        <td colspan="5">{{ $sortedStaffs[4]['employee_count'] }}</td>
                     @endif
                 @endif
             </tr>
@@ -997,7 +996,7 @@
             @if (!empty($sortedStaffs) && isset($sortedStaffs[4]))
                 <td colspan="2">{{ $sortedStaffs[4]['abbr'] }}</td>
                 @if (isset($staff_option) && $staff_option->field_name === 'name')
-                    <td colspan="9">{{ $sortedStaffs[4]['employees']->implode(', ') }}</td>
+                    <td colspan="9">{{ $sortedStaffs[4]['employees']->implode(' , ') }}</td>
                 @else
                     <td colspan="9">{{ $sortedStaffs[4]['employee_count'] }}</td>
                 @endif
@@ -1013,21 +1012,23 @@
                 </td>
                 <td></td>
                 @if (!empty($sortedStaffs) && isset($sortedStaffs[5]))
-                    <td colspan="2">{{ $sortedStaffs[5]['abbr'] }}</td>
+                    <td colspan="1">{{ $sortedStaffs[5]['abbr'] }}</td>
                     @if (isset($staff_option) && $staff_option->field_name === 'name')
-                        <td colspan="9">{{ $sortedStaffs[5]['employees']->implode(', ') }}</td>
+                    <td colspan="1" style="text-align: center">{{ $sortedStaffs[5]['employee_count'] }}</td>
+                        <td colspan="5">{{ $sortedStaffs[5]['employees']->implode(' , ') }}</td>
                     @else
-                        <td colspan="9">{{ $sortedStaffs[5]['employee_count'] }}</td>
+                        <td colspan="5">{{ $sortedStaffs[5]['employee_count'] }}</td>
                     @endif
                 @endif
             </tr>
         @else
             @if (!empty($sortedStaffs) && isset($sortedStaffs[5]))
-                <td colspan="2">{{ $sortedStaffs[5]['abbr'] }}</td>
+                <td colspan="1">{{ $sortedStaffs[5]['abbr'] }}</td>
                 @if (isset($staff_option) && $staff_option->field_name === 'name')
-                    <td colspan="9">{{ $sortedStaffs[5]['employees']->implode(', ') }}</td>
+                    <td colspan="1" style="text-align: center">{{ $sortedStaffs[5]['employee_count'] }}</td>
+                    <td colspan="5">{{ $sortedStaffs[5]['employees']->implode(' , ') }}</td>
                 @else
-                    <td colspan="9">{{ $sortedStaffs[5]['employee_count'] }}</td>
+                    <td colspan="5">{{ $sortedStaffs[5]['employee_count'] }}</td>
                 @endif
             @endif
         @endif
@@ -1041,11 +1042,12 @@
                 </td>
                 <td></td>
                 @if (!empty($sortedStaffs) && isset($sortedStaffs[6]))
-                    <td colspan="2">{{ $sortedStaffs[6]['abbr'] }}</td>
+                    <td colspan="1">{{ $sortedStaffs[6]['abbr'] }}</td>
                     @if (isset($staff_option) && $staff_option->field_name === 'name')
-                        <td colspan="9">{{ $sortedStaffs[6]['employees']->implode(', ') }}</td>
+                    <td colspan="1" style="text-align: center">{{ $sortedStaffs[6]['employee_count'] }}</td>
+                        <td colspan="5">{{ $sortedStaffs[6]['employees']->implode(' , ') }}</td>
                     @else
-                        <td colspan="9">{{ $sortedStaffs[6]['employee_count'] }}</td>
+                        <td colspan="5">{{ $sortedStaffs[6]['employee_count'] }}</td>
                     @endif
                 @endif
             </tr>
@@ -1055,11 +1057,12 @@
                 @if (!empty($sortedStaffs) && isset($sortedStaffs[6]))
                     <td colspan="4"></td>
                     <td></td>
-                    <td colspan="2">{{ $sortedStaffs[6]['abbr'] }}</td>
+                    <td colspan="1">{{ $sortedStaffs[6]['abbr'] }}</td>
                     @if (isset($staff_option) && $staff_option->field_name === 'name')
-                        <td colspan="9">{{ $sortedStaffs[6]['employees']->implode(', ') }}</td>
+                    <td colspan="1" style="text-align: center">{{ $sortedStaffs[6]['employee_count'] }}</td>
+                        <td colspan="5">{{ $sortedStaffs[6]['employees']->implode(' , ') }}</td>
                     @else
-                        <td colspan="9">{{ $sortedStaffs[6]['employee_count'] }}</td>
+                        <td colspan="5">{{ $sortedStaffs[6]['employee_count'] }}</td>
                     @endif
                 @endif
             </tr>
@@ -1069,14 +1072,12 @@
 
 <table>
     <thead>
-        <tr></tr>
         <tr>
             <th></th>
-            <th colspan="4"><strong>Other</strong></th>
+            <th colspan="4" style="text-align: center"><strong>Other</strong></th>
             <th></th>
-            <th><strong>Check-In / Boarding</strong></th>
+            <th colspan="7" style="text-align: center"><strong>Check-In &amp; Boarding</strong></th>
         </tr>
-        <tr></tr>
     </thead>
     <tbody>
         <tr>
@@ -1285,12 +1286,11 @@
 <table>
     <thead>
         <tr></tr>
-        <tr></tr>
         <tr>
             <th></th>
-            <th colspan="4"><strong>RAMP</strong></th>
+            <th colspan="4" style="text-align: center"><strong>RAMP</strong></th>
             <th></th>
-            <th colspan="7"><strong>Graph</strong></th>
+            <th colspan="7" style="text-align: center"><strong>Graph</strong></th>
         </tr>
     </thead>
     <tbody>
@@ -1659,12 +1659,11 @@
 <table style="border: 1px solid black; border-collapse: collapse;">
     <thead>
         <tr></tr>
-        <tr></tr>
         <tr>
             <th></th>
-            <th colspan="16" style="border: 1px solid black;">
-                <strong>Feedback - Check-In / Gate /
-                    Ramp / Other</strong>
+            <th colspan="12" style="text-align: center">
+                <strong>Feedback - Check-In , Gate ,
+                    Ramp , Other</strong>
             </th>
         </tr>
     </thead>
@@ -1681,7 +1680,7 @@
 
             @php
                 // Split text into chunks of approx 100 characters (adjust as needed)
-                $chunks = str_split($record->value, 150);
+                $chunks = str_split($record->value, 155);
             @endphp
 
             @foreach ($chunks as $chunk)
