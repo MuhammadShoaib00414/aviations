@@ -8,6 +8,7 @@
     color: red !important;
 }
 </style>
+
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -200,8 +201,12 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Assigned By</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off"
-                                    class="input rounded" value="" name="assigned_by">     
+                                    {{-- <input required="" type="text" autocomplete="off"
+                                    class="input rounded" value="" name="assigned_by">      --}}
+                                    <select name="assigned_by" id="">
+                                        <option value="Ammar Ahmed">Ammar Ahmed</option>
+                                        <option value="Waqar Ahmed">Waqar Ahmed</option>
+                                    </select>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
