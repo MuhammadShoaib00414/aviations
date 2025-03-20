@@ -112,7 +112,7 @@
                         @csrf
                         <div class="row mt-4">
                             <div class="col-lg-2 mt-2 col-sm-6 d-flex mt-2">
-                                <div class="w-60px mt-0">
+                                <div class="w-80px mt-0 text-end pe-3">
                                     Airport
                                 </div>
                                 <div class="input-group">
@@ -128,7 +128,7 @@
                                 </div>
                             </div>
                             <div class="col-lg-2 mt-2 col-sm-6 d-flex mt-2">
-                                <div class="w-60px mt-0">
+                                <div class="w-90px mt-0 text-end pe-3">
                                     Airline
                                 </div>
                                 <div class="input-group">
@@ -148,7 +148,7 @@
                                 </div>
                             </div>
                             <div class="col-lg-2 mt-2 col-sm-6 d-flex">
-                                <div class="w-60px mt-0">
+                                <div class="w-60px mt-0 text-end pe-3">
                                     From
                                 </div>
                                 <div class="input-group">
@@ -157,7 +157,7 @@
                                 </div>
                             </div>
                             <div class="col-lg-2 mt-2 col-sm-6 d-flex">
-                                <div class="w-60px mt-0">
+                                <div class="w-60px mt-0 text-end pe-3">
                                     To
                                 </div>
                                 <div class="input-group">
@@ -415,7 +415,7 @@
                             </li>
                         @endforeach
                     </ul>
-                    <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+                    <ul class="nav nav-tabs nav-line-tabs mb-3 ps-5" role="tablist">
                         <li class="nav-item-inner ms-2" role="presentation">
                             <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative active"
                                 role="tab" aria-selected="true" href="#List" data-bs-toggle="tab">
@@ -442,7 +442,7 @@
                     <div class="tab-content">
                         <div class="tab-pane fade show active" id="List" role="tabpanel"
                             aria-labelledby="flightsTab-tab">
-                            <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 px-lg-4 fw-medium ">
+                            <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 ms-6 px-lg-4 fw-medium ">
                                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                                 Add New Duty
                             </button>
@@ -696,7 +696,7 @@
                 <div class="tab-pane fade {{ request()->has('key') ? 'show active' : '' }}" id="LoadAndPublish"
                     role="tabpanel" aria-labelledby="publishTab-tab">
 
-                    <div class="row mt-4 ps-3">
+                    <div class="row mt-4 ps-4">
                         <div class="col-lg-4 col-sm-6 d-flex">
                             <label class="w-75px">Flights</label>
                             <div class="input-group">

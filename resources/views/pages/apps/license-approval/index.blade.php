@@ -442,6 +442,25 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="col-sm-12 d-flex mt-3">
+                                <label class="w-225px">Apply to all airports</label>
+                                <div class="input-group">
+                                    <input class="w-15px w-15px border-dark border-opacity-50" type="checkbox"
+                                    id="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-225px">Airports</label>
+                                <div class="input-group">
+                                    <select class="input rounded h-25px" >
+                                        <option value="" selected disabled>Select</option>
+                                        <option value="FRA">FRA</option>
+                                        <option value="HAM">HAM</option>
+                                        <option value="DUS">DUS</option>
+                                        <option value="STR">STR</option>
+                                    </select>
+                                </div>
+                            </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <div class="">
                                     <input class="w-15px w-15px border-dark border-opacity-50 mt-1" type="checkbox"

@@ -268,8 +268,8 @@
                     @if (\Auth::user()->type != 'employee')
                     {data: 'employee', name: 'employee'},
                     @endif
-                    {data: 'notes', name: 'notes', orderable: false, searchable: false},
-                    {data: 'status', name: 'status'},
+                    {data: 'notes', name: 'notes', orderable: false, searchable: false, class:'cursor-pointer'},
+                    {data: 'status', name: 'status', class:'cursor-pointer'},
                     {data: 'leave_type', name: 'leave_type'},
                     {data: 'total_days', name: 'total_days'},
                     {data: 'applied_on', name: 'applied_on'},
@@ -499,7 +499,7 @@
                                     'label-warning-ActStaff text-center text-light rounded w-75px';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn bg-info text-center text-light rounded w-115px fs-8';
                             } else if (detail.status === 'Declined') {
                                 statusClass =
                                     'action-btn bg-danger text-center text-light rounded w-75px fs-8';

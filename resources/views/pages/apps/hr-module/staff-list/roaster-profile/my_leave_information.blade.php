@@ -667,7 +667,7 @@
                                     'label-warning-ActStaff text-center text-light rounded w-75px';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn bg-info text-center text-light rounded w-115px fs-8';
                             } else if (detail.status === 'Declined') {
                                 statusClass =
                                     'action-btn bg-danger text-center text-light rounded w-75px fs-8';

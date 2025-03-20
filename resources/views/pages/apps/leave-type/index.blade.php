@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Department
+        Leave Type
     @endsection
     @includeIf('inner-navbar')
     @include('pages.apps.inner-navbar')
@@ -72,7 +72,8 @@
                                 <td class="Action text-center">
                                     <span>
                                         <div class="btn-group btn-group-sx">
-                                            <button type="button" class="editBtn rounded-start w-45px" data-bs-toggle="modal"
+                                            <button type="button" class="editBtn rounded-start w-45px"
+                                                data-bs-toggle="modal"
                                                 data-bs-target="#editLeaveType{{ $leavetype->id }}">Edit</button>
                                             <button type="button" class="deleteBtn rounded-end" data-bs-toggle="modal"
                                                 data-bs-target="#confirmDelete{{ $leavetype->id }}">Delete</button>
@@ -88,8 +89,8 @@
                                         <div class="modal-header darkbluebg text-white px-2 py-0">
                                             <h5 class="modal-title fs-6 text-white fw-light"
                                                 id="confirmDeleteLabel{{ $leavetype->id }}">
-                                                <img class="py-2 px-1"
-                                                    src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                                                <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                                                    height="35px">
                                                 Confirm Delete
                                             </h5>
                                             <button type="button" class="close w-30px rounded-circle deleteBtn"
