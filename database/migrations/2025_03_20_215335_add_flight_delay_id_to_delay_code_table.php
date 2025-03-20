@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::table('delay_code', function (Blueprint $table) {
             if (!Schema::hasColumn('flights', 'flight_delay_id')) {
-                $table->tinyInteger('flight_delay_id')->after('id')->default(null);
+                $table->bigInteger('flight_delay_id')->after('id')->nullable();
+                $table->string('delay_type')->after('airline')->nullable();
             }
         });
     }
@@ -25,6 +26,7 @@ return new class extends Migration
     {
         Schema::table('delay_code', function (Blueprint $table) {
             $table->dropColumn('flight_delay_id');
+            $table->dropColumn('delay_type');
         });
     }
 };

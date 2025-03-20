@@ -2010,6 +2010,41 @@ Route::get('lir', function () {
 });
 
 Route::get('test', function () {
+    $flight_delays = \App\Models\Admin\FlightDelays::all();
+    foreach ($flight_delays as $key => $flight_delay) {
+        $flight = \App\Models\Admin\Flight::select('airline_id')->where('id',$flight_delay->flight_id)->first();
+        if (!empty($flight)) {
+
+            $delay_code = \App\Models\Admin\DelayCode::where([
+                'airline' => $flight->airline_id,
+                'delay_type' => $flight_delay->delay_type
+            ])
+            ->where(function ($query) use ($flight_delay) {
+                $query->where('alpha_code', $flight_delay->delay_code)
+                      ->orWhere('numeric_code', $flight_delay->delay_code);
+            })
+            ->exists();
+            if (!$delay_code) {
+                $data   =   [
+                    'flight_delay_id'   =>  $flight_delay->id,
+                    'airline'           =>  $flight->airline_id,
+                    'delay_type'        =>  $flight_delay->delay_type,
+                ];
+
+                if (is_numeric($flight_delay->delay_code)) {
+                    $data['numeric_code'] = $flight_delay->delay_code; // If it's a number
+                } else {
+                    $data['alpha_code'] = $flight_delay->delay_code; // If it's alphanumeric
+                }
+                \App\Models\Admin\DelayCode::create($data);    
+            }
+        } else {
+            $flight_delay->forceDelete();
+        }
+    }
+    dd($flight_delays);
+
+
     $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->orderBy('iata_code', 'ASC')->pluck('id')->toArray();
 
     $startDate = Carbon::yesterday()->startOfDay();

@@ -25,6 +25,7 @@ use Carbon\CarbonTimeZone;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use App\Models\Admin\FlightDelays;
+use App\Models\Admin\DelayCode;
 use Illuminate\Support\Facades\DB;
 use App\Models\FlightSectorLdm;
 use Illuminate\Support\Str;
@@ -3927,6 +3928,7 @@ if (!function_exists('updateDLMsgs')) {
     function updateDLMsgs($delay_data)
     {
         if (!empty($delay_data)) {
+
             FlightDelays::updateOrCreate(
                 [
                     'flight_id' => $delay_data['flight_id'],
@@ -3935,6 +3937,32 @@ if (!function_exists('updateDLMsgs')) {
                 ],
                 $delay_data
             );
+
+            /*$flight = Flight::select('airline_id')->where('id',$delay_data['flight_id'])->first();
+            if (!empty($flight)) {
+                $dc = $delay_data['delay_code'];
+                $delay_code = DelayCode::where('airline',$flight->airline_id)
+                    ->where(function ($query) use ($dc) {
+                        $query->where('alpha_code', $dc)
+                              ->orWhere('numeric_code', $dc);
+                    })
+                    ->exists();
+                if (!$delay_code) {
+                    $data   =   [
+                        'flight_delay_id'   =>  $flight_delay->id,
+                        'airline'           =>  $flight->airline_id,
+                        'delay_type'        =>  $flight_delay->delay_type,
+                    ];
+
+                    if (is_numeric($flight_delay->delay_code)) {
+                        $data['numeric_code'] = $flight_delay->delay_code; // If it's a number
+                    } else {
+                        $data['alpha_code'] = $flight_delay->delay_code; // If it's alphanumeric
+                    }
+                    \App\Models\Admin\DelayCode::create($data);    
+                }
+            }*/
+
         }
         return true;
     }
