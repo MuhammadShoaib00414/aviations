@@ -144,7 +144,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <input type="submit" value="{{ __('Create') }}" class="submitButton submitButton-green">
+                <input type="submit" value="{{ __('Apply') }}" class="submitButton submitButton-green">
             </div>
         </div>
         {{ Form::close() }}

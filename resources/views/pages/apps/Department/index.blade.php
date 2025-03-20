@@ -274,8 +274,7 @@
                                                             method="POST">
                                                             @csrf
                                                             @method('DELETE')
-                                                            <button type="submit"
-                                                                class="btn btn-danger  btn-sm">Delete</button>
+                                                            <button type="submit" class="btn btn-danger  btn-sm">Delete</button>
                                                         </form>
                                                         <!-- Cancel button -->
                                                         <button type="button" class="btn btn-secondary  btn-sm"
