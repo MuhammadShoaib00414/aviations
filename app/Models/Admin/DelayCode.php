@@ -20,6 +20,7 @@ class DelayCode extends Model
     protected $table = 'delay_code';
 
     protected $fillable = [
+        'flight_delay_id',
         'delay_code_group_id',
         'group_local',
         'airline',
