@@ -24,6 +24,7 @@ class DelayCode extends Model
         'delay_code_group_id',
         'group_local',
         'airline',
+        'delay_type',
         'numeric_code',
         'alpha_code',
         'email_notification_group',
