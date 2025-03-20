@@ -378,40 +378,42 @@ class EquipmentsController extends Controller
                 $validated['attachment'] = 'attachments/' . $filename;
             }
 
-            $firstModelData = session('Equipment_first_model_data');
+            $firstModelData = session('Equipment_first_model_data',[]);
             // dd($firstModelData);
             $filteredData = Arr::except($firstModelData, ['allocate_now2']);
             // dd($filteredData);
 
-            $firstModel = Equipment::updateOrCreate(
-                ['id' => $validated['equipment_ids']], // ✅ Correct format
-                [
-                    'equipment_type' => $filteredData['equipment_type'] ?? null,
-                    'equipment_id' => $filteredData['equipment_id'] ?? null,
-                    'equipment_name' => $filteredData['Equipment_name'] ?? null,
-                    'company_name' => $filteredData['Company_name'] ?? null,
-                    'model' => $filteredData['Model'] ?? null,
-                    'serial_number' => $filteredData['Serial_number'] ?? null,
-                    'registration_number' => $filteredData['Registration_number'] ?? null,
-                    'qr_code' => $filteredData['QR_code'] ?? null,
-                    'purchase_date' => $filteredData['Purchase_date'] ?? null,
-                    'warranty_date' => $filteredData['Warranty_date'] ?? null,
-                    'authorised_by' => $filteredData['authorised_by'] ?? null,
-                    'order_by' => $filteredData['order_by'] ?? null,
-                    'receive_by' => $filteredData['receive_by'] ?? null,
-                    'year_of_manufacture' => $filteredData['year_of_manufacture'] ?? null,
-                    'details' => $filteredData['details'] ?? null,
-                    'fuel_type' => $filteredData['fuel_type'] ?? null,
-                    'operational_use' => $filteredData['operational_use'] ?? null,
-                    'purchase_cost' => $filteredData['purchase_cost'] ?? null,
-                    'current_value' => $filteredData['current_value'] ?? null,
-                    'asset_life_span' => $filteredData['asset_life_span'] ?? null,
-                    'equipment_status' => 'In Stock',
-                ]
-            );
+            if (!empty($filteredData)) {
+                $firstModel = Equipment::updateOrCreate(
+                    ['id' => $validated['equipment_ids']],
+                    [
+                        'equipment_type' => $filteredData['equipment_type'] ?? null,
+                        'equipment_id' => $filteredData['equipment_id'] ?? null,
+                        'equipment_name' => $filteredData['Equipment_name'] ?? null,
+                        'company_name' => $filteredData['Company_name'] ?? null,
+                        'model' => $filteredData['Model'] ?? null,
+                        'serial_number' => $filteredData['Serial_number'] ?? null,
+                        'registration_number' => $filteredData['Registration_number'] ?? null,
+                        'qr_code' => $filteredData['QR_code'] ?? null,
+                        'purchase_date' => $filteredData['Purchase_date'] ?? null,
+                        'warranty_date' => $filteredData['Warranty_date'] ?? null,
+                        'authorised_by' => $filteredData['authorised_by'] ?? null,
+                        'order_by' => $filteredData['order_by'] ?? null,
+                        'receive_by' => $filteredData['receive_by'] ?? null,
+                        'year_of_manufacture' => $filteredData['year_of_manufacture'] ?? null,
+                        'details' => $filteredData['details'] ?? null,
+                        'fuel_type' => $filteredData['fuel_type'] ?? null,
+                        'operational_use' => $filteredData['operational_use'] ?? null,
+                        'purchase_cost' => $filteredData['purchase_cost'] ?? null,
+                        'current_value' => $filteredData['current_value'] ?? null,
+                        'asset_life_span' => $filteredData['asset_life_span'] ?? null,
+                        'equipment_status' => 'In Stock',
+                    ]
+                );}
+                $equipmentId = $validated['equipment_ids'] ?? ($firstModel && isset($firstModel->id) ? $firstModel->id : null);
 
             EquipmentAssignment::updateOrCreate(
-                ['equipment_id' => $validated['equipment_ids'] ?? $firstModel->id], // Search criteria
+                ['equipment_id' =>  $equipmentId], // Search criteria
                 [
                     'accountability' => $validated['accountability'] ?? 'no',
                     'acc_attachment' => $validated['acc_attachment'],
@@ -429,7 +431,7 @@ class EquipmentsController extends Controller
             );
 
             // Update asset status
-            Equipment::findOrFail($validated['equipment_id'] ?? $firstModel->id)->update(['equipment_status' => 'In Use']);
+            Equipment::findOrFail( $equipmentId)->update(['equipment_status' => 'In Use']);
 
             Flasher::addSuccess('Equipment assigned successfully!');
 
@@ -639,7 +641,6 @@ class EquipmentsController extends Controller
     public function updateEquipment(Request $request, $id)
     {
 
-
         $equipments = Equipment::find($id);
         if (!$equipments) {
             return response()->json([
@@ -709,6 +710,7 @@ class EquipmentsController extends Controller
             'asset_life_span' => $request->input('asset_life_span'),
             'allocate_now2' => $request->input('allocate_now2'),
         ]);
+        // dd($request->all());
 
         $equipmentassign = EquipmentAssignment::where('equipment_id', $id)->first();
 

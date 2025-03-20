@@ -107,6 +107,7 @@
             </ul>
         </div>
     </div>
+
     <div class="card my-2">
         <form action="javascript:void(0)" id="scrapperForm">
             <div class="card-body py-3 px-5">
@@ -114,6 +115,7 @@
                     <h4 class="text-muted">Filter Criteria</h4>
                     <hr class="m-0">
                     @csrf
+
                     <div class="col mx-4 mt-4 ">
                         <label class="mb-0 ms-2" for="airline_id">Airline</label>
                         <div class="input-group">
@@ -133,11 +135,22 @@
                         </div>
                     </div>
 
+                    <div class="col mx-4 mt-4 ">
+                        <label class="mb-0 ms-2" for="direction">Direction</label>
+                        <div class="input-group">
+                            <select name="direction" id="direction" class="input rounded">
+                                <option value="">Select</option>
+                                <option value="In Bound">In-Bound</option>
+                                <option value="Out Bound">Out-Bound</option>
+                            </select>
+                        </div>
+                    </div>
+
                     <div class="col mx-4 mt-3  ">
                         <label class="mb-0  ms-2" for="departure">Dep Airport</label>
                         <div class="input-group">
-                            <select autocomplete="off" class="input airport rounded" data-close-on-select="true" data-placeholder="Select Airport" data-allow-clear="true" id="departure" name="departure">
-                            	<option value="" selected disabled>Select Airport</option>
+                            <select autocomplete="off" class="input airport rounded" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="departure" name="departure">
+                                {{-- 
                                 @foreach ($airports as $airport)
                                     <option value="{{ $airport->id }}" class="airport-option"
                                         data-icao="{{ $airport->icao_code ?? 'X' }}"
@@ -146,6 +159,7 @@
                                         <span>{{ $airport->icao_code ?? 'X' }}</span> |
                                     </option>
                                 @endforeach
+                                --}}
                             </select>
                         </div>
                     </div>
@@ -153,8 +167,8 @@
                     <div class="col mx-4 mt-4  ">
                         <label class="mb-0 ms-2" for="arrival">Arr Airport</label>
                         <div class="input-group">
-                            <select autocomplete="off" class="input airport rounded" data-close-on-select="true" data-placeholder="Select Airport" data-allow-clear="true" id="arrival" name="arrival">
-                            	<option value="" selected disabled>Select Airport</option>
+                            <select autocomplete="off" class="input airport rounded" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="arrival" name="arrival">
+                            {{-- 
                                 @foreach ($airports as $airport)
                                     <option value="{{ $airport->id }}" class="airport-option"
                                         data-icao="{{ $airport->icao_code ?? 'X' }}"
@@ -163,6 +177,7 @@
                                         <span>{{ $airport->icao_code ?? 'X' }}</span> |
                                     </option>
                                 @endforeach
+                            --}}
                             </select>
                         </div>
                     </div>
@@ -175,6 +190,7 @@
                             <input type="text" name="from_date" placeholder="YYYY-MM-DD" id="from_date"  autocomplete="off" class="input rounded h-25px" value="{{ date('Y-m-d') }}">
                         </div>
                     </div>
+
                     <div class="col mx-4 mt-4  ">
                         <div>
                             <label class=" fs-7 ms-2 mb-0 mt-1" id="to_date">To</label>
@@ -183,31 +199,60 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col mx-4 mt-4  ">
 
-                    </div>
                 </div>
             </div>
             <div class="card-footer p-3">
                 <div class="d-flex justify-content-end pe-3">
-                    <button type="submit"
+                    {{-- <button type="submit"
                         class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetSearchForm"
                         fdprocessedid="fqx5rw">
                         Reset
-                        <i class="fa-refresh  fa-solid"></i> </button>
+                        <i class="fa-refresh  fa-solid"></i> </button> --}}
                     <button type="submit"
                         class="submitButton h-30px d-flex justify-content-between align-items-center w-95px" fdprocessedid="69pauh">
-                        Submit <i class="fa-search  fa-solid"></i>
+                        Search <i class="fa-search  fa-solid"></i>
                     </button>
                 </div>
             </div>
         </form>
+
+        <div class="card-body" id="tableView" style="display: none;">
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 id="scrapperCounts" class="text-danger"></h3>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex justify-content-end">
+                        <button type="button" class="submitButton" id="saveScrapperDate">Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-table table-responsive">
+                <table class="table dataTable no-footer mt-4 tableStandard" id="scrapperReponseTable">
+                    <thead>
+                        <tr>
+                            <th class="text-center align-middle text-nowrap">No</th>
+                            <th class="text-center align-middle text-nowrap">Flight Number</th>
+                            <th class="text-center align-middle text-nowrap">DEP Airport</th>
+                            <th class="text-center align-middle text-nowrap">STD</th>
+                            <th class="text-center align-middle text-nowrap">Arr Airport</th>
+                            <th class="text-center align-middle text-nowrap">STA</th>
+                            <th class="text-center align-middle text-nowrap">Aircraft Type</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
     </div>
 
   
     @push('scripts')
     	<script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
+            var tableData;
+
         	$(document).on('submit','#scrapperForm',function(e){
             	e.preventDefault();
             	var fields = $(this).serializeArray();
@@ -219,9 +264,13 @@
                         $('#loader').show();
                     },
 	                success: function(response) {
-                        renderFlashMessage();
+                        $("#tableView").css("display", "block");
+                        tableData = response.flights;
+                        $("#scrapperCounts").text("Total scrapper hits: " + response.scrapper_hits);
+                        loadTable();
+                        // renderFlashMessage();
                         $('#loader').hide();
-	                    console.log(response);
+	                    // console.log(response);
 	                },
 	                error: function(xhr, status, error) {
                         $('#loader').hide();
@@ -231,6 +280,95 @@
 	                }
 	            });
             });
+
+            $(document).on('click','#saveScrapperDate',function(e){
+                e.preventDefault();
+                $.ajaxSetup({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    }
+                });
+                $.ajax({
+                    url: "{{ route('admin.prScrapperSave') }}",
+                    method: 'POST',
+                    data: JSON.stringify(tableData),
+                    contentType: "application/json",
+                    beforeSend: function() {
+                        $('#loader').show();
+                    },
+                    success: function(response) {
+                        $('#loader').hide();
+                        renderFlashMessage();
+                        setTimeout(function() {
+                            location.reload();
+                        }, 5000);
+                    },
+                    error: function(xhr, status, error) {
+                        $('#loader').hide();
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to remove flight";
+                        toastr.error("Error", errorMessage, '');
+                    }
+                });
+            });
+
+            function loadTable(){
+                if ($.fn.DataTable.isDataTable('#scrapperReponseTable')) {
+                    $('#scrapperReponseTable').DataTable().destroy();
+                }
+                tableArrival = $('#scrapperReponseTable').DataTable({
+                    deferRender: true,
+                    data: tableData,
+                    bPaginate: false,
+                    fixedHeader: true,
+                    scrollX: true,
+                    processing: true,
+                    serverSide: false,
+                    searching: true,
+                    // dom: 'Bfrtip',
+                    // buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
+                    columns: [
+                        {
+                            data: null,
+                            name: 'index',
+                            render: function(data, type, row, meta) {
+                                return meta.row + 1;
+                            }
+                        },
+                        {
+                            data: 'flight_info',
+                            name: 'flight_info',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'departure_airport',
+                            name: 'departure_airport',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'std',
+                            name: 'std',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'arrival_airport',
+                            name: 'arrival_airport',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'sta',
+                            name: 'sta',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'ac_type',
+                            name: 'ac_type',
+                            class: 'text-center'
+                        },
+                    ]
+                });
+            }
+
         	jQuery('#from_date, #to_date').datetimepicker({
                 format: 'Y-m-d',
                 timepicker: false
@@ -258,8 +396,45 @@
                 return $option;
             }
 
+            $(document).on('change', '#direction', function() {
+                var direction = $(this).val();
+                var handling_airports = @json($handling_airports);
+                var airports = @json($airports);
+                $("#departure").empty();
+                $("#arrival").empty();
+
+                $("#departure").append('<option value="">Select</option>');
+                $("#arrival").append('<option value="">Select</option>');
+                if (direction == "In Bound") {
+                    $.each(airports, function(index, airport) {
+                        var airport_opt = '<option value="' + airport.id + '" class="airport-option" data-icao="'+airport.icao_code+'" data-iata="'+airport.iata_code+'"><span>'+airport.iata_code+'</span> | <span>'+airport.icao_code+'</span></option>';
+                        $("#departure").append(airport_opt);
+                    });
+                    let lon_airport_opt = '<option value="LON" class="airport-option" data-icao="" data-iata="LON"><span>LON</span></option>';
+                    $("#departure").append(lon_airport_opt)
+
+                    $.each(handling_airports, function(index, airport) {
+                        var airport_opt = '<option value="' + airport.id + '" class="airport-option" data-icao="'+airport.icao_code+'" data-iata="'+airport.iata_code+'"><span>'+airport.iata_code+'</span> | <span>'+airport.icao_code+'</span></option>';
+                        $("#arrival").append(airport_opt);
+                    });
+                } else {
+                    $.each(handling_airports, function(index, airport) {
+                        var airport_opt = '<option value="' + airport.id + '" class="airport-option" data-icao="'+airport.icao_code+'" data-iata="'+airport.iata_code+'"><span>'+airport.iata_code+'</span> | <span>'+airport.icao_code+'</span></option>';
+                        $("#departure").append(airport_opt);
+                    });
+
+                    $.each(airports, function(index, airport) {
+                        var airport_opt = '<option value="' + airport.id + '" class="airport-option" data-icao="'+airport.icao_code+'" data-iata="'+airport.iata_code+'"><span>'+airport.iata_code+'</span> | <span>'+airport.icao_code+'</span></option>';
+                        $("#arrival").append(airport_opt);
+                    });
+                    let lon_airport_opt = '<option value="LON" class="airport-option" data-icao="" data-iata="LON"><span>LON</span></option>';
+                    $("#arrival").append(lon_airport_opt)
+                }
+
+            });
+
             $('.airport').select2({
-			    placeholder: "Select Airline",
+			    placeholder: "Select Airport",
 			    allowClear: true,
                 templateResult: formatAirportOption,
                 templateSelection: formatAirportOption

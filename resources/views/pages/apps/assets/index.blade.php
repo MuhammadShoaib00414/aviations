@@ -752,8 +752,8 @@
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-4">
-                                        <label class="w-150px">Company Name</label>
-                                        <div class="input-group w-200px h-25px">
+                                        <label class="w-250px">Company Name</label>
+                                        <div class="input-group h-25px">
                                             <input required="" type="text" autocomplete="off"
                                                 class="input rounded" value="" name="Company_name"
                                                 id="Company_name">
@@ -3234,7 +3234,7 @@
                         $('#flexCheckDefault2').prop('checked', assetData.flexCheckstaff === "1");
                         $('#flexCheckDefault').prop('checked', assetData.flexCheckAccountability === "1");
                         $('input[name="asset_id_new"]').val(assetData.asset_id_new);
-                        $('input[name="assigning_date"]').val(assetData.assigning_date);
+                        $('input[name="assigning_date"]').val(assetData.assignment_date);
                         $('input[name="review_date"]').val(assetData.review_date);
                         $('input[name="usage_purpose"]').val(assetData.usage_purpose);
                     } catch (error) {
@@ -3662,8 +3662,6 @@
                     sessionStorage.removeItem('assignAssetData'); // Clear stored data
 
                     if (rowData) {
-
-
                         if (rowData.department_id) {
                             $('#flexCheckDefault').prop('checked', true).val('1'); // Check and set value to 1
                         } else {
@@ -3684,7 +3682,7 @@
                             .trigger('change');
                         $('#allocateStaff').find('select[name="employee_id"]').val(rowData.employee_id || '')
                             .trigger('change');
-                        $('#allocateStaff').find('input[name="assigning_date"]').val(rowData.usage_purpose ||
+                        $('#allocateStaff').find('input[name="assigning_date"]').val(rowData.assignment_date ||
                             '');
                         $('#allocateStaff').find('input[name="review_date"]').val(rowData.review_date || '');
                         $('#allocateStaff').find('input[name="usage_purpose"]').val(rowData.usage_purpose ||
@@ -3697,7 +3695,6 @@
                 });
 
                 $('#assetTable').on('click', 'button[data-bs-target="#allocateStaff"]', function() {
-
                     const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
                     console.log('Row Data:', rowData);
                     // $('#BackBtnassign').addClass('d-none');
@@ -3725,7 +3722,7 @@
                             .trigger('change');
                         $('#allocateStaff').find('select[name="employee_id"]').val(rowData.employee_id || '')
                             .trigger('change');
-                        $('#allocateStaff').find('input[name="assigning_date"]').val(rowData.usage_purpose ||
+                        $('#allocateStaff').find('input[name="assigning_date"]').val(rowData.assignment_date ||
                             '');
                         $('#allocateStaff').find('input[name="review_date"]').val(rowData.review_date || '');
                         $('#allocateStaff').find('input[name="usage_purpose"]').val(rowData.usage_purpose ||
