@@ -204,12 +204,9 @@ class LicenseApprovalController extends Controller
                     }
                 })
                 ->addColumn('airport_name', function ($row) use ($allowedAirportId) {
-                    $airportIds = $row->airport_ids; // Already an array, no need for json_decode()
-                
+                    $airportIds = $row->airport_ids; 
                     if (!empty($airportIds)) {
-                        // Keep only the requested airport ID in the column
                         $filteredIds = array_intersect($airportIds, [$allowedAirportId]);
-        
                         if (!empty($filteredIds)) {
                             return Airport::whereIn('id', $filteredIds)->pluck('iata_code')->implode(', ');
                         }
@@ -227,7 +224,6 @@ class LicenseApprovalController extends Controller
                     }
                 })
                 ->make(true);
-
         }
         return view('pages.apps.license-approval.index');
     }

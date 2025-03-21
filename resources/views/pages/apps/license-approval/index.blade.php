@@ -209,6 +209,13 @@
                     <li class="nav-item-inner ms-3" role="presentation">
                         <a role="tab" aria-selected="false" href="#tabInnerAirport" data-bs-toggle="tab"
                             id="airline_info"
+                            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">DUS
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-3" role="presentation">
+                        <a role="tab" aria-selected="false" href="#tabInnerAirport" data-bs-toggle="tab"
+                            id="airline_info"
                             class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">MUC
                             <span class="underline"></span>
                         </a>
@@ -604,6 +611,25 @@
 
     @push('scripts')
         <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const selectedAirport = urlParams.get("selected_airport");
+                // Step 1: Open the "Airport" Tab First
+                const airportTabButton = document.querySelector('.nav-link.top-button[href="#tabairport"]');
+                if (airportTabButton && selectedAirport) {
+                    airportTabButton.click();
+                }
+                // Step 2: After Opening "Airport" Tab, Select the Correct IATA Tab
+                if (selectedAirport) {
+                    setTimeout(() => { 
+                        document.querySelectorAll(".nav-link.subNav").forEach((tab) => {
+                            if (tab.textContent.trim() === selectedAirport) {
+                                tab.click(); 
+                            }
+                        });
+                    }, 500);
+                }
+            });
             $(document).ready(function() {
                 $('#Airport_container').hide(); // Ensure it's hidden initially
 
