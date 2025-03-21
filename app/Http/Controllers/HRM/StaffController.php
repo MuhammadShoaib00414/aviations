@@ -2161,6 +2161,7 @@ class StaffController extends Controller
 
     public function storeStaffAllServices(Request $request)
     {
+        // dd($request->all());
         foreach ($request->allCheckboxes as $data) {
             $isChecked = $data['isChecked'];
 

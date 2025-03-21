@@ -193,14 +193,16 @@
 
             $('#submitSelection').off('click').on('click', function() {
                 var requests = [];
-
                 $('.single-checkbox').each(function() {
-                    var temp = {};
-                    temp['isChecked'] = $(this).prop('checked');
-                    temp['airlineId'] = $(this).data('airline-id');
-                    temp['serviceId'] = $(this).data('service-id');
-                    temp['userId'] = $(this).data('user-id');
-                    temp['airportId'] = $(this).data('airport-id'); // Add airport_id here
+                    var temp = {
+                        isChecked: $(this).prop('checked'),
+                        airlineId: $(this).data('airline-id'),
+                        serviceId: $(this).data('service-id'),
+                        userId: $(this).data('user-id'), // Ensure this changes per checkbox
+                        airportId: $(this).data('airport-id')
+                    };
+
+                    // console.log("Processing checkbox for user:", temp.userId); // Debug
 
                     requests.push(temp);
                 });
