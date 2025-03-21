@@ -167,7 +167,9 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
             $(document).ready(function() {
-                $('#pts_option').trigger('change'); // Triggers the change event on page load
+                setTimeout(function() {
+                    $('#pts_option').trigger('change');
+                }, 500);
             });
 
             $(document).ready(function() {
@@ -262,6 +264,7 @@
                             `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
                     }
                 });
+
             });
         </script>
     @endpush
