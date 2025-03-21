@@ -535,8 +535,6 @@ class SlaController extends Controller
 
     public function configSubmit(Request $request)
     {
-//        dd($request->all());
-
 
         $validator = Validator::make($request->all(),[
             'type'        =>  ['required'],
@@ -940,28 +938,39 @@ class SlaController extends Controller
                         }
                     }
 
-
-
-
-
                 }
 
                 $reply = 1;
-                $msg = "Config added successfully.";
+                Flasher::addSuccess('Config added successfully!');
+//                $msg = "Config added successfully.";
             }
 
 
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+             Flasher::addError('Error occurred while adding config!');
+             return response()->json([
+                    'flasher' =>Flasher::render(),
+                    'success' => false,
+             ]);
+//            return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response($msg, true, '');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
+//            return ajax_form_response($msg, true, '');
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            Flasher::addError('Error occurred while adding config!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => false,
+            ]);
+//            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 
