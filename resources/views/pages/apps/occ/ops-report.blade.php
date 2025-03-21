@@ -320,7 +320,7 @@
                     <th rowspan="2" class="px-4 align-middle">Date</th>
                     <th rowspan="2" class="px-4 align-middle text-nowrap">Flight No.</th>
                     <th rowspan="2" class="px-4 align-middle">From</th>
-                    <th rowspan="2" class="px-4 align-middle">TO</th>
+                    <th rowspan="2" class="px-4 align-middle">To</th>
                     <th rowspan="2" class="px-4 align-middle">Notes</th>
                     <th rowspan="2" class="px-4 align-middle">CAPT</th>
                     <th rowspan="2" class="px-4 align-middle">A/C</th>
