@@ -112,6 +112,7 @@
                                 <th class="text-center align-middle text-nowrap px-5">Name</th>
                                 <th class="text-center align-middle text-nowrap px-5">Abbr</th>
                                 <th class="text-center align-middle text-nowrap px-5">Type</th>
+                                <th class="text-center align-middle text-nowrap px-5">Airport</th>
                                 <th class="text-center align-middle text-nowrap px-5">Position</th>
                                 <th class="text-center align-middle text-nowrap px-5">Service</th>
                                 <th class="text-center align-middle text-nowrap px-5">Notification</th>
@@ -138,8 +139,8 @@
                 @endcan
                 <div class="col-sm-6 col-lg-9 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px"
-                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -206,29 +207,32 @@
                         </a>
                     </li>
                     <li class="nav-item-inner ms-3" role="presentation">
-                        <a role="tab" aria-selected="false" href="#tabInnerAirport" data-bs-toggle="tab" id="airline_info"
+                        <a role="tab" aria-selected="false" href="#tabInnerAirport" data-bs-toggle="tab"
+                            id="airline_info"
                             class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">MUC
                             <span class="underline"></span>
                         </a>
                     </li>
                     <li class="nav-item-inner ms-3" role="presentation">
-                        <a role="tab" aria-selected="false" href="#tabInnerAirport" data-bs-toggle="tab" id="airline_service"
+                        <a role="tab" aria-selected="false" href="#tabInnerAirport" data-bs-toggle="tab"
+                            id="airline_service"
                             class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">HAM
                             <span class="underline"></span>
                         </a>
                     </li>
                     <li class="nav-item-inner ms-3" role="presentation">
                         <a role="tab" aria-selected="false" href="#tabInnerAirport" data-bs-toggle="tab"
-                            id="airline_handling_airports" class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-                           STR
+                            id="airline_handling_airports"
+                            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
+                            STR
                             <span class="underline"></span>
                         </a>
                     </li>
                 </ul>
                 <div class="col-sm-12 col-lg-12 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px"
-                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -263,6 +267,7 @@
                             <th class="text-center align-middle text-nowrap px-5">Name</th>
                             <th class="text-center align-middle text-nowrap px-5">Abbr</th>
                             <th class="text-center align-middle text-nowrap px-5">Type</th>
+                            <th class="text-center align-middle text-nowrap px-5">Airport</th>
                             <th class="text-center align-middle text-nowrap px-5">Position</th>
                             <th class="text-center align-middle text-nowrap px-5">Service</th>
                             <th class="text-center align-middle text-nowrap px-5">Notification</th>
@@ -288,8 +293,8 @@
                 @endcan
                 <div class="col-sm-6 col-lg-9 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px"
-                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -349,8 +354,8 @@
                 @endcan
                 <div class="col-sm-6 col-lg-9 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px"
-                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -439,6 +444,22 @@
                                         <option value="airport">Airport</option>
                                         <option value="gsrm">Gsrm</option>
                                         <option value="others">Others</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 mt-4" id="Airport_container" style="display: none;">
+                                <label class="w-225px">Airport</label>
+                                <div class="input-group">
+                                    <select class="input rounded h-25px" id="airport" name="airport_iata_code[]"
+                                        data-close-on-select="false" data-placeholder="Select Airport"
+                                        data-allow-clear="true" multiple="multiple">
+                                        <option value="select-all">Select All</option>
+                                        @foreach ($handling as $codes)
+                                            <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
+                                                data-iata="{{ $codes->iata_code }}">
+                                                {{ $codes->icao_code }} | {{ $codes->iata_code }}
+                                            </option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -533,6 +554,7 @@
                                     </select>
                                 </div>
                             </div>
+
                             <div class="col-sm-12 d-flex mt-4">
                                 <div class=" ">
                                     <input class="w-15px w-15px border-dark border-opacity-50 mt-1" type="checkbox"
@@ -582,6 +604,108 @@
 
     @push('scripts')
         <script>
+            $(document).ready(function() {
+                $('#Airport_container').hide(); // Ensure it's hidden initially
+
+                $('#type').change(function() {
+                    if ($(this).val() === 'airport') {
+                        $('#Airport_container').addClass('d-flex').fadeIn();
+                    } else {
+                        $('#Airport_container').fadeOut(function() {
+                            $(this).removeClass('d-flex'); // Add it back if needed
+                        });
+                    }
+                });
+            });
+        </script>
+        <script>
+            // $(document).ready(function() {
+            //     $('#type').change(function() {
+            //         if ($(this).val() === 'airport') {
+            //             $('#Airport_container').show();
+            //         } else {
+            //             $('#Airport_container').hide();
+            //         }
+            //     });
+            // });
+            $(document).ready(function() {
+                $('#airport').select2({
+                    dropdownAutoWidth: true,
+                    templateResult: formatAirportOption,
+                    templateSelection: formatAirportSelection,
+                    closeOnSelect: false
+                });
+
+                function formatAirportOption(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "Select All") {
+                        return $('<div class="airport-option">Select All</div>');
+                    } else {
+                        return $(
+                            '<div class="airport-option">' +
+                            '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                            '</span> | ' +
+                            '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                            '</div>'
+                        );
+                    }
+                }
+
+
+                function formatAirportSelection(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "Select All") {
+                        return "Select All";
+                    } else {
+                        return option.element.dataset.iata + ' | ' + option.element.dataset.icao; // Display ICAO | IATA
+                    }
+                }
+
+
+                $('#airport').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+
+                $('#airport').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
+                });
+            });
             $(document).ready(function() {
                 $('#position_id').select2({
                     placeholder: "Select Positions",
@@ -680,6 +804,10 @@
                             render: function(data, type, row) {
                                 return data ? data : "-";
                             }
+                        },
+                        {
+                            "data": "airport_name",
+                            "class": "text-nowrap"
                         },
                         {
                             "data": "position_name",
@@ -915,145 +1043,168 @@
                 $('.1copyToClipboard1').on('click', function() {
                     airlinetable.button('.buttons-copy').trigger();
                 });
-                // Show Airport Type Index
-                var airporttable = $('#airportTable').DataTable({
-                    processing: true,
-                    serverSide: false,
-                    searching: true,
-                    enableExport: true,
-                    paging: true,
-                    buttons: [{
-                            extend: 'excelHtml5',
-                            title: () => "License-Approval",
-                            filename: 'License-Approval_' + new Date().toISOString().slice(0, 10),
-                            exportOptions: {
-                                columns: ':visible' // Export only visible columns
-                            }
-                        },
-                        {
-                            extend: 'csvHtml5',
-                            text: 'CSV',
-                            title: () => "License-Approval"
-                        },
-                        {
-                            extend: 'pdfHtml5',
-                            title: () => "License-Approval",
-                            orientation: 'landscape',
-                            pageSize: 'A2',
-                            customize: (doc) => {
-                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                                doc.content[1].layout = {
-                                    hLineWidth: () => 0.5,
-                                    vLineWidth: () => 0.1,
-                                    paddingLeft: () => 4,
-                                    paddingRight: () => 4
-                                };
-                            }
-                        },
-                        {
-                            extend: 'copyHtml5', // Add Copy Button
-                            text: 'Copy to Clipboard', // Customize button text
-                            exportOptions: {
-                                columns: ':visible' // Export only visible columns
-                            }
-                        }
-                    ],
-                    reportName: "Export Airline Handling Airports",
-                    pageLength: 500,
 
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
-                    dom: 'lfrtip',
-                    fixedHeader: true,
-                    fixedColumns: {
-                        leftColumns: 3,
-                    },
-
-                    ajax: "{{ url('/airport-index') }}",
-
-
-                    "columns": [{
-                            "data": "DT_RowIndex",
-                            "orderable": true,
-                        },
-                        {
-                            "data": "name",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "abbr",
-                            "class": "text-nowrap",
-                            render: function(data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
-                        {
-                            "data": "type",
-                            "class": "text-nowrap",
-                            render: function(data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
-                        {
-                            "data": "position_name",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "service_name",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "notification",
-                            class: "text-nowrap px-5 text-center",
-                            render: function(data, type, row) {
-                                if (data === 1) {
-                                    return '<span class="badge badge-light-success">Yes</span>';
-                                } else {
-                                    return '<span class="badge badge-light-danger">No</span>';
+                function loadAirportData(iataCode) {
+                    $('#airportTable').DataTable().destroy();
+                    // Show Airport Type Index
+                    var airporttable = $('#airportTable').DataTable({
+                        processing: true,
+                        serverSide: false,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        buttons: [{
+                                extend: 'excelHtml5',
+                                title: () => "License-Approval",
+                                filename: 'License-Approval_' + new Date().toISOString().slice(0, 10),
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            },
+                            {
+                                extend: 'csvHtml5',
+                                text: 'CSV',
+                                title: () => "License-Approval"
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                title: () => "License-Approval",
+                                orientation: 'landscape',
+                                pageSize: 'A2',
+                                customize: (doc) => {
+                                    doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                    doc.content[1].layout = {
+                                        hLineWidth: () => 0.5,
+                                        vLineWidth: () => 0.1,
+                                        paddingLeft: () => 4,
+                                        paddingRight: () => 4
+                                    };
+                                }
+                            },
+                            {
+                                extend: 'copyHtml5', // Add Copy Button
+                                text: 'Copy to Clipboard', // Customize button text
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
                                 }
                             }
+                        ],
+                        reportName: "Export Airline Handling Airports",
+                        pageLength: 500,
+
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        fixedColumns: {
+                            leftColumns: 3,
                         },
-
-                        {
-                            "data": null,
-                            "class": "text-nowrap text-center",
-                            "orderable": false,
-                            "searchable": false,
-
-
-                            "render": function(data, type, row) {
-                                var editBtnId = 'editLicense_' + row.id;
-                                var deleteBtnId = 'deleteBtn_' + row.id;
-
-                                var action = '';
+                        ajax: {
+                            url: "{{ url('/airport-index') }}",
+                            data: {
+                                selected_airport: iataCode
+                            } // Pass selected airport to backend
+                        },
+                        // ajax: "{{ url('/airport-index') }}",
+                        // data: {
+                        //     selected_airport: iataCode
+                        // },
 
 
-                                var canEdit = @json(auth()->user()->can('License Airport Edit'));
-                                var canDelete = @json(auth()->user()->can('License Airport Delete'));
-
-
-                                if (canEdit) {
-                                    action += '<button id="' + editBtnId +
-                                        '" class="w-45px rounded-start editBtn editLicense" data-id="' +
-                                        row.id + '">Edit</button>';
+                        "columns": [{
+                                "data": "DT_RowIndex",
+                                "orderable": true,
+                            },
+                            {
+                                "data": "name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "abbr",
+                                "class": "text-nowrap",
+                                render: function(data, type, row) {
+                                    return data ? data : "-";
                                 }
-
-                                if (canDelete) {
-                                    action += '<button id="' + deleteBtnId +
-                                        '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' +
-                                        row.id + '">Delete</button>';
+                            },
+                            {
+                                "data": "type",
+                                "class": "text-nowrap",
+                                render: function(data, type, row) {
+                                    return data ? data : "-";
                                 }
+                            },
+                            {
+                                "data": "airport_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "position_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "service_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "notification",
+                                class: "text-nowrap px-5 text-center",
+                                render: function(data, type, row) {
+                                    if (data === 1) {
+                                        return '<span class="badge badge-light-success">Yes</span>';
+                                    } else {
+                                        return '<span class="badge badge-light-danger">No</span>';
+                                    }
+                                }
+                            },
 
-                                return action;
+                            {
+                                "data": null,
+                                "class": "text-nowrap text-center",
+                                "orderable": false,
+                                "searchable": false,
 
+
+                                "render": function(data, type, row) {
+                                    var editBtnId = 'editLicense_' + row.id;
+                                    var deleteBtnId = 'deleteBtn_' + row.id;
+
+                                    var action = '';
+
+
+                                    var canEdit = @json(auth()->user()->can('License Airport Edit'));
+                                    var canDelete = @json(auth()->user()->can('License Airport Delete'));
+
+
+                                    if (canEdit) {
+                                        action += '<button id="' + editBtnId +
+                                            '" class="w-45px rounded-start editBtn editLicense" data-id="' +
+                                            row.id + '">Edit</button>';
+                                    }
+
+                                    if (canDelete) {
+                                        action += '<button id="' + deleteBtnId +
+                                            '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' +
+                                            row.id + '">Delete</button>';
+                                    }
+
+                                    return action;
+
+                                }
                             }
-                        }
 
-                    ],
+                        ],
 
-                    // order: [[1, 'ASC']] // Initial sorting
+                        // order: [[1, 'ASC']] // Initial sorting
+                    });
+                }
+                loadAirportData('FRA');
+
+                // Handle tab click event
+                $('.subNav').on('click', function() {
+                    let iataCode = $(this).text().trim(); // Get selected airport code
+                    loadAirportData(iataCode);
                 });
                 // Export to CSV
                 $('.2exportCsv1').on('click', function() {
@@ -1447,6 +1598,7 @@
                     const name = $('#name').val();
                     const abbr = $('#abbr').val();
                     const type = $('#type').val();
+                    const airportsIds = $('#airport').val();
                     const isPositionRequired = $('#positionCheckBox').is(':checked');
                     const isServiceRequired = $('#serviceCheckBox').is(':checked');
                     const notification = $('#notificationCheckBox').is(':checked');
@@ -1459,6 +1611,7 @@
                         name: name,
                         abbr: abbr,
                         type: type,
+                        aiports_ids: airportsIds,
                         isPositionRequired: isPositionRequired,
                         position_id: positionIds,
                         isServiceRequired: isServiceRequired,

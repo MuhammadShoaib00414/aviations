@@ -4971,11 +4971,18 @@ class AirlineController extends Controller
             'iata' => 'required|string|max:3',
         ]);
 
+       $airline = Airline::withTrashed()
+       ->where('icao', $request->icao)
+       ->where('iata',$request->iata)
+       ->first();
+       if($airline){
+        $airline->restore();
+       }else{
         Airline::create([
             'icao' => $request->icao,
             'iata' => $request->iata,
         ]);
-
+       }
         return redirect()->route('admin.airlines.index')->with('success', 'Airline successfully created.');
     }
 

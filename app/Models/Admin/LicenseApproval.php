@@ -11,11 +11,14 @@ class LicenseApproval extends Model
 {
     use HasFactory;
     protected $table = 'license_approvals';
-
+    protected $casts = [
+        'airport_ids' => 'array',
+    ];
     protected $fillable = [
         'name',
         'abbr',
         'type',
+        'airport_ids',
         'position_id',
         'service_id',
         'notification',
