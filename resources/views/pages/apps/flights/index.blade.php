@@ -134,7 +134,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col mx-4 mt-4  ">
+                    <div class="col mx-4 mt-4">
                         <label class="mb-0 w-60px ms-2" for="airport_id">Airport</label>
                         <div class="input-group">
                             <select autocomplete="off" class="input rounded" data-close-on-select="false"
@@ -151,7 +151,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col mx-4 mt-4  ">
+                    <div class="col mx-4 mt-4">
                         <div>
                             <label class=" fs-7 ms-2 mb-0 mt-1" for="from_date">From</label>
                         </div>
@@ -205,7 +205,8 @@
         @endcan
         @can('Cancelled')
             <li class="nav-item-inner" role="presentation">
-                <a role="tab" aria-selected="false" href="#cancelFlights" id="cancelFlightsTab" data-bs-toggle="tab"
+                <a role="tab" aria-selected="false" href="#cancelFlights" id="cancelFlightsTab"
+                    data-bs-toggle="tab"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                     tabindex="-1">
                     Cancelled
@@ -476,7 +477,8 @@
                         <div class=" d-flex mt-4">
                             <button type="button" aria-hidden="true" class="submitButton" data-bs-dismiss="modal"
                                 aria-label="Close">Close</button>
-                            <button type="submit" id="revbtn" class="submitButton submitButton-red">Confirm</button>
+                            <button type="submit" id="revbtn"
+                                class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -981,7 +983,7 @@
                     e.preventDefault();
 
                     var removal_reason = $('#rm_removal_reason').val() ?? '';
-                    var flight_ids = $('#rm_flight_ids').val() ?? '';
+                    var flight_ids = $('#rm_flight_ids').val().split(','); // Convert string to array
                     var action_from = $("#rm_action_from").val() ?? "";
 
                     $('#revbtn').prop('disabled', true).text(
@@ -1031,27 +1033,24 @@
                 //Restore Multiple Flights Begin
                 $(document).on('click', '.restoreFlightMultiple', function() {
                     var action_from = $(this).attr("action-from");
-                    var checkedIds = []; // Array to store checked checkbox IDs
+                    var checkedIds = [];
+
                     $('.' + action_from + '-select-checkbox:checked').each(function() {
-                        checkedIds.push($(this)
-                            .val()); // Push the value (ID) of checked checkboxes into the array
+                        checkedIds.push($(this).val());
                     });
 
                     if (checkedIds.length > 0) {
-                        $('#restoreMultipleFlightModal').modal("show");
-                        $("#restore_m_action_from").val(action_from);
-                        $("#restore_m_flight_ids").val(checkedIds);
-
+                        var confirmRestore = confirm("Are you sure you want to restore " + checkedIds.length +
+                            " flights?");
+                        if (confirmRestore) {
+                            restoreMultipleFlights(checkedIds, action_from);
+                        }
                     } else {
-                        toastr.error("Error", "Please checked the checkbox first", '');
+                        alert("Please select at least one flight first.");
                     }
                 });
 
-                $("#restore_multiple_flight_form").submit(function(e) {
-                    e.preventDefault();
-                    var flight_ids = $('#restore_m_flight_ids').val() ?? '';
-                    var action_from = $("#restore_m_action_from").val() ?? "";
-
+                function restoreMultipleFlights(flight_ids, action_from) {
                     $.ajax({
                         url: "{{ route('flight-watch.restore_multiple_flights') }}",
                         method: 'POST',
@@ -1061,30 +1060,84 @@
                         },
                         success: function(data) {
                             if (data.status == false) {
-                                toastr.error("Error", data.message, '');
+                                alert("Error: " + data.message);
                             } else {
-                                $("#restoreMultipleFlightModal").modal('hide');
-                                $("#restore_multiple_flight_form")[0].reset();
-                                toastr.success("Success", data.message, '');
+                                alert("Success: " + data.message);
                                 $("." + action_from + "-selectAllCheckbox").prop('checked', false);
+
                                 if (action_from == "Live") {
                                     loadLiveFlights();
                                 } else if (action_from == "Cancel") {
                                     loadCancelFlights();
                                 } else if (action_from == "AutoCreated") {
-                                    loadAutoCreatedlights();
+                                    loadAutoCreatedFlights();
                                 } else if (action_from == "Remove") {
                                     loadRemoveFlights();
                                 }
                             }
                         },
-                        error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                .responseJSON.message : "Failed to remove flight";
-                            toastr.error("Error", errorMessage, '');
+                        error: function() {
+                            alert("Error: Failed to restore flights.");
                         }
                     });
-                });
+                }
+
+                // $(document).on('click', '.restoreFlightMultiple', function() {
+                //     var action_from = $(this).attr("action-from");
+                //     var checkedIds = []; // Array to store checked checkbox IDs
+                //     $('.' + action_from + '-select-checkbox:checked').each(function() {
+                //         checkedIds.push($(this)
+                //             .val()); // Push the value (ID) of checked checkboxes into the array
+                //     });
+
+                //     if (checkedIds.length > 0) {
+                //         $('#restoreMultipleFlightModal').modal("show");
+                //         $("#restore_m_action_from").val(action_from);
+                //         $("#restore_m_flight_ids").val(checkedIds);
+
+                //     } else {
+                //         toastr.error("Error", "Please checked the checkbox first", '');
+                //     }
+                // });
+
+                // $("#restore_multiple_flight_form").submit(function(e) {
+                //     e.preventDefault();
+                //     var flight_ids = $('#restore_m_flight_ids').val() ?? '';
+                //     var action_from = $("#restore_m_action_from").val() ?? "";
+
+                //     $.ajax({
+                //         url: "{{ route('flight-watch.restore_multiple_flights') }}",
+                //         method: 'POST',
+                //         data: {
+                //             'flight_ids': flight_ids,
+                //             'updated_by_id': "{{ \Auth::user()->id }}"
+                //         },
+                //         success: function(data) {
+                //             if (data.status == false) {
+                //                 toastr.error("Error", data.message, '');
+                //             } else {
+                //                 $("#restoreMultipleFlightModal").modal('hide');
+                //                 $("#restore_multiple_flight_form")[0].reset();
+                //                 toastr.success("Success", data.message, '');
+                //                 $("." + action_from + "-selectAllCheckbox").prop('checked', false);
+                //                 if (action_from == "Live") {
+                //                     loadLiveFlights();
+                //                 } else if (action_from == "Cancel") {
+                //                     loadCancelFlights();
+                //                 } else if (action_from == "AutoCreated") {
+                //                     loadAutoCreatedlights();
+                //                 } else if (action_from == "Remove") {
+                //                     loadRemoveFlights();
+                //                 }
+                //             }
+                //         },
+                //         error: function(xhr, status, error) {
+                //             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                //                 .responseJSON.message : "Failed to remove flight";
+                //             toastr.error("Error", errorMessage, '');
+                //         }
+                //     });
+                // });
                 //Restore Multiple Flights End
 
                 //Restore Flight Begin
@@ -1093,62 +1146,100 @@
                     var flight_datetime = $(this).attr('data-date');
                     var restore_from = $(this).attr('restore-from');
                     var flight_info = $(this).attr('flight-info');
-                    $("#restore_heading").text('Restore Flight (' + flight_info + ')')
-                    $("#r_flight_id").val(flight_id);
-                    $("#r_flight_datetime").val(flight_datetime);
-                    $("#restore_from").val(restore_from);
-                    $('#restoreFlightModal').modal('show');
-                });
 
-                $("#restore_flight_form").submit(function(e) {
-                    e.preventDefault();
-                    var flight_id = $('#r_flight_id').val() ?? '';
-                    var flight_datetime = $('#r_flight_datetime').val() ?? '';
-                    var restore_from = $("#restore_from").val() ?? "";
+                    var confirmRestore = confirm("Are you sure you want to restore flight: " + flight_info +
+                        "?");
 
-                    $.ajax({
-                        url: "{{ route('flight-watch.restore_flight') }}",
-                        method: 'POST',
-                        data: {
-                            'flight_datetime': flight_datetime,
-                            'flight_id': flight_id,
-                            'updated_by_id': "{{ \Auth::user()->id }}"
-                        },
-                        success: function(response) {
-                            if (response.success) {
-                                $("#restoreFlightModal").modal('hide');
-                                $("#restore_flight_form")[0].reset();
-                                $('#flash-message-container').html(response.flasher);
-
-                                if (restore_from == "Live") {
-                                    loadLiveFlights();
-                                } else if (restore_from == "Cancel") {
-                                    loadCancelFlights();
-                                } else if (restore_from == "Remove") {
-                                    loadRemoveFlights();
-                                } else if (restore_from == "AutoCreated") {
-                                    loadAutoCreatedlights();
+                    if (confirmRestore) {
+                        $.ajax({
+                            url: "{{ route('flight-watch.restore_flight') }}",
+                            method: 'POST',
+                            data: {
+                                'flight_datetime': flight_datetime,
+                                'flight_id': flight_id,
+                                'updated_by_id': "{{ \Auth::user()->id }}"
+                            },
+                            success: function(response) {
+                                if (response.success) {
+                                    alert("Flight restored successfully!");
+                                    if (restore_from == "Live") {
+                                        loadLiveFlights();
+                                    } else if (restore_from == "Cancel") {
+                                        loadCancelFlights();
+                                    } else if (restore_from == "Remove") {
+                                        loadRemoveFlights();
+                                    } else if (restore_from == "AutoCreated") {
+                                        loadAutoCreatedlights();
+                                    }
+                                } else {
+                                    alert("Failed to restore flight: " + response.message);
                                 }
-                            } else {
-                                $('#flash-message-container').html(response.flasher);
+                            },
+                            error: function(xhr, status, error) {
+                                alert("Error: Failed to restore flight.");
                             }
-
-                        },
-                        error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                .responseJSON.message : "Failed to remove flight";
-                            $('#flash-message-container').html(response.flasher);
-                        }
-                    });
+                        });
+                    }
                 });
+                // $(document).on('click', '.restoreFlight', function() {
+                //     var flight_id = $(this).attr('data-id');
+                //     var flight_datetime = $(this).attr('data-date');
+                //     var restore_from = $(this).attr('restore-from');
+                //     var flight_info = $(this).attr('flight-info');
+                //     $("#restore_heading").text('Restore Flight (' + flight_info + ')')
+                //     $("#r_flight_id").val(flight_id);
+                //     $("#r_flight_datetime").val(flight_datetime);
+                //     $("#restore_from").val(restore_from);
+                //     $('#restoreFlightModal').modal('show');
+                // });
+
+                // $("#restore_flight_form").submit(function(e) {
+                //     e.preventDefault();
+                //     var flight_id = $('#r_flight_id').val() ?? '';
+                //     var flight_datetime = $('#r_flight_datetime').val() ?? '';
+                //     var restore_from = $("#restore_from").val() ?? "";
+
+                //     $.ajax({
+                //         url: "{{ route('flight-watch.restore_flight') }}",
+                //         method: 'POST',
+                //         data: {
+                //             'flight_datetime': flight_datetime,
+                //             'flight_id': flight_id,
+                //             'updated_by_id': "{{ \Auth::user()->id }}"
+                //         },
+                //         success: function(response) {
+                //             if (response.success) {
+                //                 $("#restoreFlightModal").modal('hide');
+                //                 $("#restore_flight_form")[0].reset();
+                //                 $('#flash-message-container').html(response.flasher);
+
+                //                 if (restore_from == "Live") {
+                //                     loadLiveFlights();
+                //                 } else if (restore_from == "Cancel") {
+                //                     loadCancelFlights();
+                //                 } else if (restore_from == "Remove") {
+                //                     loadRemoveFlights();
+                //                 } else if (restore_from == "AutoCreated") {
+                //                     loadAutoCreatedlights();
+                //                 }
+                //             } else {
+                //                 $('#flash-message-container').html(response.flasher);
+                //             }
+
+                //         },
+                //         error: function(xhr, status, error) {
+                //             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                //                 .responseJSON.message : "Failed to remove flight";
+                //             $('#flash-message-container').html(response.flasher);
+                //         }
+                //     });
+                // });
                 //Restore Flight End
 
                 //Remove Flight Begin
                 $(document).on('click', '.removeFlight', function() {
 
                     var flight_id = $(this).attr('data-id');
-
-
                     var flight_datetime = $(this).attr('data-date');
                     var remove_from = $(this).attr('remove-from');
                     var flight_info = $(this).attr('flight-info');

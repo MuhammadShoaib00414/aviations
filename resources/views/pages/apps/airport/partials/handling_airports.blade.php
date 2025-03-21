@@ -102,7 +102,7 @@
                     </div>
                     <a href="javascript:void(0)"
                         class="button border-0 bg-transparent addMoreTerminal float-end h-25px w-25px"
-                        fdprocessedid="r7bcqs" style="padding-left: 0.05g rem">
+                        fdprocessedid="r7bcqs" style="padding-left: 0.05rem">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                             <path
                                 d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
@@ -119,6 +119,35 @@
                 </div>
             </div>
         </form>
+    </div>
+</div>
+<div class="modal fade" id="editAirportModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <div class="d-flex align-items-center">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    <h5 class="modal-title fs-6 text-white fw-bold" id="editAirportTitle">
+                        Add Airport Number
+                    </h5>
+                </div>
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <form id="updateAirportForm" action="{{ route('admin.airport.updateAirport') }}">
+                <div class="modal-body py-2" id="editAirportFormBody">
+
+                </div>
+                <div class="modal-footer pt-0">
+                    <button type="submit"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                        Changes<i class="fa-save fa-solid"></i></button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 
@@ -141,41 +170,41 @@
                 dom: 'lfrtip',
                 fixedHeader: true,
                 buttons: [{
-                            extend: 'excelHtml5',
-                            title: () => "Handling-Airports",
-                            filename: 'Handling-Airports_' + new Date().toISOString().slice(0, 10),
-                            exportOptions: {
-                                columns: ':visible' // Export only visible columns
-                            }
-                        },
-                        {
-                            extend: 'csvHtml5',
-                            text: 'CSV',
-                            title: () => "Handling-Airports"
-                        },
-                        {
-                            extend: 'pdfHtml5',
-                            title: () => "Handling-Airports",
-                            orientation: 'landscape',
-                            pageSize: 'A2',
-                            customize: (doc) => {
-                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                                doc.content[1].layout = {
-                                    hLineWidth: () => 0.5,
-                                    vLineWidth: () => 0.1,
-                                    paddingLeft: () => 4,
-                                    paddingRight: () => 4
-                                };
-                            }
-                        },
-                        {
-                            extend: 'copyHtml5', // Add Copy Button
-                            text: 'Copy to Clipboard', // Customize button text
-                            exportOptions: {
-                                columns: ':visible' // Export only visible columns
-                            }
+                        extend: 'excelHtml5',
+                        title: () => "Handling-Airports",
+                        filename: 'Handling-Airports_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
                         }
-                    ],
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Handling-Airports"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Handling-Airports",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
                 scrollX: true,
                 fixedColumns: {
                     leftColumns: 4,
@@ -242,25 +271,25 @@
                 ],
             });
 
-                // Export to CSV
-                $('.exportCsv').on('click', function() {
-                    handlingAirportTable.button('.buttons-csv').trigger(); // Trigger CSV export
-                });
+            // Export to CSV
+            $('.exportCsv').on('click', function() {
+                handlingAirportTable.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
 
-                // Export to Excel
-                $('.exportExcel').on('click', function() {
-                    handlingAirportTable.button('.buttons-excel').trigger(); // Trigger Excel export
-                });
+            // Export to Excel
+            $('.exportExcel').on('click', function() {
+                handlingAirportTable.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
 
-                // Export to PDF
-                $('.exportPdf').on('click', function() {
-                    handlingAirportTable.button('.buttons-pdf').trigger(); // Trigger PDF export
-                });
+            // Export to PDF
+            $('.exportPdf').on('click', function() {
+                handlingAirportTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
 
-                // Trigger Copy to Clipboard
-                $('.copyToClipboard').on('click', function() {
-                    handlingAirportTable.button('.buttons-copy').trigger();
-                });
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard').on('click', function() {
+                handlingAirportTable.button('.buttons-copy').trigger();
+            });
             $('#handlingAirportSearch').on('keyup', function() {
                 handlingAirportTable.search($('#handlingAirportSearch').val()).draw();
             });
@@ -293,7 +322,7 @@
 
                 $.ajax({
                     url: "{{ url('admin/airport/terminals/') }}/" +
-                    airport_id, // Route to handle the form submission
+                        airport_id, // Route to handle the form submission
                     type: 'GET',
                     success: function(response) {
                         $("#oldAirportTerminals").empty();
@@ -402,7 +431,42 @@
                     });
                 }
             });
+            // document.querySelectorAll(".licenseApprovalBtn").forEach(button => {
+                $(document).on('click', '.licenseApprovalBtn', function() {
+                    let iataCode = this.getAttribute("data-iata");
+                    if (iataCode) {
+                        let redirectUrl =
+                            `/admin/licence-approval?selected_airport=${iataCode}`;
+                        window.open(redirectUrl, "_blank"); // Opens in a new tab
+                    }
+            });
+        
+            $(document).on('click', '.editAirportBtn', function() {
+                var id = $(this).attr('data-id');
+                var title = $(this).attr('data-title');
+                var url = $(this).attr('href');
+                $('#editAirportTitle').text('Edit ' + title);
+                $.ajax({
+                    url: url,
+                    success: function(response) {
+                        $("#editAirportFormBody").html(response);
+                        $('[data-control="select2"]').select2({
+                            dropdownParent: "#updateAirportForm"
+                        })
+                        $('#editAirportModal').modal('show');
+                        if ($('.terminals2').length > 1) {
+                            $('.removeTerminal2').css('display', 'block');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        // Handle the error response
+                        console.error(error);
+                        toastr.error(error);
+                    }
+                });
+            });
 
         })
+
     </script>
 @endpush

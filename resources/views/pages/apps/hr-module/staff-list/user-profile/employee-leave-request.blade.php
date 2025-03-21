@@ -1752,7 +1752,7 @@
                                     'label-warning-ActStaff text-center text-light rounded w-75px';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
-                                    'bg-info text-light text-center px-2 rounded text-nowrap';
+                                    'bg-info text-light text-center px-2 rounded text-nowrap w-115px';
                             } else if (detail.status === 'Declined') {
                                 statusClass =
                                     'action-btn bg-danger text-center text-light rounded w-75px fs-8';

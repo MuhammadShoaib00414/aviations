@@ -6,7 +6,7 @@
 
     <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
 
-    <div class=" d-flex align-items-start">
+    <div class=" d-flex align-items-center justify-content-between">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
@@ -15,10 +15,30 @@
                 <li><a href="#">FHR Settings</a></li>
             </ul>
         </div>
+        @php
+            $id = request('id');
+            $airline = \App\Models\Admin\Airline::where('id', $id)->first();
+            $imagePath = $airline ? asset('storage/airline_img/' . $airline->picture) : null;
+        @endphp
+
+        <div class="my-3 d-flex justify-content-end align-items-center">
+            <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
+                @if ($imagePath)
+                    <img class="logo-img w-100 h-100 uploadBtn" src="{{ $imagePath }}">
+                @else
+                    <img class="logo-img w-100 h-100 uploadBtn" src="/path/to/default-image.png" alt="Default Image">
+                @endif
+
+                <input type="file" name="profile" id="secondFileInput" style="display: none;" />
+            </div>
+        </div>
+
     </div>
 
 
     <div class="card p-5 mt-4">
+
+
         <form method="POST" action="{{ route('admin.fhr-settings.saveFhrSettings', $airline_id) }}">
             <div class="row w-100 ms-2">
                 <div class="col-lg-4 col-sm-6">
@@ -100,8 +120,8 @@
                         <div class="col-8 p-0">
                             <div class="input-group">
                                 <select name="pts_option[]" class="input rounded" id="pts_option"
-                                    data-close-on-select="false" data-placeholder="Select"
-                                    data-allow-clear="true" multiple="multiple">
+                                    data-close-on-select="false" data-placeholder="Select" data-allow-clear="true"
+                                    multiple="multiple">
                                     <option value="select-all">Select All</option>
                                     @foreach ($pts_options as $value => $pts_option)
                                         <option value="{{ $value }}" data-pts="{{ $pts_option }}"
@@ -147,8 +167,10 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
             $(document).ready(function() {
-    $('#pts_option').trigger('change'); // Triggers the change event on page load
-});
+                setTimeout(function() {
+                    $('#pts_option').trigger('change');
+                }, 500);
+            });
 
             $(document).ready(function() {
                 $(document).on('click', '.addField', function() {
@@ -182,37 +204,37 @@
                 // });
                 $('#pts_option').select2({
                     dropdownAutoWidth: true,
-                templateResult: formatPTSOption,
-                templateSelection: formatPTSSelection,
-                closeOnSelect: false
-            });
+                    templateResult: formatPTSOption,
+                    templateSelection: formatPTSSelection,
+                    closeOnSelect: false
+                });
 
-            function formatPTSOption(option) {
-                if (!option.id) {
-                    return option.text;
+                function formatPTSOption(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "Select All") {
+                        return $('<div class="">Select All</div>');
+                    } else {
+                        return $(
+                            '<div class="">' +
+                            '<span class="pts">' + option.element.dataset.pts + '</span>' +
+                            '</div>'
+                        );
+                    }
                 }
-                if (option.text === "Select All") {
-                    return $('<div class="">Select All</div>');
-                } else {
-                    return $(
-                        '<div class="">' +
-                        '<span class="pts">' + option.element.dataset.pts + '</span>' +
-                        '</div>'
-                    );
-                }
-            }
 
 
-            function formatPTSSelection(option) {
-                if (!option.id) {
-                    return option.text;
+                function formatPTSSelection(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "Select All") {
+                        return "Select All";
+                    } else {
+                        return option.element.dataset.pts;
+                    }
                 }
-                if (option.text === "Select All") {
-                    return "Select All";
-                } else {
-                    return option.element.dataset.pts; 
-                }
-            }
                 $('#pts_option').on('select2:select', function(e) {
                     const selectedValue = e.params.data.id;
                     const $select = $(this);
@@ -242,6 +264,7 @@
                             `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
                     }
                 });
+
             });
         </script>
     @endpush

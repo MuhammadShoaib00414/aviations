@@ -427,7 +427,7 @@ class FhrController extends Controller
         $data['graphImage'] = public_path('images/' . $filename);
     }
         // dd($data);
-        return Excel::download(new FlightReportExport($data), 'FlightReport_' . now()->format('Ymd_His') . '_' . Str::random(6) . '.xlsx');
+        return Excel::download(new FlightReportExport($data), 'FlightReport_'. Str::random(6) . '.xlsx');
 
         // return view('pages.apps.airlines.partials.airline.fhr-detail-report',
         //     compact('flight', 'fhr','pts','totalCleaningTime','totalCateringMinute',

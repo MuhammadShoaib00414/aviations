@@ -137,15 +137,20 @@ class AirportController extends Controller
 
                     $actions .= '<div class="btn-group btn-group-sm" role="group">';
                     if (auth()->user()->can('Hanling Airport Create')) {
-                        $actions .= '<button type="button" class="blueBtn text-nowrap rounded-start airportTerminal" data-id="' . $row->id . '" airport-name="' . $row->name . '">Edit Terminal</button>';
+                        $actions .= '<button type="button" data-id="' . $row->id . '" href="' . route('admin.airport.editAirportForm', $row->id) . '" data-title="' . $row->name . '" class="rounded-start editBtn text-nowrap editAirportBtn w-45px">Edit</button>';
+                    }
+                    if (auth()->user()->can('Hanling Airport Create')) {
+                        $actions .= '<button type="button" class="blueBtn text-nowrap airportTerminal" data-id="' . $row->id . '" airport-name="' . $row->name . '">Edit Terminal</button>';
                     }
 
                     if (auth()->user()->can('Hanling Airport Create')) {
-                        $actions .= '<button type="button" class="greenBtn text-nowrap">Licenses Approvals</button>';
+                        $actions .= '<button type="button" class="greenBtn text-nowrap licenseApprovalBtn" 
+                                     data-id="' . $row->id . '" 
+                                     data-iata="' . $row->iata_code . '">Licenses Approvals</button>';
                     }
 
                     if (auth()->user()->can('Hanling Airport Delete')) {
-                        $actions .= '<button type="button" class="editBtn removeHandlingAirport btn-disable text-nowrap rounded-end" data-url="' . route('admin.airport.remove_handling') . '" data-id="' . $row->id . '">Remove</button>';
+                        $actions .= '<button type="button" class="deleteBtn removeHandlingAirport btn-disable text-nowrap rounded-end" data-url="' . route('admin.airport.remove_handling') . '" data-id="' . $row->id . '">Remove</button>';
                     }
 
                     // End the button group

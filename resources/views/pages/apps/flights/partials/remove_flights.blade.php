@@ -5,7 +5,7 @@
                 class=" border border-1 border-black me-0 select-all-checkbox h-15px w-15px selectAllCheckbox Remove-selectAllCheckbox"
                 flight-for="Remove" type="checkbox" id="selectRemoveAllCheckbox" aria-label="Select All">
             <label class="fs-5 mt-n3" for="selectRemoveAllCheckbox">Select All</label>
-            <button type="button" class="blueBtn rounded h-30px fs-7 py-1 cancelFlightMultiple ms-9"
+            <button type="button" class="blueBtn rounded h-30px fs-7 py-1 restoreFlightMultiple ms-9"
                 action-from="Remove">Restore selected flights</button>
             <button type="button" class="deleteBtn rounded h-30px fs-7 py-1 removeFlightMultiple ms-4"
                 action-from="Remove">Cancel selected flights</button>
