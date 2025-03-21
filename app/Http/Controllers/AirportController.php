@@ -144,7 +144,9 @@ class AirportController extends Controller
                     }
 
                     if (auth()->user()->can('Hanling Airport Create')) {
-                        $actions .= '<button type="button" class="greenBtn text-nowrap">Licenses Approvals</button>';
+                        $actions .= '<button type="button" class="greenBtn text-nowrap licenseApprovalBtn" 
+                                     data-id="' . $row->id . '" 
+                                     data-iata="' . $row->iata_code . '">Licenses Approvals</button>';
                     }
 
                     if (auth()->user()->can('Hanling Airport Delete')) {

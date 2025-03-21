@@ -8,11 +8,14 @@ use App\Models\Admin\AirlineLicense;
 use App\Models\Admin\Sla;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
+use App\Models\Admin\Airport;
 
 class LicenseApprovalController extends Controller
 {
     public function index(Request $request)
     {
+        $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
+
         if ($request->ajax()) {
             $data = LicenseApproval::all();  // No need to eager load relationships here
 
@@ -27,6 +30,16 @@ class LicenseApprovalController extends Controller
                         return '-';
                     }
                 })
+                ->addColumn('airport_name', function($row) {
+                    $airportIds = $row->airport_ids; // Already an array, no need for json_decode()
+                
+                    if (!empty($airportIds)) {
+                        $airports = Airport::whereIn('id', $airportIds)->pluck('iata_code')->toArray();
+                        return implode(', ', $airports);
+                    } else {
+                        return '-';
+                    }
+                })
                 ->addColumn('service_name', function($row) {
                     $serviceIds = json_decode($row->service_id);
                     if ($serviceIds) {
@@ -36,10 +49,11 @@ class LicenseApprovalController extends Controller
                         return '-';
                     }
                 })
+
                 ->make(true);
         }
 
-        return view('pages.apps.license-approval.index');
+        return view('pages.apps.license-approval.index' , compact('handling'));
     }
 
     public function getPositions() {
@@ -54,14 +68,21 @@ class LicenseApprovalController extends Controller
 
     public function LicenseApprovalSave(Request $request)
     {
+
+        $airportIds = array_values(array_filter($request->aiports_ids, function ($value) {
+            return $value !== "select-all";
+        }));
+
         try {
             $validatedData = $request->validate([
                 'name' => 'required|string|max:255',
             ]);
+
             $licenseApproval = new LicenseApproval();
             $licenseApproval->name = $request->name;
             $licenseApproval->abbr = $request->abbr;
             $licenseApproval->type = $request->type;
+            $licenseApproval->airport_ids = $airportIds;
             $licenseApproval->require_position = $request->isPositionRequired ? true : false;
             $licenseApproval->position_id = json_encode($request->position_id);
             $licenseApproval->require_service = $request->isServiceRequired ? true : false;
@@ -165,7 +186,12 @@ class LicenseApprovalController extends Controller
     {
 
         if ($request->ajax()) {
-            $data = LicenseApproval::where('type', 'airport')->get();
+            $allowedAirportId = Airport::where('iata_code', $request->selected_airport)
+            ->pluck('id')
+            ->first();
+            $data = LicenseApproval::where('type', 'airport')
+            ->whereJsonContains('airport_ids', "$allowedAirportId") // Check if "337" exists inside JSON array
+            ->get();
             return datatables()->of($data)
                 ->addIndexColumn()
                 ->addColumn('position_name', function($row) {
@@ -173,6 +199,17 @@ class LicenseApprovalController extends Controller
                     if ($positionIds) {
                         $positions = Position::whereIn('id', $positionIds)->pluck('name')->toArray();
                         return implode(', ', $positions);
+                    } else {
+                        return '-';
+                    }
+                })
+                ->addColumn('airport_name', function ($row) use ($allowedAirportId) {
+                    $airportIds = $row->airport_ids; 
+                    if (!empty($airportIds)) {
+                        $filteredIds = array_intersect($airportIds, [$allowedAirportId]);
+                        if (!empty($filteredIds)) {
+                            return Airport::whereIn('id', $filteredIds)->pluck('iata_code')->implode(', ');
+                        }
                     } else {
                         return '-';
                     }
@@ -187,7 +224,6 @@ class LicenseApprovalController extends Controller
                     }
                 })
                 ->make(true);
-
         }
         return view('pages.apps.license-approval.index');
     }

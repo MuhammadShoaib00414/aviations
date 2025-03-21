@@ -4365,7 +4365,8 @@ class StaffController extends Controller
             ->where('airline_id', $airlineId)
             ->delete();
         DB::table('staff_airline_slas')
-            ->where('staff_id', $user->user_id)
+            ->where('airline_id', $airlineId)
+            ->where('staff_id', $user->id)
             ->delete();
 
         Flasher::addSuccess('Employee Airline deleted successfully.');

@@ -5,10 +5,11 @@ namespace App\Models\Admin;
 use App\Models\Admin\Sla;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Airline extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $table = 'airline';
 
@@ -50,6 +51,8 @@ class Airline extends Model
         'created_by',
         'updated_by',
     ];
+    protected $dates = ['deleted_at']; // Ensure 'deleted_at' is treated as a date
+
 
     public function getFullNameAttribute()
     {
