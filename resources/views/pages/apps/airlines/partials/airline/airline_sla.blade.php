@@ -252,8 +252,9 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Edit Service
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-dismiss="modal"
-                    aria-label="Close">
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                aria-label="Close"
+                   >
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -330,7 +331,7 @@
                                         </div>
                                     </div>
                                     <div class="col d-flex justify-content-end">
-                                        <button class="submitButton submitButton-info serviceSetting"
+                                        <button class="submitButton submitButton-info serviceSetting arrival"
                                             type="button">Setting</button>
                                     </div>
                                 </div>
@@ -464,7 +465,7 @@
                                         </div>
                                     </div>
                                     <div class="col d-flex justify-content-end">
-                                        <button class="submitButton submitButton-info serviceSetting"
+                                        <button class="submitButton submitButton-info serviceSetting departure"
                                             type="button">Setting</button>
                                     </div>
                                 </div>
@@ -603,7 +604,7 @@
                                         </div>
                                     </div>
                                     <div class="col d-flex justify-content-end">
-                                        <button class="submitButton submitButton-info serviceSetting"
+                                        <button class="submitButton submitButton-info serviceSetting  turnaround"
                                             type="button">Setting</button>
                                     </div>
                                 </div>
@@ -780,6 +781,9 @@
                 <div class="modal-body py-2 ps-10">
                     @csrf
                     <input type="hidden" name="airline_sla_service_id" id="airline_sla_service_id">
+
+                    <input type="hidden" id="current_service_type" name="current_service_type" value="">
+
                     <div class="row mt-5">
                         <div class="col-12 ps-0">
                             <div class=" d-flex">
@@ -791,7 +795,11 @@
                         </div>
                     </div>
 
-                    <div class="row ps-5 mb-2">
+                    {{-- Aircraft Type--}}
+                    <div class="row ps-5 mb-2" data-air-parent-id="parent-0">
+
+                        <input type="hidden" name="parent_id[]" value="parent-0">
+
                         <div class="col-lg-2 mt-3">
                             <div class="input-group">
                                 <select name="aircraft_type_id[0][]" multiple id="aircraft_type_id"
@@ -809,14 +817,14 @@
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_required[]" autocomplete="off"
+                                <input type="number" min="0" name="aircraft_staff_req[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_minimum[]" autocomplete="off"
+                                <input type="number" min="0" name="aircraft_staff_minimum[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
@@ -824,7 +832,7 @@
                         <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
                                 <label class="w-115px">Report Time</label>
-                                <input type="number" min="0" name="aircraft_report_time" id=""
+                                <input type="number" min="0" name="aircraft_report_time[]" id="aircraft_report_time"
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -834,25 +842,67 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+
+                            {{-- Arrival Setting --}}
+                            <div class="optionss mt-2 align-items-center aircraft-report-container arrival-settings service-settings"  >
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="aircraft_report_type" id="aircraft_report_type_a" value="Before Arrival">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_report_type_radio" type="radio"
+                                        name="aircraft_report_type[]" id="aircraft_report_type_a" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
                                         for="aircraft_report_type_a">Before Arrival</label>
                                 </div>
-                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0 aircraft_report_type_radio">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="aircraft_report_type" id="aircraft_report_type_b" value="After Arrival">
+                                        name="aircraft_report_type[]" id="aircraft_report_type_b" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
                                         for="aircraft_report_type_b">After Arrival</label>
                                 </div>
                             </div>
+
+                            {{-- Departure Setting--}}
+                            <div class="optionss mt-2 d-flex align-items-center aircraft-report-container departure-settings service-settings"  >
+                                <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                           type="radio" name="aircraft_report_type[]"
+                                           id="aircraft_report_type" value="Before Departure">
+                                    <label
+                                        class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                        for="aircraft_report_type">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                           type="radio" name="aircraft_report_type[]"
+                                           id="aircraft_report_type" value="After Departure">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="aircraft_report_type">After Departure</label>
+                                </div>
+                            </div>
+
+
+                            {{-- Turnaround Setting--}}
+                            <div class="optionss mt-2 d-flex align-items-center aircraft-report-container turnaround-settings service-settings" >
+                                <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                           type="radio" name="aircraft_report_type[]"
+                                           id="aircraft_report_type" value="Before Arrival">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="aircraft_report_type">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                           type="radio" name="aircraft_report_type[]"
+                                           id="aircraft_report_type" value="After Arrival">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="aircraft_report_type">After Arrival</label>
+                                </div>
+                            </div>
+
+
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
                                 <label class="w-115px">Release Time</label>
-                                <input type="number" min="0" name="aircraft_release_time" id=""
+                                <input type="number" min="0" name="aircraft_release_time[]" id=""
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -862,25 +912,57 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+                            {{-- Arrival Setting--}}
+                            <div class="optionss mt-2 align-items-center aircraft-release-container arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="aircraft_release_type" id="aircraft_release_type_a" value="Before Arrival">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_release_type_radio" type="radio"
+                                        name="aircraft_release_type[]" id="aircraft_release_type_a" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
                                         for="aircraft_release_type_a">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="aircraft_release_type" id="aircraft_release_type_b" value="After Arrival">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0  aircraft_release_type_radio" type="radio"
+                                        name="aircraft_release_type[]" id="aircraft_release_type_b" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
                                         for="aircraft_release_type_b">After Arrival</label>
                                 </div>
                             </div>
+                            {{-- Departure Setting--}}
+                            <div class="optionss mt-2 align-items-center aircraft-release-container departure-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_release_type_radio" type="radio"
+                                           name="aircraft_release_type[]" id="aircraft_release_type_a" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                           for="aircraft_release_type_a">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0  aircraft_release_type_radio" type="radio"
+                                           name="aircraft_release_type[]" id="aircraft_release_type_b" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                           for="aircraft_release_type_b">After Departure</label>
+                                </div>
+                            </div>
+                            {{-- Turnaround Setting--}}
+                            <div class="optionss mt-2 align-items-center aircraft-release-container turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_release_type_radio" type="radio"
+                                           name="aircraft_release_type[]" id="aircraft_release_type_a" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                           for="aircraft_release_type_a">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0  aircraft_release_type_radio" type="radio"
+                                           name="aircraft_release_type[]" id="aircraft_release_type_b" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                           for="aircraft_release_type_b">After Departure</label>
+                                </div>
+                            </div>
+
                         </div>
                         <div class="col-lg-1 col-sm-6 mt-1 w-150px">
                             <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
                                 <button type="button"
-                                    class="button  px-2  border-0 bg-transparent addMoreAircraftType"
+                                    class="button  px-2  border-0 bg-transparent addMoreAircraftTypeBtn"
                                     fdprocessedid="n74smr">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                         <path
@@ -897,13 +979,15 @@
                                             d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
                                     </svg>
                                 </button>
-                                <button class="submitButton my-0 text-nowrap add_Aircraf_child_btn"
+                                <button class="submitButton my-0 text-nowrap addMoreAircrafChildBtn"
                                     aria-expanded="false" type="button">Config</button>
                             </div>
                         </div>
                     </div>
                     {{-- Child Data --}}
-                    <div id="aircraftOwnChildContainerData"></div>
+{{--                    <div id="aircraftOwnChildContainerData"></div>--}}
+
+                    <div class="aircraftChildContainer emptydata" id="emptychild"  data-air-parent-id="parent-0"></div>
 
                     {{--End Child Data--}}
 
@@ -934,14 +1018,14 @@
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_required[]" autocomplete="off"
+                                <input type="number" min="0" name="wb_staff_require" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_minimum[]" autocomplete="off"
+                                <input type="number" min="0" name="wb_staff_minimum" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
@@ -949,7 +1033,7 @@
                         <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
                                 <label class="w-115px">Report Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="wb_report_time" id=""
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -959,25 +1043,66 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+
+                            {{-- Arrival Setting --}}
+                            <div class="optionss mt-2 align-items-center arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                        name="wd_report_type" id="wd_report_type" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="wd_report_type">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                        name="wd_report_type" id="wd_report_type_a" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="wd_report_type_a">After Arrival</label>
+                                </div>
+                            </div>
+
+                            {{-- Departure Setting--}}
+                            <div class="optionss mt-2 d-flex align-items-center  departure-settings service-settings"  >
+                                <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                           type="radio" name="wd_report_type"
+                                           id="wd_report_type" value="Before Departure">
+                                    <label
+                                        class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                        for="wd_report_type">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                           type="radio" name="wd_report_type"
+                                           id="wd_report_type_a" value="After Departure">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="wd_report_type_a">After Departure</label>
+                                </div>
+                            </div>
+
+                            {{-- Turnaround Setting--}}
+                            <div class="optionss mt-2 d-flex align-items-center  turnaround-settings service-settings" >
+                                <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                           type="radio" name="wd_report_type"
+                                           id="wd_report_type" value="Before Arrival">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="aircraft_report_type">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                           type="radio" name="wd_report_type"
+                                           id="wd_report_type_a" value="After Arrival">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="wd_report_type_a">After Arrival</label>
                                 </div>
                             </div>
                         </div>
+
+
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
                                 <label class="w-115px">Release Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="wd_release_time" id="wd_release_time"
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -987,20 +1112,60 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+
+                            {{-- Arrival Setting--}}
+                            <div class="optionss mt-2 align-items-center arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                        name="wd_release_type" id="wd_release_time_a" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="wd_release_time_a">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                        name="wd_release_type" id="wd_release_time_b" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="wd_release_time_b">After Arrival</label>
                                 </div>
                             </div>
+
+                            {{-- Departure Setting--}}
+                            <div class="optionss mt-2 d-flex align-items-center departure-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                           type="radio" name="wd_release_type"
+                                           id="wd_release_time_a" value="Before Departure">
+                                    <label
+                                        class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                        for="wd_release_time_a">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                           type="radio" name="wd_release_type"
+                                           id="wd_release_time_b" value="After Departure">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="wd_release_time_b">After Departure</label>
+                                </div>
+                            </div>
+                            {{-- Turnaround Setting--}}
+                            <div class="optionss mt-2 d-flex align-items-center  turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                           type="radio" name="wd_release_type"
+                                           id="wd_release_time_a" value="Before Departure">
+                                    <label
+                                        class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                        for="wd_release_time_a">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                           type="radio" name="wd_release_type"
+                                           id="wd_release_time_b" value="After Departure">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="wd_release_time_b">After Departure</label>
+                                </div>
+                            </div>
+
                         </div>
                         <div class="col-lg-1 col-sm-6 mt-1 w-150px">
                             <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
@@ -1029,14 +1194,14 @@
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_required[]" autocomplete="off"
+                                <input type="number" min="0" name="nb_staff_require" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_minimum[]" autocomplete="off"
+                                <input type="number" min="0" name="nb_staff_minimum" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
@@ -1044,7 +1209,7 @@
                         <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
                                 <label class="w-115px">Report Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="nb_report_time" id="nb_report_time"
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -1054,25 +1219,69 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+
+                            {{-- Arrival Setting --}}
+                            <div class="optionss mt-2 align-items-center arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                        name="nb_report_type" id="nb_report_type" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="nb_report_type">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                        name="nb_report_type" id="nd_report_type_a" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="nd_report_type_a">After Arrival</label>
                                 </div>
                             </div>
+
+                            {{-- Departure Setting--}}
+                            <div class="optionss mt-2 d-flex align-items-center  departure-settings service-settings"  >
+                                <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                           type="radio" name="nb_report_type"
+                                           id="nb_report_type" value="Before Departure">
+                                    <label
+                                        class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                        for="nb_report_type">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                           type="radio" name="nb_report_type"
+                                           id="nd_report_type_a" value="After Departure">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="nd_report_type_a">After Departure</label>
+                                </div>
+                            </div>
+
+                            {{-- Turnaround Setting--}}
+                            <div class="optionss mt-2 d-flex align-items-center turnaround-settings service-settings" >
+                                <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                           type="radio" name="nb_report_type"
+                                           id="nb_report_type" value="Before Arrival">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="nb_report_type">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                           type="radio" name="nb_report_type"
+                                           id="nd_report_type_a" value="After Arrival">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="nd_report_type_a">After Arrival</label>
+                                </div>
+                            </div>
+
+
+
+
+
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
                                 <label class="w-115px">Release Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="nb_release_time" id="nb_release_time"
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -1082,21 +1291,62 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+
+                            {{-- Arrival Setting--}}
+                            <div class="optionss mt-2 align-items-center arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                        name="nb_release_type" id="nb_release_time_b" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="nb_release_time_b">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                        name="nb_release_type" id="nb_release_time_a" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="nb_release_time_a">After Arrival</label>
                                 </div>
                             </div>
+
+                            {{-- Departure Setting--}}
+                            <div class="optionss mt-2 d-flex align-items-center  departure-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                           type="radio" name="nb_release_type"
+                                           id="nb_release_time_b" value="Before Departure">
+                                    <label
+                                        class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                        for="nb_release_time_b">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                           type="radio" name="nb_release_type"
+                                           id="nb_release_time_a" value="After Departure">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="nb_release_time_a">After Departure</label>
+                                </div>
+                            </div>
+                            {{-- Turnaround Setting--}}
+                            <div class="optionss mt-2 d-flex align-items-center  turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                           type="radio" name="nb_release_type"
+                                           id="nb_release_time_b" value="Before Departure">
+                                    <label
+                                        class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                        for="nb_release_time_b">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                           type="radio" name="nb_release_type"
+                                           id="nb_release_time_a" value="After Departure">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="nb_release_time_a">After Departure</label>
+                                </div>
+                            </div>
+
                         </div>
+
                         <div class="col-lg-1 col-sm-6 mt-1 w-150px">
                             <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
                                 <button class="submitButton my-0 text-nowrap w-60px addMoreNarrowBodyBtn"
@@ -1122,7 +1372,10 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row ps-5 mb-2">
+                    <div class="row ps-5 mb-2" data-parent-id="parent_0">
+                        {{-- Set Id --}}
+                        <input type="hidden" name="parent_ids[]" value="parent_0">
+
                         <div class="col-lg-2 col-sm-6 mt-3">
                             <div class="input-group">
                                 <input type="number" name="passengers[]" autocomplete="off"
@@ -1132,14 +1385,14 @@
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_required[]" autocomplete="off"
+                                <input type="number" min="0" name="book_staff_req[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_minimum[]" autocomplete="off"
+                                <input type="number" min="0" name="book_staff_minimum[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
@@ -1147,7 +1400,7 @@
                         <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
                                 <label class="w-115px">Report Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="book_report_time[]" id=""
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -1157,25 +1410,66 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+
+                            {{-- Arrival Setting --}}
+                            <div class="optionss mt-2 align-items-center book-report-container arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_report_type_radio" type="radio"
+                                        name="book_report_type[]" id="book_report_type" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="book_report_type">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_report_type_radio" type="radio"
+                                        name="book_report_type[]" id="book_report_type_a" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="book_report_type_a">After Arrival</label>
                                 </div>
                             </div>
+
+                            {{-- Departure Setting--}}
+                            <div class="optionss mt-2 d-flex align-items-center book-report-container departure-settings service-settings"  >
+                                <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_report_type_radio"
+                                           type="radio" name="book_report_type[]"
+                                           id="book_report_type" value="Before Departure">
+                                    <label
+                                        class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                        for="book_report_type">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_report_type_radio"
+                                           type="radio" name="book_report_type[]"
+                                           id="book_report_type_a" value="After Departure">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="book_report_type_a">After Departure</label>
+                                </div>
+                            </div>
+
+                            {{-- Turnaround Setting--}}
+                            <div class="optionss mt-2 d-flex align-items-center book-report-container turnaround-settings service-settings" >
+                                <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                           type="radio" name="book_report_type[]"
+                                           id="book_report_type" value="Before Arrival">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="book_report_type">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1 book_report_type_radio"
+                                           type="radio" name="book_report_type[]"
+                                           id="book_report_type_a" value="After Arrival">
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                           for="book_report_type_a">After Arrival</label>
+                                </div>
+                            </div>
+
+
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
                                 <label class="w-115px">Release Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="book_release_time[]" id="book_release_time"
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -1185,18 +1479,52 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+
+                            {{-- Arrival Setting--}}
+                            <div class="optionss mt-2 align-items-center book-release-container arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio" type="radio"
+                                        name="book_release_type[]" id="book_release_type" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="book_release_type">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio" type="radio"
+                                        name="book_release_type[]" id="book_release_type_a" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="book_release_type_a">After Arrival</label>
+                                </div>
+                            </div>
+
+                            {{-- Departure Setting--}}
+                            <div class="optionss mt-2 align-items-center book-release-container departure-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio" type="radio"
+                                           name="book_release_type[]" id="book_release_type" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                           for="book_release_type">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio" type="radio"
+                                           name="book_release_type[]" id="book_release_type_a" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                           for="book_release_type_a">After Departure</label>
+                                </div>
+                            </div>
+
+                            {{-- Turnaround Setting--}}
+                            <div class="optionss mt-2 align-items-center book-release-container turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio" type="radio"
+                                           name="book_release_type[]" id="book_release_type" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                           for="book_release_type">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio" type="radio"
+                                           name="book_release_type[]" id="book_release_type_a" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                           for="book_release_type_a">After Departure</label>
                                 </div>
                             </div>
                         </div>
@@ -1227,7 +1555,9 @@
                     </div>
 
                     {{--Booked Load Child--}}
-                    <div id="bookedLoadChildContainerData"></div>
+{{--                    <div class="bookedLoadChildContainer" data-parent="parent_initial" id="bookedLoadChildContainerData"></div>--}}
+
+                    <div class="bookedLoadChildContainer emptydata" data-parent-id="parent_0"></div>
 
 
 
@@ -1251,36 +1581,6 @@
     </div>
 </div>
 
-<div class="modal fade" id="serviceSettingEditModal" tabindex="-1" role="dialog"
-    aria-labelledby="toddlersLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content bg-light">
-            <form method="POST" id="serviceSettingEditForm">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Aircraft Configuration
-                    </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body py-2 ps-10" id="serviceSettingEditModalBody">
-                </div>
-                <div class="modal-footer pt-0">
-                    <button type="button"
-                        class="submitButton submitButton-info d-flex justify-content-between align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close"><i class="fa-arrow-left fa-solid"></i>
-                        Back</button>
-                    <button type="submit"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
-                        <i class="fa-save fa-solid"></i></button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
 
 @push('scripts')
     <script>
@@ -1688,24 +1988,24 @@
 
         // Append Aircraft Type Same Field
 
-        $(document).on('click', '.addMoreAircraftType', function() {
+        $(document).on('click', '.addMoreAircraftTypeBtn', function() {
             let aircraftChildContainer = document.getElementById("aircraftChildContainer");
             let rowIndex = aircraftChildContainer.children.length;
-
-
-
+            let currentServiceType = $("#current_service_type").val();
+            let parent_id = "parent-" + (aircraftChildContainer.children.length + 1);
             let newChild = document.createElement("div");
             newChild.classList.add("row", "mt-3");
+            newChild.setAttribute("data-air-parent-id", parent_id);
             newChild.innerHTML = `
+                <input type="hidden" name="parent_id[]" value="${parent_id}">
 
                   <div class="row mt-5">
-
 
                     <div class="row ps-5 mb-2">
                         <div class="col-lg-2 mt-3">
                             <div class="input-group">
-                                <select name="aircraft_type_id[0][]" multiple id="aircraft_type_id"
-                                    class="select2 input rounded aircraft_types">
+                                <select name="aircraft_type_id[0][]" multiple
+                                    class="select2 input rounded aircraft_type_ids">
                                     <option value="select-all">Select All</option>
                                     @if (isset($aircraft_types) && count($aircraft_types) > 0)
                                             @foreach ($aircraft_types as $aircraft_type)
@@ -1719,14 +2019,14 @@
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_required[]" autocomplete="off"
+                                <input type="number" min="0" name="aircraft_staff_req[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_minimum[]" autocomplete="off"
+                                <input type="number" min="0" name="aircraft_staff_minimum[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
@@ -1734,7 +2034,7 @@
                         <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
                                 <label class="w-115px">Report Time</label>
-                                <input type="number" min="0" name="aircraft_report_time" id=""
+                                <input type="number" min="0" name="aircraft_report_time[]" id="aircraft_report_time"
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -1744,25 +2044,58 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+
+
+                            <div class="optionss mt-2 align-items-center aircraft-report-container arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="aircraft_report_type" id="aircraft_report_type_a" value="Before Arrival">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_report_type_radio" type="radio"
+                                        name="aircraft_report_Type_${rowIndex}[]" id="aircraft_report_type_c" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="aircraft_report_type_a">Before Arrival</label>
+                                        for="aircraft_report_type_c">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="aircraft_report_type" id="aircraft_report_type_b" value="After Arrival">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_report_type_radio" type="radio"
+                                        name="aircraft_report_Type_${rowIndex}[]" id="aircraft_report_type_d" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="aircraft_report_type_b">After Arrival</label>
+                                        for="aircraft_report_type_d">After Arrival</label>
                                 </div>
                             </div>
+
+                            <div class="optionss mt-2 align-items-center aircraft-report-container departure-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_report_type_radio" type="radio"
+                                        name="aircraft_report_Type_${rowIndex}[]" id="aircraft_report_type_c" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="aircraft_report_type_c">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_report_type_radio" type="radio"
+                                        name="aircraft_report_Type_${rowIndex}[]" id="aircraft_report_type_d" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="aircraft_report_type_d">After Departure</label>
+                                </div>
+                            </div>
+
+                            <div class="optionss mt-2 align-items-center aircraft-report-container turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_report_type_radio" type="radio"
+                                        name="aircraft_report_Type_${rowIndex}[]" id="aircraft_report_type_c" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="aircraft_report_type_c">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_report_type_radio" type="radio"
+                                        name="aircraft_report_Type_${rowIndex}[]" id="aircraft_report_type_d" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="aircraft_report_type_d">After Arrival</label>
+                                </div>
+                            </div>
+
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
                                 <label class="w-115px">Release Time</label>
-                                <input type="number" min="0" name="aircraft_release_time" id=""
+                                <input type="number" min="0" name="aircraft_release_time[]" id=""
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -1772,39 +2105,121 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+                            <div class="optionss mt-2 align-items-center aircraft-release-container arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="aircraft_release_type" id="aircraft_release_type_a" value="Before Arrival">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_release_type_radio" type="radio"
+                                        name="aircraft_releasetype_${rowIndex}[]" id="aircraft_release_type_c" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="aircraft_release_type_a">Before Arrival</label>
+                                        for="aircraft_release_type_c">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="aircraft_release_type" id="aircraft_release_type_b" value="After Arrival">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_release_type_radio" type="radio"
+                                        name="aircraft_releasetype_${rowIndex}[]" id="aircraft_release_type_d" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="aircraft_release_type_b">After Arrival</label>
+                                        for="aircraft_release_type_d">After Arrival</label>
+                                </div>
+                            </div>
+
+                            <div class="optionss mt-2 align-items-center aircraft-release-container departure-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_release_type_radio" type="radio"
+                                        name="aircraft_releasetype_${rowIndex}[]" id="aircraft_release_type_c" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="aircraft_release_type_c">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_release_type_radio" type="radio"
+                                        name="aircraft_releasetype_${rowIndex}[]" id="aircraft_release_type_d" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="aircraft_release_type_d">After Departure</label>
+                                </div>
+                            </div>
+
+                            <div class="optionss mt-2 align-items-center aircraft-release-container turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_release_type_radio" type="radio"
+                                        name="aircraft_releasetype_${rowIndex}[]" id="aircraft_release_type_c" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="aircraft_release_type_c">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_release_type_radio" type="radio"
+                                        name="aircraft_releasetype_${rowIndex}[]" id="aircraft_release_type_d" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="aircraft_release_type_d">After Departure</label>
                                 </div>
                             </div>
                         </div>
                     <div class="col-lg-1 col-sm-6 mt-1 w-150px">
                         <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
-                            <button class="submitButton my-0 text-nowrap" data-bs-toggle="collapse"
-                                data-bs-target="#collapseConfig" aria-expanded="false"
-                                aria-controls="collapseConfig" type="button">Config</button>
+                            <button class="submitButton my-0 text-nowrap addMoreAircrafChildBtn" aria-expanded="false"
+                            type="button">Config</button>
                         </div>
                     </div>
                 </div>
+
+                  <div class="aircraftChildContainer" data-air-parent-id="${parent_id}"></div>
                 `;
 
             // Append to modal body
             aircraftChildContainer.appendChild(newChild);
 
+            if (currentServiceType === "departure") {
+                $(newChild).find(".service-settings").addClass('d-none');
+                $(newChild).find(".departure-settings").removeClass('d-none');
+            } else if (currentServiceType === "arrival") {
+                $(newChild).find(".service-settings").addClass('d-none');
+                $(newChild).find(".arrival-settings").removeClass('d-none');
+            } else if (currentServiceType === "turnaround") {
+                $(newChild).find(".service-settings").addClass('d-none');
+                $(newChild).find(".turnaround-settings").removeClass('d-none');
+            }
 
-            $('.aircraft_types').select2({
+
+            $('.aircraft_type_ids').select2({
                 placeholder: "Select A/C Type",
                 allowClear: true,
                 dropdownAutoWidth: true
+            });
+
+            $('.aircraft_type_ids').on('change', function() {
+                const $select = $(this);
+                const selectedValues = $select.val() || [];
+
+                if (selectedValues.includes("select-all")) {
+                    $select.find('option').prop('selected', true);
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false);
+                }
+
+                $select.trigger('change.select2');
+            });
+
+            $('.aircraft_type_ids').on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                const allSelected = selectedOptions === allOptions.length;
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                if (anyOptionUnselected) {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                    );
+                } else {
+                    $select.next('span.select2').find('ul').html('');
+                }
             });
 
 
@@ -1815,27 +2230,24 @@
             let aircraftChildContainer = document.getElementById("aircraftChildContainer");
 
             if (aircraftChildContainer.children.length > 0) {
-                aircraftChildContainer.removeChild(arrivalChildContainer.lastElementChild);
+                aircraftChildContainer.removeChild(aircraftChildContainer.lastElementChild);
             }
         });
 
         // Append Aircraft Type Own Child
-        $(document).on('click', '.add_Aircraf_child_btn', function() {
-            let aircraftOwnChildContainer = document.getElementById("aircraftOwnChildContainerData");
-            let rowIndex = aircraftOwnChildContainer.children.length;
+        $(document).on('click', '.addMoreAircrafChildBtn', function() {
 
-            // Check if max limit reached
-            if (aircraftOwnChildContainer.children.length >= 3) {
-                alert("Maximum 3 child rows allowed!");
-                return;
-            }
+            let parentRow = $(this).closest('.row');
+            let parentId = parentRow.attr('data-air-parent-id');
+            let currentServiceType = $("#current_service_type").val();
 
+            // Count the number of child rows within the parent
+            let childCount = parentRow.children('.aircraftChildRow').length;
+            if (childCount < 3) {
+                let newChild = `
 
-            let newChild = document.createElement("div");
-            newChild.classList.add("row", "mt-3");
-            newChild.innerHTML = `
-
-             <div class="row ps-5">
+                    <input type="hidden" name="aircraft_child_parent_ids[]" value="${parentId}">
+                    <div class="row ps-5 aircraftChildRow">
                         <div class="col-1 w-45px">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                 stroke-width="1.5" stroke="currentColor" class="h-25px">
@@ -1845,7 +2257,7 @@
                         </div>
                         <div class="col-lg-1 mt-3 w-115px pe-0">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_required[]" autocomplete="off"
+                                <input type="number" min="0" name="aircraft_child_staff_required[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Required</label>
                             </div>
@@ -1853,7 +2265,7 @@
                         <div class="col-lg-3 col-sm-6 mt-3 ps-10">
                             <div class=" d-flex">
                                 <label class="w-115px">Report Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="aircraft_child_report_time[]" id=""
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -1863,25 +2275,55 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+                            <div class="optionss mt-2 align-items-center arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                        name="aircraft_child_report_type_${parentId}_${childCount}[]" id="aircraft_child_report_type_${parentId}_${childCount}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="aircraft_child_report_type_${parentId}_${childCount}">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                        name="aircraft_child_report_type_${parentId}_${childCount}[]" id="aircraft_child_report_typea_${parentId}_${childCount}" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="aircraft_child_report_typea_${parentId}_${childCount}">After Arrival</label>
+                                </div>
+                            </div>
+
+                            <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="aircraft_child_report_type_${parentId}_${childCount}[]" id="aircraft_child_report_type_${parentId}_${childCount}" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="aircraft_child_report_type_${parentId}_${childCount}">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="aircraft_child_report_type_${parentId}_${childCount}[]" id="aircraft_child_report_typea_${parentId}_${childCount}" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="aircraft_child_report_typea_${parentId}_${childCount}">After Departure</label>
+                                </div>
+                            </div>
+
+                            <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="aircraft_child_report_type_${parentId}_${childCount}[]" id="aircraft_child_report_type_${parentId}_${childCount}" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="aircraft_child_report_type_${parentId}_${childCount}">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="aircraft_child_report_type_${parentId}_${childCount}[]" id="aircraft_child_report_typea_${parentId}_${childCount}" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="aircraft_child_report_typea_${parentId}_${childCount}">After Arrival</label>
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
                                 <label class="w-115px">Release Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="aircraft_child_release_time[]" id=""
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -1891,33 +2333,55 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+                            <div class="optionss mt-2 align-items-center arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                        name="aircraft_child_release_type_${parentId}_${childCount}[]" id="aircraft_child_release_time_check_b_${parentId}_${childCount}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="aircraft_child_release_time_check_b_${parentId}_${childCount}">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                        name="aircraft_child_release_type_${parentId}_${childCount}[]" id="aircraft_child_release_time_checka_${parentId}_${childCount}" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="aircraft_child_release_time_checka_${parentId}_${childCount}">After Arrival</label>
+                                </div>
+                            </div>
+
+                             <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="aircraft_child_release_type_${parentId}_${childCount}[]" id="aircraft_child_release_time_check_b_${parentId}_${childCount}" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="aircraft_child_release_time_check_b_${parentId}_${childCount}">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="aircraft_child_release_type_${parentId}_${childCount}[]" id="aircraft_child_release_time_checka_${parentId}_${childCount}" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="aircraft_child_release_time_checka_${parentId}_${childCount}">After Departure</label>
+                                </div>
+                            </div>
+
+                             <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="aircraft_child_release_type_${parentId}_${childCount}[]" id="aircraft_child_release_time_check_b_${parentId}_${childCount}" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="aircraft_child_release_time_check_b_${parentId}_${childCount}">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="aircraft_child_release_type_${parentId}_${childCount}[]" id="aircraft_child_release_time_checka_${parentId}_${childCount}" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="aircraft_child_release_time_checka_${parentId}_${childCount}">After Departure</label>
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-2 col-sm-6 mt-1">
                             <div class=" px-0 d-flex align-items-center h-40px">
-                                <button type="button" class="button  px-2  border-0 bg-transparent add_Aircraf_child_btn ">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                        <path
-                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                            stroke-width="1.5"></path>
-                                        <path d="M8 12H16" stroke-width="1.5"></path>
-                                        <path d="M12 16V8" stroke-width="1.5"></path>
-                                    </svg>
-                                </button>
-                                <button type="button" class="button border-0 bg-transparent px-0 removeAircraftOwnChildBtn ">
+
+                                <button type="button" class="button border-0 bg-transparent px-0 removeBookedLoadChildBtn">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                                         <path stroke-linecap="round" stroke-linejoin="round"
                                             d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -1927,14 +2391,26 @@
                         </div>
                         <hr class="mt-4">
                     </div>
+        `;
 
+                parentRow.append(newChild);
 
-            `;
+                let $newChild = parentRow.children('.aircraftChildRow').last();
 
-            // Append to modal body
-            aircraftOwnChildContainer.appendChild(newChild);
-
-
+                // Now apply the service type filtering
+                if (currentServiceType === "departure") {
+                    $newChild.find(".service-settings").addClass('d-none');
+                    $newChild.find(".departure-settings").removeClass('d-none');
+                } else if (currentServiceType === "arrival") {
+                    $newChild.find(".service-settings").addClass('d-none');
+                    $newChild.find(".arrival-settings").removeClass('d-none');
+                } else if (currentServiceType === "turnaround") {
+                    $newChild.find(".service-settings").addClass('d-none');
+                    $newChild.find(".turnaround-settings").removeClass('d-none');
+                }
+            } else {
+                alert("Only 3 child rows can be added.");
+            }
 
 
         });
@@ -1952,6 +2428,8 @@
         $(document).on('click', '.addMoreWideBodyBtn', function() {
             let wideBodyChildContainer = document.getElementById("wideBodyChildContainer");
             let rowIndex = wideBodyChildContainer.children.length;
+            // Get the current selected service
+            let currentServiceType = $("#current_service_type").val();
 
             // Check if max limit reached
             if (wideBodyChildContainer.children.length >= 3) {
@@ -1959,11 +2437,9 @@
                 return;
             }
 
-
             let newChild = document.createElement("div");
             newChild.classList.add("row", "mt-3");
             newChild.innerHTML = `
-
               <div class="row ps-5">
                         <div class="col-1 w-45px">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -1974,7 +2450,7 @@
                         </div>
                         <div class="col-lg-1 mt-3 w-115px pe-0">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_required[]" autocomplete="off"
+                                <input type="number" min="0" name="wd_child_staff_required[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Required</label>
                             </div>
@@ -1982,7 +2458,7 @@
                         <div class="col-lg-3 col-sm-6 mt-3 ps-10">
                             <div class=" d-flex">
                                 <label class="w-115px">Report Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="wd_child_report_time[]" id="wd_child_report_time"
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -1992,25 +2468,55 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+                            <div class="optionss mt-2 align-items-center arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                        name="wd_child_report_type_${rowIndex}[]" id="wd_child_report_type_${rowIndex}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="wd_child_report_type_${rowIndex}">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                        name="wd_child_report_type_${rowIndex}[]" id="wd_child_report_time_a_${rowIndex}" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="wd_child_report_time_a_${rowIndex}">After Arrival</label>
+                                </div>
+                            </div>
+
+                           <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                            <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                    name="wd_child_report_type_${rowIndex}[]" id="wd_child_report_type_${rowIndex}" value="Before Departure">
+                                <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                    for="wd_child_report_type_${rowIndex}">Before Departure</label>
+                            </div>
+                            <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                    name="wd_child_report_type_${rowIndex}[]" id="wd_child_report_time_a_${rowIndex}" value="After Departure">
+                                <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                    for="wd_child_report_time_a_${rowIndex}">After Departure</label>
+                            </div>
+                            </div>
+
+                            <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="wd_child_report_type_${rowIndex}[]" id="wd_child_report_type_${rowIndex}" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="wd_child_report_type_${rowIndex}">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0" >
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="wd_child_report_type_${rowIndex}[]" id="wd_child_report_time_a_${rowIndex}" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="wd_child_report_time_a_${rowIndex}">After Arrival</label>
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
                                 <label class="w-115px">Release Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="wd_child_release_time[]" id="wd_child_release_time"
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -2020,18 +2526,48 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+                            <div class="optionss mt-2 align-items-center arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                        name="wd_child_release_type_${rowIndex}[]" id="wd_child_release_time_check_b_${rowIndex}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="wd_child_release_time_check_b_${rowIndex}">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                        name="wd_child_release_type_${rowIndex}[]" id="wd_child_release_time_check_a_${rowIndex}" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="wd_child_release_time_check_a_${rowIndex}">After Arrival</label>
+                                </div>
+                            </div>
+
+                             <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="wd_child_release_type_${rowIndex}[]" id="wd_child_release_time_check_b_${rowIndex}" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="wd_child_release_time_check_b_${rowIndex}">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="wd_child_release_type_${rowIndex}[]" id="wd_child_release_time_check_a_${rowIndex}" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="wd_child_release_time_check_a_${rowIndex}">After Departure</label>
+                                </div>
+                            </div>
+
+                            <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="wd_child_release_type_${rowIndex}[]" id="wd_child_release_time_check_b_${rowIndex}" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="wd_child_release_time_check_b_${rowIndex}">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="wd_child_release_type_${rowIndex}[]" id="wd_child_release_time_check_a_${rowIndex}" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="wd_child_release_time_check_a_${rowIndex}">After Departure</label>
                                 </div>
                             </div>
                         </div>
@@ -2056,16 +2592,20 @@
                         </div>
                         <hr class="mt-4">
                     </div>
-
-
             `;
-
             // Append to modal body
             wideBodyChildContainer.appendChild(newChild);
 
-
-
-
+            if (currentServiceType === "departure") {
+                $(newChild).find(".service-settings").addClass('d-none');
+                $(newChild).find(".departure-settings").removeClass('d-none');
+            } else if (currentServiceType === "arrival") {
+                $(newChild).find(".service-settings").addClass('d-none');
+                $(newChild).find(".arrival-settings").removeClass('d-none');
+            } else if (currentServiceType === "turnaround") {
+                $(newChild).find(".service-settings").addClass('d-none');
+                $(newChild).find(".turnaround-settings").removeClass('d-none');
+            }
         });
         $(document).on('click', '.removeWideBodyBtn', function() {
             let wideBodyChildContainer = document.getElementById("wideBodyChildContainer");
@@ -2081,6 +2621,7 @@
             let narrowBodyChildContainer = document.getElementById("narrowBodyChildContainer");
             let rowIndex = narrowBodyChildContainer.children.length;
 
+            let currentServiceType = $("#current_service_type").val();
             // Check if max limit reached
             if (narrowBodyChildContainer.children.length >= 3) {
                 alert("Maximum 3 child rows allowed!");
@@ -2091,7 +2632,6 @@
             let newChild = document.createElement("div");
             newChild.classList.add("row", "mt-3");
             newChild.innerHTML = `
-
               <div class="row ps-5">
                         <div class="col-1 w-45px">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -2102,7 +2642,7 @@
                         </div>
                         <div class="col-lg-1 mt-3 w-115px pe-0">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_required[]" autocomplete="off"
+                                <input type="number" min="0" name="nb_child_staff_require[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Required</label>
                             </div>
@@ -2110,7 +2650,7 @@
                         <div class="col-lg-3 col-sm-6 mt-3 ps-10">
                             <div class=" d-flex">
                                 <label class="w-115px">Report Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="nb_child_report_time[]" id="nb_child_report_time"
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -2120,25 +2660,55 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+                            <div class="optionss mt-2 align-items-center arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                        name="nb_child_report_type_${rowIndex}[]" id="nb_child_report_type_${rowIndex}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="nb_child_report_type_${rowIndex}">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                        name="nb_child_report_type_${rowIndex}[]" id="nb_child_report_time_a_${rowIndex}" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="nb_child_report_time_a_${rowIndex}">After Arrival</label>
+                                </div>
+                            </div>
+
+                             <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="nb_child_report_type_${rowIndex}[]" id="nb_child_report_type_${rowIndex}" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="nb_child_report_type_${rowIndex}">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="nb_child_report_type_${rowIndex}[]" id="nb_child_report_time_a_${rowIndex}" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="nb_child_report_time_a_${rowIndex}">After Departure</label>
+                                </div>
+                            </div>
+
+                             <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="nb_child_report_type_${rowIndex}[]" id="nb_child_report_type_${rowIndex}" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="nb_child_report_type_${rowIndex}">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="nb_child_report_type_${rowIndex}[]" id="nb_child_report_time_a_${rowIndex}" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="nb_child_report_time_a_${rowIndex}">After Arrival</label>
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
                                 <label class="w-115px">Release Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="nb_child_release_time[]" id="nb_child_release_time"
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -2148,24 +2718,54 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+                            <div class="optionss mt-2 align-items-center arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                        name="nb_child_release_type_${rowIndex}[]" id="nb_child_release_time_check_b_${rowIndex}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="nb_child_release_time_check_b_${rowIndex}">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                        name="nb_child_release_type_${rowIndex}[]" id="nb_child_release_time_check_a_${rowIndex}" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="nb_child_release_time_check_a_${rowIndex}">After Arrival</label>
+                                </div>
+                            </div>
+
+                            <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="nb_child_release_type_${rowIndex}[]" id="nb_child_release_time_check_b_${rowIndex}" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="nb_child_release_time_check_b_${rowIndex}">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0 ">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="nb_child_release_type_${rowIndex}[]" id="nb_child_release_time_check_a_${rowIndex}" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="nb_child_release_time_check_a_${rowIndex}">After Departure</label>
+                                </div>
+                            </div>
+
+                            <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="nb_child_release_type_${rowIndex}[]" id="nb_child_release_time_check_b_${rowIndex}" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="nb_child_release_time_check_b_${rowIndex}">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="nb_child_release_type_${rowIndex}[]" id="nb_child_release_time_check_a_${rowIndex}" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="nb_child_release_time_check_a_${rowIndex}">After Departure</label>
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-2 col-sm-6 mt-1">
                             <div class=" px-0 d-flex align-items-center h-40px">
-                                <button type="button" class="button  px-2  border-0 bg-transparent addMoreWideBodyBtn">
+                                <button type="button" class="button  px-2  border-0 bg-transparent addMoreNarrowBodyBtn">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                         <path
                                             d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
@@ -2184,16 +2784,21 @@
                         </div>
                         <hr class="mt-4">
                     </div>
-
-
             `;
 
             // Append to modal body
             narrowBodyChildContainer.appendChild(newChild);
 
-
-
-
+            if (currentServiceType === "departure") {
+                $(newChild).find(".service-settings").addClass('d-none');
+                $(newChild).find(".departure-settings").removeClass('d-none');
+            } else if (currentServiceType === "arrival") {
+                $(newChild).find(".service-settings").addClass('d-none');
+                $(newChild).find(".arrival-settings").removeClass('d-none');
+            } else if (currentServiceType === "turnaround") {
+                $(newChild).find(".service-settings").addClass('d-none');
+                $(newChild).find(".turnaround-settings").removeClass('d-none');
+            }
         });
         $(document).on('click', '.removeNarrowBodyBtn', function() {
             let narrowBodyChildContainer = document.getElementById("narrowBodyChildContainer");
@@ -2208,14 +2813,15 @@
         $(document).on('click', '.addMoreBookedLoadBtn', function() {
             let bookedLoadContainer = document.getElementById("bookedLoadContainer");
             let rowIndex = bookedLoadContainer.children.length;
+            let currentServiceType = $("#current_service_type").val();
 
-
-
-
+            let parentId = "parent_" + (bookedLoadContainer.children.length + 1);
             let newChild = document.createElement("div");
             newChild.classList.add("row", "mt-3");
+            newChild.setAttribute("data-parent-id", parentId);
             newChild.innerHTML = `
 
+               <input type="hidden" name="parent_ids[]" value="${parentId}">
                <div class="row ps-5 mb-2">
                         <div class="col-lg-2 col-sm-6 mt-3">
                             <div class="input-group">
@@ -2226,14 +2832,14 @@
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_required[]" autocomplete="off"
+                                <input type="number" min="0" name="book_staff_req[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_minimum[]" autocomplete="off"
+                                <input type="number" min="0" name="book_staff_minimum[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
@@ -2241,7 +2847,7 @@
                         <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
                                 <label class="w-115px">Report Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="book_report_time[]" id=""
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -2251,25 +2857,55 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+                            <div class="optionss mt-2 align-items-center book-report-container arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_report_type_radio" type="radio"
+                                        name="book_reporttype_${rowIndex}[]" id="book_report_type_b" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="book_report_type_b">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_report_type_radio" type="radio"
+                                        name="book_reporttype_${rowIndex}[]" id="book_report_type_c" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="book_report_type_c">After Arrival</label>
+                                </div>
+                            </div>
+
+                            <div class="optionss mt-2 align-items-center book-report-container departure-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_report_type_radio" type="radio"
+                                        name="book_reporttype_${rowIndex}[]" id="book_report_type_b" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="book_report_type_b">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_report_type_radio" type="radio"
+                                        name="book_reporttype_${rowIndex}[]" id="book_report_type_c" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="book_report_type_c">After Departure</label>
+                                </div>
+                            </div>
+
+                            <div class="optionss mt-2 align-items-center book-report-container turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_report_type_radio" type="radio"
+                                        name="book_reporttype_${rowIndex}[]" id="book_report_type_b" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="book_report_type_b">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_report_type_radio" type="radio"
+                                        name="book_reporttype_${rowIndex}[]" id="book_report_type_c" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="book_report_type_c">After Arrival</label>
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
                                 <label class="w-115px">Release Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="book_release_time[]" id=""
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -2279,18 +2915,48 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+                            <div class="optionss mt-2 align-items-center book-release-container arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio" type="radio"
+                                        name="book_releasetype_${rowIndex}[]" id="book_release_type_c" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="book_release_type_c">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio" type="radio"
+                                        name="book_releasetype_${rowIndex}[]" id="book_release_type_d" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="book_release_type_d">After Arrival</label>
+                                </div>
+                            </div>
+
+                            <div class="optionss mt-2 align-items-center book-release-container departure-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio" type="radio"
+                                        name="book_releasetype_${rowIndex}[]" id="book_release_type_c" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="book_release_type_c">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio" type="radio"
+                                        name="book_releasetype_${rowIndex}[]" id="book_release_type_d" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="book_release_type_d">After Departure</label>
+                                </div>
+                            </div>
+
+                            <div class="optionss mt-2 align-items-center book-release-container turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio" type="radio"
+                                        name="book_releasetype_${rowIndex}[]" id="book_release_type_c" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="book_release_type_c">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio" type="radio"
+                                        name="book_releasetype_${rowIndex}[]" id="book_release_type_d" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="book_release_type_d">After Departure</label>
                                 </div>
                             </div>
                         </div>
@@ -2303,14 +2969,21 @@
                         </div>
                     </div>
 
-
+                  <div class="bookedLoadChildContainer" data-parent-id="${parentId}"></div>
             `;
 
             // Append to modal body
             bookedLoadContainer.appendChild(newChild);
-
-
-
+            if (currentServiceType === "departure") {
+                $(newChild).find(".service-settings").addClass('d-none');
+                $(newChild).find(".departure-settings").removeClass('d-none');
+            } else if (currentServiceType === "arrival") {
+                $(newChild).find(".service-settings").addClass('d-none');
+                $(newChild).find(".arrival-settings").removeClass('d-none');
+            } else if (currentServiceType === "turnaround") {
+                $(newChild).find(".service-settings").addClass('d-none');
+                $(newChild).find(".turnaround-settings").removeClass('d-none');
+            }
 
         });
         $(document).on('click', '.removeBookedLoad', function() {
@@ -2324,22 +2997,20 @@
         // End Booked Load Field
 
         // Append Booked Load Child
-        $(document).on('click', '.addMoreBookedLoadChildBtn', function() {
-            let bookedLoadChildContainer = document.getElementById("bookedLoadChildContainerData");
-            let rowIndex = bookedLoadChildContainer.children.length;
 
-            // Check if max limit reached
-            if (bookedLoadChildContainer.children.length >= 3) {
-                alert("Maximum 3 child rows allowed!");
-                return;
-            }
+        $(document).on('click', '.addMoreBookedLoadChildBtn', function () {
+            let parentRow = $(this).closest('.row');
+            let parentId = parentRow.attr('data-parent-id');
+            // console.log("Child Parent ID: ", parentId);
 
+            let currentServiceType = $("#current_service_type").val();
+            // Count the number of child rows within the parent
+            let childCount = parentRow.children('.bookedLoadChildRow').length;
 
-            let newChild = document.createElement("div");
-            newChild.classList.add("row", "mt-3");
-            newChild.innerHTML = `
-
-              <div class="row ps-5">
+            if (childCount < 3) {
+                let newChild = `
+                    <input type="hidden" name="book_child_parent_ids[]" value="${parentId}">
+                    <div class="row ps-5 bookedLoadChildRow">
                         <div class="col-1 w-45px">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                 stroke-width="1.5" stroke="currentColor" class="h-25px">
@@ -2349,7 +3020,7 @@
                         </div>
                         <div class="col-lg-1 mt-3 w-115px pe-0">
                             <div class="input-group">
-                                <input type="number" min="0" name="staff_required[]" autocomplete="off"
+                                <input type="number" min="0" name="book_child_staff_required[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label">Staff Required</label>
                             </div>
@@ -2357,7 +3028,7 @@
                         <div class="col-lg-3 col-sm-6 mt-3 ps-10">
                             <div class=" d-flex">
                                 <label class="w-115px">Report Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="book_child_report_time[]" id=""
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -2367,25 +3038,55 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+                            <div class="optionss mt-2 align-items-center arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                        name="book_child_report_type_${parentId}_${childCount}[]" id="book_child_report_type_${parentId}_${childCount}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="book_child_report_type_${parentId}_${childCount}">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                        name="book_child_report_type_${parentId}_${childCount}[]" id="book_child_report_typea_${parentId}_${childCount}" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="book_child_report_typea_${parentId}_${childCount}">After Arrival</label>
+                                </div>
+                            </div>
+
+                            <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="book_child_report_type_${parentId}_${childCount}[]" id="book_child_report_type_${parentId}_${childCount}" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="book_child_report_type_${parentId}_${childCount}">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="book_child_report_type_${parentId}_${childCount}[]" id="book_child_report_typea_${parentId}_${childCount}" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="book_child_report_typea_${parentId}_${childCount}">After Departure</label>
+                                </div>
+                            </div>
+
+                            <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="book_child_report_type_${parentId}_${childCount}[]" id="book_child_report_type_${parentId}_${childCount}" value="Before Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="book_child_report_type_${parentId}_${childCount}">Before Arrival</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="book_child_report_type_${parentId}_${childCount}[]" id="book_child_report_typea_${parentId}_${childCount}" value="After Arrival">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="book_child_report_typea_${parentId}_${childCount}">After Arrival</label>
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
                                 <label class="w-115px">Release Time</label>
-                                <input type="" min="0" name="" id=""
+                                <input type="number" min="0" name="book_child_release_time[]" id=""
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -2395,20 +3096,51 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center">
+                            <div class="optionss mt-2 align-items-center arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="Before Arrival">
+                                        name="book_child_release_type_${parentId}_${childCount}[]" id="book_child_release_time_check_b_${parentId}_${childCount}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                        for="">Before Arrival</label>
+                                        for="book_child_release_time_check_b_${parentId}_${childCount}">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                        name="" id="" value="After Arrival">
+                                        name="book_child_release_type_${parentId}_${childCount}[]" id="book_child_release_time_checka_${parentId}_${childCount}" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                        for="">After Arrival</label>
+                                        for="book_child_release_time_checka_${parentId}_${childCount}">After Arrival</label>
                                 </div>
                             </div>
+
+                            <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="book_child_release_type_${parentId}_${childCount}[]" id="book_child_release_time_check_b_${parentId}_${childCount}" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="book_child_release_time_check_b_${parentId}_${childCount}">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="book_child_release_type_${parentId}_${childCount}[]" id="book_child_release_time_checka_${parentId}_${childCount}" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="book_child_release_time_checka_${parentId}_${childCount}">After Departure</label>
+                                </div>
+                            </div>
+
+                             <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="book_child_release_type_${parentId}_${childCount}[]" id="book_child_release_time_check_b_${parentId}_${childCount}" value="Before Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                        for="book_child_release_time_check_b_${parentId}_${childCount}">Before Departure</label>
+                                </div>
+                                <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                        name="book_child_release_type_${parentId}_${childCount}[]" id="book_child_release_time_checka_${parentId}_${childCount}" value="After Departure">
+                                    <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                        for="book_child_release_time_checka_${parentId}_${childCount}">After Departure</label>
+                                </div>
+                            </div>
+
                         </div>
                         <div class="col-lg-2 col-sm-6 mt-1">
                             <div class=" px-0 d-flex align-items-center h-40px">
@@ -2431,28 +3163,34 @@
                         </div>
                         <hr class="mt-4">
                     </div>
+        `;
+
+                parentRow.append(newChild);
+                let $newChild = parentRow.children('.bookedLoadChildRow').last();
+                // Now apply the service type filtering
+                if (currentServiceType === "departure") {
+                    $newChild.find(".service-settings").addClass('d-none');
+                    $newChild.find(".departure-settings").removeClass('d-none');
+                } else if (currentServiceType === "arrival") {
+                    $newChild.find(".service-settings").addClass('d-none');
+                    $newChild.find(".arrival-settings").removeClass('d-none');
+                } else if (currentServiceType === "turnaround") {
+                    $newChild.find(".service-settings").addClass('d-none');
+                    $newChild.find(".turnaround-settings").removeClass('d-none');
+                }
 
 
-            `;
-
-            // Append to modal body
-            bookedLoadChildContainer.appendChild(newChild);
-
-
-        });
-        $(document).on('click', '.removeBookedLoadChildBtn', function() {
-            let bookedLoadChildContainer = document.getElementById("bookedLoadChildContainerData");
-
-            if (bookedLoadChildContainer.children.length > 0) {
-                bookedLoadChildContainer.removeChild(bookedLoadChildContainer.lastElementChild);
+            } else {
+                alert("Only 3 child rows can be added.");
             }
         });
+
+        // Remove button functionality
+        $(document).on('click', '.removeBookedLoadChildBtn', function () {
+            $(this).closest('.row.ps-5').remove();
+        });
+
         // End Append Booked Load Child
-
-
-
-
-
         document.addEventListener("input", function (event) {
             if (event.target.matches('[name="arr_child_staff_req[]"]')) {
                 let parentStaffReq = document.querySelector('[name="arr_staff_req"]').value;
@@ -2485,8 +3223,6 @@
         });
 
     </script>
-
-
 
     <script>
         $(document).ready(function() {
@@ -2873,7 +3609,6 @@
         }
 
 
-
         $(document).ready(function() {
 
             function getCurrentUTCTime() {
@@ -2988,7 +3723,6 @@
                     }
                 });
             });
-
 
             // Arrival Data
             function populateArrivalData(data) {
@@ -3520,9 +4254,31 @@
                 }
             });
 
+            // When Click On Service Setting
             $(document).on('click', '.serviceSetting', function() {
+                var serviceType = "";
+                if ($(this).hasClass("arrival")) {
+                    serviceType = "arrival";
+                } else if ($(this).hasClass("departure")) {
+                    serviceType = "departure";
+                } else if ($(this).hasClass("turnaround")) {
+                    serviceType = "turnaround";
+                }
+
+                $("#current_service_type").val(serviceType);
+                $(".service-settings").addClass('d-none');
+
+                if (serviceType === "departure") {
+                    $(".departure-settings").removeClass('d-none');
+                } else if (serviceType === "arrival") {
+                    $(".arrival-settings").removeClass('d-none');
+                } else if (serviceType === "turnaround") {
+                    $(".turnaround-settings").removeClass('d-none');
+                }
+
                 var airline_sla_service_id = $(this).attr('airline_sla_service_id');
                 var airline_sla_service_type = $(this).attr('airline_sla_service_type');
+
                 if (airline_sla_service_type != 'Default') {
                     $.ajax({
                         url: "{{ route('admin.airline.sla-service.editConfig') }}",
@@ -3532,26 +4288,1058 @@
                         },
                         success: function(response) {
                             $("#editservicesSla").modal("hide");
-                            $("#serviceSettingEditModalBody").html(response);
-                            $("#serviceSettingEditModal").modal("show");
-                            // $('#serviceSettingEditForm [data-control="select2"]').select2({ dropdownParent: "#serviceSettingEditModal" });
-                            $('.multiselect').multiselect({
-                                columns: 1,
-                                texts: {
-                                    placeholder: 'Select',
-                                    search: 'Search'
-                                },
-                                search: true,
-                                selectAll: true
-                            });
+                            resetFields();
+                            $('input[name="body_type"]').prop('checked', false);
+                            $('input[name="type"]').prop('checked', false);
+                            $('input[name="type"][value="' + response.slaService.type + '"]')
+                                .prop('checked', true);
+
+                            if (response.slaService.has_child === 1) {
+                                populateAircraftChild(response.slaService , serviceType);
+                                populateWideBodyChild(response.slaService , serviceType);
+                                populateNarrowBodyChild(response.slaService , serviceType);
+                                populateBookedLoadChild(response.slaService , serviceType);
+                            } else {
+                                $(".aircraftChildContainer, #wideBodyChildContainer, #narrowBodyChildContainer, .bookedLoadChildContainer").html('');
+                            }
+                            if (response.airlineSlaServiceConfigs && response.airlineSlaServiceConfigs.length > 0) {
+                                let bodyType = response.airlineSlaServiceConfigs[0].body_type;// Access first object
+                                let configType = response.airlineSlaServiceConfigs[0].type;
+
+                                if (bodyType) {
+                                    $('input[name="body_type"][value="' + bodyType + '"]').prop('checked', true);
+                                }
+                                if (bodyType == "Wide Body") {
+                                    function updateWideBodyFields(data) {
+                                        $('input[name="wb_staff_require"]').val(data.staff_req);
+                                        $('input[name="wb_staff_minimum"]').val(data.staff_min);
+                                        $('input[name="wb_report_time"]').val(data.report_time);
+                                        $('input[name="wb_report_type"][value="' + data.report_type + '"]').prop('checked', true);
+                                        $('input[name="wb_release_time"]').val(data.release_time);
+                                        $('input[name="wb_release_type"][value="' + data.release_type + '"]').prop('checked', true);
+                                    }
+
+                                    const slaService = response.slaService;
+
+                                    if (slaService.arrival_service == 1) {
+                                        updateWideBodyFields({
+                                            staff_req: slaService.arr_staff_req,
+                                            staff_min: slaService.arr_staff_min,
+                                            report_time: slaService.arr_report_time,
+                                            report_type: slaService.arr_report_type,
+                                            release_time: slaService.arr_release_time,
+                                            release_type: slaService.arr_release_type
+                                        });
+                                    }
+
+                                    if (slaService.departure_service == 1) {
+                                        updateWideBodyFields({
+                                            staff_req: slaService.dep_staff_req,
+                                            staff_min: slaService.dep_staff_min,
+                                            report_time: slaService.dep_report_time,
+                                            report_type: slaService.dep_report_type,
+                                            release_time: slaService.dep_release_time,
+                                            release_type: slaService.dep_release_type
+                                        });
+                                    }
+
+                                    if (slaService.turnaround_service == 1) {
+                                        updateWideBodyFields({
+                                            staff_req: slaService.turn_staff_req,
+                                            staff_min: slaService.turn_staff_min,
+                                            report_time: slaService.turn_report_time,
+                                            report_type: slaService.turn_report_type,
+                                            release_time: slaService.turn_release_time,
+                                            release_type: slaService.turn_release_type
+                                        });
+                                    }
+
+                                }
+
+                                if (bodyType == "Narrow Body") {
+                                    function updateNarrowBodyFields(service) {
+                                        $('input[name="nb_staff_require"]').val(service.staff_req);
+                                        $('input[name="nb_staff_minimum"]').val(service.staff_min);
+                                        $('input[name="nb_report_time"]').val(service.report_time);
+                                        $('input[name="nb_report_type"][value="' + service.report_type + '"]').prop('checked', true);
+                                        $('input[name="nb_release_time"]').val(service.release_time);
+                                        $('input[name="nb_release_type"][value="' + service.release_type + '"]').prop('checked', true);
+                                    }
+
+                                    if (response.slaService.arrival_service == 1) {
+                                        updateNarrowBodyFields({
+                                            staff_req: response.slaService.arr_staff_req,
+                                            staff_min: response.slaService.arr_staff_min,
+                                            report_time: response.slaService.arr_report_time,
+                                            report_type: response.slaService.arr_report_type,
+                                            release_time: response.slaService.arr_release_time,
+                                            release_type: response.slaService.arr_release_type
+                                        });
+                                    }
+
+                                    if (response.slaService.departure_service == 1) {
+                                        updateNarrowBodyFields({
+                                            staff_req: response.slaService.dep_staff_req,
+                                            staff_min: response.slaService.dep_staff_min,
+                                            report_time: response.slaService.dep_report_time,
+                                            report_type: response.slaService.dep_report_type,
+                                            release_time: response.slaService.dep_release_time,
+                                            release_type: response.slaService.dep_release_type
+                                        });
+                                    }
+
+                                    if (response.slaService.turnaround_service == 1) {
+                                        updateNarrowBodyFields({
+                                            staff_req: response.slaService.turn_staff_req,
+                                            staff_min: response.slaService.turn_staff_min,
+                                            report_time: response.slaService.turn_report_time,
+                                            report_type: response.slaService.turn_report_type,
+                                            release_time: response.slaService.turn_release_time,
+                                            release_type: response.slaService.turn_release_type
+                                        });
+                                    }
+
+                                }
+
+                                if (configType === "Booked Load") {
+                                    // Set Passengers
+                                    $('input[name="passengers[]"]').val(response.airlineSlaServiceConfigs[0].passengers);
+
+                                    // Define a helper function to update fields
+                                    function updateBookedLoadFields(service) {
+                                        $('input[name="book_staff_req[]"]').val(service.staff_req);
+                                        $('input[name="book_staff_minimum[]"]').val(service.staff_min);
+                                        $('input[name="book_report_time[]"]').val(service.report_time);
+                                        $('input[name="book_report_type[]"][value="' + service.report_type + '"]').prop('checked', true);
+                                        $('input[name="book_release_time[]"]').val(service.release_time);
+                                        $('input[name="book_release_type[]"][value="' + service.release_type + '"]').prop('checked', true);
+                                    }
+
+                                    // Check for each service type and apply values
+                                    if (response.slaService.arrival_service === 1) {
+                                        updateBookedLoadFields({
+                                            staff_req: response.slaService.arr_staff_req,
+                                            staff_min: response.slaService.arr_staff_min,
+                                            report_time: response.slaService.arr_report_time,
+                                            report_type: response.slaService.arr_report_type,
+                                            release_time: response.slaService.arr_release_time,
+                                            release_type: response.slaService.arr_release_type
+                                        });
+                                    }
+
+                                    if (response.slaService.departure_service === 1) {
+                                        updateBookedLoadFields({
+                                            staff_req: response.slaService.dep_staff_req,
+                                            staff_min: response.slaService.dep_staff_min,
+                                            report_time: response.slaService.dep_report_time,
+                                            report_type: response.slaService.dep_report_type,
+                                            release_time: response.slaService.dep_release_time,
+                                            release_type: response.slaService.dep_release_type
+                                        });
+                                    }
+
+                                    if (response.slaService.turnaround_service === 1) {
+                                        updateBookedLoadFields({
+                                            staff_req: response.slaService.turn_staff_req,
+                                            staff_min: response.slaService.turn_staff_min,
+                                            report_time: response.slaService.turn_report_time,
+                                            report_type: response.slaService.turn_report_type,
+                                            release_time: response.slaService.turn_release_time,
+                                            release_type: response.slaService.turn_release_type
+                                        });
+                                    }
+                                }
+
+                                if (configType === "A/C Type") {
+                                    let selectedAircraftTypes = response.airlineSlaServiceConfigs.map(config => config.aircraft_type_id);
+                                    // Set aircraft_type_id in the select field
+                                    $('.aircraft_type_id').val(selectedAircraftTypes).trigger('change');
+
+                                    function updateAircraftFields(service) {
+                                        $('input[name="aircraft_staff_req[]"]').val(service.staff_req);
+                                        $('input[name="aircraft_staff_minimum[]"]').val(service.staff_min);
+                                        $('input[name="aircraft_report_time[]"]').val(service.report_time);
+                                        $('input[name="aircraft_report_type[]"][value="' + service.report_type + '"]').prop('checked', true);
+                                        $('input[name="aircraft_release_time[]"]').val(service.release_time);
+                                        $('input[name="aircraft_release_type[]"][value="' + service.release_type + '"]').prop('checked', true);
+                                    }
+
+                                    // Check for each service type and apply values
+                                    if (response.slaService.arrival_service === 1) {
+                                        updateAircraftFields({
+                                            staff_req: response.slaService.arr_staff_req,
+                                            staff_min: response.slaService.arr_staff_min,
+                                            report_time: response.slaService.arr_report_time,
+                                            report_type: response.slaService.arr_report_type,
+                                            release_time: response.slaService.arr_release_time,
+                                            release_type: response.slaService.arr_release_type
+                                        });
+                                    }
+
+                                    if (response.slaService.departure_service === 1) {
+                                        updateAircraftFields({
+                                            staff_req: response.slaService.dep_staff_req,
+                                            staff_min: response.slaService.dep_staff_min,
+                                            report_time: response.slaService.dep_report_time,
+                                            report_type: response.slaService.dep_report_type,
+                                            release_time: response.slaService.dep_release_time,
+                                            release_type: response.slaService.dep_release_type
+                                        });
+                                    }
+
+                                    if (response.slaService.turnaround_service === 1) {
+                                        updateAircraftFields({
+                                            staff_req: response.slaService.turn_staff_req,
+                                            staff_min: response.slaService.turn_staff_min,
+                                            report_time: response.slaService.turn_report_time,
+                                            report_type: response.slaService.turn_report_type,
+                                            release_time: response.slaService.turn_release_time,
+                                            release_type: response.slaService.turn_release_type
+                                        });
+                                    }
+                                }
+
+                            }
+                            $("#airline_sla_service_id").val(airline_sla_service_id);
+                            $("#serviceSettingModal").modal('show');
                         }
                     });
                 } else {
+                    $('#serviceSettingForm')[0].reset();
+                    resetFields();
                     $("#editservicesSla").modal("hide");
                     $("#airline_sla_service_id").val(airline_sla_service_id);
                     $("#serviceSettingModal").modal("show");
                 }
             });
+
+            function resetFields() {
+                $("input[type='text'], input[type='number']").val("");
+                $("input[type='radio']").prop("checked", false);
+            }
+
+            // Aircraft Child
+            function populateAircraftChild(data , currentServiceType) {
+                let aircraftChildContainer = document.querySelector('.aircraftChildContainer[data-air-parent-id="parent-0"]');
+
+
+                aircraftChildContainer.innerHTML = '';
+
+                if (data.has_child === 1 && data.child_rows && Array.isArray(data.child_rows.Aircraft)) {
+                    data.child_rows.Aircraft.forEach((entry, index) => {
+                        let childCount = aircraftChildContainer.querySelectorAll('.aircraftChildRow').length;
+                        let newChild = document.createElement("div");
+                        newChild.classList.add("row", "mt-3");
+
+                        // Hardcoded parentId
+                        let parentId = "parent-0";
+
+                        newChild.innerHTML = `
+                            <input type="hidden" name="aircraft_child_parent_ids[]" value="${parentId}">
+                            <div class="row ps-5 aircraftChildRow">
+                                <div class="col-1 w-45px">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="h-25px">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="m16.49 12 3.75 3.75m0 0-3.75 3.75m3.75-3.75H3.74V4.499" />
+                                    </svg>
+                                </div>
+                                <div class="col-lg-1 mt-3 w-115px pe-0">
+                                    <div class="input-group">
+                                        <input type="number" min="0" name="aircraft_child_staff_required[]" autocomplete="off"
+                                            class="input rounded h-25px" value="${entry.staff_req || ''}">
+                                        <label class="user-label">Staff Required</label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 mt-3 ps-10">
+                                    <div class=" d-flex">
+                                        <label class="w-115px">Report Time</label>
+                                        <input type="number" min="0" name="aircraft_child_report_time[]" id="" value="${entry.report_time || ''}"
+                                            autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px" >
+                                        <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                    <div class="optionss mt-2 align-items-center arrival-settings service-settings">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                                type="radio" name="aircraft_child_report_type_${index}[]"
+                                                ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
+                                                id="aircraft_child_report_typeaad_${index}" value="Before Arrival">
+                                            <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                for="aircraft_child_report_typeaad_${index}">Before Arrival</label>
+                                        </div>
+                                        <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                            type="radio" name="aircraft_child_report_type_${index}[]"
+                                            ${entry.report_type === 'After Arrival' ? 'checked' : ''}
+                                            id="aircraft_child_report_typeaawf_${index}" value="After Arrival">
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                            for="aircraft_child_report_typeaawf_${index}">After Arrival</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                                type="radio" name="aircraft_child_report_type_${index}[]"
+                                                ${entry.report_type === 'Before Departure' ? 'checked' : ''}
+                                                id="aircraft_child_report_typeaad_${index}" value="Before Departure">
+                                            <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                for="aircraft_child_report_typeaad_${index}">Before Departure</label>
+                                        </div>
+                                        <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                            type="radio" name="aircraft_child_report_type_${index}[]"
+                                            ${entry.report_type === 'After Departure' ? 'checked' : ''}
+                                            id="aircraft_child_report_typeaawf_${index}" value="After Departure">
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                            for="aircraft_child_report_typeaawf_${index}">After Departure</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                                type="radio" name="aircraft_child_report_type_${index}[]"
+                                                ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
+                                                id="aircraft_child_report_typeaad_${index}" value="Before Arrival">
+                                            <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                for="aircraft_child_report_typeaad_${index}">Before Arrival</label>
+                                        </div>
+                                        <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                            type="radio" name="aircraft_child_report_type_${index}[]"
+                                            ${entry.report_type === 'After Arrival' ? 'checked' : ''}
+                                            id="aircraft_child_report_typeaawf_${index}" value="After Arrival">
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                            for="aircraft_child_report_typeaawf_${index}">After Arrival</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                                    <div class=" d-flex">
+                                        <label class="w-115px">Release Time</label>
+                                        <input type="number" min="0" name="aircraft_child_release_time[]" id="" value="${entry.release_time || ''}"
+                                            autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                        <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                    <div class="optionss mt-2 align-items-center arrival-settings service-settings">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                name="aircraft_child_release_type_${index}[]"
+                                                ${entry.release_type === 'Before Arrival' ? 'checked' : ''}
+                                                id="aircraft_child_release_time_check_bad_${parentId}_${childCount}" value="Before Arrival">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                                for="aircraft_child_release_time_check_bad_${parentId}_${childCount}">Before Arrival</label>
+                                        </div>
+                                        <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                name="aircraft_child_release_type_${index}[]"
+                                                    ${entry.release_type === 'After Arrival' ? 'checked' : ''}
+                                                id="aircraft_child_release_time_checkaa_${parentId}_${childCount}" value="After Arrival">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                                for="aircraft_child_release_time_checkaa_${parentId}_${childCount}">After Arrival</label>
+                                        </div>
+                                    </div>
+
+                                     <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                name="aircraft_child_release_type_${index}[]"
+                                                ${entry.release_type === 'Before Departure' ? 'checked' : ''}
+                                                id="aircraft_child_release_time_check_bad_${parentId}_${childCount}" value="Before Departure">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                                for="aircraft_child_release_time_check_bad_${parentId}_${childCount}">Before Departure</label>
+                                        </div>
+                                        <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                name="aircraft_child_release_type_${index}[]"
+                                                    ${entry.release_type === 'After Departure' ? 'checked' : ''}
+                                                id="aircraft_child_release_time_checkaa_${parentId}_${childCount}" value="After Departure">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                                for="aircraft_child_release_time_checkaa_${parentId}_${childCount}">After Departure</label>
+                                        </div>
+                                    </div>
+
+                                  <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                name="aircraft_child_release_type_${index}[]"
+                                                ${entry.release_type === 'Before Departure' ? 'checked' : ''}
+                                                id="aircraft_child_release_time_check_bad_${parentId}_${childCount}" value="Before Departure">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                                for="aircraft_child_release_time_check_bad_${parentId}_${childCount}">Before Departure</label>
+                                        </div>
+                                        <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                name="aircraft_child_release_type_${index}[]"
+                                                    ${entry.release_type === 'After Departure' ? 'checked' : ''}
+                                                id="aircraft_child_release_time_checkaa_${parentId}_${childCount}" value="After Departure">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                                for="aircraft_child_release_time_checkaa_${parentId}_${childCount}">After Departure</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-2 col-sm-6 mt-1">
+                                    <div class=" px-0 d-flex align-items-center h-40px">
+
+                                        <button type="button" class="button border-0 bg-transparent px-0 removeBookedLoadChildBtn">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <hr class="mt-4">
+                            </div>
+                        `;
+
+                        aircraftChildContainer.appendChild(newChild);
+
+                        if (currentServiceType === "departure") {
+                            $(newChild).find(".service-settings").addClass('d-none');
+                            $(newChild).find(".departure-settings").removeClass('d-none');
+                        } else if (currentServiceType === "arrival") {
+                            $(newChild).find(".service-settings").addClass('d-none');
+                            $(newChild).find(".arrival-settings").removeClass('d-none');
+                        } else if (currentServiceType === "turnaround") {
+                            $(newChild).find(".service-settings").addClass('d-none');
+                            $(newChild).find(".turnaround-settings").removeClass('d-none');
+                        }
+
+                    });
+                }
+            }
+
+            // Wide Body Child
+            function populateWideBodyChild(data , currentServiceType) {
+                let wideBodyChildContainer = document.getElementById("wideBodyChildContainer");
+                wideBodyChildContainer.innerHTML = '';
+
+                if (data.has_child === 1 && data.child_rows && Array.isArray(data.child_rows.wide_body)) {
+                    data.child_rows.wide_body.forEach((entry, index) => {
+                        let newChild = document.createElement("div");
+                        newChild.classList.add("row", "mt-3");
+                        newChild.innerHTML = `
+
+                            <div class="row ps-5">
+                                <div class="col-1 w-45px">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="h-25px">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="m16.49 12 3.75 3.75m0 0-3.75 3.75m3.75-3.75H3.74V4.499" />
+                                    </svg>
+                                </div>
+                                <div class="col-lg-1 mt-3 w-115px pe-0">
+                                    <div class="input-group">
+                                       <input type="number" name="wd_child_staff_required[]" autocomplete="off"
+                                        class="input rounded w-225px" value="${entry.staff_req || ''}">
+                                        <label class="user-label">Staff Required</label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 mt-3 ps-10">
+                                    <div class=" d-flex">
+                                        <label class="w-115px">Report Time</label>
+                                         <input type="number" id="arr_child_report_time" name="wd_child_report_time[]"
+                                            autocomplete="off" value="${entry.report_time || ''}"
+                                            class="rounded-start rounded-0 h-25px w-lg-65px">
+                                        <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                    <div class="optionss mt-2 align-items-center arrival-settings service-settings">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                            type="radio" name="wd_child_report_type_${index}[]"
+                                            ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
+                                            id="wd_child_report_typed_${index}" value="Before Arrival">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                                for="wd_child_report_typed_${index}">Before Arrival</label>
+                                        </div>
+                                        <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                            type="radio" name="wd_child_report_type_${index}[]"
+                                            ${entry.report_type === 'After Arrival' ? 'checked' : ''}
+                                            id="wd_child_report_type_ac_${index}" value="After Arrival">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                                for="wd_child_report_type_ac_${index}">After Arrival</label>
+                                        </div>
+                                    </div>
+                                    <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                            type="radio" name="wd_child_report_type_${index}[]"
+                                            ${entry.report_type === 'Before Departure' ? 'checked' : ''}
+                                            id="wd_child_report_typed_${index}" value="Before Departure">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                                for="wd_child_report_typed_${index}">Before Departure</label>
+                                        </div>
+                                        <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                            type="radio" name="wd_child_report_type_${index}[]"
+                                            ${entry.report_type === 'After Departure' ? 'checked' : ''}
+                                            id="wd_child_report_type_ac_${index}" value="After Departure">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                                for="wd_child_report_type_ac_${index}">After Departure</label>
+                                        </div>
+                                    </div>
+                                    <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                            type="radio" name="wd_child_report_type_${index}[]"
+                                            ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
+                                            id="wd_child_report_typed_${index}" value="Before Arrival">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                                for="wd_child_report_typed_${index}">Before Arrival</label>
+                                        </div>
+                                        <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                            <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                            type="radio" name="wd_child_report_type_${index}[]"
+                                            ${entry.report_type === 'After Arrival' ? 'checked' : ''}
+                                            id="wd_child_report_type_ac_${index}" value="After Arrival">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                                for="wd_child_report_type_ac_${index}">After Arrival</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                                    <div class=" d-flex">
+                                        <label class="w-115px">Release Time</label>
+                                         <input type="number" id="wd_child_release_time"
+                                            name="wd_child_release_time[]" autocomplete="off"
+                                            class="rounded-start rounded-0 h-25px w-lg-65px" value="${entry.release_time || ''}">
+                                        <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                    <div class="optionss mt-2 align-items-center arrival-settings service-settings">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                           <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                            type="radio" name="wd_child_release_type_${index}[]"
+                                            ${entry.release_type === 'Before Arrival' ? 'checked' : ''}
+                                            id="wd_child_release_type_ac_${index}" value="Before Arrival">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                                for="wd_child_release_type_ac_${index}">Before Arrival</label>
+                                        </div>
+                                        <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                             <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                            type="radio" name="wd_child_release_type_${index}[]"
+                                            ${entry.release_type === 'After Arrival' ? 'checked' : ''}
+                                            id="wd_child_release_type_d${index}" value="After Arrival">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                                for="wd_child_release_type_d${index}">After Arrival</label>
+                                        </div>
+                                    </div>
+
+                                     <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                           <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                            type="radio" name="wd_child_release_type_${index}[]"
+                                            ${entry.release_type === 'Before Departure' ? 'checked' : ''}
+                                            id="wd_child_release_type_ac_${index}" value="Before Departure">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                                for="wd_child_release_type_ac_${index}">Before Departure</label>
+                                        </div>
+                                        <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                             <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                            type="radio" name="wd_child_release_type_${index}[]"
+                                            ${entry.release_type === 'After Departure' ? 'checked' : ''}
+                                            id="wd_child_release_type_d${index}" value="After Departure">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                                for="wd_child_release_type_d${index}">After Departure</label>
+                                        </div>
+                                    </div>
+
+                                     <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                           <input class="h-15px w-15px form-check-input serviceCheck ms-0"
+                                            type="radio" name="wd_child_release_type_${index}[]"
+                                            ${entry.release_type === 'Before Departure' ? 'checked' : ''}
+                                            id="wd_child_release_type_ac_${index}" value="Before Departure">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                                for="wd_child_release_type_ac_${index}">Before Departure</label>
+                                        </div>
+                                        <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                             <input class="h-15px w-15px form-check-input serviceCheck ms-1"
+                                            type="radio" name="wd_child_release_type_${index}[]"
+                                            ${entry.release_type === 'After Departure' ? 'checked' : ''}
+                                            id="wd_child_release_type_d${index}" value="After Departure">
+                                            <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                                for="wd_child_release_type_d${index}">After Departure</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-2 col-sm-6 mt-1">
+                                    <div class=" px-0 d-flex align-items-center h-40px">
+                                        <button type="button" class="button  px-2  border-0 bg-transparent addMoreWideBodyBtn">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
+                                        <button type="button" class="button border-0 bg-transparent px-0 removeWideBodyBtn">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <hr class="mt-4">
+                         </div>
+                        `;
+
+                        wideBodyChildContainer.appendChild(newChild);
+
+                        if (currentServiceType === "departure") {
+                            $(newChild).find(".service-settings").addClass('d-none');
+                            $(newChild).find(".departure-settings").removeClass('d-none');
+                        } else if (currentServiceType === "arrival") {
+                            $(newChild).find(".service-settings").addClass('d-none');
+                            $(newChild).find(".arrival-settings").removeClass('d-none');
+                        } else if (currentServiceType === "turnaround") {
+                            $(newChild).find(".service-settings").addClass('d-none');
+                            $(newChild).find(".turnaround-settings").removeClass('d-none');
+                        }
+                    });
+                }
+            }
+
+            // Narrow Body Child
+            function populateNarrowBodyChild(data , currentServiceType) {
+                let narrowBodyChildContainer = document.getElementById("narrowBodyChildContainer");
+                narrowBodyChildContainer.innerHTML = '';
+
+                if (data.has_child === 1 && data.child_rows && Array.isArray(data.child_rows.narrow_body)) {
+                    data.child_rows.narrow_body.forEach((entry, index) => {
+                        let newChild = document.createElement("div");
+                        newChild.classList.add("row", "mt-3");
+                        newChild.innerHTML = `
+                         <div class="row ps-5">
+                            <div class="col-1 w-45px">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor" class="h-25px">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="m16.49 12 3.75 3.75m0 0-3.75 3.75m3.75-3.75H3.74V4.499" />
+                                </svg>
+                            </div>
+                            <div class="col-lg-1 mt-3 w-115px pe-0">
+                                <div class="input-group">
+                                    <input type="number" min="0" name="nb_child_staff_require[]" autocomplete="off"
+                                        class="input rounded h-25px" value="${entry.staff_req || ''}">
+                                    <label class="user-label">Staff Required</label>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6 mt-3 ps-10">
+                                <div class=" d-flex">
+                                    <label class="w-115px">Report Time</label>
+                                     <input type="number" id="nb_child_report_time" name="nb_child_report_time[]"
+                                        autocomplete="off" value="${entry.report_time || ''}"
+                                        class="rounded-start rounded-0 h-25px w-lg-65px">
+                                    <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                                <div class="optionss mt-2 align-items-center arrival-settings service-settings">
+                                    <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                            name="nb_child_report_type_${index}[]" ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
+                                            id="nb_child_report_typeaa_${index}" value="Before Arrival">
+                                        <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                            for="nb_child_report_typeaa_${index}">Before Arrival</label>
+                                    </div>
+                                    <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                            name="nb_child_report_type_${index}[]"
+                                             ${entry.report_type === 'After Arrival' ? 'checked' : ''}
+                                            id="nb_child_report_typeaaw_${index}" value="After Arrival">
+                                        <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                            for="nb_child_report_typeaaw_${index}">After Arrival</label>
+                                    </div>
+                                </div>
+
+                                <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                                    <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                            name="nb_child_report_type_${index}[]" ${entry.report_type === 'Before Departure' ? 'checked' : ''}
+                                            id="nb_child_report_typeaa_${index}" value="Before Departure">
+                                        <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                            for="nb_child_report_typeaa_${index}">Before Departure</label>
+                                    </div>
+                                    <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                            name="nb_child_report_type_${index}[]"
+                                             ${entry.report_type === 'After Departure' ? 'checked' : ''}
+                                            id="nb_child_report_typeaaw_${index}" value="After Departure">
+                                        <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                            for="nb_child_report_typeaaw_${index}">After Departure</label>
+                                    </div>
+                                </div>
+
+                                <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                    <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                            name="nb_child_report_type_${index}[]" ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
+                                            id="nb_child_report_typeaa_${index}" value="Before Arrival">
+                                        <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                            for="nb_child_report_typeaa_${index}">Before Arrival</label>
+                                    </div>
+                                    <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                            name="nb_child_report_type_${index}[]"
+                                             ${entry.report_type === 'After Arrival' ? 'checked' : ''}
+                                            id="nb_child_report_typeaaw_${index}" value="After Arrival">
+                                        <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                            for="nb_child_report_typeaaw_${index}">After Arrival</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                                <div class=" d-flex">
+                                    <label class="w-115px">Release Time</label>
+                                    <input type="number" id="nb_child_release_time"
+                                        name="nb_child_release_time[]" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-65px" value="${entry.release_time || ''}">
+                                    <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                                <div class="optionss mt-2 align-items-center arrival-settings service-settings">
+                                    <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                            name="nb_child_release_type_${index}[]"
+                                            ${entry.release_type === 'Before Arrival' ? 'checked' : ''}
+                                            id="nb_child_release_typeas_${index}" value="Before Arrival">
+                                        <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                            for="nb_child_release_typeas_${index}">Before Arrival</label>
+                                    </div>
+                                    <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                            name="nb_child_release_type_${index}[]"
+                                            ${entry.release_type === 'After Arrival' ? 'checked' : ''}
+                                            id="nb_child_release_typeass_${index}" value="After Arrival">
+                                        <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                            for="nb_child_release_typeass_${index}">After Arrival</label>
+                                    </div>
+                                </div>
+
+                                <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                                    <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                            name="nb_child_release_type_${index}[]"
+                                            ${entry.release_type === 'Before Departure' ? 'checked' : ''}
+                                            id="nb_child_release_typeas_${index}" value="Before Departure">
+                                        <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                            for="nb_child_release_typeas_${index}">Before Departure</label>
+                                    </div>
+                                    <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                            name="nb_child_release_type_${index}[]"
+                                            ${entry.release_type === 'After Departure' ? 'checked' : ''}
+                                            id="nb_child_release_typeass_${index}" value="After Departure">
+                                        <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                            for="nb_child_release_typeass_${index}">After Departure</label>
+                                    </div>
+                                </div>
+
+                                <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                    <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                            name="nb_child_release_type_${index}[]"
+                                            ${entry.release_type === 'Before Departure' ? 'checked' : ''}
+                                            id="nb_child_release_typeas_${index}" value="Before Departure">
+                                        <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                            for="nb_child_release_typeas_${index}">Before Departure</label>
+                                    </div>
+                                    <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                        <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                            name="nb_child_release_type_${index}[]"
+                                            ${entry.release_type === 'After Departure' ? 'checked' : ''}
+                                            id="nb_child_release_typeass_${index}" value="After Departure">
+                                        <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                            for="nb_child_release_typeass_${index}">After Departure</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-sm-6 mt-1">
+                                <div class=" px-0 d-flex align-items-center h-40px">
+                                    <button type="button" class="button  px-2  border-0 bg-transparent addMoreNarrowBodyBtn">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                            <path
+                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                stroke-width="1.5"></path>
+                                            <path d="M8 12H16" stroke-width="1.5"></path>
+                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="button border-0 bg-transparent px-0 removeNarrowBodyBtn">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                        </div>
+                        <hr class="mt-4">
+                    </div>
+            `;
+
+                        narrowBodyChildContainer.appendChild(newChild);
+
+                        if (currentServiceType === "departure") {
+                            $(newChild).find(".service-settings").addClass('d-none');
+                            $(newChild).find(".departure-settings").removeClass('d-none');
+                        } else if (currentServiceType === "arrival") {
+                            $(newChild).find(".service-settings").addClass('d-none');
+                            $(newChild).find(".arrival-settings").removeClass('d-none');
+                        } else if (currentServiceType === "turnaround") {
+                            $(newChild).find(".service-settings").addClass('d-none');
+                            $(newChild).find(".turnaround-settings").removeClass('d-none');
+                        }
+                    });
+                }
+            }
+
+            // Booked Load Child
+            function populateBookedLoadChild(data , currentServiceType) {
+                let bookedLoadChildContainer = document.querySelector('.bookedLoadChildContainer[data-parent-id="parent_0"]');
+
+                bookedLoadChildContainer.innerHTML = '';
+                if (data.has_child === 1 && data.child_rows && Array.isArray(data.child_rows.booked_load)) {
+                    data.child_rows.booked_load.forEach((entry, index) => {
+                        let childCount = aircraftChildContainer.querySelectorAll('.aircraftChildRow').length;
+                        let newChild = document.createElement("div");
+                        newChild.classList.add("row", "mt-3");
+
+                        let parentId = "parent_0";
+
+                        newChild.innerHTML = `
+                                <input type="hidden" name="book_child_parent_ids[]" value="${parentId}">
+                                <div class="row ps-5 bookedLoadChildRow">
+                                    <div class="col-1 w-45px">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.5" stroke="currentColor" class="h-25px">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="m16.49 12 3.75 3.75m0 0-3.75 3.75m3.75-3.75H3.74V4.499" />
+                                        </svg>
+                                    </div>
+                                    <div class="col-lg-1 mt-3 w-115px pe-0">
+                                        <div class="input-group">
+                                            <input type="number" min="0" name="book_child_staff_required[]" autocomplete="off"
+                                                class="input rounded h-25px" value="${entry.staff_req || ''}">
+                                            <label class="user-label">Staff Required</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-sm-6 mt-3 ps-10">
+                                        <div class=" d-flex">
+                                            <label class="w-115px">Report Time</label>
+                                            <input type="number" min="0" name="book_child_report_time[]" id="" value="${entry.report_time || ''}"
+                                                autocomplete="off" class="input rounded h-25px">
+                                            <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                    stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                                </svg>
+                                            </a>
+                                        </div>
+                                        <div class="optionss mt-2 align-items-center arrival-settings service-settings">
+                                            <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                    name="book_child_report_type_${index}[]"
+                                                    ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
+                                                    id="book_child_report_typef_${parentId}_${childCount}" value="Before Arrival">
+                                                <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                                    for="book_child_report_typef_${parentId}_${childCount}">Before Arrival</label>
+                                            </div>
+                                            <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                    name="book_child_report_type_${index}[]"
+                                                    ${entry.report_type === 'After Arrival' ? 'checked' : ''}
+                                                    id="book_child_report_typea_${parentId}_${childCount}" value="After Arrival">
+                                                <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                                    for="book_child_report_typea_${parentId}_${childCount}">After Arrival</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                                            <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                    name="book_child_report_type_${index}[]"
+                                                    ${entry.report_type === 'Before Departure' ? 'checked' : ''}
+                                                    id="book_child_report_typef_${parentId}_${childCount}" value="Before Departure">
+                                                <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                                    for="book_child_report_typef_${parentId}_${childCount}">Before Departure</label>
+                                            </div>
+                                            <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                    name="book_child_report_type_${index}[]"
+                                                    ${entry.report_type === 'After Departure' ? 'checked' : ''}
+                                                    id="book_child_report_typea_${parentId}_${childCount}" value="After Departure">
+                                                <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                                    for="book_child_report_typea_${parentId}_${childCount}">After Departure</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                            <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                    name="book_child_report_type_${index}[]"
+                                                    ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
+                                                    id="book_child_report_typef_${parentId}_${childCount}" value="Before Arrival">
+                                                <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                                    for="book_child_report_typef_${parentId}_${childCount}">Before Arrival</label>
+                                            </div>
+                                            <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                    name="book_child_report_type_${index}[]"
+                                                    ${entry.report_type === 'After Arrival' ? 'checked' : ''}
+                                                    id="book_child_report_typea_${parentId}_${childCount}" value="After Arrival">
+                                                <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                                    for="book_child_report_typea_${parentId}_${childCount}">After Arrival</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                                        <div class=" d-flex">
+                                            <label class="w-115px">Release Time</label>
+                                            <input type="number" min="0" name="book_child_release_time[]" id="" value="${entry.release_time || ''}"
+                                                autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                            <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                    stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                                </svg>
+                                            </a>
+                                        </div>
+                                        <div class="optionss mt-2 align-items-center arrival-settings service-settings">
+                                            <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                    name="book_child_release_type_${index}[]"
+                                                    ${entry.release_type === 'Before Arrival' ? 'checked' : ''}
+                                                    id="book_child_release_time_check_bc_${parentId}_${childCount}" value="Before Arrival">
+                                                <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                                    for="book_child_release_time_check_bc_${parentId}_${childCount}">Before Arrival</label>
+                                            </div>
+                                            <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                    name="book_child_release_type_${index}[]"
+                                                         ${entry.release_type === 'After Arrival' ? 'checked' : ''}
+                                                        id="book_child_release_time_checkac_${parentId}_${childCount}" value="After Arrival">
+                                                <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                                    for="book_child_release_time_checkac_${parentId}_${childCount}">After Arrival</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="optionss mt-2 align-items-center departure-settings service-settings">
+                                            <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                    name="book_child_release_type_${index}[]"
+                                                    ${entry.release_type === 'Before Departure' ? 'checked' : ''}
+                                                    id="book_child_release_time_check_bc_${parentId}_${childCount}" value="Before Departure">
+                                                <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                                    for="book_child_release_time_check_bc_${parentId}_${childCount}">Before Departure</label>
+                                            </div>
+                                            <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                    name="book_child_release_type_${index}[]"
+                                                         ${entry.release_type === 'After Departure' ? 'checked' : ''}
+                                                        id="book_child_release_time_checkac_${parentId}_${childCount}" value="After Departure">
+                                                <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                                    for="book_child_release_time_checkac_${parentId}_${childCount}">After Departure</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="optionss mt-2 align-items-center turnaround-settings service-settings">
+                                            <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                    name="book_child_release_type_${index}[]"
+                                                    ${entry.release_type === 'Before Departure' ? 'checked' : ''}
+                                                    id="book_child_release_time_check_bc_${parentId}_${childCount}" value="Before Departure">
+                                                <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
+                                                    for="book_child_release_time_check_bc_${parentId}_${childCount}">Before Arrival</label>
+                                            </div>
+                                            <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                                    name="book_child_release_type_${index}[]"
+                                                         ${entry.release_type === 'After Departure' ? 'checked' : ''}
+                                                        id="book_child_release_time_checkac_${parentId}_${childCount}" value="After Departure">
+                                                <label class="form-check-label bg-transparent serviceLabel w-75px"
+                                                    for="book_child_release_time_checkac_${parentId}_${childCount}">After Departure</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-sm-6 mt-1">
+                                        <div class=" px-0 d-flex align-items-center h-40px">
+                                            <button type="button" class="button  px-2  border-0 bg-transparent addMoreBookedLoadChildBtn">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                                    <path
+                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                        stroke-width="1.5"></path>
+                                                    <path d="M8 12H16" stroke-width="1.5"></path>
+                                                    <path d="M12 16V8" stroke-width="1.5"></path>
+                                                </svg>
+                                            </button>
+                                            <button type="button" class="button border-0 bg-transparent px-0 removeBookedLoadChildBtn">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <hr class="mt-4">
+                                </div>
+
+                         `;
+
+                        bookedLoadChildContainer.appendChild(newChild);
+
+                        if (currentServiceType === "departure") {
+                            $(newChild).find(".service-settings").addClass('d-none');
+                            $(newChild).find(".departure-settings").removeClass('d-none');
+                        } else if (currentServiceType === "arrival") {
+                            $(newChild).find(".service-settings").addClass('d-none');
+                            $(newChild).find(".arrival-settings").removeClass('d-none');
+                        } else if (currentServiceType === "turnaround") {
+                            $(newChild).find(".service-settings").addClass('d-none');
+                            $(newChild).find(".turnaround-settings").removeClass('d-none');
+                        }
+                    });
+                }
+            }
 
             $('.aircraft_type_id').select2({
                 placeholder: "Select A/C Type",
@@ -3598,128 +5386,90 @@
                     $select.next('span.select2').find('ul').html('');
                 }
             });
-            $(document).on('click', '.aircraft_type_add_more', function() {
-                var row = $(this).closest('.row');
-                var select2 = row.find('.select2');
-                var aircraft_types = "";
-
-                select2.find('option').each(function() {
-                    var optionValue = $(this).val();
-                    var optionText = $(this).text();
-                    aircraft_types += '<option value="' + optionValue + '">' + optionText +
-                        '</option>';
-                });
-
-                var newIndex = $('.aircraft_type_add_more').length;
-
-                var newRow = `<div class="row ps-6 mb-2">
-                    <div class="col-lg-3 ps-0">
-                        <div class="input-group">
-                            <select name="aircraft_type_id[${newIndex}][]" multiple class="select2 input rounded aircraft_type_id">
-                                ${aircraft_types}
-                            </select>
-                            <label class="user-label aircraft_type">A/C Type</label>
-                        </div>
-                    </div>
-                    <div class="col-lg-3">
-                        <div class="input-group">
-                            <input type="number" min="0" name="staff_required[]" autocomplete="off" class="input rounded h-25px" value="">
-                            <label class="user-label">Staff Required</label>
-                        </div>
-                    </div>
-                    <div class="col-lg-3">
-                        <div class="input-group">
-                            <input type="number" min="0" name="staff_minimum[]" autocomplete="off" class="input rounded h-25px" value="">
-                            <label class="user-label">Staff Minimum</label>
-                        </div>
-                    </div>
-                    <div class="col-2 px-0 d-flex">
-                        <button type="button" class="button  px-2  border-0 bg-transparent aircraft_type_add_more">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                    stroke-width="1.5"></path>
-                                <path d="M8 12H16" stroke-width="1.5"></path>
-                                <path d="M12 16V8" stroke-width="1.5"></path>
-                            </svg>
-                        </button>
-                        <button type="button" class="button border-0 bg-transparent px-0 aircraft_type_remove">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                            </svg>
-                        </button>
-                    </div>
-                </div>`;
-
-                // Append the new row after the current row
-                row.after(newRow);
-
-                // Initialize Select2 on the newly created select element
-                row.next().find('.select2').select2({
-                    placeholder: "Select A/C Type",
-                    allowClear: true,
-                    width: '100%',
-                });
-
-                // Attach the change event handler to the new Select2 instance
-                row.next().find('.select2').on('change', function() {
-                    const $select = $(this);
-                    const selectedValues = $select.val() || [];
-
-                    if (selectedValues.includes("select-all")) {
-                        // If "Select All" is selected, select all other options
-                        $select.find('option').prop('selected', true);
-                    } else {
-                        // If any option is deselected, make sure "Select All" is also deselected
-                        $select.find('option[value="select-all"]').prop('selected', false);
-                    }
-
-                    // Trigger Select2 update
-                    $select.trigger('change.select2');
-                });
-
-                row.next().find('.select2').on('change', function() {
-                    const $select = $(this);
-                    const allOptions = $select.find('option:not([value="select-all"])');
-                    const selectedOptions = $select.find(
-                        'option:not([value="select-all"]):selected').length;
-                    const allSelected = selectedOptions === allOptions.length;
-
-                    if (allSelected) {
-                        $select.find('option[value="select-all"]').prop('selected', true).text(
-                            "Select All");
-                    } else {
-                        $select.find('option[value="select-all"]').prop('selected', false).text(
-                            "Select All");
-                    }
-
-                    const anyOptionUnselected = allOptions.toArray().some(option => !option
-                        .selected);
-
-                    if (anyOptionUnselected) {
-                        $select.find('option[value="select-all"]').prop('selected', false).text(
-                            "Select All");
-                    }
-
-                    if (selectedOptions > 0) {
-                        $select.next('span.select2').find('ul').html(
-                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
-                        );
-                    } else {
-                        $select.next('span.select2').find('ul').html('');
-                    }
-                });
-            });
-
-
-            $(document).on('click', '.aircraft_type_remove', function() {
-                $(this).closest('.row').remove();
-            });
-
-
 
             $(document).on('submit', '#serviceSettingForm', function(e) {
                 e.preventDefault();
+                // Aircraft Child
+                let aircraftChildData = [];
+                $('.aircraftChildRow').each(function(index) {
+                    let parentId = $(this).find('input[name="aircraft_child_parent_ids[]"]').val();
+
+                    if (!parentId) {
+                        // Try to get parent ID from the parent element
+                        parentId = $(this).closest('[data-air-parent-id]').attr('data-air-parent-id');
+                    }
+
+
+                    let staffRequired = $(this).find('input[name="aircraft_child_staff_required[]"]').val() || '';
+                    let reportTime = $(this).find('input[name="aircraft_child_report_time[]"]').val() || '';
+                    let releaseTime = $(this).find('input[name="aircraft_child_release_time[]"]').val() || '';
+
+                    let reportType = $(this).find('input[type="radio"][name^="aircraft_child_report_type"]:checked').val() || '';
+
+                    let releaseType = $(this).find('input[type="radio"][name^="aircraft_child_release_type"]:checked').val() || '';
+
+                    aircraftChildData.push({
+                        parentId,
+                        staffRequired,
+                        reportTime,
+                        reportType,
+                        releaseTime,
+                        releaseType
+                    });
+                });
+
+                // Wide Body
+                let wideBodychildReportTypes = [];
+                let wideBodychildReleaseTypes = [];
+
+                $('#wideBodyChildContainer').children().each(function(index) {
+                    let reportType = $(`input[name="wd_child_report_type_${index}[]"]:checked`).val() || '';
+                    let releaseType = $(`input[name="wd_child_release_type_${index}[]"]:checked`).val() || '';
+
+                    wideBodychildReportTypes.push(reportType);
+                    wideBodychildReleaseTypes.push(releaseType);
+                });
+
+                // Narrow Body
+                let narrowBodychildReportTypes = [];
+                let narrowBodychildReleaseTypes = [];
+
+                $('#narrowBodyChildContainer').children().each(function(index) {
+                    let reportType = $(`input[name="nb_child_report_type_${index}[]"]:checked`).val() || '';
+                    let releaseType = $(`input[name="nb_child_release_type_${index}[]"]:checked`).val() || '';
+
+                    narrowBodychildReportTypes.push(reportType);
+                    narrowBodychildReleaseTypes.push(releaseType);
+                });
+
+                // Booked Load Child Data
+                let bookedLoadChildData = [];
+                $('.bookedLoadChildRow').each(function(index) {
+                    let parentId = $(this).find('input[name="book_child_parent_ids[]"]').val();
+
+                    if (!parentId) {
+                        // Try to get parent ID from the parent element
+                        parentId = $(this).closest('[data-parent-id]').attr('data-parent-id');
+                    }
+
+
+                    let staffRequired = $(this).find('input[name="book_child_staff_required[]"]').val() || '';
+                    let reportTime = $(this).find('input[name="book_child_report_time[]"]').val() || '';
+                    let releaseTime = $(this).find('input[name="book_child_release_time[]"]').val() || '';
+
+                    let reportType = $(this).find('input[type="radio"][name^="book_child_report_type"]:checked').val() || '';
+
+                    let releaseType = $(this).find('input[type="radio"][name^="book_child_release_type"]:checked').val() || '';
+
+                    bookedLoadChildData.push({
+                        parentId,
+                        staffRequired,
+                        reportTime,
+                        reportType,
+                        releaseTime,
+                        releaseType
+                    });
+                });
 
                 if ($('input[name="type"]:checked').length > 0) {
                     var flag = true;
@@ -3734,6 +5484,7 @@
                             var body_type = $('input[name="type"]:checked').val();
                             if (body_type == "Wide Body") {
 
+
                             } else if (body_type == "Narrow Body") {
 
                             }
@@ -3747,81 +5498,114 @@
                     }
 
                     if (flag == true) {
-                        var form_fields = $(this).serializeArray();
+
+                        let aircraftTypeArray = {};
+                        $("select[name^='aircraft_type_id']").each(function (index) {
+                            let selectedValues = $(this).val();
+                            if (selectedValues && selectedValues.length > 0) {
+                                aircraftTypeArray[index] = selectedValues; // Maintain proper index
+                            }
+                        });
                         $.ajax({
                             url: "{{ route('admin.airline.sla-service.configSubmit') }}",
                             method: 'POST',
-                            data: form_fields,
-                            success: function(data) {
-                                if (data.status == false) {
-                                    toastr.error("Error", data.message, '');
-                                } else {
+                            data: {
+                                _token: "{{ csrf_token() }}",
+
+                                type: type_val,
+                                airline_sla_service_id : $('#airline_sla_service_id').val(),
+                                aircraft_type_id: (function () {
+                                    let aircraftTypeArray = {};
+                                    $("select[name^='aircraft_type_id']").each(function (index) {
+                                        let selectedValues = $(this).val();
+                                        if (selectedValues && selectedValues.length > 0) {
+                                            aircraftTypeArray[index] = selectedValues;
+                                        }
+                                    });
+                                    return aircraftTypeArray;
+                                })(),
+                                body_type: $('input[name="body_type"]:checked').val(),
+                                booked_load: $('#booked_load').val(),
+
+                                // Aircraft
+                                parent_id: $('input[name="parent_id[]"]').map(function() { return $(this).val(); }).get(),
+                                aircraft_type_ids : $("select[name^='aircraft_type_id']").map(function () {return $(this).val();}).get(),
+                                aircraft_staff_require: $('input[name="aircraft_staff_req[]"]').map(function() { return $(this).val(); }).get(),
+                                aircraft_staff_minimum: $('input[name="aircraft_staff_minimum[]"]').map(function() { return $(this).val(); }).get(),
+                                aircraft_report_time: $('input[name="aircraft_report_time[]"]').map(function() { return $(this).val(); }).get(),
+                                aircraft_report_type: $('.aircraft-report-container input.aircraft_report_type_radio:checked').map(function() { return $(this).val(); }).get(),
+                                aircraft_release_time: $('input[name="aircraft_release_time[]"]').map(function() { return $(this).val(); }).get(),
+                                aircraft_release_type: $('.aircraft-release-container input.aircraft_release_type_radio:checked').map(function() { return $(this).val(); }).get(),
+
+                                //Child
+                                aircraft_child_data: aircraftChildData,
+
+                                //  Body
+
+                                    // Wide Body
+                                wb_staff_require: $('input[name="wb_staff_require"]').val(),
+                                wb_staff_minimum: $('input[name="wb_staff_minimum"]').val(),
+                                wb_report_time  : $('input[name="wb_report_time"]').val(),
+                                wb_report_type  : $('input[name="wd_report_type"]:checked').val(),
+                                wb_release_time : $('input[name="wd_release_time"]').val(),
+                                wb_release_type : $('input[name="wd_release_type"]:checked').val(),
+
+                                // Child Data
+                                wd_child_staff_req: $('input[name="wd_child_staff_required[]"]').map(function() { return $(this).val(); }).get(),
+                                wd_child_report_time: $('input[name="wd_child_report_time[]"]').map(function() { return $(this).val(); }).get(),
+                                wd_child_report_type: wideBodychildReportTypes,
+                                wd_child_release_time: $('input[name="wd_child_release_time[]"]').map(function() { return $(this).val(); }).get(),
+                                wd_child_release_type: wideBodychildReleaseTypes,
+
+                                 // Narrow Body
+                                nb_staff_require: $('input[name="nb_staff_require"]').val(),
+                                nb_staff_minimum: $('input[name="nb_staff_minimum"]').val(),
+                                nb_report_time  : $('input[name="nb_report_time"]').val(),
+                                nb_report_type  : $('input[name="nb_report_type"]:checked').val(),
+                                nb_release_time : $('input[name="nb_release_time"]').val(),
+                                nb_release_type : $('input[name="nb_release_type"]:checked').val(),
+
+                                // Child Data
+                                nb_child_staff_require: $('input[name="nb_child_staff_require[]"]').map(function() { return $(this).val(); }).get(),
+                                nb_child_report_time: $('input[name="nb_child_report_time[]"]').map(function() { return $(this).val(); }).get(),
+                                nb_child_report_type: narrowBodychildReportTypes,
+                                nb_child_release_time: $('input[name="nb_child_release_time[]"]').map(function() { return $(this).val(); }).get(),
+                                nb_child_release_type: narrowBodychildReleaseTypes,
+
+                                // Booked Load Data
+                                parent_ids: $('input[name="parent_ids[]"]').map(function() { return $(this).val(); }).get(),
+                                passengers : $('input[name="passengers[]"]').map(function() { return $(this).val(); }).get(),
+                                book_staff_require: $('input[name="book_staff_req[]"]').map(function() { return $(this).val(); }).get(),
+                                book_staff_minimum: $('input[name="book_staff_minimum[]"]').map(function() { return $(this).val(); }).get(),
+                                book_report_time: $('input[name="book_report_time[]"]').map(function() { return $(this).val(); }).get(),
+                                book_report_type: $('.book-report-container input.book_report_type_radio:checked').map(function() { return $(this).val(); }).get(),
+                                book_release_time: $('input[name="book_release_time[]"]').map(function() { return $(this).val(); }).get(),
+                                book_release_type: $('.book-release-container input.book_release_type_radio:checked').map(function() { return $(this).val(); }).get(),
+
+                                //Child
+                                book_child_data: bookedLoadChildData
+
+                            },
+                            success: function(response) {
+
+                                if (response.success) {
+                                    $('#flash-message-container').html(response.flasher);
                                     $("#serviceSettingModal").modal('hide');
                                     $("#serviceSettingForm")[0].reset();
-                                    toastr.success("Success", data.message, '');
+                                    // toastr.success("Success", data.message, '');
                                     Slatables.ajax.reload();
+                                }else{
+                                    $('#flash-message-container').html(response.flasher);
+                                    $("#serviceSettingModal").modal('hide');
+                                    $("#serviceSettingForm")[0].reset();
+                                }
+                                // if (data.status == false) {
+                                //     toastr.error("Error", data.message, '');
+                                // } else {
+
                                     // var $section = $('#airport-filter');
                                     // $section.load(window.location.href + ' #airport-filter > *');
-                                }
-                            },
-                            error: function(xhr, status, error) {
-                                var errorMessage = xhr.responseJSON && xhr.responseJSON
-                                    .message ? xhr
-                                    .responseJSON.message : "Failed to remove flight";
-                                toastr.error("Error", errorMessage, '');
-                            }
-                        });
-                    }
-                } else {
-                    toastr.error("", "No radio button is selected.", '');
-                }
-
-            });
-
-            $(document).on('submit', '#serviceSettingEditForm', function(e) {
-                e.preventDefault();
-                if ($('input[name="type"]:checked').length > 0) {
-                    var flag = true;
-                    var type_val = $('input[name="type"]:checked').val();
-                    if (type_val == "A/C Type") {
-                        if ($('#e_aircraft_type_id').val().length < 1) {
-                            flag = false;
-                            toastr.error("", "No aircraft type is selected.", '');
-                        }
-                    } else if (type_val == "Body Type") {
-                        if ($('input[name="body_type"]:checked').length > 0) {
-                            var body_type = $('input[name="type"]:checked').val();
-                            if (body_type == "Wide Body") {
-
-                            } else if (body_type == "Narrow Body") {
-
-                            }
-
-                        } else {
-                            flag = false;
-                            toastr.error("", "No body type is selected.", '');
-                        }
-                    } else if (type_val == "Booked Load") {
-
-                    }
-
-                    if (flag == true) {
-                        var form_fields = $(this).serializeArray();
-                        $.ajax({
-                            url: "{{ route('admin.airline.sla-service.configUpdate') }}",
-                            method: 'POST',
-                            data: form_fields,
-                            success: function(data) {
-                                if (data.status == false) {
-                                    toastr.error("Error", data.message, '');
-                                } else {
-                                    $("#serviceSettingEditModal").modal('hide');
-                                    $("#serviceSettingEditForm")[0].reset();
-                                    toastr.success("Success", data.message, '');
-                                    Slatables.ajax.reload();
-                                    // var $section = $('#airport-filter');
-                                    // $section.load(window.location.href + ' #airport-filter > *');
-                                }
+                                // }
                             },
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON
