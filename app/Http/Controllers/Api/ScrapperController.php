@@ -1243,7 +1243,11 @@ class ScrapperController extends Controller
                       ->orWhereNull('sta')
                       ->orWhereNull('tdn');
             })
-            ->where('scheduled_arrival_time', '>=', Carbon::now()->subDay()->toDateTimeString())
+            ->whereBetween('scheduled_arrival_time', [
+                Carbon::yesterday()->startOfDay()->toDateTimeString(),  // Yesterday 00:00:00
+                Carbon::now()->endOfDay()->toDateTimeString()           // Today 23:59:59
+            ])
+            // ->where('scheduled_arrival_time', '>=', Carbon::now()->subDay()->toDateTimeString())
             ->whereDoesntHave('sector_ldm')
             ->orderBy('scheduled_departure_time', 'ASC')
             ->first();
