@@ -306,9 +306,8 @@ class SlaController extends Controller
         try {
             $airlineSlaService->delete();
 
-            \DB::table('staff_airline_slas')->where('service_id', $sla->service_id)->delete();
-
             if (AirlineSlaService::where('airline_sla_id', $sla->id)->count() === 0) {
+                \DB::table('staff_airline_slas')->where(['service_id'=> $sla->service_id,'airport_id'=>$sla->airport_id])->delete();
                 $sla->delete();
             }
             Flasher::addSuccess('AirlineSlaService deleted successfully!');

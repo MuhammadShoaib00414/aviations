@@ -192,55 +192,59 @@
 
 
             $('#submitSelection').off('click').on('click', function() {
-                var requests = [];
-                $('.single-checkbox').each(function() {
-                    var temp = {
-                        isChecked: $(this).prop('checked'),
-                        airlineId: $(this).data('airline-id'),
-                        serviceId: $(this).data('service-id'),
-                        userId: $(this).data('user-id'), // Ensure this changes per checkbox
-                        airportId: $(this).data('airport-id')
-                    };
+                $('#approved_staff_listing').DataTable().search('').draw();
+                $('#loader').show();
+                setTimeout(function() {
+                    var requests = [];
+                    $('.single-checkbox').each(function() {
+                        var temp = {
+                            isChecked: $(this).prop('checked'),
+                            airlineId: $(this).data('airline-id'),
+                            serviceId: $(this).data('service-id'),
+                            userId: $(this).data('user-id'), // Ensure this changes per checkbox
+                            airportId: $(this).data('airport-id')
+                        };
 
-                    // console.log("Processing checkbox for user:", temp.userId); // Debug
+                        // console.log("Processing checkbox for user:", temp.userId); // Debug
 
-                    requests.push(temp);
-                });
+                        requests.push(temp);
+                    });
 
-                $.ajax({
-                    type: 'POST',
-                    url: '/hr/store-staff-all-services',
-                    contentType: 'application/json',
-                    data: JSON.stringify({
-                        allCheckboxes: requests,
-                        _token: '{{ csrf_token() }}'
-                    }),
-                    beforeSend: function() {
-                        $('#loader').show();
-                    },
-                    success: function(response) {
-                        $('#loader').hide();
-                        $('#submitSelection').addClass('d-none');
-                        $('#approvedStaffSwitch').prop('checked', false);
-                        renderFlashMessage();
-                        view_airline_approved_staff();
-                        // $.get('/get-flash-message', function (flasherHtml) {
-                        //     $('#flash-message-container').html(flasherHtml);
-                        // });
-                        // setTimeout(function () {
-                        //     location.reload();
-                        // }, 3000); // Refresh the page after 5 seconds
-                    },
-                    error: function(xhr) {
-                        console.error("An error occurred: ", xhr);
-                        alert('An error occurred while authorizing access.');
-                        if (xhr.responseJSON && xhr.responseJSON.message) {
-                            toastr.error(xhr.responseJSON.message);
-                        } else {
-                            toastr.error('An unexpected error occurred.');
-                        }
-                    },
-                });
+                    $.ajax({
+                        type: 'POST',
+                        url: '/hr/store-staff-all-services',
+                        contentType: 'application/json',
+                        data: JSON.stringify({
+                            allCheckboxes: requests,
+                            _token: '{{ csrf_token() }}'
+                        }),
+                        beforeSend: function() {
+                            $('#loader').show();
+                        },
+                        success: function(response) {
+                            $('#loader').hide();
+                            $('#submitSelection').addClass('d-none');
+                            $('#approvedStaffSwitch').prop('checked', false);
+                            renderFlashMessage();
+                            view_airline_approved_staff();
+                            // $.get('/get-flash-message', function (flasherHtml) {
+                            //     $('#flash-message-container').html(flasherHtml);
+                            // });
+                            // setTimeout(function () {
+                            //     location.reload();
+                            // }, 3000); // Refresh the page after 5 seconds
+                        },
+                        error: function(xhr) {
+                            console.error("An error occurred: ", xhr);
+                            alert('An error occurred while authorizing access.');
+                            if (xhr.responseJSON && xhr.responseJSON.message) {
+                                toastr.error(xhr.responseJSON.message);
+                            } else {
+                                toastr.error('An unexpected error occurred.');
+                            }
+                        },
+                    });
+                }, 3000);
             });
 
             /*function updateSelectAllCheckbox(row) {
