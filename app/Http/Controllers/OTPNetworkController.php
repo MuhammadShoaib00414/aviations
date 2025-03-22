@@ -674,15 +674,16 @@ class OTPNetworkController extends Controller
 
     public function filterOTPNetworkData(Request $request)
     {
+
         $airlines = $request->input('airline', []);
         $airports = $request->input('airport', []);
         $type = $request->get('type');
 
-//        $startDate = null;
-//        $endDate = null;
+        $startDate = null;
+        $endDate = null;
 
-        $startDate = Carbon::perse('2022-01-01')->startOfDay();
-        $endDate =  Carbon::perse('2022-01-31')->endOfDay();
+//        $startDate = Carbon::perse('2022-01-01')->startOfDay();
+//        $endDate =  Carbon::perse('2022-01-31')->endOfDay();
 
 
         $handlingAirports = Airport::where('handling_airport', 1)
@@ -781,8 +782,6 @@ class OTPNetworkController extends Controller
 
         $flightData = $query->get(['departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
 
-
-
         foreach ($flightData as $flight) {
 
             $departureAirportId = $flight->departure_airport_id;
@@ -817,6 +816,85 @@ class OTPNetworkController extends Controller
                 }
             }
         }
+
+
+        // Calculate the Punctuality Table data
+//        $formattedData = [];
+//        $totalFlights = max(array_sum(array_column($airportData, 'total_flights')), 1); // Total flights across all airports
+//
+//        $formattedData = [
+//            [
+//                'time_category' => 'On-Time',
+//                'count' => array_sum(array_column($airportData, 'on_time')),
+//                'percentage' => round((array_sum(array_column($airportData, 'on_time')) / $totalFlights) * 100, 2),
+//            ],
+//            [
+//                'time_category' => 'Within 15 mins',
+//                'count' => array_sum(array_column($airportData, 'within_15_mins')),
+//                'percentage' => round((array_sum(array_column($airportData, 'within_15_mins')) / $totalFlights) * 100, 2),
+//            ],
+//            [
+//                'time_category' => 'Within 30 mins',
+//                'count' => array_sum(array_column($airportData, 'within_30_mins')),
+//                'percentage' => round((array_sum(array_column($airportData, 'within_30_mins')) / $totalFlights) * 100, 2),
+//            ],
+//            [
+//                'time_category' => 'Above 60 mins',
+//                'count' => array_sum(array_column($airportData, 'above_60_mins')),
+//                'percentage' => round((array_sum(array_column($airportData, 'above_60_mins')) / $totalFlights) * 100, 2),
+//            ],
+//        ];
+
+        // Summing up all required data from $airportData
+        $onTimeData = array_column($airportData, 'on_time');
+        $within15MinData = array_column($airportData, 'within_15_mins');
+        $within30MinData = array_column($airportData, 'within_30_mins');
+        $above60MinData = array_column($airportData, 'above_60_mins');
+        $totalFlightsData = array_column($airportData, 'total_flights');
+
+// Total flights sum
+        $totalFlightsSum = max(array_sum($totalFlightsData), 1); // Avoid division by zero
+
+// Summing categories
+        $onTimeSum = array_sum($onTimeData);
+        $within15MinSum = array_sum($within15MinData);
+        $within30MinSum = array_sum($within30MinData);
+        $above60MinSum = array_sum($above60MinData);
+
+// Calculating percentages
+        $onTimePercentage = round(($onTimeSum / $totalFlightsSum) * 100, 2);
+        $within15MinPercentage = round(($within15MinSum / $totalFlightsSum) * 100, 2);
+        $within30MinPercentage = round(($within30MinSum / $totalFlightsSum) * 100, 2);
+        $above60MinPercentage = round(($above60MinSum / $totalFlightsSum) * 100, 2);
+
+// Formatting output
+        $finalData = [
+            [
+                'time_category' => 'On-Time',
+                'count' => $onTimeSum,
+                'percentage' => $onTimePercentage
+            ],
+            [
+                'time_category' => 'Within 15 mins',
+                'count' => $within15MinSum,
+                'percentage' => $within15MinPercentage
+            ],
+            [
+                'time_category' => 'Within 30 mins',
+                'count' => $within30MinSum,
+                'percentage' => $within30MinPercentage
+            ],
+            [
+                'time_category' => 'Above 60 mins',
+                'count' => $above60MinSum,
+                'percentage' => $above60MinPercentage
+            ]
+        ];
+
+
+
+
+        dd($finalData);
 
 
 
