@@ -372,6 +372,26 @@
                     DataTables.ajax.reload();
                 }
             });
+            $(document).on('click', '.removeFlight', function() {
+                var flight_id = $(this).attr('data-id'); // Get flight ID
+                console.log("Flight ID:", flight_id); // Debugging
+
+                var flight_datetime = $(this).attr('data-date');
+                var remove_from = $(this).attr('remove-from');
+                var flight_info = $(this).attr('flight-info');
+                $("#remove_heading").text('Remove Flight (' + flight_info + ')')
+                $("#r_flight_id").val(flight_id);
+                $("#r_flight_datetime").val(flight_datetime);
+                $("#remove_from").val(remove_from);
+                $('#removeFlightModal').modal('show');
+                if (remove_from == "Live") {
+                    $("#removal_reason").closest('.col-md-12').find('.text-danger').show();
+                    // $("#removal_reason").attr('required', 'required');
+                } else {
+                    $("#removal_reason").closest('.col-md-12').find('.text-danger').hide();
+                    $("#removal_reason").removeAttr('required');
+                }
+            });
         }
     </script>
 @endpush

@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use App\Models\Admin\Service;
 use App\Models\Admin\AirlineSlaServiceConfig;
 
+use PhpParser\Node\NullableType;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -28,14 +29,6 @@ class SlaController extends Controller
 
         if ($request->ajax()) {
             $customOrder = ['CKIN', 'CKIN-T', 'Gate', 'GATE-T', 'Admn','ADMN-T', 'SPVR','SPVR-T', 'TRC','TRC-T' ,'LOFO','LOFO-T'];
-//            $query = AirlineSlaService::query();
-//            $query->with('airlineSlaServiceConfigs');
-//            $query->whereHas('airlineSla', function ($subquery) use ($airlineId, $airportId) {
-//                $subquery->where('airline_id', $airlineId);
-//                if ($airportId && $airportId != 'all_airports') {
-//                    $subquery->where('airport_id', $airportId);
-//                }
-//            });
 
             $query = AirlineSlaService::query();
             $query->with('airlineSlaServiceConfigs');
@@ -542,6 +535,7 @@ class SlaController extends Controller
 
     public function configSubmit(Request $request)
     {
+
         $validator = Validator::make($request->all(),[
             'type'        =>  ['required'],
         ]);
@@ -559,16 +553,50 @@ class SlaController extends Controller
         DB::beginTransaction();
         try {
             $ass = AirlineSlaService::where('id',$request->airline_sla_service_id)->first();
+//            dd($ass);
             if (!empty($ass)) {
                 $sla = Sla::where('id',$ass->airline_sla_id)->first();
 
                 $type   =   $request->type;
 
+
+
                 if ($type == "A/C Type") {
+
                     if (isset($request->aircraft_type_id) && count($request->aircraft_type_id) > 0) {
-                        $ass->update(['status'=>'Inactive']);
+
+                        $ass->where('type' ,'!=' ,'Default' )->update([  'status'=>'Inactive']);
 
                         for ($i=0; $i < count($request->aircraft_type_id); $i++) {
+
+
+                            $parentId = $request->parent_id[$i] ?? null;
+                            $aircraftchildData = [];
+                            $servicesData = [];
+
+                            if (!empty($request->aircraft_child_data)) {
+                                foreach ($request->aircraft_child_data as $child) {
+                                    if ($child['parentId'] === $parentId) {
+                                        $aircraftchildData[] = [
+                                            'staff_req' => $child['staffRequired'] ?? 0,
+                                            'report_time'    => $child['reportTime'] ?? 0,
+                                            'report_type'    => $child['reportType'] ?? '',
+                                            'release_time'   => $child['releaseTime'] ?? 0,
+                                            'release_type'   => $child['releaseType'] ?? '',
+                                        ];
+                                    }
+                                }
+                                $servicesData['Aircraft'] = $aircraftchildData;
+
+
+                            }
+
+
+
+                            // Determine if the parent has children
+                            $hasChild = !empty($aircraftchildData) ? 1 : 0;
+
+
                             $ass_new_data = [
                                 'airline_sla_id'    =>  $sla->id,
                                 'effective_from'    =>  $ass->effective_from,
@@ -600,19 +628,35 @@ class SlaController extends Controller
                                 'arr_release_time' => $ass->arr_release_time,
                                 'arr_release_time_check' => $ass->arr_release_time_check,
                                 'type'  =>  $type,
+                                'has_child'         =>  $hasChild,
+                                'child_service_data' => json_encode($servicesData),
                             ];
                             if ($ass->turnaround_service == 1) {
-                                $ass_new_data['turn_staff_req']     =   $request->staff_required[$i]??0;
-                                $ass_new_data['turn_staff_min']     =   $request->staff_minimum[$i]??0;
+                                $ass_new_data['turn_staff_req']     =   $request->aircraft_staff_require[$i]??0;
+                                $ass_new_data['turn_staff_min']     =   $request->aircraft_staff_minimum[$i]??0;
+                                $ass_new_data['turn_report_time']   =   $request->aircraft_report_time[$i] ?? 0;
+                                $ass_new_data['turn_report_type']   =   $request->aircraft_report_type[$i] ?? '';
+                                $ass_new_data['turn_release_time']  =   $request->aircraft_release_time[$i] ?? 0;
+                                $ass_new_data['turn_release_type']  =   $request->aircraft_release_type[$i] ?? '';
+
                             } elseif ($ass->departure_service == 1) {
-                                $ass_new_data['dep_staff_req']     =   $request->staff_required[$i]??0;
-                                $ass_new_data['dep_staff_min']     =   $request->staff_minimum[$i]??0;
+                                $ass_new_data['dep_staff_req']     =   $request->aircraft_staff_require[$i]??0;
+                                $ass_new_data['dep_staff_min']     =   $request->aircraft_staff_minimum[$i]??0;
+                                $ass_new_data['dep_report_time']   =   $request->aircraft_report_time[$i] ?? 0;
+                                $ass_new_data['dep_report_type']   =   $request->aircraft_report_type[$i] ?? '';
+                                $ass_new_data['dep_release_time']  =   $request->aircraft_release_time[$i] ?? 0;
+                                $ass_new_data['dep_release_type']  =   $request->aircraft_release_type[$i] ?? '';
                             } elseif ($ass->arrival_service == 1) {
-                                $ass_new_data['arr_staff_req']     =   $request->staff_required[$i]??0;
-                                $ass_new_data['arr_staff_min']     =   $request->staff_minimum[$i]??0;
+                                $ass_new_data['arr_staff_req']     =   $request->aircraft_staff_require[$i]??0;
+                                $ass_new_data['arr_staff_min']     =   $request->aircraft_staff_minimum[$i]??0;
+                                $ass_new_data['arr_report_time']   =   $request->aircraft_report_time[$i] ?? 0;
+                                $ass_new_data['arr_report_type']   =   $request->aircraft_report_type[$i] ?? '';
+                                $ass_new_data['arr_release_time']  =   $request->aircraft_release_time[$i] ?? 0;
+                                $ass_new_data['arr_release_type']  =   $request->aircraft_release_type[$i] ?? '';
                             }
 
                             $ass_new = AirlineSlaService::create($ass_new_data);
+
                             if (isset($request->aircraft_type_id[$i]) && count($request->aircraft_type_id[$i])) {
                                 foreach ($request->aircraft_type_id[$i] as $key2 => $aircraft_type_id) {
                                     if (!empty($aircraft_type_id)) {
@@ -630,19 +674,87 @@ class SlaController extends Controller
                             }
                         }
                     }
-                } elseif ($type == "Body Type") {
-                    $ass->update(['status'=>'Inactive']);
+                }
+                elseif ($type == "Body Type") {
+
+                    $ass->where('type' ,'!=' ,'Default' )->update([  'status'=>'Inactive']);
+//                    $ass->update(['status'=>'Inactive']);
 
                     $staff_required     =   0;
                     $staff_minimum      =   0;
+                    $report_time        =   0;
+                    $report_type        =   null;
+                    $release_time       =   0;
+                    $release_type       =   null;
+                    $servicesData = [];
+                    $hasChild = 0;
+
                     $body_type          =   $request->body_type;
 
                     if ($body_type == "Wide Body") {
-                        $staff_required     =   $request->wb_staff_required;
+                        $staff_required     =   $request->wb_staff_require;
                         $staff_minimum      =   $request->wb_staff_minimum;
+                        $report_time        =   $request->wb_report_time;
+                        $report_type        =   $request->wb_report_type;
+                        $release_time       =   $request->wb_release_time;
+                        $release_type       =   $request->wb_release_type;
+
+                        $wideBodyData =[];
+                        $staffReqs = $request->input('wd_child_staff_req', []);
+                        $reportTimes = $request->input('wd_child_report_time', []);
+                        $reportTypes = $request->input('wd_child_report_type', []);
+                        $releaseTimes = $request->input('wd_child_release_time', []);
+                        $releaseTypes = $request->input('wd_child_release_type', []);
+
+
+
+                        foreach ($staffReqs as $index => $staffReq) {
+                            $wideBodyData[] = [
+                                'staff_req' => $staffReq,
+                                'report_time' => $reportTimes[$index] ?? null,
+                                'report_type' => $reportTypes[$index] ?? null,
+                                'release_time' => $releaseTimes[$index] ?? null,
+                                'release_type' => $releaseTypes[$index] ?? null,
+                            ];
+                        }
+
+                        if (!empty($wideBodyData)) {
+                            $hasChild = 1;
+                            $servicesData['wide_body'] = $wideBodyData;
+                        }
+
+
                     } elseif ($body_type == "Narrow Body") {
-                        $staff_required     =   $request->nb_staff_required;
+                        $staff_required     =   $request->nb_staff_require;
                         $staff_minimum      =   $request->nb_staff_minimum;
+                        $report_time        =   $request->nb_report_time;
+                        $report_type        =   $request->nb_report_type;
+                        $release_time       =   $request->nb_release_time;
+                        $release_type       =   $request->nb_release_type;
+
+                        $narrowBodyData =[];
+                        $staffReqs = $request->input('nb_child_staff_require', []);
+                        $reportTimes = $request->input('nb_child_report_time', []);
+                        $reportTypes = $request->input('nb_child_report_type', []);
+                        $releaseTimes = $request->input('nb_child_release_time', []);
+                        $releaseTypes = $request->input('nb_child_release_type', []);
+
+
+
+                        foreach ($staffReqs as $index => $staffReq) {
+                            $narrowBodyData[] = [
+                                'staff_req' => $staffReq,
+                                'report_time' => $reportTimes[$index] ?? null,
+                                'report_type' => $reportTypes[$index] ?? null,
+                                'release_time' => $releaseTimes[$index] ?? null,
+                                'release_type' => $releaseTypes[$index] ?? null,
+                            ];
+                        }
+
+                        if (!empty($narrowBodyData)) {
+                            $hasChild = 1;
+                            $servicesData['narrow_body'] = $narrowBodyData;
+                        }
                     }
 
                     $ass_new_data = [
@@ -676,19 +788,39 @@ class SlaController extends Controller
                         'arr_release_time' => $ass->arr_release_time,
                         'arr_release_time_check' => $ass->arr_release_time_check,
                         'type'  =>  $type,
+                        'has_child' => $hasChild,
+                        'child_service_data' => json_encode($servicesData),
                     ];
                     if ($ass->turnaround_service == 1) {
                         $ass_new_data['turn_staff_req']     =   $staff_required;
                         $ass_new_data['turn_staff_min']     =   $staff_minimum;
+                        $ass_new_data['turn_report_time']   =   $report_time;
+                        $ass_new_data['turn_report_type']   =   $report_type;
+                        $ass_new_data['turn_release_time']  =   $release_time;
+                        $ass_new_data['turn_release_type']  =   $release_type;
+
                     } elseif ($ass->departure_service == 1) {
                         $ass_new_data['dep_staff_req']     =   $staff_required;
                         $ass_new_data['dep_staff_min']     =   $staff_minimum;
+                        $ass_new_data['dep_report_time']   =   $report_time;
+                        $ass_new_data['dep_report_type']   =   $report_type;
+                        $ass_new_data['dep_release_time']  =   $release_time;
+                        $ass_new_data['dep_release_type']  =   $release_type;
+
                     } elseif ($ass->arrival_service == 1) {
                         $ass_new_data['arr_staff_req']     =   $staff_required;
                         $ass_new_data['arr_staff_min']     =   $staff_minimum;
+                        $ass_new_data['arr_report_time']   =   $report_time;
+                        $ass_new_data['arr_report_type']   =   $report_type;
+                        $ass_new_data['arr_release_time']  =   $release_time;
+                        $ass_new_data['arr_release_type']  =   $release_type;
+
                     }
 
+
+
                     $ass_new = AirlineSlaService::create($ass_new_data);
+
 
                     $data   =   [
                         'airline_sla_service_id'    =>  $ass_new->id,
@@ -698,101 +830,173 @@ class SlaController extends Controller
                         'staff_minimum'             =>  $staff_minimum,
                         'created_by_id'             =>  Auth::user()->id??0,
                     ];
+
                     AirlineSlaServiceConfig::create($data);
+
                 } elseif ($type == "Booked Load") {
+
                     if (isset($request->passengers) && count($request->passengers) > 0) {
-                        $ass->update(['status'=>'Inactive']);
-                        for ($i=0; $i < count($request->passengers); $i++) {
+
+                        for ($i = 0; $i < count($request->passengers); $i++) {
+
+                            // Find child data related to this parent
+                            $parentId = $request->parent_ids[$i] ?? null;
+                            $childData = [];
+                            $servicesData = [];
+
+                            if (!empty($request->book_child_data)) {
+                                foreach ($request->book_child_data as $child) {
+                                    if ($child['parentId'] === $parentId) {
+                                        $childData[] = [
+                                            'staff_req' => $child['staffRequired'] ?? 0,
+                                            'report_time'    => $child['reportTime'] ?? 0,
+                                            'report_type'    => $child['reportType'] ?? '',
+                                            'release_time'   => $child['releaseTime'] ?? 0,
+                                            'release_type'   => $child['releaseType'] ?? '',
+                                        ];
+                                    }
+                                }
+                                $servicesData['booked_load'] = $childData;
+
+
+                            }
+
+                            // Determine if the parent has children
+                            $hasChild = !empty($childData) ? 1 : 0;
+
                             $ass_new_data = [
                                 'airline_sla_id'    =>  $sla->id,
                                 'effective_from'    =>  $ass->effective_from,
                                 'effective_to'      =>  $ass->effective_to,
                                 'name'              =>  $ass->name,
-                                'abbr' => $ass->abbr,
-                                'enabled' => $ass->enabled,
-                                'position'  =>  $ass->position,
+                                'abbr'              =>  $ass->abbr,
+                                'enabled'           =>  $ass->enabled,
+                                'position'          =>  $ass->position,
                                 'include_all_stations' => $ass->include_all_stations,
                                 'turnaround_service' => $ass->turnaround_service,
-                                'turn_staff_req' => $ass->turn_staff_req,
-                                'turn_staff_min' => $ass->turn_staff_min,
-                                'turn_report_time' => $ass->turn_report_time,
+                                'turn_staff_req'    =>  $ass->turn_staff_req,
+                                'turn_staff_min'    =>  $ass->turn_staff_min,
+                                'turn_report_time'  =>  $ass->turn_report_time,
                                 'turn_report_time_check' => $ass->turn_report_time_check,
-                                'turn_release_time' => $ass->turn_release_time,
+                                'turn_release_time' =>  $ass->turn_release_time,
                                 'turn_release_time_check' => $ass->turn_release_time_check,
-                                'departure_service' => $ass->departure_service,
-                                'dep_staff_req' => $ass->dep_staff_req,
-                                'dep_staff_min' => $ass->dep_staff_min,
-                                'dep_report_time' => $ass->dep_report_time,
+                                'departure_service' =>  $ass->departure_service,
+                                'dep_staff_req'     =>  $ass->dep_staff_req,
+                                'dep_staff_min'     =>  $ass->dep_staff_min,
+                                'dep_report_time'   =>  $ass->dep_report_time,
                                 'dep_report_time_check' => $ass->dep_report_time_check,
-                                'dep_release_time' => $ass->dep_release_time,
+                                'dep_release_time'  =>  $ass->dep_release_time,
                                 'dep_release_time_check' => $ass->dep_release_time_check,
-                                'arrival_service' => $ass->arrival_service,
-                                'arr_staff_req' => $ass->arr_staff_req,
-                                'arr_staff_min' => $ass->arr_staff_min,
-                                'arr_report_time' => $ass->arr_report_time,
+                                'arrival_service'   =>  $ass->arrival_service,
+                                'arr_staff_req'     =>  $ass->arr_staff_req,
+                                'arr_staff_min'     =>  $ass->arr_staff_min,
+                                'arr_report_time'   =>  $ass->arr_report_time,
                                 'arr_report_time_check' => $ass->arr_report_time_check,
-                                'arr_release_time' => $ass->arr_release_time,
+                                'arr_release_time'  =>  $ass->arr_release_time,
                                 'arr_release_time_check' => $ass->arr_release_time_check,
-                                'type'  =>  $type,
+                                'type'              =>  $type,
+                                'has_child'         =>  $hasChild,
+                                'child_service_data' => json_encode($servicesData),
                             ];
+
                             if ($ass->turnaround_service == 1) {
-                                $ass_new_data['turn_staff_req']     =   $request->p_staff_required[$i][$i]??0;
-                                $ass_new_data['turn_staff_min']     =   $request->p_staff_minimum[$i]??0;
+                                $ass_new_data['turn_staff_req']     = $request->book_staff_require[$i] ?? 0;
+                                $ass_new_data['turn_staff_min']     = $request->book_staff_minimum[$i] ?? 0;
+                                $ass_new_data['turn_report_time']   = $request->book_report_time[$i] ?? 0;
+                                $ass_new_data['turn_report_type']   = $request->book_report_type[$i] ?? '';
+                                $ass_new_data['turn_release_time']  = $request->book_release_time[$i] ?? 0;
+                                $ass_new_data['turn_release_type']  = $request->book_release_type[$i] ?? '';
                             } elseif ($ass->departure_service == 1) {
-                                $ass_new_data['dep_staff_req']     =   $request->p_staff_required[$i]??0;
-                                $ass_new_data['dep_staff_min']     =   $request->p_staff_minimum[$i]??0;
+                                $ass_new_data['dep_staff_req'] = $request->book_staff_require[$i] ?? 0;
+                                $ass_new_data['dep_staff_min'] = $request->book_staff_minimum[$i] ?? 0;
+                                $ass_new_data['dep_report_time'] = $request->book_report_time[$i] ?? 0;
+                                $ass_new_data['dep_report_type'] = $request->book_report_type[$i] ?? '';
+                                $ass_new_data['dep_release_time'] = $request->book_release_time[$i] ?? 0;
+                                $ass_new_data['dep_release_type'] = $request->book_release_type[$i] ?? '';
                             } elseif ($ass->arrival_service == 1) {
-                                $ass_new_data['arr_staff_req']     =   $request->p_staff_required[$i]??0;
-                                $ass_new_data['arr_staff_min']     =   $request->p_staff_minimum[$i]??0;
+                                $ass_new_data['arr_staff_req'] = $request->book_staff_require[$i] ?? 0;
+                                $ass_new_data['arr_staff_min'] = $request->book_staff_minimum[$i] ?? 0;
+                                $ass_new_data['arr_report_time'] = $request->book_report_time[$i] ?? 0;
+                                $ass_new_data['arr_report_type'] = $request->book_report_type[$i] ?? '';
+                                $ass_new_data['arr_release_time'] = $request->book_release_time[$i] ?? 0;
+                                $ass_new_data['arr_release_type'] = $request->book_release_type[$i] ?? '';
                             }
 
                             $ass_new = AirlineSlaService::create($ass_new_data);
 
                             if (!empty($request->passengers[$i])) {
-                                $data   =   [
-                                    'airline_sla_service_id'    =>  $ass_new->id,
-                                    'type'                      =>  $type,
-                                    'passengers'                =>  $request->passengers[$i],
-                                    'staff_required'            =>  $request->p_staff_required[$i]??0,
-                                    'staff_minimum'             =>  $request->p_staff_minimum[$i]??0,
-                                    'created_by_id'             =>  Auth::user()->id??0,
+                                $data = [
+                                    'airline_sla_service_id' => $ass_new->id,
+                                    'type'                   => $type,
+                                    'passengers'             => $request->passengers[$i],
+                                    'staff_required'         => $request->book_staff_require[$i] ?? 0,
+                                    'staff_minimum'          => $request->book_staff_minimum[$i] ?? 0,
+                                    'created_by_id'          => Auth::user()->id ?? 0,
                                 ];
                                 AirlineSlaServiceConfig::create($data);
                             }
                         }
                     }
+
                 }
+
                 $reply = 1;
-                $msg = "Config added successfully.";
+                Flasher::addSuccess('Config added successfully!');
+//                $msg = "Config added successfully.";
             }
 
 
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+             Flasher::addError('Error occurred while adding config!');
+             return response()->json([
+                    'flasher' =>Flasher::render(),
+                    'success' => false,
+             ]);
+//            return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response($msg, true, '');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
+//            return ajax_form_response($msg, true, '');
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            Flasher::addError('Error occurred while adding config!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => false,
+            ]);
+//            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 
     public function editConfig(Request $request)
     {
-        $ass = AirlineSlaService::with('airlineSla','airlineSlaServiceConfigs')->where('id',$request->airline_sla_service_id)->first();
-        if (!empty($ass)) {
-            $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $ass->airlineSla?->airline_id)->get();
-            $airlineSlaServiceConfigs = $ass->airlineSlaServiceConfigs;
-            return view('pages.apps.airlines.partials.airline.edit_airline_sla_setting',compact('aircraft_types','ass','airlineSlaServiceConfigs'));
+
+        $slaService = AirlineSlaService::with('airlineSla','airlineSlaServiceConfigs')->where('id',$request->airline_sla_service_id)->first();
+
+        if (!empty($slaService)) {
+            $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $slaService->airlineSla?->airline_id)->get();
+            $airlineSlaServiceConfigs = $slaService->airlineSlaServiceConfigs;
+
+            $slaService->child_rows = json_decode($slaService->child_service_data, true);
+
+//            dd($slaService);
+            return response()->json([
+                'slaService' => $slaService,
+                'airlineSlaServiceConfigs' => $airlineSlaServiceConfigs,
+            ]);
+//            return view('pages.apps.airlines.partials.airline.edit_airline_sla_setting',compact('aircraft_types','ass','airlineSlaServiceConfigs'));
         }
     }
 
     public function configUpdate(Request $request)
     {
+        dd($request->all());
         $validator = Validator::make($request->all(),[
             'type'        =>  ['required'],
         ]);
