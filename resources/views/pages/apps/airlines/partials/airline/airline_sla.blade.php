@@ -39,6 +39,9 @@
         .ms-options-wrap>.ms-options {
             width: 300px !important;
         }
+        .w-130px{
+            width: 130px;
+        }
     </style>
 @endpush
 
@@ -833,10 +836,10 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
-                                <label class="w-115px">Report Time</label>
+                                <label class="w-130px">Report Time</label>
                                 <input type="number" min="0" name="aircraft_report_time[]"
                                     id="aircraft_report_time" autocomplete="off"
-                                    class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -849,7 +852,7 @@
                             {{-- Arrival Setting --}}
                             <div
                                 class="optionss mt-2 align-items-center aircraft-report-container text-nowrap arrival-settings service-settings">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input
                                         class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_report_type_radio"
                                         type="radio" name="aircraft_report_type[]" id="aircraft_report_type_a"
@@ -910,9 +913,9 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
-                                <label class="w-115px">Release Time</label>
+                                <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="aircraft_release_time[]" id=""
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -1058,9 +1061,9 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
-                                <label class="w-115px">Report Time</label>
+                                <label class="w-130px">Report Time</label>
                                 <input type="number" min="0" name="wb_report_time" id=""
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -1073,7 +1076,7 @@
                             {{-- Arrival Setting --}}
                             <div
                                 class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="wd_report_type" id="wd_report_type" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -1125,9 +1128,9 @@
 
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
-                                <label class="w-115px">Release Time</label>
+                                <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="wd_release_time" id="wd_release_time"
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -1140,7 +1143,7 @@
                             {{-- Arrival Setting --}}
                             <div
                                 class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="wd_release_type" id="wd_release_time_a" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -1229,9 +1232,9 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
-                                <label class="w-115px">Report Time</label>
+                                <label class="w-130px">Report Time</label>
                                 <input type="number" min="0" name="nb_report_time" id="nb_report_time"
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -1244,7 +1247,7 @@
                             {{-- Arrival Setting --}}
                             <div
                                 class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="nb_report_type" id="nb_report_type" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -1299,9 +1302,9 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
-                                <label class="w-115px">Release Time</label>
+                                <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="nb_release_time" id="nb_release_time"
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -1314,7 +1317,7 @@
                             {{-- Arrival Setting --}}
                             <div
                                 class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="nb_release_type" id="nb_release_time_b" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -1415,9 +1418,9 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
-                                <label class="w-115px">Report Time</label>
+                                <label class="w-130px">Report Time</label>
                                 <input type="number" min="0" name="book_report_time[]" id=""
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -1430,7 +1433,7 @@
                             {{-- Arrival Setting --}}
                             <div
                                 class="optionss mt-2 align-items-center book-report-container arrival-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input
                                         class="h-15px w-15px form-check-input serviceCheck ms-0 book_report_type_radio"
                                         type="radio" name="book_report_type[]" id="book_report_type"
@@ -1492,10 +1495,10 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
-                                <label class="w-115px">Release Time</label>
+                                <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="book_release_time[]"
                                     id="book_release_time" autocomplete="off"
-                                    class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -1508,7 +1511,7 @@
                             {{-- Arrival Setting --}}
                             <div
                                 class="optionss mt-2 align-items-center book-release-container arrival-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input
                                         class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio"
                                         type="radio" name="book_release_type[]" id="book_release_type"
@@ -2067,9 +2070,9 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
-                                <label class="w-115px">Report Time</label>
+                                <label class="w-130px">Report Time</label>
                                 <input type="number" min="0" name="aircraft_report_time[]" id="aircraft_report_time"
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -2081,7 +2084,7 @@
 
 
                             <div class="optionss mt-2 align-items-center aircraft-report-container text-nowrap arrival-settings service-settings">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_report_type_radio" type="radio"
                                         name="aircraft_report_Type_${rowIndex}[]" id="aircraft_report_type_c" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -2128,9 +2131,9 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
-                                <label class="w-115px">Release Time</label>
+                                <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="aircraft_release_time[]" id=""
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -2295,11 +2298,11 @@
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
-                        <div class="col-lg-3 col-sm-6 mt-3 ps-10">
+                        <div class="col-lg-3 col-sm-6 mt-3 ps-8">
                             <div class=" d-flex">
-                                <label class="w-115px">Report Time</label>
+                                <label class="w-130px">Report Time</label>
                                 <input type="number" min="0" name="aircraft_child_report_time[]" id=""
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -2309,7 +2312,7 @@
                                 </a>
                             </div>
                             <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="aircraft_child_report_type_${parentId}_${childCount}[]" id="aircraft_child_report_type_${parentId}_${childCount}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -2339,7 +2342,7 @@
                             </div>
 
                             <div class="optionss mt-2 align-items-center turnaround-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="aircraft_child_report_type_${parentId}_${childCount}[]" id="aircraft_child_report_type_${parentId}_${childCount}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -2355,9 +2358,9 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
-                                <label class="w-115px">Release Time</label>
+                                <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="aircraft_child_release_time[]" id=""
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -2367,7 +2370,7 @@
                                 </a>
                             </div>
                             <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="aircraft_child_release_type_${parentId}_${childCount}[]" id="aircraft_child_release_time_check_b_${parentId}_${childCount}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -2490,9 +2493,9 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ps-10">
                             <div class=" d-flex">
-                                <label class="w-115px">Report Time</label>
+                                <label class="w-130px">Report Time</label>
                                 <input type="number" min="0" name="wd_child_report_time[]" id="wd_child_report_time"
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -2502,7 +2505,7 @@
                                 </a>
                             </div>
                             <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="wd_child_report_type_${rowIndex}[]" id="wd_child_report_type_${rowIndex}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -2532,7 +2535,7 @@
                             </div>
 
                             <div class="optionss mt-2 align-items-center turnaround-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="wd_child_report_type_${rowIndex}[]" id="wd_child_report_type_${rowIndex}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -2548,9 +2551,9 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
-                                <label class="w-115px">Release Time</label>
+                                <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="wd_child_release_time[]" id="wd_child_release_time"
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -2560,7 +2563,7 @@
                                 </a>
                             </div>
                             <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="wd_child_release_type_${rowIndex}[]" id="wd_child_release_time_check_b_${rowIndex}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -2682,9 +2685,9 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ps-10">
                             <div class=" d-flex">
-                                <label class="w-115px">Report Time</label>
+                                <label class="w-130px">Report Time</label>
                                 <input type="number" min="0" name="nb_child_report_time[]" id="nb_child_report_time"
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -2694,7 +2697,7 @@
                                 </a>
                             </div>
                             <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="nb_child_report_type_${rowIndex}[]" id="nb_child_report_type_${rowIndex}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -2724,7 +2727,7 @@
                             </div>
 
                              <div class="optionss mt-2 align-items-center turnaround-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="nb_child_report_type_${rowIndex}[]" id="nb_child_report_type_${rowIndex}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -2740,9 +2743,9 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
-                                <label class="w-115px">Release Time</label>
+                                <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="nb_child_release_time[]" id="nb_child_release_time"
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -2752,7 +2755,7 @@
                                 </a>
                             </div>
                             <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="nb_child_release_type_${rowIndex}[]" id="nb_child_release_time_check_b_${rowIndex}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -2879,9 +2882,9 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
-                                <label class="w-115px">Report Time</label>
+                                <label class="w-130px">Report Time</label>
                                 <input type="number" min="0" name="book_report_time[]" id=""
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -2921,7 +2924,7 @@
                             </div>
 
                             <div class="optionss mt-2 align-items-center book-report-container turnaround-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_report_type_radio" type="radio"
                                         name="book_reporttype_${rowIndex}[]" id="book_report_type_b" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -2937,9 +2940,9 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
-                                <label class="w-115px">Release Time</label>
+                                <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="book_release_time[]" id=""
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -2949,7 +2952,7 @@
                                 </a>
                             </div>
                             <div class="optionss mt-2 align-items-center book-release-container arrival-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio" type="radio"
                                         name="book_releasetype_${rowIndex}[]" id="book_release_type_c" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -3058,11 +3061,11 @@
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
-                        <div class="col-lg-3 col-sm-6 mt-3 ps-10">
+                        <div class="col-lg-3 col-sm-6 mt-3 ps-8">
                             <div class=" d-flex">
-                                <label class="w-115px">Report Time</label>
+                                <label class="w-130px">Report Time</label>
                                 <input type="number" min="0" name="book_child_report_time[]" id=""
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -3072,7 +3075,7 @@
                                 </a>
                             </div>
                             <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="book_child_report_type_${parentId}_${childCount}[]" id="book_child_report_type_${parentId}_${childCount}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -3102,7 +3105,7 @@
                             </div>
 
                             <div class="optionss mt-2 align-items-center turnaround-settings service-settings text-nowrap">
-                                <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="book_child_report_type_${parentId}_${childCount}[]" id="book_child_report_type_${parentId}_${childCount}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
@@ -3118,9 +3121,9 @@
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
-                                <label class="w-115px">Release Time</label>
+                                <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="book_child_release_time[]" id=""
-                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                    autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -4691,9 +4694,9 @@
                                 </div>
                                 <div class="col-lg-3 col-sm-6 mt-3 ps-10">
                                     <div class=" d-flex">
-                                        <label class="w-115px">Report Time</label>
+                                        <label class="w-130px">Report Time</label>
                                         <input type="number" min="0" name="aircraft_child_report_time[]" id="" value="${entry.report_time || ''}"
-                                            autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px" >
+                                            autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px" >
                                         <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                                 stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -4703,7 +4706,7 @@
                                         </a>
                                     </div>
                                     <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                                 type="radio" name="aircraft_child_report_type_${index}[]"
                                                 ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
@@ -4741,7 +4744,7 @@
                                     </div>
 
                                     <div class="optionss mt-2 align-items-center turnaround-settings service-settings text-nowrap">
-                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                                 type="radio" name="aircraft_child_report_type_${index}[]"
                                                 ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
@@ -4761,9 +4764,9 @@
                                 </div>
                                 <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                                     <div class=" d-flex">
-                                        <label class="w-115px">Release Time</label>
+                                        <label class="w-130px">Release Time</label>
                                         <input type="number" min="0" name="aircraft_child_release_time[]" id="" value="${entry.release_time || ''}"
-                                            autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                            autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                         <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                                 stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -4773,7 +4776,7 @@
                                         </a>
                                     </div>
                                     <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                             <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                                 name="aircraft_child_release_type_${index}[]"
                                                 ${entry.release_type === 'Before Arrival' ? 'checked' : ''}
@@ -4889,7 +4892,7 @@
                                 </div>
                                 <div class="col-lg-3 col-sm-6 mt-3 ps-10">
                                     <div class=" d-flex">
-                                        <label class="w-115px">Report Time</label>
+                                        <label class="w-130px">Report Time</label>
                                          <input type="number" id="arr_child_report_time" name="wd_child_report_time[]"
                                             autocomplete="off" value="${entry.report_time || ''}"
                                             class="rounded-start rounded-0 h-25px w-lg-65px">
@@ -4902,7 +4905,7 @@
                                         </a>
                                     </div>
                                     <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                             <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                             type="radio" name="wd_child_report_type_${index}[]"
                                             ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
@@ -4938,7 +4941,7 @@
                                         </div>
                                     </div>
                                     <div class="optionss mt-2 align-items-center turnaround-settings service-settings text-nowrap">
-                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                             <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                             type="radio" name="wd_child_report_type_${index}[]"
                                             ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
@@ -4958,7 +4961,7 @@
                                 </div>
                                 <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                                     <div class=" d-flex">
-                                        <label class="w-115px">Release Time</label>
+                                        <label class="w-130px">Release Time</label>
                                          <input type="number" id="wd_child_release_time"
                                             name="wd_child_release_time[]" autocomplete="off"
                                             class="rounded-start rounded-0 h-25px w-lg-65px" value="${entry.release_time || ''}">
@@ -4971,7 +4974,7 @@
                                         </a>
                                     </div>
                                     <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                        <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                        <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                            <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                             type="radio" name="wd_child_release_type_${index}[]"
                                             ${entry.release_type === 'Before Arrival' ? 'checked' : ''}
@@ -5093,7 +5096,7 @@
                             </div>
                             <div class="col-lg-3 col-sm-6 mt-3 ps-10">
                                 <div class=" d-flex">
-                                    <label class="w-115px">Report Time</label>
+                                    <label class="w-130px">Report Time</label>
                                      <input type="number" id="nb_child_report_time" name="nb_child_report_time[]"
                                         autocomplete="off" value="${entry.report_time || ''}"
                                         class="rounded-start rounded-0 h-25px w-lg-65px">
@@ -5106,7 +5109,7 @@
                                     </a>
                                 </div>
                                 <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                    <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                         <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                             name="nb_child_report_type_${index}[]" ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
                                             id="nb_child_report_typeaa_${index}" value="Before Arrival">
@@ -5142,7 +5145,7 @@
                                 </div>
 
                                 <div class="optionss mt-2 align-items-center turnaround-settings service-settings text-nowrap">
-                                    <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                         <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                             name="nb_child_report_type_${index}[]" ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
                                             id="nb_child_report_typeaa_${index}" value="Before Arrival">
@@ -5161,7 +5164,7 @@
                             </div>
                             <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                                 <div class=" d-flex">
-                                    <label class="w-115px">Release Time</label>
+                                    <label class="w-130px">Release Time</label>
                                     <input type="number" id="nb_child_release_time"
                                         name="nb_child_release_time[]" autocomplete="off"
                                         class="rounded-start rounded-0 h-25px w-lg-65px" value="${entry.release_time || ''}">
@@ -5174,7 +5177,7 @@
                                     </a>
                                 </div>
                                 <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                    <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                         <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                             name="nb_child_release_type_${index}[]"
                                             ${entry.release_type === 'Before Arrival' ? 'checked' : ''}
@@ -5303,7 +5306,7 @@
                                     </div>
                                     <div class="col-lg-3 col-sm-6 mt-3 ps-10">
                                         <div class=" d-flex">
-                                            <label class="w-115px">Report Time</label>
+                                            <label class="w-130px">Report Time</label>
                                             <input type="number" min="0" name="book_child_report_time[]" id="" value="${entry.report_time || ''}"
                                                 autocomplete="off" class="input rounded h-25px">
                                             <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
@@ -5315,7 +5318,7 @@
                                             </a>
                                         </div>
                                         <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                            <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                            <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                                     name="book_child_report_type_${index}[]"
                                                     ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
@@ -5353,7 +5356,7 @@
                                         </div>
 
                                         <div class="optionss mt-2 align-items-center turnaround-settings service-settings text-nowrap">
-                                            <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                            <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                                     name="book_child_report_type_${index}[]"
                                                     ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
@@ -5373,9 +5376,9 @@
                                     </div>
                                     <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                                         <div class=" d-flex">
-                                            <label class="w-115px">Release Time</label>
+                                            <label class="w-130px">Release Time</label>
                                             <input type="number" min="0" name="book_child_release_time[]" id="" value="${entry.release_time || ''}"
-                                                autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-50px">
+                                                autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                             <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                                     stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -5385,7 +5388,7 @@
                                             </a>
                                         </div>
                                         <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
-                                            <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                            <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                                     name="book_child_release_type_${index}[]"
                                                     ${entry.release_type === 'Before Arrival' ? 'checked' : ''}
