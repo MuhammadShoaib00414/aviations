@@ -871,14 +871,14 @@
                             <div
                                 class="optionss mt-2 d-flex align-items-center aircraft-report-container text-nowrap departure-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_report_type_radio" type="radio"
                                         name="aircraft_report_type[]" id="aircraft_report_type"
                                         value="Before Departure">
                                     <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="aircraft_report_type">Before Departure</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1" type="radio"
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1 aircraft_report_type_radio" type="radio"
                                         name="aircraft_report_type[]" id="aircraft_report_type"
                                         value="After Departure">
                                     <label class="form-check-label serviceLabel bg-transparent w-100px"
@@ -891,14 +891,14 @@
                             <div
                                 class="optionss mt-2 d-flex align-items-center aircraft-report-container text-nowrap turnaround-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_report_type_radio" type="radio"
                                         name="aircraft_report_type[]" id="aircraft_report_type"
                                         value="Before Arrival">
                                     <label class="form-check-label serviceLabel bg-transparent w-100px"
                                         for="aircraft_report_type">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1" type="radio"
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-1 aircraft_report_type_radio" type="radio"
                                         name="aircraft_report_type[]" id="aircraft_report_type"
                                         value="After Arrival">
                                     <label class="form-check-label serviceLabel bg-transparent w-100px"
@@ -2190,7 +2190,7 @@
                             type="button">Config</button>
                         </div>
                     </div>
-               
+
                   <div class="aircraftChildContainer" data-air-parent-id="${parent_id}"></div>
                 `;
 
@@ -3707,12 +3707,6 @@
                         }
 
 
-                        // if(data.departure_service != 1){
-                        //     $(".departureServiceContent").hide();
-                        // } else {
-                        //     $(".departureServiceContent").show();
-                        // }
-
                         $('input[name="departure_service"][value="' + data.departure_service +
                             '"]').prop('checked', true);
                         $('input[name="dep_staff_min"]').val(data.dep_staff_min);
@@ -3724,11 +3718,7 @@
                         $('input[name="dep_release_type"][value="' + data
                             .dep_release_type + '"]').prop('checked', true);
 
-                        // if(data.turnaround_service != 1){
-                        //     $(".turnaroundServiceContent").hide();
-                        // } else {
-                        //     $(".turnaroundServiceContent").show();
-                        // }
+
 
                         $('input[name="turnaround_service"][value="' + data.turnaround_service +
                             '"]').prop('checked', true);
@@ -4659,6 +4649,7 @@
             });
 
             function resetFields() {
+                $('.multiselect').val(null);
                 $("input[type='text'], input[type='number']").val("");
                 $("input[type='radio']").prop("checked", false);
             }
