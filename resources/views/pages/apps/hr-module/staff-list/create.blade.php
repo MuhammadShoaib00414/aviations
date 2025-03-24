@@ -160,7 +160,9 @@
                                             </div>
                                             <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="form-icon-user">
-                                                    {{ Form::number('annual_leave', $leaveType[0]['days'], ['class' => 'input h-25px rounded', 'placeholder' => __(''), 'step' => '0.01']) }}
+                                                    {{ Form::number('annual_leave', null, ['class' => 'input h-25px rounded', 'placeholder' => __(''), 'step' => '0.01']) }}
+
+                                                    {{--{{ Form::number('annual_leave', $leaveType[0]['days'], ['class' => 'input h-25px rounded', 'placeholder' => __(''), 'step' => '0.01']) }}--}}
                                                 </div>
                                             </div>
                                         </div>
@@ -279,7 +281,7 @@
                                                     {{ Form::text('id_card_expiry', null, [
                                                         'class' => 'input h-25px rounded d_week current_date datepicker',
                                                         'autocomplete' => 'off',
-                                                        
+
                                                     ]) }}
                                                 </div>
                                             </div>
@@ -454,7 +456,7 @@
                                             </div>
                                         </div>
                                     </div> -->
-                                    
+
 
                                     <div class="col-md-12 px-6 mt-6">
                                         <div class="row">

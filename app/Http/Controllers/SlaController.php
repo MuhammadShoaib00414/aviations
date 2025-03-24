@@ -39,7 +39,6 @@ class SlaController extends Controller
                 }
             });
 
-
             // Create a CASE statement for ordering
             $orderByCase = [];
             foreach ($customOrder as $index => $abbr) {
@@ -53,8 +52,85 @@ class SlaController extends Controller
                 ->get();
 
 
+            // Process child services data
+            $processedData = [];
+            foreach ($data as $row) {
+                $processedData[] = $row;
+
+                if ($row->has_child == 1 && !empty($row->child_service_data)) {
+                    $childData = json_decode($row->child_service_data, true);
+
+
+                    if (isset($childData['arrival']) && is_array($childData['arrival'])) {
+                        foreach ($childData['arrival'] as $index => $childService) {
+                            // Create a clone of parent with child data
+                            $childRow = clone $row;
+                            $childRow->id = $row->id . '_child_' . $index; // Create a unique identifier
+                            $childRow->name = $row->name . ' (Child ' . ($index + 1) . ')';
+                            $childRow->type = 'Default';
+                            $childRow->has_child = 0; // Prevent infinite recursion
+
+                            // Set arrival service attributes from child data
+                            $childRow->arr_staff_req = $childService['staff_req'];
+                            $childRow->arr_report_time = $childService['report_time'];
+                            $childRow->arr_report_type = $childService['report_type'];
+                            $childRow->arr_release_time = $childService['release_time'];
+                            $childRow->arr_release_type = $childService['release_type'];
+
+                            $processedData[] = $childRow;
+                        }
+                    }
+
+                    if (isset($childData['departure']) && is_array($childData['departure'])) {
+                        foreach ($childData['departure'] as $index => $childService) {
+                            // Create a clone of parent with child data
+                            $childRow = clone $row;
+                            $childRow->id = $row->id . '_child_dep_' . $index; // Create a unique identifier
+                            $childRow->name = $row->name . ' (Child Departure ' . ($index + 1) . ')';
+                            $childRow->type = 'Child';
+                            $childRow->has_child = 0; // Prevent infinite recursion
+
+                            // Set departure service attributes from child data
+                            $childRow->dep_staff_req = $childService['staff_req'] ?? null;
+                            $childRow->dep_report_time = $childService['report_time'] ?? null;
+                            $childRow->dep_report_type = $childService['report_type'] ?? null;
+                            $childRow->dep_release_time = $childService['release_time'] ?? null;
+                            $childRow->dep_release_type = $childService['release_type'] ?? null;
+
+                            $processedData[] = $childRow;
+                        }
+                    }
+
+                    if (isset($childData['turnaround']) && is_array($childData['turnaround'])) {
+                        foreach ($childData['turnaround'] as $index => $childService) {
+                            // Create a clone of parent with child data
+                            $childRow = clone $row;
+                            $childRow->id = $row->id . '_child_turn_' . $index; // Create a unique identifier
+                            $childRow->name = $row->name . ' (Child Turnaround ' . ($index + 1) . ')';
+                            $childRow->type = 'Child';
+                            $childRow->has_child = 0; // Prevent infinite recursion
+
+                            // Set turnaround service attributes from child data
+                            $childRow->turn_staff_req = $childService['staff_req'] ?? null;
+                            $childRow->turn_report_time = $childService['report_time'] ?? null;
+                            $childRow->turn_report_type = $childService['report_type'] ?? null;
+                            $childRow->turn_release_time = $childService['release_time'] ?? null;
+                            $childRow->turn_release_type = $childService['release_type'] ?? null;
+
+                            $processedData[] = $childRow;
+                        }
+                    }
+                }
+            }
+
+
+
+
+
 //            $data = $query->where('status','Active')->orderby('abbr', '')->get();
-            return DataTables::of($data)
+//            return DataTables::of($data)
+
+            return DataTables::of($processedData)
                 ->addIndexColumn()
                 ->editColumn('configuration_type', function ($row) {
                     $configuration_type = $row->type;
@@ -534,7 +610,6 @@ class SlaController extends Controller
 
     public function configSubmit(Request $request)
     {
-//        dd($request->all());
 
         $validator = Validator::make($request->all(),[
             'type'        =>  ['required'],
@@ -553,7 +628,6 @@ class SlaController extends Controller
         DB::beginTransaction();
         try {
             $ass = AirlineSlaService::where('id',$request->airline_sla_service_id)->first();
-//            dd($ass);
             if (!empty($ass)) {
                 $sla = Sla::where('id',$ass->airline_sla_id)->first();
 
@@ -565,7 +639,15 @@ class SlaController extends Controller
 
                     if (isset($request->aircraft_type_id) && count($request->aircraft_type_id) > 0) {
 
-                        $ass->where('type' ,'!=' ,'Default' )->update([  'status'=>'Inactive']);
+
+//                        if ($request->input('update_service') == 'update') {
+//                            $ass->where('type' ,'!=' ,'Default' )->update([  'status'=>'Inactive']);
+//                        }
+
+                        if ($ass && $request->input('update_service') == 'update' && $ass->type != 'Default') {
+                            $ass->update(['status' => 'Inactive']);
+                        }
+
 
                         for ($i=0; $i < count($request->aircraft_type_id); $i++) {
 
@@ -677,7 +759,13 @@ class SlaController extends Controller
                 }
                 elseif ($type == "Body Type") {
 
-                    $ass->where('type' ,'!=' ,'Default' )->update([  'status'=>'Inactive']);
+//                    if ($request->input('update_service') == 'update') {
+//                        $ass->where('type', '!=', 'Default')->update(['status' => 'Inactive']);
+//                    }
+
+                    if ($ass && $request->input('update_service') == 'update' && $ass->type != 'Default') {
+                        $ass->update(['status' => 'Inactive']);
+                    }
 //                    $ass->update(['status'=>'Inactive']);
 
                     $staff_required     =   0;
@@ -835,7 +923,13 @@ class SlaController extends Controller
 
                 } elseif ($type == "Booked Load") {
 
+
+
                     if (isset($request->passengers) && count($request->passengers) > 0) {
+
+                        if ($ass && $request->input('update_service') == 'update' && $ass->type != 'Default') {
+                            $ass->update(['status' => 'Inactive']);
+                        }
 
                         for ($i = 0; $i < count($request->passengers); $i++) {
 
@@ -996,7 +1090,6 @@ class SlaController extends Controller
 
     public function configUpdate(Request $request)
     {
-        dd($request->all());
         $validator = Validator::make($request->all(),[
             'type'        =>  ['required'],
         ]);
@@ -1021,7 +1114,10 @@ class SlaController extends Controller
 
                 if ($type == "A/C Type") {
                     if (isset($request->aircraft_type_id) && count($request->aircraft_type_id) > 0) {
-                        $ass->update(['status'=>'Inactive']);
+
+                        if ($request->input('update_service') == 'update') {
+                            $ass->update(['status' => 'Inactive']);
+                        }
 
                         for ($i=0; $i < count($request->aircraft_type_id); $i++) {
                             $ass_new_data = [
