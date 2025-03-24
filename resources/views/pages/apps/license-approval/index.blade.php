@@ -621,10 +621,10 @@
                 }
                 // Step 2: After Opening "Airport" Tab, Select the Correct IATA Tab
                 if (selectedAirport) {
-                    setTimeout(() => { 
+                    setTimeout(() => {
                         document.querySelectorAll(".nav-link.subNav").forEach((tab) => {
                             if (tab.textContent.trim() === selectedAirport) {
-                                tab.click(); 
+                                tab.click();
                             }
                         });
                     }, 500);
@@ -654,6 +654,7 @@
             //         }
             //     });
             // });
+
             $(document).ready(function() {
                 $('#airport').select2({
                     dropdownAutoWidth: true,
@@ -911,164 +912,184 @@
                 $('.copyToClipboard1').on('click', function() {
                     licenceapprovaltable.button('.buttons-copy').trigger();
                 });
-                // Show Airline Type Index
-                var airlinetable = $('#airlineTable').DataTable({
-                    processing: true,
-                    serverSide: false,
-                    searching: true,
-                    enableExport: true,
-                    paging: true,
-                    reportName: "Export Airline Handling Airports",
-                    pageLength: 500,
 
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
-                    dom: 'lfrtip',
-                    buttons: [{
-                            extend: 'excelHtml5',
-                            title: () => "License-Approval",
-                            filename: 'License-Approval_' + new Date().toISOString().slice(0, 10),
-                            exportOptions: {
-                                columns: ':visible' // Export only visible columns
-                            }
-                        },
-                        {
-                            extend: 'csvHtml5',
-                            text: 'CSV',
-                            title: () => "License-Approval"
-                        },
-                        {
-                            extend: 'pdfHtml5',
-                            title: () => "License-Approval",
-                            orientation: 'landscape',
-                            pageSize: 'A2',
-                            customize: (doc) => {
-                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                                doc.content[1].layout = {
-                                    hLineWidth: () => 0.5,
-                                    vLineWidth: () => 0.1,
-                                    paddingLeft: () => 4,
-                                    paddingRight: () => 4
-                                };
-                            }
-                        },
-                        {
-                            extend: 'copyHtml5', // Add Copy Button
-                            text: 'Copy to Clipboard', // Customize button text
-                            exportOptions: {
-                                columns: ':visible' // Export only visible columns
-                            }
+                let isTableInitialized = false;
+                $('body').on('shown.bs.tab', 'button[data-bs-toggle="tab"][href="#tabairline"]', function() {
+                    if (!isTableInitialized) {
+                        isTableInitialized = true;
+                        if ($.fn.DataTable.isDataTable('#airlineTable')) {
+                            $('#airlineTable').DataTable().destroy();
                         }
-                    ],
-                    fixedHeader: true,
-                    fixedColumns: {
-                        leftColumns: 3,
-                    },
+                        console.log('initialize'); // Check console log
+                        AirlineLicenseTable();
 
-                    ajax: "{{ url('/airline-index') }}",
+                    }
+                });
 
+                function AirlineLicenseTable() {
+                    if ($.fn.DataTable.isDataTable('#airlineTable')) {
+                        $('#airlineTable').DataTable().destroy();
+                    }
+                    // Show Airline Type Index
+                    var airlinetable = $('#airlineTable').DataTable({
+                        processing: true,
+                        serverSide: false,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        reportName: "Export Airline Handling Airports",
+                        pageLength: 500,
 
-                    "columns": [{
-                            "data": "DT_RowIndex",
-                            "orderable": true,
-                        },
-                        {
-                            "data": "name",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "abbr",
-                            "class": "text-nowrap",
-                            render: function(data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
-                        {
-                            "data": "type",
-                            "class": "text-nowrap",
-                            render: function(data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
-                        {
-                            "data": "position_name",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "service_name",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "notification",
-                            class: "text-nowrap px-5 text-center",
-                            render: function(data, type, row) {
-                                if (data === 1) {
-                                    return '<span class="badge badge-light-success">Yes</span>';
-                                } else {
-                                    return '<span class="badge badge-light-danger">No</span>';
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        buttons: [{
+                                extend: 'excelHtml5',
+                                title: () => "License-Approval",
+                                filename: 'License-Approval_' + new Date().toISOString().slice(0, 10),
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            },
+                            {
+                                extend: 'csvHtml5',
+                                text: 'CSV',
+                                title: () => "License-Approval"
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                title: () => "License-Approval",
+                                orientation: 'landscape',
+                                pageSize: 'A2',
+                                customize: (doc) => {
+                                    doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                    doc.content[1].layout = {
+                                        hLineWidth: () => 0.5,
+                                        vLineWidth: () => 0.1,
+                                        paddingLeft: () => 4,
+                                        paddingRight: () => 4
+                                    };
+                                }
+                            },
+                            {
+                                extend: 'copyHtml5', // Add Copy Button
+                                text: 'Copy to Clipboard', // Customize button text
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
                                 }
                             }
+                        ],
+                        scrollX: true,
+                        fixedHeader: true,
+                        fixedColumns: {
+                            leftColumns: 3,
                         },
 
-                        {
-                            "data": null,
-                            "class": "text-nowrap text-center",
-                            "orderable": false,
-                            "searchable": false,
-
-                            "render": function(data, type, row) {
-                                var editBtnId = 'editLicense_' + row.id;
-                                var deleteBtnId = 'deleteBtn_' + row.id;
-
-                                var action = '';
-
-                                var canEdit = @json(auth()->user()->can('License Airline Edit'));
-                                var canDelete = @json(auth()->user()->can('License Airline Delete'));
+                        ajax: "{{ url('/airline-index') }}",
 
 
-                                if (canEdit) {
-                                    action += '<button id="' + editBtnId +
-                                        '" class="w-45px rounded-start editBtn editLicense" data-id="' +
-                                        row.id + '">Edit</button>';
+                        "columns": [{
+                                "data": "DT_RowIndex",
+                                "orderable": true,
+                            },
+                            {
+                                "data": "name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "abbr",
+                                "class": "text-nowrap",
+                                render: function(data, type, row) {
+                                    return data ? data : "-";
                                 }
-
-                                if (canDelete) {
-                                    action += '<button id="' + deleteBtnId +
-                                        '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' +
-                                        row.id + '">Delete</button>';
+                            },
+                            {
+                                "data": "type",
+                                "class": "text-nowrap",
+                                render: function(data, type, row) {
+                                    return data ? data : "-";
                                 }
+                            },
+                            {
+                                "data": "position_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "service_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "notification",
+                                class: "text-nowrap px-5 text-center",
+                                render: function(data, type, row) {
+                                    if (data === 1) {
+                                        return '<span class="badge badge-light-success">Yes</span>';
+                                    } else {
+                                        return '<span class="badge badge-light-danger">No</span>';
+                                    }
+                                }
+                            },
 
-                                return action;
+                            {
+                                "data": null,
+                                "class": "text-nowrap text-center",
+                                "orderable": false,
+                                "searchable": false,
+
+                                "render": function(data, type, row) {
+                                    var editBtnId = 'editLicense_' + row.id;
+                                    var deleteBtnId = 'deleteBtn_' + row.id;
+
+                                    var action = '';
+
+                                    var canEdit = @json(auth()->user()->can('License Airline Edit'));
+                                    var canDelete = @json(auth()->user()->can('License Airline Delete'));
+
+
+                                    if (canEdit) {
+                                        action += '<button id="' + editBtnId +
+                                            '" class="w-45px rounded-start editBtn editLicense" data-id="' +
+                                            row.id + '">Edit</button>';
+                                    }
+
+                                    if (canDelete) {
+                                        action += '<button id="' + deleteBtnId +
+                                            '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' +
+                                            row.id + '">Delete</button>';
+                                    }
+
+                                    return action;
+
+                                }
 
                             }
 
-                        }
+                        ],
 
-                    ],
+                        // order: [[1, 'ASC']] // Initial sorting
+                    });
+                    // Export to CSV
+                    $('.1exportCsv1').on('click', function() {
+                        airlinetable.button('.buttons-csv').trigger(); // Trigger CSV export
+                    });
 
-                    // order: [[1, 'ASC']] // Initial sorting
-                });
-                // Export to CSV
-                $('.1exportCsv1').on('click', function() {
-                    airlinetable.button('.buttons-csv').trigger(); // Trigger CSV export
-                });
+                    // Export to Excel
+                    $('.1exportExcel1').on('click', function() {
+                        airlinetable.button('.buttons-excel').trigger(); // Trigger Excel export
+                    });
 
-                // Export to Excel
-                $('.1exportExcel1').on('click', function() {
-                    airlinetable.button('.buttons-excel').trigger(); // Trigger Excel export
-                });
+                    // Export to PDF
+                    $('.1exportPdf1').on('click', function() {
+                        airlinetable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                    });
 
-                // Export to PDF
-                $('.1exportPdf1').on('click', function() {
-                    airlinetable.button('.buttons-pdf').trigger(); // Trigger PDF export
-                });
-
-                // Trigger Copy to Clipboard
-                $('.1copyToClipboard1').on('click', function() {
-                    airlinetable.button('.buttons-copy').trigger();
-                });
+                    // Trigger Copy to Clipboard
+                    $('.1copyToClipboard1').on('click', function() {
+                        airlinetable.button('.buttons-copy').trigger();
+                    });
+                }
 
                 function loadAirportData(iataCode) {
                     $('#airportTable').DataTable().destroy();

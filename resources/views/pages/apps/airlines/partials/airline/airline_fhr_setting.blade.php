@@ -81,13 +81,13 @@
                     @else
                         @foreach ($fhr_fields as $record)
                             <div class="row mt-2">
-                                <div class="col-3 p-0">
+                                <div class="col-9 p-0">
                                     <div class="input-group">
                                         <input type="text" name="fhr_fields[]" autocomplete="off"
                                             class="input rounded" value="{{ $record }}">
                                     </div>
                                 </div>
-                                <div class="col-4 ps-0">
+                                <div class="col-3 ps-0">
                                     <div class="d-flex text-end">
                                         <button type="button" class="button ms-1 border-0 bg-transparent">
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"

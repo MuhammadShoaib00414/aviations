@@ -25,7 +25,7 @@ class FlightController extends Controller
 
         // dd($request->all());
         $airlines = Airline::select('id','name','iata','icao')->get();
-        $airports = Airport::select('id','name','iata_code','icao_code')->where('status','Active')->get();
+        $airports = Airport::select('id','name','iata_code','icao_code')->where('handling_airport', 1)->get();
 
         if ($request->ajax()) {
             $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
@@ -35,7 +35,12 @@ class FlightController extends Controller
                 // $airlineIds = is_array($request->airline_id) ? $request->airline_id : explode(',', $request->airline_id);
                 $query->whereIn('airline_id',$request->airline_id);
             }
-
+            if ($request->has('type') && !empty($request->type)) {
+                $depart = $request->type;
+                if ($depart !== 'all') {
+                    $query->whereIn($depart, $h_airports);
+                }
+            }
             if ($request->has('flight') && !empty($request->flight)) {
                 $query->where('flight_info','LIKE','%'.$request->flight.'%');
             }
@@ -142,7 +147,7 @@ class FlightController extends Controller
                         }
 
                         if ($row->status != "Cancelled") {
-                            $actions    .=  '<button type="button" class="py-1 deleteBtn cancelFlight h-25px w-60px"  data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
+                            $actions    .=  '<button type="button" class="py-1 editBtn cancelFlight h-25px w-60px"  data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
                         }
 
                         if ($row->status != "Removed") {

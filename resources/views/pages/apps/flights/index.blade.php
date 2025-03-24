@@ -151,6 +151,17 @@
                             </select>
                         </div>
                     </div>
+
+                    <div class="col mx-4 mt-4">
+                        <label class="mb-0 w-60px ms-2">Type</label>
+                        <div class="input-group">
+                            <select class="input ms-2 rounded h-25px type" id="type" name="type">
+                                <option value="departure_airport_id"> Departure </option>
+                                <option value="arrival_airport_id"> Arrival </option>
+                                <option value="all"> All </option>
+                            </select>
+                        </div>
+                    </div>
                     <div class="col mx-4 mt-4">
                         <div>
                             <label class=" fs-7 ms-2 mb-0 mt-1" for="from_date">From</label>
@@ -176,7 +187,7 @@
             </div>
             <div class="card-footer p-3">
                 <div class="d-flex justify-content-end pe-3">
-                    <button type="submit"
+                    <button type="submit" id="reset"
                         class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetSearchForm"
                         fdprocessedid="fqx5rw">
                         Reset
@@ -643,7 +654,13 @@
                         });
                     }
                 });*/
-
+                $('#reset').on('click', function() {
+                    $('#type').val('departure_airport_id');
+                    $('#fromDate').val('');
+                    $('#toDate').val('');
+                    $('#airport_id').val('').trigger('change');
+                    $('#airline_id').val('').trigger('change');
+                });
                 // 'use strict';
 
                 jQuery('#from_date, #to_date').datetimepicker({
