@@ -57,7 +57,7 @@ class LicenseApprovalController extends Controller
     }
 
     public function getPositions() {
-        $positions = Position::all();
+        $positions = Position::orderBy('name', 'ASC')->get();
         return response()->json(['positions' => $positions]);
     }
 

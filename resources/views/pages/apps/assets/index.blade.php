@@ -2098,9 +2098,23 @@
                     },
                 });
             });
-
-
             $(document).ready(function() {
+                let isTableInitialized = false;
+                $('a[href="#Equipments"]').on('shown.bs.tab', function() {
+                    if (!isTableInitialized) {
+                        isTableInitialized = true;
+                        if ($.fn.DataTable.isDataTable('#EquipnmentTable')) {
+                            $('#EquipnmentTable').DataTable().destroy();
+                        }
+                        getEquipmentDetails();
+                    }
+                });
+            });
+
+            function getEquipmentDetails() {
+                if ($.fn.DataTable.isDataTable('#EquipnmentTable')) {
+                    $('#EquipnmentTable').DataTable().destroy();
+                }
                 $('#EquipnmentTable').DataTable({
                     processing: true,
                     searching: true,
@@ -2304,7 +2318,7 @@
                     table.search(this.value).draw();
                 });
 
-            });
+            };
 
             $(document).ready(function() {
                 $("#equipmentassign").submit(function(event) {
@@ -2534,18 +2548,23 @@
                     console.log('Row Data:', rowData);
                     // $('#BackBtnassign').addClass('d-none');
                     sessionStorage.removeItem('assignEquipData');
-                    
+
                     if (rowData) {
-                        $('#allocateEquipmentStaff').find('select[name="asset_location"]').val(rowData.asset_location ||
+                        $('#allocateEquipmentStaff').find('select[name="asset_location"]').val(rowData
+                            .asset_location ||
                             '').trigger('change');
-                        $('#allocateEquipmentStaff').find('select[name="department_id"]').val(rowData.departmentid || '')
+                        $('#allocateEquipmentStaff').find('select[name="department_id"]').val(rowData
+                                .departmentid || '')
                             .trigger('change');
-                        $('#allocateEquipmentStaff').find('select[name="position_id"]').val(rowData.positionid || '')
+                        $('#allocateEquipmentStaff').find('select[name="position_id"]').val(rowData
+                                .positionid || '')
                             .trigger('change');
-                        $('#allocateEquipmentStaff').find('select[name="employee_id"]').val(rowData.employeeid || '')
+                        $('#allocateEquipmentStaff').find('select[name="employee_id"]').val(rowData
+                                .employeeid || '')
                             .trigger('change');
 
-                        $('#allocateEquipmentStaff').find('input[name="assignment_date"]').val(rowData.assignment_date || '');
+                        $('#allocateEquipmentStaff').find('input[name="assignment_date"]').val(rowData
+                            .assignment_date || '');
                     } else {
                         console.error('Failed to fetch row data.');
                     }
@@ -2557,7 +2576,7 @@
                     $('#eqEditModalTitle').text('Update Equipment');
                     const equipmentid = storedEuiptId;
 
-                $.get(`/equipment/${equipmentid}/edit`, function(data) {
+                    $.get(`/equipment/${equipmentid}/edit`, function(data) {
                         console.log(data); // Ensure `data.id` exists
                         $('#Equipment_ID').val(data.id);
                         $('select[name="equipment_type"]').val(data.equipment_type);
@@ -2583,14 +2602,14 @@
                     });
                     $('#addNewEquipment').modal('show');
 
-            }
+                }
 
-            // Attach to click event
-            $(document).on('click', '#BackBtn', function() {
-                let storedEuiptId = sessionStorage.getItem('tempEquipId');
-                console.log('back',storedEuiptId);
-                loadEquiptData(storedEuiptId);
-            });
+                // Attach to click event
+                $(document).on('click', '#BackBtn', function() {
+                    let storedEuiptId = sessionStorage.getItem('tempEquipId');
+                    console.log('back', storedEuiptId);
+                    loadEquiptData(storedEuiptId);
+                });
 
                 $('#EquipnmentTable').on('click', '.editequipment', function() {
                     const equipmentid = $(this).data('id');

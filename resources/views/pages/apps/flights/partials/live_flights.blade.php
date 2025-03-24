@@ -189,6 +189,7 @@
                     },
                     data: function(d) {
                         d.flightsFor = "Live";
+                        d.type = $('[name="type"]').val() ?? "departure_airport_id";
                         // d.filter_status = $('[name="filter_status"]').val();
                         d.airline_id = $('[name="airline_id"]').val() ?? "";
                         d.airport_id = $('[name="airport_id"]').val();
