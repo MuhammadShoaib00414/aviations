@@ -788,6 +788,7 @@
                     <input type="hidden" name="airline_sla_service_id" id="airline_sla_service_id">
 
                     <input type="hidden" id="current_service_type" name="current_service_type" value="">
+                    <input type="hidden" id="update_service" name="update_service" value="">
 
                     <div class="row mt-5">
                         <div class="col-12 ps-0">
@@ -2504,7 +2505,7 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center wide-report-container arrival-settings service-settings text-nowrap">
+                            <div class="optionss mt-2 align-items-center text-nowrap wide-report-container arrival-settings service-settings">
                                 <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0 wide-report-radio" type="radio"
                                         name="wd_child_report_type_${rowIndex}[]" id="wd_child_report_type_${rowIndex}" value="Before Arrival">
@@ -4342,6 +4343,9 @@
                         success: function(response) {
                             $("#editservicesSla").modal("hide");
                             resetFields();
+
+                            $("#update_service").val('update');
+
                             $('input[name="body_type"]').prop('checked', false);
                             $('input[name="type"]').prop('checked', false);
                             $('input[name="type"][value="' + response.slaService.type + '"]')
@@ -4642,7 +4646,7 @@
                         }
                     });
                 } else {
-                    $('#serviceSettingForm')[0].reset();
+                    // $('#serviceSettingForm')[0].reset();
                     resetFields();
                     $("#editservicesSla").modal("hide");
                     $("#airline_sla_service_id").val(airline_sla_service_id);
@@ -4652,6 +4656,7 @@
 
             function resetFields() {
                 $('.multiselect').val(null);
+                $('#update_service').val('');
                 $("input[type='text'], input[type='number']").val("");
                 $("input[type='radio']").prop("checked", false);
             }
@@ -5693,6 +5698,8 @@
                             data: {
                                 _token: "{{ csrf_token() }}",
 
+                                // Set update value on updation
+                                update_service : $('#update_service').val(),
                                 type: type_val,
                                 airline_sla_service_id: $('#airline_sla_service_id').val(),
                                 aircraft_type_id: (function() {
