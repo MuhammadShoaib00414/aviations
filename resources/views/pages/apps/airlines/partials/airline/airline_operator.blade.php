@@ -143,6 +143,9 @@
                 //         api.draw();
                 //     }
                 // },
+                columnDefs: [
+                    { width: "120px", targets: "picture" } // Adjust width manually if needed
+                ],
                 columns: [{
                         data: null,
                         searchable: false,
@@ -205,6 +208,8 @@
                     });
                 }
             });
+        Operatortables.columns.adjust().draw(); 
+
             // Export to CSV
             $('.exportCsv').on('click', function() {
                 Operatortables.button('.buttons-csv').trigger(); // Trigger CSV export
