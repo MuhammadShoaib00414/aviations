@@ -71,7 +71,7 @@
         </div>
         <div class="col-lg-2 d-flex justify-content-end">
             <a href="{{ url('Admin-Inventory') }}" target="_blank">
-                <button class="submitButton w-150px" fdprocessedid="4h9q9">Asset Inventory Report</button>
+                <button class="submitButton w-150px me-0" fdprocessedid="4h9q9">Asset Inventory Report</button>
             </a>
             {{-- <a href="{{url('Admin-Inventory')}}" target="_blank">
                 <button class="submitButton submitButton-orange w-90px" fdprocessedid="4h9q9">Asset Type</button>

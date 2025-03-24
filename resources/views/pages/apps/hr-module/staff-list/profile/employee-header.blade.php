@@ -334,7 +334,7 @@
     </div>
 
 
-    <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+    <ul class="nav nav-tabs nav-line-tabs ps-3" role="tablist">
         <li class="nav-item-inner px-0" role="presentation">
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
                 data-bs-toggle="tab" href="#general-info" role="tab">
