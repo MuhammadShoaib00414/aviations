@@ -369,8 +369,7 @@ class AirlineLibraryController extends Controller
                 ->addIndexColumn()
                 ->addColumn('staff', function ($row) {
                     $employee = Employee::where('user_id', $row->user_id)->first();
-                    $staff_url = route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]);
-
+                    $staff_url = route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]);
                     return [
                         'staff_url' => $staff_url,
                         'name' => $employee->name,

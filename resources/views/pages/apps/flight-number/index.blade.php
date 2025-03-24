@@ -294,7 +294,8 @@
         <script>
             $(document).ready(function() {
                 $('#airline_id').select2({
-                    minimumResultsForSearch: Infinity,
+                    // minimumResultsForSearch: Infinity,
+                    dropdownParent:$('#addFlightNumberModal'),
                     dropdownAutoWidth: true,
                     templateResult: formatOption, // Customize option appearance
                     templateSelection: formatSelection // Customize selected item

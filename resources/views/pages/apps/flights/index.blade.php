@@ -187,7 +187,7 @@
             </div>
             <div class="card-footer p-3">
                 <div class="d-flex justify-content-end pe-3">
-                    <button type="submit"
+                    <button type="submit" id="reset"
                         class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetSearchForm"
                         fdprocessedid="fqx5rw">
                         Reset
@@ -654,7 +654,13 @@
                         });
                     }
                 });*/
-
+                $('#reset').on('click', function() {
+                    $('#type').val('departure_airport_id');
+                    $('#fromDate').val('');
+                    $('#toDate').val('');
+                    $('#airport_id').val('').trigger('change');
+                    $('#airline_id').val('').trigger('change');
+                });
                 // 'use strict';
 
                 jQuery('#from_date, #to_date').datetimepicker({
