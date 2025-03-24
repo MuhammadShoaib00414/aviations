@@ -1398,11 +1398,11 @@
 
             request.done(function(responseData) {
                 loadMessagesTable(responseData);
-                // sessionStorage.removeItem('timelineData');
-                const data = sessionStorage.getItem('timelineData');
-                if (data == null) {
-                    loadiTimelineToCache();
-                }
+                sessionStorage.removeItem('timelineData');
+                // const data = sessionStorage.getItem('timelineData');
+                // if (data == null) {
+                //     loadiTimelineToCache();
+                // }
             });
             request.fail(function(jqXHR, textStatus) {
                 if (textStatus !== "abort") {
