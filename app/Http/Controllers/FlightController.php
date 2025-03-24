@@ -147,7 +147,7 @@ class FlightController extends Controller
                         }
 
                         if ($row->status != "Cancelled") {
-                            $actions    .=  '<button type="button" class="py-1 deleteBtn cancelFlight h-25px w-60px"  data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
+                            $actions    .=  '<button type="button" class="py-1 editBtn cancelFlight h-25px w-60px"  data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
                         }
 
                         if ($row->status != "Removed") {
