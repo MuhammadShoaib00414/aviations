@@ -854,11 +854,11 @@
 
                         // Assuming response returns all permissions, map each permission to the module's rights
                         var permissionsList = [
-                            { name: 'view', id: 1, class:'text-center' },
-                            { name: 'create', id: 2, class:'text-center' },
-                            { name: 'edit', id: 3, class:'text-center' },
-                            { name: 'update', id: 4, class:'text-center' },
-                            { name: 'delete', id: 5, class:'text-center' }
+                            { name: 'view', id: 1 },
+                            { name: 'create', id: 2 },
+                            { name: 'edit', id: 3 },
+                            { name: 'update', id: 4 },
+                            { name: 'delete', id: 5 }
                         ];
 
                         // Iterate over each fixed permission and match it with the module-specific rights
@@ -876,7 +876,7 @@
                             // Dynamically generate table rows with pre-checked radio buttons based on the module's rights
                             var row = `
                                                         <tr>
-                                                            <td class="text-center">${fixedPermission.name}</td>
+                                                            <td class="">${fixedPermission.name}</td>
                                                             <td class="text-center"><input type="radio" name="permission_${fixedPermission.id}" value="all" ${checkedAll}></td>
                                                             <td class="text-center"><input type="radio" name="permission_${fixedPermission.id}" value="dept" ${checkedDept}></td>
                                                             <td class="text-center"><input type="radio" name="permission_${fixedPermission.id}" value="none" ${checkedNone}></td>
