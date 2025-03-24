@@ -151,7 +151,7 @@ class FlightController extends Controller
                         }
 
                         if ($row->status != "Removed") {
-                            $actions .= '<button type="button" class="deleteBtn h-25px w-60px rounded-end removeFlight" data-id="' . $row->id . '" data-date="' . $row->flight_datetime . '" remove-from="' . request('flightsFor') . '" flight-info="' . $row->flight_info . '">Remove</button>';
+                            $actions .= '<button type="button" class=" editBtn h-25px w-60px rounded-end removeFlight" data-id="' . $row->id . '" data-date="' . $row->flight_datetime . '" remove-from="' . request('flightsFor') . '" flight-info="' . $row->flight_info . '">Remove</button>';
                         }
                         $actions    .=    '</div>';
                     }
