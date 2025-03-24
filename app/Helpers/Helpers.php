@@ -8967,6 +8967,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
 if (!function_exists('futureFlightSequenceByFlightNumber')) {
     function futureFlightSequenceByFlightNumber()
     {
+        set_time_limit(500);
         \App\Models\Admin\SequenceFlag::where('id', 1)->update(['sequence_flag' => 0]);
         $startDate = Carbon::now()->addDays(2)->format('Y-m-d');
         $endDate = Carbon::now()->addDays(2 + 30)->format('Y-m-d');
