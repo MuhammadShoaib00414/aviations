@@ -1260,7 +1260,8 @@ class ScrapperController extends Controller
             })
             ->whereBetween('scheduled_arrival_time', [
                 Carbon::yesterday()->startOfDay()->toDateTimeString(),  // Yesterday 00:00:00
-                Carbon::now()->endOfDay()->toDateTimeString()           // Today 23:59:59
+                // Carbon::now()->endOfDay()->toDateTimeString()           // Today 23:59:59
+                Carbon::tomorrow()->endOfDay()->toDateTimeString()
             ])
             // ->where('scheduled_arrival_time', '>=', Carbon::now()->subDay()->toDateTimeString())
             ->whereDoesntHave('sector_ldm')
@@ -1598,7 +1599,8 @@ class ScrapperController extends Controller
                     $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                 }
 
-                if (!empty($aircraft_type) && !empty($aircraft)) {
+                if (!empty($aircraft_type) && !empty($aircraft) && (empty($aircraft->aircraft_type_id) || is_null($aircraft->aircraft_type_id)) {
+                    \Log::info("Update Aircraft Type ID". $aircraft_type->id." against Aircraft ".$aircraft->name);
                     $aircraft->update(['aircraft_type_id' => $aircraft_type->id]);
                 }
             }
