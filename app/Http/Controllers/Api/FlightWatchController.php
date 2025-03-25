@@ -178,8 +178,8 @@ class FlightWatchController extends Controller
         $flightSchedules = FlightSequences::with([
                 'flight',
                 'flight.flightdelays',
-                'departureAirport:id,icao_code,iata_code', 
-                'arrivalAirport:id,icao_code,iata_code', 
+                'departureAirport:id,icao_code,iata_code,handling_airport', 
+                'arrivalAirport:id,icao_code,iata_code,handling_airport', 
                 'airline:id,name,iata,icao,picture', 
                 'aircraft:id,name,iata_code,icao_code,airline_id', 
                 'aircraft.aircraftType:id,icao'
