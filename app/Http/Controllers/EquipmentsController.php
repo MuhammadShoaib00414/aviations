@@ -772,7 +772,6 @@ class EquipmentsController extends Controller
 
         $equipments = EquipmentAssignment::where('employee_id', $employee_id)
             ->with(['equipment', 'employee', 'department', 'position'])
-            ->where('accountability', 'no')
             ->get();
 
         return datatables()->of($equipments)
