@@ -334,7 +334,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/assets/{id}', [AssetsController::class, 'destroy'])->name('assets.destroy');
     Route::get('/asset-types', [AssetsController::class, 'getAssetTypes'])->name('asset-types.get');
 
-
     Route::get('/assets/{id}', [AssetsController::class, 'show']);
     Route::put('/assets/{id}', [AssetsController::class, 'updateAsset'])->name('update.asset');
     Route::get('/assets/{id}/edit', [AssetsController::class, 'edit'])->name('assets.assign.edit');

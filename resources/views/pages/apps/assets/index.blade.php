@@ -1954,23 +1954,21 @@
                     $('#typeBackBtn').addClass('d-none');
                 });
                 $('#addAsset').on('click', function() {
-                    sessionStorage.removeItem('assignAssetData'); // Clear stored data
-                    // 
+                    sessionStorage.removeItem('assignAssetData');                   
                     $('#BackBtn').removeClass('d-none');
                     $('#typeBackBtn').removeClass('d-none');
                 });
 
                 $('#addmewequip').on('click', function() {
-                    sessionStorage.removeItem('assignEquipData'); // Clear stored data
-
+                    sessionStorage.removeItem('assignEquipData');
                     // $('#BackBtn').removeClass('d-none');
                     // $('#typeBackBtn').removeClass('d-none');
                 });
                 $('input[name="flexCheckstaff"]').on('change', function() {
                     if ($(this).is(':checked')) {
-                        $(this).val('1'); // Set value to 1 when checked
+                        $(this).val('1');
                     } else {
-                        $(this).val(null); // Set value to null when unchecked
+                        $(this).val(null);
                     }
                 });
                 $('input[name="flexCheckAccountability"]').on('change', function() {
