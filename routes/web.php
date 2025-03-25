@@ -1474,13 +1474,27 @@ Route::get('data-scrapper/{date}/{flight}', [FlightWatchController::class, 'getF
 
 
 Route::get('pairing_flight_numbers', function () {
-    pairingFlightNumbers();
+    set_time_limit(500);
+    $fns = App\Models\Admin\FlightNumber::where('flight_info', 'NOT LIKE', '% %')->get();
+    foreach ($fns as $key => $fn) {
+        echo '<br>'.$fn->flight_info.'===';
+        $flights = App\Models\Admin\Flight::where('master_id',$fn->id)->get();
+        if (count($flights) > 0) {
+            echo count($flights);
+            foreach ($flights as $key => $flight) {
+                App\Models\FlightSequence::where('flight_id',$flight->id)->delete();
+                $flight->delete();
+            }
+        }
+        $fn->forceDelete();
+    }
+    // pairingFlightNumbers();
     die("Done");
 });
 
 Route::get('/fn_sequences/{date}', function ($date) {
-    futureFlightSequenceByFlightNumber();
-    // flightSequenceByFlightNumber($date);
+    // futureFlightSequenceByFlightNumber();
+    flightSequenceByFlightNumber($date);
     die("Done");
 });
 
