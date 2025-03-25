@@ -117,7 +117,10 @@ class LicenseApprovalController extends Controller
     public function update(Request $request, $id)
     {
 
-
+// dd($request->all());
+$airportIds = array_values(array_filter($request->airportids, function ($value) {
+    return $value !== "select-all";
+}));
         $request->validate([
             'name' => 'required|string|max:255',
         ]);
@@ -127,6 +130,7 @@ class LicenseApprovalController extends Controller
             $license_approval->name = $request->name;
             $license_approval->abbr = $request->abbr;
             $license_approval->type = $request->type;
+            $license_approval->airport_ids = $airportIds;
             $license_approval->require_position = $request->isPositionRequired ? true : false;
             $license_approval->position_id = json_encode($request->position_id);
             $license_approval->require_service = $request->isServiceRequired ? true : false;
@@ -134,10 +138,12 @@ class LicenseApprovalController extends Controller
             $license_approval->notification = $request->notification ?? false;
             $license_approval->save();
 
-            return redirect()->back()->with('success', 'License updated successfully');
-
+            // return redirect()->back()->with('success', 'License updated successfully');
+            return response()->json([
+              'success' => 'License updated successfully'
+            ]);
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'License update failed');
+            // return redirect()->back()->with('error', 'License update failed');
         }
     }
 

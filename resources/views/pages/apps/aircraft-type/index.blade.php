@@ -29,15 +29,16 @@
 }
 
 /* Fix the first column */
-.dataTables_scrollHead tr:first-child th:first-of-type,
 /* .dt-scroll-head th:first-child, */
+
+/* .dataTables_scrollHead tr:first-child th:first-of-type,
 .dataTables_scrollBody td:first-child,
-.dataTables_scrollBody th:first-child {
+.dataTables_scrollBody th:first-child 
+{
     position: sticky !important;;
     left: 0;
-    z-index: 1 !important; /* Ensure it's above other cells */
-    /* background-color: white; */
-}
+    z-index: 1 !important; 
+} */
 
 /* Fix the second column if needed */
 
@@ -46,24 +47,21 @@
 .dataTables_scrollBody td:nth-child(2),
 .dataTables_scrollBody th:nth-child(2) {
     position: sticky;
-    left: 60px; /* Adjust based on your first column width */
+    left: 60px;
     z-index: 1;
 }
 .dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2), /* IATA */
 .dataTables_scrollBody td:nth-of-type(3) {
     position: sticky;
-    left: 260px; /* Adjust based on Name column width */
+    left: 260px; 
     z-index: 1;
-    /* background-color: white; */
 }
-
 
 .dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3), /* ICAO */
 .dataTables_scrollBody td:nth-of-type(4) {
     position: sticky;
-    left: 330px; /* Adjust based on previous columns */
+    left: 330px;
     z-index: 1;
-    /* background-color: white; */
 }
 
 /* Ensure alternating row colors remain in DataTable */
@@ -76,9 +74,9 @@
 }
 
 
-table.dataTable thead>tr>th.dt-orderable-asc span.dt-column-order, table.dataTable thead>tr>th.dt-orderable-desc span.dt-column-order{
+/* table.dataTable thead>tr>th.dt-orderable-asc span.dt-column-order, table.dataTable thead>tr>th.dt-orderable-desc span.dt-column-order{
     width: 0px !important;
-}
+} */
         </style>
     @endpush
     @section('title')
