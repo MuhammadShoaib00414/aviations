@@ -37,28 +37,28 @@
                     <span class="underline"></span>
                 </a>
             </li>
-            <li class="nav-item-inner ms-1" role="presentation">
+            <li class="nav-item-inner ms-2" role="presentation">
                 <a class="nav-link subNav rounded-0 p-1 cursor-pointer fs-6 mt-2  text-dark border-0 position-relative" role="tab"
                    aria-selected="false" href="#OverrideLeaves" data-bs-toggle="tab" tabindex="-1" id="overrideLeavesTab">
                     Review Overriden
                     <span class="underline"></span>
                 </a>
             </li>
-            <li class="nav-item-inner ms-1" role="presentation">
+            <li class="nav-item-inner ms-2" role="presentation">
                 <a class="nav-link subNav rounded-0 p-1 cursor-pointer fs-6 mt-2  text-dark border-0 position-relative" role="tab"
                    aria-selected="false" href="#In-LineLeaves" data-bs-toggle="tab" tabindex="-1" id="inlineLeavesTab">
                     In-Line
                     <span class="underline"></span>
                 </a>
             </li>
-            <li class="nav-item-inner ms-1" role="presentation">
+            <li class="nav-item-inner ms-2" role="presentation">
                 <a class="nav-link subNav rounded-0 p-1 cursor-pointer fs-6 mt-2  text-dark border-0 position-relative" role="tab"
                    aria-selected="false" href="#ApprovedLeaves" data-bs-toggle="tab" tabindex="-1" id="approvedLeavesTab">
                     Approved
                     <span class="underline"></span>
                 </a>
             </li>
-            <li class="nav-item-inner ms-1" role="presentation">
+            <li class="nav-item-inner ms-2" role="presentation">
                 <a class="nav-link subNav rounded-0 p-1 cursor-pointer fs-6 mt-2  text-dark border-0 position-relative" role="tab"
                    aria-selected="false" href="#DeclinedLeaves" data-bs-toggle="tab" tabindex="-1" id="declinedLeavesTab">
                     <span class="underline"></span>
@@ -66,14 +66,14 @@
                 </a>
             </li>
 
-            <li class="nav-item-inner ms-1" role="presentation">
+            <li class="nav-item-inner ms-2" role="presentation">
                 <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" role="tab"
                    aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab" tabindex="-1" id="voidLeavesTab">
                     <span class="underline"></span>
                     Void
                 </a>
             </li>
-            <li class="nav-item-inner ms-1" role="presentation">
+            <li class="nav-item-inner ms-2" role="presentation">
                 <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" role="tab"
                    aria-selected="false" href="#AllLeaves" data-bs-toggle="tab" tabindex="-1" id="allLeavesTab">
                     All

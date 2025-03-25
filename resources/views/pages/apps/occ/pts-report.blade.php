@@ -285,20 +285,11 @@
             </div>
         </div>
     </div>
-
-
-
-
-
-
-
-
-
     <div id="errorMessage" style="display: none; color: red; margin-bottom: 10px;"></div>
 
     <div class="data-table table-responsive" id="tableContainer" style="display: none;">
         <table id="PtsTable" class="table  dataTable no-footer mt-4 align-middle tableStandard">
-            <thead>
+            <thead class="h-25px">
                 <tr>
                     {{-- <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th> --}}
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">Date</th>

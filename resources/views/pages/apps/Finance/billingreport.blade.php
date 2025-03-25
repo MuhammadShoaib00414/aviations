@@ -249,7 +249,7 @@
     <div class="data-table table-responsive" id="tableContainer" style="display: none;">
         <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="BillingReportTable"
             aria-describedby="tableFltDepartures_info">
-            <thead>
+            <thead class="h-25px">
                 <tr>
                     <th class="text-nowrap px-5 align-middle" rowspan="2">Date</th>
                     <th class="text-nowrap px-5 align-middle" rowspan="2">Station</th>
