@@ -67,7 +67,7 @@
     <div class="tab-pane fade active show" id="tablists" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="data-table table-responsive align-middle">
             <table class="table align-middle" id="kt_table_airline_service">
-                <thead class="text-center">
+                <thead class="text-center h-25px">
                     <tr class="align-middle">
                         <th nowrap="nowrap" class="align-middle text-center px-2" rowspan="2">No.</th>
                         <th nowrap="nowrap" class="px-5" rowspan="2">Service</th>

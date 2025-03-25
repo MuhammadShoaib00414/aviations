@@ -67,7 +67,7 @@
     </form>
     <div class="table-responsive">
         <table id="myDutyTable" class="table mt-4 tableStandard" >
-            <thead class="text-center">
+            <thead class="text-center h-25px">
                 <tr>
                     <th class="px-5 align-middle align-middle text-center w-1" rowspan="2">No.</th>
                     <th class="px-5 align-middle" scope="col" rowspan="2">Details</th>

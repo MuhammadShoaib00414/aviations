@@ -56,7 +56,7 @@
             @endCan
 <div class="data-table table-responsive align-middle">
     <table class="table align-middle">
-        <thead class="text-center">
+        <thead class="text-center h-25px">
             <tr class="align-middle">
                 <th rowspan="2">Sel</th>
                 <th class="align-middle text-center" rowspan="2">No.</th>

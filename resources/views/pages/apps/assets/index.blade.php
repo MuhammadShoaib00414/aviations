@@ -120,7 +120,7 @@
             </div>
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="assetTable">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset ID</th>
@@ -209,7 +209,7 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="EquipnmentTable">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Equipment ID</th>
@@ -343,7 +343,7 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="assetTypeTable">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5 w-1" rowspan="2">No</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Name</th>
@@ -406,7 +406,7 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="equipmentTypeTable">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5 w-1" rowspan="2">No</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Name</th>
