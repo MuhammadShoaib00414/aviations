@@ -1599,7 +1599,7 @@ class ScrapperController extends Controller
                     $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                 }
 
-                if (!empty($aircraft_type) && !empty($aircraft) && (empty($aircraft->aircraft_type_id) || is_null($aircraft->aircraft_type_id)) {
+                if (!empty($aircraft_type) && !empty($aircraft) && (empty($aircraft->aircraft_type_id) || is_null($aircraft->aircraft_type_id))) {
                     \Log::info("Update Aircraft Type ID". $aircraft_type->id." against Aircraft ".$aircraft->name);
                     $aircraft->update(['aircraft_type_id' => $aircraft_type->id]);
                 }
