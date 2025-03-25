@@ -64,6 +64,9 @@
             </ul>
         </div>
     </div>
+
+    <form id="filterForm">
+
     <div class="card my-2">
         <div class="card-body py-3 px-5">
             <div class="row justify-content-center">
@@ -272,6 +275,8 @@
             </div>
         </div>
     </div>
+</form>
+
     <div id="yearlyButtonContainer" class="d-flex flex-wrap mb-3 mt-3 d-none">
     </div>
     <div id="quarterlyButtonContainer" class="d-flex flex-wrap mb-3 mt-3 d-none">
@@ -320,7 +325,7 @@
                     <th rowspan="2" class="px-4 align-middle">Date</th>
                     <th rowspan="2" class="px-4 align-middle text-nowrap">Flight No.</th>
                     <th rowspan="2" class="px-4 align-middle">From</th>
-                    <th rowspan="2" class="px-4 align-middle">TO</th>
+                    <th rowspan="2" class="px-4 align-middle">To</th>
                     <th rowspan="2" class="px-4 align-middle">Notes</th>
                     <th rowspan="2" class="px-4 align-middle">CAPT</th>
                     <th rowspan="2" class="px-4 align-middle">A/C</th>
@@ -918,20 +923,30 @@ ${year}
             table.search(this.value).draw();
         });
 
-        $('#generate').on('click', function() {
+        // $('#generate').on('click', function() {
+        //     if ($.fn.DataTable.isDataTable('#OpsTable')) {
+        //         table.destroy();
+        //     }
+
+        //     fetchAvailablePeriods();
+
+        //     initializeDataTable();
+
+
+        //     $('#tableContainer').show();
+        //     table.ajax.reload();
+        // });
+        $('#filterForm').on('submit', function(e) {
+            e.preventDefault();
+
+           console.log('sumbit');
             if ($.fn.DataTable.isDataTable('#OpsTable')) {
                 table.destroy();
             }
 
-            fetchAvailablePeriods();
-
             initializeDataTable();
-
-
             $('#tableContainer').show();
-            table.ajax.reload();
         });
-
         $('#reset').on('click', function() {
 
             $('#airport').multiselect('reset');

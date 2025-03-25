@@ -1351,3 +1351,6 @@ div.dataTables_wrapper div.dataTables_filter label {
 .nav-tabs .nav-item-inner:first-child .nav-link {
     margin-left: 0 !important;
 }
+.nav-tabs .nav-link.subNav.active{
+    background-color: transparent !important;
+}

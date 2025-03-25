@@ -10,9 +10,6 @@
 			<li class="menu-item">
 				<a href="#" class="menu-link px-2">Support</a>
 			</li>
-			<li class="menu-item">
-				<a href="#" class="menu-link px-2">Plans</a>
-			</li>
 		</ul>
 	</div>
 </div>

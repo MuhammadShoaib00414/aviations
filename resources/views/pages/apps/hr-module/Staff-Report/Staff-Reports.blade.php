@@ -806,11 +806,11 @@
                             class="table tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center">
                                 <tr>
-                                    <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                    <th class="px-5" nowrap="nowrap">Logo</th>
-                                    <th nowrap="nowrap" class="px-5">Airline</th>
-                                    <th nowrap="nowrap" class="px-5">Planned Hours</th>
-                                    <th nowrap="nowrap" class="px-5">Actual Hours</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle w-1">No</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap">Logo</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle">Airline</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle">Planned Hours</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle">Actual Hours</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -862,10 +862,10 @@
                             class="table tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center">
                                 <tr>
-                                    <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                    <th class="px-5" nowrap="nowrap">Flight</th>
-                                    <th nowrap="nowrap" class="px-5">Planned Hours</th>
-                                    <th nowrap="nowrap" class="px-5">Actual Hours</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle w-1">No</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap">Flight</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle">Planned Hours</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle">Actual Hours</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -917,15 +917,15 @@
                             class="table tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center">
                                 <tr>
-                                    <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                    <th class="px-5" nowrap="nowrap">Flight Number</th>
-                                    <th class="px-5" nowrap="nowrap">SVC Type</th>
-                                    <th nowrap="nowrap" class="px-5">STA</th>
-                                    <th nowrap="nowrap" class="px-5">STD</th>
-                                    <th class="px-5" nowrap="nowrap">ATA</th>
-                                    <th class="px-5" nowrap="nowrap">ATD</th>
-                                    <th nowrap="nowrap" class="px-5">Planned Hours</th>
-                                    <th nowrap="nowrap" class="px-5">Actual Hours</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle w-1">No</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap">Flight Number</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap">SVC Type</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle">STA</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle">STD</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap">ATA</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap">ATD</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle">Planned Hours</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle">Actual Hours</th>
                                 </tr>
                             </thead>
                             <tbody>

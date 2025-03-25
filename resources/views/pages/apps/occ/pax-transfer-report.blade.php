@@ -350,7 +350,7 @@
             </div>
             <div class="data-table table-responsive  ">
                 <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="3">No</th>
                             <th class="text-center align-middle text-nowrap px-5" colspan="3">Flight Details</th>

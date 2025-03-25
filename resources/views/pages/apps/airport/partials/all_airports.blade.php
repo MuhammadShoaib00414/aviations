@@ -38,7 +38,7 @@
     @can('All Airport Delete')
         <div class="col-lg-5 col-sm-6 d-flex align-items-center">
             <input
-                class="form-check-input border border-1 border-black me-2 select-all-checkbox h-15px w-15px aaSelectAllCheckbox"
+                class="form-check-input border border-1 border-black me-0 select-all-checkbox h-15px w-15px aaSelectAllCheckbox"
                 flight-for="Live" type="checkbox" id="aaSelectAllCheckbox" aria-label="Select All">
             <label class="fs-5" for="aaSelectAllCheckbox">Select All</label>
             <button type="button" class="deleteBtn rounded fs-7 py-1 aaDeleteSelectAllCheckbox ms-4 h-30px"

@@ -465,7 +465,9 @@ class EquipmentsController extends Controller
             ->get()
 
             ->map(function ($equipment) {
+
                 $EquipmentsAssign = $equipment->EquipmentsAssign; // Assuming this is a relationship returning one or many assignments
+//
                 // Check if $EquipmentsAssign exists
                 if ($EquipmentsAssign) {
                     // Show department name
@@ -477,14 +479,16 @@ class EquipmentsController extends Controller
                     $acc_position = $pos ? $pos->name : 'N/A';
 
                     // Show employee name
-                    $emp = Employee::where('id', $EquipmentsAssign->employee_id)->select('name')->first();
+                    $emp = Employee::where('id', $EquipmentsAssign->acc_staff)->select('name')->first();
                     $acc_staff = $emp ? $emp->name : 'N/A';
                 } else {
                     // Handle case where $EquipmentsAssign is null
-                    $acc_department = 'N/A';
-                    $acc_position = 'N/A';
-                    $acc_staff = 'N/A';
+                    $acc_department = '';
+                    $acc_position = '';
+                    $acc_staff = '';
                 }
+
+
                 return [
                     'id' => $equipment->id,
                     'equipment_id' => $equipment->equipment_id,
@@ -500,9 +504,9 @@ class EquipmentsController extends Controller
                     'authorised_by' => $equipment->authorisedBy->name ?? 'N/A',
                     'order_by' => $equipment->orderBy->name ?? 'N/A',
                     'receive_by' => $equipment->receiveBy->name ?? 'N/A',
-                    'acc_attachment' => $EquipmentsAssign->acc_attachment ?? 'N/A',
                     'acc_department' => $acc_department,
                     'acc_position' => $acc_position,
+                    'acc_attachment' => $EquipmentsAssign->acc_attachment ?? '',
                     'acc_staff' => $acc_staff,
                     'assignment_date' => $EquipmentsAssign->assignment_date ?? 'N/A',
                     'asset_location' => $EquipmentsAssign->asset_location ?? 'N/A',
@@ -768,7 +772,6 @@ class EquipmentsController extends Controller
 
         $equipments = EquipmentAssignment::where('employee_id', $employee_id)
             ->with(['equipment', 'employee', 'department', 'position'])
-            ->where('accountability', 'no')
             ->get();
 
         return datatables()->of($equipments)
@@ -842,10 +845,12 @@ class EquipmentsController extends Controller
         $user_id = Auth::user()->id;
         $employee_id = Employee::where('user_id', $user_id)->first()->id;
 
-        $equipments = EquipmentAssignment::where('employee_id', $employee_id)
+        $equipments = EquipmentAssignment::where('acc_staff', $employee_id)
             ->with(['equipment', 'employee', 'department', 'position'])
             ->where('accountability', 'yes')
             ->get();
+
+
 
         return datatables()->of($equipments)
             ->addIndexColumn() // Adds automatic numbering

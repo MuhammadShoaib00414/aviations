@@ -295,20 +295,29 @@
 
                 $('#locations').on('change', function() {
                     const $select = $(this);
-                    const allOptions = $select.find('option:not([value="select-all"])');
-                    const selectedOptions = $select.val()?.length || 0;
-                    const allSelected = selectedOptions === allOptions.length;
+            const allOptions = $select.find('option:not([value="select-all"])');
+            const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+            const allSelected = selectedOptions === allOptions.length;
 
-                    if (allSelected) {
-                        $select.find('option[value="select-all"]').prop('selected', true).text("select All");
-                    } else {
-                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
-                    }
+            if (allSelected) {
+                $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+            } else {
+                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+            }
 
-                    if (selectedOptions > 0) {
-                        $select.next('span.select2').find('ul').html(
-                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
-                    }
+            const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+            if (anyOptionUnselected) {
+                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+            }
+
+            if (selectedOptions > 0) {
+                $select.next('span.select2').find('ul').html(
+                    `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                );
+            } else {
+                $select.next('span.select2').find('ul').html('');
+            }
                 });
             });
 

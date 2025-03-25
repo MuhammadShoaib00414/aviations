@@ -292,7 +292,7 @@
 
 <div class="data-table table-responsive align-middle" id="tableContainer">
     <table class="table mt-4 align-middle" id="airlineFHRTable">
-        <thead class="text-center">
+        <thead class="text-center h-25px">
             <tr class="align-middle">
 
                 <th rowspan="2" class="text-nowrap px-5">Date</th>

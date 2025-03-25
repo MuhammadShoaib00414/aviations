@@ -19,7 +19,7 @@ display: none;
                 </ul>
             </div>
         </div>
-        <div class="">
+        <div class="mt-2">
            @can('Create Schedule Create')
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="createNew">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>

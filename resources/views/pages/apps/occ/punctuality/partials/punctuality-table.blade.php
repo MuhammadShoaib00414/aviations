@@ -42,14 +42,6 @@
             <td>52%</td>
         </tr>
         <tr>
-            <td>
-                <div class="colorBox w-60px h-20px bg-danger"></div>
-            </td>
-            <td class="text-start">Above 60 mins</td>
-            <td>12</td>
-            <td>52%</td>
-        </tr>
-        <tr>
             <td class="fw-bold text-start" colspan="2">
                 Total
             </td>

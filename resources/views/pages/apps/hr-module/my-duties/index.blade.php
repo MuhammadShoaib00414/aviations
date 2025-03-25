@@ -13,7 +13,7 @@
         </div>
     </div>
     <form method="GET" action="{{ url('/hr/my-duties') }}">
-        <div class="row ps-2 mt-3">
+        <div class="row ps-lg-7 mt-3">
             <div class="col-lg-2 col-sm-6 d-flex">
                 <div class="w-60px mt-2">From</div>
                 <div class="input-group mt-2">
@@ -31,9 +31,9 @@
             <div class="col-lg-2 col-sm-6">
                 <button type="submit" class="submitButton h-25px" fdprocessedid="1m7a86">Submit</button>
             </div>
-            <div class="col-sm-6 mt-1 pe-0">
+            <div class="col-sm-6 mt-1">
                 <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm  me-2" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-exit-up fs-2">
                             <span class="path1"></span>
@@ -67,7 +67,7 @@
     </form>
     <div class="table-responsive">
         <table id="myDutyTable" class="table mt-4 tableStandard" >
-            <thead class="text-center">
+            <thead class="text-center h-25px">
                 <tr>
                     <th class="px-5 align-middle align-middle text-center w-1" rowspan="2">No.</th>
                     <th class="px-5 align-middle" scope="col" rowspan="2">Details</th>

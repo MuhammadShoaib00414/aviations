@@ -633,7 +633,6 @@
                         dataType: "json",
 
                         success: function(response) {
-                            console.log("Chart Data:", response.chart);
 
                             // Update table HTML dynamically
                             $("#tableContainer").html(response.table);

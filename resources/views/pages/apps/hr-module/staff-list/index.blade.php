@@ -52,6 +52,10 @@
         .staffListTable a {
             color: black
         }
+
+        .tableStandard td {
+            padding: 3px 8px !important;
+        }
     </style>
     @section('title')
         Staff List
@@ -69,7 +73,7 @@
             <div class="d-flex align-items-center">
                 @can('Staff Create')
                     <a href="{{ route('hr.staff.create') }}">
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-toggle="modal"
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium" data-toggle="modal"
                             data-target="#addStaff">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                             Add New Staff
@@ -78,7 +82,7 @@
                 @endCan
                 @can('Upload Staff List')
                     <a href="{{ url('/upload-staff') }}" class="text-dark">
-                        <button type="button" class="submitButton rounded w-100px ms-2">Upload
+                        <button type="button" class="submitButton rounded w-100px ms-3">Upload
                             Staff</button></a>
                 @endCan
             </div>

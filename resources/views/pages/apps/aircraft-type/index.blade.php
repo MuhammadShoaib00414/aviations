@@ -18,6 +18,65 @@
                 display: flex;
                 justify-content: center
             }
+
+            .dataTables_scrollHead {
+    background-color: #fff;
+    position: sticky !important;
+    top: 60px; /* Adjust this value to match your header height */
+    z-index: 999;
+    left: 0;
+
+}
+
+/* Fix the first column */
+/* .dt-scroll-head th:first-child, */
+
+/* .dataTables_scrollHead tr:first-child th:first-of-type,
+.dataTables_scrollBody td:first-child,
+.dataTables_scrollBody th:first-child 
+{
+    position: sticky !important;;
+    left: 0;
+    z-index: 1 !important; 
+} */
+
+/* Fix the second column if needed */
+
+.dataTables_scrollHead tr:first-child th:nth-of-type(2),
+.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1),
+.dataTables_scrollBody td:nth-child(2),
+.dataTables_scrollBody th:nth-child(2) {
+    position: sticky;
+    left: 60px;
+    z-index: 1;
+}
+.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2), /* IATA */
+.dataTables_scrollBody td:nth-of-type(3) {
+    position: sticky;
+    left: 260px; 
+    z-index: 1;
+}
+
+.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3), /* ICAO */
+.dataTables_scrollBody td:nth-of-type(4) {
+    position: sticky;
+    left: 330px;
+    z-index: 1;
+}
+
+/* Ensure alternating row colors remain in DataTable */
+.dataTables_scrollBody tr:nth-child(even) td {
+    background-color: inherit !important;
+}
+
+.dataTables_scrollBody tr:nth-child(odd) td {
+    background-color: inherit !important;
+}
+
+
+/* table.dataTable thead>tr>th.dt-orderable-asc span.dt-column-order, table.dataTable thead>tr>th.dt-orderable-desc span.dt-column-order{
+    width: 0px !important;
+} */
         </style>
     @endpush
     @section('title')
@@ -74,7 +133,7 @@
     </div>
 
 
-    <div class="data-table table-responsive  ">
+    <div class="data-table   ">
         {{-- <div class="scroll-buttons">
             <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollLeft">
                 <i class="fas fa-chevron-left"></i>
@@ -84,7 +143,7 @@
             </button>
         </div> --}}
 
-        <table class="table tableStandard table-bordered border-dark mt-0 align-middle airtable" id="aircraftTypeTable">
+        <table class=" tableStandard table-bordered border-dark mt-0 align-middle airtable" id="aircraftTypeTable">
             <thead class="text-center">
                 <tr>
                     <th rowspan="2" class="px-1 align-middle">Id</th>
@@ -499,7 +558,7 @@
                             }
                         }
                     ],
-                    fixedHeader: true,
+                    // fixedHeader: true,
                     fixedColumns: {
                         leftColumns: 2
                     },
@@ -929,3 +988,13 @@
         </script>
     @endpush
 </x-default-layout>
+{{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/fixedheader/4.0.1/css/fixedHeader.dataTables.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.4/css/responsive.dataTables.min.css">
+ <link rel="stylesheet" href="https://cdn.datatables.net/rowreorder/1.5.0/css/rowReorder.dataTables.min.css">
+
+  <script src="https://cdn.datatables.net/2.2.2/js/dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/fixedheader/3.3.1/js/dataTables.fixedHeader.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/3.0.4/js/dataTables.responsive.min.js"></script>
+<script src="https://cdn.datatables.net/rowreorder/1.5.0/js/dataTables.rowReorder.min.js"></script> --}}

@@ -311,7 +311,7 @@
             </div>
             <div class="data-table table-responsive  ">
                 <table class="table  dataTable mt-4 tableStandard">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
                             <th class="text-center align-middle w-1" rowspan="2">No</th>
                             <th colspan="4">Flight Details</th>
@@ -541,7 +541,7 @@
             </div>
             <div class="data-table table-responsive  ">
                 <table class="table  dataTable mt-4 tableStandard">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
                             <th rowspan="3" class="w-1">No</th>
                             <th rowspan="3">Type</th>
@@ -622,7 +622,7 @@
             </div>
             <div class="data-table table-responsive  ">
                 <table class="table  dataTable mt-4 tableStandard">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
                             <th class="text-center align-middle w-1" rowspan="2">No</th>
                             <th class="text-center align-middle" rowspan="2">ID</th>
