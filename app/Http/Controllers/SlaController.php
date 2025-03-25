@@ -280,11 +280,6 @@ class SlaController extends Controller
                         'service_id' => $serviceId,
                     ])->first();
 
-                     $airlineSlaService = AirlineSlaService::where('airline_sla_id', $exist->id)->first();
-                     if($airlineSlaService){
-                         $airlineSlaService->status = 'Active';
-                            $airlineSlaService->save();
-                     }
 
                     if (empty($exist)) {
                         $sla = Sla::create([
