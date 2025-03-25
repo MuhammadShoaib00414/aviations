@@ -28,14 +28,14 @@
         <div class="card">
             <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist" id="useradd-sidenav">
                 <li class="nav-item-inner" role="presentation">
-                    <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#useradd-1"
+                    <a id="useradd-1-tab" role="tab" aria-selected="true" data-bs-toggle="tab" href="#useradd-1"
                         class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative active">
                         {{ __('Profile') }}
                         <span class="underline"></span>
                     </a>
                 </li>
-                <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                <li class="nav-item-inner ms-1" role="presentation" >
+                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="detailstab"
                         class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                         href="#details">
                         {{ __('Details') }}
@@ -43,7 +43,7 @@
                     </a>
                 </li>
                 <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="notAvailabletab"
                         class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                         href="#not_available_for_work">
                         {{ __('Not Available') }}
@@ -51,7 +51,7 @@
                     </a>
                 </li>
 
-                <li class="nav-item-inner ms-1" role="presentation">
+                <li class="nav-item-inner ms-1" role="presentation" id="daysOffTab">
                     <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                         class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                         href="#daysOff">
@@ -70,7 +70,7 @@
                 </li>
 
                 <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="requestLeaveTab"
                         class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                         id="requestLeaveTab" href="#request_leave">
                         {{ __('Request Leave') }}
@@ -111,7 +111,7 @@
                     </a>
                 </li>
                 <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="skillsTab"
                         class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                         href="#skills">
                         {{ __('Skills') }}
@@ -145,20 +145,20 @@
                 </li>
             </ul>
             <div class="tab-content mb-1">
-                <div class="tab-pane fade show active" id="useradd-1">
+                <div class="tab-pane fade show active" id="useradd-1"  role="tabpanel" aria-labelledby="useradd-1-tab">
                     @include('pages.apps.hr-module.staff-list.profile.user-info')
                 </div>
-                <div class="tab-pane fade" id="details">
+                <div class="tab-pane fade" id="details"  aria-labelledby="detailstab">
                     @include('pages.apps.hr-module.staff-list.profile.details')
                 </div>
-                <div class="tab-pane fade" id="not_available_for_work">
+                <div class="tab-pane fade" id="not_available_for_work" aria-labelledby="notAvailabletab">
                     @include('pages.apps.hr-module.staff-list.profile.not_work_days', [
                         'employeenotavailability' => $employeenotavailability,
                         'employeenotavailabilityDate' => $employeenotavailabilityDate,
                     ])
                 </div>
 
-                <div class="tab-pane fade" id="daysOff">
+                <div class="tab-pane fade" id="daysOff" aria-labelledby="daysOffTab">
                     {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
                     @csrf
                     @php
@@ -241,21 +241,21 @@
                     </div>
 
                     </form>
-                </div>
-                <div class="tab-pane fade" id="my_leave_information">
+                </div >
+                <div class="tab-pane fade" id="my_leave_information" aria-labelledby="myLeaveInformationTab">
                     @include('pages.apps.hr-module.staff-list.profile.my_leave_information')
                 </div>
-                <div class="tab-pane fade" id="request_leave">
+                <div class="tab-pane fade" id="request_leave" aria-labelledby="requestLeaveTab">
                     @include('pages.apps.hr-module.staff-list.profile.request_leave')
                 </div>
-                <div class="tab-pane fade" id="leave_entitlement">
+                <div class="tab-pane fade" id="leave_entitlement"  aria-labelledby="entitlementTab">
                     @include('pages.apps.hr-module.staff-list.profile.leave_entitlement')
                 </div>
-                <div class="tab-pane fade" id="employee_leave_request">
+                <div class="tab-pane fade" id="employee_leave_request" aria-labelledby="employeeLeaveRequestTab">
 
                     @include('pages.apps.hr-module.staff-list.profile.employee-leave-request')
                 </div>
-                <div class="tab-pane fade" id="attendance">
+                <div class="tab-pane fade" id="attendance" aria-labelledby="attendanceTab">
                     @include('pages.apps.hr-module.staff-list.profile.attendence')
                 </div>
                 <div class="tab-pane fade" id="attendance2">
@@ -263,12 +263,12 @@
                         @include('pages.apps.hr-module.staff-list.profile.attendence2')
                     </div>
                 </div>
-                <div class="tab-pane fade" id="skills">
+                <div class="tab-pane fade" id="skills" aria-labelledby="skillsTab">
                     <div class="card-body">
                         <strong>Coming soon page</strong>
                     </div>
                 </div>
-                <div class="tab-pane fade" id="assets">
+                <div class="tab-pane fade" id="assets" aria-labelledby="assetTab">
                     <div class="card-body">
                         @include('pages.apps.hr-module.staff-list.profile.assets')
                     </div>
@@ -321,12 +321,12 @@
                         {{ Form::close() }}
                     </div>
                 </div>
-                <div class="tab-pane fade" id="StaffEquipment">
+                <div class="tab-pane fade" id="StaffEquipment" aria-labelledby="staffEquipmentTab">
                     <div class="card-body">
                         @include('pages.apps.hr-module.staff-list.profile.staff-equipment')
                     </div>
                 </div>
-                <div class="tab-pane fade" id="AccountableEquipment">
+                <div class="tab-pane fade" id="AccountableEquipment" aria-labelledby="accountableEquipmentTab">
                     <div class="card-body">
                         @include('pages.apps.hr-module.staff-list.profile.accountable-equipment')
                     </div>
