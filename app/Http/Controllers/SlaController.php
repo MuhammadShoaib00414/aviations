@@ -263,15 +263,14 @@ class SlaController extends Controller
 
     public function Add(Request $request)
     {
+//        dd($request->all());
         DB::beginTransaction();
 
         try {
             $validatedData = $request->validate([
-                'airport_ids' => 'required',
+                'airport_ids' => 'required|array',
                 'airline_id' => 'required',
                 'service_ids' => 'required|array',
-                // 'effective_from' => 'required|date',
-                // 'effective_to' => 'required|date',
             ]);
             foreach ($validatedData['airport_ids'] as $key => $airport_id) {
                 foreach ($validatedData['service_ids'] as $serviceId) {
@@ -280,6 +279,8 @@ class SlaController extends Controller
                         'airline_id' => $validatedData['airline_id'],
                         'service_id' => $serviceId,
                     ])->first();
+
+
                     if (empty($exist)) {
                         $sla = Sla::create([
                             'airport_id' => $airport_id,
@@ -325,6 +326,12 @@ class SlaController extends Controller
                             'arr_release_type' => $servicedata->arr_release_type??null,
 
                         ]);
+                    } else{
+                        $airlineSlaService = AirlineSlaService::where('airline_sla_id', $exist->id)->first();
+                        if($airlineSlaService){
+                            $airlineSlaService->status = 'Active';
+                            $airlineSlaService->save();
+                        }
                     }
 
                 }
