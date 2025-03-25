@@ -5849,6 +5849,7 @@ class FlightWatchController extends Controller
 
             $reply      =   1;
             $msg        =   "Flights restore successfully";
+
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -5856,7 +5857,12 @@ class FlightWatchController extends Controller
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            Flasher::addSuccess('Flights restored successfully!');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => true,
+                'message' => $msg
+            ]);
         } else {
             DB::rollback();
             return ajax_form_response($msg, false, 'error_exception');

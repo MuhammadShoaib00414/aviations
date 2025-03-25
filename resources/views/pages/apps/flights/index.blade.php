@@ -173,7 +173,7 @@
                     </div>
                     <div class="col mx-4 mt-4  ">
                         <div>
-                            <label class=" fs-7 ms-2 mb-0 mt-1" id="to_date">To</label>
+                            <label class=" fs-7 ms-2 mb-0 mt-1" for="to_date">To</label>
                             <div class="input-group">
                                 <input type="text" name="to_date" id="to_date" placeholder="YYYY-MM-DD"
                                     autocomplete="off" class="input rounded h-25px" value="{{ date('Y-m-d') }}">
@@ -654,20 +654,20 @@
                         });
                     }
                 });*/
-                $('#reset').on('click', function() {
-                    $('#type').val('departure_airport_id');
-                    $('#fromDate').val('');
-                    $('#toDate').val('');
-                    $('#airport_id').val('').trigger('change');
-                    $('#airline_id').val('').trigger('change');
-                });
+
                 // 'use strict';
 
                 jQuery('#from_date, #to_date').datetimepicker({
                     format: 'Y-m-d',
                     timepicker: false
                 });
-
+                $('#reset').on('click', function() {
+                    $('#type').val('departure_airport_id');
+                    $('#to_date').val('');
+                    $('#from_date').val('');
+                    $('#airport_id').val('').trigger('change');
+                    $('#airline_id').val('').trigger('change');
+                });
                 $(".cancellation_received_at").datetimepicker({
                     format: 'Y-m-d H:i',
                     step: 5,
@@ -1079,7 +1079,9 @@
                             if (data.status == false) {
                                 alert("Error: " + data.message);
                             } else {
-                                alert("Success: " + data.message);
+                                // alert("Success: " + data.message);
+                                $('#flash-message-container').html(data.flasher);
+
                                 $("." + action_from + "-selectAllCheckbox").prop('checked', false);
 
                                 if (action_from == "Live") {

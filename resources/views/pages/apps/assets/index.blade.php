@@ -71,7 +71,7 @@
         </div>
         <div class="col-lg-2 d-flex justify-content-end">
             <a href="{{ url('Admin-Inventory') }}" target="_blank">
-                <button class="submitButton w-150px" fdprocessedid="4h9q9">Asset Inventory Report</button>
+                <button class="submitButton w-150px me-0" fdprocessedid="4h9q9">Asset Inventory Report</button>
             </a>
             {{-- <a href="{{url('Admin-Inventory')}}" target="_blank">
                 <button class="submitButton submitButton-orange w-90px" fdprocessedid="4h9q9">Asset Type</button>
@@ -479,6 +479,7 @@
                             </span>
                             <div class="col-sm-12 d-flex mt-4">
                                 <input type="hidden" name="asset_id" id="assetId">
+                                <input type="hidden" name="id" id="assetId2">
 
                                 <label class="w-250px">Asset Type</label>
                                 <div class="input-group flex-nowrap">
@@ -808,7 +809,7 @@
                                         value="" name="authorised_by"> --}}
                                             <select autocomplete="off" class="input rounded h-25px"
                                                 name="authorised_by" id="authselect2">
-                                                {{-- <option value="" selected disabled>Select Staff</option> --}}
+                                                <option value="" selected disabled>Select Staff</option>
                                                 @foreach ($employee as $item)
                                                     <option value="{{ $item->id }}">{{ $item->name }}</option>
                                                 @endforeach
@@ -822,7 +823,7 @@
                                         value="" name="purchased_by"> --}}
                                             <select autocomplete="off" class="input rounded h-25px" name="order_by"
                                                 id="orderselect2">
-                                                {{-- <option value="" selected disabled>Select Staff</option> --}}
+                                                <option value="" selected disabled>Select Staff</option>
                                                 @foreach ($employee as $item)
                                                     <option value="{{ $item->id }}">{{ $item->name }}</option>
                                                 @endforeach
@@ -837,7 +838,7 @@
                                         value="" name="purchased_by"> --}}
                                             <select autocomplete="off" class="input rounded h-25px" name="receive_by"
                                                 id="reciveselect2">
-                                                {{-- <option value="" selected disabled>Select Staff</option> --}}
+                                                <option value="" selected disabled>Select Staff</option>
                                                 @foreach ($employee as $item)
                                                     <option value="{{ $item->id }}">{{ $item->name }}</option>
                                                 @endforeach
@@ -3100,7 +3101,7 @@
                                     false);
                                 if (response.redirect_to_assignment) {
                                     $('#allocateStaff').modal('show');
-                                    // $('input[name="asset_id_new"]').val(response.asset_id_new);
+                                    $('input[name="asset_id_new"]').val(response.asset_id_new);
                                     // $('input[name="department_id"]').val(response.department_id);
                                     // $('input[name="position_id"]').val(response.position_id);
                                     // $('input[name="staff_id"]').val(response.staff_id);
@@ -3174,7 +3175,11 @@
                             $('#nextAssetButton').prop('disabled', false);
                         }
 
-                        $('#asset_id').val(assetData.asset_id);
+                        if(assetData.asset_id){
+                            $('#asset_id').val(assetData.asset_id);
+                            console.log('Assetid',assetData.asset_id);
+                        }
+
 
                         // Check "allocate now" if applicable
                         $('#allocate_now').prop('checked', assetData.allocate_now == "1");
@@ -3245,7 +3250,7 @@
                 if (savedData) {
                     try {
                         let assetData = JSON.parse(savedData);
-                        console.log(assetData);
+                        console.log('assetdata',assetData);
                         $('#employee_id').val(assetData.employee_id).trigger('change');
                         $('#department_id').val(assetData.department_id).trigger('change');
                         $('#position_id').val(assetData.position_id).trigger('change');
@@ -3253,7 +3258,7 @@
                         $('#flexCheckDefault2').prop('checked', assetData.flexCheckstaff === "1");
                         $('#flexCheckDefault').prop('checked', assetData.flexCheckAccountability === "1");
                         $('input[name="asset_id_new"]').val(assetData.asset_id_new);
-                        $('input[name="assigning_date"]').val(assetData.assignment_date);
+                        $('input[name="assigning_date"]').val(assetData.assigning_date);
                         $('input[name="review_date"]').val(assetData.review_date);
                         $('input[name="usage_purpose"]').val(assetData.usage_purpose);
                     } catch (error) {
@@ -3554,6 +3559,7 @@
                     url: `/assets/${storedAssetId}`,
                     type: 'GET',
                     success: function(response) {
+                        console.log('resposne',response)
                         $('#assetId').val(response.id);
                         $('select[name="asset_type"]').val(response.asset_type).trigger('change');
                         $('input[name="asset"]').val(response.asset_id);
@@ -3564,7 +3570,7 @@
                         $('textarea[name="details"]').val(response.details);
                         $('input[name="purchase_date"]').val(response.purchase_date);
                         $('input[name="warranty_expiry_date"]').val(response.warranty_expiry_date);
-                        // $('input[name="purchase_cost"]').val(response.purchase_cost);
+                        $('input[name="purchase_cost"]').val(response.purchase_cost);
                         $('input[name="condition"]').val(response.condition);
                         $('select[name="current_location"]').val(response.current_location).trigger('change');
                         $('select[name="authorised_by"]').val(response.authorised_by).trigger('change');
@@ -3598,7 +3604,7 @@
                     url: `/assets/${assetId}`,
                     type: 'GET',
                     success: function(response) {
-
+                        console.log(response);
                         $('#assetId').val(response.id);
                         $('select[name="asset_type"]').val(response.asset_type).trigger(
                             'change');
@@ -3611,6 +3617,7 @@
                         $('input[name="purchase_date"]').val(response.purchase_date);
                         $('input[name="warranty_expiry_date"]').val(response.warranty_expiry_date);
                         $('input[name="purchase_cost"]').val(response.purchase_cost);
+                        console.log(response.order_by);
                         $('input[name="condition"]').val(response.condition);
                         $('select[name="current_location"]').val(response.current_location).trigger(
                             'change');
