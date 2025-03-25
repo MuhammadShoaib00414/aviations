@@ -57,7 +57,7 @@ class AssetsController extends Controller
         try {
             // Find the asset by ID
             $asset = Asset::findOrFail($id);
-
+// dd($asset);
             // Return the asset data as a JSON response
             return response()->json($asset);
         } catch (\Exception $e) {
@@ -289,6 +289,8 @@ if(!$request->input('allocate_now')){
 
     public function updateAsset(Request $request, $id)
     {
+        // dd($request->all());
+
         // Find the asset by ID or fail
         $asset = Asset::find($id);
 
@@ -333,6 +335,7 @@ if(!$request->input('allocate_now')){
             'condition' => $validatedData['condition'],
             'current_location' => $validatedData['current_location'] ?? null,
             'authorised_by' => $validatedData['authorised_by'] ?? null,
+            'order_by' => $validatedData['order_by'] ?? null,
             'receive_by' => $validatedData['receive_by'] ?? null,
         ]);
         $assetassign = AssetAssignment::where('asset_id', $id)->first();
@@ -431,7 +434,7 @@ if(!$request->input('allocate_now')){
             }
 
             $asset_id = $validated['asset_id'] ?? ($firstModel && isset($firstModel->id) ? $firstModel->id : null);
-// dd($asset_id);
+            // dd($asset_id);
             if ($request->flexCheckAccountability && $request->flexCheckstaff) {
                 // Both checked
                 AssetAssignment::updateOrCreate(
@@ -518,35 +521,35 @@ if(!$request->input('allocate_now')){
                 return [
                     'id' => $asset->id,
                     'asset_id' => $asset->asset_id,
-                    'asset_type' => $asset->assetType->name ?? 'N/A', // Access the name of the asset type
-                    'asset_name' => $asset->asset_name ?? 'N/A',
-                    'brand' => $asset->brand ?? 'N/A',
-                    'model' => $asset->model ?? 'N/A',
-                    'serial_number' => $asset->serial_number ?? 'N/A',
-                    'details' => $asset->details ?? 'N/A',
-                    'purchase_date' => $asset->purchase_date ?? 'N/A',
-                    'warranty_expiry_date' => $asset->warranty_expiry_date ?? 'N/A',
-                    'purchase_cost' => $asset->purchase_cost ?? 'N/A',
-                    'condition' => $asset->condition ?? 'N/A',
+                    'asset_type' => $asset->assetType->name ?? '', // Access the name of the asset type
+                    'asset_name' => $asset->asset_name ?? '',
+                    'brand' => $asset->brand ?? '',
+                    'model' => $asset->model ?? '',
+                    'serial_number' => $asset->serial_number ?? '',
+                    'details' => $asset->details ?? '',
+                    'purchase_date' => $asset->purchase_date ?? '',
+                    'warranty_expiry_date' => $asset->warranty_expiry_date ?? '',
+                    'purchase_cost' => $asset->purchase_cost ?? '',
+                    'condition' => $asset->condition ?? '',
                     'current_location' => $asset->current_location ?? null,
-                    'authorised_by' => $asset->authorised_by ?? 'N/A',
-                    'order_by' => $asset->order_by ?? 'N/A',
-                    'receive_by' => $asset->receive_by ?? 'N/A',
+                    'authorised_by' => $asset->authorised_by ?? '',
+                    'order_by' => $asset->order_by ?? '',
+                    'receive_by' => $asset->receive_by ?? '',
                     'department_id' => $assignment->department->id ?? null,
                     'department_acc' => $assignment->department->name ?? null,
                     'position_id' => $assignment->position->id ?? null,
                     'position' => $assignment->position->name ?? null,
                     'staff_id_uni' => $assignment->staff->id ?? null,
-                    'staff_id' => $assignment->staff->name ?? 'N/A',
+                    'staff_id' => $assignment->staff->name ?? '',
                     'documentD' => $assignment->attachmentD ?? null,
                     'department' => $assignment->empdepdartment->name ?? null,
                     'position' => $assignment->emppostion->name ?? null,
                     'employee_id' => $assignment->employee->id ?? null,
                     'employee' => $assignment->employee->name ?? null,
-                    'documentE' => $assignment->attachmentE ?? 'N/A',
-                    'asset_status' => $asset->asset_status ?? 'N/A',
-                    'assigned_by' => $assignment->assignedBy->name ?? 'N/A',
-                    'assignment_date' => $assignment->assigning_date ?? 'N/A',
+                    'documentE' => $assignment->attachmentE ?? '',
+                    'asset_status' => $asset->asset_status ?? '',
+                    'assigned_by' => $assignment->assignedBy->name ?? '',
+                    'assignment_date' => $assignment->assigning_date ?? '',
                     'review_date' => $assignment->review_date ?? '',
                     'usage_purpose' => $assignment->usage_purpose ?? '',
                     'asset_location' => $asset->current_location ?? '',
