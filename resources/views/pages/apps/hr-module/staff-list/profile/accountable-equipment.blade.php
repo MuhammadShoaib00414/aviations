@@ -74,33 +74,33 @@
                 <div class="modal-body py-2">
                     <div class="row">
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-150px">Last Maintenance Date</label>
+                            <label class="w-225px">Last Maintenance Date</label>
                             <div class="input-group">
                                 <input name="last_maintenance_date" type="text" autocomplete="off"
                                        class="input rounded datetimepicker-input" value="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-150px">Maintenance Schedule</label>
+                            <label class="w-225px">Maintenance Schedule</label>
                             <div class="input-group">
                                 <input type="text" name="maintenance_schedule" autocomplete="off" class="input rounded"
                                        value="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-150px">Condition</label>
+                            <label class="w-225px">Condition</label>
                             <div class="input-group">
                                 <input type="text" name="condition" autocomplete="off" class="input rounded">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-150px">Tracking Number</label>
+                            <label class="w-225px">Tracking Number</label>
                             <div class="input-group">
                                 <input  type="text" autocomplete="off" class="input rounded"  name="tracking_number">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-150px">Status</label>
+                            <label class="w-225px">Status</label>
                             <div class="input-group">
                                 <input  type="text" autocomplete="off" class="input rounded" name="status">
                             </div>
