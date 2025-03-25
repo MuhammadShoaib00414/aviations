@@ -60,8 +60,6 @@ class ScrapperController extends Controller
 
     public function prScrapperWeekly(Request $request)
     {
-        
-
         set_time_limit(300);
         $from_date  =   $request->from_date;
         $to_date    =   $request->to_date;
@@ -627,6 +625,10 @@ class ScrapperController extends Controller
                         if (isset($row[$key]) && $row[$key] == 1) {
                             $parts = explode("/", $row[4]);
                             $flight_info = trim($parts[0], '*')??"";
+                            if (!empty($flight_info)) {
+                                $flight_info = preg_replace('/^(.{2})/', '$1 ', $flight_info);
+                            }
+
                             $aircraft_type = $parts[1]??"";
 
                             $scraperRecords[]  =   [
@@ -767,14 +769,15 @@ class ScrapperController extends Controller
             //Flight Number
 
 
-            $flight_exist = Flight::where([
-                'flight_info'   =>  $flight_info,
-                'departure_airport_id'  =>  $departure_airport_id,
-                'arrival_airport_id'    =>  $arrival_airport_id,
-                'airline_id'            =>  $params['airline_id'],
-                'flight_datetime'       =>  $date.' 00:00:00',
-            ])->exists();
-            if (!$flight_exist) {
+            // $flight_exist = Flight::where([
+            //     'flight_info'   =>  $flight_info,
+            //     'departure_airport_id'  =>  $departure_airport_id,
+            //     'arrival_airport_id'    =>  $arrival_airport_id,
+            //     'airline_id'            =>  $params['airline_id'],
+            //     'flight_datetime'       =>  $date.' 00:00:00',
+            // ])->exists();
+            // if (!$flight_exist) {
+
                 $scheduled_departure_time = Carbon::parse($date . ' ' . trim($departure_time));
                 $scheduled_arrival_time = Carbon::parse($date . ' ' . trim($arrival_time));
 
@@ -844,7 +847,8 @@ class ScrapperController extends Controller
                     'arrival_airport' =>  $arrival_airport,
                     'ac_type' =>  $ac_type,
                 ];
-            }
+
+            // }
         }
 
         return response()->json(['flights' => $flights,'scrapper_hits' => $c]);
@@ -1211,20 +1215,30 @@ class ScrapperController extends Controller
 
         $bulkInsertData = [];
         foreach ($flights as $flight) {
-            $bulkInsertData[] = [
-                'master_id'             =>  $flight['master_id'],
+            $flight_exist = Flight::where([
                 'flight_info'           =>  $flight['flight_info'],
                 'departure_airport_id'  =>  $flight['departure_airport_id'],
                 'arrival_airport_id'    =>  $flight['arrival_airport_id'],
                 'airline_id'            =>  $flight['airline_id'],
-                'aircraft_type_id'      =>  $flight['aircraft_type_id'],
-                'scheduled_departure_time'  =>  $flight['scheduled_departure_time'],
-                'scheduled_arrival_time'  =>  $flight['scheduled_arrival_time'],
                 'flight_day'            =>  $flight['flight_day'],
-                'flight_datetime'       =>  $flight['flight_datetime'],
-                'std'   =>  $flight['scheduled_departure_time'],
-                'sta'   =>  $flight['scheduled_arrival_time'],
-            ];
+            ])->exists();
+
+            if (!$flight_exist) {
+                $bulkInsertData[] = [
+                    'master_id'             =>  $flight['master_id'],
+                    'flight_info'           =>  $flight['flight_info'],
+                    'departure_airport_id'  =>  $flight['departure_airport_id'],
+                    'arrival_airport_id'    =>  $flight['arrival_airport_id'],
+                    'airline_id'            =>  $flight['airline_id'],
+                    'aircraft_type_id'      =>  $flight['aircraft_type_id'],
+                    'scheduled_departure_time'  =>  $flight['scheduled_departure_time'],
+                    'scheduled_arrival_time'  =>  $flight['scheduled_arrival_time'],
+                    'flight_day'            =>  $flight['flight_day'],
+                    'flight_datetime'       =>  $flight['flight_datetime'],
+                    'std'   =>  $flight['scheduled_departure_time'],
+                    'sta'   =>  $flight['scheduled_arrival_time'],
+                ];
+            }
         }
         $result = Flight::insertOrIgnore($bulkInsertData);
         Flasher::addSuccess('Total Flights '.$result);
