@@ -561,7 +561,22 @@
                                     </select>
                                 </div>
                             </div>
-
+                            <div class="col-sm-12 mt-4" id="Airport_container2" style="display: none;">
+                                <label class="w-225px">Airport</label>
+                                <div class="input-group">
+                                    <select class="input rounded h-25px" id="edit_airport" name="airport_iata_code[]"
+                                        data-close-on-select="false" data-placeholder="Select Airport"
+                                        data-allow-clear="true" multiple="multiple">
+                                        <option value="select-all">Select All</option>
+                                        @foreach ($handling as $codes)
+                                            <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
+                                                data-iata="{{ $codes->iata_code }}">
+                                                {{ $codes->icao_code }} | {{ $codes->iata_code }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <div class=" ">
                                     <input class="w-15px w-15px border-dark border-opacity-50 mt-1" type="checkbox"
@@ -617,7 +632,9 @@
                 // Step 1: Open the "Airport" Tab First
                 const airportTabButton = document.querySelector('.nav-link.top-button[href="#tabairport"]');
                 if (airportTabButton && selectedAirport) {
-                    airportTabButton.click();
+                    setTimeout(()=> {
+                        airportTabButton.click();
+                    },2000)
                 }
                 // Step 2: After Opening "Airport" Tab, Select the Correct IATA Tab
                 if (selectedAirport) {
@@ -632,12 +649,23 @@
             });
             $(document).ready(function() {
                 $('#Airport_container').hide(); // Ensure it's hidden initially
-
-                $('#type').change(function() {
+                $('#Airport_container2').hide(); // Ensure it's hidden initially
+$
+                $('#type',).change(function() {
                     if ($(this).val() === 'airport') {
                         $('#Airport_container').addClass('d-flex').fadeIn();
                     } else {
                         $('#Airport_container').fadeOut(function() {
+                            $(this).removeClass('d-flex'); // Add it back if needed
+                        });
+                    }
+                });
+                
+                $('#edit_type',).change(function() {
+                    if ($(this).val() === 'airport') {
+                        $('#Airport_container2').addClass('d-flex').fadeIn();
+                    } else {
+                        $('#Airport_container2').fadeOut(function() {
                             $(this).removeClass('d-flex'); // Add it back if needed
                         });
                     }
@@ -662,7 +690,12 @@
                     templateSelection: formatAirportSelection,
                     closeOnSelect: false
                 });
-
+                $('#edit_airport').select2({
+                    dropdownAutoWidth: true,
+                    templateResult: formatAirportOption,
+                    templateSelection: formatAirportSelection,
+                    closeOnSelect: false
+                });
                 function formatAirportOption(option) {
                     if (!option.id) {
                         return option.text;
@@ -707,6 +740,46 @@
 
 
                 $('#airport').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
+                });
+
+                $('#edit_airport').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+
+                $('#edit_airport').on('change', function() {
                     const $select = $(this);
                     const allOptions = $select.find('option:not([value="select-all"])');
                     const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
@@ -920,9 +993,8 @@
                         if ($.fn.DataTable.isDataTable('#airlineTable')) {
                             $('#airlineTable').DataTable().destroy();
                         }
-                        console.log('initialize'); // Check console log
+                        console.log('initialize');
                         AirlineLicenseTable();
-
                     }
                 });
 
@@ -1772,6 +1844,7 @@
                     const name = $('#edit_name').val();
                     const abbr = $('#edit_abbr').val();
                     const type = $('#edit_type').val();
+                    const airport = $('#edit_airport').val();
                     const isPositionRequired = $('#edit_positionCheckBox').is(':checked');
                     const isServiceRequired = $('#edit_serviceCheckBox').is(':checked');
                     const notification = $('#edit_notificationCheckBox').is(':checked');
@@ -1784,6 +1857,7 @@
                         name: name,
                         abbr: abbr,
                         type: type,
+                        airportids: airport,
                         isPositionRequired: isPositionRequired,
                         position_id: positionIds,
                         isServiceRequired: isServiceRequired,

@@ -392,42 +392,17 @@
             </div>
         </div>
     </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <div class="modal fade" id="addNewAsset" tabindex="-1" aria-labelledby="addNewAssetLabel" aria-hidden="true">
 
         <div class="modal-dialog modal-dialog-centered modal-md">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
+                    <div class="d-flex align-items-center">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add New Asset
-                    </h5>
+                        <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
+                            Add New Asset
+                        </h5>
+                    </div>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
@@ -628,39 +603,16 @@
             </form>
         </div>
     </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <div class="modal fade" id="addNewEquipment" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold" id="eqEditModalTitle">
+                    <div class="d-flex align-items-center">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add New Equipment
-                    </h5>
+                        <h5 class="modal-title fs-6 text-white fw-bold" id="eqEditModalTitle">
+                            Add New Equipment
+                        </h5>
+                    </div>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
@@ -929,19 +881,6 @@
             </form>
         </div>
     </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
     <div class="modal fade" id="UnassignStaff" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
@@ -1046,23 +985,6 @@
             </div>
         </div>
     </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <div class="modal fade" id="addNewType" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -1158,20 +1080,6 @@
 
         </div>
     </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <div class="modal fade" id="allocateStaff" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -1329,18 +1237,6 @@
             </div>
         </div>
     </div>
-
-
-
-
-
-
-
-
-
-
-
-
     <div class="modal fade" id="allocateEquipmentStaff" tabindex="-1" role="dialog"
         aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -1357,14 +1253,7 @@
                 </div>
                 <form id="equipmentassign">
                     <div class="modal-body py-2">
-                        <div class="row">
-                            <div class="col-12 d-flex justify-content-end">
-                                <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
-                                    <div class="serviceHead d-flex mb-2">
-                                        <div class="w-175px">
-                                            <label class="serviceHeading">Ownership and Location</label>
-                                        </div>
-                                    </div>
+                                <div class="row">
 
                                     <input type="hidden" name="equipment_ids" id="equipment_id_new"
                                         value="" />
@@ -1377,8 +1266,6 @@
                                             Equipment Accountability
                                         </label>
                                     </div>
-
-                                    <div class="row">
                                         <div class="col-sm-12 d-flex mt-4">
                                             <label class="w-250px">Attachment</label>
                                             <div class="input-group">
@@ -1426,7 +1313,6 @@
                                             </div>
                                         </div>
 
-                                    </div>
                                     <div class="d-flex mt-3">
                                         <input class="h-15px w-15px" type="checkbox" name="assign_staff"
                                                id="assign_staff" value="yes">
@@ -1522,8 +1408,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="modal-footer pt-0">
                         <button type="button"
@@ -1540,11 +1425,18 @@
     </div>
     <div id="documentModal" class="modal" tabindex="-1">
         <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Document Viewer</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            Document Viewer
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <img id="documentImage" src="" alt="Document" class="img-fluid">
@@ -1557,86 +1449,111 @@
     </div>
     <div id="editDocumentModal" class="modal" tabindex="-1">
         <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Edit Document</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            Edit Document
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form id="editDocumentForm" enctype="multipart/form-data">
                         <input type="hidden" name="assignment_id" id="documentId">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Upload New File</label>
-                            <input type="file" class="form-control" name="attachmentD" id="documentFile"
+                            <input type="file" class="input rounded h-25px" name="attachmentD" id="documentFile"
                                 required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary" id="saveDocument">Save</button>
+                    <button type="submit" class="submitButton submitButton-green" id="saveDocument">Save</button>
                 </div>
             </div>
         </div>
     </div>
     <div id="uploadDocumentModal" class="modal" tabindex="-1">
         <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Upload Document</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
+                           Upload Document
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form id="uploadDocumentForm" enctype="multipart/form-data">
                         <input type="hidden" name="assignment_id" id="uploadDocumentId">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Choose File</label>
-                            <input type="file" class="form-control" name="attachmentD" id="documentFile"
+                            <input type="file" class="input rounded h-25px" name="attachmentD" id="documentFile"
                                 required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary" id="uploadDocumentButton">Upload</button>
+                    <button type="submit" class="submitButton submitButton-green" id="uploadDocumentButton">Upload</button>
                 </div>
             </div>
         </div>
     </div>
     <div id="editDocumentModalE" class="modal" tabindex="-1">
         <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Edit Document</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            Edit Document
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form id="editDocumentFormE" enctype="multipart/form-data">
                         <input type="hidden" name="assignment_id" id="documentIdE">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Upload New File</label>
-                            <input type="file" class="form-control" name="attachmentE" id="documentFile"
+                            <input type="file" class="input rounded h-25px" name="attachmentE" id="documentFile"
                                 required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary" id="saveDocumentE">Save</button>
+                    <button type="submit" class="submitButton submitButton-green" id="saveDocumentE">Save</button>
                 </div>
             </div>
         </div>
     </div>
     <div id="editDocumentModalEQ" class="modal" tabindex="-1">
         <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Edit Document</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            Edit Document
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form id="editDocumentFormEQ" enctype="multipart/form-data">
@@ -1644,26 +1561,31 @@
                         <input type="hidden" name="equipment_id" id="equipmentid">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Upload New File</label>
-                            <input type="file" class="form-control" name="attachment" id="documentFile"
+                            <input type="file" class="input rounded h-25px" name="attachment" id="documentFile"
                                 required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary" id="saveDocumentEQ">Save</button>
+                    <button type="submit" class="submitButton submitButton-green" id="saveDocumentEQ">Save</button>
                 </div>
             </div>
         </div>
     </div>
-
     <div id="EQuploadDocumentModal" class="modal" tabindex="-1">
         <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Upload Document</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            Upload Document
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form id="uploadDocumentFormEQ" enctype="multipart/form-data">
@@ -1671,39 +1593,44 @@
                         <input type="hidden" name="equipment_id" id="equipmentids">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Choose File</label>
-                            <input type="file" class="form-control" name="attachment" id="documentFile"
+                            <input type="file" class="input rounded h-25px" name="attachment" id="documentFile"
                                 required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary" id="EQuploadDocumentButton">Upload</button>
+                    <button type="submit" class="submitButton submitButton-green" id="EQuploadDocumentButton">Upload</button>
                 </div>
             </div>
         </div>
     </div>
     <div id="uploadDocumentModalE" class="modal" tabindex="-1">
         <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Upload Document</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            Upload Document
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form id="uploadDocumentFormE" enctype="multipart/form-data">
                         <input type="hidden" name="assignment_id" id="uploadDocumentIdE">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Choose File</label>
-                            <input type="file" class="form-control" name="attachmentE" id="documentFile"
+                            <input type="file" class="input rounded h-25px" name="attachmentE" id="documentFile"
                                 required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary" id="uploadDocumentButtonE">Upload</button>
+                    <button type="submit" class="submitButton submitButton-green" id="uploadDocumentButtonE">Upload</button>
                 </div>
             </div>
         </div>
@@ -2002,23 +1929,22 @@
                     $('#typeBackBtn').addClass('d-none');
                 });
                 $('#addAsset').on('click', function() {
-                    sessionStorage.removeItem('assignAssetData'); // Clear stored data
-                    //
+                    sessionStorage.removeItem('assignAssetData');                   
+
                     $('#BackBtn').removeClass('d-none');
                     $('#typeBackBtn').removeClass('d-none');
                 });
 
                 $('#addmewequip').on('click', function() {
-                    sessionStorage.removeItem('assignEquipData'); // Clear stored data
-
+                    sessionStorage.removeItem('assignEquipData');
                     // $('#BackBtn').removeClass('d-none');
                     // $('#typeBackBtn').removeClass('d-none');
                 });
                 $('input[name="flexCheckstaff"]').on('change', function() {
                     if ($(this).is(':checked')) {
-                        $(this).val('1'); // Set value to 1 when checked
+                        $(this).val('1');
                     } else {
-                        $(this).val(null); // Set value to null when unchecked
+                        $(this).val(null);
                     }
                 });
                 $('input[name="flexCheckAccountability"]').on('change', function() {
