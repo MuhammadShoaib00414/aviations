@@ -52,6 +52,10 @@
         .staffListTable a {
             color: black
         }
+
+        .tableStandard td {
+            padding: 3px 8px !important;
+        }
     </style>
     @section('title')
         Staff List

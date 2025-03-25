@@ -46,7 +46,7 @@
 
 <div class="data-table table-responsive align-middle">
     <table class="table align-middle dataTable tableStandard" id="kt_table_handling_active_flights_schedules">
-        <thead class="text-center">
+        <thead class="text-center h-25px">
             <tr class="align-middle">
                 <th  nowrap="nowrap" class="px-3" rowspan="2">Sel</th>
                 <th  nowrap="nowrap" class="px-3" rowspan="2">No</th>

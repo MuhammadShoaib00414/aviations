@@ -4,105 +4,108 @@
     @section('title')
         Upload Flight Schedule
     @endsection
-    <form action="{{route('occ.submitUploadFlightSchedule')}}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('occ.submitUploadFlightSchedule') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
         @can('Upload Schedule Create')
-        <div class="row">
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-175px">Template Name</label>
-                <div class="input-group ">
-                    <input required type="text" name="template_name" autocomplete="off" class="input rounded w-200px" value="Test">
-                </div>
-            </div>
-
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-175px">Time-zone</label>
-                <div class="input-group">
-                    <select name="time_zone" class="input rounded w-200px">
-                        <option selected value="utc">UTC</option>
-                        <option value="local">Local</option>
-                    </select>
-                </div>
-            </div>
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-175px">Type</label>
-                <div class="input-group">
-                    <select name="file_type" class="input rounded w-200px">
-                        <option selected value="flt_no">FLT No</option>
-                        <option value="airline_flt_no">Airline FLT No</option>
-                    </select>
-                </div>
-
-            </div>
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-175px">Excel File</label>
-                <div class="input-group">
-                    <input id="file" name="file" type="file" class="rounded input w-200px" />
-                </div>
-            </div>
-
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-125px">Remove All Flights</label>
-                <div class="input-group ms-4 w-25px">
-                    <input type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
-                        class="input rounded w-20px h-20px" value="">
-                </div>
-            </div>
-
-            <div id="toggleInput">
+            <div class="row">
                 <div class="col-sm-8 d-flex mt-4">
-                    <label class=" w-175px">Airport</label>
+                    <label class=" w-175px">Template Name</label>
+                    <div class="input-group ">
+                        <input required type="text" name="template_name" autocomplete="off" class="input rounded w-200px"
+                            value="Test">
+                    </div>
+                </div>
+
+                <div class="col-sm-8 d-flex mt-4">
+                    <label class=" w-175px">Time-zone</label>
                     <div class="input-group">
-                        <select type="text" class="input rounded w-200px">
-                            <option selected disabled>Select Airport</option>
-                            <option value="1">EDDF | FRA</option>
-                            <option value="2">EDDH | HAM</option>
-                            <option value="3">EDDL | DUS</option>
-                            <option value="4">Airport 4</option>
+                        <select name="time_zone" class="input rounded w-200px">
+                            <option selected value="utc">UTC</option>
+                            <option value="local">Local</option>
                         </select>
                     </div>
                 </div>
+                <div class="col-sm-8 d-flex mt-4">
+                    <label class=" w-175px">Type</label>
+                    <div class="input-group">
+                        <select name="file_type" class="input rounded w-200px">
+                            <option selected value="flt_no">FLT No</option>
+                            <option value="airline_flt_no">Airline FLT No</option>
+                        </select>
+                    </div>
+
+                </div>
+                <div class="col-sm-8 d-flex mt-4">
+                    <label class=" w-175px">Excel File</label>
+                    <div class="input-group">
+                        <input id="file" name="file" type="file" class="rounded input w-200px" />
+                    </div>
+                </div>
+
+                <div class="col-sm-8 d-flex mt-4">
+                    <label class=" w-125px">Remove All Flights</label>
+                    <div class="input-group ms-4 w-25px">
+                        <input type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
+                            class="input rounded w-20px h-20px" value="">
+                    </div>
+                </div>
+
+                <div id="toggleInput">
+                    <div class="col-sm-8 d-flex mt-4">
+                        <label class=" w-175px">Airport</label>
+                        <div class="input-group">
+                            <select type="text" class="input rounded w-200px">
+                                <option selected disabled>Select Airport</option>
+                                <option value="1">EDDF | FRA</option>
+                                <option value="2">EDDH | HAM</option>
+                                <option value="3">EDDL | DUS</option>
+                                <option value="4">Airport 4</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-8 d-flex mt-4">
+                    <button type="submit"
+                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px ms-0 "
+                        fdprocessedid="4sttes">
+                        Upload <i class="ki-duotone ki-exit-up fs-2 text-white">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                    </button>
+                </div>
             </div>
-            <div class="col-sm-8 d-flex mt-4">
-                <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px ms-0 " fdprocessedid="4sttes">
-                    Upload <i class="ki-duotone ki-exit-up fs-2 text-white">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
-                </button>
-            </div>
-        </div>
         @endcan
     </form>
     <hr>
-    <div class="data-table table-responsive align-middle mt-3">
-        <h4>Template For Flight Schedule</h4>
-        <div class="row tempHeader BlueBg text-Light w-100">
-            <div class="col-11">
-                <h5 class="text-light mt-2 ms-2">Type-FLT No</h5>
-            </div>
-            <div class="col-1 mt-1">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#fff"
-                    class="bi bi-copy cursor-pointer focus-ring focus-ring-info" viewBox="0 0 16 16"
-                    onclick="copyToClipboard('#p1')" data-bs-toggle="tooltip" data-bs-placement="top"
-                    data-bs-title="Copy">
-                    <path fill-rule="evenodd"
-                        d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z" />
-                </svg>
-                <a href="{{ asset('storage/flightScheduleDemo/flt-type.jpg') }}" download>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#fff"
-                        class="bi bi-download ms-5 cursor-pointer focus-ring focus-ring-info" viewBox="0 0 16 16"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Download">
-                        <path
-                            d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5" />
-                        <path
-                            d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z" />
-                    </svg>
-                </a>
-            </div>
+
+    <h4>Template For Flight Schedule</h4>
+    <div class="row tempHeader BlueBg text-Light w-100">
+        <div class="col-11">
+            <h5 class="text-light mt-2 ms-2">Type-FLT No</h5>
         </div>
-        <table class="table align-middle tableStandard mt-4">
+        <div class="col-1 mt-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#fff"
+                class="bi bi-copy cursor-pointer focus-ring focus-ring-info" viewBox="0 0 16 16"
+                onclick="copyToClipboard('#p1')" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Copy">
+                <path fill-rule="evenodd"
+                    d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z" />
+            </svg>
+            <a href="{{ asset('storage/flightScheduleDemo/flt-type.jpg') }}" download>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#fff"
+                    class="bi bi-download ms-5 cursor-pointer focus-ring focus-ring-info" viewBox="0 0 16 16"
+                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Download">
+                    <path
+                        d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5" />
+                    <path
+                        d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z" />
+                </svg>
+            </a>
+        </div>
+    </div>
+    <div class="table-responsive ms-n3 me-3 mt-3">
+        <table class="table align-middle tableStandard">
             <thead class="text-center" id="p1">
                 <tr class="align-middle">
                     <th rowspan="1" class="text-danger">FLT No</th>
@@ -165,31 +168,33 @@
                 </tr>
             </tbody>
         </table>
-        <div class="row tempHeader BlueBg text-Light w-100">
-            <div class="col-11">
-                <h5 class="text-light mt-2 ms-2">Type-Ariline-FLT No</h5>
-            </div>
-            <div class="col-1 mt-1">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#fff"
-                    class="bi bi-copy cursor-pointer focus-ring focus-ring-info" viewBox="0 0 16 16"
-                    onclick="copyToClipboard('#p2')" data-bs-toggle="tooltip" data-bs-placement="top"
-                    data-bs-title="Copy">
-                    <path fill-rule="evenodd"
-                        d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z" />
-                </svg>
-                <a href="{{ asset('storage/flightScheduleDemo/flt-airline-type.jpg') }}" download>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#fff"
-                        class="bi bi-download ms-5 cursor-pointer focus-ring focus-ring-info" viewBox="0 0 16 16"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Download">
-                        <path
-                            d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5" />
-                        <path
-                            d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z" />
-                    </svg>
-                </a>
-            </div>
+    </div>
+    <div class="row tempHeader BlueBg text-Light w-100 mt-5">
+        <div class="col-11">
+            <h5 class="text-light mt-2 ms-2">Type-Ariline-FLT No</h5>
         </div>
-        <table class="table align-middle tableStandard mt-4">
+        <div class="col-1 mt-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#fff"
+                class="bi bi-copy cursor-pointer focus-ring focus-ring-info" viewBox="0 0 16 16"
+                onclick="copyToClipboard('#p2')" data-bs-toggle="tooltip" data-bs-placement="top"
+                data-bs-title="Copy">
+                <path fill-rule="evenodd"
+                    d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z" />
+            </svg>
+            <a href="{{ asset('storage/flightScheduleDemo/flt-airline-type.jpg') }}" download>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#fff"
+                    class="bi bi-download ms-5 cursor-pointer focus-ring focus-ring-info" viewBox="0 0 16 16"
+                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Download">
+                    <path
+                        d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5" />
+                    <path
+                        d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z" />
+                </svg>
+            </a>
+        </div>
+    </div>
+    <div class="table-responsive ms-n3 me-3 mt-3">
+        <table class="table align-middle tableStandard">
             <thead class="text-center" id="p2">
                 <tr class="align-middle">
                     <th rowspan="1" class="text-danger">Airline</th>

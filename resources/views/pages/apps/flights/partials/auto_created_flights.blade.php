@@ -43,7 +43,7 @@
 
 <div class="data-table table-responsive align-middle tableStandard">
     <table class="table dataTable align-middle" id="kt_table_auto_created_flights">
-        <thead class="text-center">
+        <thead class="text-center h-25px">
             <tr class="align-middle">
                 <th nowrap="nowrap" class="px-5" rowspan="2">Sel</th>
                 <th nowrap="nowrap" class="px-5" class="align-middle text-center" rowspan="2">No.</th>
