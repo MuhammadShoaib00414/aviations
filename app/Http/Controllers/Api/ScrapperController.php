@@ -1220,8 +1220,9 @@ class ScrapperController extends Controller
                 'departure_airport_id'  =>  $flight['departure_airport_id'],
                 'arrival_airport_id'    =>  $flight['arrival_airport_id'],
                 'airline_id'            =>  $flight['airline_id'],
-                'flight_day'            =>  $flight['flight_day'],
-            ])->exists();
+            ])
+            ->whereDate('flight_datetime', $flight['flight_datetime'])
+            ->exists();
 
             if (!$flight_exist) {
                 $bulkInsertData[] = [
