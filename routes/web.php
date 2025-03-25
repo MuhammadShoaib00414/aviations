@@ -104,19 +104,58 @@ use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 
 
 
+Route::get('get-frankfort-airport-data', function () {
+    
+    //BA903
+    //EI657
 
+    // arrivals
+    //departures
+    $flights = getFrankfortAirportData("2025-03-26T22:00:00.000Z", "EI657", "departures");
 
+    // echo "<pre>";
+    return($flights);
+    // echo "</pre>";
+});
 
-    Route::get('scrapper', function () {
-        $flights = scrappedfetchFlights("FRA", "LHR", "BA", "04/10/2025", "04/10/2025");
+Route::get('get-hamburg-airport-data', function () {
+    
+    //BA903
+    //EI657
 
-        echo "<pre>";
-        print_r($flights);
-        echo "</pre>";
-    });
+    // arrivals
+    //departures
+    $flights = getHamburgAirportData("2025-03-27", "BA975");
+
+    // echo "<pre>";
+    return($flights);
+    // echo "</pre>";
+});
+
+Route::get('get-duesseldorf-airport-data', function () {
+    
+    //EI693
+    //EI698
+
+    // arrivals
+    //departures
+    $flights = getDuesseldorfAirportData("2025-03-25", "EI698", "arrival");
+
+    // echo "<pre>";
+    return($flights);
+    // echo "</pre>";
+});
+
+Route::get('scrapper', function () {
+    $flights = scrappedfetchFlights("FRA", "LHR", "BA", "04/10/2025", "04/10/2025");
+
+    echo "<pre>";
+    print_r($flights);
+    echo "</pre>";
+});
 
 Route::get('flight-aware', function () {
-    
+
     updateFlightStackDataApi(50606);
     getFlightData(307);
     die();
@@ -262,8 +301,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/create-flight-schedule/{id}', [FlightScheduleController::class, 'createFlightSchedule'])->name('occ.createFlightSchedule')->middleware('can:Single Flight Detail Create');
         Route::post('/save-flight-schedule', [FlightScheduleController::class, 'saveFlightSchedule'])->name('occ.saveFlightSchedule')->middleware('can:Create Schedule Create');
         Route::view('/flight-history', 'pages.apps.flight-tracker.flight-history');
-            // Route::view('/PTS-report', 'pages.apps.occ.pts-report')->name('occ.PTS-report');
-        Route::get('/pts-report',[PtsReportController::class, 'index'])->name('occ.PTS-report');
+        // Route::view('/PTS-report', 'pages.apps.occ.pts-report')->name('occ.PTS-report');
+        Route::get('/pts-report', [PtsReportController::class, 'index'])->name('occ.PTS-report');
         Route::get('/pts-report-data', [PtsReportController::class, 'getPtsData'])->name('pts.report.data');
     });
 
@@ -713,9 +752,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::name('admin.')->group(function () {
 
-        Route::get('pr/scrapper',[ScrapperController::class,'prScrapper'])->name('getPrScrapper');
-        Route::post('pr/scrapper',[ScrapperController::class,'prScrapperSubmit'])->name('prScrapperSubmit');
-        Route::post('pr/scrapper-save',[ScrapperController::class,'prScrapperSave'])->name('prScrapperSave');
+        Route::get('pr/scrapper', [ScrapperController::class, 'prScrapper'])->name('getPrScrapper');
+        Route::post('pr/scrapper', [ScrapperController::class, 'prScrapperSubmit'])->name('prScrapperSubmit');
+        Route::post('pr/scrapper-save', [ScrapperController::class, 'prScrapperSave'])->name('prScrapperSave');
 
         Route::resource('FHR', EmailNotificationFhrController::class);
 
