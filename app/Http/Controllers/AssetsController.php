@@ -266,7 +266,7 @@ if(!$request->input('allocate_now')){
                     'message' => 'Asset created and ready for assignment!',
                 ]);
             }
-        
+
             Flasher::addSuccess('Asset added successfully!');
             // If not allocating, return a success message
             return response()->json([
@@ -285,7 +285,7 @@ if(!$request->input('allocate_now')){
             ], 422);
         }
         }
-    
+
 
     public function updateAsset(Request $request, $id)
     {
@@ -422,7 +422,7 @@ if(!$request->input('allocate_now')){
 
             $firstModelData = session('first_model_data', []); // Ensure it's always an array
             $filteredData = Arr::except($firstModelData, ['allocate_now']);
-            
+
             if (!empty($filteredData)) {
                 $firstModel = Asset::updateOrCreate($filteredData);
 
@@ -916,7 +916,7 @@ if(!$request->input('allocate_now')){
                   return $condition;
             })
             ->addColumn('assigned_by', function ($row) {
-                $assignedBy = Employee::where('id', $row->assigned_by)->first()->name;
+                $assignedBy = Employee::where('id', $row->employee_id)->first()->name;
                 return $assignedBy ?? '-';
             })
             ->addColumn('assignment_date', function ($row) {
