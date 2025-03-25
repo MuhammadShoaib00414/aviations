@@ -408,7 +408,7 @@ function drawVisualization() {
                     window.location = baseUrl + "/fleetwatch/index?go_to_date=" + moment(itemFlight.start).format("YYYY-MM-DD");
                 });
                 request.fail(function (jqXHR, textStatus) {
-                    toastr.error("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
+                    toastr.error("Request failed:  " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
                 });
                 request.always(function () {
                     $body.removeClass("loading");
@@ -695,7 +695,9 @@ async function fetchFlightWatchData(requestData) {
 
     } catch (error) {
         $('#loader').hide();
-        toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
+        if (error.statusText !== "abort") {
+            toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
+        }
     } finally {
         $('#loader').hide();
         loadFlights();
@@ -771,9 +773,10 @@ async function loadiTimelineToCache() {
                 toastr.error("One of the requests failed.", "Error!", MESSAGE_DANGER, messageBlock);
             }
         } catch (error) {
-            console.log(error);
-            // Handle any errors from the AJAX requests
-            toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
+            if (error.statusText !== "abort") {
+                // Handle any errors from the AJAX requests
+                toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
+            }
         }
     }
 }

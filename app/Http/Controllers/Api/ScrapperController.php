@@ -1562,6 +1562,8 @@ class ScrapperController extends Controller
                 $history_data['old_scheduled_arrival_time'] = $flight_q->scheduled_arrival_time;
             }
 
+            $aircraft = "";
+            
             if(empty($flight_q->aircraft_id) && !empty($result['aircraft_reg'])) {
                 $aircraft = registerAircraft(str_replace('-','',$result['aircraft_reg']), $flight_q->airline_id);
                 if($aircraft && !empty($aircraft->id) ) {
@@ -1594,6 +1596,10 @@ class ScrapperController extends Controller
 
                     $history_data['aircraft_type_id'] = $aircraft_type->id;
                     $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                }
+
+                if (!empty($aircraft_type) && !empty($aircraft)) {
+                    $aircraft->update(['aircraft_type_id' => $aircraft_type->id]);
                 }
             }
 
