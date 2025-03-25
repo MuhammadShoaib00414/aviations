@@ -59,7 +59,7 @@
     </div>
     <div class="data-table table-responsive">
         <table class="table dataTable mt-4 tableStandard" id="fhr-table">
-            <thead>
+            <thead class="h-25px">
                 <tr>
                     <th class="text-nowrap align-middle px-5" rowspan="2">No</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Name</th>

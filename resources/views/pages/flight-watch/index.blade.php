@@ -226,7 +226,7 @@
                     </div>
                     <div class="modal-footer py-1 px-2">
                         <div class=" d-flex">
-                            <button type="button" id="cancelFlight" class="submitButton submitButton-red" >Confirm</button>
+                            <button type="submit" id="cancelFlight" class="submitButton submitButton-red" >Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -1327,7 +1327,7 @@
                 }
             });
 
-            $('#cancel_flight_form_main').on('submit', function() {
+            $(document).on('submit','#cancel_flight_form_main', function() {
                 var cancellation_reason = $('#cancellation_reason_main').val() ?? '';
                 var cancellation_received_at = $('#cancellation_received_at_main').val() ?? '';
                 var sod_completed = $('#sod_completed_main').prop('checked') ? 1 : '';

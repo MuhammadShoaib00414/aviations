@@ -43,7 +43,7 @@
 
     <div id="filterForm">
 
-        <form id="optFilterForm">
+        <form id="optNetworksFilterForm">
             <div class="card my-2">
                 <div class="card-body py-3 px-5">
                     <div class="row">
@@ -548,32 +548,70 @@
 
             $(document).ready(function () {
 
-                $.ajax({
-                    url: "otp-data", // Laravel API endpoint
-                    type: "GET",
-                    data: formData,
-                    dataType: "json",
+                // $.ajax({
+                //     url: "otp-data", // Laravel API endpoint
+                //     type: "GET",
+                //     data: formData,
+                //     dataType: "json",
+                //
+                //     success: function (response) {
+                //         console.log("Chart Data:", response.chart);
+                //
+                //         // Update table HTML dynamically
+                //         $("#tableContainer").html(response.table);
+                //
+                //         // Update charts
+                //         // updateCharts(response.chart);
+                //
+                //         var airportLabels = response.chart.airportLabels;
+                //
+                //         // Update charts
+                //         loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green', response.chart.on_time, airportLabels);
+                //         loadStationGraph('kt_charts_widget_38chart_1', 'Within 15 min', '--bs-blue', response.chart.within_15_mins, airportLabels);
+                //         loadStationGraph('kt_charts_widget_38chart_2', 'Within 30 min', '--bs-orange', response.chart.within_30_mins, airportLabels);
+                //         loadStationGraph('kt_charts_widget_38chart_3', 'Above 1 hr', '--bs-pink', response.chart.above_60_mins, airportLabels);
+                //     },
+                //     error: function () {
+                //         console.log("Request failed");
+                //     }
+                // });
 
-                    success: function (response) {
-                        console.log("Chart Data:", response.chart);
 
-                        // Update table HTML dynamically
-                        $("#tableContainer").html(response.table);
+                $("#optNetworksFilterForm").submit(function(event) {
+                    event.preventDefault(); // Default submit ko rokna
 
-                        // Update charts
-                        // updateCharts(response.chart);
+                    let formData = $(this).serialize();
 
-                        var airportLabels = response.chart.airportLabels;
+                    $.ajax({
+                        url: "otp-network-data", // Laravel API endpoint
+                        type: "GET",
+                        data: formData,
+                        dataType: "json",
 
-                        // Update charts
-                        loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green', response.chart.on_time, airportLabels);
-                        loadStationGraph('kt_charts_widget_38chart_1', 'Within 15 min', '--bs-blue', response.chart.within_15_mins, airportLabels);
-                        loadStationGraph('kt_charts_widget_38chart_2', 'Within 30 min', '--bs-orange', response.chart.within_30_mins, airportLabels);
-                        loadStationGraph('kt_charts_widget_38chart_3', 'Above 1 hr', '--bs-pink', response.chart.above_60_mins, airportLabels);
-                    },
-                    error: function () {
-                        console.log("Request failed");
-                    }
+                        success: function(response) {
+
+                            // // Update table HTML dynamically
+                            // $("#tableContainer").html(response.table);
+                            //
+                            // // Update charts
+                            // // updateCharts(response.chart);
+                            //
+                            // var airportLabels = response.chart.airportLabels;
+                            //
+                            // // Update charts
+                            // loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green',
+                            //     response.chart.on_time, airportLabels);
+                            // loadStationGraph('kt_charts_widget_38chart_1', 'Within 15 min',
+                            //     '--bs-blue', response.chart.within_15_mins, airportLabels);
+                            // loadStationGraph('kt_charts_widget_38chart_2', 'Within 30 min',
+                            //     '--bs-orange', response.chart.within_30_mins, airportLabels);
+                            // loadStationGraph('kt_charts_widget_38chart_3', 'Above 1 hr',
+                            //     '--bs-pink', response.chart.above_60_mins, airportLabels);
+                        },
+                        error: function() {
+                            console.log("Request failed");
+                        }
+                    });
                 });
 
             });

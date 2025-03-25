@@ -8847,7 +8847,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
             }
 
             //Insert Or Update in Flight Sequence Begin
-                DB::beginTransaction();
+                /*DB::beginTransaction();
                 try {
                     foreach ($records as $flight) {
                         $flight_date = Carbon::parse($flight['scheduled_departure_time'])->format('Y-m-d');
@@ -8877,46 +8877,88 @@ if (!function_exists('flightSequenceByFlightNumber')) {
                 } catch (\Exception $e) {
                     DB::rollback();
                     throw $e;
-                }
-
-                /*foreach ($records as $key => $flight) {
-                    $existFs = FlightSequences::where('flight_id', $flight['id'])->first();
-                    $flight_date = Carbon::parse($flight['scheduled_departure_time'])->format('Y-m-d');
-                    if (!empty($existFs)) {
-                        $existFs->update([
-                            'paired_id' => $flight['paired_id'] ?? null,
-                            'airline_id' => $flight['airline_id'],
-                            'flight_date' => $flight_date,
-                            'flight_day' => $flight['flight_day'],
-                            'flight_info' => $flight['flight_info'],
-                            'scheduled_departure_time' => $flight['scheduled_departure_time'],
-                            'scheduled_arrival_time' => $flight['scheduled_arrival_time'],
-                            'arrival_airport_id' => $flight['arrival_airport_id'],
-                            'departure_airport_id' => $flight['departure_airport_id'],
-                            'aircraft_type_id' => $flight['aircraft_type_id'],
-                            'aircraft_id' => $flight['aircraft_id'],
-                            'row' => $flight['row'],
-                            'column' => $flight['col'],
-                        ]);
-                    } else {
-                        FlightSequences::create([
-                            'flight_id' => $flight['id'],
-                            'paired_id' => $flight['paired_id'] ?? null,
-                            'airline_id' => $flight['airline_id'],
-                            'flight_date' => $flight_date,
-                            'flight_day' => $flight['flight_day'],
-                            'flight_info' => $flight['flight_info'],
-                            'scheduled_departure_time' => $flight['scheduled_departure_time'],
-                            'scheduled_arrival_time' => $flight['scheduled_arrival_time'],
-                            'arrival_airport_id' => $flight['arrival_airport_id'],
-                            'departure_airport_id' => $flight['departure_airport_id'],
-                            'aircraft_type_id' => $flight['aircraft_type_id'],
-                            'aircraft_id' => $flight['aircraft_id'],
-                            'row' => $flight['row'],
-                            'column' => $flight['col'],
-                        ]);
-                    }
                 }*/
+                DB::beginTransaction();
+                try {
+                    $updateData = [];
+                    $insertData = [];
+                    $existingFlights = FlightSequences::whereIn('flight_id', array_map(function($flight) {
+                        return trim($flight['id']);
+                    }, $records))->pluck('flight_id')->toArray();
+                    
+                    foreach ($records as $flight) {
+                        $flight_date = Carbon::parse($flight['scheduled_departure_time'])->format('Y-m-d');
+                        $flightData = [
+                            'flight_id' => trim($flight['id']),
+                            'paired_id' => $flight['paired_id'] ?? null,
+                            'airline_id' => $flight['airline_id'],
+                            'flight_date' => $flight_date,
+                            'flight_day' => $flight['flight_day'],
+                            'flight_info' => $flight['flight_info'],
+                            'scheduled_departure_time' => $flight['scheduled_departure_time'],
+                            'scheduled_arrival_time' => $flight['scheduled_arrival_time'],
+                            'arrival_airport_id' => $flight['arrival_airport_id'],
+                            'departure_airport_id' => $flight['departure_airport_id'],
+                            'aircraft_type_id' => $flight['aircraft_type_id'],
+                            'aircraft_id' => $flight['aircraft_id'],
+                            'row' => $flight['row'],
+                            'column' => $flight['col'],
+                            'updated_at' => now(),
+                        ];
+                        
+                        if (in_array(trim($flight['id']), $existingFlights)) {
+                            // Records to update
+                            $updateData[] = $flightData;
+                        } else {
+                            // Records to insert
+                            $flightData['created_at'] = now();
+                            $insertData[] = $flightData;
+                        }
+                    }
+                    
+                    // Perform bulk insert for new records
+                    if (!empty($insertData)) {
+                        FlightSequences::insert($insertData);
+                    }
+                    
+                    // Perform bulk updates for existing records
+                    foreach ($updateData as $item) {
+                        $flightId = $item['flight_id'];
+                        unset($item['flight_id']); // Remove primary key from update data
+                        FlightSequences::where('flight_id', $flightId)->update($item);
+                    }
+                    
+                    spacesNew($startDate, $endDate);
+
+                    DB::statement("
+                        DELETE FROM flight_sequences 
+                        WHERE id NOT IN (
+                            SELECT MAX(id) 
+                            FROM (
+                                SELECT id 
+                                FROM flight_sequences
+                                WHERE flight_date BETWEEN '$startDate' AND '$endDate'
+                            ) AS fs
+                            GROUP BY flight_id
+                        )
+                        AND flight_id IN (
+                            SELECT flight_id 
+                            FROM (
+                                SELECT flight_id 
+                                FROM flight_sequences 
+                                WHERE flight_date BETWEEN '$startDate' AND '$endDate'
+                                GROUP BY flight_id 
+                                HAVING COUNT(*) > 1
+                            ) AS duplicates
+                        )
+                        AND flight_date BETWEEN '$startDate' AND '$endDate'
+                    ");
+
+                    DB::commit();
+                } catch (\Exception $e) {
+                    DB::rollback();
+                    throw $e;
+                }
             //Insert Or Update in Flight Sequence Begin
         }
     }
@@ -8925,6 +8967,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
 if (!function_exists('futureFlightSequenceByFlightNumber')) {
     function futureFlightSequenceByFlightNumber()
     {
+        set_time_limit(500);
         \App\Models\Admin\SequenceFlag::where('id', 1)->update(['sequence_flag' => 0]);
         $startDate = Carbon::now()->addDays(2)->format('Y-m-d');
         $endDate = Carbon::now()->addDays(2 + 30)->format('Y-m-d');
@@ -9197,74 +9240,85 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
             //Insert Or Update in Flight Sequence Begin
                 DB::beginTransaction();
                 try {
+                    $updateData = [];
+                    $insertData = [];
+                    $existingFlights = FlightSequences::whereIn('flight_id', array_map(function($flight) {
+                        return trim($flight['id']);
+                    }, $records))->pluck('flight_id')->toArray();
+                    
                     foreach ($records as $flight) {
                         $flight_date = Carbon::parse($flight['scheduled_departure_time'])->format('Y-m-d');
+                        $flightData = [
+                            'flight_id' => trim($flight['id']),
+                            'paired_id' => $flight['paired_id'] ?? null,
+                            'airline_id' => $flight['airline_id'],
+                            'flight_date' => $flight_date,
+                            'flight_day' => $flight['flight_day'],
+                            'flight_info' => $flight['flight_info'],
+                            'scheduled_departure_time' => $flight['scheduled_departure_time'],
+                            'scheduled_arrival_time' => $flight['scheduled_arrival_time'],
+                            'arrival_airport_id' => $flight['arrival_airport_id'],
+                            'departure_airport_id' => $flight['departure_airport_id'],
+                            'aircraft_type_id' => $flight['aircraft_type_id'],
+                            'aircraft_id' => $flight['aircraft_id'],
+                            'row' => $flight['row'],
+                            'column' => $flight['col'],
+                            'updated_at' => now(),
+                        ];
                         
-                        FlightSequences::updateOrCreate(
-                            ['flight_id' => $flight['id']], // Find by this key
-                            [
-                                'paired_id' => $flight['paired_id'] ?? null,
-                                'airline_id' => $flight['airline_id'],
-                                'flight_date' => $flight_date,
-                                'flight_day' => $flight['flight_day'],
-                                'flight_info' => $flight['flight_info'],
-                                'scheduled_departure_time' => $flight['scheduled_departure_time'],
-                                'scheduled_arrival_time' => $flight['scheduled_arrival_time'],
-                                'arrival_airport_id' => $flight['arrival_airport_id'],
-                                'departure_airport_id' => $flight['departure_airport_id'],
-                                'aircraft_type_id' => $flight['aircraft_type_id'],
-                                'aircraft_id' => $flight['aircraft_id'],
-                                'row' => $flight['row'],
-                                'column' => $flight['col'],
-                            ]
-                        );
+                        if (in_array(trim($flight['id']), $existingFlights)) {
+                            // Records to update
+                            $updateData[] = $flightData;
+                        } else {
+                            // Records to insert
+                            $flightData['created_at'] = now();
+                            $insertData[] = $flightData;
+                        }
                     }
+                    
+                    // Perform bulk insert for new records
+                    if (!empty($insertData)) {
+                        FlightSequences::insert($insertData);
+                    }
+                    
+                    // Perform bulk updates for existing records
+                    foreach ($updateData as $item) {
+                        $flightId = $item['flight_id'];
+                        unset($item['flight_id']); // Remove primary key from update data
+                        FlightSequences::where('flight_id', $flightId)->update($item);
+                    }
+                    
                     spacesNew($startDate, $endDate);
 
+                    DB::statement("
+                        DELETE FROM flight_sequences 
+                        WHERE id NOT IN (
+                            SELECT MAX(id) 
+                            FROM (
+                                SELECT id 
+                                FROM flight_sequences
+                                WHERE flight_date BETWEEN '$startDate' AND '$endDate'
+                            ) AS fs
+                            GROUP BY flight_id
+                        )
+                        AND flight_id IN (
+                            SELECT flight_id 
+                            FROM (
+                                SELECT flight_id 
+                                FROM flight_sequences 
+                                WHERE flight_date BETWEEN '$startDate' AND '$endDate'
+                                GROUP BY flight_id 
+                                HAVING COUNT(*) > 1
+                            ) AS duplicates
+                        )
+                        AND flight_date BETWEEN '$startDate' AND '$endDate'
+                    ");
+                    
                     DB::commit();
                 } catch (\Exception $e) {
                     DB::rollback();
                     throw $e;
                 }
-
-                /*foreach ($records as $key => $flight) {
-                    $existFs = FlightSequences::where('flight_id', $flight['id'])->first();
-                    $flight_date = Carbon::parse($flight['scheduled_departure_time'])->format('Y-m-d');
-                    if (!empty($existFs)) {
-                        $existFs->update([
-                            'paired_id' => $flight['paired_id'] ?? null,
-                            'airline_id' => $flight['airline_id'],
-                            'flight_date' => $flight_date,
-                            'flight_day' => $flight['flight_day'],
-                            'flight_info' => $flight['flight_info'],
-                            'scheduled_departure_time' => $flight['scheduled_departure_time'],
-                            'scheduled_arrival_time' => $flight['scheduled_arrival_time'],
-                            'arrival_airport_id' => $flight['arrival_airport_id'],
-                            'departure_airport_id' => $flight['departure_airport_id'],
-                            'aircraft_type_id' => $flight['aircraft_type_id'],
-                            'aircraft_id' => $flight['aircraft_id'],
-                            'row' => $flight['row'],
-                            'column' => $flight['col'],
-                        ]);
-                    } else {
-                        FlightSequences::create([
-                            'flight_id' => $flight['id'],
-                            'paired_id' => $flight['paired_id'] ?? null,
-                            'airline_id' => $flight['airline_id'],
-                            'flight_date' => $flight_date,
-                            'flight_day' => $flight['flight_day'],
-                            'flight_info' => $flight['flight_info'],
-                            'scheduled_departure_time' => $flight['scheduled_departure_time'],
-                            'scheduled_arrival_time' => $flight['scheduled_arrival_time'],
-                            'arrival_airport_id' => $flight['arrival_airport_id'],
-                            'departure_airport_id' => $flight['departure_airport_id'],
-                            'aircraft_type_id' => $flight['aircraft_type_id'],
-                            'aircraft_id' => $flight['aircraft_id'],
-                            'row' => $flight['row'],
-                            'column' => $flight['col'],
-                        ]);
-                    }
-                }*/
             //Insert Or Update in Flight Sequence Begin
         }
     }

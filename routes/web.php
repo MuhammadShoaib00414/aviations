@@ -117,7 +117,7 @@ use Illuminate\Http\Request;
     });
 
 Route::get('flight-aware', function () {
-    
+
     updateFlightStackDataApi(50606);
     getFlightData(307);
     die();
@@ -704,6 +704,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('otp-station-data', [OTPNetworkController::class, 'filterOTPStationData']);
 
         Route::get('/otp-network-report', [OTPNetworkController::class, 'otpNetworkReport'])->name('otp-network-report');
+        Route::get('otp-network-data', [OTPNetworkController::class, 'filterOTPNetworkData']);
 
 
         Route::resource('otpnetwork', OTPNetworkController::class);
@@ -2035,7 +2036,7 @@ Route::get('test', function () {
                 } else {
                     $data['alpha_code'] = $flight_delay->delay_code; // If it's alphanumeric
                 }
-                \App\Models\Admin\DelayCode::create($data);    
+                \App\Models\Admin\DelayCode::create($data);
             }
         } else {
             $flight_delay->forceDelete();
