@@ -1607,53 +1607,36 @@ class ScrapperController extends Controller
 
             $update_data[$flag] =   $status;
 
+            //Call Sign Details
+            $fn_update = [];
+                if (isset($result['call_sign'])) {
+                    $fn_update['call_sign'] =   $result['call_sign'];
+                    $update_data['call_sign'] = $result['call_sign'];
+                    $history_data['call_sign'] = $result['call_sign'];
+                    $history_data['old_call_sign'] = $flight_q->call_sign;
+                }
+                if (isset($result['gate'])) {
+                    $update_data['gate'] = $result['gate'];
+                    $history_data['gate'] = $result['gate'];
+                    $history_data['old_gate'] = $flight_q->gate;
+                }
+                if (isset($result['gate_dep'])) {
+                    $update_data['gate_dep'] = $result['gate_dep'];
+                    $history_data['gate_dep'] = $result['gate_dep'];
+                    $history_data['old_gate_dep'] = $flight_q->gate_dep;
+                }
+                if (isset($result['hex'])) {
+                    $fn_update['hex'] =   $result['hex'];
+                    $update_data['hex'] = $result['hex'];
+                    $history_data['hex'] = $result['hex'];
+                    $history_data['old_hex'] = $flight_q->hex;
+                }
+            if (count($fn_update) > 0) {
+                FlightNumber::where('id',$flight_q->master_id)->update($fn_update);
+            }
+            //Call Sign Details
+
             $flight_q->update($update_data);
-            // $flight_q->update([$flag => $status]);
-
-            // if($flight_id_hex) {
-            //     $flightRadarUrl = 'https://data-live.flightradar24.com/clickhandler/?version=1.5&flight='.$flight_id_hex;
-            //     $response       = Http::get($flightRadarUrl);
-            //     if($response->successful()) {
-            //         $response_object = $response->object();
-            //         $new_callsign = $response_object->identification->callsign ?? "";
-            //         $new_gate1 = $response_object->airport->origin->info->gate ?? "";
-            //         $new_gate2 = $response_object->airport->destination->info->gate ?? "";
-            //         $new_hex = $response_object->aircraft->hex ?? "";
-
-            //         if($new_callsign) {
-            //             $update_data['call_sign'] = $new_callsign;
-
-            //             $history_data['call_sign'] = $new_callsign;
-            //             $history_data['old_call_sign'] = $flight_q->call_sign;
-
-            //             $flight_q->update(['call_sign' => $new_callsign]);
-            //         }
-            //         if($new_gate1) {
-            //             $update_data['gate'] = $new_gate1;
-
-            //             $history_data['gate'] = $new_gate1;
-            //             $history_data['old_gate'] = $flight_q->gate;
-
-            //             $flight_q->update(['gate' => $new_gate1]);
-            //         }
-            //         if($new_gate2) {
-            //             $update_data['gate_dep'] = $new_gate2;
-
-            //             $history_data['gate_dep'] = $new_gate2;
-            //             $history_data['old_gate_dep'] = $flight_q->gate_dep;
-
-            //             $flight_q->update(['gate_dep' => $new_gate2]);
-            //         }
-            //         if($new_hex) {
-            //             $update_data['hex'] = $new_hex;
-
-            //             $history_data['hex'] = $new_hex;
-            //             $history_data['old_hex'] = $flight_q->hex;
-
-            //             $flight_q->update(['hex' => $new_hex]);
-            //         }
-            //     }
-            // }
 
             if($history_data) {
                 $history_data['flight_id'] = $flight_id;
