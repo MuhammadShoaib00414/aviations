@@ -126,6 +126,15 @@ class StaffController extends Controller
 
         $canEdit = auth()->user()->can('Staff List');
 
+        $usedLeaves = LocalLeave::where('status', 'Approved')
+            ->groupBy('employee_id')
+            ->selectRaw('employee_id, SUM(total_leave_days) as used_leave_days')
+            ->pluck('used_leave_days', 'employee_id');
+
+
+
+
+
         // Precompute URLs outside loop
         $editRoutes = [];
         $impersonateRoutes = [];
@@ -137,7 +146,14 @@ class StaffController extends Controller
             $deleteRoutes[$employee->id] = route('hr.staff.destroy', $employee->id);
         }
 
-        $data = $employees->map(function ($employee, $key) use ($editRoutes, $impersonateRoutes, $deleteRoutes, $canEdit, $roleLevel) {
+        $data = $employees->map(function ($employee, $key) use ($editRoutes, $impersonateRoutes, $deleteRoutes, $canEdit, $roleLevel, $usedLeaves) {
+
+            $used_leave_days = $usedLeaves[$employee->id] ?? 0;
+            $annual_leave = $employee->annual_leave ?? 0;
+            $remaining_leave = $annual_leave - $used_leave_days;
+            $leave_data = "{$used_leave_days}/{$annual_leave}";
+
+
             $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')));
 
             $picture = "
@@ -185,7 +201,7 @@ class StaffController extends Controller
                 'company_doj' => $employee->company_doj ?? 'N/A',
                 'min_hours' => $employee->min_hours ?? 0,
                 'max_hours' => $employee->max_hours ?? 0,
-                'annual_leave' => $employee->annual_leave ?? 0,
+                'annual_leave' => $leave_data,
                 'actions' => $actionButtons
             ];
         });
