@@ -25,6 +25,7 @@ use App\Models\HRM\RosterServiceClient;
 use App\Models\Admin\AirlineStaffOption;
 use App\Http\Resources\FlightCommModalResource;
 use Illuminate\Support\Facades\View;
+use Maatwebsite\Excel\Facades\Excel;
 
 class TestMail extends Mailable
 {
@@ -174,7 +175,7 @@ class TestMail extends Mailable
         $catering_end = strtotime($pts->catering_end ?? '00:00:00');
         $totalCateringMinute = $catering_end > $catering_start ? ($catering_end - $catering_start) / 60 : 0;
         $totalCateringTime = gmdate('H:i', max(0, $catering_end - $catering_start));
-        $flight->update(['atd_email_send' => 3]);
+        $flight->update(['atd_email_send' => 0]);
         $htmlContent = View::make('email.fhr_report', compact('flight', 'fhr','pts','totalCleaningTime','totalCateringMinute',
                 'totalBoardingTime','inbound_pairing_flight','outbound_pairing_flight'
             ,'totalTimeOnLand','totalFuelingTime','totalLoadingTime','totalUnloadingTime',
@@ -182,8 +183,52 @@ class TestMail extends Mailable
             'totalFuelingMinute','totalLoadingMinute','totalUnloadingMinute','trc','staffs',
              'flight_details','staff_option','airline_operation_type'))->render();
 
+    // return $this->html($htmlContent)
+    //             ->subject('Flight Report');
+    $exportFileName = 'FHR_Report_' . $flight->flight_info . '_' . now()->format('Y-m-d') . '.xlsx';
+    
+    $export = new FlightReportExport([
+        'flight' => $flight,
+        'fhr' => $fhr,
+        'pts' => $pts,
+        'totalCleaningTime' => $totalCleaningTime,
+        'totalCateringMinute' => $totalCateringMinute,
+        'totalBoardingTime' => $totalBoardingTime,
+        'inbound_pairing_flight' => $inbound_pairing_flight,
+        'outbound_pairing_flight' => $outbound_pairing_flight,
+        'totalTimeOnLand' => $totalTimeOnLand,
+        'totalFuelingTime' => $totalFuelingTime,
+        'totalLoadingTime' => $totalLoadingTime,
+        'totalUnloadingTime' => $totalUnloadingTime,
+        'totalCateringTime' => $totalCateringTime,
+        'totalLandMinute' => $totalLandMinute,
+        'totalCleaningMinute' => $totalCleaningMinute,
+        'totalBoardingMinute' => $totalBoardingMinute,
+        'totalFuelingMinute' => $totalFuelingMinute,
+        'totalLoadingMinute' => $totalLoadingMinute,
+        'totalUnloadingMinute' => $totalUnloadingMinute,
+        'trc' => $trc,
+        'staffs' => $staffs,
+        'flight_details' => $flight_details,
+        'staff_option' => $staff_option,
+        'airline_operation_type' => $airline_operation_type,
+        'graphImage' => $data['graphImage'] ?? null
+    ]);
+
+    $tempDir = storage_path('app/temp');
+    if (!file_exists($tempDir)) {
+        mkdir($tempDir, 0755, true);
+    }
+
+    $tempPath = $tempDir . '/' . $exportFileName;
+    Excel::store($export, 'temp/' . $exportFileName);
+
     return $this->html($htmlContent)
-                ->subject('Flight Report');
+        ->subject('Flight Report - ' . $flight->flight_info)
+        ->attach($tempPath, [
+            'as' => $exportFileName,
+            'mime' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ]);
 
         
 

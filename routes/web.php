@@ -169,6 +169,7 @@ Route::get('email-test', function () {
                 'airline_id' => $flight->airline_id,
                 'airport_id' => $handling_airport_id
             ])->first();
+            
 
             if (!empty($EmailNotificationFhr)) {
                 $details = [
