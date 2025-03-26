@@ -1608,7 +1608,9 @@ class ScrapperController extends Controller
             $update_data[$flag] =   $status;
 
             //Call Sign Details
+            $fn_update = [];
                 if (isset($result['call_sign'])) {
+                    $fn_update['call_sign'] =   $result['call_sign'];
                     $update_data['call_sign'] = $result['call_sign'];
                     $history_data['call_sign'] = $result['call_sign'];
                     $history_data['old_call_sign'] = $flight_q->call_sign;
@@ -1624,10 +1626,14 @@ class ScrapperController extends Controller
                     $history_data['old_gate_dep'] = $flight_q->gate_dep;
                 }
                 if (isset($result['hex'])) {
+                    $fn_update['hex'] =   $result['hex'];
                     $update_data['hex'] = $result['hex'];
                     $history_data['hex'] = $result['hex'];
                     $history_data['old_hex'] = $flight_q->hex;
                 }
+            if (count($fn_update) > 0) {
+                FlightNumber::where('id',$flight_q->master_id)->update($fn_update);
+            }
             //Call Sign Details
 
             $flight_q->update($update_data);
