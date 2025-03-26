@@ -250,19 +250,20 @@ class StaffReportController extends Controller
 
         $data = $rosterServiceClients->map(function ($rosterServiceClient) {
             // Fetch flight and airline
-            $flight = Flight::find($rosterServiceClient->flight_id);
+            $flight = Flight::where('id', $rosterServiceClient->flight_id)->select('id','flight_info','arrival_airport_id','departure_airport_id','std','atd')->first();
             $flight_number = $flight->flight_info ?? '-';
+            $flight_link = '<a href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
 
-            $airline = Airline::find($rosterServiceClient->airline_id);
+            $airline = Airline::where('id', $rosterServiceClient->airline_id)->select('id','picture')->first();
             $airline_logo_url = $airline ? asset('storage/airline_img/' . $airline->picture) : null;
 
             // Sector details
-            $arrival_airport = Airport::where('id', $flight->arrival_airport_id)->first();
-            $departure_airport = Airport::where('id', $flight->departure_airport_id)->first();
-            $sector = $departure_airport->iata_code . ' - ' . $arrival_airport->iata_code;
+            $arrival_airport = Airport::where('id', $flight->arrival_airport_id)->select('id','iata_code')->first();
+            $departure_airport = Airport::where('id', $flight->departure_airport_id)->select('id','iata_code')->first();
+            $sector = $departure_airport->iata_code.'-'.$arrival_airport->iata_code;
 
             // Fetech Service Type
-            $slaService = AirlineSlaService::where('id', $rosterServiceClient->sla_id)->first();
+            $slaService = AirlineSlaService::where('id', $rosterServiceClient->sla_id)->select('id','turnaround_service','departure_service','arrival_service','abbr')->first();
             if ($slaService) {
                 if ($slaService->turnaround_service == 1) {
                     $service_type = 'Turnaround';
@@ -280,17 +281,17 @@ class StaffReportController extends Controller
             $atd = $flight && $flight->atd ? date('d-m-y H:i', strtotime($flight->atd)) : '-';
 
             // Fetch Employee Data
-            $employee = Employee::find($rosterServiceClient->employee_id);
+            $employee = Employee::where('id', $rosterServiceClient->employee_id)->select('id','employee_id','first_name','last_name','department_id')->first();
             $staff_number = $employee->employee_id ?? '-';
             $first_name = $employee->first_name ?? '-';
             $last_name = $employee->last_name ?? '-';
 
             // Fetch Department
-            $position = Department::find($employee->department_id);
+            $position = Department::where('id', $employee->department_id)->select('id','name')->first();
             $position_name = $position->name ?? '-';
 
             // Fetch Base
-            $airport = Airport::find($rosterServiceClient->airport_id);
+            $airport = Airport::where('id', $rosterServiceClient->airport_id)->select('id','iata_code')->first();
             if ($airport) {
                 $base = $airport->iata_code ?? '-';
             } else {
@@ -311,7 +312,7 @@ class StaffReportController extends Controller
             return [
                 'airline_id' => $airline->id,
                 'airline_logo' => $airline_logo_url,
-                'flight_number' => $flight_number,
+                'flight_number' => $flight_link,
                 'sector' => $sector,
                 'service_type' => $service_type,
                 'std_type' => 'STD',
@@ -319,9 +320,9 @@ class StaffReportController extends Controller
                 'atd_type' => 'ATD',
                 'atd_date_time' => $atd,
                 'staff_number' => $staff_number,
-                
-                'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $first_name . '</a>',
-                'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $last_name . '</a>',
+                'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $first_name . '</a>',
+
+                'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $last_name . '</a>',
                 'position' => $position_name,
                 'base' => $base,
                 'service' => $service,

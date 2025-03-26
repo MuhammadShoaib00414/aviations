@@ -199,7 +199,7 @@
                                     </select>
                                 </div>
                             </div>
-                         
+
                         </div>
                         <div class="row">
                             <div class="col-lg-2_5 col-sm-6 mt-4">
@@ -1281,32 +1281,7 @@
 <script>
     $(document).ready(function() {
 
-        //  Field Disable
-        // $('.form-check-input[type="checkbox"]').change(function() {
-        //     var yearChecked = $('#year_checkbox').is(':checked');
-        //     var monthChecked = $('#month_checkbox').is(':checked');
-        //     var periodChecked = $('#period_checkbox').is(':checked');
 
-        //     // If any of Year, Month, or Period checkboxes are checked, disable From and To date fields and their checkboxes
-        //     if (yearChecked || monthChecked || periodChecked) {
-        //         $('#from_checkbox, #to_date').prop('disabled', true);
-        //         $('#from_date').prop('disabled', true);
-        //     } else {
-        //         $('#from_checkbox, #to_date').prop('disabled', false);
-        //         $('#from_date').prop('disabled', false);
-        //     }
-
-        //     var fromChecked = $('#from_checkbox').is(':checked');
-        //     if (fromChecked) {
-        //         // Disable Year, Month, and Period fields and their checkboxes
-        //         $('#year_checkbox, #month_checkbox, #period_checkbox').prop('disabled', true);
-        //         $('#year, #month, #period').prop('disabled', true);
-        //     } else {
-        //         // Enable Year, Month, and Period fields and their checkboxes
-        //         $('#year_checkbox, #month_checkbox, #period_checkbox').prop('disabled', false);
-        //         $('#year, #month, #period').prop('disabled', false);
-        //     }
-        // });
 
         // Reset button click handler
         $('#resetButton').on('click', function() {

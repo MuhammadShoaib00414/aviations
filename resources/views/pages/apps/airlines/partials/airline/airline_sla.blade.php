@@ -253,7 +253,7 @@
             <div class="modal-header darkbluebg text-white py-0 px-2">
                 <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Edit Service
+                    Edit SLA -<span class="service_name"></span>
                 </h5>
                 <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                     aria-label="Close">
@@ -776,7 +776,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        SLA Configuration
+                        SLA Setting - <span id="serviceSettingTitle"></span>
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-toggle="modal"
                         data-bs-target="#editservicesSla">
@@ -3674,17 +3674,14 @@
                     },
                     success: function(data) {
                         fetchedId = data.id;
+                        $('.service_name').text(data.abbr);
+
+
                         $('#serviceId').val(data.id);
                         $('#abbr').val(data.abbr);
                         $('#name').val(data.name);
                         $('input[name="include_all_stations"][value="' + data
                             .include_all_stations + '"]').prop('checked', true);
-
-                        // if(data.arrival_service != 1){
-                        //     $(".arrivalServiceContent").hide();
-                        // } else {
-                        //     $(".arrivalServiceContent").show();
-                        // }
 
                         $('input[name="arrival_service"][value="' + data.arrival_service + '"]')
                             .prop('checked', true);
@@ -3697,9 +3694,6 @@
                         $('input[name="arr_release_time"]').val((data.arr_release_time));
                         $('input[name="arr_release_type"][value="' + data
                             .arr_release_type + '"]').prop('checked', true);
-
-
-
 
                         if (data.has_child === 1) {
                             populateArrivalData(data);
@@ -3721,7 +3715,6 @@
                             .dep_report_type + '"]').prop('checked', true);
                         $('input[name="dep_release_type"][value="' + data
                             .dep_release_type + '"]').prop('checked', true);
-
 
 
                         $('input[name="turnaround_service"][value="' + data.turnaround_service +
@@ -4310,6 +4303,10 @@
 
             // When Click On Service Setting
             $(document).on('click', '.serviceSetting', function() {
+
+                let serviceName = $(".service_name").text().trim();
+                $("#serviceSettingTitle").text(serviceName);
+
                 var serviceType = "";
                 if ($(this).hasClass("arrival")) {
                     serviceType = "arrival";
@@ -4343,6 +4340,8 @@
                         success: function(response) {
                             $("#editservicesSla").modal("hide");
                             resetFields();
+
+
 
                             $("#update_service").val('update');
 
@@ -4643,6 +4642,7 @@
                             }
                             $("#airline_sla_service_id").val(airline_sla_service_id);
                             $("#serviceSettingModal").modal('show');
+
                         }
                     });
                 } else {

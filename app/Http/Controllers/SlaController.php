@@ -60,6 +60,8 @@ class SlaController extends Controller
                 if ($row->has_child == 1 && !empty($row->child_service_data)) {
                     $childData = json_decode($row->child_service_data, true);
 
+//                    dd($childData);
+
 
                     if (isset($childData['arrival']) && is_array($childData['arrival'])) {
                         foreach ($childData['arrival'] as $index => $childService) {
@@ -67,7 +69,7 @@ class SlaController extends Controller
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_' . $index; // Create a unique identifier
                             $childRow->name = $row->name . ' (Child ' . ($index + 1) . ')';
-                            $childRow->type = 'Default';
+                            $childRow->type = $row->type;
                             $childRow->has_child = 0; // Prevent infinite recursion
 
                             // Set arrival service attributes from child data
@@ -87,7 +89,7 @@ class SlaController extends Controller
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_dep_' . $index; // Create a unique identifier
                             $childRow->name = $row->name . ' (Child Departure ' . ($index + 1) . ')';
-                            $childRow->type = 'Child';
+                            $childRow->type = $row->type;
                             $childRow->has_child = 0; // Prevent infinite recursion
 
                             // Set departure service attributes from child data
@@ -107,7 +109,7 @@ class SlaController extends Controller
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_turn_' . $index; // Create a unique identifier
                             $childRow->name = $row->name . ' (Child Turnaround ' . ($index + 1) . ')';
-                            $childRow->type = 'Child';
+                            $childRow->type = $row->type;
                             $childRow->has_child = 0; // Prevent infinite recursion
 
                             // Set turnaround service attributes from child data
@@ -120,8 +122,89 @@ class SlaController extends Controller
                             $processedData[] = $childRow;
                         }
                     }
+
+
+
+                    // Add this block in the child service processing section
+                    if (isset($childData['wide_body']) && is_array($childData['wide_body'])) {
+                        foreach ($childData['wide_body'] as $index => $childService) {
+                            // Create a clone of parent with child data
+                            $childRow = clone $row;
+                            $childRow->id = $row->id . '_child_wide_body_' . $index; // Create a unique identifier
+                            $childRow->name = $row->name . ' (Wide Body Child ' . ($index + 1) . ')';
+                            $childRow->type = $row->type;
+                            $childRow->has_child = 0; // Prevent infinite recursion
+
+
+
+                            // Set wide body service attributes from child data
+                            $childRow->wide_body_staff_req = $childService['staff_req'] ?? null;
+                            $childRow->wide_body_report_time = $childService['report_time'] ?? null;
+                            $childRow->wide_body_report_type = $childService['report_type'] ?? null;
+                            $childRow->wide_body_release_time = $childService['release_time'] ?? null;
+                            $childRow->wide_body_release_type = $childService['release_type'] ?? null;
+
+                            $processedData[] = $childRow;
+                        }
+                    }
+
+                    if (isset($childData['narrow_body']) && is_array($childData['narrow_body'])) {
+                        foreach ($childData['narrow_body'] as $index => $childService) {
+                            $childRow = clone $row;
+                            $childRow->id = $row->id . '_child_narrow_body_' . $index;
+                            $childRow->name = $row->name . ' (Narrow Body Child ' . ($index + 1) . ')';
+                            $childRow->type = $row->type;
+                            $childRow->has_child = 0;
+
+                            $childRow->narrow_body_staff_req = $childService['staff_req'] ?? null;
+                            $childRow->narrow_body_report_time = $childService['report_time'] ?? null;
+                            $childRow->narrow_body_report_type = $childService['report_type'] ?? null;
+                            $childRow->narrow_body_release_time = $childService['release_time'] ?? null;
+                            $childRow->narrow_body_release_type = $childService['release_type'] ?? null;
+
+                            $processedData[] = $childRow;
+                        }
+                    }
+
+                    if (isset($childData['Aircraft']) && is_array($childData['Aircraft'])) {
+                        foreach ($childData['Aircraft'] as $index => $childService) {
+                            $childRow = clone $row;
+                            $childRow->id = $row->id . '_child_Aircraft_' . $index;
+                            $childRow->name = $row->name . ' (Aircraft Child ' . ($index + 1) . ')';
+                            $childRow->type = $row->type;
+                            $childRow->has_child = 0;
+
+                            $childRow->Aircraft_staff_req = $childService['staff_req'] ?? null;
+                            $childRow->Aircraft_body_report_time = $childService['report_time'] ?? null;
+                            $childRow->Aircraft_body_report_type = $childService['report_type'] ?? null;
+                            $childRow->Aircraft_body_release_time = $childService['release_time'] ?? null;
+                            $childRow->Aircraft_body_release_type = $childService['release_type'] ?? null;
+
+                            $processedData[] = $childRow;
+                        }
+                    }
+
+                    if (isset($childData['booked_load']) && is_array($childData['booked_load'])) {
+                        foreach ($childData['booked_load'] as $index => $childService) {
+                            $childRow = clone $row;
+                            $childRow->id = $row->id . '_child_booked_load_' . $index;
+                            $childRow->name = $row->name . ' (Book Load Child ' . ($index + 1) . ')';
+                            $childRow->type = $row->type;
+                            $childRow->has_child = 0;
+
+                            $childRow->booked_load_staff_req = $childService['staff_req'] ?? null;
+                            $childRow->booked_load_report_time = $childService['report_time'] ?? null;
+                            $childRow->booked_load_report_type = $childService['report_type'] ?? null;
+                            $childRow->booked_load_release_time = $childService['release_time'] ?? null;
+                            $childRow->booked_load_release_type = $childService['release_type'] ?? null;
+
+                            $processedData[] = $childRow;
+                        }
+                    }
                 }
             }
+
+//            dd($processedData);
 
 
 
