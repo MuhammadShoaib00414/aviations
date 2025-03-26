@@ -1576,6 +1576,15 @@ class ScrapperController extends Controller
                 }
             }
 
+            if (isset($result['hex'])) {
+                $update_data['hex'] = $result['hex'];
+                $history_data['hex'] = $result['hex'];
+                $history_data['old_hex'] = $flight_q->hex;
+                if (!empty($aircraft)) {
+                    $aircraft->update(['hex_code' => $result['hex']]);
+                }
+            }
+
             if(!empty($result['aircraft'])) {
                 $aircraft_type = AircraftType::where('airline_id', $flight_q->airline_id)
                                 ->where(function($q) use ($result){
@@ -1600,7 +1609,6 @@ class ScrapperController extends Controller
                 }
 
                 if (!empty($aircraft_type) && !empty($aircraft) && (empty($aircraft->aircraft_type_id) || is_null($aircraft->aircraft_type_id))) {
-                    \Log::info("Update Aircraft Type ID". $aircraft_type->id." against Aircraft ".$aircraft->name);
                     $aircraft->update(['aircraft_type_id' => $aircraft_type->id]);
                 }
             }
@@ -1625,12 +1633,7 @@ class ScrapperController extends Controller
                     $history_data['gate_dep'] = $result['gate_dep'];
                     $history_data['old_gate_dep'] = $flight_q->gate_dep;
                 }
-                if (isset($result['hex'])) {
-                    $fn_update['hex'] =   $result['hex'];
-                    $update_data['hex'] = $result['hex'];
-                    $history_data['hex'] = $result['hex'];
-                    $history_data['old_hex'] = $flight_q->hex;
-                }
+                
             if (count($fn_update) > 0) {
                 FlightNumber::where('id',$flight_q->master_id)->update($fn_update);
             }

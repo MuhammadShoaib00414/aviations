@@ -25,7 +25,6 @@ class FlightNumber extends Model
         'sta',
         'paired_id',
         'call_sign',
-        'hex',
         'bound',
         'cs',
         'duration',
