@@ -1341,7 +1341,7 @@
                                     <div class="col-sm-12 d-flex mt-4">
                                         <label class="w-250px">Attachment</label>
                                         <div class="input-group">
-                                            <input type="file" autocomplete="off" class="input rounded h-25px"
+                                            <input type="file" autocomplete="off" class="input rounded"
                                                 value="" name="attachment">
                                         </div>
                                     </div>
@@ -1440,9 +1440,6 @@
                 </div>
                 <div class="modal-body">
                     <img id="documentImage" src="" alt="Document" class="img-fluid">
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Close</button>
                 </div>
             </div>
         </div>

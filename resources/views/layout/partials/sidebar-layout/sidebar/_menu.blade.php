@@ -594,7 +594,7 @@
         @endphp -->
     </div>
 </div>
-@php
+ @php
 }
 @endphp
 
