@@ -35,10 +35,6 @@
         #tabreports .select2-container--bootstrap5 .select2-selection__clear {
             right: 1rem !important;
         }
-
-        .ms-options-wrap>.ms-options {
-            width: 300px !important;
-        }
         .w-130px{
             width: 130px;
         }

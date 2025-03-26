@@ -39,7 +39,7 @@
     </div>
     <div class="row">
         <div class="col ms-0 searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
+            <div class="d-flex align-items-center position-relative my-1 mt-3">
 
                     @can('Delay Codes Create')
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
@@ -196,15 +196,6 @@
                         <div class="col-sm-12 d-flex mt-2">
                             <label class=" w-200px">Airline</label>
                             <div class="input-group">
-                                {{-- <input list="airlineDatalistdelay" name="airlines_delay" id="airlines_delay"
-                                    class="input rounded" placeholder="Select Airline" />
-                                <datalist id="airlineDatalistdelay">
-                                    @foreach ($airlines as $airline)
-                                        <option data-id="{{ $airline->id }}">
-                                            {{ $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name }}
-                                        </option>
-                                    @endforeach
-                                </datalist> --}}
                                 <select class="input rounded h-25px" id="airlines_delay" name="airlines_delay">
                                     <option value="" selected disabled>Select airline</option>
                                     @foreach ($airlines as $airline)
@@ -216,22 +207,9 @@
                                 </select>
                             </div>
                         </div>
-                        <!-- <div class="col-sm-12 d-flex mt-2">
-                            <label class=" w-200px">Delay Codes</label>
-                            <div class="input-group">
-                                <select id="delayCodeGroupsDropdown" name="delay_code_group" type="text"
-                                    class="input rounded h-25px">
-                                    <option value="">Select Delay Codes</option>
-                                    @foreach ($delayCodeGroups as $group)
-<option value="{{ $group->id }}">{{ $group->group_name }}</option>
-@endforeach
-                        </select>
-
-                    </div>
-                </div> -->
                         <div class="col-sm-12 d-flex mt-2">
                             <label style="width:217px">Delay Codes</label>
-                            <div class="input-group d-flex">
+                            <div class="input-group d-flex delay">
                                 <select id="delayCodeGroupsDropdown" name="delay_code_group_id"
                                     class="input rounded h-25px">
                                     <option value="">Select Delay Codes</option>
@@ -252,24 +230,6 @@
                                 </a>
                             </div>
                         </div>
-                        <!-- <div class="col-sm-12 d-flex mt-2">
-                            <label class=" w-200px">New Group</label>
-                            <div class="input-group">
-                                <input required="" type="text" id="newGroup" name="new_group"
-                                    name="numeric_code" autocomplete="off" class="input rounded">
-
-                            </div>
-                        </div>
-
-                        <div class="col-sm-12 d-flex mt-2">
-                            <label class=" w-200px">New Group (Local)</label>
-                            <div class="input-group">
-                                <input required="" type="text" id="newGroupLocal" name="new_group_local"
-                                    name="numeric_code" autocomplete="off" class="input rounded">
-
-                            </div>
-                        </div> -->
-
                         <div class="col-sm-12 d-flex mt-2">
                             <label class=" w-200px">Email Notification</label>
                             <div class="input-group">
@@ -384,7 +344,7 @@
                         <!-- Delay Codes Dropdown -->
                         <div class="col-sm-12 d-flex mt-2">
                             <label style="width:217px">Delay Codes</label>
-                            <div class="input-group">
+                            <div class="input-group delay">
                                 <select id="editdelayCodeGroupsDropdown" name="editdelay_code_group"
                                     class="input rounded h-25px">
                                     <option value="">Select Delay Codes</option>
@@ -467,6 +427,10 @@
         <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script> --}}
         <script>
             $(document).ready(function() {
+                $('#delayCodeGroupsDropdown, #emailNotificationGroupsDropdown,#editdelayCodeGroupsDropdown, #editemailNotificationGroupsDropdown').select2({
+                dropdownAutoWidth: true,
+                width: '100%'
+            });
                 $('#airlines_delay').select2({
                     dropdownParent: $("#addnewdelaymodal1"),
                     parentDropdown: true,
