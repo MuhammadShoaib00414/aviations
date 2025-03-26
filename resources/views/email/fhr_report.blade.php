@@ -357,7 +357,28 @@
                 | Airport: <strong>{{ $flight->departureAirport->iata_code ?? '' }}</strong>
             </div>
         </div>
+        <div class="col-2">
+            @if ($flight && $flight->airline->picture)
+                <img class="logo-img w-125px" src="{{ asset('storage/airline_img/' . $flight->airline->picture) }}"
+                    alt="{{ $flight->airline->name }}">
+            @endif
+        </div>
+        @php
+            $logo = \App\Models\ClientConfiguration::first();
+        @endphp
+        <div class="col-2 text-end">
+            <div class="d-flex align-items-end justify-content-end flex-column">
+                <div class="fw-bold fs-5">
+                    <!-- <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
+                        class="mh-70px mw-150px"> -->
+                     <img src="{{ asset('storage/uploads/sample/logo_gsrm.png') }}" height="50px"> 
+                </div>
+                <div class="redTime fs-2 fw-semibold">
+                    GSRM
+                </div>
 
+            </div>
+        </div>
         <div class="row">
             <div class="col-lg-5 col-sm-12">
                 <div class="section min-h-300px">

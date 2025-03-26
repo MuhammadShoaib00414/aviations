@@ -110,7 +110,11 @@ class Employee extends Model
         return $this->belongsTo(Position::class, 'report_id');
     }
 
-
+    public function staffAirlineServices()
+    {
+        return $this->hasMany(StaffAirlineSla::class, 'staff_id');
+    }
+    
     public function documents()
     {
         return $this->hasMany('App\Models\EmployeeDocument', 'employee_id', 'employee_id')->get();
