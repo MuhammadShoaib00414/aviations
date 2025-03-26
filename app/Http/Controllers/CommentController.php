@@ -209,20 +209,17 @@ public function getComments(Request $request)
 
 public function updateStatus(Request $request, $id)
 {
-    $request->validate([
-        'status' => 'required|string|in:Done,Pending,In process',
-    ]);
-    
     $comment = Comment::findOrFail($id);
-    $comment->status = $request->status;
+
+    $fieldsToUpdate = ['resource_name', 'assigned_by', 'status'];
     
-    if ($request->status === 'Done') {
-        $comment->completed_date = now()->toDateString(); 
+    foreach ($fieldsToUpdate as $field) {
+        if ($request->filled($field)) {
+            $comment->$field = $request->$field;
+        }
     }
     
     $comment->save();
-
-
 
     return response()->json(['message' => 'Status updated successfully.']);
 }

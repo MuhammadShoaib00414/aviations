@@ -814,6 +814,22 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
             $(document).ready(function() {
+                let isTableInitailized = false;
+                $('a[href="#TrainingsandOfficeDuties"]').on('shown.bs.tab', function() {
+                    if (!isTableInitailized) {
+                        isTableInitailized = true;
+                        // console.log("clicked")
+                        if ($.fn.DataTable.isDataTable('#rosterTable')) {
+                            $('#rosterTable').DataTable().destroy();
+                        }
+                        getEquipmentDetails();
+                    }
+                });
+
+            function getEquipmentDetails() {
+                if ($.fn.DataTable.isDataTable('#rosterTable')) {
+                            $('#rosterTable').DataTable().destroy();
+                        }
                 $('#rosterTable').DataTable({
                     processing: true,
                     searching: true,
@@ -907,7 +923,10 @@
                         }
                     ]
                 });
+            };
+
             });
+            
         </script>
         <script>
             $('#airline_id').select2({
