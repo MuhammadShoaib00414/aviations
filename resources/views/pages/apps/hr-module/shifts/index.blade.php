@@ -74,8 +74,8 @@
                                     <button class="editBtn rounded-start w-45px" data-bs-toggle="modal"
                                         data-id="{{ $shift->id }}" data-name="{{ $shift->shift_name }}"
                                         data-type="{{ $shift->shift_type }}"
-                                        data-start="{{ \Carbon\Carbon::parse($shift->start_time)->format('Y-m-d H:i') }}"
-                                        data-end="{{ \Carbon\Carbon::parse($shift->end_time)->format('Y-m-d H:i') }}">
+                                        data-start="{{ \Carbon\Carbon::parse($shift->start_time)->format('H:i') }}"
+                                        data-end="{{ \Carbon\Carbon::parse($shift->end_time)->format('H:i') }}">
                                         Edit
                                     </button>
                                 @endcan
@@ -197,6 +197,11 @@
                     $('#shiftForm')[0].reset(); // Clear the form
                     $('#shift_id').val(''); // Clear hidden shift ID input
                     $('#submitShift').text('Save'); // Set button text
+                });
+                $('#addNewShift').on('hidden.bs.modal', function() {
+                    // console.log('addNewShift');
+                    $('#shiftForm')[0].reset(); // Clear the form
+
                 });
 
                 // When clicking the "Edit" button

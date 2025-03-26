@@ -323,11 +323,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/upload-document', [AssetsController::class, 'uploadDocument'])->name('upload.document');
     Route::post('/edit-document', [AssetsController::class, 'updateDocument'])->name('edit.document');
     Route::post('/update-document', [AssetsController::class, 'updateEDocument'])->name('update.document');
-    Route::delete('/asset-assignment/{id}/delete-document', [AssetsController::class, 'deleteDocument'])->name('asset.assignment.delete.documentE');
+    Route::delete('/asset-assignment/{id}/delete-document', [AssetsController::class, 'deleteDocument'])->name('asset.assignment.delete.document');
 
     Route::post('/upload-documentE', [AssetsController::class, 'uploadDocumentE'])->name('upload.documentE');
     Route::post('/edit-documentE', [AssetsController::class, 'updateDocumentE'])->name('edit.documentE');
-    //Route::delete('/asset-assignment/{id}/delete-documentE', [AssetsController::class, 'deleteDocumentE'])->name('asset.assignment.delete.documentE');
+    Route::delete('/asset-assignment/{id}/delete-documentE', [AssetsController::class, 'deleteDocumentE'])->name('asset.assignment.delete.documentE');
 
 
     Route::post('/return-Form', [AssetsController::class, 'returnform'])->name('return.Form');
@@ -1073,7 +1073,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // For BulkChange
         Route::post('/aircraf/bulk-change', [AircraftController::class, 'applyBulkChange'])->name('bulk-change')->middleware('can:Bulk Change Create');
-        //  Route::get('/aircraft-bulk-delete', [AircraftController::class, 'aircraftBulkDelete'])->name('bulk-change')->middleware('can:Bulk Change View');
+         Route::get('/aircraft-bulk-delete', [AircraftController::class, 'aircraftBulkDelete'])->name('bulk-change-delete')->middleware('can:Bulk Change View');
         Route::delete('/aircraft/delete/{id}', [AircraftController::class, 'delete'])->name('aircraft.delete')->middleware('can:Aircraft Registration Delete');
         // Show Flight
         Route::get('/admin/aircraft_registration/show-flight/{id}', [AircraftController::class, 'aircraftShowFlight'])->name('aircraftShowFlight')->middleware('can:Show Flight View');

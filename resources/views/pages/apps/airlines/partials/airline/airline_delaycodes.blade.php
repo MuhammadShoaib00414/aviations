@@ -1,4 +1,8 @@
-<link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+<style>
+    .delay .select2{
+width: 91% !important;
+    }
+</style>
 <div class="row">
     <div class="col ms-0 searchCol">
         @can('Airline Detail Delay Codes Create')
@@ -164,23 +168,9 @@
 
                         </div>
                     </div>
-                    <!-- <div class="col-sm-12 d-flex mt-2">
-                            <label class=" w-200px">Airline</label>
-                            <div class="input-group">
-                                <input list="airlineDatalistdelay" name="airlines_delay" id="airlines_delay"
-                                    class="input rounded" placeholder="Select Airline" />
-                                <datalist id="airlineDatalistdelay">
-                                    @foreach ($airlines as $airline)
-<option data-id="{{ $airline->id }}">{{ $airline->icao }} |
-                                            {{ $airline->iata }} | {{ $airline->name }}</option>
-@endforeach
-                                </datalist>
-
-                            </div>
-                        </div> -->
                     <div class="col-sm-12 d-flex mt-2">
                         <label class="w-200px">Delay Codes</label>
-                        <div class="input-group">
+                        <div class="input-group delay">
                             <select id="delayCodeGroupsDropdown" name="delay_code_group_id"
                                 class="input rounded h-25px w-285px">
                                 <option value="">Select Delay Codes</option>
@@ -188,7 +178,7 @@
                                     <option value="{{ $group->id }}">{{ $group->group_name }}</option>
                                 @endforeach
                             </select>
-                            <button type="button" class=" bg-transparent border-0 pe-0" id="openNewGroupModal">
+                            <button type="button" class="bg-transparent border-0 pe-0" id="openNewGroupModal">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                     <path
                                         d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
@@ -200,38 +190,18 @@
                         </div>
                     </div>
 
-                    <!-- <div class="col-sm-12 d-flex mt-2">
-                            <label class=" w-200px">New Group</label>
-                            <div class="input-group">
-                                <input required="" type="text" id="newGroup" name="new_group"
-                                    name="numeric_code" autocomplete="off" class="input rounded">
-
-                            </div>
-                        </div>
-
-                        <div class="col-sm-12 d-flex mt-2">
-                            <label class=" w-200px">New Group (Local)</label>
-                            <div class="input-group">
-                                <input required="" type="text" id="newGroupLocal" name="new_group_local"
-                                    name="numeric_code" autocomplete="off" class="input rounded">
-
-                            </div>
-                        </div> -->
-
                     <div class="col-sm-12 d-flex mt-2">
-                        <label class=" w-200px">Email Notification</label>
+                        <label class="w-200px">Email Notification</label>
                         <div class="input-group">
                             <select id="emailNotificationGroupsDropdown" name="email_notification_group_id"
-                                type="text" class="input rounded h-25px">
+                                class="input rounded h-25px">
                                 <option value="" disabled selected>Select Email Notification</option>
                                 @foreach ($emailNotificationGroups as $group)
                                     <option value="{{ $group->id }}">{{ $group->group_name }}</option>
                                 @endforeach
                             </select>
-
                         </div>
                     </div>
-
                 </div>
             </div>
             <div class="modal-footer">
@@ -341,7 +311,7 @@
                     <!-- Delay Codes Dropdown -->
                     <div class="col-sm-12 d-flex mt-2">
                         <label class="w-200px">Delay Codes</label>
-                        <div class="input-group">
+                        <div class="input-group delay">
                             <select id="editdelayCodeGroupsDropdown" name="editdelay_code_group"
                                 class="input rounded h-25px w-285px">
                                 <option value="">Select Delay Codes</option>
@@ -349,7 +319,7 @@
                                     <option value="{{ $group->id }}">{{ $group->group_name }}</option>
                                 @endforeach
                             </select>
-                            <button type="button" class=" bg-transparent border-0 pe-0" id="openNewGroupModalEdit">
+                            <button type="button" class="bg-transparent border-0 pe-0" id="openNewGroupModalEdit">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                     <path
                                         d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
@@ -358,7 +328,6 @@
                                     <path d="M12 16V8" stroke-width="1.5"></path>
                                 </svg>
                             </button>
-
                         </div>
                     </div>
                     <!-- Email Notification Group Dropdown -->
@@ -393,6 +362,10 @@
     <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script> --}}
     <script>
         $(document).ready(function() {
+            $('#delayCodeGroupsDropdown, #emailNotificationGroupsDropdown,#editdelayCodeGroupsDropdown, #editemailNotificationGroupsDropdown').select2({
+                dropdownAutoWidth: true,
+                width: '100%'
+            });
             $('#editnewGroup').prop('disabled', true);
 
             $('#editdelayCodeGroupsDropdown').change(function() {
