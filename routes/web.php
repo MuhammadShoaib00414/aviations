@@ -1149,6 +1149,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::post('/save-flight-data', [RosterController::class, 'saveFlightData'])->name('saveFlightData');
         Route::post('/assign-employee', [RosterController::class, 'assignEmployee'])->name('assignEmployee');
+        Route::post('/assign-employeeDrag', [RosterController::class, 'assignEmployeeDrag'])->name('assignEmployeeDrag');
         Route::post('/assign-service-employee', [RosterController::class, 'assignServiceEmployee'])->name('assignServiceEmployee');
         Route::post('/remove-employee-service', [RosterController::class, 'removeEmployeeService'])->name('removeEmployeeService');
 
