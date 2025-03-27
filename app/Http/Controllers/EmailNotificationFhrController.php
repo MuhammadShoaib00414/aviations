@@ -34,8 +34,12 @@ class EmailNotificationFhrController extends Controller
                 ->addIndexColumn()
                 ->addColumn('airline_logo', function ($row) {
                     if ($row->airline && file_exists(public_path('storage/airline_img/' . $row->airline->icao . '.png'))) {
-                        return '<img src="' . asset('storage/airline_img/' . $row->airline->icao . '.png') . '" width="100px">';
-                    }
+                        return $row->airline && isset($row->airline->icao)
+                        ? '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->airline_id]) . '">
+                            <img src="' . asset('storage/airline_img/' . $row->airline->icao . '.png') . '" width="100px">
+                          </a>'
+                        : 'N/A';
+                                        }
                     return '';
                 })
                 ->addColumn('emails', function ($row) {
