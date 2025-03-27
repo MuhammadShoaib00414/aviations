@@ -30,18 +30,17 @@ class UpdateMissingDataFlightAware extends Command
      */
     public function handle()
     {
-        $flight = Flight::where('scrapper_failed', 4)
+        $flight = Flight::where('fr_status', 0)
             ->whereNotNull('airline_id')
             // ->where('scheduled_arrival_time', '>=', Carbon::now()->subDays(1)->toDateTimeString())
             ->whereBetween('scheduled_arrival_time', [
-                Carbon::yesterday()->startOfDay()->toDateTimeString(),  // Yesterday 00:00:00
-                Carbon::now()->endOfDay()->toDateTimeString()           // Today 23:59:59
+                Carbon::now()->startOfDay()->toDateTimeString(),           // Today 23:59:59
+                Carbon::now()->endOfDay()->toDateTimeString()
+                // Carbon::tomorrow()->endOfDay()->toDateTimeString()
             ])
             ->whereDoesntHave('sector_ldm')
             ->first();
         if ($flight && function_exists('getFlightDataApi')) {
-            
-            Log::info("Starting Update Missing Data Command using FlightAware API for Flight#" . $flight->id);
             getFlightDataApi($flight->id);
         }
 
