@@ -300,8 +300,16 @@ $airportIds = array_values(array_filter($request->airportids, function ($value) 
 
         $mode = $request->mode;
         if ($request->ajax()) {
-            $data = Sla::where('airline_id', $id)->with('services')->get()->unique('service_id');
-
+            // $data = Sla::where('airline_id', $id)->with('services')->get()->unique('service_id');
+            $data = Sla::where('airline_id', $id)
+            ->whereHas('services', function($query) {
+                $query->whereNotNull('name')->where('name', '<>', '');
+            })
+            ->with(['services' => function($query) {
+                $query->whereNotNull('name')->where('name', '<>', '');
+            }])
+            ->get()
+            ->unique('service_id');
 
 
             return datatables()->of($data)

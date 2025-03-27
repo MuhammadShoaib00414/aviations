@@ -217,7 +217,6 @@
 <tr>
                     <td>{{ $employeeCounter++ }}</td>
                     <td>
-                        
                         <a href="
                         {{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($staff_data->id)]) }}">
                             {{ $staff_data->first_name }}
