@@ -29,7 +29,7 @@ class FlightController extends Controller
 
         if ($request->ajax()) {
             $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
-            $query = Flight::query();
+            $query = Flight::query()->with('flightNumber');
 
             if ($request->has('airline_id') && !empty($request->airline_id)) {
                 // $airlineIds = is_array($request->airline_id) ? $request->airline_id : explode(',', $request->airline_id);
@@ -147,7 +147,7 @@ class FlightController extends Controller
                         }
 
                         if ($row->status != "Cancelled") {
-                            $actions    .=  '<button type="button" class="py-1 editBtn cancelFlight h-25px w-60px"  data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
+                            $actions    .=  '<button type="button" class="py-1 deleteBtn cancelFlight h-25px w-60px"  data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
                         }
 
                         if ($row->status != "Removed") {
@@ -189,9 +189,15 @@ class FlightController extends Controller
                         return '-';
                     }
                 })
-                // ->addColumn('ptd', function ($row) {
-                //     return $row->ptd??'-';
-                // })
+                ->addColumn('call_sign', function ($row) {
+                    $call_sign = "-";
+                    if ($row->call_sign) {
+                        $call_sign = $row->call_sign;
+                    } elseif (!empty($row->flightNumber)) {
+                        $call_sign = $row->flightNumber->call_sign;
+                    }
+                    return $call_sign;
+                })
                 ->addColumn('etd', function ($row) {
                     if(isset($row->etd)) {
                         return Carbon::parse($row->etd)->format('Y-m-d H:i');
@@ -330,7 +336,7 @@ class FlightController extends Controller
                     return $created_at;
                 })
 
-                ->rawColumns(['sel','messages','actions','std','etd','atd','abn','sta','eta','tdn','ata','flight','svc_type','departure','arrival','aircraft_type','aircraft','staff_assigned','notes','last_updated_user','last_updated_at','schedule','created_by_user','created_at'])
+                ->rawColumns(['sel','messages','call_sign','actions','std','etd','atd','abn','sta','eta','tdn','ata','flight','svc_type','departure','arrival','aircraft_type','aircraft','staff_assigned','notes','last_updated_user','last_updated_at','schedule','created_by_user','created_at'])
                 ->make(true);
         }
         return view('pages.apps.flights.index',compact('airlines','airports'));

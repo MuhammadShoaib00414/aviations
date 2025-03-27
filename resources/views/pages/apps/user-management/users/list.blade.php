@@ -175,8 +175,17 @@
                             <img id="blah" width="35" src="{{ $employee->profileImage }}" loading="lazy" />
                             </span>
                         </td>
-                        <td class="align-middle text-nowrap px-5">{{ $employee->first_name }}</td>
-                        <td class="align-middle text-nowrap px-5">{{ $employee->last_name }}</td>
+                        <td class="align-middle text-nowrap px-5">
+                            <a href="{{ route('hr.profile.user', ['id' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}" 
+                               target="_blank">
+                                {{ $employee->first_name }}
+                            </a>
+                        </td>
+                        <td class="align-middle text-nowrap px-5">
+                            <a href="{{ route('hr.profile.user', ['id' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}" 
+                                target="_blank">
+                                {{ $employee->last_name }}
+                             </a></td>
                         <td class="align-middle text-nowrap px-5">{{ $employee->user->email }}</td>
                         <td class="align-middle text-nowrap px-5">
                             @php

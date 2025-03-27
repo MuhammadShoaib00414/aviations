@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\FlightNumber;
 use App\Models\Admin\Flighttype;
+use App\Models\Admin\Flight;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
@@ -38,9 +39,16 @@ class AdminFlightNumberController extends Controller
                         return  $airline_name;
                     })
                     ->addColumn('flight_info', function ($row) {
-                            $flight_info =  $row->flight_info;
-                        return  $flight_info;
+                        $flight_info = $row->flight_info;
+                        $flight = Flight::where('master_id', $row->id)->select('id')->first();
+                    
+                        if ($flight) {
+                            return '<a href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_info . '</a>';
+                        } else {
+                            return '<a href="" target="_blank">' . $flight_info . '</a>';
+                        }
                     })
+                    
                     ->addColumn('flight_type', function($row){
                         $flight_type = "";
                         if (!empty($row->flightType)) {

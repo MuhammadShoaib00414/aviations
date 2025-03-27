@@ -796,7 +796,7 @@
 
                     <div class="row mt-5">
                         <div class="col-12 ps-0">
-                            <div class=" d-flex">
+                            <div class="d-flex align-items-center">
                                 <input class="h-15px w-15px form-check-input" type="radio" name="type"
                                     id="ac_type" value="A/C Type">
                                 <label class="serviceHeading fs-5 bg-transparent mt-1 h-100" for="ac_type">A/C
@@ -1032,7 +1032,7 @@
                     {{-- Body Type --}}
                     <div class="row mt-5">
                         <div class="col-12 ps-0">
-                            <div class=" d-flex">
+                            <div class="d-flex align-items-center">
                                 <input class="h-15px w-15px form-check-input" type="radio" name="type"
                                     id="body_type" value="Body Type">
                                 <label class="serviceHeading fs-5 bg-transparent mt-1 h-100" for="body_type">Body
@@ -1387,7 +1387,7 @@
                     {{-- Booked Load --}}
                     <div class="row mt-5">
                         <div class="col-3 px-0 mt-2">
-                            <div class=" d-flex">
+                            <div class="d-flex align-items-center">
                                 <input class="h-15px w-15px form-check-input" type="radio" name="type"
                                     id="booked_load" value="Booked Load">
                                 <label class="serviceHeading fs-5 bg-transparent mt-1 h-100"

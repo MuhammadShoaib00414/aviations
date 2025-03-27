@@ -169,6 +169,7 @@ Route::get('email-test', function () {
                 'airline_id' => $flight->airline_id,
                 'airport_id' => $handling_airport_id
             ])->first();
+            
 
             if (!empty($EmailNotificationFhr)) {
                 $details = [
@@ -875,6 +876,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
         Route::view('/Aircraft-Demo', 'pages.apps.aircraft-demo.index');
         Route::view('/CPM-Demo', 'pages.apps.aircraft-demo.CPM');
+        Route::view('/all-notifications', 'pages.apps.notification.index');
 
         // Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
 
@@ -1148,6 +1150,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::post('/save-flight-data', [RosterController::class, 'saveFlightData'])->name('saveFlightData');
         Route::post('/assign-employee', [RosterController::class, 'assignEmployee'])->name('assignEmployee');
+        Route::post('/assign-employeeDrag', [RosterController::class, 'assignEmployeeDrag'])->name('assignEmployeeDrag');
         Route::post('/assign-service-employee', [RosterController::class, 'assignServiceEmployee'])->name('assignServiceEmployee');
         Route::post('/remove-employee-service', [RosterController::class, 'removeEmployeeService'])->name('removeEmployeeService');
 
@@ -2024,6 +2027,16 @@ Route::get('lir', function () {
 });
 
 Route::get('test', function () {
+    $flight_numbers = \App\Models\Admin\FlightNumber::all();
+    foreach ($flight_numbers as $key => $flight_number) {
+        $flight = \App\Models\Admin\Flight::select('id','call_sign')->where('master_id',$flight_number->id)->whereNotNull('call_sign')->orderBy('id','DESC')->first();
+        if (!empty($flight)) {
+            $flight_number->update(['call_sign' => $flight->call_sign]);
+        }
+    }
+
+    dd($flight_numbers);
+
     $flight_delays = \App\Models\Admin\FlightDelays::all();
     foreach ($flight_delays as $key => $flight_delay) {
         $flight = \App\Models\Admin\Flight::select('airline_id')->where('id',$flight_delay->flight_id)->first();
