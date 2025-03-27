@@ -5291,12 +5291,12 @@ if (!function_exists('getFlightDataApi')) {
                         }
 
                         if (!empty($flight_q->departure_airport_id) && $flight_q->departure_airport_id === $arrival_airport_id) {
-                            $flight_q->update(['scrapper_failed' => 3]);
+                            $flight_q->update(['fr_status' => 2]);
                             return;
                         }
 
                         if (!empty($flight_q->arrival_airport_id) && $flight_q->arrival_airport_id === $departure_airport_id) {
-                            $flight_q->update(['scrapper_failed' => 3]);
+                            $flight_q->update(['fr_status' => 2]);
                             return;
                         }
 
@@ -5455,7 +5455,7 @@ if (!function_exists('getFlightDataApi')) {
 
                         $flight_q->update($update_data);
                         Log::info('getFlightDataAPI called #' . $flight_q->id);
-                        $flight_q->update(['scrapper_failed' => 2]);
+                        $flight_q->update(['fr_status' => 1]);
 
                         if ($history_data) {
                             $history_data['flight_id'] = $flight_id;
@@ -5465,12 +5465,12 @@ if (!function_exists('getFlightDataApi')) {
                             CrawlerHistory::create($history_data);
                         }
                     } else {
-                        $flight_q->update(['scrapper_failed' => 3]);
+                        $flight_q->update(['fr_status' => 2]);
                     }
                 }
             }
         }catch (Exception $e) {
-            $flight_q->update(['scrapper_failed' => 3]);
+            $flight_q->update(['fr_status' => 2]);
             Log::error('Error occurred in getFlightDataApi function : ' . $e->getMessage());
         }
     }
