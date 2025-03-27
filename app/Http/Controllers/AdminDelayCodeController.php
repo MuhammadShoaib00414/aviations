@@ -56,23 +56,27 @@ class AdminDelayCodeController extends Controller
 
             // Return the data for DataTables
             return DataTables::of($data)
-                ->addColumn('sel', function ($row) {
-                    return '<input type="checkbox" class="select-checkbox" value="' . $row->id . '">';
-                })
-                ->addColumn('airline', function ($row) {
-                    $airlineCodes = $row->airline_codes;
-                    return $airlineCodes['iata'] . ' - ' . $airlineCodes['icao'];
-                })
-                ->addColumn('group', function ($row) {
-                    return $row->group;
-                })
-                ->addColumn('email_notification_group', function ($row) {
-                    return $row->email_notification_group;
-                })
-                ->addColumn('actions', 'pages.apps.airlines.partials.airline.actions')
-                ->addIndexColumn()
-                ->rawColumns(['sel', 'actions'])
-                ->make(true);
+            ->addColumn('sel', function ($row) {
+                return '<input type="checkbox" class="select-checkbox" value="' . $row->id . '">';
+            })
+            ->addColumn('airline', function ($row) {
+                $airlineCodes = $row->airline_codes;
+                if ($row->airline) {
+                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->airline]) . '" target="_blank">' . $airlineCodes['iata'] . ' - ' . $airlineCodes['icao'] . '</a>';
+                }
+                return 'N/A';
+            })
+            ->addColumn('group', function ($row) {
+                return $row->group;
+            })
+            ->addColumn('email_notification_group', function ($row) {
+                return $row->email_notification_group;
+            })
+            ->addColumn('actions', 'pages.apps.airlines.partials.airline.actions')
+            ->addIndexColumn()
+            ->rawColumns(['sel', 'airline', 'actions']) // Ensure 'airline' is here
+            ->make(true);
+        
         }
 
         // Load the view without AJAX request

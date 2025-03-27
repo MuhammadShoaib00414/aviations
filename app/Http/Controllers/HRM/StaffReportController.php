@@ -1388,8 +1388,8 @@ class StaffReportController extends Controller
 
             $arrivalAirport = Airport::find($flight->arrival_airport_id);
             $departureAirport = Airport::find($flight->departure_airport_id);
-
-            $flight_info = $flight->flight_info;
+            $flight_number = $flight->flight_info ?? '-';
+            $flight_link = '<a class="d-inline-block w-45px" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
             $sector = ($departureAirport ? $departureAirport->iata_code : '-') . ' - ' . ($arrivalAirport ? $arrivalAirport->iata_code : '-');
 
             // Initialize planned and actual hours
@@ -1420,7 +1420,7 @@ class StaffReportController extends Controller
 
             return [
                 'no' => $index++,
-                'flight' => $flight_info . ' (' . $sector . ')',
+                'flight' =>  $flight_link . ' (' . $sector . ')',
                 'planned_hours' => $plannedHours,
                 'actual_hours' => $actualHours,
             ];

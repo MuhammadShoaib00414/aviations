@@ -72,7 +72,8 @@ class LeaveController extends Controller
         foreach ($employees as $index => $employee) {
             $user = $employee->user ?? null;
             $airport = $user->airport ?? null;
-
+            $first_name = $employee->first_name ?? '-';
+            $last_name = $employee->last_name ?? '-';
             foreach ($leaveTypes as $leaveType) {
                 // Get entitlement for this leave type
                 $entitlementDays = $leaveType->days ?? 0;
@@ -95,8 +96,8 @@ class LeaveController extends Controller
                 'picture' => $employee->user && $employee->user->avatar
                     ? "<img src=\"{$profileImage}\" style=\"width:35px; height:35px;\" />"
                     : "<img src=\"{$profileImage}\" style=\"width:35px; height:35px;\" />",
-                'first_name' => $employee->first_name ?? '',
-                'last_name' => $employee->last_name ?? '',
+'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $first_name . '</a>',
+                'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $last_name . '</a>',
                 'station' => $airport->iata_code ?? '',
                 'department' => $employee->department->name ?? '',
                 'position' => $employee->designation->name ?? '',
@@ -1478,7 +1479,7 @@ class LeaveController extends Controller
                 'leave_type' => $leave->leaveType->title ?? 'N/A',
                 'period' => \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') . ' - ' . \Carbon\Carbon::parse($leave->end_date)->format('d-M-y'),
                 'total_days' => $leave->total_leave_days,
-                'employee' => $employee ?? '',
+                'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
                     ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
@@ -1569,7 +1570,7 @@ class LeaveController extends Controller
                 'leave_type' => $leave->leaveType->title ?? 'N/A',
                 'period' => \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') . ' - ' . \Carbon\Carbon::parse($leave->end_date)->format('d-M-y'),
                 'total_days' => $leave->total_leave_days,
-                'employee' => $employee ?? '',
+                'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
                     ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
@@ -1654,7 +1655,7 @@ class LeaveController extends Controller
                 'leave_type' => $leave->leaveType->title ?? 'N/A',
                 'period' => \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') . ' - ' . \Carbon\Carbon::parse($leave->end_date)->format('d-M-y'),
                 'total_days' => $leave->total_leave_days,
-                'employee' => $employee ?? '',
+                'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
                     ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
@@ -1765,7 +1766,7 @@ class LeaveController extends Controller
                 'leave_type' => $leave->leaveType->title ?? 'N/A',
                 'period' => \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') . ' - ' . \Carbon\Carbon::parse($leave->end_date)->format('d-M-y'),
                 'total_days' => $leave->total_leave_days,
-                'employee' => $employee ?? '',
+                'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
                     ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
@@ -1887,7 +1888,7 @@ class LeaveController extends Controller
                 'leave_type' => $leave->leaveType->title ?? 'N/A',
                 'period' => \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') . ' - ' . \Carbon\Carbon::parse($leave->end_date)->format('d-M-y'),
                 'total_days' => $leave->total_leave_days,
-                'employee' => $employee ?? '',
+                'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
                     ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
@@ -1966,7 +1967,7 @@ class LeaveController extends Controller
                 'leave_type' => $leave->leaveType->title ?? 'N/A',
                 'period' => \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') . ' - ' . \Carbon\Carbon::parse($leave->end_date)->format('d-M-y'),
                 'total_days' => $leave->total_leave_days ?? 'N/A',
-                'employee' => $employee ?? '',
+                'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download><i class="fa fa-download"></i> Download</a>' : 'N/A',
                 'leave_reason' => $leave->leave_reason ?? 'N/A',
@@ -2090,7 +2091,7 @@ class LeaveController extends Controller
                 'leave_type' => $leave->leaveType?->title ?? 'N/A',
                 'period' => \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') . ' - ' . \Carbon\Carbon::parse($leave->end_date)->format('d-M-y'),
                 'total_days' => $leave->total_leave_days,
-                'employee' => $employee ?? '',
+                'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $attachment,
                 'leave_reason' => $leave->leave_reason,

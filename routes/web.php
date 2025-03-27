@@ -876,6 +876,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
         Route::view('/Aircraft-Demo', 'pages.apps.aircraft-demo.index');
         Route::view('/CPM-Demo', 'pages.apps.aircraft-demo.CPM');
+        Route::view('/all-notifications', 'pages.apps.notification.index');
 
         // Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
 
