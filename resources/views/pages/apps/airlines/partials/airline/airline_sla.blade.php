@@ -38,6 +38,14 @@
         .w-130px{
             width: 130px;
         }
+
+        .child-row {
+            padding-left: 20px;
+            background-color: #f9f9f9; /* Light grey background */
+        }
+
+
+
     </style>
 @endpush
 
@@ -3400,11 +3408,21 @@
                         sortable: false,
                         class: 'fw-bold dtr-control'
                     },
+
                     {
                         data: 'abbr',
-                        class: 'text-nowrap text-start h-40px '
+                        class: 'text-nowrap text-start h-40px',
+                        // render: function(data, type, row) {
+                        //     if (row.is_parent === false) {
+                        //         return '<span style="padding-left: 15px; color: #6c757d; font-style: italic;">' + data + '</span>';
+                        //     }
+                        //     return '<strong>' + data + '</strong>';
+                        // }
+                        render: function(data, type, row) {
+                            let cssClass = row.css_class ? row.css_class : '';
+                            return '<span class="' + cssClass + '">' + data + '</span>';
+                        }
                     },
-
                     {
                         data: 'configuration_type',
                         class: 'text-nowrap text-start',

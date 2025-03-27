@@ -52,23 +52,37 @@ class SlaController extends Controller
                 ->get();
 
 
+
+
             // Process child services data
             $processedData = [];
+
             foreach ($data as $row) {
+
+
+                $row->is_parent = true;
+
+                $service ='';
+                if($row->departure_service == 1){
+                    $service = 'D';
+                }elseif ($row->arrival_service == 1) {
+                    $service = 'A';
+                }elseif ($row->turnaround_service == 1) {
+                    $service = 'T';
+                }
+
+
                 $processedData[] = $row;
 
                 if ($row->has_child == 1 && !empty($row->child_service_data)) {
                     $childData = json_decode($row->child_service_data, true);
 
-//                    dd($childData);
-
-
                     if (isset($childData['arrival']) && is_array($childData['arrival'])) {
                         foreach ($childData['arrival'] as $index => $childService) {
                             // Create a clone of parent with child data
                             $childRow = clone $row;
-                            $childRow->id = $row->id . '_child_' . $index; // Create a unique identifier
-                            $childRow->name = $row->name . ' (Child ' . ($index + 1) . ')';
+                            $childRow->id = $row->id . '_child_' . $index;
+                            $childRow->abbr = $row->abbr . ' '. $service . $childService['staff_req'];
                             $childRow->type = $row->type;
                             $childRow->has_child = 0; // Prevent infinite recursion
 
@@ -78,6 +92,9 @@ class SlaController extends Controller
                             $childRow->arr_report_type = $childService['report_type'];
                             $childRow->arr_release_time = $childService['release_time'];
                             $childRow->arr_release_type = $childService['release_type'];
+                            $childRow->css_class = "child-row";
+                            $childRow->is_parent = false;
+
 
                             $processedData[] = $childRow;
                         }
@@ -88,7 +105,7 @@ class SlaController extends Controller
                             // Create a clone of parent with child data
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_dep_' . $index; // Create a unique identifier
-                            $childRow->name = $row->name . ' (Child Departure ' . ($index + 1) . ')';
+                            $childRow->abbr = $row->abbr . ' '. $service . $childService['staff_req'];
                             $childRow->type = $row->type;
                             $childRow->has_child = 0; // Prevent infinite recursion
 
@@ -99,16 +116,20 @@ class SlaController extends Controller
                             $childRow->dep_release_time = $childService['release_time'] ?? null;
                             $childRow->dep_release_type = $childService['release_type'] ?? null;
 
+                            $childRow->css_class = "child-row";
+                            $childRow->is_parent = false;
+
+
                             $processedData[] = $childRow;
                         }
                     }
-
+//
                     if (isset($childData['turnaround']) && is_array($childData['turnaround'])) {
                         foreach ($childData['turnaround'] as $index => $childService) {
                             // Create a clone of parent with child data
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_turn_' . $index; // Create a unique identifier
-                            $childRow->name = $row->name . ' (Child Turnaround ' . ($index + 1) . ')';
+                            $childRow->abbr = $row->abbr . ' '. $service . $childService['staff_req'];
                             $childRow->type = $row->type;
                             $childRow->has_child = 0; // Prevent infinite recursion
 
@@ -119,23 +140,23 @@ class SlaController extends Controller
                             $childRow->turn_release_time = $childService['release_time'] ?? null;
                             $childRow->turn_release_type = $childService['release_type'] ?? null;
 
+                            $childRow->css_class = "child-row";
+                            $childRow->is_parent = false;
+
+
                             $processedData[] = $childRow;
                         }
                     }
 
-
-
-                    // Add this block in the child service processing section
+//                    // Add this block in the child service processing section
                     if (isset($childData['wide_body']) && is_array($childData['wide_body'])) {
                         foreach ($childData['wide_body'] as $index => $childService) {
                             // Create a clone of parent with child data
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_wide_body_' . $index; // Create a unique identifier
-                            $childRow->name = $row->name . ' (Wide Body Child ' . ($index + 1) . ')';
+                            $childRow->abbr = $row->abbr . ' '. $service . $childService['staff_req'];
                             $childRow->type = $row->type;
                             $childRow->has_child = 0; // Prevent infinite recursion
-
-
 
                             // Set wide body service attributes from child data
                             $childRow->wide_body_staff_req = $childService['staff_req'] ?? null;
@@ -144,15 +165,18 @@ class SlaController extends Controller
                             $childRow->wide_body_release_time = $childService['release_time'] ?? null;
                             $childRow->wide_body_release_type = $childService['release_type'] ?? null;
 
+                            $childRow->css_class = "child-row";
+                            $childRow->is_parent = false;
+
                             $processedData[] = $childRow;
                         }
                     }
-
+//
                     if (isset($childData['narrow_body']) && is_array($childData['narrow_body'])) {
                         foreach ($childData['narrow_body'] as $index => $childService) {
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_narrow_body_' . $index;
-                            $childRow->name = $row->name . ' (Narrow Body Child ' . ($index + 1) . ')';
+                            $childRow->abbr = $row->abbr . ' '. $service . $childService['staff_req'];
                             $childRow->type = $row->type;
                             $childRow->has_child = 0;
 
@@ -162,15 +186,18 @@ class SlaController extends Controller
                             $childRow->narrow_body_release_time = $childService['release_time'] ?? null;
                             $childRow->narrow_body_release_type = $childService['release_type'] ?? null;
 
+                            $childRow->css_class = "child-row";
+                            $childRow->is_parent = false;
+
                             $processedData[] = $childRow;
                         }
                     }
-
+//
                     if (isset($childData['Aircraft']) && is_array($childData['Aircraft'])) {
                         foreach ($childData['Aircraft'] as $index => $childService) {
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_Aircraft_' . $index;
-                            $childRow->name = $row->name . ' (Aircraft Child ' . ($index + 1) . ')';
+                            $childRow->abbr = $row->abbr . ' '. $service . $childService['staff_req'];
                             $childRow->type = $row->type;
                             $childRow->has_child = 0;
 
@@ -180,15 +207,18 @@ class SlaController extends Controller
                             $childRow->Aircraft_body_release_time = $childService['release_time'] ?? null;
                             $childRow->Aircraft_body_release_type = $childService['release_type'] ?? null;
 
+                            $childRow->css_class = "child-row";
+                            $childRow->is_parent = false;
+
                             $processedData[] = $childRow;
                         }
                     }
-
+//
                     if (isset($childData['booked_load']) && is_array($childData['booked_load'])) {
                         foreach ($childData['booked_load'] as $index => $childService) {
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_booked_load_' . $index;
-                            $childRow->name = $row->name . ' (Book Load Child ' . ($index + 1) . ')';
+                            $childRow->abbr = $row->abbr . ' '. $service . $childService['staff_req'];
                             $childRow->type = $row->type;
                             $childRow->has_child = 0;
 
@@ -198,41 +228,67 @@ class SlaController extends Controller
                             $childRow->booked_load_release_time = $childService['release_time'] ?? null;
                             $childRow->booked_load_release_type = $childService['release_type'] ?? null;
 
+                            $childRow->css_class = "child-row";
+                            $childRow->is_parent = false;
+
+
                             $processedData[] = $childRow;
                         }
                     }
                 }
             }
 
-//            dd($processedData);
-
-
-
-
-
-//            $data = $query->where('status','Active')->orderby('abbr', '')->get();
-//            return DataTables::of($data)
-
             return DataTables::of($processedData)
                 ->addIndexColumn()
+                ->editColumn('abbr', function ($row) {
+                    $service = '';
+                    $staffReq = '';
+
+
+                    // Check if it's a parent row
+                        if ($row->departure_service == 1) {
+                            $service = 'D';
+                            $staffReq = $row->dep_staff_req ?? '';
+                        } elseif ($row->arrival_service == 1) {
+                            $service = 'A';
+                            $staffReq = $row->arr_staff_req ?? '';
+                        } elseif ($row->turnaround_service == 1) {
+                            $service = 'T';
+                            $staffReq = $row->turn_staff_req ?? '';
+                        }
+
+                    if ($row->is_parent) {
+                        return $row->abbr . ' ' . $service . ' ' . $staffReq;
+                    }
+
+                    // Child rows sirf abbr show karain
+                    return $row->abbr;
+//
+
+
+
+
+                })
                 ->editColumn('configuration_type', function ($row) {
+
                     $configuration_type = $row->type;
                     $configs = $row->airlineSlaServiceConfigs;
                     if (isset($configs) && count($configs) > 0) {
                         $configuration = "";
                         foreach ($configs as $key => $config) {
                             if ($config->type == "A/C Type") {
-                                $configuration .= $config->aircraftType->icao." | ";
+                                $configuration  .=  $config->aircraftType->icao." | ";
                             } elseif ($config->type == "Body Type") {
                                 $configuration .= $config->body_type." | ";
                             } elseif ($config->type == "Booked Load") {
-                                $configuration .= $config->passengers." | ";
+                                $configuration .=  $config->passengers." | ";
+//                                $configuration .= '<span class="release-time">' . $config->passengers . ' | </span>';
                             }
                         }
                         $configuration = rtrim($configuration, ' | ');
                         $configuration_type .= " | ".$configuration;
                     }
-                    return $configuration_type;
+                    return  $configuration_type;
                 })
 
                 ->addColumn('type', function ($row) {
@@ -325,7 +381,7 @@ class SlaController extends Controller
                     return '<button class="editBtn2" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>edit00</button>' .
                         '<button class="deleteBtn2" data-id="' . $row->id . '">Delete00</button>';
                 })
-                ->rawColumns(['type','turn_report_time','turn_release_time','tur_duration','arr_report_time','arr_release_time','arr_duration','dep_report_time','dep_release_time','dep_duration','actions'])
+                ->rawColumns(['abbr','configuration_type','type','turn_report_time','turn_release_time','tur_duration','arr_report_time','arr_release_time','arr_duration','dep_report_time','dep_release_time','dep_duration','actions'])
                 ->make(true);
         }
 
