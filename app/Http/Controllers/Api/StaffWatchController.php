@@ -3309,14 +3309,8 @@ return $getStaffSequencesLines;
 
     public function send(Request $request)
     {
-        $request->validate([
-            'title' => 'required|string',
-            'body' => 'required|string',
-         //   'device_token' => 'required|string',
-        ]);
         $device_token= 'dgrqOF5YlDapRIGavbVud6:APA91bGgtHOZGZWjH48utUoF8XCqPKzUg7CyOuMbzjoHXtqDCO4kSpyD8EjCpG7lsTMhuAyCj6Uq7dda3c6DDpOgLGYNl5Pu6h7D78dqW5VEp59Z5GkoIAM';        
         $response = $this->firebaseService->sendNotification('Hello Users', 'This is a test notification for all users.',$device_token);
-
         return response()->json($response);
     }
 }
