@@ -1123,7 +1123,7 @@
                     <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
                         class="mh-70px mw-150px">
                 </a>
-            </div>>
+            </div>
 
             {{-- <div class="col-lg-2 col-sm-6">
                 <div class="d-flex justify-content-end">

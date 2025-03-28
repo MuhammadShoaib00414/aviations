@@ -55,8 +55,17 @@
         @foreach ($hrm_employees as $employee)
             <tr>
                 <td>{{ $loop->iteration }}</td>
-                <td>{{ $employee->first_name }}</td>
-                <td>{{ $employee->last_name }}</td>
+                <td>
+                    <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}" target="_blank">
+                        {{ $employee->first_name ?? 'N/A' }}
+                    </a>
+                </td>
+                
+                <td>
+                    <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}" target="_blank">
+                        {{ $employee->last_name ?? 'N/A' }}
+                    </a>
+                </td>
                 <td>{{ $employee->user && $employee->user->airport ? $employee->user->airport->icao_code : 'N/A' }}</td>
                 <td>{{ $employee->company ?? '-' }}</td>
                 <td>{{ $employee->department ? $employee->department->name : '-' }}</td>

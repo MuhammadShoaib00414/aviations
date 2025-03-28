@@ -784,12 +784,16 @@
                 loadFlights();
 
                 var flightColumns = [{
-                        "data": null,
-                        "title": "Airline",
-                        className: "p-2 text-center",
-                        "render": function(data) {
-                            var url = "/storage/airline_img/" + data.logo;
-                            return "<img class='w-75px mh-35px' src='" + url + "' alt='Airline Logo'/>";
+                    "data": null,
+        "title": "Airline",
+        className: "p-2 text-center",
+        "render": function (data) {
+            var url = "/storage/airline_img/" + data.logo;
+            var airlineUrl = "/admin/airline-list?id=" + data.id + "&mode=edit"; // Adjust as needed
+
+            return '<a target="_blank" href="' + airlineUrl + '">' +
+                   '<img class="w-75px mh-35px" src="' + url + '" alt="Airline Logo"/>' +
+                   '</a>';
                         }
                     },
                     {

@@ -82,7 +82,7 @@ class SlaController extends Controller
                             // Create a clone of parent with child data
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_' . $index;
-                            $childRow->abbr = $row->abbr . ' '. $service . $childService['staff_req'];
+                            $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
                             $childRow->type = $row->type;
                             $childRow->has_child = 0; // Prevent infinite recursion
 
@@ -105,7 +105,7 @@ class SlaController extends Controller
                             // Create a clone of parent with child data
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_dep_' . $index; // Create a unique identifier
-                            $childRow->abbr = $row->abbr . ' '. $service . $childService['staff_req'];
+                            $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
                             $childRow->type = $row->type;
                             $childRow->has_child = 0; // Prevent infinite recursion
 
@@ -129,7 +129,7 @@ class SlaController extends Controller
                             // Create a clone of parent with child data
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_turn_' . $index; // Create a unique identifier
-                            $childRow->abbr = $row->abbr . ' '. $service . $childService['staff_req'];
+                            $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
                             $childRow->type = $row->type;
                             $childRow->has_child = 0; // Prevent infinite recursion
 
@@ -154,7 +154,7 @@ class SlaController extends Controller
                             // Create a clone of parent with child data
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_wide_body_' . $index; // Create a unique identifier
-                            $childRow->abbr = $row->abbr . ' '. $service . $childService['staff_req'];
+                            $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
                             $childRow->type = $row->type;
                             $childRow->has_child = 0; // Prevent infinite recursion
 
@@ -176,7 +176,7 @@ class SlaController extends Controller
                         foreach ($childData['narrow_body'] as $index => $childService) {
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_narrow_body_' . $index;
-                            $childRow->abbr = $row->abbr . ' '. $service . $childService['staff_req'];
+                            $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
                             $childRow->type = $row->type;
                             $childRow->has_child = 0;
 
@@ -197,7 +197,7 @@ class SlaController extends Controller
                         foreach ($childData['Aircraft'] as $index => $childService) {
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_Aircraft_' . $index;
-                            $childRow->abbr = $row->abbr . ' '. $service . $childService['staff_req'];
+                            $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
                             $childRow->type = $row->type;
                             $childRow->has_child = 0;
 
@@ -218,7 +218,7 @@ class SlaController extends Controller
                         foreach ($childData['booked_load'] as $index => $childService) {
                             $childRow = clone $row;
                             $childRow->id = $row->id . '_child_booked_load_' . $index;
-                            $childRow->abbr = $row->abbr . ' '. $service . $childService['staff_req'];
+                            $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
                             $childRow->type = $row->type;
                             $childRow->has_child = 0;
 
@@ -258,7 +258,7 @@ class SlaController extends Controller
                         }
 
                     if ($row->is_parent) {
-                        return $row->abbr . ' ' . $service . ' ' . $staffReq;
+                        return $row->abbr . ' ' . $service  .'-'. $staffReq;
                     }
 
                     // Child rows sirf abbr show karain
