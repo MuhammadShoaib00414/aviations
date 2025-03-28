@@ -6333,7 +6333,7 @@ if (!function_exists('updateFlight')) {
                             }
                         }
                     }
-                    
+                    $update_data['scrapper_failed'] = 1;
                     $flight->update($update_data);
 
                     if($history_data) {
@@ -6347,13 +6347,13 @@ if (!function_exists('updateFlight')) {
                     \Log::info($call_function." Update Missing Data Flight#".$flight->id." ".$flight->flight_info);
                 } else {
                     if ($call_function == "UpdateMissingData") {
-                        $flight->update('scrapper_failed',2);
+                       $flight->update(['scrapper_failed' => 2]);
                     }
                     \Log::info($call_function." Empty 2 Flight No# : ".$flight->flight_info." ID# ".$flight->id);
                 }
             } else {
                 if ($call_function == "UpdateMissingData") {
-                    $flight->update('scrapper_failed',2);
+                    $flight->update(['scrapper_failed' => 2]);
                 }
                 \Log::info($call_function." Empty 1 Flight No# : ".$flight->flight_info." ID# ".$flight->id);
             }
