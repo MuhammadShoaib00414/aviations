@@ -162,11 +162,13 @@ class OpsReportController extends Controller
 
         //  map results
         $flightsData = $flights->get()->map(function ($flight) {
+            $flight_number = $flight->flight_info ?? '-';
+            $flight_link = '<a class="d-inline-block w-45px" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
             return [
                 'id'    => $flight->id,
                 'date'  => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('Y-m-d') : 'N/A',
                 'flight_number' => $flight->flightNumber ? $flight->flightNumber->flight_number : 'Unknown',
-                'flight_info'   => $flight->flight_info,
+                'flight_info'   => $flight_link,
                 'from'  => $flight->departureAirport->iata_code ?? '',
                 'to'    => $flight->arrivalAirport->iata_code ?? '',
                 'notes' => "",   // Replace with actual logic

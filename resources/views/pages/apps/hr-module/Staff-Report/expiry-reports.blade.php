@@ -80,9 +80,9 @@
                     <tr>
                         <th class="px-5 align-middle">No</th>
                         <th class="px-5 align-middle">Picture</th>
-                        <th class="px-5 align-middle">First Name</th>
-                        <th class="px-5 align-middle">Last Name</th>
-                        <th class="px-5 align-middle">User Status</th>
+                        <th class="px-5 align-middle text-nowrap">First Name</th>
+                        <th class="px-5 align-middle text-nowrap">Last Name</th>
+                        <th class="px-5 align-middle text-nowrap">User Status</th>
                         <th class="px-5 align-middle">Station</th>
                         <th class="px-5 align-middle">License</th>
                         <th class="px-5 align-middle">Expiry Date</th>
@@ -111,8 +111,18 @@
                                     @endphp
                                     <img src='{{ $profileImage }}' height="35px">
                                 </td>
-                                <td>{{ $employee->first_name ?? 'N/A' }}</td>
-                                <td>{{ $employee->last_name ?? 'N/A' }}</td>
+                                <td>
+                                    <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}" target="_blank">
+                                        {{ $employee->first_name ?? 'N/A' }}
+                                    </a>
+                                </td>
+                                
+                                <td>
+                                    <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}" target="_blank">
+                                        {{ $employee->last_name ?? 'N/A' }}
+                                    </a>
+                                </td>
+                                
                                 <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
                                 <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
                                 <!-- Loop through all licenses for each employee -->

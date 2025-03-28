@@ -196,6 +196,8 @@ class OTPNetworkController extends Controller
         // dd(count($delayFlights));
         // Map data for response
         $data = $delayFlights->map(function ($flight, $key) {
+            $flight_number = $flight->flight_info ?? '-';
+            $flight_link = '<a class="d-inline-block w-45px" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
             $itineraryParts = explode('-', $flight->itinerary ?? '');
             $aircraft = $flight->aircraft;
             $aircraft_type = $aircraft ? $aircraft->aircraftType : null;
@@ -222,7 +224,7 @@ class OTPNetworkController extends Controller
                     'logo_url' => $flight->airline->picture ?? null,
                 ],
                 'date' => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-y') : '---',
-                'flight_number' => $flight->flight_info ?? '',
+                'flight_number' =>$flight_link,
                 'note' => $flight->itinerary ?? '',
                 'from'  => $flight->departureAirport->iata_code ?? '',
                 'to'    => $flight->arrivalAirport->iata_code ?? '',

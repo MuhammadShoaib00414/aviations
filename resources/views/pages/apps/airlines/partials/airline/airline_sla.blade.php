@@ -41,10 +41,14 @@
 
         .child-row {
             padding-left: 20px;
-            background-color: #f9f9f9; /* Light grey background */
         }
 
-
+        tr:has(td .child-row) {
+    background-color: #64bcdf !important;
+}
+        tr:has(td .parent-row) {
+    background-color: #bdebff !important;
+}
 
     </style>
 @endpush
@@ -3412,16 +3416,16 @@
                     {
                         data: 'abbr',
                         class: 'text-nowrap text-start h-40px',
-                        // render: function(data, type, row) {
-                        //     if (row.is_parent === false) {
-                        //         return '<span style="padding-left: 15px; color: #6c757d; font-style: italic;">' + data + '</span>';
-                        //     }
-                        //     return '<strong>' + data + '</strong>';
-                        // }
                         render: function(data, type, row) {
+                            if (row.is_parent === true) {
+                                return '<span class="parent-row">' + data + '</span>';
+                            }
                             let cssClass = row.css_class ? row.css_class : '';
-                            return '<span class="' + cssClass + '">' + data + '</span>';
-                        }
+                            return '<span class="' + cssClass + '">' + data + '</span>';                            }
+                        // render: function(data, type, row) {
+                        //     let cssClass = row.css_class ? row.css_class : '';
+                        //     return '<span class="' + cssClass + '">' + data + '</span>';
+                        // }
                     },
                     {
                         data: 'configuration_type',
