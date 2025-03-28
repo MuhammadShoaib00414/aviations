@@ -38,7 +38,8 @@ class UpdateFlightSDTThreeHoursData extends Command
         
         if($flight && function_exists('updateFlightStackDataApi')) {
             $callFrom   =   'UpdateFlightSDTThreeHoursData';
-            updateFlightStackDataApi($flight->id,$callFrom);
+            updateFlight($flight->id,$callFrom);
+            // updateFlightStackDataApi($flight->id,$callFrom);
             // getFlightSDTThreeHoursData($flight->id);
         }
 

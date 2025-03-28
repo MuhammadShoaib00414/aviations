@@ -6142,24 +6142,26 @@ if (!function_exists('updateFlight')) {
                     if(!empty($flight->departure_airport_id) && $flight->departure_airport_id ===  $arrival_airport_id) {
                         if ($call_function == "UpdateMissingData") {
                             $flight->update(['scrapper_failed' => 3]);
-                        } 
-                        // elseif ($call_function == "UpdateFlightSTDThreeHoursData") {
-                        //     $flight_q->update(['sdt_three_hours' => 3]);
-                        // } elseif ($call_function == "UpdateFlightSTDOneHourData") {
-                        //     $flight_q->update(['sdt_one_hour' => 3]);
-                        // }
+                        } elseif ($call_function == "UpdateFlightSTD15MinData") {
+                            $flight_q->update(['sdt_15_min' => 3]);
+                        } elseif ($call_function == "UpdateFlightSDTOneHourData") {
+                            $flight_q->update(['sdt_one_hour' => 3]);
+                        } elseif ($call_function == "UpdateFlightSDTThreeHoursData") {
+                            $flight_q->update(['sdt_three_hours' => 3]);
+                        }
                         return;
                     }
 
                     if(!empty($flight->arrival_airport_id) && $flight->arrival_airport_id ===  $departure_airport_id) {
                         if ($call_function == "UpdateMissingData") {
                             $flight_q->update(['scrapper_failed' => 3]);
-                        } 
-                        // elseif ($call_function == "UpdateFlightSTDThreeHoursData") {
-                        //     $flight_q->update(['sdt_three_hours' => 3]);
-                        // } elseif ($call_function == "UpdateFlightSTDOneHourData") {
-                        //     $flight_q->update(['sdt_one_hour' => 3]);
-                        // }
+                        } elseif ($call_function == "UpdateFlightSTD15MinData") {
+                            $flight_q->update(['sdt_15_min' => 3]);
+                        } elseif ($call_function == "UpdateFlightSDTOneHourData") {
+                            $flight_q->update(['sdt_one_hour' => 3]);
+                        } elseif ($call_function == "UpdateFlightSDTThreeHoursData") {
+                            $flight_q->update(['sdt_three_hours' => 3]);
+                        }
                         return;
                     }
 
@@ -6333,7 +6335,17 @@ if (!function_exists('updateFlight')) {
                             }
                         }
                     }
-                    $update_data['scrapper_failed'] = 1;
+
+                    if ($call_function == "UpdateMissingData") {
+                        $update_data['scrapper_failed'] = 1;
+                    } elseif ($call_function == "UpdateFlightSTD15MinData") {
+                        $update_data['sdt_15_min'] = 1;
+                    } elseif ($call_function == "UpdateFlightSDTOneHourData") {
+                        $update_data['sdt_one_hour'] = 1;
+                    } elseif ($call_function == "UpdateFlightSDTThreeHoursData") {
+                        $update_data['sdt_three_hours'] = 1;
+                    }
+
                     $flight->update($update_data);
 
                     if($history_data) {
@@ -6348,19 +6360,36 @@ if (!function_exists('updateFlight')) {
                 } else {
                     if ($call_function == "UpdateMissingData") {
                        $flight->update(['scrapper_failed' => 2]);
+                    } elseif ($call_function == "UpdateFlightSTD15MinData") {
+                       $flight->update(['sdt_15_min' => 2]);
+                    } elseif ($call_function == "UpdateFlightSDTOneHourData") {
+                       $flight->update(['sdt_one_hour' => 2]);
+                    } elseif ($call_function == "UpdateFlightSDTThreeHoursData") {
+                       $flight->update(['sdt_three_hours' => 2]);
                     }
                     \Log::info($call_function." Empty 2 Flight No# : ".$flight->flight_info." ID# ".$flight->id);
                 }
             } else {
                 if ($call_function == "UpdateMissingData") {
                     $flight->update(['scrapper_failed' => 2]);
+                } elseif ($call_function == "UpdateFlightSTD15MinData") {
+                   $flight->update(['sdt_15_min' => 2]);
+                } elseif ($call_function == "UpdateFlightSDTOneHourData") {
+                   $flight->update(['sdt_one_hour' => 2]);
+                } elseif ($call_function == "UpdateFlightSDTThreeHoursData") {
+                   $flight->update(['sdt_three_hours' => 2]);
                 }
                 \Log::info($call_function." Empty 1 Flight No# : ".$flight->flight_info." ID# ".$flight->id);
             }
         } catch (Exception $e) {
-            dd($e->getMessage());
             if ($call_function == "UpdateMissingData") {
                 $flight->update(['scrapper_failed' => 3]);
+            } elseif ($call_function == "UpdateFlightSTD15MinData") {
+               $flight->update(['sdt_15_min' => 3]);
+            } elseif ($call_function == "UpdateFlightSDTOneHourData") {
+               $flight->update(['sdt_one_hour' => 3]);
+            }  elseif ($call_function == "UpdateFlightSDTThreeHoursData") {
+               $flight->update(['sdt_three_hours' => 3]);
             }
             \Log::info($call_function.' Error 1 occurred Flight No# : '.$flight->flight_info.' ID# '.$flight->id .' '. $e->getMessage());
         }
