@@ -2007,6 +2007,9 @@ Route::get('atd-ata-update', function () {
 });
 
 Route::get('flightaware/{flight_id}', function ($flight_id) {
+    $callFrom   =   'UpdateMissingData';
+            updateFlight(51116,$callFrom);
+            die();
     getFlightDataApi($flight_id);
 });
 
