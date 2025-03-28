@@ -212,9 +212,36 @@
                         @endif
 
                         @if ($roster->type == 1)
-                            <td>{{ $airline_icao_codes_str }}</td>
+                    
+                    <td>
+                        @php
+                        $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
+                    @endphp
+                        @if ($airline)
+                            <a target="_blank" href="{{ route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit']) }}">
+                                {{ $airline_icao_codes_str }}
+                            </a>
                         @else
-                            <td>{{ $offAirline_icao_codes_str }}</td>
+                            {{ $airline_icao_codes_str }} {{-- Display text without a link if airline not found --}}
+                        @endif
+                    </td>
+                    
+                        
+                        @else
+                    
+                    <td>
+                        @php
+                        $offAirline = \App\Models\HRM\Airline::where('id', $rosEmployee->airline_id)->first();
+                    @endphp
+                        @if ($offAirline)
+                            <a target="_blank" href="{{ route('admin.airline-list.index', ['id' => $offAirline->id, 'mode' => 'edit']) }}">
+                                {{ $offAirline_icao_codes_str }}  {{-- Assuming 'icao_code' is the correct column in the database --}}
+                            </a>
+                        @else
+                            {{ $offAirline_icao_codes_str }} {{-- Display existing string if no airline found --}}
+                        @endif
+                    </td>
+                    
                         @endif
                         @if ($roster->type == 1)
                             <td>{{$slaService && $slaService->abbr }}</td>
