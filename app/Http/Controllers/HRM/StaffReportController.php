@@ -1183,7 +1183,8 @@ class StaffReportController extends Controller
         $airline_id = $request->airline_id;
 
         $query = RosterServiceClient::where('is_active', 1)
-            ->where('roster_type_id', 1);
+            ->where('roster_type_id', 1)
+            ->orderBy(Airline::select('name')->whereColumn('airline.id', 'roster_service_employee.airline_id'));
 
         if ($request->filled('airline_id')) {
             $query->whereIn('airline_id', $airline_id);
@@ -1243,13 +1244,12 @@ class StaffReportController extends Controller
         $uniqueAirlineIds = $airlines->pluck('airline_id')->unique();
 
 
-        $data = $uniqueAirlineIds->map(function ($airlineId, $index) use ($airlines, $request) {
-            $airline = Airline::find($airlineId);
 
+        $data = $uniqueAirlineIds->map(function ($airlineId, $index) use ($airlines, $request) {
+            $airline = Airline::where('id', $airlineId)->select('id','name', 'picture')->first();
 
             if (!$airline) {
                 return [
-                    'no' => '-',
                     'logo' => '-',
                     'airline' => '-',
                     'planned_hours' => '-',
@@ -1286,14 +1286,18 @@ class StaffReportController extends Controller
             $actualHours = $actualHours > 0 ? $actualHours : '-';
 
             return [
-                'no' => $index + 1,
                 'logo' => $logo,
-                'airline' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+//                'airline' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                'airline' =>  $airline_name,
                 'planned_hours' => $plannedHours,
                 'actual_hours' => $actualHours,
                 'airline_id' => $airline->id,
             ];
         });
+
+        $data = $data->sortBy(function ($item) {
+            return strip_tags($item['airline']);
+        })->values();
 
         return response()->json([
             'data' => $data->values()
@@ -1376,7 +1380,7 @@ class StaffReportController extends Controller
 
         // Prepare the data for each unique flight
         $data = $uniqueFlightIds->map(function ($flightId) use ($flights, &$index) {
-            $flight = Flight::find($flightId);
+            $flight = Flight::where('id', $flightId)->select('id','flight_info','arrival_airport_id','departure_airport_id')->first();
             if (!$flight) {
                 return [
                     'no' => '-',  // Increment the index with each iteration
@@ -1506,7 +1510,7 @@ class StaffReportController extends Controller
 
         // Prepare the data for each unique flight
         $data = $uniqueFlightIds->map(function ($flightId) use ($flights, &$index) {
-            $flight = Flight::find($flightId);
+            $flight = Flight::where('id',$flightId)->select('id','flight_info','arrival_airport_id','departure_airport_id','std','atd','sta','ata')->first();
             if (!$flight) {
                 return [
                     'no' => '-', // Increment the index with each iteration
@@ -1528,8 +1532,8 @@ class StaffReportController extends Controller
             $sector = ($departureAirport ? $departureAirport->iata_code : '-') . ' - ' . ($arrivalAirport ? $arrivalAirport->iata_code : '-');
 
             // Fetech Service Type
-            $rosterServiceClient = RosterServiceClient::where('flight_id', $flightId)->first();
-            $slaService = AirlineSlaService::where('id', $rosterServiceClient->sla_id)->first();
+            $rosterServiceClient = RosterServiceClient::where('flight_id', $flightId)->select('id','sla_id')->first();
+            $slaService = AirlineSlaService::where('id', $rosterServiceClient->sla_id)->select('id','turnaround_service','departure_service','arrival_service','abbr')->first();
             if ($slaService) {
                 if ($slaService->turnaround_service == 1) {
                     $service_type = 'Turnaround';
