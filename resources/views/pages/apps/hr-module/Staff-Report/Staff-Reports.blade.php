@@ -2280,27 +2280,36 @@
                         }
                     }
                 ],
-                columns: [{
-                        data: 'no',
-                        title: 'No'
+                columns: [
+
+                    {
+                        title: "No",
+                        data: null,
+                        render: function (data, type, row, meta) {
+                            return meta.row + 1; // Auto-incremented index
+                        }
                     },
                     {
                         data: 'logo',
                         class: 'text-start',
                         title: 'Logo',
                         render: function(data, type, row) {
-                            return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
-                                .airline_id + '">' +
-                                '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +
-                                '</a>';
+                            {{--return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row--}}
+                            {{--    .airline_id + '">' +--}}
+                            {{--    '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +--}}
+                            {{--    '</a>';--}}
 
+                            return '<a href="' + '/admin/airlines/list/' + row.airline_id + '">' +
+                            '<img src="' + data + '" class="w-80px" alt="Airline Logo" ' +
+                            'data-bs-toggle="tooltip" title="' + row.airline + '">' +
+                            '</a>';
                         }
                     },
-                    {
-                        data: 'airline',
-                        class: 'text-start',
-                        title: 'Airline'
-                    },
+                    // {
+                    //     data: 'airline',
+                    //     class: 'text-start',
+                    //     title: 'Airline'
+                    // },
                     {
                         data: 'planned_hours',
                         class: 'text-center',
@@ -2334,6 +2343,13 @@
             });
 
         }
+
+        $('#airlineDataTable').on('draw.dt', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function(tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
 
         // By Flight
 
