@@ -1621,7 +1621,9 @@
                 paging: true,
                 fixedHeader: true,
                 scrollX: true,
-
+                fixedColumns: {
+                        leftColumns: 2,
+                    },
                 pageLength: 500,
                 lengthMenu: [
                     [10, 25, 50, 100, 500, -1],
