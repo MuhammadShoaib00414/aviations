@@ -334,6 +334,23 @@
             })
 
             $('#btn_next_date').on('click', function() {
+            
+                var payload = {
+                    "title": "Hello Users",
+                    "body": "This is a test notification for all users."
+                };
+                $.ajax({
+                    type: "GET",
+                    url: baseUrl + "/api/send-notification",
+                    data: payload,
+                    success: function (response) {
+                        console.log(response);
+                        
+                    },
+                    error: function (error) {
+                        toastr.error("Error", "Service Doesnot Match ", 'Error');
+                    }
+                });
                 var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() + 1);
                 formatedDate = formatDate(currentDate)
