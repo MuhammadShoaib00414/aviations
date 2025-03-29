@@ -9,4 +9,5 @@ class Engine extends Model
 {
     use HasFactory;
     protected $table = 'engine';
+    protected $fillable = ['name'];
 }
