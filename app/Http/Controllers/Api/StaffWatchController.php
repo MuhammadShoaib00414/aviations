@@ -26,15 +26,22 @@ use App\Models\HRM\Service;
 use App\Models\Order;
 use App\Models\StaffAirport;
 use Illuminate\Support\Facades\Log;
+use App\Services\FirebaseService;
+
+
+use Kreait\Firebase\Factory;
+use Kreait\Firebase\Messaging\CloudMessage;
+use Kreait\Firebase\Messaging\Notification;
 
 class StaffWatchController extends Controller
 {
     use FlightCalculations;
-
+    protected $firebaseService;
     private FilghtSlaService $filghtSlaService;
-    public function __construct()
+    public function __construct(FirebaseService $firebaseService)
     {
         $this->filghtSlaService =  new FilghtSlaService();
+        $this->firebaseService = $firebaseService;
     }
 
     public function getTimelineData(Request $request) {
@@ -2483,7 +2490,7 @@ return $getStaffSequencesLines;
         }
 
     }
-    
+
 
     // public function createStaffSequence($airport_id, $startDate, $endDate, $group_id)
     // {
@@ -3299,4 +3306,11 @@ return $getStaffSequencesLines;
     //     // //echo "Services have been assigned to rows, with special services assigned to the last rows, and ID 37 assigned to the end with all its specific logic.";
 
     // }
+
+    public function send(Request $request)
+    {
+        $device_token= 'ewQYh0DL7iWb9IZRbGMPcW:APA91bHtHzf0hmYYEqMpS3XOxsbOz6_MVljCzlhmAzSgkNcv2CMoKgQk5lQ7uMkc3saS2Y7TtuHIQN6bbIDFqc71XpI_vLeIiEGu0zUTVaXStgMlf9RQdoc';        
+        $response = $this->firebaseService->sendNotification('Hello Users', 'This is a test notification for all users.',$device_token);
+        return response()->json($response);
+    }
 }

@@ -153,12 +153,18 @@
 
                         //office Duty Airline
                         $offAirline = \App\Models\HRM\Airline::where('id', $rosEmployee->airline_id)->first();
-                        $offAirline_icao_codes_str =
-                            ($offAirline->iata ?? '-') .
-                            ' | ' .
-                            ($offAirline->icao ?? '-') .
-                            ' | ' .
-                            ($offAirline->name ?? '-');
+
+
+                        $offAirline_icao_codes = array_filter([
+                            $offAirline->iata ?? null,
+                            $offAirline->icao ?? null,
+                            $offAirline->name ?? null
+                        ]);
+
+                        $offAirline_icao_codes_str = !empty($offAirline_icao_codes)
+                            ? implode(' | ', $offAirline_icao_codes)
+                            : '-';
+
 
                         // Show Break Time
                         $breaks = \App\Models\HRM\StaffBreak::where(
