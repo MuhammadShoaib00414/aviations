@@ -1784,6 +1784,44 @@ class StaffWatchController extends Controller
         return view('pages.staff-sequence.modals.sla_details', compact('userDetail', 'services', 'employee_id', 'staffairlineIds', 'airlines'));
     }
 
+    public function employeeLineDrag(Request $request)
+    {
+        $request->validate([
+            'employee_id'        => 'required',
+            'line_id'            => 'required',
+            'date'               => 'required',
+            'airport_id'         => 'required',
+        ]);
+        $startDate              = Carbon::parse($request->get('date'));
+        $endDate                = Carbon::parse($request->get('date'));
+        $airport_id             = $request->get('airport_id');
+        $row                    = $request->get('line_id');
+        $employee_id     = $request->get('employee_id');
+
+        $lines = StaffSequence::where('is_active', 1)
+                            ->where('airport_id', $airport_id)
+                            ->where('row', $row)
+                            ->whereBetween('date', [$startDate, $endDate])
+                            ->get();
+        foreach ($lines as $key => $line) {
+            $airline_id=$line->airline_id;
+            $serviceMatch = Employee::where('id', $employee_id)
+                ->where('is_active', 1)
+                ->whereHas('staffAirlineServices', function ($query) use ($airport_id, $airline_id, $line) {
+                    $query->where('airport_id', $airport_id)
+                        ->where('airline_id', $airline_id)
+                        ->where('service_id', $line->slaService->airlineSla->service_id);
+                })
+                ->exists();
+            if ($serviceMatch) {
+                StaffSequence::where('id', $line->id)
+                    ->update(['employee_id' => $employee_id, 'row' => 0]);
+            }
+        }
+        return response()->json(['success' => true, 'message' => 'Services attached. ']);
+    }
+    
+
     public function staffSequenceAutoAssign(Request $request)
     {
         $request->validate([
