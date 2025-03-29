@@ -821,82 +821,45 @@ class OTPNetworkController extends Controller
 
 
         // Calculate the Punctuality Table data
-//        $formattedData = [];
-//        $totalFlights = max(array_sum(array_column($airportData, 'total_flights')), 1); // Total flights across all airports
-//
-//        $formattedData = [
-//            [
-//                'time_category' => 'On-Time',
-//                'count' => array_sum(array_column($airportData, 'on_time')),
-//                'percentage' => round((array_sum(array_column($airportData, 'on_time')) / $totalFlights) * 100, 2),
-//            ],
-//            [
-//                'time_category' => 'Within 15 mins',
-//                'count' => array_sum(array_column($airportData, 'within_15_mins')),
-//                'percentage' => round((array_sum(array_column($airportData, 'within_15_mins')) / $totalFlights) * 100, 2),
-//            ],
-//            [
-//                'time_category' => 'Within 30 mins',
-//                'count' => array_sum(array_column($airportData, 'within_30_mins')),
-//                'percentage' => round((array_sum(array_column($airportData, 'within_30_mins')) / $totalFlights) * 100, 2),
-//            ],
-//            [
-//                'time_category' => 'Above 60 mins',
-//                'count' => array_sum(array_column($airportData, 'above_60_mins')),
-//                'percentage' => round((array_sum(array_column($airportData, 'above_60_mins')) / $totalFlights) * 100, 2),
-//            ],
-//        ];
+        $formattedData = [];
+        $totalFlights = max(array_sum(array_column($airportData, 'total_flights')), 1); // Total flights across all airports
 
-        // Summing up all required data from $airportData
-        $onTimeData = array_column($airportData, 'on_time');
-        $within15MinData = array_column($airportData, 'within_15_mins');
-        $within30MinData = array_column($airportData, 'within_30_mins');
-        $above60MinData = array_column($airportData, 'above_60_mins');
-        $totalFlightsData = array_column($airportData, 'total_flights');
-
-// Total flights sum
-        $totalFlightsSum = max(array_sum($totalFlightsData), 1); // Avoid division by zero
-
-// Summing categories
-        $onTimeSum = array_sum($onTimeData);
-        $within15MinSum = array_sum($within15MinData);
-        $within30MinSum = array_sum($within30MinData);
-        $above60MinSum = array_sum($above60MinData);
-
-// Calculating percentages
-        $onTimePercentage = round(($onTimeSum / $totalFlightsSum) * 100, 2);
-        $within15MinPercentage = round(($within15MinSum / $totalFlightsSum) * 100, 2);
-        $within30MinPercentage = round(($within30MinSum / $totalFlightsSum) * 100, 2);
-        $above60MinPercentage = round(($above60MinSum / $totalFlightsSum) * 100, 2);
-
-// Formatting output
-        $finalData = [
+        $formattedData = [
             [
                 'time_category' => 'On-Time',
-                'count' => $onTimeSum,
-                'percentage' => $onTimePercentage
+                'count' => array_sum(array_column($airportData, 'on_time')),
+                'percentage' => round((array_sum(array_column($airportData, 'on_time')) / $totalFlights) * 100, 2),
             ],
             [
                 'time_category' => 'Within 15 mins',
-                'count' => $within15MinSum,
-                'percentage' => $within15MinPercentage
+                'count' => array_sum(array_column($airportData, 'within_15_mins')),
+                'percentage' => round((array_sum(array_column($airportData, 'within_15_mins')) / $totalFlights) * 100, 2),
             ],
             [
                 'time_category' => 'Within 30 mins',
-                'count' => $within30MinSum,
-                'percentage' => $within30MinPercentage
+                'count' => array_sum(array_column($airportData, 'within_30_mins')),
+                'percentage' => round((array_sum(array_column($airportData, 'within_30_mins')) / $totalFlights) * 100, 2),
             ],
             [
                 'time_category' => 'Above 60 mins',
-                'count' => $above60MinSum,
-                'percentage' => $above60MinPercentage
-            ]
+                'count' => array_sum(array_column($airportData, 'above_60_mins')),
+                'percentage' => round((array_sum(array_column($airportData, 'above_60_mins')) / $totalFlights) * 100, 2),
+            ],
         ];
 
 
+        $tableView = view('pages.apps.occ.punctuality.partials.punctuality-table',
+            compact('formattedData'))->render();
+
+        return response()->json([
+            'table' => $tableView,
+        ]);
 
 
-        dd($finalData);
+
+
+
+        dd($formattedData);
 
 
 
