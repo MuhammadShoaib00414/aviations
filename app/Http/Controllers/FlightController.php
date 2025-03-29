@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Validator;
 use DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 
 class FlightController extends Controller
 {
@@ -22,58 +23,133 @@ class FlightController extends Controller
      */
     public function index(Request $request)
     {
+        // Cache static data that doesn't change often
+        $airlines = Cache::remember('airlines', 3600, function () {
+            return Airline::select('id', 'name', 'iata', 'icao')->get();
+        });
 
-        // dd($request->all());
-        $airlines = Airline::select('id','name','iata','icao')->get();
-        $airports = Airport::select('id','name','iata_code','icao_code')->where('handling_airport', 1)->get();
+        $airports = Cache::remember('handling_airports', 3600, function () {
+            return Airport::select('id', 'name', 'iata_code', 'icao_code')
+                ->where('handling_airport', 1)
+                ->get();
+        });
 
         if ($request->ajax()) {
-            $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
-            $query = Flight::query()->with('flightNumber');
+            $hAirportIds = $airports->pluck('id')->toArray();
 
-            if ($request->has('airline_id') && !empty($request->airline_id)) {
-                // $airlineIds = is_array($request->airline_id) ? $request->airline_id : explode(',', $request->airline_id);
-                $query->whereIn('airline_id',$request->airline_id);
-            }
-            if ($request->has('type') && !empty($request->type)) {
-                $depart = $request->type;
-                if ($depart !== 'all') {
-                    $query->whereIn($depart, $h_airports);
-                }
-            }
-            if ($request->has('flight') && !empty($request->flight)) {
-                $query->where('flight_info','LIKE','%'.$request->flight.'%');
-            }
-            if ($request->has('airport_id') && !empty($request->airport_id)) {
-                $airportIds = $request->airport_id; // This is an array
-            
-                $query->where(function ($query) use ($airportIds) {
-                    $query->whereIn('departure_airport_id', $airportIds)
-                          ->orWhereIn('arrival_airport_id', $airportIds);
-                });
-            }
+            // Base query with eager loading
+            $query = Flight::with([
+                'flightNumber',
+                'departureAirport:id,iata_code',
+                'arrivalAirport:id,iata_code',
+                'aircraftType:id,icao,iata_name',
+                'aircraft:id,name',
+                'updatedBy:id,name',
+                'createdBy:id,name',
+                'messages' => fn($q) => $q->select('flight_id', 'message_type', 'is_arrival')
+                    ->groupBy('flight_id', 'message_type', 'is_arrival')
+            ]);
 
-            $currentDate            =   Carbon::now();
-            $startOfDay             =   $currentDate->startOfDay();
-            $endOfDay               =   $currentDate->copy()->endOfDay();
+            // Filter conditions
+            $this->applyFilters($query, $request, $hAirportIds);
 
-            $startDate              =   Carbon::parse($startOfDay);
-            $endDate                =   Carbon::parse($endOfDay);
-            if (!empty($request->from_date) && !empty($request->to_date)) {
-                $startDate              =   Carbon::parse($request->from_date)->startOfDay();
-                $endDate                =   Carbon::parse($request->to_date)->endOfDay();
-            }
+            // Date filtering
+            $this->applyDateFilters($query, $request);
 
-            $query->where(function ($query) use ($startDate, $endDate) {
-                    $query->where('scheduled_arrival_time', '>=', $startDate)
-                        ->where('scheduled_departure_time', '<=', $endDate);
+            // Optimized ordering
+            $query->orderBy('scheduled_departure_time')
+                ->select([
+                    'id',
+                    'airline_id',
+                    'flight_info',
+                    'status',
+                    'std',
+                    'etd',
+                    'atd',
+                    'abn',
+                    'sta',
+                    'eta',
+                    'tdn',
+                    'ata',
+                    'note_1',
+                    'note_2',
+                    'updated_at',
+                    'created_at',
+                    'departure_airport_id',
+                    'arrival_airport_id',
+                    'aircraft_type_id',
+                    'aircraft_id',
+                    'flight_datetime',
+                    'scheduled_departure_time',
+                    'call_sign',
+                    'created_by_email'
+                ]);
+
+            return DataTables::of($query)
+                ->addColumn('sel', function ($row) {
+                    return '<input type="checkbox" flight-for="' . request('flightsFor') . '" 
+                       class="' . request('flightsFor') . '-select-checkbox select-checkbox" 
+                       value="' . $row->id . '">';
                 })
-                ->where(function ($query) use ($h_airports) {
-                    $query->whereIn('departure_airport_id', $h_airports)
-                          ->orWhereIn('arrival_airport_id', $h_airports);
+                ->addIndexColumn()
+                ->addColumn('actions', function ($row) {
+                    return $this->getActionButtons($row);
+                })
+                ->addColumn('messages', function ($row) {
+                    return $this->formatMessages($row->messages);
+                })
+                ->addColumn('std', fn($row) => isset($row->std) ? Carbon::parse($row->std)->format('Y-m-d H:i') : '-')
+                ->addColumn('call_sign', fn($row) => $row->call_sign ?: (!empty($row->flightNumber) ? $row->flightNumber->call_sign : '-'))
+                ->addColumn('etd', fn($row) => isset($row->etd) ? Carbon::parse($row->etd)->format('Y-m-d H:i') : '-')
+                ->addColumn('atd', fn($row) => isset($row->atd) ? Carbon::parse($row->atd)->format('Y-m-d H:i') : '-')
+                ->addColumn('abn', fn($row) => isset($row->abn) ? Carbon::parse($row->abn)->format('Y-m-d H:i') : '-')
+                ->addColumn('sta', fn($row) => isset($row->sta) ? Carbon::parse($row->sta)->format('Y-m-d H:i') : '-')
+                ->addColumn('eta', fn($row) => isset($row->eta) ? Carbon::parse($row->eta)->format('Y-m-d H:i') : '-')
+                ->addColumn('tdn', fn($row) => isset($row->tdn) ? Carbon::parse($row->tdn)->format('Y-m-d H:i') : '-')
+                ->addColumn('ata', fn($row) => isset($row->ata) ? Carbon::parse($row->ata)->format('Y-m-d H:i') : '-')
+                ->addColumn('flight', fn($row) => $row->flight_info)
+                ->addColumn('svc_type', fn($row) => '-')
+                ->addColumn('departure', fn($row) => optional($row->departureAirport)->iata_code ?? '-')
+                ->addColumn('arrival', fn($row) => optional($row->arrivalAirport)->iata_code ?? '-')
+                ->addColumn('aircraft_type', fn($row) => optional($row->aircraftType)->icao ?? optional($row->aircraftType)->iata_name ?? '-')
+                ->addColumn('aircraft', fn($row) => optional($row->aircraft)->name ?? '-')
+                ->addColumn('staff_assigned', fn($row) => '-')
+                ->addColumn('notes', function ($row) {
+                    return collect([$row->note_1, $row->note_2])
+                        ->filter()
+                        ->implode('<br>');
+                })
+                ->addColumn('last_updated_user', fn($row) => optional($row->updatedBy)->name ?? '-')
+                ->addColumn('last_updated_at', fn($row) => $row->updated_at ?? '-')
+                ->addColumn('schedule', fn($row) => '-')
+                ->addColumn('created_by_user', fn($row) => optional($row->createdBy)->name ?? '-')
+                ->addColumn('created_at', fn($row) => $row->created_at ?? '-')
+                ->rawColumns(['sel', 'messages', 'actions'])
+                ->make(true);
+        }
+
+        return view('pages.apps.flights.index', compact('airlines', 'airports'));
+    }
+
+    // Helper methods
+    private function applyFilters($query, $request, $hAirportIds)
+    {
+        $query->when($request->filled('airline_id'), function ($q) use ($request) {
+            $q->whereIn('airline_id', (array)$request->airline_id);
+        })
+            ->when($request->filled('type') && $request->type !== 'all', function ($q) use ($request, $hAirportIds) {
+                $q->whereIn($request->type, $hAirportIds);
+            })
+            ->when($request->filled('flight'), function ($q) use ($request) {
+                $q->where('flight_info', 'LIKE', '%' . $request->flight . '%');
+            })
+            ->when($request->filled('airport_id'), function ($q) use ($request) {
+                $q->where(function ($q) use ($request) {
+                    $q->whereIn('departure_airport_id', (array)$request->airport_id)
+                        ->orWhereIn('arrival_airport_id', (array)$request->airport_id);
                 });
-
-
+            })
+            ->whereNotNull('airline_id');
             if ($request->flightsFor == 'Live') {
                 $query->where('status','Active');
             } elseif ($request->flightsFor == 'AutoCreated') {
@@ -85,277 +161,445 @@ class FlightController extends Controller
             } elseif ($request->flightsFor == 'ManualCreated') {
                 $query->where('created_by_email',2);
             }
-
-            $query->whereNotNull('airline_id')->orderBy('scheduled_departure_time');
-            return DataTables::of($query)
-                ->filter(function ($query) {
-                    if (request()->has('search')) {
-                        $searchValue = request('search');
-                        $query->where(function($q) use ($searchValue) {
-                            $q->where('flight_info', 'like', "%" . $searchValue . "%")
-                                ->orWhere('std', 'like', "%" . $searchValue . "%")
-                                // ->orWhere('ptd', 'like', "%" . $searchValue . "%")
-                                ->orWhere('etd', 'like', "%" . $searchValue . "%")
-                                ->orWhere('atd', 'like', "%" . $searchValue . "%")
-                                ->orWhere('abn', 'like', "%" . $searchValue . "%")
-                                ->orWhere('sta', 'like', "%" . $searchValue . "%")
-                                // ->orWhere('pta', 'like', "%" . $searchValue . "%")
-                                ->orWhere('eta', 'like', "%" . $searchValue . "%")
-                                ->orWhereHas('departureAirport', function($q) use ($searchValue) {
-                                    $q->where('iata_code', 'LIKE', "%$searchValue%");
-                                })
-                                ->orWhereHas('arrivalAirport', function($q) use ($searchValue) {
-                                    $q->where('iata_code', 'LIKE', "%$searchValue%");
-                                })
-                                ->orWhereHas('aircraftType', function($q) use ($searchValue) {
-                                    $q->where('iata_name', 'LIKE', "%$searchValue%");
-                                })
-                                ->orWhereHas('aircraft', function($q) use ($searchValue) {
-                                    $q->where('name', 'LIKE', "%$searchValue%");
-                                });
-                        });
-                    }
-                }, true)
-
-                ->addColumn('sel', function ($row) {
-                    return '<input type="checkbox" flight-for="'.request('flightsFor').'" class="'.request('flightsFor').'-select-checkbox select-checkbox" value="' . $row->id . '">';
-                })
-                ->addIndexColumn()
-                ->addColumn('actions', function ($row) {
-                    if (request()->has('flightsFor') && request('flightsFor') == 'Cancel') {
-                        $actions = '<div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                                    <button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" restore-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Restore</button>
-                                    <button type="button" class="editBtn h-25px w-60px rounded-end removeFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" remove-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Remove</button>
-                                </div>';
-                    } elseif(request()->has('flightsFor') && request('flightsFor') == 'Remove') {
-                        $actions =      '<div class="btn-group btn-group-sx p-0" role="group" >';
-
-                        $actions .=     '<button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" restore-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Restore</button>';
-
-                        $actions .=     '<button type="button" class="deleteBtn h-25px w-60px rounded-end cancelFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
-
-                        $actions .=     '</div>';
-                    }
-                    else {
-                        $actions    =   '<div class="btn-group btn-group-sx p-0" role="group">';
-
-                        if ($row->status == "Removed" || $row->status == "Cancelled") {
-                            $actions .=     '<button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight  data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" restore-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Restore</button>';
-                        } else {
-
-                            $actions    .=  '<button type="button" class="py-1 greenBtn h-25px w-60px rounded-start editFlight  data-id="'.$row->id.'" edit-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Edit</button>';
-                        }
-
-                        if ($row->status != "Cancelled") {
-                            $actions    .=  '<button type="button" class="py-1 deleteBtn cancelFlight h-25px w-60px"  data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
-                        }
-
-                        if ($row->status != "Removed") {
-                            $actions .= '<button type="button" class=" editBtn h-25px w-60px rounded-end removeFlight" data-id="' . $row->id . '" data-date="' . $row->flight_datetime . '" remove-from="' . request('flightsFor') . '" flight-info="' . $row->flight_info . '">Remove</button>';
-                        }
-                        $actions    .=    '</div>';
-                    }
-                    return $actions;
-                })
-                ->addColumn('messages',function($row){
-                    $msgs = '-';
-                    $messages = $row->messages()->select('message_type', 'is_arrival', DB::raw('COUNT(*) as count'))->groupBy('message_type', 'is_arrival')->get();
-                    if (isset($messages) && count($messages) > 0) {
-                        $msgs = '';
-                        foreach ($messages as $message) {
-                            if($message->message_type == 'MVT' && $message->is_arrival == 0) {
-                                $msgs .= "<span class='py-2 label bg-color-green'>MVT D <span class='badge badge-primary rounded-pill'>".$message->count."</span></span>";
-                            } else if($message->message_type == 'MVT' && $message->is_arrival == 1) {
-                                $msgs .= "<span class='py-2 label bg-color-blue'>MVT A <span class='badge badge-primary rounded-pill'>".$message->count."</span></span>";
-                            } else if($message->message_type == 'PSM') {
-                                $msgs .= "<span class='py-2 label bg-color-yellow'>".$message->message_type ." <span class='badge badge-primary rounded-pill'>" . $message->count . "</span></span>";
-                            } else if($message->message_type == 'PTM') {
-                                $msgs .= "<span class='py-2 label bg-color-pink'>".$message->message_type ." <span class='badge badge-primary rounded-pill'>" . $message->count . "</span></span>";
-                            } else if($message->message_type == 'TPM') {
-                                $msgs .= "<span class='py-2 label bg-color-grayDark'>".$message->message_type ." <span class='badge badge-primary rounded-pill'>" . $message->count . "</span></span>";
-                            } else if($message->message_type == 'LDM') {
-                                $msgs .= "<span class='py-2 label bg-color-red'>".$message->message_type ." <span class='badge badge-primary rounded-pill'>" . $message->count . "</span></span>";
-                            } else if($message->message_type == 'LDM') {
-                                $msgs .= "<span class='py-2 label bg-color-purple'>".$message->message_type ." <span class='badge badge-primary rounded-pill'>" . $message->count . "</span></span>";
-                            }
-                        }
-                    }
-                    return $msgs;
-                })
-                ->addColumn('std', function ($row) {
-                    if(isset($row->std)) {
-                        return Carbon::parse($row->std)->format('Y-m-d H:i');
-                    } else {
-                        return '-';
-                    }
-                })
-                ->addColumn('call_sign', function ($row) {
-                    $call_sign = "-";
-                    if ($row->call_sign) {
-                        $call_sign = $row->call_sign;
-                    } elseif (!empty($row->flightNumber)) {
-                        $call_sign = $row->flightNumber->call_sign;
-                    }
-                    return $call_sign;
-                })
-                ->addColumn('etd', function ($row) {
-                    if(isset($row->etd)) {
-                        return Carbon::parse($row->etd)->format('Y-m-d H:i');
-                    } else {
-                        return '-';
-                    }
-                })
-                ->addColumn('atd', function ($row) {
-                    if(isset($row->atd)) {
-                        return Carbon::parse($row->atd)->format('Y-m-d H:i');
-                    } else {
-                        return '-';
-                    }
-                })
-                ->addColumn('abn', function ($row) {
-                    if(isset($row->abn)) {
-                        return Carbon::parse($row->abn)->format('Y-m-d H:i');
-                    } else {
-                        return '-';
-                    }
-                })
-                ->addColumn('sta', function ($row) {
-                    if(isset($row->sta)) {
-                        return Carbon::parse($row->sta)->format('Y-m-d H:i');
-                    } else {
-                        return '-';
-                    }
-                })
-                // ->addColumn('pta', function ($row) {
-                //     return $row->pta??'-';
-                // })
-                ->addColumn('eta', function ($row) {
-                    if(isset($row->eta)) {
-                        return Carbon::parse($row->eta)->format('Y-m-d H:i');
-                    } else {
-                        return '-';
-                    }
-                })
-                ->addColumn('tdn', function ($row) {
-                    if(isset($row->tdn)) {
-                        return Carbon::parse($row->tdn)->format('Y-m-d H:i');
-                    } else {
-                        return '-';
-                    }
-                })
-                ->addColumn('ata', function ($row) {
-                    if(isset($row->ata)) {
-                        return Carbon::parse($row->ata)->format('Y-m-d H:i');
-                    } else {
-                        return '-';
-                    }
-                })
-                ->addColumn('flight', function ($row) {
-                    return $row->flight_info;
-                })
-                ->addColumn('svc_type', function ($row) {
-                    return '-';
-                })
-                ->addColumn('departure', function ($row) {
-                    $departure     =   "-";
-                    if (!empty($row->departureAirport)) {
-                        $departure     =   $row->departureAirport->iata_code;
-                    }
-                    return $departure;
-                })
-                ->addColumn('arrival', function ($row) {
-                    $arrival     =   "-";
-                    if (!empty($row->arrivalAirport)) {
-                        $arrival     =   $row->arrivalAirport->iata_code;
-                    }
-                    return $arrival;
-                })
-                ->addColumn('aircraft_type', function ($row) {
-                    $aircraft_type     =   "-";
-                    if (isset($row->aircraftType) && !empty($row->aircraftType)) {
-                        $aircraft_type     =  !empty($row->aircraftType->icao)?$row->aircraftType->icao:$row->aircraftType->iata_name;
-                    }
-                    return $aircraft_type;
-                })
-                ->addColumn('aircraft', function ($row) {
-                    $aircraft     =   "-";
-                    if (isset($row->aircraft) && !empty($row->aircraft)) {
-                        $aircraft     =   $row->aircraft->name;
-                    }
-                    return $aircraft;
-                })
-                ->addColumn('staff_assigned', function ($row) {
-                    $aircraft     =   "-";
-                    return $aircraft;
-                })
-                ->addColumn('notes', function ($row) {
-                    $notes     =   "";
-                    if (!empty($row->note_1)) {
-                        $notes .= $row->note_1;
-                    }
-                    if (!empty($row->note_2)) {
-                        $notes .= '<br>'.$row->note_2;
-                    }
-                    return $notes;
-                })
-
-                ->addColumn('last_updated_user', function ($row) {
-                    $last_updated_user     =   "-";
-                    if (isset($row->updatedBy) && !empty($row->updatedBy)) {
-                        $last_updated_user     =   $row->updatedBy->name;
-                    }
-                    return $last_updated_user;
-                })
-
-                ->addColumn('last_updated_at', function ($row) {
-                    $last_updated_at     =   "-";
-                    if (!empty($row->updated_at)) {
-                        $last_updated_at     =   $row->updated_at;
-                    }
-                    return $last_updated_at;
-                })
-
-                ->addColumn('schedule', function ($row) {
-                    $schedule     =   "-";
-                    return $schedule;
-                })
-
-                ->addColumn('created_by_user', function ($row) {
-                    $created_by_user     =   "-";
-                    if (isset($row->createdBy) && !empty($row->createdBy)) {
-                        $created_by_user     =   $row->createdBy->name;
-                    }
-                    return $created_by_user;
-                })
-
-                ->addColumn('created_at', function ($row) {
-                    $created_at     =   "-";
-                    if (!empty($row->created_at)) {
-                        $created_at     =   $row->created_at;
-                    }
-                    return $created_at;
-                })
-
-                ->rawColumns(['sel','messages','call_sign','actions','std','etd','atd','abn','sta','eta','tdn','ata','flight','svc_type','departure','arrival','aircraft_type','aircraft','staff_assigned','notes','last_updated_user','last_updated_at','schedule','created_by_user','created_at'])
-                ->make(true);
-        }
-        return view('pages.apps.flights.index',compact('airlines','airports'));
     }
+
+    private function applyDateFilters($query, $request)
+    {
+        $startDate = $request->filled('from_date')
+            ? Carbon::parse($request->from_date)->startOfDay()
+            : now()->startOfDay();
+
+        $endDate = $request->filled('to_date')
+            ? Carbon::parse($request->to_date)->endOfDay()
+            : now()->endOfDay();
+
+        $query->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
+    }
+
+    private function formatMessages($messages)
+    {
+        if ($messages->isEmpty()) return '-';
+
+        return $messages->map(function ($message) {
+            $classes = [
+                'MVT' => $message->is_arrival ? 'bg-color-blue' : 'bg-color-green',
+                'PSM' => 'bg-color-yellow',
+                'PTM' => 'bg-color-pink',
+                'TPM' => 'bg-color-grayDark',
+                'LDM' => 'bg-color-red'
+            ];
+
+            return sprintf(
+                '<span class="py-2 label %s">%s <span class="badge badge-primary rounded-pill">%s</span></span>',
+                $classes[$message->message_type] ?? 'bg-color-gray',
+                $message->message_type . ($message->message_type === 'MVT' ? ($message->is_arrival ? ' A' : ' D') : ''),
+                $message->count
+            );
+        })->implode(' ');
+    }
+
+    private function getActionButtons($row)
+    {
+        if (request()->has('flightsFor') && request('flightsFor') == 'Cancel') {
+            return '<div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
+                        <button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight" 
+                            data-id="'.$row->id.'" 
+                            data-date="'.$row->flight_datetime.'" 
+                            restore-from="'.request('flightsFor').'" 
+                            flight-info="'.$row->flight_info.'">Restore</button>
+                        <button type="button" class="editBtn h-25px w-60px rounded-end removeFlight" 
+                            data-id="'.$row->id.'" 
+                            data-date="'.$row->flight_datetime.'" 
+                            remove-from="'.request('flightsFor').'" 
+                            flight-info="'.$row->flight_info.'">Remove</button>
+                    </div>';
+        } elseif (request()->has('flightsFor') && request('flightsFor') == 'Remove') {
+            return '<div class="btn-group btn-group-sx p-0" role="group">
+                        <button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight" 
+                            data-id="'.$row->id.'" 
+                            data-date="'.$row->flight_datetime.'" 
+                            restore-from="'.request('flightsFor').'" 
+                            flight-info="'.$row->flight_info.'">Restore</button>
+                        <button type="button" class="deleteBtn h-25px w-60px rounded-end cancelFlight" 
+                            data-id="'.$row->id.'" 
+                            data-date="'.$row->flight_datetime.'" 
+                            cancel-from="'.request('flightsFor').'" 
+                            flight-info="'.$row->flight_info.'">Cancel</button>
+                    </div>';
+        } else {
+            $actions = '<div class="btn-group btn-group-sx p-0" role="group">';
+    
+            if ($row->status == "Removed" || $row->status == "Cancelled") {
+                $actions .= '<button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight" 
+                                data-id="'.$row->id.'" 
+                                data-date="'.$row->flight_datetime.'" 
+                                restore-from="'.request('flightsFor').'" 
+                                flight-info="'.$row->flight_info.'">Restore</button>';
+            } else {
+                $actions .= '<button type="button" class="py-1 greenBtn h-25px w-60px rounded-start editFlight" 
+                                data-id="'.$row->id.'" 
+                                edit-from="'.request('flightsFor').'" 
+                                flight-info="'.$row->flight_info.'">Edit</button>';
+            }
+    
+            if ($row->status != "Cancelled") {
+                $actions .= '<button type="button" class="py-1 deleteBtn cancelFlight h-25px w-60px"  
+                                data-id="'.$row->id.'" 
+                                data-date="'.$row->flight_datetime.'" 
+                                cancel-from="'.request('flightsFor').'" 
+                                flight-info="'.$row->flight_info.'">Cancel</button>';
+            }
+    
+            if ($row->status != "Removed") {
+                $actions .= '<button type="button" class="editBtn h-25px w-60px rounded-end removeFlight" 
+                                data-id="'.$row->id.'" 
+                                data-date="'.$row->flight_datetime.'" 
+                                remove-from="'.request('flightsFor').'" 
+                                flight-info="'.$row->flight_info.'">Remove</button>';
+            }
+    
+            $actions .= '</div>';
+            return $actions;
+        }
+    }
+    // public function index(Request $request)
+    // {
+
+    //     // dd($request->all());
+    //     $airlines = Airline::select('id','name','iata','icao')->get();
+    //     $airports = Airport::select('id','name','iata_code','icao_code')->where('handling_airport', 1)->get();
+
+    //     if ($request->ajax()) {
+    //         $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
+    //         $query = Flight::query()->with(
+    //             'flightNumber'
+    //         );
+
+    //         if ($request->has('airline_id') && !empty($request->airline_id)) {
+    //             // $airlineIds = is_array($request->airline_id) ? $request->airline_id : explode(',', $request->airline_id);
+    //             $query->whereIn('airline_id',$request->airline_id);
+    //         }
+    //         if ($request->has('type') && !empty($request->type)) {
+    //             $depart = $request->type;
+    //             if ($depart !== 'all') {
+    //                 $query->whereIn($depart, $h_airports);
+    //             }
+    //         }
+    //         if ($request->has('flight') && !empty($request->flight)) {
+    //             $query->where('flight_info','LIKE','%'.$request->flight.'%');
+    //         }
+    //         if ($request->has('airport_id') && !empty($request->airport_id)) {
+    //             $airportIds = $request->airport_id; // This is an array
+
+    //             $query->where(function ($query) use ($airportIds) {
+    //                 $query->whereIn('departure_airport_id', $airportIds)
+    //                       ->orWhereIn('arrival_airport_id', $airportIds);
+    //             });
+    //         }
+
+    //         $currentDate            =   Carbon::now();
+    //         $startOfDay             =   $currentDate->startOfDay();
+    //         $endOfDay               =   $currentDate->copy()->endOfDay();
+
+    //         $startDate              =   Carbon::parse($startOfDay);
+    //         $endDate                =   Carbon::parse($endOfDay);
+    //         if (!empty($request->from_date) && !empty($request->to_date)) {
+    //             $startDate              =   Carbon::parse($request->from_date)->startOfDay();
+    //             $endDate                =   Carbon::parse($request->to_date)->endOfDay();
+    //         }
+
+    //         $query->where(function ($query) use ($startDate, $endDate) {
+    //                 $query->where('scheduled_arrival_time', '>=', $startDate)
+    //                     ->where('scheduled_departure_time', '<=', $endDate);
+    //             })
+    //             ->where(function ($query) use ($h_airports) {
+    //                 $query->whereIn('departure_airport_id', $h_airports)
+    //                       ->orWhereIn('arrival_airport_id', $h_airports);
+    //             });
+
+
+    //         if ($request->flightsFor == 'Live') {
+    //             $query->where('status','Active');
+    //         } elseif ($request->flightsFor == 'AutoCreated') {
+    //             $query->where('created_by_email',1);
+    //         } elseif ($request->flightsFor == 'Cancel') {
+    //             $query->where('status','Cancelled');
+    //         } elseif ($request->flightsFor == 'Remove') {
+    //             $query->where('status','Removed');
+    //         } elseif ($request->flightsFor == 'ManualCreated') {
+    //             $query->where('created_by_email',2);
+    //         }
+
+    //         $query->whereNotNull('airline_id')->orderBy('scheduled_departure_time');
+    //         return DataTables::of($query)
+    //             ->filter(function ($query) {
+    //                 if (request()->has('search')) {
+    //                     $searchValue = request('search');
+    //                     $query->where(function($q) use ($searchValue) {
+    //                         $q->where('flight_info', 'like', "%" . $searchValue . "%")
+    //                             ->orWhere('std', 'like', "%" . $searchValue . "%")
+    //                             // ->orWhere('ptd', 'like', "%" . $searchValue . "%")
+    //                             ->orWhere('etd', 'like', "%" . $searchValue . "%")
+    //                             ->orWhere('atd', 'like', "%" . $searchValue . "%")
+    //                             ->orWhere('abn', 'like', "%" . $searchValue . "%")
+    //                             ->orWhere('sta', 'like', "%" . $searchValue . "%")
+    //                             // ->orWhere('pta', 'like', "%" . $searchValue . "%")
+    //                             ->orWhere('eta', 'like', "%" . $searchValue . "%")
+    //                             ->orWhereHas('departureAirport', function($q) use ($searchValue) {
+    //                                 $q->where('iata_code', 'LIKE', "%$searchValue%");
+    //                             })
+    //                             ->orWhereHas('arrivalAirport', function($q) use ($searchValue) {
+    //                                 $q->where('iata_code', 'LIKE', "%$searchValue%");
+    //                             })
+    //                             ->orWhereHas('aircraftType', function($q) use ($searchValue) {
+    //                                 $q->where('iata_name', 'LIKE', "%$searchValue%");
+    //                             })
+    //                             ->orWhereHas('aircraft', function($q) use ($searchValue) {
+    //                                 $q->where('name', 'LIKE', "%$searchValue%");
+    //                             });
+    //                     });
+    //                 }
+    //             }, true)
+
+    //             ->addColumn('sel', function ($row) {
+    //                 return '<input type="checkbox" flight-for="'.request('flightsFor').'" class="'.request('flightsFor').'-select-checkbox select-checkbox" value="' . $row->id . '">';
+    //             })
+    //             ->addIndexColumn()
+    //             ->addColumn('actions', function ($row) {
+    //                 if (request()->has('flightsFor') && request('flightsFor') == 'Cancel') {
+    //                     $actions = '<div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
+    //                                 <button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" restore-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Restore</button>
+    //                                 <button type="button" class="editBtn h-25px w-60px rounded-end removeFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" remove-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Remove</button>
+    //                             </div>';
+    //                 } elseif(request()->has('flightsFor') && request('flightsFor') == 'Remove') {
+    //                     $actions =      '<div class="btn-group btn-group-sx p-0" role="group" >';
+
+    //                     $actions .=     '<button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" restore-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Restore</button>';
+
+    //                     $actions .=     '<button type="button" class="deleteBtn h-25px w-60px rounded-end cancelFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
+
+    //                     $actions .=     '</div>';
+    //                 }
+    //                 else {
+    //                     $actions    =   '<div class="btn-group btn-group-sx p-0" role="group">';
+
+    //                     if ($row->status == "Removed" || $row->status == "Cancelled") {
+    //                         $actions .=     '<button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight  data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" restore-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Restore</button>';
+    //                     } else {
+
+    //                         $actions    .=  '<button type="button" class="py-1 greenBtn h-25px w-60px rounded-start editFlight  data-id="'.$row->id.'" edit-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Edit</button>';
+    //                     }
+
+    //                     if ($row->status != "Cancelled") {
+    //                         $actions    .=  '<button type="button" class="py-1 deleteBtn cancelFlight h-25px w-60px"  data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
+    //                     }
+
+    //                     if ($row->status != "Removed") {
+    //                         $actions .= '<button type="button" class=" editBtn h-25px w-60px rounded-end removeFlight" data-id="' . $row->id . '" data-date="' . $row->flight_datetime . '" remove-from="' . request('flightsFor') . '" flight-info="' . $row->flight_info . '">Remove</button>';
+    //                     }
+    //                     $actions    .=    '</div>';
+    //                 }
+    //                 return $actions;
+    //             })
+    //             ->addColumn('messages',function($row){
+    //                 $msgs = '-';
+    //                 $messages = $row->messages()->select('message_type', 'is_arrival', DB::raw('COUNT(*) as count'))->groupBy('message_type', 'is_arrival')->get();
+    //                 if (isset($messages) && count($messages) > 0) {
+    //                     $msgs = '';
+    //                     foreach ($messages as $message) {
+    //                         if($message->message_type == 'MVT' && $message->is_arrival == 0) {
+    //                             $msgs .= "<span class='py-2 label bg-color-green'>MVT D <span class='badge badge-primary rounded-pill'>".$message->count."</span></span>";
+    //                         } else if($message->message_type == 'MVT' && $message->is_arrival == 1) {
+    //                             $msgs .= "<span class='py-2 label bg-color-blue'>MVT A <span class='badge badge-primary rounded-pill'>".$message->count."</span></span>";
+    //                         } else if($message->message_type == 'PSM') {
+    //                             $msgs .= "<span class='py-2 label bg-color-yellow'>".$message->message_type ." <span class='badge badge-primary rounded-pill'>" . $message->count . "</span></span>";
+    //                         } else if($message->message_type == 'PTM') {
+    //                             $msgs .= "<span class='py-2 label bg-color-pink'>".$message->message_type ." <span class='badge badge-primary rounded-pill'>" . $message->count . "</span></span>";
+    //                         } else if($message->message_type == 'TPM') {
+    //                             $msgs .= "<span class='py-2 label bg-color-grayDark'>".$message->message_type ." <span class='badge badge-primary rounded-pill'>" . $message->count . "</span></span>";
+    //                         } else if($message->message_type == 'LDM') {
+    //                             $msgs .= "<span class='py-2 label bg-color-red'>".$message->message_type ." <span class='badge badge-primary rounded-pill'>" . $message->count . "</span></span>";
+    //                         } else if($message->message_type == 'LDM') {
+    //                             $msgs .= "<span class='py-2 label bg-color-purple'>".$message->message_type ." <span class='badge badge-primary rounded-pill'>" . $message->count . "</span></span>";
+    //                         }
+    //                     }
+    //                 }
+    //                 return $msgs;
+    //             })
+    //             ->addColumn('std', function ($row) {
+    //                 if(isset($row->std)) {
+    //                     return Carbon::parse($row->std)->format('Y-m-d H:i');
+    //                 } else {
+    //                     return '-';
+    //                 }
+    //             })
+    //             ->addColumn('call_sign', function ($row) {
+    //                 $call_sign = "-";
+    //                 if ($row->call_sign) {
+    //                     $call_sign = $row->call_sign;
+    //                 } elseif (!empty($row->flightNumber)) {
+    //                     $call_sign = $row->flightNumber->call_sign;
+    //                 }
+    //                 return $call_sign;
+    //             })
+    //             ->addColumn('etd', function ($row) {
+    //                 if(isset($row->etd)) {
+    //                     return Carbon::parse($row->etd)->format('Y-m-d H:i');
+    //                 } else {
+    //                     return '-';
+    //                 }
+    //             })
+    //             ->addColumn('atd', function ($row) {
+    //                 if(isset($row->atd)) {
+    //                     return Carbon::parse($row->atd)->format('Y-m-d H:i');
+    //                 } else {
+    //                     return '-';
+    //                 }
+    //             })
+    //             ->addColumn('abn', function ($row) {
+    //                 if(isset($row->abn)) {
+    //                     return Carbon::parse($row->abn)->format('Y-m-d H:i');
+    //                 } else {
+    //                     return '-';
+    //                 }
+    //             })
+    //             ->addColumn('sta', function ($row) {
+    //                 if(isset($row->sta)) {
+    //                     return Carbon::parse($row->sta)->format('Y-m-d H:i');
+    //                 } else {
+    //                     return '-';
+    //                 }
+    //             })
+    //             // ->addColumn('pta', function ($row) {
+    //             //     return $row->pta??'-';
+    //             // })
+    //             ->addColumn('eta', function ($row) {
+    //                 if(isset($row->eta)) {
+    //                     return Carbon::parse($row->eta)->format('Y-m-d H:i');
+    //                 } else {
+    //                     return '-';
+    //                 }
+    //             })
+    //             ->addColumn('tdn', function ($row) {
+    //                 if(isset($row->tdn)) {
+    //                     return Carbon::parse($row->tdn)->format('Y-m-d H:i');
+    //                 } else {
+    //                     return '-';
+    //                 }
+    //             })
+    //             ->addColumn('ata', function ($row) {
+    //                 if(isset($row->ata)) {
+    //                     return Carbon::parse($row->ata)->format('Y-m-d H:i');
+    //                 } else {
+    //                     return '-';
+    //                 }
+    //             })
+    //             ->addColumn('flight', function ($row) {
+    //                 return $row->flight_info;
+    //             })
+    //             ->addColumn('svc_type', function ($row) {
+    //                 return '-';
+    //             })
+    //             ->addColumn('departure', function ($row) {
+    //                 $departure     =   "-";
+    //                 if (!empty($row->departureAirport)) {
+    //                     $departure     =   $row->departureAirport->iata_code;
+    //                 }
+    //                 return $departure;
+    //             })
+    //             ->addColumn('arrival', function ($row) {
+    //                 $arrival     =   "-";
+    //                 if (!empty($row->arrivalAirport)) {
+    //                     $arrival     =   $row->arrivalAirport->iata_code;
+    //                 }
+    //                 return $arrival;
+    //             })
+    //             ->addColumn('aircraft_type', function ($row) {
+    //                 $aircraft_type     =   "-";
+    //                 if (isset($row->aircraftType) && !empty($row->aircraftType)) {
+    //                     $aircraft_type     =  !empty($row->aircraftType->icao)?$row->aircraftType->icao:$row->aircraftType->iata_name;
+    //                 }
+    //                 return $aircraft_type;
+    //             })
+    //             ->addColumn('aircraft', function ($row) {
+    //                 $aircraft     =   "-";
+    //                 if (isset($row->aircraft) && !empty($row->aircraft)) {
+    //                     $aircraft     =   $row->aircraft->name;
+    //                 }
+    //                 return $aircraft;
+    //             })
+    //             ->addColumn('staff_assigned', function ($row) {
+    //                 $aircraft     =   "-";
+    //                 return $aircraft;
+    //             })
+    //             ->addColumn('notes', function ($row) {
+    //                 $notes     =   "";
+    //                 if (!empty($row->note_1)) {
+    //                     $notes .= $row->note_1;
+    //                 }
+    //                 if (!empty($row->note_2)) {
+    //                     $notes .= '<br>'.$row->note_2;
+    //                 }
+    //                 return $notes;
+    //             })
+
+    //             ->addColumn('last_updated_user', function ($row) {
+    //                 $last_updated_user     =   "-";
+    //                 if (isset($row->updatedBy) && !empty($row->updatedBy)) {
+    //                     $last_updated_user     =   $row->updatedBy->name;
+    //                 }
+    //                 return $last_updated_user;
+    //             })
+
+    //             ->addColumn('last_updated_at', function ($row) {
+    //                 $last_updated_at     =   "-";
+    //                 if (!empty($row->updated_at)) {
+    //                     $last_updated_at     =   $row->updated_at;
+    //                 }
+    //                 return $last_updated_at;
+    //             })
+
+    //             ->addColumn('schedule', function ($row) {
+    //                 $schedule     =   "-";
+    //                 return $schedule;
+    //             })
+
+    //             ->addColumn('created_by_user', function ($row) {
+    //                 $created_by_user     =   "-";
+    //                 if (isset($row->createdBy) && !empty($row->createdBy)) {
+    //                     $created_by_user     =   $row->createdBy->name;
+    //                 }
+    //                 return $created_by_user;
+    //             })
+
+    //             ->addColumn('created_at', function ($row) {
+    //                 $created_at     =   "-";
+    //                 if (!empty($row->created_at)) {
+    //                     $created_at     =   $row->created_at;
+    //                 }
+    //                 return $created_at;
+    //             })
+
+    //             ->rawColumns(['sel','messages','call_sign','actions','std','etd','atd','abn','sta','eta','tdn','ata','flight','svc_type','departure','arrival','aircraft_type','aircraft','staff_assigned','notes','last_updated_user','last_updated_at','schedule','created_by_user','created_at'])
+    //             ->make(true);
+    //     }
+    //     return view('pages.apps.flights.index',compact('airlines','airports'));
+    // }
 
     public function editFlight(Request $request)
     {
-        $flight = Flight::where('id',$request->flight_id)->first();
+        $flight = Flight::where('id', $request->flight_id)->first();
         if (!empty($flight)) {
-            $flight_numbers     =   FlightNumber::where('airline_id',$flight->airline_id)->get();
+            $flight_numbers     =   FlightNumber::where('airline_id', $flight->airline_id)->get();
 
             $aircraft_types      =  AircraftType::select('id', 'name', 'iata_name', 'icao')
                 ->orderBy('name', 'asc')
-                ->where('airline_id',$flight->airline_id)
+                ->where('airline_id', $flight->airline_id)
                 ->get();
 
             $aircrafts          =   Aircraft::select('id', 'name', 'mvt_name')
                 ->orderBy('name', 'asc')
-                ->where('airline_id',$flight->airline_id)
+                ->where('airline_id', $flight->airline_id)
                 ->get();
 
             $data   =   [
@@ -365,20 +609,20 @@ class FlightController extends Controller
                 'flight'            =>  $flight,
             ];
 
-            return view('pages.apps.flights.partials.edit_flight',$data);
+            return view('pages.apps.flights.partials.edit_flight', $data);
         } else {
-
         }
     }
 
-    public function updateFlight(Request $request){
-        $validator = Validator::make($request->all(),[
+    public function updateFlight(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
             'flight_id'        =>  ['required'],
         ]);
 
-        if($validator->fails()){
+        if ($validator->fails()) {
             $errors = $validator->errors()->toArray();
-            foreach($errors as $error){
+            foreach ($errors as $error) {
                 return ajax_form_response($error[0], false, 'error_exception');
             }
         }
@@ -392,9 +636,9 @@ class FlightController extends Controller
             $master_id      =   $request->master_id;
             $departure_airport_id   =   0;
             $arrival_airport_id   =   0;
-            $flt = Flight::where('id',$request->flight_id)->first();
+            $flt = Flight::where('id', $request->flight_id)->first();
 
-            $flightNumber = FlightNumber::where('id',$request->master_id)->first();
+            $flightNumber = FlightNumber::where('id', $request->master_id)->first();
             if (!empty($flightNumber)) {
                 $flight_info    =   $flightNumber->flight_info;
                 $departure_airport_id = $flightNumber->departure_airport_id;
@@ -402,9 +646,9 @@ class FlightController extends Controller
             }
 
             if ($request->manualFlightNo) {
-                $new_flight_number  =   $request->new_flight_number??"";
-                $departure_airport  =   $request->departure_airport??"";
-                $arrival_airport    =   $request->arrival_airport??"";
+                $new_flight_number  =   $request->new_flight_number ?? "";
+                $departure_airport  =   $request->departure_airport ?? "";
+                $arrival_airport    =   $request->arrival_airport ?? "";
 
                 $departure_airport_id   =   0;
                 $arrival_airport_id   =   0;
@@ -412,35 +656,35 @@ class FlightController extends Controller
                 if (!empty($new_flight_number)) {
 
                     //Origin
-                        if (!empty($departure_airport)) {
-                            $origin         =   trim($departure_airport);
-                            $origin_length  =   strlen($origin);
-                            if ($origin_length == 3) {
-                                $origin_airport     =   Airport::select('id')->where('iata_code',$origin)->first();
-                            } else {
-                                $origin_airport     =   Airport::select('id')->where('icao_code',$origin)->first();
-                            }
-
-                            if (!empty($origin_airport)) {
-                                $departure_airport_id = $origin_airport->id;
-                            }
+                    if (!empty($departure_airport)) {
+                        $origin         =   trim($departure_airport);
+                        $origin_length  =   strlen($origin);
+                        if ($origin_length == 3) {
+                            $origin_airport     =   Airport::select('id')->where('iata_code', $origin)->first();
+                        } else {
+                            $origin_airport     =   Airport::select('id')->where('icao_code', $origin)->first();
                         }
+
+                        if (!empty($origin_airport)) {
+                            $departure_airport_id = $origin_airport->id;
+                        }
+                    }
                     //Origin
 
                     //Destination
-                        if (!empty($arrival_airport)) {
-                            $destn         =   trim($arrival_airport);
-                            $destn_length  =   strlen($destn);
-                            if ($destn_length == 3) {
-                                $destination_airport     =   Airport::select('id')->where('iata_code',$destn)->first();
-                            } else {
-                                $destination_airport     =   Airport::select('id')->where('icao_code',$destn)->first();
-                            }
-
-                            if (!empty($destination_airport)) {
-                                $arrival_airport_id = $destination_airport->id;
-                            }
+                    if (!empty($arrival_airport)) {
+                        $destn         =   trim($arrival_airport);
+                        $destn_length  =   strlen($destn);
+                        if ($destn_length == 3) {
+                            $destination_airport     =   Airport::select('id')->where('iata_code', $destn)->first();
+                        } else {
+                            $destination_airport     =   Airport::select('id')->where('icao_code', $destn)->first();
                         }
+
+                        if (!empty($destination_airport)) {
+                            $arrival_airport_id = $destination_airport->id;
+                        }
+                    }
                     //Destination
 
                     $new_flight_number  =   trim($new_flight_number);
@@ -454,20 +698,20 @@ class FlightController extends Controller
 
                     $flight_number  =   FlightNumber::where([
                         'flight_number' => $fn,
-                        'airline_id'=>$flt->airline_id,
+                        'airline_id' => $flt->airline_id,
                         'departure_airport_id'      =>  $departure_airport_id,
                         'arrival_airport_id'        =>  $arrival_airport_id
                     ])->first();
 
                     if (empty($flight_number)) {
-                        $airline    =   Airline::where('id',$flt->airline_id)->first();
+                        $airline    =   Airline::where('id', $flt->airline_id)->first();
 
                         $flight_info    =   $fn;
                         if (!empty($airline)) {
                             if (!empty($airline->iata)) {
-                                $flight_info    =   $airline->iata.' '.$fn;
+                                $flight_info    =   $airline->iata . ' ' . $fn;
                             } elseif (!empty($airline->icao)) {
-                                $flight_info    =   $airline->icao.' '.$fn;
+                                $flight_info    =   $airline->icao . ' ' . $fn;
                             }
                         }
 
@@ -490,32 +734,31 @@ class FlightController extends Controller
 
 
             $update_data = [
-                "aircraft_id"       =>  $request->aircraft_id??0,
-                "aircraft_type_id"  =>  $request->aircraft_type_id??0,
+                "aircraft_id"       =>  $request->aircraft_id ?? 0,
+                "aircraft_type_id"  =>  $request->aircraft_type_id ?? 0,
                 "flight_info"       =>  $flight_info,
                 "master_id"         =>  $master_id,
-                "departure_airport_id"=>$departure_airport_id,
-                "arrival_airport_id"=>$arrival_airport_id,
-                "ata"               =>  $request->ata??null,
-                "abn"               =>  $request->abn??null,
-                "atd"               =>  $request->atd??null,
-                "eta"               =>  $request->eta??null,
-                "etd"               =>  $request->etd??null,
-                "sta"               =>  $request->sta??null,
-                "std"               =>  $request->std??null,
-                "tdn"               =>  $request->tdn??null,
+                "departure_airport_id" => $departure_airport_id,
+                "arrival_airport_id" => $arrival_airport_id,
+                "ata"               =>  $request->ata ?? null,
+                "abn"               =>  $request->abn ?? null,
+                "atd"               =>  $request->atd ?? null,
+                "eta"               =>  $request->eta ?? null,
+                "etd"               =>  $request->etd ?? null,
+                "sta"               =>  $request->sta ?? null,
+                "std"               =>  $request->std ?? null,
+                "tdn"               =>  $request->tdn ?? null,
             ];
 
             if (!empty($request->sta) && ($flt->tdn === "" || $flt->tdn === null) && ($flt->ata === "" || $flt->ata === null)) {
                 $update_data['scheduled_arrival_time']  =   $request->sta;
             }
 
-            Flight::where('id',$request->flight_id)->update($update_data);
+            Flight::where('id', $request->flight_id)->update($update_data);
             flightSequenceStore($flt->flight_datetime);
 
             $reply = 1;
             $msgs = "Flight update successfully.";
-
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
