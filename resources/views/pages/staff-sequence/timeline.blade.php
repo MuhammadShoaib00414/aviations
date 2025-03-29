@@ -837,6 +837,10 @@ function handleDragAndDrop(selector = ".timeline-groups-text.timeline-groups", c
                         console.log("Dropped on", droppedOnClass);
                     }
 
+                if (!MOVED_CAN_CALL_API) {
+                    console.log("Drag moved too little, skipping API call.");
+                    return;
+                }
              
                 setTimeout(() => {
                     if (elementToUpdate) {
