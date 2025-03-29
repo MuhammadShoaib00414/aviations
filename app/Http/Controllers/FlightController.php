@@ -251,8 +251,9 @@ class FlightController extends Controller
                     }
                 })
                 ->addColumn('flight', function ($row) {
-                    return $row->flight_info;
-                })
+                    $flight_number = $row->flight_info ?? '-';
+                    return '<a href="/flight-tracker-history/' . $row->id . '" target="_blank">' . $flight_number . '</a>';
+                })                
                 ->addColumn('svc_type', function ($row) {
                     return '-';
                 })
