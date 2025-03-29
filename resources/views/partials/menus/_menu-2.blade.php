@@ -3,7 +3,8 @@
     <form>
         <!--begin::Header-->
         <div class="d-flex flex-column pt-6 pb-4 bgi-size-cover bgi-no-repeat rounded-top"
-            style="background-image: url(storage/uploads/sample/bg-1.jpg)">
+        style="background-image: url('{{ asset('storage/uploads/sample/bg-1.jpg') }}');">
+   
             <!--begin::Title-->
             <h4 class="d-flex flex-center rounded-top">
                 <span class="text-white">User Notifications</span>
@@ -42,10 +43,10 @@
         <!--begin::Tabpane-->
         <div>
             <!--begin::Scroll-->
-            <div class="scroll pr-7 mr-n7 ps" data-scroll="true" data-height="300" data-mobile-height="200"
+            <div class="scroll pr-7 mr-n7 ps mt-3" data-scroll="true" data-height="300" data-mobile-height="200"
                 style="height: 300px; overflow: hidden;">
                 <!--begin::Item-->
-                <div class="d-flex align-items-center mb-6">
+                <div class="d-flex align-items-center mb-6 px-5">
                     <!--begin::Symbol-->
                     <div class="symbol symbol-40 symbol-light-primary mr-5">
                         <span class="symbol-label">
@@ -71,9 +72,12 @@
                     <!--end::Symbol-->
 
                     <!--begin::Text-->
-                    <div class="d-flex flex-column font-weight-bold">
-                        <a href="#" class="text-dark text-hover-primary mb-1 font-size-lg">Cool
-                            App</a>
+                    <div class="d-flex flex-column font-weight-bold w-100">
+                        <div class="d-flex justify-content-between ps-5">
+                            <a href="#" class="text-dark text-hover-primary mb-1 font-size-lg">Cool
+                                App</a>
+                                <span class="text-muted">21 hrs Ago</span>
+                        </div>
                         <span class="text-muted">Marketing campaign planning</span>
                     </div>
                     <!--end::Text-->
@@ -81,7 +85,7 @@
                 <!--end::Item-->
 
                 <!--begin::Item-->
-                <div class="d-flex align-items-center mb-6">
+                <div class="d-flex align-items-center mb-6 px-5">
                     <!--begin::Symbol-->
                     <div class="symbol symbol-40 symbol-light-warning mr-5">
                         <span class="symbol-label">
@@ -108,9 +112,12 @@
                     <!--end::Symbol-->
 
                     <!--begin::Text-->
-                    <div class="d-flex flex-column font-weight-bold">
-                        <a href="#" class="text-dark-75 text-hover-primary mb-1 font-size-lg">Awesome
-                            SAAS</a>
+                    <div class="d-flex flex-column font-weight-bold w-100">
+                        <div class="d-flex justify-content-between ps-5">
+                            <a href="#" class="text-dark text-hover-primary mb-1 font-size-lg">Awesome
+                                SAAS</a>
+                                <span class="text-muted">1 hr Ago</span>
+                        </div>
                         <span class="text-muted">Project status update meeting</span>
                     </div>
                     <!--end::Text-->
@@ -118,7 +125,7 @@
                 <!--end::Item-->
 
                 <!--begin::Item-->
-                <div class="d-flex align-items-center mb-6">
+                <div class="d-flex align-items-center mb-6 px-5">
                     <!--begin::Symbol-->
                     <div class="symbol symbol-40 symbol-light-success mr-5">
                         <span class="symbol-label">
@@ -143,9 +150,12 @@
                     <!--end::Symbol-->
 
                     <!--begin::Text-->
-                    <div class="d-flex flex-column font-weight-bold">
-                        <a href="#" class="text-dark text-hover-primary mb-1 font-size-lg">Claudy
-                            Sys</a>
+                    <div class="d-flex flex-column font-weight-bold w-100">
+                        <div class="d-flex justify-content-between ps-5">
+                            <a href="#" class="text-dark text-hover-primary mb-1 font-size-lg">Claudy
+                                Sys</a>
+                                <span class="text-muted">21 hrs Ago</span>
+                        </div>
                         <span class="text-muted">Project Deployment &amp; Launch</span>
                     </div>
                     <!--end::Text-->
@@ -153,7 +163,7 @@
                 <!--end::Item-->
 
                 <!--begin::Item-->
-                <div class="d-flex align-items-center mb-6">
+                <div class="d-flex align-items-center mb-6 px-5">
                     <!--begin::Symbol-->
                     <div class="symbol symbol-40 symbol-light-danger mr-5">
                         <span class="symbol-label">
@@ -192,9 +202,11 @@
                     <!--end::Symbol-->
 
                     <!--begin::Text-->
-                    <div class="d-flex flex-column font-weight-bold">
-                        <a href="#" class="text-dark text-hover-primary mb-1 font-size-lg">Trilo
-                            Service</a>
+                    <div class="d-flex flex-column font-weight-bold w-100">
+                        <div class="d-flex justify-content-between ps-5">
+                            <a href="#" class="text-dark text-hover-primary mb-1 font-size-lg">Trilo Service</a>
+                                <span class="text-muted">10 days Ago</span>
+                        </div>
                         <span class="text-muted">Analytics &amp; Requirement Study</span>
                     </div>
                     <!--end::Text-->
@@ -202,7 +214,7 @@
                 <!--end::Item-->
 
                 <!--begin::Item-->
-                <div class="d-flex align-items-center mb-6">
+                <div class="d-flex align-items-center mb-6 px-5">
                     <!--begin::Symbol-->
                     <div class="symbol symbol-40 symbol-light-info mr-5">
                         <span class="symbol-label">
@@ -230,9 +242,12 @@
                     <!--end::Symbol-->
 
                     <!--begin::Text-->
-                    <div class="d-flex flex-column font-weight-bold">
-                        <a href="#" class="text-dark text-hover-primary mb-1 font-size-lg">Bravia
-                            SAAS</a>
+                    <div class="d-flex flex-column font-weight-bold w-100">
+                        <div class="d-flex justify-content-between ps-5">
+                            <a href="#" class="text-dark text-hover-primary mb-1 font-size-lg">Bravia
+                                SAAS</a>
+                                <span class="text-muted">15 days Ago</span>
+                        </div>
                         <span class="text-muted">Reporting Application</span>
                     </div>
                     <!--end::Text-->
@@ -240,7 +255,7 @@
                 <!--end::Item-->
 
                 <!--begin::Item-->
-                <div class="d-flex align-items-center mb-6">
+                <div class="d-flex align-items-center mb-6 px-5">
                     <!--begin::Symbol-->
                     <div class="symbol symbol-40 symbol-light-danger mr-5">
                         <span class="symbol-label">
@@ -264,7 +279,7 @@
                     <!--end::Symbol-->
 
                     <!--begin::Text-->
-                    <div class="d-flex flex-column font-weight-bold">
+                    <div class="d-flex flex-column font-weight-bold w-100">
                         <a href="#" class="text-dark text-hover-primary mb-1 font-size-lg">Express
                             Wind</a>
                         <span class="text-muted">Software Analytics &amp; Design</span>
@@ -274,7 +289,7 @@
                 <!--end::Item-->
 
                 <!--begin::Item-->
-                <div class="d-flex align-items-center mb-6">
+                <div class="d-flex align-items-center mb-6 px-5">
                     <!--begin::Symbol-->
                     <div class="symbol symbol-40 symbol-light-success mr-5">
                         <span class="symbol-label">
@@ -301,7 +316,7 @@
                     <!--end::Symbol-->
 
                     <!--begin::Text-->
-                    <div class="d-flex flex-column font-weight-bold">
+                    <div class="d-flex flex-column font-weight-bold w-100">
                         <a href="#" class="text-dark text-hover-primary mb-1 font-size-lg">Bruk
                             Fitness</a>
                         <span class="text-muted">Web Design &amp; Development</span>

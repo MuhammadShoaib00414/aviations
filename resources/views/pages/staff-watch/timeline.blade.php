@@ -660,8 +660,8 @@ function checkYAxisMatch(draggedElement) {
     timelineTexts.forEach(textElement => {
         let textRect = textElement.getBoundingClientRect();
         if (
-            draggedRect.top < textRect.bottom &&
-            draggedRect.bottom > textRect.top
+            (draggedRect.top) < textRect.bottom &&
+            (draggedRect.bottom) > textRect.top
         ) {
             matched = true;
             // textElement.style.backgroundColor = "green"; // Testing ke liye
@@ -682,29 +682,104 @@ function checkYAxisMatch(draggedElement) {
         
 function handleDragAndDrop(selector = ".timeline-event", callBack = () => { console.log("API Call") }) {
     
-    let isDragging = false;
+        let isDragging = false;
         let activeElement = null;
         let offsetY = 0;
         let lastTopValue = 0;
+        let scrollSpeed = 10;
+        let scrollInterval = null;
+        let MOVED_CAN_CALL_API = false;
+        
+        let initialTop = null; // Store initial Y position
+
+        function updateElementPosition(clientY) {
+            if (activeElement) {
+                activeElement.style.top = (clientY + window.scrollY - offsetY) + "px";
+            }
+        }
+
+        
+        function startScrolling(speed) {
+            if (scrollInterval) return;
+
+            scrollInterval = setInterval(() => {
+                window.scrollBy(0, speed);
+            }, 20);
+
+            // Keep updating the element's position while scrolling
+            if (!positionUpdateInterval) {
+                positionUpdateInterval = setInterval(() => {
+                    if (activeElement) {
+                        updateElementPosition(activeElement.getBoundingClientRect().top);
+                    }
+                }, 10);
+            }
+        }
+
+
+        function stopScrolling() {
+            if (scrollInterval) {
+                clearInterval(scrollInterval);
+                scrollInterval = null;
+            }
+            if (positionUpdateInterval) {
+                clearInterval(positionUpdateInterval);
+                positionUpdateInterval = null;
+            }
+        }
+
+
         document.querySelectorAll(".timeline-event").forEach(element => {
             element.addEventListener("mousedown", (e) => {
                 isDragging = true;
                 activeElement = element;
-                offsetY = e.clientY - activeElement.offsetTop;
+               
+                offsetY = e.clientY + window.scrollY - activeElement.offsetTop; 
+                // offsetY = e.clientY - activeElement.offsetTop;
                 activeElement.style.cursor = "grabbing";
+
+                initialTop = activeElement.offsetTop;
             });
         });
+
         document.addEventListener("mousemove", (e) => {
             if (!isDragging || !activeElement) return;
             activeElement.style.opacity = 0.5;
-            activeElement.style.top = (e.clientY - offsetY) + "px";
+            // activeElement.style.top = (e.clientY - offsetY) + "px";
+            updateElementPosition(e.clientY); // Call separate function
+
+
+
+            MOVED_CAN_CALL_API = (Math.abs(activeElement.offsetTop - initialTop)) > 50;
+            if (MOVED_CAN_CALL_API) {
+                console.log("🚨 Called API!");
+            }
+
+            
+             // Auto-scroll logic
+            let DistanceBeforeScrolling = 50;
+            let mouseY = e.clientY;
+
+            if (mouseY <= DistanceBeforeScrolling) {
+                startScrolling(-scrollSpeed);
+            } else if (mouseY >= window.innerHeight - DistanceBeforeScrolling) {
+                startScrolling(scrollSpeed);
+            } else {
+                stopScrolling();
+            }
+
+            
         });
+
         document.addEventListener("mouseup", () => {
+            
             if (isDragging && activeElement) {
                 activeElement.style.cursor = "grab";
                 lastTopValue = activeElement.offsetTop;
                 let elementToUpdate = activeElement; 
+
                 // console.log(`Last top value: ${lastTopValue}px`);
+
                 elementToUpdate.style.opacity = 0.2;
                 // WIP: kuch timeline.js apna original style add krta hn move py us k liye opacity 2 second delay loading effect k liye
                 setTimeout(() => {
@@ -714,8 +789,16 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
                         elementToUpdate.style.color = `white`;
                         console.log(elementToUpdate, "Style applied after 2 seconds!");
                         
+
+                        
                     console.log("Checking intersection...");
+
                     let employee_id = checkYAxisMatch(elementToUpdate);
+                    if (!employee_id) {
+                        console.warn("No matching employee found, skipping API request.");
+                        return;
+                    }
+
                         let payload = {
                             airport_id: $("#select2-data-airport").val(),
                             department_id: $("#group_id").val(),
@@ -724,12 +807,14 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
                             employee_id: employee_id,
                             ...extractFlightData(elementToUpdate)
                         };
-                        $.ajax({
+
+                        MOVED_CAN_CALL_API && $.ajax({
                             type: "POST",
                             url: '{{ route('admin.assignEmployeeDrag') }}',
                             data: payload,
                             success: function (response) {
                                 if (response.success) {
+                                    console.log("done")
                                     var inputDate   = $(".dateFilter").val();
                                     var airlines    = jQuery('#airline').val();
                                     var airport     = jQuery('#airport').val();
@@ -738,12 +823,14 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
                                 }
                             },
                             error: function (error) {
-                                toastr.error("Error", "Service Doesnot Match ", 'Error');
+                                  toastr.error("Error", "Service Doesnot Match ", 'Error');
+                                //console.error("Error:", error);
                             }
                         });
                         
                     }
                 }, 1000);
+
                 activeElement = null;
             }
             isDragging = false;
