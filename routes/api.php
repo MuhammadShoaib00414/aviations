@@ -108,7 +108,7 @@ Route::post('/flight-watch/un-paired-flight-submit', [FlightWatchController::cla
 
 Route::post('/flight-watch/edit-flight-popup-form', [FlightWatchController::class, 'editFlightPopupForm'])->name('flight-watch.editFlightPopupForm');
 Route::post('/flight-watch/update-flight-popup-form', [FlightWatchController::class, 'updateFlightPopupForm'])->name('flight-watch.updateFlightPopupForm');
-
+Route::get('/send-notification', [StaffWatchController::class, 'send']);
 Route::get('/flight-watch/get-airline-flights', [FlightWatchController::class, 'getAirlineFlights'])->name('flight-watch.getAirlineFlights');
 Route::get('/flight-watch/get-airline-aircraft-type', [FlightWatchController::class, 'getAirlineAircraftType'])->name('flight-watch.getAirlineAircraftType');
 Route::get('/flight-watch/get-airline-aircraft', [FlightWatchController::class, 'getAirlineAircraft'])->name('flight-watch.getAirlineAircraft');

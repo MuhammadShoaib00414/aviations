@@ -90,8 +90,8 @@
         @foreach($employees as $staff_data)
         <tr style="{{ !empty($staff_data->date_of_termination) ? 'background-color: #ffebee !important;' : '' }}">
             <td>{{ $loop->iteration }}</td>
-            <td><a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($staff_data->id)]) }}">{{ $staff_data->first_name }}</a></td>
-            <td><a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($staff_data->id)]) }}">{{ $staff_data->last_name }}</a></td>
+            <td><a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($staff_data->id)]) }}">{{ $staff_data->first_name }}</a></td>
+            <td><a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($staff_data->id)]) }}">{{ $staff_data->last_name }}</a></td>
             <td>{{ $staff_data->user->airport->iata_code ?? 'N/A' }}</td>
             <td>{{ $staff_data->designation->name ?? 'N/A' }}</td>
             <td>{{ $staff_data->company_doj }}</td>

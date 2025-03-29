@@ -593,7 +593,7 @@
         }
         @endphp -->
     </div>
-</div>
+</div> 
 @php
 }
 @endphp

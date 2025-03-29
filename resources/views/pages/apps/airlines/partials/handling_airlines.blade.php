@@ -131,7 +131,7 @@
 
                 setTimeout(function () {
             $('#kt_table_edit_airline_handling_airports').DataTable().columns.adjust().responsive.recalc();
-        }, 50); // Small delay ensures visibility
+        }, 500); // Small delay ensures visibility
             } else {
                 airline_handling_airports();
                 $("#editAHA").css('display', 'none');
@@ -139,7 +139,7 @@
 
                 setTimeout(function () {
             $('#kt_table_handling_airline_listing').DataTable().columns.adjust().responsive.recalc();
-        }, 50);
+        }, 500);
             }
         });
 

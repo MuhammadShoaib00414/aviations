@@ -26,15 +26,22 @@ use App\Models\HRM\Service;
 use App\Models\Order;
 use App\Models\StaffAirport;
 use Illuminate\Support\Facades\Log;
+use App\Services\FirebaseService;
+
+
+use Kreait\Firebase\Factory;
+use Kreait\Firebase\Messaging\CloudMessage;
+use Kreait\Firebase\Messaging\Notification;
 
 class StaffWatchController extends Controller
 {
     use FlightCalculations;
-
+    protected $firebaseService;
     private FilghtSlaService $filghtSlaService;
-    public function __construct()
+    public function __construct(FirebaseService $firebaseService)
     {
         $this->filghtSlaService =  new FilghtSlaService();
+        $this->firebaseService = $firebaseService;
     }
 
     public function getTimelineData(Request $request) {
@@ -431,8 +438,8 @@ class StaffWatchController extends Controller
                             ->select('rosters.id')
                             ->first();
 
-        $employees = Employee::with(['leaves', 'notAvailable', 'user.staffAirlineServices'])
-                                ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
+                                ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
                                     $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
                                 })
                                 ->wherehas('user', function ($query) use ($airport_id) {
@@ -645,7 +652,7 @@ class StaffWatchController extends Controller
                                             ->where('is_active', 1)
                                             ->select(DB::raw('SUM(TIMESTAMPDIFF(MINUTE, actual_time_in, actual_time_out)) AS total_difference_in_minutes'))
                                             ->value('total_difference_in_minutes');
-        $employeeDetails = Employee::with('user.staffAirlineServices.airline')->where('id', $employee_id)->first();
+        $employeeDetails = Employee::with('staffAirlineServices.airline')->where('id', $employee_id)->first();
         $groupedServices = $employeeDetails->user->staffAirlineServices->groupBy(function ($service) {
             return $service->airline ? $service->airline->id : null;
         });
@@ -1616,8 +1623,8 @@ class StaffWatchController extends Controller
                 $airline_id= $getStaffSequence->airline_id;
 
 
-                $employee = Employee::with('user.staffAirlineServices')
-                                ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+                $employee = Employee::with('staffAirlineServices')
+                                ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
                                     $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
                                 })
                                 ->where('is_active', 1)
@@ -1644,8 +1651,8 @@ class StaffWatchController extends Controller
 
                 $staffSequence = StaffSequence::where('id', $id)->first();
                 $airline_id    = $staffSequence->airline_id;
-                $employee = Employee::with('user.staffAirlineServices')
-                                    ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+                $employee = Employee::with('staffAirlineServices')
+                                    ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
                                         $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
                                     })
                     ->where('is_active', 1)
@@ -1775,7 +1782,7 @@ class StaffWatchController extends Controller
         ]);
 
         $employee_id      = $request->get('employee_id');
-        $userDetail       = Employee::with('user.staffAirlineServices.airline','user.airport', 'user.staffAirlineServices')->where('id', $employee_id)->first();
+        $userDetail       = Employee::with('staffAirlineServices.airline','user.airport', 'staffAirlineServices')->where('id', $employee_id)->first();
         $staffAssignments = StaffAirport::where('employee_id', $employee_id)->get();
         $staffairlineIds  = $staffAssignments->unique('airline_id')->pluck('airline_id')->toArray();
         $airlines         = Airline::with(['airlineSlas'])->orderBy('name', 'asc')->get();
@@ -1858,8 +1865,8 @@ class StaffWatchController extends Controller
         //     $airline_id = $getStaffSequencesLines->first()->airline_id;
 
         //     // Get a single employee for the whole row
-        //     $employee = Employee::with('user.staffAirlineServices')
-        //         ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+        //     $employee = Employee::with('staffAirlineServices')
+        //         ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
         //             $query->where('airline_id', $airline_id)
         //                 ->where('airport_id', $airport_id)
         //                 ->where('service_id', '!=', null);
@@ -1883,7 +1890,7 @@ class StaffWatchController extends Controller
         // }
 
 
-        
+
 
 
 
@@ -1905,8 +1912,8 @@ class StaffWatchController extends Controller
         }
 
         // Step 2: Fetch all active employees who have a valid service
-        $availableEmployees = Employee::with('user.staffAirlineServices')
-            ->whereHas('user.staffAirlineServices', function ($query) use ($airport_id) {
+        $availableEmployees = Employee::with('staffAirlineServices')
+            ->whereHas('staffAirlineServices', function ($query) use ($airport_id) {
                 $query->where('airport_id', $airport_id)->whereNotNull('service_id');
             })
             ->where('is_active', 1)
@@ -2046,8 +2053,8 @@ class StaffWatchController extends Controller
 
 
         // Get employees who are active, belong to the airport, and are not assigned yet
-        $availableEmployees = Employee::with('user.staffAirlineServices')
-            ->whereHas('user.staffAirlineServices', function ($query) use ($airport_id) {
+        $availableEmployees = Employee::with('staffAirlineServices')
+            ->whereHas('staffAirlineServices', function ($query) use ($airport_id) {
                 $query->where('airport_id', $airport_id)->whereNotNull('service_id');
             })
             ->where('is_active', 1)
@@ -2114,8 +2121,8 @@ class StaffWatchController extends Controller
         //     $airline_id = $service->airline_id;
         //     $service_id = $service->slaService->airlineSla->service_id;
 
-        //     $availableEmployees = Employee::with('user.staffAirlineServices')
-        //         ->whereHas('user.staffAirlineServices', function ($query) use ($airport_id) {
+        //     $availableEmployees = Employee::with('staffAirlineServices')
+        //         ->whereHas('staffAirlineServices', function ($query) use ($airport_id) {
         //             $query->where('airport_id', $airport_id)->whereNotNull('service_id');
         //         })
         //         ->where('is_active', 1)
@@ -2151,8 +2158,8 @@ class StaffWatchController extends Controller
 
         // foreach ($unassignedServices as $service) {
 
-        //     $get_new_emp = Employee::with('user.staffAirlineServices')
-        //         ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+        //     $get_new_emp = Employee::with('staffAirlineServices')
+        //         ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
         //             $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
         //         })
         //         ->where('is_active', 1)
@@ -2195,15 +2202,15 @@ class StaffWatchController extends Controller
         // $employesnnn = [];
 
         // foreach ($unassignedServices as $service) {
-            
+
 
         //     $airline_id = $service->airline_id;
         //     $service_id = $service->slaService->airlineSla->service_id;
         //     $row = $service->row;
 
 
-        //     $get_new_emp = Employee::with('user.staffAirlineServices')
-        //         ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+        //     $get_new_emp = Employee::with('staffAirlineServices')
+        //         ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
         //             $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->whereNotNull('service_id');
         //         })
         //         ->where('is_active', 1)
@@ -2264,8 +2271,8 @@ class StaffWatchController extends Controller
         // }
 
         // // Step 2: Fetch all active employees with valid services
-        // $availableEmployees = Employee::with('user.staffAirlineServices')
-        //     ->whereHas('user.staffAirlineServices', function ($query) use ($airport_id) {
+        // $availableEmployees = Employee::with('staffAirlineServices')
+        //     ->whereHas('staffAirlineServices', function ($query) use ($airport_id) {
         //         $query->where('airport_id', $airport_id)->whereNotNull('service_id');
         //     })
         //     ->where('is_active', 1)
@@ -2377,8 +2384,8 @@ class StaffWatchController extends Controller
         //     foreach ($getStaffSequencesLines as $key => $getStaffSequencesLine) {
         //         $airline_id = $getStaffSequencesLine->airline_id;
         //         if($key==0){
-        //             $employee = Employee::with('user.staffAirlineServices')
-        //                                 ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+        //             $employee = Employee::with('staffAirlineServices')
+        //                                 ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
         //                                     $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
         //                                 })
         //                                 ->where('is_active', 1)
@@ -2395,8 +2402,8 @@ class StaffWatchController extends Controller
 
         //         }else{
 
-        //                 $check_last_emp = Employee::with('user.staffAirlineServices')
-        //                                 ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+        //                 $check_last_emp = Employee::with('staffAirlineServices')
+        //                                 ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
         //                                     $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
         //                                 })
         //                     ->where('is_active', 1)
@@ -2407,8 +2414,8 @@ class StaffWatchController extends Controller
         //                         $getStaffSequences = StaffSequence::where('id', $getStaffSequencesLine->id)
         //                                                         ->update(['employee_id' => $last_emp_id,'row'=>0]);
         //                 }else {
-        //                     $get_new_emp = Employee::with('user.staffAirlineServices')
-        //                                 ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+        //                     $get_new_emp = Employee::with('staffAirlineServices')
+        //                                 ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
         //                                     $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
         //                                 })
         //                     ->where('is_active', 1)
@@ -2442,8 +2449,8 @@ class StaffWatchController extends Controller
                 $airline_id = $getStaffSequence->airline_id;
               //  $employee_id= $getStaffSequence->employee_id;
 
-                $employee = Employee::with('user.staffAirlineServices')
-                ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+                $employee = Employee::with('staffAirlineServices')
+                ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
                     $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
                 })
                     ->where('is_active', 1)
@@ -2463,33 +2470,35 @@ class StaffWatchController extends Controller
             }
         }
         return 'ok';
-            // $getStaffSequences = StaffSequence::where('employee_id', null)
-            //                                     ->where('airport_id', $airport_id)
-            //                                     ->where('date', $date)
-            //                                     ->where('row', $getStaffSequencesLine->row)
-            //                                     ->where('sla_id', '!=', null)
-            //                                     ->get();
-            
-            // foreach ($getStaffSequences as  $getStaffSequence) {
-            //     $airline_id = $getStaffSequence->airline_id;
-            //     $employee_id= $employees[$key]->id;
 
-            //     $employee = Employee::with('user.staffAirlineServices')
-            //     ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
-            //         $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
-            //     })
-            //         ->where('is_active', 1)
-            //         ->where('id', $employee_id)
-            //         ->first();
+        // $getStaffSequences = StaffSequence::where('employee_id', null)
+        //                                     ->where('airport_id', $airport_id)
+        //                                     ->where('date', $date)
+        //                                     ->where('row', $getStaffSequencesLine->row)
+        //                                     ->where('sla_id', '!=', null)
+        //                                     ->get();
 
-            //     if (isset($employee) && $employee->user->staffAirlineServices()->where('service_id', $getStaffSequence->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()) {
-            //         $getStaffSequences = StaffSequence::where('id', $getStaffSequence->id)
-            //             ->update(['employee_id' => $employee_id, 'row' => 0]);
-            //     } else {
-            //         $left = 1;
-            //     }
-            // }
-      //  }
+        // foreach ($getStaffSequences as  $getStaffSequence) {
+        //     $airline_id = $getStaffSequence->airline_id;
+        //     $employee_id= $employees[$key]->id;
+
+        //     $employee = Employee::with('staffAirlineServices')
+        //     ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+        //         $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
+        //     })
+        //         ->where('is_active', 1)
+        //         ->where('id', $employee_id)
+        //         ->first();
+
+        //     if (isset($employee) && $employee->user->staffAirlineServices()->where('service_id', $getStaffSequence->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()) {
+        //         $getStaffSequences = StaffSequence::where('id', $getStaffSequence->id)
+        //             ->update(['employee_id' => $employee_id, 'row' => 0]);
+        //     } else {
+        //         $left = 1;
+        //     }
+        // }
+        //  }
+
         return $getStaffSequencesLines;
 
         $employees      = Employee::with(['leaves', 'notAvailable'])
@@ -2504,8 +2513,8 @@ class StaffWatchController extends Controller
             $airline_id = $getStaffSequence->airline_id;
 
 
-            $employee = Employee::with('user.staffAirlineServices')
-            ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+            $employee = Employee::with('staffAirlineServices')
+            ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
                 $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
             })
                 ->where('is_active', 1)
@@ -2521,7 +2530,7 @@ class StaffWatchController extends Controller
         }
 
     }
-    
+
 
     // public function createStaffSequence($airport_id, $startDate, $endDate, $group_id)
     // {
@@ -3337,4 +3346,11 @@ class StaffWatchController extends Controller
     //     // //echo "Services have been assigned to rows, with special services assigned to the last rows, and ID 37 assigned to the end with all its specific logic.";
 
     // }
+
+    public function send(Request $request)
+    {
+        $device_token= 'ewQYh0DL7iWb9IZRbGMPcW:APA91bHtHzf0hmYYEqMpS3XOxsbOz6_MVljCzlhmAzSgkNcv2CMoKgQk5lQ7uMkc3saS2Y7TtuHIQN6bbIDFqc71XpI_vLeIiEGu0zUTVaXStgMlf9RQdoc';        
+        $response = $this->firebaseService->sendNotification('Hello Users', 'This is a test notification for all users.',$device_token);
+        return response()->json($response);
+    }
 }

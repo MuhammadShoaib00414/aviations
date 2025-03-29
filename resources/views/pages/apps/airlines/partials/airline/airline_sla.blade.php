@@ -38,6 +38,22 @@
         .w-130px{
             width: 130px;
         }
+
+        .child-row {
+            padding-left: 20px;
+        }
+
+        tr:has(td .child-row) {
+    background-color: #ffffff !important;
+    border: 0px solid #ddd !important;
+    color: green !important;
+    font-style: italic
+}
+tr:has(td .parent-row) {
+    background-color: #ece588 !important;
+    border: 0px solid #ddd !important;
+}
+
     </style>
 @endpush
 
@@ -3400,11 +3416,21 @@
                         sortable: false,
                         class: 'fw-bold dtr-control'
                     },
+
                     {
                         data: 'abbr',
-                        class: 'text-nowrap text-start h-40px '
+                        class: 'text-nowrap text-start h-40px',
+                        render: function(data, type, row) {
+                            if (row.is_parent === true) {
+                                return '<span class="parent-row">' + data + '</span>';
+                            }
+                            let cssClass = row.css_class ? row.css_class : '';
+                            return '<span class="' + cssClass + '">' + data + '</span>';                            }
+                        // render: function(data, type, row) {
+                        //     let cssClass = row.css_class ? row.css_class : '';
+                        //     return '<span class="' + cssClass + '">' + data + '</span>';
+                        // }
                     },
-
                     {
                         data: 'configuration_type',
                         class: 'text-nowrap text-start',

@@ -808,7 +808,9 @@
                                 <tr>
                                     <th nowrap="nowrap" class="px-5 align-middle w-1">No</th>
                                     <th class="px-5 align-middle" nowrap="nowrap">Logo</th>
-                                    <th nowrap="nowrap" class="px-5 align-middle">Airline</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+{{--                                    <th nowrap="nowrap" class="px-5 align-middle">Airline</th>--}}
                                     <th nowrap="nowrap" class="px-5 align-middle">Planned Hours</th>
                                     <th nowrap="nowrap" class="px-5 align-middle">Actual Hours</th>
                                 </tr>
@@ -2280,26 +2282,45 @@
                         }
                     }
                 ],
-                columns: [{
-                        data: 'no',
-                        title: 'No'
+                columns: [
+
+                    {
+                        title: "No",
+                        data: null,
+                        render: function (data, type, row, meta) {
+                            return meta.row + 1; // Auto-incremented index
+                        }
                     },
                     {
                         data: 'logo',
                         class: 'text-start',
                         title: 'Logo',
                         render: function(data, type, row) {
-                            return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
-                                .airline_id + '">' +
-                                '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +
-                                '</a>';
+                            {{--return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row--}}
+                            {{--    .airline_id + '">' +--}}
+                            {{--    '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +--}}
+                            {{--    '</a>';--}}
 
+                            return '<a href="' + '/admin/airlines/list/' + row.airline_id + '">' +
+                            '<img src="' + data + '" class="w-80px" alt="Airline Logo" ' +
+                            'data-bs-toggle="tooltip" title="' + row.airline + '">' +
+                            '</a>';
                         }
                     },
+                    // {
+                    //     data: 'airline',
+                    //     class: 'text-start',
+                    //     title: 'Airline'
+                    // },
                     {
-                        data: 'airline',
+                        data: 'iata',
                         class: 'text-start',
-                        title: 'Airline'
+                        title: 'IATA'
+                    },
+                    {
+                        data: 'icao',
+                        class: 'text-start',
+                        title: 'ICAO'
                     },
                     {
                         data: 'planned_hours',
@@ -2334,6 +2355,13 @@
             });
 
         }
+
+        $('#airlineDataTable').on('draw.dt', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function(tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
 
         // By Flight
 

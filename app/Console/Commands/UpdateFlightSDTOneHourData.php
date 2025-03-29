@@ -30,14 +30,15 @@ class UpdateFlightSDTOneHourData extends Command
     {
         $currentDateTime = Carbon::now();
 
-        $thirtyMinutesNow = $currentDateTime->copy()->addMinutes(60);
+        $thirtyMinutesNow = $currentDateTime->copy()->addMinutes(100);
 
         $flight = Flight::select('id')->whereBetween('scheduled_departure_time', [$currentDateTime, $thirtyMinutesNow])
             ->where('sdt_one_hour',0)
             ->first();
         if($flight && function_exists('updateFlightStackDataApi')) {
             $callFrom   =   'UpdateFlightSDTOneHourData';
-            updateFlightStackDataApi($flight->id,$callFrom);
+            updateFlight($flight->id,$callFrom);
+            // updateFlightStackDataApi($flight->id,$callFrom);
             // getFlightSDTOneHourData($flight->id);
         }
 
