@@ -1,9 +1,12 @@
 <!--begin::Navbar-->
 <div class="app-navbar flex-shrink-0">
     <div class="app-navbar-item ms-1 ms-md-4">
-        <div class="btn btn-icon btn-custom btn-icon-muted btn-active-light btn-active-color-primary w-35px h-35px"
+        <div class="btn btn-icon btn-custom btn-icon-muted btn-active-light btn-active-color-primary w-25px h-30px position-relative"
             data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-attach="parent"
-            data-kt-menu-placement="bottom-end"><i class="fa-solid fa-bell fs-2" style="color: gray !important"></i>  <span class="pulse-ring"></span></div>
+            data-kt-menu-placement="bottom-end"><i class="fa-solid fa-bell fs-2" style="color: gray !important"></i>  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger text-light">
+                9
+                <span class="visually-hidden">unread messages</span>
+              </span> <span class="pulse-ring"></span></div>
         @include('partials/menus/_menu-2')
     </div>
     <div class="app-navbar-item ms-1 ms-md-4">
