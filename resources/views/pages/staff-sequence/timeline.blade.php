@@ -868,7 +868,7 @@ function handleDragAndDrop(selector = ".timeline-groups-text.timeline-groups", c
 
                         MOVED_CAN_CALL_API && $.ajax({
                             type: "POST",
-                            url: '{{ route('admin.assignEmployeeDrag') }}',
+                            url: "{{url('api/assign-employeeLineDrag')}}",
                             data: payload,
                             success: function (response) {
                                 if (response.success) {
