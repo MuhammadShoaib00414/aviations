@@ -1,3 +1,13 @@
+<style>
+.timeline-groups-text {
+  -webkit-touch-callout: none;
+    -webkit-user-select: none;
+     -khtml-user-select: none;
+       -moz-user-select: none;
+        -ms-user-select: none;
+            user-select: none;
+        }
+</style>
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="mb-0">
         <div id="time_container" class="text-center">
@@ -665,7 +675,7 @@
 function extractFlightData (htmlString) {
     const parser = new DOMParser();
     const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
-    const lineItem = doc.querySelector('.timeline-groups-text');
+    const lineItem = doc.querySelector('.timeline-groups-text .item-line');
 
     if (!lineItem) {
         console.warn("No element with class '.timeline-groups-text' found.");
@@ -718,7 +728,7 @@ function extractFlightData (htmlString) {
  
 
         
-function handleDragAndDrop(selector = ".timeline-groups-text", callBack = () => { console.log("API Call") }) {
+function handleDragAndDrop(selector = ".timeline-groups-text.timeline-groups", callBack = () => { console.log("API Call") }) {
         
         let isDragging = false;
         let activeElement = null;
