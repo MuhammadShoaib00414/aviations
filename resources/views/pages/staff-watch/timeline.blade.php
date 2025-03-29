@@ -823,7 +823,8 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
                                 }
                             },
                             error: function (error) {
-                                console.error("Error:", error);
+                                  toastr.error("Error", "Service Doesnot Match ", 'Error');
+                                //console.error("Error:", error);
                             }
                         });
                         
