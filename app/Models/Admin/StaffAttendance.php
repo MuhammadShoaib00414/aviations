@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Models\Admin;
+
+use App\Models\HRM\Employee;
+use App\Models\Admin\Airport;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class StaffAttendance extends Model
+{
+    use HasFactory;
+    protected $table = 'staff_attendance';
+
+    protected $fillable = [
+        'employee_id',
+        'station_id',
+        'date',
+        'time_in',
+        'time_out',
+        'location',
+        'device_registration',
+        'device_name',
+        'ip_address',
+        'status',
+        'reason',
+        'remarks',
+        'created_by',
+        'updated_by',
+    ];
+
+    public function employee()
+    {
+        return $this->belongsTo(Employee::class, 'employee_id');
+    }
+
+    public function station()
+    {
+        return $this->belongsTo(Airport::class, 'station_id', 'id');
+    }
+}

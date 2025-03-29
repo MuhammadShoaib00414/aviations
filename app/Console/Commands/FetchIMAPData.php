@@ -58,6 +58,48 @@ class FetchIMAPData extends ImapIdleCommand
         $message_source     = trim($message->getFrom()[0]->mail);
         $message_received   = Carbon::parse($message_datetime)->setTimezone('UTC')->toDateTimeString();
         $attachments        = $message->getAttachments();
+
+
+        if ($attachments->count() > 0) {
+            foreach ($attachments as $attachment) {
+                try {
+                    // Get the attachment content and filename
+                    $attachmentContent = $attachment->getContent();
+                    $attachmentName = $attachment->getName();
+
+                    // Define the directory path in the public folder
+                    $directory = public_path('attachments');
+
+                    // Create the directory if it doesn't exist
+                    if (!File::exists($directory)) {
+                        File::makeDirectory($directory, 0755, true);
+                    }
+
+                    // Generate a unique filename to avoid conflicts
+                    $uniqueFileName = uniqid() . '_' . $attachmentName;
+
+                    // Save the attachment to the public directory
+                    $filePath = $directory . '/' . $uniqueFileName;
+                    file_put_contents($filePath, $attachmentContent);
+
+                    // Optionally, you can store the file path in the database or perform other actions
+                    // For example:
+                    // Attachment::create([
+                    //     'message_id' => $message_id,
+                    //     'file_path' => 'attachments/' . $uniqueFileName,
+                    //     'file_name' => $attachmentName,
+                    // ]);
+
+                    Log::info("Attachment saved successfully: " . $uniqueFileName);
+                } catch (\Exception $e) {
+                    // Log the error
+                    Log::error("Failed to save attachment: " . $e->getMessage());
+
+                    // Optionally, you can handle the error further (e.g., notify the admin)
+                }
+            }
+        }
+
         if (($attachments->count() > 0) && $attachments[0]->getContentType() === "text/plain") {
             $attachment_body =  $attachments[0]->getContent(). "\n\n" . $message_body;
             $message_body    = trim($attachment_body);

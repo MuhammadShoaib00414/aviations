@@ -20,7 +20,7 @@
     </div>
 
     <div class="row mt-2">
-        <div class="add-button col-lg-3 col-sm-6  text-md-start mt-2">
+        <div class="add-button col-lg-3 col-sm-6  text-md-start mt-1">
 
             @can('Delay Diversion Create')
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 " data-bs-toggle="modal"
@@ -32,7 +32,7 @@
         </div>
         <div class="col-lg-9 col-sm-6 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end" fdprocessedid="lihj86">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -44,54 +44,16 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                    </div>
-                </div>
-                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end" fdprocessedid="i2p6oo">
-                        <i class="ki-duotone ki-filter fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Filters
-                    </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                        id="kt-toolbar-filter">
-                        <div class="px-7 py-5">
-                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                        </div>
-                        <div class="separator border-gray-200"></div>
-                        <div class="px-7 py-5">
-                            <section class="mb-10">
-                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                        id="filter_status">
-
-                                        <option selected="" value="Y">Online</option>
-                                        <option value="N">Offline</option>&gt;
-                                    </select>
-                                </div>
-                            </section>
-
-                            <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                    data-kt-docs-table-filter="filter">Apply</button>
-                            </div>
-                        </div>
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                     </div>
                 </div>
             </div>
@@ -140,8 +102,7 @@
                         <div class="col-sm-12 mt-2 d-flex">
                             <label class="mb-0 w-225px">Email Addresses</label>
                             <div class="input-group mb-2">
-                                <textarea required="" type="text" name="email_addresses" autocomplete="off" class="input rounded"
-                                    rows="3"></textarea>
+                                <textarea required="" type="text" name="email_addresses" autocomplete="off" class="input rounded" rows="3"></textarea>
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
@@ -170,42 +131,39 @@
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
-                            <label class="mb-0 w-225px">Email subject</label>
+                            <label class="mb-0 w-225px">Email Subject</label>
                             <div class="input-group mb-2">
-                                <input required="" type="text" name="" autocomplete="off"
-                                    class="input rounded" value="Flight {Flight_No} Delayed">
+                                <input required type="text" name="email_subject" autocomplete="off" class="input rounded" value="Flight {Flight_No} Delayed">
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
                             <label class="mb-0 w-225px">CC</label>
                             <div class="input-group mb-2">
-                                <input required="" type="text" name="" autocomplete="off"
-                                    class="input rounded">
+                                <input required="" type="text" name="cc" autocomplete="off" class="input rounded">
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
                             <label class="mb-0 w-225px">BC</label>
                             <div class="input-group mb-2">
-                                <input required="" type="text" name="" autocomplete="off"
-                                    class="input rounded">
+                                <input required="" type="text" name="bc" autocomplete="off" class="input rounded">
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
-                            <label class="mb-0 w-225px">Email Body</label>
-                            <div class="input-group mb-2">
-                                <textarea required="" type="text" name="details" autocomplete="off" class="input rounded ckeditor"
-                                    rows="3" id="editor1">
-                                    Dear Concerned<br>
-                                    <br>
-                                    Flight {Flight_No} has been delayed because of {delay_reason} for {delay_duration} minutes.<br>
-                                    <br>
-                                    Regards,
-
-                                    <br><br><br>
-
-                                    GSRM</textarea>
-                            </div>
+                        <label class="mb-0 w-225px">Email Body</label>
+                        <div class="input-group mb-2">
+                            <textarea required="" type="text" name="email_body" autocomplete="off" class="input rounded ckeditor" rows="3" id="editor1">
+                                Dear Concerned,<br><br>
+                                Flight {Flight_No} has been delayed.<br><br>
+                                <strong>Delay Details:</strong><br>
+                                - <strong>Delay Type:</strong> {delay_type}<br>
+                                - <strong>Delay Code:</strong> {delay_code}<br>
+                                - <strong>Delay Time:</strong> {delay_date}<br><br>
+                                Regards,<br><br>
+                                GSRM
+                            </textarea>
                         </div>
+                    </div>
+
 
 
                     </div>
@@ -274,31 +232,27 @@
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
-                            <label class="mb-0 w-225px">Email subject</label>
+                            <label class="mb-0 w-225px">Email Subject</label>
                             <div class="input-group mb-2">
-                                <input required="" type="text" name="" autocomplete="off"
-                                    class="input rounded" value="Flight {Flight_No} Delayed">
+                                <input required type="text" name="editemail_subject" autocomplete="off" class="input rounded">
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
                             <label class="mb-0 w-225px">CC</label>
                             <div class="input-group mb-2">
-                                <input required="" type="text" name="" autocomplete="off"
-                                    class="input rounded">
+                                <input required type="text" name="editcc" autocomplete="off" class="input rounded">
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
                             <label class="mb-0 w-225px">BC</label>
                             <div class="input-group mb-2">
-                                <input required="" type="text" name="" autocomplete="off"
-                                    class="input rounded">
+                                <input required type="text" name="editbc" autocomplete="off" class="input rounded">
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
                             <label class="mb-0 w-225px">Email Body</label>
                             <div class="input-group mb-2">
-                                <textarea required="" type="text" name="details" autocomplete="off" class="input rounded ckeditor"
-                                    rows="3" id="editor1">
+                                <textarea required type="text" name="editemail_body" autocomplete="off" class="input rounded ckeditor" rows="3" id="editor2">
                                     Dear Concerned<br>
                                     <br>
                                     Flight {Flight_No} has been delayed because of {delay_reason} for {delay_duration} minutes.<br>
@@ -307,7 +261,8 @@
 
                                     <br><br><br>
 
-                                    GSRM</textarea>
+                                    GSRM
+                                </textarea>
                             </div>
                         </div>
                     </div>
@@ -323,12 +278,23 @@
     @push('scripts')
         <script src="https://cdn.ckeditor.com/ckeditor5/39.0.0/classic/ckeditor.js"></script>
         <script>
-            // Initialize CKEditor 5 on all textareas with the class "ckeditor"
+            let editorInstance = null; // Store the CKEditor instance globally
+
             document.querySelectorAll('textarea.ckeditor').forEach((textarea) => {
                 ClassicEditor
                     .create(textarea)
                     .then((editor) => {
                         console.log('Editor initialized:', editor);
+                        editorInstance = editor; // Store the editor instance
+
+                        // Update the editor content when the modal is shown
+                        $('#editEmailGroupModal').on('show.bs.modal', function() {
+                            if (editorInstance) {
+                                // Fetch the email_body data from the fetched record
+                                const emailBody = $('textarea[name="editemail_body"]').val();
+                                editorInstance.setData(emailBody); // Set CKEditor content
+                            }
+                        });
                     })
                     .catch((error) => {
                         console.error('Error initializing editor:', error);
@@ -355,6 +321,10 @@
                         auto_created_flights: $('#autoCreatedFlightsSwitch').prop('checked') ? 1 : 0,
                         details: $('textarea[name="details"]').val(),
                         disabled: $('#disabledSwitch').prop('checked') ? 1 : 0,
+                        cc: $('input[name="cc"]').val(), 
+                        bc: $('input[name="bc"]').val(),
+                        email_body: $('textarea[name="email_body"]').val(), 
+                        email_subject: $('input[name="email_subject"]').val(),
                     };
                     var url = "{{ route('admin.emailNotificationGroups.store') }}";
 
@@ -382,7 +352,7 @@
                         }
                     });
                 });
-                $('#emailGroupsTable').DataTable({
+                var EmailGroup = $('#emailGroupsTable').DataTable({
                     ajax: "{{ route('admin.emailNotificationGroups.index') }}",
                     processing: true,
                     serverSide: false,
@@ -396,6 +366,42 @@
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     dom: 'lfrtip',
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Delay-Diversion",
+                            filename: 'Delay-Diversion_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Delay-Diversion"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Delay-Diversion",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     fixedHeader: true,
                     scrollX: true,
                     columns: [{
@@ -478,6 +484,25 @@
                         }
                     ],
                 });
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    EmailGroup.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    EmailGroup.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    EmailGroup.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    EmailGroup.button('.buttons-copy').trigger();
+                });
                 $('#emailGroupsTable').on('click', '.edit-btn', function() {
                     var groupId = $(this).data('id');
 
@@ -501,14 +526,34 @@
 
                 function populateEditModal(data) {
                     if (data) {
+                        console.log("Data received for edit modal:", data); // Debugging: Log the data
+
+                        // Populate basic fields
                         $('input[name="editgroup_name"]').val(data.group_name);
                         $('textarea[name="editemail_addresses"]').val(data.email_addresses);
                         $('#editdivertedFlightsSwitch').prop('checked', data.diverted_flights == 1);
                         $('#editautoCreatedFlightsSwitch').prop('checked', data.auto_created_flights == 1);
                         $('textarea[name="editdetails"]').val(data.details);
                         $('#editdisabledSwitch').prop('checked', data.disabled == 1);
+
+                        // Populate new fields
+                        $('input[name="editcc"]').val(data.cc); // Populate CC field
+                        $('input[name="editbc"]').val(data.bc); // Populate BC field
+                        $('input[name="editemail_subject"]').val(data.email_subject);
+                        // Populate Email Body field
+                        $('textarea[name="editemail_body"]').val(data.email_body); // Set the value in the textarea
+
+                        // Update CKEditor content if it's initialized
+                        if (editorInstance) {
+                            editorInstance.setData(data.email_body); // Set CKEditor content
+                        } else {
+                            console.error("CKEditor instance not found.");
+                        }
+
+                        // Set the ID for the update button
                         $('#editemailbtn').data('id', data.id);
-                        $('#editEmailGroupLabel').text('Edit Email Group');
+
+                        // Show the modal
                         $('#editEmailGroupModal').modal('show');
                     } else {
                         console.error("Data is undefined or null.");
@@ -516,6 +561,17 @@
                 }
 
                 $('#editemailbtn').on('click', function() {
+                    // Check if CKEditor is initialized
+                    if (!editorInstance) {
+                        console.error("CKEditor instance is not initialized.");
+                        return;
+                    }
+
+                    // Update the <textarea> with the current content of CKEditor
+                    const updatedEmailBody = editorInstance.getData(); // Get the updated content from CKEditor
+                    $('textarea[name="editemail_body"]').val(updatedEmailBody); // Update the <textarea>
+
+                    // Prepare the form data
                     var formData = {
                         group_name: $('input[name="editgroup_name"]').val(),
                         email_addresses: $('textarea[name="editemail_addresses"]').val(),
@@ -523,13 +579,16 @@
                         auto_created_flights: $('#editautoCreatedFlightsSwitch').prop('checked') ? 1 : 0,
                         details: $('textarea[name="editdetails"]').val(),
                         disabled: $('#editdisabledSwitch').prop('checked') ? 1 : 0,
+                        cc: $('input[name="editcc"]').val(), // Add CC field
+                        bc: $('input[name="editbc"]').val(), // Add BC field
+                        email_subject: $('input[name="editemail_subject"]').val(),
+                        email_body: $('textarea[name="editemail_body"]').val(), // Add Email Body field
                     };
-                    console.log('formData:', formData);
-                    var groupId = $(this).data('id');
-                    var url = "{{ route('admin.emailNotificationGroups.update', ':id') }}".replace(':id',
-                        groupId);
 
-                    console.log(groupId);
+                    var groupId = $(this).data('id');
+                    var url = "{{ route('admin.emailNotificationGroups.update', ':id') }}".replace(':id', groupId);
+
+                    // Submit the form data via AJAX
                     $.ajax({
                         type: 'PUT',
                         url: url,

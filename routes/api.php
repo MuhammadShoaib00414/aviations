@@ -4,9 +4,11 @@ use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\Api\FlightWatchController;
 
 use App\Http\Controllers\Api\StaffWatchController;
+use App\Http\Controllers\Api\ScrapperController;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\Admin\OrganizationController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -37,9 +39,16 @@ Route::get('/staff-watch/ajax-sequence-flag', [FlightWatchController::class, 'aj
 // Route::get('/staff-watch/ajax-load-timelines', [FlightWatchController::class, 'ajaxSequenceFlag'])->name('ajaxSequenceFlag');
 Route::get('/staff-sequence/ajax-get-range', [StaffWatchController::class, 'getSequenceTimelineData']);
 Route::get('/staff-sequence/create-staff-sequence', [StaffWatchController::class, 'createStaffSequenceTimelineData']);
+Route::get('/staff-sequence/add-row', [StaffWatchController::class, 'addRow'])->name('addRow');
+Route::POST('/staff-sequence/add-row-update', [StaffWatchController::class, 'addRowUpdate'])->name('addRowUpdate');
+Route::get('/staff-sequence/delete-row', [StaffWatchController::class, 'deleteRow'])->name('deleteRow');
+Route::get('/staff-sequence/swap-row', [StaffWatchController::class, 'swapRow'])->name('swapRow');
+Route::post('/staff-sequence/swap-row-update', [StaffWatchController::class, 'swapRowUpdate'])->name('swapRowUpdate');
+Route::get('/staff-sequence/sla-details', [StaffWatchController::class, 'slaDetails'])->name('slaDetails');
 Route::get('/staff-sequence/change-row', [StaffWatchController::class, 'changeRow'])->name('changeRow');
 Route::post('/staff-sequence/change-row-update', [StaffWatchController::class, 'changeRowUpdate'])->name('changeRowUpdate');
 Route::post('/staff-sequence-draff', [StaffWatchController::class, 'staffSequenceDraff'])->name('staffSequenceDraff');
+Route::post('/staff-sequence-auto-assign', [StaffWatchController::class, 'staffSequenceAutoAssign'])->name('staffSequenceAutoAssign');
 
 Route::get('/flight-watch/ajax-get-range', [FlightWatchController::class, 'getTimelineData']);
 Route::get('/flight-watch/get-flight-messages', [FlightWatchController::class, 'getFlightMessagesByDate'])->name('get_flight_message_by_date');
@@ -98,7 +107,7 @@ Route::post('/flight-watch/un-paired-flight-submit', [FlightWatchController::cla
 
 Route::post('/flight-watch/edit-flight-popup-form', [FlightWatchController::class, 'editFlightPopupForm'])->name('flight-watch.editFlightPopupForm');
 Route::post('/flight-watch/update-flight-popup-form', [FlightWatchController::class, 'updateFlightPopupForm'])->name('flight-watch.updateFlightPopupForm');
-
+Route::get('/send-notification', [StaffWatchController::class, 'send']);
 Route::get('/flight-watch/get-airline-flights', [FlightWatchController::class, 'getAirlineFlights'])->name('flight-watch.getAirlineFlights');
 Route::get('/flight-watch/get-airline-aircraft-type', [FlightWatchController::class, 'getAirlineAircraftType'])->name('flight-watch.getAirlineAircraftType');
 Route::get('/flight-watch/get-airline-aircraft', [FlightWatchController::class, 'getAirlineAircraft'])->name('flight-watch.getAirlineAircraft');
@@ -119,3 +128,22 @@ Route::post('/flight-watch/create-div', [FlightWatchController::class, 'update_d
  * ======================
  * */
 Route::get('/turn-around/ajax-get-range', [TurnAroundController::class, 'getTurnAroundData']);
+
+Route::get('/get-positions-hierarchy', [OrganizationController::class, 'getPositionsHierarchy']);
+
+
+/***************************
+Flight update scrapper apis
+***************************/
+Route::middleware('guest')->prefix('v1')->as('api.')->group(function () {
+   Route::post('/scrapper/get-flight', [ScrapperController::class, 'getFlight']);
+   Route::post('/scrapper/3-hours-get-flight', [ScrapperController::class, 'getFlight3Hours']);
+   Route::post('/scrapper/1-hour-get-flight', [ScrapperController::class, 'getFlight1Hour']);
+   Route::post('/scrapper/7-days-creation-get-flight', [ScrapperController::class, 'getFlight7DaysCreation']);
+   Route::post('/scrapper/7-days-creation-flights', [ScrapperController::class, 'flightCreation7Days']);
+   Route::post('/scrapper/update-flight', [ScrapperController::class, 'updateFlight']);
+});
+
+/***************************
+Flight update scrapper apis
+***************************/

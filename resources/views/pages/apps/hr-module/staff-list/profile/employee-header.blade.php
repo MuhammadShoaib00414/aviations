@@ -6,9 +6,7 @@
     if (!empty($userDetail->report_id)) {
         $report_user = \App\Models\HRM\Employee::where('id', $userDetail->report_id)->first();
         if ($report_user) {
-            $reported_to_airport = DB::table('airport_employee')
-                ->where('employee_id', $report_user->id)
-                ->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
+            $reported_to_airport = DB::table('airport_employee')->where('employee_id', $report_user->id)->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
             $reported_airport = \Illuminate\Support\Facades\DB::table('airports')
                 ->whereIn('id', $reported_to_airport->pluck('airport_id'))
                 ->get();
@@ -152,10 +150,10 @@
     }
 </style>
 <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/cropper/2.3.4/cropper.min.css'>
-<link rel="stylesheet" href="./style.css">
+{{-- <link rel="stylesheet" href="./style.css"> --}}
 
-<div class="card">
-    <div class="card-header pb-2 ps-5 pe-0">
+<div class="card mt-4">
+    <div class=" pb-2 ps-5 pe-0">
         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
         @csrf
         <div class="row pt-4">
@@ -163,11 +161,25 @@
                 <div class="my-3 d-flex justify-content-center align-items-center">
                     <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                         <div class="d-flex justify-content-center flex-column">
+                            @php
+                                if (isset($employee->user) && !empty($employee->user->avatar)) {
+                                    $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+                                } else {
+                                    // Check gender and set default image
+                                    if ($employee->gender === 'Male') {
+                                        $profileImage = asset('uploads/avatar/male.jpg');
+                                    } elseif ($employee->gender === 'Female') {
+                                        $profileImage = asset('uploads/avatar/female.jpg');
+                                    } else {
+                                        $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
+                                    }
+                                }
+                            @endphp
                             <img id="blah" width="100" class="uploadBtn w-150px"
                                 onclick="document.getElementById('fileInput').click();" data-bs-toggle="tooltip"
                                 data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
                                 data-bs-title="Click here to upload image"
-                                src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ? asset('uploads/avatar/' . $userDetail->user->avatar) : $profile . 'no-image.png' }}" />
+                                src='{{$profileImage}}' />
                             <input type="file" name="profile" id="fileInput" style="display: none;" />
                             <button type="button" id="delImage" class="deleteBtn rounded mt-2"
                                 data-user-id="{{ $userDetail->user_id }}">
@@ -210,9 +222,7 @@
                             <i class="fa fa-map-marker" aria-hidden="true"></i>
                             @php
                                 if (isset($userDetail) && $userDetail) {
-                                    $airports = DB::table('users')
-                                        ->where('id', $userDetail->user_id)
-                                        ->first();
+                                    $airports = DB::table('users')->where('id', $userDetail->user_id)->first();
 
                                     if ($airports) {
                                         $airport_name = DB::table('airports')
@@ -318,72 +328,106 @@
 
                 </div>
             </div>
-            <ul class="nav nav-tabs nav-line-tabs" role="tablist">
-                <li class="nav-item-inner" role="presentation">
-                    <a href="/hr/staff/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}/edit#useradd-Readnsign"
-                        class="{{ request()->is('hr/staff/*/edit*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                        {{ __('General Info') }}
-                    </a>
-                </li>
-
-                @can('Staff List Read & Sign')
-
-                    <li class="nav-item-inner" role="presentation">
-                        <a href="/hr/read-sign/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                            class="{{ request()->is('hr/read-sign/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                            {{ __('Read & Sign') }}
-                        </a>
-                    </li>
-                @endcan
-                @can('Staff List Service')
-                    <li class="nav-item-inner" role="presentation">
-                        <a href="/staff-service/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                            class="{{ request()->is('staff-service/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                            {{ __('Services') }}
-                        </a>
-                    </li>
-                @endcan
-                @can('Staff List License Approvals')
-                    <li class="nav-item-inner" role="presentation">
-                        <a href="/hr/license-approvals/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                            class="{{ request()->is('hr/license-approvals/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                            {{ __('License Approvals') }}
-                        </a>
-                    </li>
-                @endcan
-
-                @can('Staff List License Approvals')
-                    <li class="nav-item-inner" role="presentation">
-                        <a href="/staff-modules-permissions/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                            class="{{ request()->is('staff-modules-permissions/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                            {{ __('Modules Permissions') }}
-                        </a>
-                    </li>
-                @endcan
-                <!-- @can('Staff List Modules Permissions')
-                    <li class="nav-item-inner" role="presentation">
-                        <a href="/hr/staf-modules-permissions/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                            class="{{ request()->is('hr/staf-modules-permissions/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                            {{ __('Modules Permissions') }}
-                        </a>
-                    </li>
-                @endcan -->
-                @can('Staff List Rosters / Hours')
-                    <li class="nav-item-inner" role="presentation">
-                        <a href="/hr/staff-roster-hour/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                            class="{{ request()->is('hr/staff-roster-hour/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                            {{ __('Rosters / Hours') }}
-                        </a>
-                    </li>
-                @endcan
-
-            </ul>
         </div>
+        {{ Form::close() }}
 
-        {{Form::close()}}
     </div>
 
+
+    <ul class="nav nav-tabs nav-line-tabs ps-3" role="tablist">
+        <li class="nav-item-inner px-0" role="presentation">
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
+                data-bs-toggle="tab" href="#general-info" role="tab">
+                {{ __('General Info') }}
+            </a>
+        </li>
+
+        @can('Staff List Read & Sign')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#read-sign" role="tab" id="readSignTab">
+                    {{ __('Read & Sign') }}
+                </a>
+            </li>
+        @endcan
+
+        @can('Staff List Service')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#services" role="tab">
+                    {{ __('Services') }}
+                </a>
+            </li>
+        @endcan
+
+        @can('Staff List License Approvals')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#license-approvals" role="tab" id="licenseApprovalTab">
+                    {{ __('License Approvals') }}
+                </a>
+            </li>
+        @endcan
+
+        @can('Staff List License Approvals')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#modules-permissions" role="tab" id="modulePermissionTab">
+                    {{ __('Modules Permissions') }}
+                </a>
+            </li>
+        @endcan
+
+        @can('Staff List Rosters / Hours')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#rosters-hours" role="tab">
+                    {{ __('Rosters / Hours') }}
+                </a>
+            </li>
+        @endcan
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content mt-3">
+        <div class="tab-pane fade show active" id="general-info" role="tabpanel">
+            @include('pages.apps.hr-module.staff-list.edit')
+        </div>
+
+        @can('Staff List Read & Sign')
+            <div class="tab-pane fade" id="read-sign" role="tabpanel">
+                @include('pages.apps.hr-module.staff-list.staff-redesign')
+            </div>
+        @endcan
+
+        @can('Staff List Service')
+            <div class="tab-pane fade" id="services" role="tabpanel">
+                @include('pages.apps.hr-module.staff-list.staff-services')
+            </div>
+        @endcan
+
+        @can('Staff List License Approvals')
+            <div class="tab-pane fade" id="license-approvals" role="tabpanel">
+                @include('pages.apps.hr-module.staff-list.staff-license-approval')
+
+            </div>
+        @endcan
+
+        @can('Staff List License Approvals')
+            <div class="tab-pane fade" id="modules-permissions" role="tabpanel">
+                @include('pages.apps.hr-module.staff-list.module-permissions')
+            </div>
+        @endcan
+
+        @can('Staff List Rosters / Hours')
+            <div class="tab-pane fade" id="rosters-hours" role="tabpanel">
+                @include('pages.apps.hr-module.staff-list.staff-roster-hours')
+            </div>
+        @endcan
+    </div>
 </div>
+
+
 <div id="imageEditorModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="imageEditorModalLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-lg">
@@ -427,8 +471,10 @@
                             <button class="submitButton w-100px" type="button" id="scale-y">Flip Vertical</button>
                         </div>
                         <div class="col-3">
-                            <button class="submitButton submitButton-red" type="button" id="reset">Reset</button>
-                            <button class="submitButton submitButton-green w-90px" type="button" id="save-button">Save
+                            <button class="submitButton submitButton-red" type="button"
+                                id="reset">Reset</button>
+                            <button class="submitButton submitButton-green w-90px" type="button"
+                                id="save-button">Save
                                 Image</button>
                         </div>
                     </div>
@@ -442,9 +488,10 @@
 <script src="./script.js"></script>
 @push('scripts')
     <script>
-        $(document).ready(function () {
-            $(document).on('click', '#delImage', function (e) {
-                e.preventDefault();  // Prevent default form submission or behavior
+
+        $(document).ready(function() {
+            $(document).on('click', '#delImage', function(e) {
+                e.preventDefault(); // Prevent default form submission or behavior
 
                 // Get the user ID from the button's data attribute
                 var userId = $(this).data('user-id');
@@ -458,22 +505,23 @@
                             _token: $('meta[name="csrf-token"]').attr(
                                 'content'), // Include the CSRF token
                         },
-                        success: function (response) {
+                        success: function(response) {
                             if (response.success) {
                                 $('#blah').attr('src',
-                                    '/storage/uploads/avatar/avatar.png'); // Change to default image
-                                setTimeout(function () {
-                                    location.reload();  // Reloads the page
+                                    '/storage/uploads/avatar/avatar.png'
+                                ); // Change to default image
+                                setTimeout(function() {
+                                    location.reload(); // Reloads the page
                                 }, 3000);
 
                             } else {
-                                setTimeout(function () {
-                                    location.reload();  // Reloads the page
+                                setTimeout(function() {
+                                    location.reload(); // Reloads the page
                                 }, 3000);
 
                             }
                         },
-                        error: function (xhr) {
+                        error: function(xhr) {
                             alert('Error: ' + xhr.responseText); // Show error details
                         }
                     });
@@ -489,12 +537,12 @@
         const croppedPreview = document.getElementById('cropped-preview');
 
         // Trigger file input click
-        fileInput.addEventListener('change', function (event) {
+        fileInput.addEventListener('change', function(event) {
             const file = event.target.files[0];
             if (file) {
                 imageSaved = false;
                 const reader = new FileReader();
-                reader.onload = function (e) {
+                reader.onload = function(e) {
                     openModalWithCropper(e.target.result);
                 };
                 reader.readAsDataURL(file);
@@ -505,7 +553,7 @@
         function openModalWithCropper(imageSrc) {
             imageToEdit.src = imageSrc;
             $('#imageEditorModal').modal('show');
-            $('#imageEditorModal').on('shown.bs.modal', function () {
+            $('#imageEditorModal').on('shown.bs.modal', function() {
                 if (cropper) {
                     cropper.destroy();
                 }
@@ -518,7 +566,7 @@
                     movable: true,
                     rotatable: true,
                     responsive: true,
-                    crop: function () {
+                    crop: function() {
                         updatePreview();
                     }
                 });
@@ -539,61 +587,61 @@
 
         function attachCropperEventListeners() {
             // Rotate left
-            document.getElementById('rotate-left').addEventListener('click', function () {
+            document.getElementById('rotate-left').addEventListener('click', function() {
                 if (cropper) cropper.rotate(-90);
             });
 
             // Rotate right
-            document.getElementById('rotate-right').addEventListener('click', function () {
+            document.getElementById('rotate-right').addEventListener('click', function() {
                 if (cropper) cropper.rotate(90);
             });
 
             // Zoom in
-            document.getElementById('zoom-in').addEventListener('click', function () {
+            document.getElementById('zoom-in').addEventListener('click', function() {
                 if (cropper) cropper.zoom(0.1);
             });
 
             // Zoom out
-            document.getElementById('zoom-out').addEventListener('click', function () {
+            document.getElementById('zoom-out').addEventListener('click', function() {
                 if (cropper) cropper.zoom(-0.1);
             });
 
             // Move up
-            document.getElementById('move-up').addEventListener('click', function () {
+            document.getElementById('move-up').addEventListener('click', function() {
                 if (cropper) cropper.move(0, -10);
             });
 
             // Move down
-            document.getElementById('move-down').addEventListener('click', function () {
+            document.getElementById('move-down').addEventListener('click', function() {
                 if (cropper) cropper.move(0, 10);
             });
 
             // Move left
-            document.getElementById('move-left').addEventListener('click', function () {
+            document.getElementById('move-left').addEventListener('click', function() {
                 if (cropper) cropper.move(-10, 0);
             });
 
             // Move right
-            document.getElementById('move-right').addEventListener('click', function () {
+            document.getElementById('move-right').addEventListener('click', function() {
                 if (cropper) cropper.move(10, 0);
             });
 
             // Flip horizontally
             let scaleX = 1;
-            document.getElementById('scale-x').addEventListener('click', function () {
+            document.getElementById('scale-x').addEventListener('click', function() {
                 scaleX = scaleX === 1 ? -1 : 1;
                 if (cropper) cropper.scaleX(scaleX);
             });
 
             // Flip vertically
             let scaleY = 1;
-            document.getElementById('scale-y').addEventListener('click', function () {
+            document.getElementById('scale-y').addEventListener('click', function() {
                 scaleY = scaleY === 1 ? -1 : 1;
                 if (cropper) cropper.scaleY(scaleY);
             });
 
             // Reset
-            document.getElementById('reset').addEventListener('click', function () {
+            document.getElementById('reset').addEventListener('click', function() {
                 if (cropper) cropper.reset();
             });
         }
@@ -631,7 +679,7 @@
         //         cropper = null;
         //     }
         // });
-        saveButton.addEventListener('click', function () {
+        saveButton.addEventListener('click', function() {
             if (cropper) {
                 const canvas = cropper.getCroppedCanvas({
                     width: 800,
@@ -639,17 +687,17 @@
                 });
 
                 // Convert canvas to blob
-                canvas.toBlob(function (blob) {
+                canvas.toBlob(function(blob) {
                     const formData = new FormData();
                     formData.append('profile', blob, 'profile.png'); // Appending the cropped image
 
-                     // Retrieve hidden input values
-                        const userProfile = document.querySelector('input[name="user_profile_image"]').value;
-                        const email = document.querySelector('#email').value;
+                    // Retrieve hidden input values
+                    const userProfile = document.querySelector('input[name="user_profile_image"]').value;
+                    const email = document.querySelector('#email').value;
 
-                        // Append hidden input values to FormData
-                        formData.append('user_profile_image', userProfile);
-                        formData.append('email', email);
+                    // Append hidden input values to FormData
+                    formData.append('user_profile_image', userProfile);
+                    formData.append('email', email);
 
                     // Make the AJAX request
                     $.ajax({
@@ -659,9 +707,10 @@
                         processData: false,
                         contentType: false,
                         headers: {
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')
+                                .getAttribute('content'),
                         },
-                        success: function (response) {
+                        success: function(response) {
                             if (response.is_success) {
                                 avatarPreview.src = canvas.toDataURL('image/png');
                                 avatarPreview.style.display = 'block';
@@ -671,7 +720,7 @@
 
                             }
                         },
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             alert('An error occurred: ' + xhr.responseText);
                         },
                     });
@@ -679,7 +728,7 @@
             }
         });
 
-        $('.closeBtn').click(function () {
+        $('.closeBtn').click(function() {
             $('#imageEditorModal').modal('hide');
         });
     </script>

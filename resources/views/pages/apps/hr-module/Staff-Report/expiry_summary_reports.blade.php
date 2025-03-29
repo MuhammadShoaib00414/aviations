@@ -1,17 +1,21 @@
 
 <form id="expirySummaryReportForm">
     <div class="row mt-4">
-        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-            <label class="w-60px">Airport</label>
+        <div class="col-lg-2 col-sm-6 mt-4 d-flex">
+            <label class="w-95px ps-1 pe-2">Airport</label>
             <select class="input w-115px rounded h-25px" name="exp_airport_id" id="exp_airport_id">
                 <option value="" disabled selected>Select Airport</option>
                 @foreach($airports as $airport)
-                    <option value="{{ $airport->id }}">{{ $airport->icao_code }}</option>
+                <option value="{{ $airport->id }}" data-icao="{{ $airport->icao_code }}"
+                    data-iata="{{ $airport->iata_code }}">
+                    {{ $airport->iata_code }} | {{ $airport->icao_code }} 
+                </option>
                 @endforeach
+                
             </select>
         </div>
 
-        <div class="col-lg-1 col-sm-6 mt-1 d-flex justify-content-end">
+        <div class="col-lg-1 col-sm-6 mt-2 d-flex justify-content-end">
             <button type="submit" class="submitButton">
                 Submit
             </button>
@@ -21,7 +25,7 @@
 
 <div class="table-responsive">
     <table class="table mt-4 tableStandard" id="expirySummaryTable">
-        <thead class="text-center">
+        <thead class="text-center h-25px">
         <tr>
             <th class="px-5 align-middle text-center w-1" rowspan="2">No.</th>
             <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">First Name</th>
@@ -41,9 +45,9 @@
         </tr>
         <tr>
             @foreach ($license_approvals as $licenseApproval)
-                <th nowrap="nowrap">DOI</th>
-                <th nowrap="nowrap">DEX</th>
-                <th nowrap="nowrap">Status</th>
+                <th nowrap="nowrap" class="px-5 align-middle">DOI</th>
+                <th nowrap="nowrap" class="px-5 align-middle">DEX</th>
+                <th nowrap="nowrap" class="px-5 align-middle">Status</th>
             @endforeach
         </tr>
         </thead>
@@ -51,8 +55,17 @@
         @foreach ($hrm_employees as $employee)
             <tr>
                 <td>{{ $loop->iteration }}</td>
-                <td>{{ $employee->first_name }}</td>
-                <td>{{ $employee->last_name }}</td>
+                <td>
+                    <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}" target="_blank">
+                        {{ $employee->first_name ?? 'N/A' }}
+                    </a>
+                </td>
+                
+                <td>
+                    <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}" target="_blank">
+                        {{ $employee->last_name ?? 'N/A' }}
+                    </a>
+                </td>
                 <td>{{ $employee->user && $employee->user->airport ? $employee->user->airport->icao_code : 'N/A' }}</td>
                 <td>{{ $employee->company ?? '-' }}</td>
                 <td>{{ $employee->department ? $employee->department->name : '-' }}</td>
@@ -129,6 +142,47 @@
 @push('scripts')
 
     <script>
+
+$(document).ready(function() {
+                $('#exp_airport_id').select2({
+                    minimumResultsForSearch: Infinity, // Hides the search box
+                    maximumSelectionLength: 2,
+                    placeholder: 'Select Airport',
+
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption, // Customize option appearance
+                    templateSelection: formatSelection // Customize selected item
+                });
+
+                // Format options with minimized spacing
+                function formatOption(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+
+
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 30px 5px 30px 5px 2fr; gap: 4px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+
+                </div>`
+                    );
+                }
+
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+
+
+                    return `${iata} | ${icao}`;
+                }
+
+            });
+
         $(document).ready(function() {
             $('#expirySummaryTable').DataTable({
                 processing: true,
@@ -222,9 +276,9 @@
             //     autoclose: true,
             // });
 
-            $('#exp_airport_id').select2({
+            // $('#exp_airport_id').select2({
 
-            });
+            // });
 
             $('#selectedDate').datetimepicker({
                 format: 'Y-m-d', // Only display Year-Month-Day

@@ -58,13 +58,13 @@
         <ul class="nav nav-tabs nav-line-tabs fs-6 p-0" role="tablist">
             <li class="nav-item-inner px-0" role="presentation">
                 <a data-bs-toggle="tab"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active "
                     href="#turnaroundTable" role="tab" aria-selected="true" id="turnarounTable-na">Turnaround
                     Service</a>
             </li>
             <li class="nav-item-inner" role="presentation">
                 <a data-bs-toggle="tab"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0  "
                     href="#turnaroundTable2" role="tab" aria-selected="false" tabindex="-1"
                     id="turnarounTable2-na">Turnaround Details</a>
             </li>
@@ -249,18 +249,14 @@
                     <div class="row mt-4 mb-0">
                         <div class="col ms-0 searchCol">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i  >
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
                                      class="input rounded py-2 w-250px ps-4" placeholder="Search "
                                     fdprocessedid="950jj">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 ps-0 ">
-                            <div class="d-flex justify-content-end exportBtns pe-9">
-                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
+                            <div class="d-flex justify-content-end exportBtns">
+                                <button type="button" class="btn btn-primary btn-sm w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
                                     fdprocessedid="naejdv">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -289,47 +285,6 @@
                                             PDF</a>
                                     </div>
                                 </div>
-                                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm w-95px"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                        fdprocessedid="ug6avu">
-                                        <i class="ki-duotone ki-filter fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                        Filters
-                                    </button>
-                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                        data-kt-menu="true" id="kt-toolbar-filter">
-                                        <div class="px-7 py-5">
-                                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                        </div>
-                                        <div class="separator border-gray-200"></div>
-                                        <div class="px-7 py-5">
-                                            <section class="mb-10">
-                                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                    <select class="form-select form-select-sm form-select-solid"
-                                                        name="filter_status" id="filter_status">
-                                                        <option selected="" value="Y">Online</option>
-                                                        <option value="N">Offline</option>&gt;
-                                                    </select>
-                                                </div>
-                                            </section>
-
-                                            <div class="d-flex justify-content-end">
-                                                <button
-                                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="reset">Reset</button>
-                                                <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="filter">Apply</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -339,28 +294,28 @@
                             role="grid">
                             <thead class="text-center">
                                 <tr>
-                                    <th class="text-nowrap px-5" rowspan="3">AIRLINE</th>
-                                    <th class="text-nowrap px-5" rowspan="3">FLT No.</th>
-                                    <th class="text-nowrap px-5" rowspan="3">FLT date</th>
-                                    <th class="text-nowrap px-5" rowspan="3">Airport</th>
-                                    <th class="text-nowrap px-5" colspan="3"><img
+                                    <th class="text-nowrap px-5 align-middle" rowspan="3">AIRLINE</th>
+                                    <th class="text-nowrap px-5 align-middle" rowspan="3">FLT No.</th>
+                                    <th class="text-nowrap px-5 align-middle" rowspan="3">FLT date</th>
+                                    <th class="text-nowrap px-5 align-middle" rowspan="3">Airport</th>
+                                    <th class="text-nowrap px-5 align-middle" colspan="3"><img
                                             src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="40px"></th>
-                                    <th class="text-nowrap px-5" colspan="11"><img
+                                    <th class="text-nowrap px-5 align-middle" colspan="11"><img
                                             src="{{ asset('storage/turnIcon/depPic.png') }}"></th>
                                 </tr>
                                 <tr>
-                                    <th class="text-nowrap px-5">AIBT | ATA</th>
-                                    <th class="text-nowrap px-5">Open Pax Door</th>
-                                    <th class="text-nowrap px-5">Last Deboarded Pax</th>
-                                    <th class="text-nowrap px-5">1st Agent Gate</th>
-                                    <th class="text-nowrap px-5">2nd Agent Gate</th>
-                                    <th class="text-nowrap px-5">1st Pax Boarded</th>
-                                    <th class="text-nowrap px-5">Pax no show indentification</th>
-                                    <th class="text-nowrap px-5">Waiting List Clear</th>
-                                    <th class="text-nowrap px-5">Last Pax Boarded</th>
-                                    <th class="text-nowrap px-5">Last Baggage On Aircraft</th>
-                                    <th class="text-nowrap px-5">Close Pax Door</th>
-                                    <th class="text-nowrap px-5">AOBT | ATD</th>
+                                    <th class="text-nowrap px-5 align-middle">AIBT | ATA</th>
+                                    <th class="text-nowrap px-5 align-middle">Open Pax Door</th>
+                                    <th class="text-nowrap px-5 align-middle">Last Deboarded Pax</th>
+                                    <th class="text-nowrap px-5 align-middle">1st Agent Gate</th>
+                                    <th class="text-nowrap px-5 align-middle">2nd Agent Gate</th>
+                                    <th class="text-nowrap px-5 align-middle">1st Pax Boarded</th>
+                                    <th class="text-nowrap px-5 align-middle">Pax no show indentification</th>
+                                    <th class="text-nowrap px-5 align-middle">Waiting List Clear</th>
+                                    <th class="text-nowrap px-5 align-middle">Last Pax Boarded</th>
+                                    <th class="text-nowrap px-5 align-middle">Last Baggage On Aircraft</th>
+                                    <th class="text-nowrap px-5 align-middle">Close Pax Door</th>
+                                    <th class="text-nowrap px-5 align-middle">AOBT | ATD</th>
                                 </tr>
                                 <tr>
                                     <th class="flightTh"><img src="{{ asset('storage/turnIcon/arrPicc.png') }}"
@@ -690,18 +645,14 @@
                     <div class="row mt-4 mb-0">
                         <div class="col ms-0 searchCol">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
                                      class="input rounded py-2 w-250px ps-4" placeholder="Search "
                                     fdprocessedid="950jj">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 ps-0 ">
-                            <div class="d-flex justify-content-end exportBtns pe-9">
-                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
+                            <div class="d-flex justify-content-end exportBtns">
+                                <button type="button" class="btn btn-primary btn-sm w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
                                     fdprocessedid="naejdv">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -730,47 +681,6 @@
                                             PDF</a>
                                     </div>
                                 </div>
-                                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm w-95px"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                        fdprocessedid="ug6avu">
-                                        <i class="ki-duotone ki-filter fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                        Filters
-                                    </button>
-                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                        data-kt-menu="true" id="kt-toolbar-filter">
-                                        <div class="px-7 py-5">
-                                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                        </div>
-                                        <div class="separator border-gray-200"></div>
-                                        <div class="px-7 py-5">
-                                            <section class="mb-10">
-                                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                    <select class="form-select form-select-sm form-select-solid"
-                                                        name="filter_status" id="filter_status">
-                                                        <option selected="" value="Y">Online</option>
-                                                        <option value="N">Offline</option>&gt;
-                                                    </select>
-                                                </div>
-                                            </section>
-
-                                            <div class="d-flex justify-content-end">
-                                                <button
-                                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="reset">Reset</button>
-                                                <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="filter">Apply</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -780,29 +690,29 @@
                             role="grid">
                             <thead class="text-center">
                                 <tr>
-                                    <th class="flightTh" rowspan="2">AIRLINE</th>
-                                    <th class="flightTh" rowspan="2">FLT No.</th>
-                                    <th class="flightTh" rowspan="2">FLT date</th>
-                                    <th class="flightTh" rowspan="2">Airport</th>
-                                    <th class="flightTh" colspan="2"><img
+                                    <th class="flightTh align-middle" rowspan="2">AIRLINE</th>
+                                    <th class="flightTh align-middle" rowspan="2">FLT No.</th>
+                                    <th class="flightTh align-middle" rowspan="2">FLT date</th>
+                                    <th class="flightTh align-middle" rowspan="2">Airport</th>
+                                    <th class="flightTh align-middle" colspan="2"><img
                                             src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="35px"></th>
-                                    <th class="flightTh" colspan="5"><img
+                                    <th class="flightTh align-middle" colspan="5"><img
                                             src="{{ asset('storage/turnIcon/depPic.png') }}"></th>
-                                    <th class="flightTh" colspan="1"><img
+                                    <th class="flightTh align-middle" colspan="1"><img
                                             src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="35px"></th>
-                                    <th class="flightTh" colspan="1"><img
+                                    <th class="flightTh align-middle" colspan="1"><img
                                             src="{{ asset('storage/turnIcon/depPic.png') }}"></th>
                                 </tr>
                                 <tr>
-                                    <th class="flightTh">P1</th>
-                                    <th class="flightTh">P2</th>
-                                    <th class="flightTh">P4</th>
-                                    <th class="flightTh">P5</th>
-                                    <th class="flightTh">P6</th>
-                                    <th class="flightTh">P7</th>
-                                    <th class="flightTh">P8</th>
-                                    <th class="flightTh">P3</th>
-                                    <th class="flightTh">P9</th>
+                                    <th class="flightTh align-middle">P1</th>
+                                    <th class="flightTh align-middle">P2</th>
+                                    <th class="flightTh align-middle">P4</th>
+                                    <th class="flightTh align-middle">P5</th>
+                                    <th class="flightTh align-middle">P6</th>
+                                    <th class="flightTh align-middle">P7</th>
+                                    <th class="flightTh align-middle">P8</th>
+                                    <th class="flightTh align-middle">P3</th>
+                                    <th class="flightTh align-middle">P9</th>
                                 </tr>
                             </thead>
                             <tbody>

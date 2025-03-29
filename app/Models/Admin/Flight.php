@@ -13,12 +13,14 @@ use App\Models\Arr;
 use App\Models\TRC;
 use App\Models\FlightSectorLdm;
 use App\Models\ChatSsr;
+use App\Models\flight_comm;
+use App\Models\HRM\Employee;
 use App\Models\Chat;
 use App\Models\FlightSequence;
 use App\Models\User;
 use App\Models\HRM\Roster;
 use App\Models\HRM\RosterService;
-
+use App\Models\Pts;
 
 class Flight extends Model
 {
@@ -144,6 +146,8 @@ class Flight extends Model
         'scrapper_failed',
         'sdt_three_hours',
         'sdt_one_hour',
+        'sdt_15_min',
+        'fr_status',
         'note_1',
         'note_2',
         'status',
@@ -164,8 +168,21 @@ class Flight extends Model
         'etd_sta',
         'comment',
         'c_next_week',
+        'atd_email_send',
     ];
+    public function Pts()
+    {
+        return $this->hasOne(Pts::class, 'flight_id','id');
+    }
+    public function hrm_emp()
+    {
+        return $this->hasOne(Employee::class, 'id', 'updated_by_id');
+    }
 
+    public function flight_comm_ckin()
+    {
+        return $this->hasOne(flight_comm::class, 'flight_id');
+    }
     public function flightSequence()
     {
         return $this->hasOne(FlightSequences::class, 'flight_id','id');

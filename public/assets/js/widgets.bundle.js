@@ -772,74 +772,74 @@ KTUtil.onDOMContentLoaded(function () {
 "use strict";
 
 // Class definition
-var KTCardsWidget4 = function () {
-    // Private methods
-    var initChart = function() {
-        var el = document.getElementById('kt_card_widget_4_chart');
+// var KTCardsWidget4 = function () {
+//     // Private methods
+//     var initChart = function() {
+//         var el = document.getElementById('kt_card_widget_4_chart');
 
-        if (!el) {
-            return;
-        }
+//         if (!el) {
+//             return;
+//         }
 
-        var options = {
-            // size: el.getAttribute('data-kt-size') ? parseInt(el.getAttribute('data-kt-size')) : 200,
-            lineWidth: el.getAttribute('data-kt-line') ? parseInt(el.getAttribute('data-kt-line')) : 11,
-            rotate: el.getAttribute('data-kt-rotate') ? parseInt(el.getAttribute('data-kt-rotate')) : 145,
-            //percent:  el.getAttribute('data-kt-percent') ,
-        }
+//         var options = {
+//             // size: el.getAttribute('data-kt-size') ? parseInt(el.getAttribute('data-kt-size')) : 200,
+//             lineWidth: el.getAttribute('data-kt-line') ? parseInt(el.getAttribute('data-kt-line')) : 11,
+//             rotate: el.getAttribute('data-kt-rotate') ? parseInt(el.getAttribute('data-kt-rotate')) : 145,
+//             //percent:  el.getAttribute('data-kt-percent') ,
+//         }
 
-        var canvas = document.createElement('canvas');
-        var span = document.createElement('span');
+//         var canvas = document.createElement('canvas');
+//         var span = document.createElement('span');
 
-        if (typeof(G_vmlCanvasManager) !== 'undefined') {
-            G_vmlCanvasManager.initElement(canvas);
-        }
+//         if (typeof(G_vmlCanvasManager) !== 'undefined') {
+//             G_vmlCanvasManager.initElement(canvas);
+//         }
 
-        var ctx = canvas.getContext('2d');
-        canvas.width = canvas.height = options.size;
+//         var ctx = canvas.getContext('2d');
+//         canvas.width = canvas.height = options.size;
 
-        el.appendChild(span);
-        el.appendChild(canvas);
+//         el.appendChild(span);
+//         el.appendChild(canvas);
 
-        ctx.translate(options.size / 2, options.size / 2); // change center
-        ctx.rotate((-1 / 2 + options.rotate / 180) * Math.PI); // rotate -90 deg
+//         ctx.translate(options.size / 2, options.size / 2); // change center
+//         ctx.rotate((-1 / 2 + options.rotate / 180) * Math.PI); // rotate -90 deg
 
-        //imd = ctx.getImageData(0, 0, 240, 240);
-        var radius = (options.size - options.lineWidth) / 2;
+//         //imd = ctx.getImageData(0, 0, 240, 240);
+//         var radius = (options.size - options.lineWidth) / 2;
 
-        var drawCircle = function(color, lineWidth, percent) {
-            percent = Math.min(Math.max(0, percent || 1), 1);
-            ctx.beginPath();
-            ctx.arc(0, 0, radius, 0, Math.PI * 2 * percent, false);
-            ctx.strokeStyle = color;
-            ctx.lineCap = 'butt'; // butt, round or square
-            ctx.lineWidth = lineWidth
-            ctx.stroke();
-        };
+//         var drawCircle = function(color, lineWidth, percent) {
+//             percent = Math.min(Math.max(0, percent || 1), 1);
+//             ctx.beginPath();
+//             ctx.arc(0, 0, radius, 0, Math.PI * 2 * percent, false);
+//             ctx.strokeStyle = color;
+//             ctx.lineCap = 'butt'; // butt, round or square
+//             ctx.lineWidth = lineWidth
+//             ctx.stroke();
+//         };
 
-        // Init
-        drawCircle('#E4E6EF', options.lineWidth, 100 / 100);
-        drawCircle(KTUtil.getCssVariableValue('--bs-danger'), options.lineWidth, 100 / 150);
-        drawCircle(KTUtil.getCssVariableValue('--bs-success'), options.lineWidth, 100 / 250);
-    }
+//         // Init
+//         drawCircle('#E4E6EF', options.lineWidth, 100 / 100);
+//         drawCircle(KTUtil.getCssVariableValue('--bs-danger'), options.lineWidth, 100 / 150);
+//         drawCircle(KTUtil.getCssVariableValue('--bs-success'), options.lineWidth, 100 / 250);
+//     }
 
-    // Public methods
-    return {
-        init: function () {
-            initChart();
-        }
-    }
-}();
+//     // Public methods
+//     return {
+//         init: function () {
+//             initChart();
+//         }
+//     }
+// }();
 
-// Webpack support
-if (typeof module !== 'undefined') {
-    module.exports = KTCardsWidget4;
-}
+// // Webpack support
+// if (typeof module !== 'undefined') {
+//     module.exports = KTCardsWidget4;
+// }
 
-// On document ready
-KTUtil.onDOMContentLoaded(function() {
-    KTCardsWidget4.init();
-});
+// // On document ready
+// KTUtil.onDOMContentLoaded(function() {
+//     KTCardsWidget4.init();
+// });
 
 "use strict";
 
@@ -13807,182 +13807,182 @@ KTUtil.onDOMContentLoaded(function() {
 "use strict";
 
 // Class definition
-var KTChartsWidget38 = function () {
-    var chart = {
-        self: null,
-        rendered: false
-    };
-
-    // Private methods
-    var initChart = function() {
-        var element = document.getElementById("kt_charts_widget_38_chart");
-
-        if (!element) {
-            return;
-        }
-
-        var height = parseInt(KTUtil.css(element, 'height'));
-        var labelColor = KTUtil.getCssVariableValue('--bs-gray-900');
-        var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
-
-        var options = {
-            series: [{
-                name: 'On-Time',
-                data: [43, 35, 62, 25, 50,]
-            }],
-            chart: {
-                fontFamily: 'inherit',
-                type: 'bar',
-                height: height,
-                toolbar: {
-                    show: false
-                }
-            },
-            plotOptions: {
-                bar: {
-                    horizontal: false,
-                    columnWidth: ['28%'],
-                    borderRadius: 5,
-                    dataLabels: {
-                        position: "top" // top, center, bottom
-                    },
-                    startingShape: 'flat'
-                },
-            },
-            legend: {
-                show: false
-            },
-            dataLabels: {
-                enabled: true,
-                offsetY: -28,
-                style: {
-                    fontSize: '11px',
-                    colors: [labelColor]
-                },
-                    formatter: function(val) {
-                        return val;// + "H";
-                    }
-            },
-            stroke: {
-                show: true,
-                width: 2,
-                colors: ['transparent']
-            },
-            xaxis: {
-                categories: ['FRA', 'MUC', 'HAM', 'DUS', 'STR'],
-                axisBorder: {
-                    show: false,
-                },
-                axisTicks: {
-                    show: false
-                },
-                labels: {
-                    style: {
-                        colors: KTUtil.getCssVariableValue('--bs-gray-500'),
-                        fontSize: '11px'
-                    }
-                },
-                crosshairs: {
-                    fill: {
-                        gradient: {
-                            opacityFrom: 0,
-                            opacityTo: 0
-                        }
-                    }
-                }
-            },
-            yaxis: {
-                labels: {
-                    style: {
-                        colors: KTUtil.getCssVariableValue('--bs-gray-500'),
-                        fontSize: '11px'
-                    },
-                    formatter: function(val) {
-                        return val;
-                    }
-                }
-            },
-            fill: {
-                opacity: 1
-            },
-            states: {
-                normal: {
-                    filter: {
-                        type: 'none',
-                        value: 0
-                    }
-                },
-                hover: {
-                    filter: {
-                        type: 'none',
-                        value: 0
-                    }
-                },
-                active: {
-                    allowMultipleDataPointsSelection: false,
-                    filter: {
-                        type: 'none',
-                        value: 0
-                    }
-                }
-            },
-            tooltip: {
-                style: {
-                    fontSize: '12px'
-                },
-                y: {
-                    formatter: function (val) {
-                        return  + val
-                    }
-                }
-            },
-            colors: [KTUtil.getCssVariableValue('--bs-green'), KTUtil.getCssVariableValue('--bs-success-light')],
-            grid: {
-                borderColor: borderColor,
-                strokeDashArray: 5,
-                yaxis: {
-                    lines: {
-                        show: true
-                    }
-                }
-            }
-        };
-
-        chart.self = new ApexCharts(element, options);
-
-        // Set timeout to properly get the parent elements width
-        setTimeout(function() {
-            chart.self.render();
-            chart.rendered = true;
-        }, 200);
-    }
-
-    // Public methods
-    return {
-        init: function () {
-            initChart();
-
-            // Update chart on theme mode change
-            KTThemeMode.on("kt.thememode.change", function() {
-                if (chart.rendered) {
-                    chart.self.destroy();
-                }
-
-                initChart();
-            });
-        }
-    }
-}();
-
-// Webpack support
-if (typeof module !== 'undefined') {
-    module.exports = KTChartsWidget38;
-}
-
-// On document ready
-KTUtil.onDOMContentLoaded(function() {
-    KTChartsWidget38.init();
-});
+// var KTChartsWidget38 = function () {
+//     var chart = {
+//         self: null,
+//         rendered: false
+//     };
+//
+//     // Private methods
+//     var initChart = function() {
+//         var element = document.getElementById("kt_charts_widget_38_chart");
+//
+//         if (!element) {
+//             return;
+//         }
+//
+//         var height = parseInt(KTUtil.css(element, 'height'));
+//         var labelColor = KTUtil.getCssVariableValue('--bs-gray-900');
+//         var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
+//
+//         var options = {
+//             series: [{
+//                 name: 'On-Time',
+//                 data: [43, 35, 62, 25, 50,]
+//             }],
+//             chart: {
+//                 fontFamily: 'inherit',
+//                 type: 'bar',
+//                 height: height,
+//                 toolbar: {
+//                     show: false
+//                 }
+//             },
+//             plotOptions: {
+//                 bar: {
+//                     horizontal: false,
+//                     columnWidth: ['28%'],
+//                     borderRadius: 5,
+//                     dataLabels: {
+//                         position: "top" // top, center, bottom
+//                     },
+//                     startingShape: 'flat'
+//                 },
+//             },
+//             legend: {
+//                 show: false
+//             },
+//             dataLabels: {
+//                 enabled: true,
+//                 offsetY: -28,
+//                 style: {
+//                     fontSize: '11px',
+//                     colors: [labelColor]
+//                 },
+//                     formatter: function(val) {
+//                         return val;// + "H";
+//                     }
+//             },
+//             stroke: {
+//                 show: true,
+//                 width: 2,
+//                 colors: ['transparent']
+//             },
+//             xaxis: {
+//                 categories: ['FRA', 'MUC', 'HAM', 'DUS', 'STR'],
+//                 axisBorder: {
+//                     show: false,
+//                 },
+//                 axisTicks: {
+//                     show: false
+//                 },
+//                 labels: {
+//                     style: {
+//                         colors: KTUtil.getCssVariableValue('--bs-gray-500'),
+//                         fontSize: '11px'
+//                     }
+//                 },
+//                 crosshairs: {
+//                     fill: {
+//                         gradient: {
+//                             opacityFrom: 0,
+//                             opacityTo: 0
+//                         }
+//                     }
+//                 }
+//             },
+//             yaxis: {
+//                 labels: {
+//                     style: {
+//                         colors: KTUtil.getCssVariableValue('--bs-gray-500'),
+//                         fontSize: '11px'
+//                     },
+//                     formatter: function(val) {
+//                         return val;
+//                     }
+//                 }
+//             },
+//             fill: {
+//                 opacity: 1
+//             },
+//             states: {
+//                 normal: {
+//                     filter: {
+//                         type: 'none',
+//                         value: 0
+//                     }
+//                 },
+//                 hover: {
+//                     filter: {
+//                         type: 'none',
+//                         value: 0
+//                     }
+//                 },
+//                 active: {
+//                     allowMultipleDataPointsSelection: false,
+//                     filter: {
+//                         type: 'none',
+//                         value: 0
+//                     }
+//                 }
+//             },
+//             tooltip: {
+//                 style: {
+//                     fontSize: '12px'
+//                 },
+//                 y: {
+//                     formatter: function (val) {
+//                         return  + val
+//                     }
+//                 }
+//             },
+//             colors: [KTUtil.getCssVariableValue('--bs-green'), KTUtil.getCssVariableValue('--bs-success-light')],
+//             grid: {
+//                 borderColor: borderColor,
+//                 strokeDashArray: 5,
+//                 yaxis: {
+//                     lines: {
+//                         show: true
+//                     }
+//                 }
+//             }
+//         };
+//
+//         chart.self = new ApexCharts(element, options);
+//
+//         // Set timeout to properly get the parent elements width
+//         setTimeout(function() {
+//             chart.self.render();
+//             chart.rendered = true;
+//         }, 200);
+//     }
+//
+//     // Public methods
+//     return {
+//         init: function () {
+//             initChart();
+//
+//             // Update chart on theme mode change
+//             KTThemeMode.on("kt.thememode.change", function() {
+//                 if (chart.rendered) {
+//                     chart.self.destroy();
+//                 }
+//
+//                 initChart();
+//             });
+//         }
+//     }
+// }();
+//
+// // Webpack support
+// if (typeof module !== 'undefined') {
+//     module.exports = KTChartsWidget38;
+// }
+//
+// // On document ready
+// KTUtil.onDOMContentLoaded(function() {
+//     KTChartsWidget38.init();
+// });
 "use strict";
 
 // Class definition
@@ -14162,185 +14162,185 @@ if (typeof module !== 'undefined') {
 KTUtil.onDOMContentLoaded(function() {
     KTChartsWidget38_2.init();
 });
-        "use strict";
-
-// Class definition
-var KTChartsWidget38_1 = function () {
-    var chart = {
-        self: null,
-        rendered: false
-    };
-
-    // Private methods
-    var initChart = function() {
-        var element = document.getElementById("kt_charts_widget_38_chart_1");
-
-        if (!element) {
-            return;
-        }
-
-        var height = parseInt(KTUtil.css(element, 'height'));
-        var labelColor = KTUtil.getCssVariableValue('--bs-gray-900');
-        var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
-
-        var options = {
-            series: [{
-                name: 'Within 10 min',
-                data: [29, 68, 100, 80,92]
-            }],
-            chart: {
-                fontFamily: 'inherit',
-                type: 'bar',
-                height: height,
-                toolbar: {
-                    show: false
-                }
-            },
-            plotOptions: {
-                bar: {
-                    horizontal: false,
-                    columnWidth: ['28%'],
-                    borderRadius: 5,
-                    dataLabels: {
-                        position: "top" // top, center, bottom
-                    },
-                    startingShape: 'flat'
-                },
-            },
-            legend: {
-                show: false
-            },
-            dataLabels: {
-                enabled: true,
-                offsetY: -28,
-                style: {
-                    fontSize: '11px',
-                    colors: [labelColor]
-                },
-                    formatter: function(val) {
-                        return val;// + "H";
-                    }
-            },
-            stroke: {
-                show: true,
-                width: 2,
-                colors: ['transparent']
-            },
-            xaxis: {
-                categories: ['FRA', 'MUC', 'HAM', 'DUS', 'STR'],
-                axisBorder: {
-                    show: false,
-                },
-                axisTicks: {
-                    show: false
-                },
-                labels: {
-                    style: {
-                        colors: KTUtil.getCssVariableValue('--bs-gray-500'),
-                        fontSize: '11px'
-                    }
-                },
-                crosshairs: {
-                    fill: {
-                        gradient: {
-                            opacityFrom: 0,
-                            opacityTo: 0
-                        }
-                    }
-                }
-            },
-            yaxis: {
-                labels: {
-                    style: {
-                        colors: KTUtil.getCssVariableValue('--bs-gray-500'),
-                        fontSize: '11px'
-                    },
-                    formatter: function(val) {
-                        return val;
-                    }
-                }
-            },
-            fill: {
-                opacity: 1
-            },
-            states: {
-                normal: {
-                    filter: {
-                        type: 'none',
-                        value: 0
-                    }
-                },
-                hover: {
-                    filter: {
-                        type: 'none',
-                        value: 0
-                    }
-                },
-                active: {
-                    allowMultipleDataPointsSelection: false,
-                    filter: {
-                        type: 'none',
-                        value: 0
-                    }
-                }
-            },
-            tooltip: {
-                style: {
-                    fontSize: '12px'
-                },
-                y: {
-                    formatter: function (val) {
-                        return  + val
-                    }
-                }
-            },
-            colors: [KTUtil.getCssVariableValue('--bs-blue'), KTUtil.getCssVariableValue('--bs-warning-light')],
-            grid: {
-                borderColor: borderColor,
-                strokeDashArray: 4,
-                yaxis: {
-                    lines: {
-                        show: true
-                    }
-                }
-            }
-        };
-
-        chart.self = new ApexCharts(element, options);
-
-        // Set timeout to properly get the parent elements width
-        setTimeout(function() {
-            chart.self.render();
-            chart.rendered = true;
-        }, 200);
-    }
-
-    // Public methods
-    return {
-        init: function () {
-            initChart();
-
-            // Update chart on theme mode change
-            KTThemeMode.on("kt.thememode.change", function() {
-                if (chart.rendered) {
-                    chart.self.destroy();
-                }
-
-                initChart();
-            });
-        }
-    }
-}();
-
-// Webpack support
-if (typeof module !== 'undefined') {
-    module.exports = KTChartsWidget38_1;
-}
-
-// On document ready
-KTUtil.onDOMContentLoaded(function() {
-    KTChartsWidget38_1.init();
-});
+//         "use strict";
+//
+// // Class definition
+// var KTChartsWidget38_1 = function () {
+//     var chart = {
+//         self: null,
+//         rendered: false
+//     };
+//
+//     // Private methods
+//     var initChart = function() {
+//         var element = document.getElementById("kt_charts_widget_38_chart_1");
+//
+//         if (!element) {
+//             return;
+//         }
+//
+//         var height = parseInt(KTUtil.css(element, 'height'));
+//         var labelColor = KTUtil.getCssVariableValue('--bs-gray-900');
+//         var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
+//
+//         var options = {
+//             series: [{
+//                 name: 'Within 10 min',
+//                 data: [29, 68, 100, 80,92]
+//             }],
+//             chart: {
+//                 fontFamily: 'inherit',
+//                 type: 'bar',
+//                 height: height,
+//                 toolbar: {
+//                     show: false
+//                 }
+//             },
+//             plotOptions: {
+//                 bar: {
+//                     horizontal: false,
+//                     columnWidth: ['28%'],
+//                     borderRadius: 5,
+//                     dataLabels: {
+//                         position: "top" // top, center, bottom
+//                     },
+//                     startingShape: 'flat'
+//                 },
+//             },
+//             legend: {
+//                 show: false
+//             },
+//             dataLabels: {
+//                 enabled: true,
+//                 offsetY: -28,
+//                 style: {
+//                     fontSize: '11px',
+//                     colors: [labelColor]
+//                 },
+//                     formatter: function(val) {
+//                         return val;// + "H";
+//                     }
+//             },
+//             stroke: {
+//                 show: true,
+//                 width: 2,
+//                 colors: ['transparent']
+//             },
+//             xaxis: {
+//                 categories: ['FRA', 'MUC', 'HAM', 'DUS', 'STR'],
+//                 axisBorder: {
+//                     show: false,
+//                 },
+//                 axisTicks: {
+//                     show: false
+//                 },
+//                 labels: {
+//                     style: {
+//                         colors: KTUtil.getCssVariableValue('--bs-gray-500'),
+//                         fontSize: '11px'
+//                     }
+//                 },
+//                 crosshairs: {
+//                     fill: {
+//                         gradient: {
+//                             opacityFrom: 0,
+//                             opacityTo: 0
+//                         }
+//                     }
+//                 }
+//             },
+//             yaxis: {
+//                 labels: {
+//                     style: {
+//                         colors: KTUtil.getCssVariableValue('--bs-gray-500'),
+//                         fontSize: '11px'
+//                     },
+//                     formatter: function(val) {
+//                         return val;
+//                     }
+//                 }
+//             },
+//             fill: {
+//                 opacity: 1
+//             },
+//             states: {
+//                 normal: {
+//                     filter: {
+//                         type: 'none',
+//                         value: 0
+//                     }
+//                 },
+//                 hover: {
+//                     filter: {
+//                         type: 'none',
+//                         value: 0
+//                     }
+//                 },
+//                 active: {
+//                     allowMultipleDataPointsSelection: false,
+//                     filter: {
+//                         type: 'none',
+//                         value: 0
+//                     }
+//                 }
+//             },
+//             tooltip: {
+//                 style: {
+//                     fontSize: '12px'
+//                 },
+//                 y: {
+//                     formatter: function (val) {
+//                         return  + val
+//                     }
+//                 }
+//             },
+//             colors: [KTUtil.getCssVariableValue('--bs-blue'), KTUtil.getCssVariableValue('--bs-warning-light')],
+//             grid: {
+//                 borderColor: borderColor,
+//                 strokeDashArray: 4,
+//                 yaxis: {
+//                     lines: {
+//                         show: true
+//                     }
+//                 }
+//             }
+//         };
+//
+//         chart.self = new ApexCharts(element, options);
+//
+//         // Set timeout to properly get the parent elements width
+//         setTimeout(function() {
+//             chart.self.render();
+//             chart.rendered = true;
+//         }, 200);
+//     }
+//
+//     // Public methods
+//     return {
+//         init: function () {
+//             initChart();
+//
+//             // Update chart on theme mode change
+//             KTThemeMode.on("kt.thememode.change", function() {
+//                 if (chart.rendered) {
+//                     chart.self.destroy();
+//                 }
+//
+//                 initChart();
+//             });
+//         }
+//     }
+// }();
+//
+// // Webpack support
+// if (typeof module !== 'undefined') {
+//     module.exports = KTChartsWidget38_1;
+// }
+//
+// // On document ready
+// KTUtil.onDOMContentLoaded(function() {
+//     KTChartsWidget38_1.init();
+// });
 "use strict";
 
 // Class definition
@@ -16429,113 +16429,91 @@ var KTChartsWidget6 = function () {
 
     // Private methods
     var initChart = function(chart) {
-        var element = document.getElementById("kt_charts_widget_6"); 
+        var element = document.getElementById("kt_charts_widget_6");
 
         if (!element) {
             return;
         }
-        
-        var labelColor = KTUtil.getCssVariableValue('--bs-gray-800');    
+
+        var labelColor = KTUtil.getCssVariableValue('--bs-gray-800');
         var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
         var maxValue = 18;
-        
+
         var options = {
             series: [{
-                name: 'Sales',
-                data: [15, 12, 10, 8, 7]                                                                                                             
-            }],           
+                name: 'Time',
+                data: [10, 12, 8, 3]
+            }],
             chart: {
                 fontFamily: 'inherit',
                 type: 'bar',
                 height: 350,
                 toolbar: {
                     show: false
-                }                             
-            },                    
+                }
+            },
             plotOptions: {
                 bar: {
-                    borderRadius: 8,
-                    horizontal: true,
+                    borderRadius: 0,
+                    columnWidth: ['35%'],
+                    vertical: true,
                     distributed: true,
                     barHeight: 50,
                     dataLabels: {
 				        position: 'bottom' // use 'bottom' for left and 'top' for right align(textAnchor)
-			        }                                                       
+			        }
                 }
             },
-            dataLabels: {  // Docs: https://apexcharts.com/docs/options/datalabels/
-                enabled: true,              
-                textAnchor: 'start',  
-                offsetX: 0,                 
-                formatter: function (val, opts) {
-                    var val = val * 1000;
-                    var Format = wNumb({
-                        //prefix: '$',
-                        //suffix: ',-',
-                        thousand: ','
-                    });
-
-                    return Format.to(val);
-                },
-                style: {
-                    fontSize: '14px',
-                    fontWeight: '600',
-                    align: 'left',                                                            
-                }                                       
-            },             
+            // dataLabels: {  // Docs: https://apexcharts.com/docs/options/datalabels/
+            //     enabled: true,
+            //     textAnchor: 'start',
+            //     offsetX: -25,
+			// 	formatter: function (val) {
+			// 		return val + ' mins';
+			// 	}
+            // },
             legend: {
                 show: false
-            },                               
-            colors: ['#3E97FF', '#F1416C', '#50CD89', '#FFC700', '#7239EA'],                                                                      
+            },
+            colors: ['#50CD89', '#3E97FF', '#FFC700', '#F1416C'],
             xaxis: {
-                categories: ["ECR - 90%", "FGI - 82%", 'EOQ - 75%', 'FMG - 60%', 'PLG - 50%'],
+                categories: ["On-Time", "Within 15 min", 'Within 30 min', 'Above 1 hr'],
                 labels: {
-                    formatter: function (val) {
-                        return val + "K"
-                    },
                     style: {
                         colors: [labelColor],
-                        fontSize: '14px',
+                        fontSize: '10px',
                         fontWeight: '600',
-                        align: 'left'                                              
-                    }                  
+                        align: 'left'
+                    }
                 },
                 axisBorder: {
 					show: false
-				}                         
+				}
             },
             yaxis: {
-                labels: {       
-                    formatter: function (val, opt) {
-                        if (Number.isInteger(val)) {
-                            var percentage = parseInt(val * 100 / maxValue) . toString(); 
-                            return val + ' - ' + percentage + '%';
-                        } else {
-                            return val;
-                        }
-                    },            
+                labels: {
                     style: {
                         colors: labelColor,
-                        fontSize: '14px',
-                        fontWeight: '600'                                                                 
+                        fontSize: '11px',
+                        fontWeight: '600'
                     },
                     offsetY: 2,
-                    align: 'left' 
-                }           
+                    align: 'left'
+                }
             },
-            grid: {                
-                borderColor: borderColor,                
+            grid: {
+                borderColor: borderColor,
                 xaxis: {
                     lines: {
                         show: true
                     }
-                },   
+                },
                 yaxis: {
                     lines: {
-                        show: false  
+                        show: false
                     }
                 },
-                strokeDashArray: 4              
+                strokeDashArray: 4
             },
             tooltip: {
                 style: {
@@ -16543,19 +16521,19 @@ var KTChartsWidget6 = function () {
                 },
                 y: {
                     formatter: function (val) {
-                        return val + 'K';
+                        return val + ' mins';
                     }
                 }
-            }                                 
-        };  
-          
+            }
+        };
+
         chart.self = new ApexCharts(element, options);
 
         // Set timeout to properly get the parent elements width
         setTimeout(function() {
             chart.self.render();
             chart.rendered = true;
-        }, 200);         
+        }, 200);
     }
 
     // Public methods
@@ -16564,16 +16542,17 @@ var KTChartsWidget6 = function () {
             initChart(chart);
 
             // Update chart on theme mode change
-            KTThemeMode.on("kt.thememode.change", function() {                
+            KTThemeMode.on("kt.thememode.change", function() {
                 if (chart.rendered) {
                     chart.self.destroy();
                 }
 
                 initChart(chart);
             });
-        }   
+        }
     }
 }();
+
 
 // Webpack support
 if (typeof module !== 'undefined') {
@@ -16585,8 +16564,6 @@ KTUtil.onDOMContentLoaded(function() {
     KTChartsWidget6.init();
 });
 
-
- 
 "use strict";
 
 // Class definition

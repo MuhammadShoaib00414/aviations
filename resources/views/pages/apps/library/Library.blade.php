@@ -1,7 +1,7 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
-    Library Settings
+        Library Settings
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -11,22 +11,22 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep">Library Settings</a></li>
+                <li><a href="#" class="secondStep w-200px">Library Settings</a></li>
             </ul>
         </div>
     </div>
-    <ul class="nav nav-tabs nav-line-tabs " role="tablist">
+    <ul class="nav nav-tabs nav-line-tabs" role="tablist">
         @can('Library Gsrm View')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabDhs"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active">
                     GSRM
                 </a>
             </li>
         @endcan
         @can('Library Airline View')
             <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                     role="tab" aria-selected="false" href="#tabairline" data-bs-toggle="tab" tabindex="-1">
                     Airline
                 </a>
@@ -35,226 +35,177 @@
     </ul>
     <div class="tab-content">
         @can('Library Gsrm View')
-         <div class="tab-pane fade show active tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab"
-            id="tabDhs">
+            <div class="tab-pane fade show active tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab"
+                id="tabDhs">
 
-            <div class="add-button px-0 col-11 ms-0 col-lg-6  text-md-start d-flex">
-                @can('Add Library Create')
-                    <a href="{{ url('/add-library') }}" target="_blank">
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
-                            data-target="#addaircraft">
+                <div class="add-button px-0 col-11 ms-0 col-lg-6  text-md-start d-flex">
+                    @can('Add Library Create')
+                        <a href="{{ url('/add-library') }}" target="_blank">
+                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
+                                data-target="#addaircraft">
+                                <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
+                                Add Library
+                            </button></a>
+                    @endcan
+                    @can('Folder Structure View')
+                        <a href="{{ url('/fold-structure') }}" target="_blank">
+                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
+                                data-target="">
+                                Folder Structure
+                            </button></a>
+                    @endcan
+
+                    @can('Read & Sign View')
+                        <a href="{{ url('/Read&Sign') }}" target="_blank">
+                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
+                                data-target="">
+                                Read & Sign
+                            </button></a>
+                    @endcan
+
+                    @can('Folder Structure Create')
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-bs-toggle="modal"
+                            data-bs-target="#Create-Folder">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                            Add Library
-                        </button></a>
-                @endcan
-                @can('Folder Structure View')
-                    <a href="{{ url('/fold-structure') }}" target="_blank">
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
-                            data-target="">
-                            Folder Structure
-                        </button></a>
-                @endcan
-
-                @can('Read & Sign View')
-                    <a href="{{ url('/Read&Sign') }}" target="_blank">
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
-                            data-target="">
-                            Read & Sign
-                        </button></a>
-                @endcan
-
-                @can('Folder Structure Create')
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-bs-toggle="modal"
-                        data-bs-target="#Create-Folder">
-                        <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                        Create Folder
-                    </button>
-                @endcan
-            </div>
+                            Create Folder
+                        </button>
+                    @endcan
+                </div>
 
 
 
-                         <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
-                             <li class="nav-item-inner" role="presentation">
-                                 <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
-                                     class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative">
-                                     All
-                                     <span class="underline"></span>
-                                 </a>
-                             </li>
+                <ul class="nav nav-tabs nav-line-tabs border-0 mb-1 ps-5" role="tablist">
+                    <li class="nav-item-inner" role="presentation">
+                        <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
+                            class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative">
+                            All
+                            <span class="underline"></span>
+                        </a>
+                    </li>
 
-                             @foreach($folders as $folder)
-                                 @if($folder->parent_id === null)
-                                     <li class="nav-item-inner" role="presentation">
-                                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 ms-1 text-dark border-0 position-relative"
-                                             role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
-                                             {{ $folder->name }}
-                                             <span class="underline"></span>
-                                         </a>
-                                     </li>
-                                 @endif
-                             @endforeach
-                         </ul>
-                            {{-- Second Child--}}
-                         <div class="tab-content ">
-                             <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
-                                 <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subfoldersTabList">
-                                 </ul>
-                             </div>
-                         </div>
+                    @foreach ($folders as $folder)
+                        @if ($folder->parent_id === null)
+                            <li class="nav-item-inner" role="presentation">
+                                <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 ms-1 text-dark border-0 position-relative"
+                                    role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
+                                    {{ $folder->name }}
+                                    <span class="underline"></span>
+                                </a>
+                            </li>
+                        @endif
+                    @endforeach
+                </ul>
+                {{-- Second Child --}}
+                <div class="tab-content ">
+                    <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
+                        <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subfoldersTabList">
+                        </ul>
+                    </div>
+                </div>
 
-                            {{-- Third Child--}}
+                {{-- Third Child --}}
 
-                         <div class="tab-content ">
-                             <div class="tab-pane fade  show active" id="subsfoldersTab" role="tabpanel">
-                                 <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subChildfoldersTabList">
-                                 </ul>
-                             </div>
-                         </div>
+                <div class="tab-content ">
+                    <div class="tab-pane fade  show active" id="subsfoldersTab" role="tabpanel">
+                        <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subChildfoldersTabList">
+                        </ul>
+                    </div>
+                </div>
 
 
 
-             <div class="row">
+                <div class="row">
 
-                 <div class="col-md-12 mt-1 m-t-1 pe-0">
-                     <div class="d-flex justify-content-end exportBtns pe-0">
+                    <div class="col-md-12 mt-1 m-t-1">
+                        <div class="d-flex justify-content-end exportBtns">
 
-                             <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
-                                     data-kt-menu-placement="bottom-end">
-                                 <i class="ki-duotone ki-exit-up fs-2">
-                                     <span class="path1"></span>
-                                     <span class="path2"></span>
-                                 </i>
-                                 Export
-                             </button>
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-exit-up fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                                Export
+                            </button>
 
-                             <div id="kt_datatable_export_menu"
-                                  class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                  data-kt-menu="true">
-                                 <div class="menu-item px-3">
-                                     <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                         clipboard</a>
-                                 </div>
-                                 <div class="menu-item px-3">
-                                     <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                         Excel</a>
-                                 </div>
-                                 <div class="menu-item px-3">
-                                     <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                         CSV</a>
-                                 </div>
-                                 <div class="menu-item px-3">
-                                     <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                         PDF</a>
-                                 </div>
-                             </div>
+                            <div id="kt_datatable_export_menu"
+                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                data-kt-menu="true">
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
+                                        Clipboard</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportExcel">Export to
+                                        Excel</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportCsv">Export to
+                                        CSV</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportPdf">Export to
+                                        PDF</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                             <div id="kt_datatable_export_buttons" class="d-none"></div>
-                             <div data-kt-docs-table-toolbar="base">
-                                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                         data-kt-menu-placement="bottom-end">
-                                     <i class="ki-duotone ki-filter fs-2">
-                                         <span class="path1"></span>
-                                         <span class="path2"></span>
-                                     </i>
-                                     Filters
-                                 </button>
-                                 <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                      id="kt-toolbar-filter">
-                                     <div class="px-7 py-5">
-                                         <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                     </div>
-                                     <div class="separator border-gray-200"></div>
-                                     <div class="px-7 py-5">
-                                         <section class="mb-10">
-                                             <label class="w-150px fs-5 fw-semibold mb-3">Status:</label>
-                                             <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                 <select class="form-select form-select-sm form-select-solid"
-                                                         name="filter_status" id="filter_status">
-                                                     <option selected="" value="Y">Online</option>
-                                                     <option value="N">Offline</option>&gt;
-                                                 </select>
-                                             </div>
-                                         </section>
+                <div class="tab-pane fade show active" id="taball" role="tabpanel" aria-labelledby="flightsTab-tab">
 
-                                         <div class="d-flex justify-content-end">
-                                             <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                     data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                             <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                                     data-kt-docs-table-filter="filter">Apply</button>
-                                         </div>
-                                     </div>
-                                 </div>
-                             </div>
+                    <div class="data-table table-responsive  ">
+                        <table class="table align-middle" id="kt_table_library">
+                            <thead class="text-center">
+                                <tr class="align-middle">
 
-                     </div>
-                 </div>
-            </div>
+                                    <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
+                                    <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
+                                    <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
+                                    <th class="px-5" nowrap="nowrap" rowspan="2">Category</th>
+                                    <th class="px-5" nowrap="nowrap" rowspan="2">Read & Sign</th>
+                                    <th class="px-5" nowrap="nowrap" rowspan="2">Location</th>
+                                    <th class="px-5" nowrap="nowrap" rowspan="2">Issue Date</th>
+                                    <th class="px-5" nowrap="nowrap" rowspan="2">Effected Date</th>
+                                    <th class="px-5" nowrap="nowrap" rowspan="2">Edition No</th>
+                                    <th class="px-5 text-center" nowrap="nowrap" colspan="2">
+                                        Created
+                                    </th>
+                                    <th class="px-5 text-center" nowrap="nowrap" colspan="2">
+                                        Uploaded
+                                    </th>
+                                    <th class="px-5 text-center" nowrap="nowrap" colspan="2">
+                                        Updated
+                                    </th>
 
-            <div class="tab-pane fade show active" id="taball" role="tabpanel" aria-labelledby="flightsTab-tab">
-
-                <div class="data-table table-responsive  ">
-                    <table class="table align-middle" id="kt_table_library">
-                        <thead class="text-center">
-                            <tr class="align-middle">
-
-                                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Category</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Read & Sign</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Location</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Issue Date</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Effected Date</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Edition No</th>
-                                <th class="px-5 text-center" nowrap="nowrap" colspan="2">
-                                    Created
-                                </th>
-                                <th class="px-5 text-center" nowrap="nowrap" colspan="2">
-                                    Uploaded
-                                </th>
-                                <th class="px-5 text-center" nowrap="nowrap" colspan="2">
-                                    Updated
-                                </th>
-
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Attachments</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
-                            </tr>
-                            <tr>
-                                <th class="px-5">Datetime
-                                </th>
-                                <th class="px-5">User
-                                </th>
-                                <th class="px-5">Datetime
-                                </th>
-                                <th class="px-5">User
-                                </th>
-                                <th class="px-5">Datetime
-                                </th>
-                                <th class="px-5">User
-                                </th>
-                            </tr>
-                        </thead>
-                    </table>
+                                    <th class="px-5" nowrap="nowrap" rowspan="2">Attachments</th>
+                                    <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
+                                </tr>
+                                <tr>
+                                    <th class="px-5">Datetime
+                                    </th>
+                                    <th class="px-5">User
+                                    </th>
+                                    <th class="px-5">Datetime
+                                    </th>
+                                    <th class="px-5">User
+                                    </th>
+                                    <th class="px-5">Datetime
+                                    </th>
+                                    <th class="px-5">User
+                                    </th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
                 </div>
             </div>
-        </div>
         @endcan
         <div class="tab-pane fade" id="tabairline" role="tabpanel">
             <div class="row my-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <i  >
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" data-kt-docs-table-filter="search" id="airlineSearchField" name="search"
-                               class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                    </div>
-                </div>
-                <div class="col-sm-5 mt-1 m-t-1">
+                <div class="col">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
@@ -263,63 +214,21 @@
                             Export
                         </button>
                         <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                    clipboard</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                    Excel</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                    CSV</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                    PDF</a>
-                            </div>
+                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to Clipboard</button>
                         </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="filter">Apply</button>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
                         </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
+                        </div>
+                    </div>
                     </div>
                 </div>
             </div>
@@ -341,7 +250,6 @@
             </div>
         </div>
     </div>
-    </div>
     <div class="modal fade" id="Create-Folder" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -362,16 +270,19 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Parent directory</label>
                             <div class="input-group">
-                                <select required name="parent_id"  id="parent_id" class="input rounded" data-control="select2">
+                                <select required name="parent_id" id="parent_id" class="input rounded"
+                                    data-control="select2">
                                     <option value="">Select a parent directory</option>
-                                    @foreach($folders as $folder)
-                                        @if($folder->parent_id === null)
+                                    @foreach ($folders as $folder)
+                                        @if ($folder->parent_id === null)
                                             <option value="{{ $folder->id }}">{{ $folder->name }}</option>
                                             @foreach ($folder->subfolders as $subfolder)
-                                                <option value="{{ $subfolder->id }}">-- {{ $subfolder->name }}</option>
+                                                <option value="{{ $subfolder->id }}">-- {{ $subfolder->name }}
+                                                </option>
 
                                                 @foreach ($subfolder->subfolders as $subsubfolder)
-                                                    <option value="{{ $subsubfolder->id }}">---{{ $subsubfolder->name }}</option>
+                                                    <option value="{{ $subsubfolder->id }}">
+                                                        ---{{ $subsubfolder->name }}</option>
                                                 @endforeach
                                             @endforeach
                                         @endif
@@ -383,22 +294,23 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class=" w-175px">Folder</label>
                             <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off" class="input rounded"
-                                    value="" id="folder_name">
+                                <input required="" type="text" name="text" autocomplete="off"
+                                    class="input rounded" value="" id="folder_name">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
                             <label class=" w-175px">Description</label>
                             <div class="input-group">
-                                <textarea required="" type="text" name="text" autocomplete="off" class="input rounded"
-                                    value="" id="description"></textarea>
+                                <textarea required="" type="text" name="text" autocomplete="off" class="input rounded" value=""
+                                    id="description"></textarea>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer pt-1">
-                    <button onclick="folder_save()" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
-                </div>
+                    <button onclick="folder_save()"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                        <i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
@@ -410,9 +322,10 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                       Upload Library
+                        Upload Library
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -430,7 +343,8 @@
                     </form>
                 </div>
                 <div class="modal-footer pt-1">
-                    <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="submitButton submitButton-red"
+                        data-bs-dismiss="modal">Close</button>
                     <button type="button" class="submitButton" id="uploadSubmit"
                         onclick="upload_document()">Upload</button>
 
@@ -440,10 +354,13 @@
     </div>
     @push('scripts')
         <script>
-            $('#parent_id').select2({
+            $('#parent_id').select2({});
+
+            $(document).ready(function() {
+                $('#parent_id').select2({
+                    dropdownParent: $('#Create-Folder'),
+                });
             });
-
-
 
             document.querySelectorAll('.nav-link').forEach(function(link) {
                 link.addEventListener('click', function(e) {
@@ -463,15 +380,15 @@
             });
 
             var LibraryTable;
-            $(document).ready(function () {
+            $(document).ready(function() {
                 $('.nav-tabs a:first').tab('show');
 
-                $('.nav-tabs a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+                $('.nav-tabs a[data-bs-toggle="tab"]').on('shown.bs.tab', function(e) {
                     var targetTabId = $(e.target).attr('href');
                     $(targetTabId).find('.nav-tabs a:first').tab('show');
                 });
 
-                $('.nav-link').on('click', function () {
+                $('.nav-link').on('click', function() {
                     var folderId = $(this).data('folder-id');
                     fetchSubfolders(folderId);
 
@@ -486,16 +403,19 @@
                     $.ajax({
                         url: '/get-subfolders',
                         method: 'GET',
-                        data: { folder_id: folderId },
-                        success: function (response) {
+                        data: {
+                            folder_id: folderId
+                        },
+                        success: function(response) {
                             renderSubfolders(response.subfolders);
                         },
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             console.error('Error fetching subfolders:', error);
                         }
                     });
                 }
                 var selectedfolderId;
+
                 function renderSubfolders(subfolders) {
                     var subfoldersTabList = $('#subfoldersTabList');
                     var subChildfoldersTabList = $('#subChildfoldersTabList');
@@ -503,7 +423,7 @@
                     subChildfoldersTabList.empty();
                     subfoldersTabList.empty();
 
-                    $.each(subfolders, function (index, subfolder) {
+                    $.each(subfolders, function(index, subfolder) {
                         var listItem = $('<li>', {
                             class: 'nav-item-inner',
                             role: 'presentation'
@@ -517,7 +437,7 @@
                             text: subfolder.name
                         });
 
-                        link.on('click', function () {
+                        link.on('click', function() {
                             selectedfolderId = $(this).data('folder-id');
                             LibraryTable.ajax.reload();
                         });
@@ -531,28 +451,30 @@
                 }
 
                 // Third Child Folder
-                $('#subfoldersTabList').on('click', 'a', function (e) {
+                $('#subfoldersTabList').on('click', 'a', function(e) {
 
                     var folderId = $(this).data('folder-id');
                     $.ajax({
                         url: '/get-subfolders',
                         method: 'GET',
-                        data: { folder_id: folderId },
-                        success: function (response) {
+                        data: {
+                            folder_id: folderId
+                        },
+                        success: function(response) {
                             renderSubChildfolders(response.subfolders);
                         },
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             console.error('Error fetching subfolders:', error);
                         }
                     });
                 });
 
-                 function renderSubChildfolders(subfolders) {
+                function renderSubChildfolders(subfolders) {
                     var subChildfoldersTabList = $('#subChildfoldersTabList');
 
                     subChildfoldersTabList.empty();
 
-                    $.each(subfolders, function (index, subfolder) {
+                    $.each(subfolders, function(index, subfolder) {
                         var listItem = $('<li>', {
                             class: 'nav-item-inner',
                             role: 'presentation'
@@ -566,7 +488,7 @@
                             text: subfolder.name
                         });
 
-                        link.on('click', function () {
+                        link.on('click', function() {
                             selectedfolderId = $(this).data('folder-id');
                             LibraryTable.ajax.reload();
                         });
@@ -587,29 +509,84 @@
                     searching: true,
                     paging: true,
                     pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
                     dom: 'lfrtip',
                     fixedHeader: true,
                     scrollX: true,
                     fixedColumns: {
-                        leftColumns:4,
+                        leftColumns: 4,
                     },
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "GSRM-Library",
+                            filename: 'GSRM-Library_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "GSRM-Library"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "GSRM-Library",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     ajax: {
                         url: "{{ route('admin.library.index_main') }}",
-                        data: function (d) {
+                        data: function(d) {
                             d.folder_id = selectedfolderId;
                         },
                         type: "GET",
                     },
-                    columns: [
-                        { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
-                        { data: 'name', name: 'name', class: 'text-nowrap' },
-                        { data: 'abbr', name: 'abbr', class: 'text-nowrap' },
-                        { data: 'type', name: 'type', class: 'text-nowrap' },
+                    columns: [{
+                            data: 'DT_RowIndex',
+                            name: 'DT_RowIndex',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'name',
+                            name: 'name',
+                            class: 'text-nowrap'
+                        },
+                        {
+                            data: 'abbr',
+                            name: 'abbr',
+                            class: 'text-nowrap'
+                        },
+                        {
+                            data: 'type',
+                            name: 'type',
+                            class: 'text-nowrap'
+                        },
                         {
                             data: 'read_and_sign',
                             name: 'read_and_sign',
-                            render: function (data, type, row, meta) {
+                            render: function(data, type, row, meta) {
                                 if (data !== null && data !== 'x') {
                                     // Return a tick mark if there's data (other than 'x')
                                     return '<span class="text-success">&#10004;</span>'; // This will render a tick mark
@@ -627,15 +604,28 @@
                             orderable: false,
                             searchable: false
                         },
-                        { data: 'issue_date', name: 'issue_date', class: 'text-nowrap' },
-                        { data: 'effective_date', name: 'effective_date', class: 'text-nowrap' },
-                        { data: 'edition_no', name: 'edition_no', class: 'text-nowrap' },
+                        {
+                            data: 'issue_date',
+                            name: 'issue_date',
+                            class: 'text-nowrap'
+                        },
+                        {
+                            data: 'effective_date',
+                            name: 'effective_date',
+                            class: 'text-nowrap'
+                        },
+                        {
+                            data: 'edition_no',
+                            name: 'edition_no',
+                            class: 'text-nowrap'
+                        },
                         {
                             data: 'created_at',
                             name: 'created_at',
                             class: 'text-nowrap',
-                            render: function (data, type, row, meta) {
-                                return row.created_by_user !== null ? data : ''; // Ensures created_at shows up only if created_by_user exists
+                            render: function(data, type, row, meta) {
+                                return row.created_by_user !== null ? data :
+                                    ''; // Ensures created_at shows up only if created_by_user exists
                             }
                         },
                         {
@@ -647,8 +637,9 @@
                             data: 'uploaded_at',
                             name: 'uploaded_at',
                             class: 'text-nowrap',
-                            render: function (data, type, row, meta) {
-                                return row.uploaded_by_user !== null ? data : ''; // Ensures uploaded_at shows up only if uploaded_by_user exists
+                            render: function(data, type, row, meta) {
+                                return row.uploaded_by_user !== null ? data :
+                                    ''; // Ensures uploaded_at shows up only if uploaded_by_user exists
                             }
                         },
                         {
@@ -660,8 +651,9 @@
                             data: 'updated_at',
                             name: 'updated_at',
                             class: 'text-nowrap',
-                            render: function (data, type, row, meta) {
-                                return row.updated_by_user !== null ? data : ''; // Ensures updated_at shows up only if updated_by_user exists
+                            render: function(data, type, row, meta) {
+                                return row.updated_by_user !== null ? data :
+                                    ''; // Ensures updated_at shows up only if updated_by_user exists
                             }
                         },
                         {
@@ -673,37 +665,72 @@
                         {
                             data: 'document',
                             name: 'attachments',
-                            class: 'text-nowrap',
+                            class: 'text-nowrap text-center',
                             @can('Attach')
-                            render: function (data, type, row, meta) {
-                                if (data === null) {
-                                    return '<button class="blueBtn rounded" data-id="' + row.id + '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
-                                } else {
-                                    var viewUrl = '{{ route("admin.documents.show", ":libraryId") }}';
-                                    viewUrl = viewUrl.replace(':libraryId', row.id);
+                                render: function(data, type, row, meta) {
+                                    if (data === null) {
+                                        return '<button class="blueBtn rounded" data-id="' + row.id +
+                                            '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
+                                    } else {
+                                        var viewUrl =
+                                            '{{ route('admin.documents.show', ':libraryId') }}';
+                                        viewUrl = viewUrl.replace(':libraryId', row.id);
 
-                                    var downloadUrl = '{{ asset('storage/attachment') }}/' + data;
+                                        var downloadUrl = '{{ asset('storage/attachment') }}/' + data;
 
-                                    return '<div class="btn-group" role="group">' +
-                                        '<a href="' + viewUrl + '" target="_blank" class="rounded-start greenBtn px-2">View</a>' +
-                                        '<button class="downloadBtn blueBtn px-2" data-document="' + downloadUrl + '">Download</button>' +
-                                        '<button type="button" class="rounded-end deleteBtn" data-id="' + row.id + '" onclick="destroy_document(' + row.id + ')">Delete</button>' +
-                                        '</div>';
+                                        return '<div class="btn-group" role="group">' +
+                                            '<a href="' + viewUrl +
+                                            '" target="_blank" class="rounded-start greenBtn px-2">View</a>' +
+                                            '<button class="downloadBtn blueBtn px-2" data-document="' +
+                                            downloadUrl + '">Download</button>' +
+                                            '<button type="button" class="rounded-end deleteBtn" data-id="' +
+                                            row.id + '" onclick="destroy_document(' + row.id +
+                                            ')">Delete</button>' +
+                                            '</div>';
+                                    }
                                 }
-                            }
                             @endcan
                         },
-                        { data: 'actions', name: 'actions', class: 'text-nowrap', orderable: false, searchable: false },
+                        {
+                            data: 'actions',
+                            name: 'actions',
+                            class: 'text-nowrap',
+                            orderable: false,
+                            searchable: false
+                        },
                     ],
-                    columnDefs: [
-                        { targets: [0], width: "5%" },
-                        { targets: [1], width: "5%" },
+                    columnDefs: [{
+                            targets: [0],
+                            width: "5%"
+                        },
+                        {
+                            targets: [1],
+                            width: "5%"
+                        },
                     ],
 
 
 
                 });
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    LibraryTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    LibraryTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    LibraryTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    LibraryTable.button('.buttons-copy').trigger();
+                });
                 $('#librarySearchField').on('keyup', function() {
                     LibraryTable.search($('#librarySearchField').val()).draw();
                 });
@@ -712,11 +739,11 @@
 
 
 
-                $('#uploadButton').on('click', function () {
+                $('#uploadButton').on('click', function() {
                     $('#uploadModal').modal('show');
                 });
 
-                $(document).on('click', '#uploadButton', function () {
+                $(document).on('click', '#uploadButton', function() {
                     var libraryId = $(this).data('id');
                     $('#library_id').val(libraryId);
                 });
@@ -743,7 +770,7 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function (response) {
+                    success: function(response) {
                         if (response.success) {
                             $('#uploadModal').modal('hide');
                             $('#flash-message-container').html(response.flasher);
@@ -751,7 +778,7 @@
                             LibraryTable.ajax.reload();
                         }
                     },
-                    error: function (error) {
+                    error: function(error) {
                         console.error('Error uploading document:', error);
                     }
                 });
@@ -765,13 +792,13 @@
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        success: function (response) {
+                        success: function(response) {
                             if (response.success) {
                                 $('#flash-message-container').html(response.flasher);
                                 LibraryTable.ajax.reload();
                             }
                         },
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             console.error(xhr.responseText);
                         }
                     });
@@ -780,7 +807,7 @@
 
             function destroy_document(libraryId) {
                 if (confirm('Are you sure you want to delete this document?')) {
-                    var url = '{{ route("admin.documents.destroy", ":libraryId") }}'.replace(':libraryId', libraryId);
+                    var url = '{{ route('admin.documents.destroy', ':libraryId') }}'.replace(':libraryId', libraryId);
 
 
                     $.ajax({
@@ -789,7 +816,7 @@
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        success: function (response) {
+                        success: function(response) {
                             if (response.success) {
                                 // Update the UI with the flash message
                                 $('#flash-message-container').html(response.flasher);
@@ -797,7 +824,7 @@
                             }
 
                         },
-                        error: function (error) {
+                        error: function(error) {
                             console.error('Error deleting document:', error);
                         }
                     });
@@ -820,19 +847,19 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function (response) {
+                    success: function(response) {
 
                         if (response.success) {
                             $('#Create-Folder').modal('hide');
                             $('#flash-message-container').html(response.flasher);
                             location.reload();
-                        }else{
+                        } else {
                             $('#Create-Folder').modal('hide');
                             $('#flash-message-container').html(response.flasher);
                         }
 
                     },
-                    error: function () {
+                    error: function() {
 
                     },
                 });
@@ -844,7 +871,50 @@
                 searching: true,
                 paging: true,
                 pageLength: 500,
-                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                buttons: [{
+                                extend: 'excelHtml5',
+                                title: () => "Airline-Library",
+                                filename: 'Airline-Library_' + new Date().toISOString()
+                                    .slice(0, 10),
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            },
+                            {
+                                extend: 'csvHtml5',
+                                text: 'CSV',
+                                title: () => "Airline-Library"
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                title: () => "Airline-Library",
+                                orientation: 'landscape',
+                                pageSize: 'A2',
+                                customize: (doc) => {
+                                    doc.pageMargins = [10, 10, 10,
+                                        10
+                                    ]; // Reduce margins
+                                    doc.content[1].layout = {
+                                        hLineWidth: () => 0.5,
+                                        vLineWidth: () => 0.1,
+                                        paddingLeft: () => 4,
+                                        paddingRight: () => 4
+                                    };
+                                }
+                            },
+                            {
+                                extend: 'copyHtml5', // Add Copy Button
+                                text: 'Copy to Clipboard', // Customize button text
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            }
+                        ],
+                dom: 'lfrtip',
                 fixedHeader: true,
                 ajax: {
                     url: "{{ route('admin.library.airlines') }}",
@@ -852,18 +922,71 @@
                 },
                 columns: [
 
-                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
-                    { data: 'picture', name: 'logo', class: 'text-nowrap' },
-                    { data: 'name', name: 'Airline', class: 'text-nowrap text-start' },
-                    { data: 'iata', name: 'IATA', class: 'text-nowrap' },
-                    { data: 'icao', name: 'ICAO', class: 'text-nowrap', orderable: false, searchable: false },
-                    { data: 'document_count', name: 'Documents', class: 'text-nowrap', orderable: false, searchable: false },
-                    { data: 'last_updated', name: 'last_updated', class: 'text-nowrap', orderable: false, searchable: false },
+                    {
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'picture',
+                        name: 'logo',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'name',
+                        name: 'Airline',
+                        class: 'text-nowrap text-start'
+                    },
+                    {
+                        data: 'iata',
+                        name: 'IATA',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'icao',
+                        name: 'ICAO',
+                        class: 'text-nowrap',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'document_count',
+                        name: 'Documents',
+                        class: 'text-nowrap',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'last_updated',
+                        name: 'last_updated',
+                        class: 'text-nowrap',
+                        orderable: false,
+                        searchable: false
+                    },
 
                 ],
 
             });
+            // Export to CSV
+            $('.exportCsv2').on('click', function() {
+                LibraryAirlineTable.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
 
+            // Export to Excel
+            $('.exportExcel2').on('click', function() {
+                LibraryAirlineTable.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdf2').on('click', function() {
+                LibraryAirlineTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard2').on('click', function() {
+                LibraryAirlineTable.button('.buttons-copy').trigger();
+            });
             $('#airlineSearchField').on('keyup', function() {
                 LibraryAirlineTable.search($('#airlineSearchField').val()).draw();
             });
@@ -878,7 +1001,6 @@
                 link.download = '';
                 link.click();
             });
-
         </script>
     @endpush
 
@@ -889,8 +1011,8 @@
         position: absolute !important;
         right: 0 !important;
     }
+
     div.dataTables_wrapper div.dataTables_filter {
         text-align: left !important;
     }
 </style>
-

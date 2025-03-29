@@ -2,7 +2,7 @@
                         <div class="row">
                             <div class="col">
                                 <div class="input-group mb-4 mt-2">
-                                    <input type="text" name="text" autocomplete="off" class="input rounded"
+                                    <input type="text" name="text" autocomplete="off" class="input rounded border border-dark border-opacity-50"
                                         id="lofo" value="{{isset($lastArr->lofo) ? $lastArr->lofo : ''}}">
                                     <label class="user-label">LOFO</label>
                                 </div>
@@ -56,21 +56,21 @@
                             </div>
                             <div class="col pe-1">
                                 <div class="input-group mb-4">
-                                    <input type="text" name="text" autocomplete="off" class="input rounded"
+                                    <input type="text" name="text" autocomplete="off" class="input rounded border border-dark border-opacity-50"
                                         id="mhb_ahl" value="{{isset($lastArr->mhb_ahl) ? $lastArr->mhb_ahl : ''}}">
                                     <label class="user-label">MHB AHL</label>
                                 </div>
                             </div>
                             <div class="col pe-1">
                                 <div class="input-group mb-4">
-                                    <input type="text" name="text" autocomplete="off" class="input rounded"
+                                    <input type="text" name="text" autocomplete="off" class="input rounded border border-dark border-opacity-50"
                                         id="ohd" value="{{isset($lastArr->ohd) ? $lastArr->ohd : ''}}">
                                     <label class="user-label">OHD</label>
                                 </div>
                             </div>
-                            <div class="col pe-1">
+                            <div class="col">
                                 <div class="input-group mb-4">
-                                    <input type="text" name="text" autocomplete="off" class="input rounded"
+                                    <input type="text" name="text" autocomplete="off" class="input rounded border border-dark border-opacity-50"
                                         id="dpr" value="{{isset($lastArr->dpr) ? $lastArr->dpr : ''}}">
                                     <label class="user-label">DPR</label>
                                 </div>
@@ -79,7 +79,7 @@
                         <div class="row">
                             <div class="d-flex flex-stack">
                                 <div class="d-flex">
-                                    <button class="submitButton saveChangesBtn submitButton-green w-100px" onclick="arr_save()">Save Changes</button>
+                                    <button class="submitButton saveChangesBtn submitButton-green w-100px ms-0" onclick="arr_save()">Save Changes</button>
                                 </div>
                             </div>
                         </div>

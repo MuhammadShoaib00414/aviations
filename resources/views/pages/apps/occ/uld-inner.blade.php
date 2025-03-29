@@ -4,13 +4,6 @@
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <style>
-        label {
-            display: inline-block;
-            max-width: 100%;
-            margin-bottom: 5px;
-            margin-top: 0.15rem;
-            font-weight: 500;
-        }
 
         .input:focus~label,
         input:valid~label,
@@ -41,11 +34,11 @@
     </div>
     <div class="card my-2">
         <div class="card-body py-3 px-5">
-            <div class="row justify-content-center">
+            <div class="row">
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
-                <div class="col mx-4 mt-4 ">
-                    <label class="mb-0 w-60px">Airline</label>
+                <div class="col-lg-2 col-sm-6 mt-4 ">
+                    <label class="mb-0 w-60px ms-2">Airline</label>
                     <select class="input rounded h-25px">
                         <option value="2">
                             4R | SEK | Star East Airlines
@@ -152,15 +145,15 @@
                     </select>
                 </div>
 
-                <div class="col mx-4 mt-4  ">
-                    <label class="mb-0 w-60px">Airport</label>
+                <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
+                    <label class="mb-0 w-60px ms-2">Airport</label>
                     <select class="input  rounded h-25px">
                         <option>EDDF | FRA</option>
                         <option>EDDH | HAM</option>
                         <option>EDDL | DUS</option>
                     </select>
                 </div>
-                <div class="col mx-4 mt-4  ">
+                <div class="col-lg-2 col-sm-6 mt-4">
                     <div>
                         <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Type</label>
                     </div>
@@ -173,7 +166,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="col mx-4 mt-4  ">
+                <div class="col-lg-2 col-sm-6 mt-4">
                     <div>
                         <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Sector</label>
                     </div>
@@ -186,7 +179,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="col mx-4 mt-4  ">
+                <div class="col-lg-2 col-sm-6 mt-4">
                     <div>
                         <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
                     </div>
@@ -199,16 +192,28 @@
                         </select>
                     </div>
                 </div>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col mx-4 mt-4 ">
+                <div class="col-lg-2 col-sm-6 mt-4">
 
                     <div class="d-flex mt-6">
                         <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
                         <label class=" my-0 fs-4">All Data</label>
                     </div>
                 </div>
-                <div class="col mx-4 mt-4 ">
+            </div>
+            <div class="row">
+                <div class="col-lg-2 col-sm-6 mt-4">
+                    <div>
+                        <label class=" fs-7 my-0 ms-2">Month</label>
+                    </div>
+                    <div class="d-flex">
+                        <select class="input  rounded h-25px">
+                            <option value="flight1">Jan</option>
+                        <option value="flight2">Feb</option>
+                        <option value="flight3">Mar</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-6 mt-4">
                     <div>
                         <label class=" fs-7 my-0 ms-lg-9">From</label>
                     </div>
@@ -217,11 +222,11 @@
                         <input class="datepicker  input  rounded h-25px ms-2  ">
                     </div>
                 </div>
-                <div class="col mx-4 mt-4   ">
+                <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
                     <label class="my-0 ms-2">To </label>
                     <input class="datepicker input  rounded h-25px" id="input4">
                 </div>
-                <div class="col mx-4 mt-4  ">
+                <div class="col-lg-2 col-sm-6 mt-4">
                     <div>
                         <label class=" fs-7 my-0 ms-lg-9">Year</label>
                     </div>
@@ -234,22 +239,6 @@
                         </select>
                     </div>
                 </div>
-                <div class="col mx-4 mt-4  ">
-                    <div>
-                        <label class=" fs-7 my-0 ms-lg-9">Month</label>
-                    </div>
-                    <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2  ">
-                            <option value="flight1">Jan</option>
-                        <option value="flight2">Feb</option>
-                        <option value="flight3">Mar</option>
-                        </select>
-                    </div>
-                </div>
-
-
-
             </div>
         </div>
         <div class="card-footer p-3">
@@ -306,8 +295,8 @@
             </div>
         </div>
         <div class="col-sm-5 mt-1 ">
-            <div class="d-flex justify-content-end exportBtns pe-9">
-                    <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+            <div class="d-flex justify-content-end exportBtns">
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -331,50 +320,12 @@
                         <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
                     </div>
                 </div>
-                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-filter fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Filters
-                    </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                        id="kt-toolbar-filter">
-                        <div class="px-7 py-5">
-                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                        </div>
-                        <div class="separator border-gray-200"></div>
-                        <div class="px-7 py-5">
-                            <section class="mb-10">
-                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                        id="filter_status">
-
-                                        <option selected="" value="Y">Online</option>
-                                        <option value="N">Offline</option>&gt;
-                                    </select>
-                                </div>
-                            </section>
-
-                            <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                    data-kt-docs-table-filter="filter">Apply</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
     <div class="data-table table-responsive  ">
         <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
-            <thead>
+            <thead class="h-25px">
                 <tr>
                     <th class="text-center align-middle text-nowrap px-5 w-1" rowspan="2">No</th>
                     <th class="text-center align-middle text-nowrap px-5" colspan="4">Flight Details</th>

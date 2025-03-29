@@ -7,9 +7,12 @@
     "require": {
         "php": "^8.0.2",
         "ext-zip": "*",
+        "barryvdh/laravel-dompdf": "^3.1",
         "diglactic/laravel-breadcrumbs": "^8.1",
+        "google/apiclient": "^2.18",
         "guzzlehttp/guzzle": "^7.9",
         "ipinfo/ipinfo": "^3.1",
+        "kreait/firebase-php": "^7.16",
         "laravel/framework": "^10.0",
         "laravel/sanctum": "^3.0",
         "laravel/socialite": "^5.6",
@@ -17,12 +20,16 @@
         "laravel/ui": "^4.6",
         "laravelcollective/html": "^6.4",
         "livewire/livewire": "^2.12",
-        "maatwebsite/excel": "*",
+        "maatwebsite/excel": "^3.1",
+        "matomo/device-detector": "^6.4",
         "rappasoft/laravel-authentication-log": "^3.0",
+        "smalot/pdfparser": "^2.11",
         "spatie/laravel-activitylog": "^4.7",
+        "spatie/laravel-html": "^3.11",
         "spatie/laravel-permission": "^5.10",
-        "stevebauman/location": "^7.3",
+        "stevebauman/location": "^7.4",
         "symfony/dom-crawler": "^7.0",
+        "thiagoalessio/tesseract_ocr": "^2.13",
         "webklex/laravel-imap": "^5.3",
         "yajra/laravel-datatables": "^10.0",
         "yajra/laravel-datatables-oracle": "^10.11",
@@ -45,7 +52,10 @@
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
-        }
+        },
+        "files": [
+            "app/Helpers/ProxyHelper.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {

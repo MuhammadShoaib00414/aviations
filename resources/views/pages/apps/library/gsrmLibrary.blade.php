@@ -147,11 +147,14 @@
     <div class="row p-2">
         <div class="col-lg-2 col-sm-3  sidebar card position-sticky top-0">
             <div class="d-flex justify-content-center align-items-center py-4">
-                <a href="{{ route('dashboard') }}">
-                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-30px app-sidebar-logo-default" />
-                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-20px app-sidebar-logo-minimize" />
+                @php
+                $logo = \App\Models\ClientConfiguration::first();
+            @endphp
+                <a href="{{ route('dashboard') }}" class="d-flex">
+                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}" class="mh-70px mw-150px  app-sidebar-logo-default">
+                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}" class="mh-70px mw-70px app-sidebar-logo-minimize">
+                </a>
             </div>
-            </a>
             <hr class="my-2">
             <ul class="menu flex-column" role="tablist">
                 <li class="darkbluebg text-white rounded h-50px fw-bold fs-4" role="presentation"><a
@@ -260,18 +263,20 @@
                         </ul>
                     </div>
                 </div>
-                <div class="navigation my-1 ">
+                <div class="row">
+                    <div class="col-10">
+                       <div class="navigation my-1 ">
                     <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
                         <li class="nav-item-inner px-0" role="presentation">
                             <button
-                                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active "
                                 data-bs-toggle="tab" href="#library" aria-selected="true" role="tab" tabindex="-1">
                                 Documents
                             </button>
                         </li>
                         <li class="nav-item-inner px-0" role="presentation">
                             <button
-                                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                                 data-bs-toggle="tab" id="read-sign-tab" href="#readAndSign" aria-selected="false"
                                 role="tab" tabindex="-1">
                                 Read & Sign
@@ -280,11 +285,24 @@
 
                     </ul>
                 </div>
+                    </div>
+                    <div class="col-2 pe-0">
+                        <a href="{{ url('/Library') }}"
+                           class="settings-button btn BlueBg text-white rounded setting py-1 px-3 mt-1 w-125px float-end"><svg
+                                xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="w-6 h-6 h-25px w-25px">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                      d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg> Settings</a>
+                    </div>
+                </div>
+
                 <div class="tab-content" id="myTabContent">
-                    <br>
                     <div class="row">
                         <div class="col searchCol">
-                            <div class="d-flex align-items-center position-relative my-1">
+                            <div class="d-flex align-items-center position-relative m-1">
                                 <i>
                                     <span class="path1"></span>
                                     <span class="path2"></span>
@@ -382,11 +400,10 @@
                                                             <tr>
                                                                 <th class="text-nowrap px-2">No</th>
                                                                 <th class="text-nowrap px-2">Name</th>
-                                                                <th class="text-nowrap px-2">document</th>
+                                                                <th class="text-nowrap px-2">Document</th>
                                                                 <th class="text-nowrap px-2">Issue Date</th>
                                                                 <th class="text-nowrap px-2">Viewed at</th>
                                                                 <th class="text-nowrap px-2">Signed at</th>
-                                                                <th class="text-nowrap px-2"></th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -521,7 +538,7 @@
                             } else {
                                 // Handle the case when no documents are found
                                 $('#documentsTable tbody').append(
-                                    '<tr><td colspan="6">No documents found for this folder.</td></tr>'
+                                    '<tr><td colspan="6" class="text-center">No documents found for this folder.</td></tr>'
                                 );
                             }
 
@@ -744,7 +761,7 @@
                             } else {
                                 // Handle the case when no documents are found
                                 $('#documentsTable tbody').append(
-                                    '<tr><td colspan="6">No documents found for this folder.</td></tr>'
+                                    '<tr><td colspan="6" class="text-center">No documents found for this folder.</td></tr>'
                                 );
                             }
 
@@ -852,7 +869,7 @@
                             } else {
                                 // Handle the case when no documents are found
                                 $('#documentsTable tbody').append(
-                                    '<tr><td colspan="6">No documents found for this folder.</td></tr>'
+                                    '<tr><td colspan="6" class="text-center">No documents found for this folder.</td></tr>'
                                 );
                             }
 

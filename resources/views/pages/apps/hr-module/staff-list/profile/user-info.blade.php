@@ -47,7 +47,7 @@
 
 
 <div class="card-body">
-    
+
     <div class="d-flex flex-wrap flex-sm-nowrap">
         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
             @csrf
@@ -227,17 +227,19 @@
                         </div>
                     </div>
                     <div class="mt-6 col-lg-6 col-sm-6">
+{{--                        {{dd($userDetail->airport->pluck('id')->toArray())}}--}}
                         <div class="row w-100">
                             <div class="col-5 pe-0">
                                 {{ Form::label('airports_id', __('Select Station/Airport'), ['class' => 'text-dark']) }}<span
                                     class="text-danger pl-1"> *</span>
                             </div>
+
                             <div class="col-7 px-0">
                                 <div class="form-icon-user">
                                     <select name="airports_id" id="airports_id" class="input h-30px rounded">
                                         @forelse ($allAirports as $row)
                                             <option value="{{ $row->id }}"
-                                                {{ in_array($row->id, old('airports_id', $userDetail->airports->pluck('id')->toArray())) ? 'selected' : '' }}>
+                                                {{ $userDetail->airport_id == $row->id ? 'selected' : '' }}>
                                                 {{ $row->iata_code }}</option>
                                         @empty
                                             <option value="">No Airports found</option>
@@ -289,6 +291,10 @@
                             </div>
                         </div>
                     </div>
+
+
+                                <input type="hidden" id="position_role" name="position_role" value="">
+
                     <div class="mt-6 col-lg-6 col-sm-6">
                         <div class="row w-100">
                             <div class="col-5  pe-0">
@@ -347,10 +353,10 @@
                     <div class="mt-6 col-lg-6 col-sm-6 {{ $userDetail->contractor == 0 ? 'hidden' : '' }}"
                         id="companySelect">
                         <div class="row w-100">
-                            <div class="col-5 pe-0">
+                            <div class="col-4">
                                 {{ Form::label('company_id', __('Select Company'), ['class' => 'text-nowrap text-dark']) }}
                             </div>
-                            <div class="col-7 px-0">
+                            <div class="col-8">
                                 <div class="form-icon-user">
                                     <select name="company_id" id="company_id" class="input rounded h-30px "
                                         required>
@@ -376,14 +382,14 @@
                                         'class' => 'h-40px',
                                         'id' => 'contractor_yes',
                                     ]) !!}
-                                    {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                                    {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-n2 fs-5']) !!}
                                 </div>
                                 <div class="d-flex justify-content-center align-items-center">
                                     {!! Form::radio('contractor', '0', $userDetail->contractor == 0, [
                                         'class' => 'h-40px',
                                         'id' => 'contractor_no',
                                     ]) !!}
-                                    {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                                    {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-n2 fs-5']) !!}
                                 </div>
                             </div>
                         </div>
@@ -420,19 +426,19 @@
                                 <div class="d-flex justify-content-center align-items-center">
                                     <input type="radio" id="g_male" value="Male" name="gender" class="h-40px"
                                         {{ $userDetail->gender == 'Male' ? 'checked' : '' }}>
-                                    <label class="form-check-label bg-transparent mt-2 fs-5"
+                                    <label class="form-check-label bg-transparent mt-n2 fs-5"
                                         for="g_male">{{ __('Male') }}</label>
                                 </div>
                                 <div class="d-flex justify-content-center align-items-center">
                                     <input type="radio" id="g_female" value="Female" name="gender" class="h-40px"
                                         {{ $userDetail->gender == 'Female' ? 'checked' : '' }}>
-                                    <label class="form-check-label bg-transparent mt-2 fs-5"
+                                    <label class="form-check-label bg-transparent mt-n2 fs-5"
                                         for="g_female">{{ __('Female') }}</label>
                                 </div>
                                 <div class="d-flex justify-content-center align-items-center">
                                     <input type="radio" id="g_diver" value="Diver" name="gender" class="h-40px"
                                         {{ $userDetail->gender == 'Diver' ? 'checked' : '' }}>
-                                    <label class="form-check-label bg-transparent mt-2 fs-5"
+                                    <label class="form-check-label bg-transparent mt-n2 fs-5"
                                         for="g_diver">{{ __('Diver') }}</label>
                                 </div>
 
@@ -458,6 +464,28 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
 <script>
+$('#designation_id').on('change', function() {
+    var positionId = $(this).val();
+    if(positionId) {
+        $.ajax({
+            url: '/get-position-role/' + positionId,
+            type: 'GET',
+            success: function(response) {
+                if(response.role) {
+                    $('#position_role').val(response.role.name);  // Changed from .text() to .val()
+                } else {
+                    $('#position_role').val('N/A');  // Changed from .text() to .val()
+                }
+            },
+            error: function() {
+                $('#position_role').val('N/A');  // Changed from .text() to .val()
+            }
+        });
+    } else {
+        $('#position_role').val('N/A');  // Changed from .text() to .val()
+    }
+});
+
     $(document).ready(function() {
         var d_id = $('.designation_id').val();
         getReportsto(d_id);
@@ -500,8 +528,11 @@
     $(document).ready(function() {
         // Function to initialize intlTelInput for a given input element and hidden input
         function initializeIntlTelInput(inputElement, hiddenInputElement) {
+            var initialCountry = "de";
+
             let itiInstance = window.intlTelInput(inputElement, {
-                initialCountry: "auto",
+                initialCountry: initialCountry,
+                preferredCountries: ["de", "es"],
                 separateDialCode: true,
                 utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",
             });

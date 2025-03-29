@@ -1,0 +1,388 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Admin\Airport;
+use App\Models\Admin\StaffAttendance;
+use App\Models\HRM\Employee;
+use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Yajra\DataTables\Facades\DataTables;
+
+
+class AttendaceController extends Controller
+{
+
+    //
+    public function storeTimeIn(Request $request)
+    {
+        $user = Auth::user();
+        $employee = Employee::where('user_id', $user->id)->first();
+
+
+
+//        $ip = "51.158.61.253";
+        $ip = $request->ip();
+
+//        if (self::checkVpn($ip)) {
+//            Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
+//            return response()->json([
+//                'flasher' =>Flasher::render(),
+//                'success' => false,
+//            ]);
+//        }
+
+
+
+        $time_in = Carbon::parse($request->time_in)->format('H:i');
+        $date = now()->format('Y-m-d');
+
+
+
+
+        StaffAttendance::create([
+            'employee_id' => $employee->id,
+            'date' => $date,
+            'time_in' => $time_in,
+            'status' => 'time_in',
+        ]);
+
+        Flasher::addSuccess('Time In recorded successfully');
+        return response()->json([
+            'flasher' =>Flasher::render(),
+            'success' => true,
+        ]);
+
+    }
+
+    public function checkTimeIn()
+    {
+        $user = Auth::user();
+        $employee = Employee::where('user_id', $user->id)->first();
+        $date = now()->format('Y-m-d');
+
+
+        $attendance = StaffAttendance::where('employee_id', $employee->id)
+            ->where('date', $date)
+            ->orderBy('id', 'desc')
+            ->first();
+
+        if (!$attendance) {
+            return response()->json([
+                'time_in_exists' => false, // No time in
+                'status' => 'no_record'
+            ]);
+        } elseif ($attendance->status == 'time_out') {
+            return response()->json([
+                'time_in_exists' => true,
+                'status' => 'time_out'
+            ]);
+        }
+
+        return response()->json([
+            'time_in_exists' => true,
+            'status' => 'time_in'
+        ]);
+
+    }
+
+
+    // Attendance Time In And Time Out in Profile
+    public function timeIn(Request $request)
+    {
+        //        dd($request->all());
+
+        $user = Auth::user();
+        $employee = Employee::where('user_id', $user->id)->first();
+
+        $ip = $request->ip();
+
+        if (self::checkVpn($ip)) {
+            Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => false,
+            ]);
+        }
+
+        $attendance = new StaffAttendance();
+        $attendance->employee_id = $employee->id;
+        $attendance->date = now()->format('Y-m-d');
+        $attendance->time_in = Carbon::now()->format('H:i');
+        $attendance->status = 'time_in';
+        $attendance->save();
+        return redirect()->back()->with('success', 'Time In recorded successfully.');
+    }
+
+    public function timeOut(Request $request)
+    {
+        $user = Auth::user();
+        $employee = Employee::where('user_id', $user->id)->first();
+
+
+        // Find today's attendance record
+        $attendance = StaffAttendance::where('employee_id', $employee->id)
+            ->where('date', now()->format('Y-m-d')) // Format today's date to match stored format
+            ->orderBy('id', 'desc')
+            ->first();
+
+        $attendance->time_out = Carbon::now()->format('H:i');
+        $attendance->status = 'time_out';
+        $attendance->save();
+
+        return redirect()->back()->with('success', 'Time Out recorded successfully.');
+    }
+
+
+    public function checkVpn($ip)
+    {
+        $apiKey = config('services.vpn_checker.key');
+        $url = "https://vpnapi.io/api/{$ip}?key={$apiKey}";
+
+
+        $response = Http::get($url);
+
+
+        if ($response->successful()) {
+            $data = $response->json();
+
+            if ($data['security']['vpn'] || $data['security']['proxy'] || $data['security']['tor']) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function attendanceReport(Request $request)
+    {
+        $employees = Employee::select('id', 'name')->get();
+        $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
+//        dd($airports);
+        return view('pages.apps.attendance.index',compact('employees','airports'));
+    }
+
+
+    // Get Airport Against Employee
+    public function getEmployeeAirport($id)
+    {
+
+        $employee = Employee::where('id', $id)
+            ->select('airport_id')
+            ->with('airport:id,iata_code')
+            ->first();
+        if ($employee && $employee->airport) {
+            return response()->json([
+                'airport_id' => $employee->airport_id,
+                'iata' => $employee->airport->iata_code
+            ]);
+
+
+        }
+        return response()->json(['airport' => 'Not found'], 404);
+    }
+
+    //  Store Attendance Admin side
+
+    public function attandanceManualEntry(Request $request)
+    {
+
+
+        StaffAttendance::create([
+            'employee_id' => $request->employee_id,
+            'station_id' => $request->airport_id,
+            'date' => $request->date,
+            'time_in' => $request->clock_in,
+            'time_out' => $request->clock_out,
+            'reason' => $request->reason,
+            'remarks' => $request->remarks,
+        ]);
+
+        Flasher::addSuccess('Attendance record updated successfully');
+        return response()->json([
+            'flasher' =>Flasher::render(),
+            'success' => true,
+        ]);
+    }
+
+
+
+    // Get Attendance Report in Profile
+
+    public function getAttendanceProfileData(Request $request)
+    {
+        $user_id = Auth::user()->id;
+        $employee = Employee::where('user_id', $user_id)->select('id')->first();
+
+
+        $data = StaffAttendance::with('employee')
+            ->where('employee_id', $employee->id)
+            ->when(request()->has('from_date') && request()->has('to_date'), function ($query) {
+                $query->whereBetween('date', [request('from_date'), request('to_date')]);
+            })
+            ->get();
+
+        $totalHours = 0;
+        foreach ($data as $row) {
+            if ($row->time_in && $row->time_out) {
+                $timeIn = strtotime($row->time_in);
+                $timeOut = strtotime($row->time_out);
+                $totalHours += round(abs($timeOut - $timeIn) / 3600, 2);
+            }
+        }
+
+        $result = DataTables::of($data)
+            ->addIndexColumn() // "No" column ke liye auto-incremented index
+            ->addColumn('date', fn($row) => date('Y-m-d', strtotime($row->date)))
+            ->addColumn('day', fn($row) => date('l', strtotime($row->date))) // Weekday name
+            ->addColumn('clock_in', fn($row) => $row->time_in ?? 'N/A')
+            ->addColumn('clock_out', fn($row) => $row->time_out ?? 'N/A')
+            ->addColumn('total_hours', function ($row) {
+                if ($row->time_in && $row->time_out) {
+                    $timeIn = strtotime($row->time_in);
+                    $timeOut = strtotime($row->time_out);
+                    return round(abs($timeOut - $timeIn) / 3600, 2); // Hours difference
+                }
+                return 'N/A';
+            })
+            ->addColumn('attendance_info', function ($row) {
+                return '<button data-bs-toggle="modal" data-bs-target="#deviceInfo"
+                            class="outline-0 border-0 bg-transparent">
+                            <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
+                        </button>';
+            })
+            ->addColumn('action', function ($row) {
+                return '<div class="btn-group btn-group-sm" role="group">
+                        <button class="editBtn editAttendanceBtn rounded-start w-45px h-20px" data-id="' . $row->id . '">Edit</button>
+                        <button class="deleteBtn delAttendanceBtn rounded-end w-45px h-20px" data-id="' . $row->id . '">Delete</button>
+                    </div>';
+            })
+            ->rawColumns(['attendance_info', 'action']);
+
+        $result = $result->with([
+            'totalHours' => number_format($totalHours, 2)
+        ]);
+
+        return $result->toJson();
+
+    }
+
+    public function deleteProfileAttendance($id)
+    {
+
+        $attendance = StaffAttendance::find($id);
+        if (!$attendance) {
+            return response()->json(['error' => 'Record not found'], 404);
+        }
+
+        $attendance->delete();
+        Flasher::addSuccess('Attendance record deleted successfully');
+        return response()->json([
+            'flasher' =>Flasher::render(),
+            'success' => true,
+        ]);
+    }
+
+    public function editProfileAttendance($id)
+    {
+        $attendance = StaffAttendance::find($id);
+
+        if (!$attendance) {
+            return response()->json(['error' => 'Record not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $attendance->id,
+            'employee_id' => $attendance->employee_id,
+            'airport_id' => $attendance->station_id,
+            'date' => date('Y-m-d', strtotime($attendance->date)),
+            'clock_in' => $attendance->time_in,
+            'clock_out' => $attendance->time_out,
+            'reason' => $attendance->reason,
+            'remarks' => $attendance->remarks,
+        ]);
+    }
+
+    public function updateProfileAttendance(Request $request)
+    {
+
+
+        $attendance = StaffAttendance::find($request->id);
+
+        if (!$attendance) {
+            return response()->json(['error' => 'Record not found'], 404);
+        }
+
+        $attendance->employee_id = $request->employee_id;
+        $attendance->station_id = $request->station_id;
+        $attendance->date = $request->date;
+        $attendance->time_in = $request->clock_in;
+        $attendance->time_out = $request->clock_out;
+        $attendance->reason = $request->reason;
+        $attendance->remarks = $request->remarks;
+        $attendance->save();
+
+        Flasher::addSuccess('Attendance record updated successfully');
+        return response()->json([
+            'flasher' =>Flasher::render(),
+            'success' => true,
+        ]);
+
+
+    }
+
+    public function getAttendanceData(Request $request) {
+
+        $query = StaffAttendance::
+        with([
+            'employee:id,name',
+            'station:id,iata_code'
+        ])
+            ->orderBy('date', 'asc')
+            ->orderBy('employee_id', 'asc');
+
+        if ($request->has('employee_id') && $request->employee_id != '') {
+            $query->where('employee_id', $request->employee_id);
+        }
+
+        if ($request->has('airport_id') && $request->airport_id != '') {
+            $query->where('airport_id', $request->airport_id);
+        }
+
+        if ($request->has('from_date') && $request->from_date != '') {
+            $query->whereDate('date', '>=', $request->from_date);
+        }
+
+        if ($request->has('to_date') && $request->to_date != '') {
+            $query->whereDate('date', '<=', $request->to_date);
+        }
+
+        $attendances = $query->get();
+
+
+
+//        $attendances = StaffAttendance::with('employee')
+//            ->orderBy('date', 'asc')
+//            ->orderBy('employee_id', 'asc')
+//            ->get()
+//            ->groupBy(function ($attendance) {
+//                return $attendance->date . '_' . $attendance->employee_id;
+//            });
+
+        // Pass the data to the view
+        $html = view('pages.apps.attendance.partials.attendance_rows', compact('attendances'))->render();
+
+        return response()->json(['html' => $html]);
+    }
+
+
+
+
+
+
+}

@@ -15,14 +15,14 @@
     <ul class="nav nav-tabs nav-line-tabs mt-4" role="tablist">
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" data-bs-toggle="tab" href="#RosterDuties"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
                 tabindex="-1">
                 Roster Duties
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="true" href="#OfficeDuties" data-bs-toggle="tab"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 ">
                 Office Duties
             </a>
         </li>
@@ -42,7 +42,7 @@
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns pe-9">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
@@ -70,7 +70,6 @@
                                     PDF</a>
                             </div>
                         </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
                     </div>
                 </div>
             </div>
@@ -207,7 +206,6 @@
                                     PDF</a>
                             </div>
                         </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
                     </div>
                 </div>
             </div>

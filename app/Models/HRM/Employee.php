@@ -2,6 +2,9 @@
 
 namespace App\Models\HRM;
 
+use App\Models\Position;
+use App\Models\HRM\Leave;
+use App\Models\Department;
 use Illuminate\Database\Eloquent\Model;
 use SebastianBergmann\CodeCoverage\Percentage;
 
@@ -11,6 +14,7 @@ class Employee extends Model
     protected $fillable = [
         'user_id',
         'name',
+        'airport_id',
         'first_name',
         'last_name',
         'company',
@@ -65,15 +69,52 @@ class Employee extends Model
         'company_id',
         'emergency_contact_name',
         'emergency_contact_number',
-
-
+        'bypass_proxy'
     ];
+
+
+
+    public function positionhierarchy()
+    {
+        return $this->belongsTo(Position::class, 'designation_id');
+    }
+    // public function subordinates()
+    // {
+    //     return $this->hasMany(Employee::class, 'designation_id')
+    //         ->whereHas('designation', function ($query) {
+    //             $query->where('parent_id', $this->designation_id);
+    //         });
+    // }
+
+    public function subordinates()
+{
+    return $this->hasMany(Employee::class, 'designation_id')
+        ->whereHas('designation', function ($query) {
+            $query->where('parent_id', $this->designation_id);
+        })
+        ->where('airport_id', $this->airport_id); // Automatically filter by the same airport
+}
+    public function designationhierarchy()
+    {
+        return $this->belongsTo(Position::class, 'designation_id');
+    }
+    public function departmenthierarchy()
+    {
+        return $this->belongsTo(Department::class, 'department_id');
+    }
+
+
+
     public function reportingPosition()
     {
         return $this->belongsTo(Position::class, 'report_id');
     }
 
-
+    public function staffAirlineServices()
+    {
+        return $this->hasMany(StaffAirlineSla::class, 'staff_id');
+    }
+    
     public function documents()
     {
         return $this->hasMany('App\Models\EmployeeDocument', 'employee_id', 'employee_id')->get();
@@ -127,7 +168,6 @@ class Employee extends Model
             } else {
                 $total_loan = $loan->amount + $total_loan;
             }
-
         }
 
         //Saturation Deduction
@@ -275,6 +315,17 @@ class Employee extends Model
         return $this->hasOne('App\Models\Employee', 'id', 'phone');
     }
 
+    public function children()
+    {
+        return $this->hasMany(Position::class, 'parent_id')->with('children', 'employees', 'employee');
+    }
+
+
+    public function staffSequence()
+    {
+        return $this->hasMany(staffSequence::class, 'employee_id');
+    }
+
     public function department()
     {
         return $this->hasOne('App\Models\Department', 'id', 'department_id');
@@ -299,7 +350,7 @@ class Employee extends Model
     {
         return $this->hasOne('App\Models\User', 'id', 'user_id');
     }
-    
+
     public function paySlip()
     {
         return $this->hasOne('App\Models\PaySlip', 'id', 'employee_id');
@@ -369,13 +420,13 @@ class Employee extends Model
     }
 
 
-   
+
 
 
 
 
     public function isOnLeaveDuring($flightDateTime, $employee)
-    { // Parse flight datetime         
+    { // Parse flight datetime
         // Check if the employee is on leave during the flight datetime
         $onLeave = \DB::table('hrm_leaves')
             ->where('employee_id', $employee->id)
@@ -422,7 +473,7 @@ class Employee extends Model
     {
         // Parse the flight date and time
         $flightTime = \Carbon\Carbon::parse($flightDateTime)->format('Y-m-d');
-       
+
 
         // Check if the employee is unavailable on the same day and within the time range
         $notAvailableDate = \DB::table('hrm_employee_not_availability')
@@ -434,4 +485,13 @@ class Employee extends Model
         return $notAvailableDate; // Add the semicolon here
     }
 
+    public function airport()
+    {
+        return $this->belongsTo('App\Models\HRM\Airport', 'airport_id', 'id');
+    }
+
+    public function leave()
+    {
+        return $this->hasMany(Leave::class, 'employee_id');
+    }
 }

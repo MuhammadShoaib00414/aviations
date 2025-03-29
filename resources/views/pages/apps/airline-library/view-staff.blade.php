@@ -18,7 +18,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
+                <li><a href="" aria-current="page">Library</a></li>
                 <li><a href="#">View Staff</a></li>
             </ul>
         </div>
@@ -40,21 +40,6 @@
 
             <button class="downloadBtn blueBtn  rounded-end w-75px"
                     data-document="{{ asset('storage/attachment/' . $library->document) }}">Download</button>
-        </div>
-        <div class="add-search row align-items-center">
-            <div class="row mt-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <i>
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" data-kt-docs-table-filter="search" id="viewSearchField" name="search"
-                               class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                    </div>
-                </div>
-            </div>
-
         </div>
         <div class="data-table table-responsive align-middle mt-1">
             <table class="table align-middle tableStandard" id="kt_table_read_and_sign_library_staff">
@@ -84,6 +69,7 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                dom: 'lfrtip',
                 fixedHeader: true,
                 ajax: {
                     url: "{{ route('admin.viewAirlineStaff.index', ['id' => $library->id]) }}", // Ensure this route returns the correct data for staff

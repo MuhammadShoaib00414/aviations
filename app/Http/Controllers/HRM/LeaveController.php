@@ -5,7 +5,6 @@ namespace App\Http\Controllers\HRM;
 use App\Models\Employee;
 use App\Models\HRM\Leave as LocalLeave;
 use App\Models\HRM\LeaveType;
-use App\Mail\LeaveActionSend;
 use App\Models\Position;
 use App\Models\LeaveHierarchy;
 use App\Models\Utility;
@@ -14,7 +13,6 @@ use App\Models\EmployeeServiceTransection as EmployeeServiceTransections;
 use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Mail;
 use App\Imports\EmployeesImport;
 use App\Exports\LeaveExport;
 use Maatwebsite\Excel\Facades\Excel;
@@ -27,6 +25,8 @@ use App\Models\ReviewRequired;
 use App\Models\User;
 use App\Models\LeaveLog;
 use Illuminate\Support\Facades\DB;
+use Flasher\Laravel\Facade\Flasher;
+use Yajra\DataTables\Facades\DataTables;
 
 
 
@@ -44,38 +44,79 @@ class LeaveController extends Controller
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
 
-        $user = \Auth::user();
-        $query = LocalLeave::query();
-        $from_date = $request->input('from_date');
-        $to_date = $request->input('to_date');
-
-        // Apply date filters if provided
-        if ($from_date && $to_date) {
-            $query->whereBetween('start_date', [$from_date, $to_date]);
-        }
-
-        if ($user->type == 'employee') {
-            $employee = HRMEmployee::where('user_id', $user->id)->first();
-            if ($employee) {
-                $query->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
-                    ->where('leave_approvals.leave_approved_by', $user->id)
-                    ->where('leave_approvals.status', 'pending');
-            }
-        } else {
-            $query->where('created_by', $user->id);
-        }
-
-        // Fetch the filtered results
-        $leaves = $query->get();
-
-        // Fetch airports, leave types, and initialize other variables
-        $airports = \DB::table('airports')->where('handling_airport', 1)->get();
-        $leavetypes = LeaveType::get();
-        $airportFilter = 0;
-        $userId = $user->id;
-
-        return view('pages.apps.hr-module.leave-management.index', compact('leaves', 'airports', 'airportFilter', 'leavetypes', 'from_date', 'to_date', 'userId'));
+        $airports = Airport::where('handling_airport', 1)->pluck('iata_code', 'id');
+        return view('pages.apps.hr-module.leave-management.index', compact( 'airports'));
     }
+
+
+    public function entitlementData(Request $request)
+    {
+        $airportId = $request->input('airport_id');
+
+        // Get all leave types
+        $leaveTypes = LeaveType::all();
+
+        // Fetch employees and filter by airport if provided
+        $employeesQuery = HRMEmployee::with(['leave.leaveType', 'user.airport', 'department', 'designation']);
+
+        if ($airportId) {
+            $employeesQuery->whereHas('user.airport', function ($query) use ($airportId) {
+                $query->where('id', $airportId);
+            });
+        }
+
+        $employees = $employeesQuery->get();
+
+        $formattedLeaves = [];
+
+        foreach ($employees as $index => $employee) {
+            $user = $employee->user ?? null;
+            $airport = $user->airport ?? null;
+            $first_name = $employee->first_name ?? '-';
+            $last_name = $employee->last_name ?? '-';
+            foreach ($leaveTypes as $leaveType) {
+                // Get entitlement for this leave type
+                $entitlementDays = $leaveType->days ?? 0;
+
+                // Approved leaves for this specific leave type
+//                 dd($employee->leave);
+                $approvedLeaves = $employee->leave->where('leave_type_id', $leaveType->id)->where('status', 'Approved');
+                $pendingLeaves = $employee->leave->where('leave_type_id', $leaveType->id)->where('status', 'Pending');
+
+//                $usedDays = $employee->leave->sum('total_leave_days');
+                $usedDays = $approvedLeaves->sum('total_leave_days');
+                $pendingDays = $pendingLeaves->sum('total_leave_days');
+                $balanceDays = $entitlementDays - $usedDays;
+                $profileImage = $employee->user?->avatar
+                ? asset('uploads/avatar/' . $employee->user->avatar)
+                : asset('uploads/avatar/' . ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg'));
+
+            $formattedLeaves[] = [
+                'DT_RowIndex' => count($formattedLeaves) + 1,
+                'picture' => $employee->user && $employee->user->avatar
+                    ? "<img src=\"{$profileImage}\" style=\"width:35px; height:35px;\" />"
+                    : "<img src=\"{$profileImage}\" style=\"width:35px; height:35px;\" />",
+'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $first_name . '</a>',
+                'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $last_name . '</a>',
+                'station' => $airport->iata_code ?? '',
+                'department' => $employee->department->name ?? '',
+                'position' => $employee->designation->name ?? '',
+                'work_type' => $employee->work_type ?? '',
+                'leave_type' => $leaveType->title ?? '',
+                'entitlement_days' => $entitlementDays,
+                'used_days' => $usedDays,
+                'pending_days' => $pendingDays,
+                'balance_days' => $balanceDays
+            ];
+
+            }
+        }
+
+        return response()->json([
+            'data' => $formattedLeaves
+        ]);
+    }
+
 
     public function LeaveApproval()
     {
@@ -260,47 +301,6 @@ class LeaveController extends Controller
                 }
 
 
-                // $employee = Employee::with('designation')->find($request->employee_id);
-                // if ($employee && $employee->report_id) {
-                //     $leave->approvals()->create([
-                //         'approver_id' => $employee->report_id,
-                //         'level' => 'first',
-                //         'status' => 'pending',
-                //     ]);
-                // }
-                // if (!empty($employee->designation)) {
-                //     if (!empty($employee->designation->second_approvel)) {
-                //         $leave->approvals()->create([
-                //             'approver_id' => $employee->designation->second_approvel,
-                //             'level' => 'second',
-                //             'status' => 'pending',
-                //         ]);
-                //     }
-                //     if (!empty($employee->designation->third_approvel)) {
-                //         $leave->approvals()->create([
-                //             'approver_id' => $employee->designation->third_approvel,
-                //             'level' => 'third',
-                //             'status' => 'pending',
-                //         ]);
-                //     }
-                //     if (!empty($employee->designation->fourth_approvel)) {
-                //         $leave->approvals()->create([
-                //             'approver_id' => $employee->designation->fourth_approvel,
-                //             'level' => 'fourth',
-                //             'status' => 'pending',
-                //         ]);
-                //     }
-                // }
-                // Google celander
-                // if ($request->get('synchronize_type')  == 'google_calender') {
-
-                //     $type = 'leave';
-                //     $request1 = new GoogleEvent();
-                //     $request1->title = !empty(\Auth::user()->getLeaveType($leave->leave_type_id)) ? \Auth::user()->getLeaveType($leave->leave_type_id)->title : '';
-                //     $request1->start_date = $request->start_date;
-                //     $request1->end_date = $request->end_date;
-                //     Utility::addCalendarData($request1, $type);
-                // }
 
                 return redirect()->back()->with('success', 'Leave successfully created.');
             } else {
@@ -582,7 +582,7 @@ class LeaveController extends Controller
 
     public function show($id)
     {
-        if (\Auth::user()->can('Manage Leave')) {
+//        if (\Auth::user()->can('Manage Leave')) {
             $airportFilter = $id;
 
             if (\Auth::user()->type == 'employee') {
@@ -611,9 +611,9 @@ class LeaveController extends Controller
 
             $airports = \DB::table('airports')->where('handling_airport', 1)->get();
             return view('pages.apps.hr-module.leave-management.index', compact('leaves', 'airports', 'airportFilter'));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+//        } else {
+//            return redirect()->back()->with('error', __('Permission denied.'));
+//        }
     }
 
     public function edit(LocalLeave $leave)
@@ -648,7 +648,7 @@ class LeaveController extends Controller
 //       dd($request->all());
         $leave = LocalLeave::find($leave);
         // dd($leave->employee_id);
-        if (\Auth::user()->can('Edit Leave')) {
+//        if (\Auth::user()->can('Edit Leave')) {
             if ($leave->created_by == Auth::user()->id) {
                 $validator = \Validator::make(
                     $request->all(),
@@ -765,25 +765,41 @@ class LeaveController extends Controller
 
                     $leave->save();
 
-                    return redirect()->back()->with('success', __('Leave successfully updated.'));
+                    Flasher::addSuccess('Leave successfully updated!');
+                    return response()->json([
+                        'flasher' =>Flasher::render(),
+                        'success' => true,
+                    ]);
+
                 } else {
-                    return redirect()->back()->with('error', __('Leave type ' . $leave_type->name . ' is provide maximum ' . $leave_type->days . "  days please make sure your selected days is under " . $leave_type->days . ' days.'));
+                    Flasher::addError('Leave type ' . $leave_type->name . ' is provide maximum ' . $leave_type->days . "  days please make sure your selected days is under " . $leave_type->days . ' days.');
+                    return response()->json([
+                        'flasher' =>Flasher::render(),
+                        'error' => true,
+                    ]);
                 }
             } else {
-                return redirect()->back()->with('error', __('Permission denied.'));
+                Flasher::addError('Permission denied.');
+                return response()->json([
+                    'flasher' =>Flasher::render(),
+                    'error' => true,
+                ]);
             }
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+//        } else {
+//            return redirect()->back()->with('error', __('Permission denied.'));
+//        }
     }
 
     // Delete Leave
     public function destroy(Request $request,  $id)
     {
+
+
         $leave = LocalLeave::findOrFail($id);
 
 
-        if (Auth::user()->can('Delete Leave')) {
+
+//        if (Auth::user()->can('Delete Leave')) {
 
             if ($leave->created_by == Auth::user()->id) {
 
@@ -806,18 +822,29 @@ class LeaveController extends Controller
                     $leaveLog->save();
 //                    $leave->delete();
 
+                     Flasher::addSuccess('Leave successfully cancelled!');
+                    return response()->json([
+                        'flasher' =>Flasher::render(),
+                        'success' => true,
+                    ]);
 
-
-                    return response()->json(['success' => __('Leave status successfully updated to Cancelled and review status updated.')]);
                 } else {
-                    return response()->json(['error' => __('Failed to update leave status.')], 500);
+                    Flasher::addError('Failed to update leave status.');
+                    return response()->json([
+                        'flasher' =>Flasher::render(),
+                        'error' => true,
+                    ]);
                 }
             } else {
-                return response()->json(['error' => __('Permission denied. You can only cancel your own leave.')], 403);
+                Flasher::addError('Permission denied. You can only cancel your own leave.');
+                return response()->json([
+                    'flasher' =>Flasher::render(),
+                    'error' => true,
+                ]);
             }
-        } else {
-            return response()->json(['error' => __('Permission denied.')], 403);
-        }
+//        } else {
+//            return response()->json(['error' => __('Permission denied.')], 403);
+//        }
     }
 
 
@@ -1161,7 +1188,9 @@ class LeaveController extends Controller
 
             $leave->status = $request->status;
             $leave->save();
-            return redirect()->back()->with('success', __('Leave successfully updated.'));
+
+            return redirect()->back()->with('success', 'Leave successfully updated.');
+
         }
 
     }
@@ -1247,14 +1276,14 @@ class LeaveController extends Controller
         $user = \Auth::user();
 
         // Fetch the pending leaves for the manager, final approver, or leave override approver
-        $pendingLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('leave_approved_by', $user->id)
-                ->orWhere('leave_override', $user->id);
-        })
-            ->where('status', 'Pending')
-            ->where('level', 1)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
+//        $pendingLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('leave_approved_by', $user->id)
+//                ->orWhere('leave_override', $user->id);
+//        })
+//            ->where('status', 'Pending')
+//            ->where('level', 1)
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
 
         $pendingApprovalDeclineLeaves = LeaveApproval::where(function ($query) use ($user) {
             $query->where('final_approver', $user->id);
@@ -1268,8 +1297,6 @@ class LeaveController extends Controller
             ->get();
 
 
-
-
         $reviewOverridenLeaves = LeaveApproval::where(function ($query) use ($user) {
             $query->where('leave_approved_by', $user->id)
                 ->orWhere('final_approver', $user->id)
@@ -1279,13 +1306,13 @@ class LeaveController extends Controller
             ->with('leave', 'leave.employee', 'leave.leaveType')
             ->get();
 
-        $inlineLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('final_approver', $user->id);
-        })
-            ->where('status', 'Pending')
-            ->where('level', 1)
-            ->with('leave', 'leave.employee', 'leave.leaveType')
-            ->get();
+//        $inlineLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('final_approver', $user->id);
+//        })
+//            ->where('status', 'Pending')
+//            ->where('level', 1)
+//            ->with('leave', 'leave.employee', 'leave.leaveType')
+//            ->get();
 
 
 
@@ -1345,11 +1372,739 @@ class LeaveController extends Controller
 
 
         return view('pages.apps.hr-module.leave-management.management-leave-request',
-            compact('pendingLeaves','pendingApprovalDeclineLeaves',
-                'reviewOverridenLeaves', 'inlineLeaves', 'approvedLeaves',
+            compact('pendingApprovalDeclineLeaves',
+                'reviewOverridenLeaves',  'approvedLeaves',
                 'declinedLeaves', 'voidLeaves', 'allLeaves', 'finalApprovalApprovedLeaves'
             , 'finalApprovalDeclinedLeaves'));
     }
+
+    // Pending Leaves
+    public function pendingLeaves(Request $request)
+    {
+
+        $fromDate = $request->input('from_date');
+        $toDate = $request->input('to_date');
+
+        $user = auth()->user();
+        $userId = $user->id;
+
+        // Role checks
+        $isFirstApprover = LeaveApproval::where('leave_approved_by', $userId)->exists();
+        $isFinalApprover = LeaveApproval::where('final_approver', $userId)->exists();
+        $isOverrideApprover = LeaveApproval::where('leave_override', $userId)->exists();
+
+        // Fetch appropriate leave approvals
+
+        if($isFirstApprover || $isOverrideApprover){
+            $leaveApprovals =  LeaveApproval::where(function ($query) use ($userId) {
+                $query->where('leave_approved_by', $userId)
+                    ->orWhere('leave_override', $userId);
+            })
+                ->where('status', 'Pending')
+                ->where('level', 1)
+                ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+                    $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+                        $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
+                            $q->whereBetween('start_date', [
+                                date('Y-m-d', strtotime($fromDate)),
+                                date('Y-m-d', strtotime($toDate))
+                            ])
+                                ->orWhereBetween('end_date', [
+                                    date('Y-m-d', strtotime($fromDate)),
+                                    date('Y-m-d', strtotime($toDate))
+                                ])
+                                ->orWhere(function ($q) use ($fromDate, $toDate) {
+                                    $q->where('start_date', '<=', date('Y-m-d', strtotime($fromDate)))
+                                        ->where('end_date', '>=', date('Y-m-d', strtotime($toDate)));
+                                });
+                        });
+                    });
+                })
+                ->with(['leave','leave.employee.airport' , 'leave.leaveType'])
+                ->get();
+        } else {
+            $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
+                $query->where('final_approver', $userId);
+            })
+                ->where(function ($query) {
+                    $query->where('status', 'Approved')
+                        ->orWhere('status', 'Declined');
+                })
+                ->where('level', 1)
+                ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+                    $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+                        $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
+                            $q->whereBetween('start_date', [
+                                date('Y-m-d', strtotime($fromDate)),
+                                date('Y-m-d', strtotime($toDate))
+                            ])
+                                ->orWhereBetween('end_date', [
+                                    date('Y-m-d', strtotime($fromDate)),
+                                    date('Y-m-d', strtotime($toDate))
+                                ])
+                                ->orWhere(function ($q) use ($fromDate, $toDate) {
+                                    $q->where('start_date', '<=', date('Y-m-d', strtotime($fromDate)))
+                                        ->where('end_date', '>=', date('Y-m-d', strtotime($toDate)));
+                                });
+                        });
+                    });
+                })
+                ->with(['leave','leave.employee.airport' , 'leave.leaveType'])
+                ->get();
+        }
+
+
+
+        // Map data for DataTables
+        $data = $leaveApprovals->map(function ($leaveApproval, $index) {
+            $leave = $leaveApproval->leave;
+            $employee = $leave->employee->name;
+
+            $station = $employee->airport->iata_code ?? '';
+
+            return [
+                'DT_RowIndex' => $index + 1,
+                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8"
+                                 data-bs-toggle="modal"data-bs-target="#userApprovalDetails"
+                                 data-leave-id="' . $leave->id . '">
+                                  See Approval
+                                </div>',
+
+                'status' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px"
+                                data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                data-leave-id="' . $leave->id . '">'
+                                . $leaveApproval->status . '
+                            </div>',
+
+                'leave_type' => $leave->leaveType->title ?? 'N/A',
+                'period' => \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') . ' - ' . \Carbon\Carbon::parse($leave->end_date)->format('d-M-y'),
+                'total_days' => $leave->total_leave_days,
+                'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
+                'station' => $station ?? '',
+                'document' => $leave->leave_attachment
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
+                        <i class="fa fa-download"><img src="/uploads/leave-attachment/' . $leave->leave_attachment . '" style="width:20%" alt=""></i>
+                    </a>' : 'N/A',
+                'leave_reason' => $leave->leave_reason,
+                'last_update' => $leave->updated_at->format('d-M-y'),
+
+                'action' => '<div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                <button type="button"
+                                    class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#manageaction"
+                                    data-id="' . $leave->id . '">
+                                    Manage
+                                </button>
+                            </div>',
+
+            ];
+        });
+
+        return response()->json(['data' => $data]);
+
+    }
+
+    // Override Leaves
+    public function overrideLeaves(Request $request)
+    {
+
+        $fromDate = $request->input('from_date');
+        $toDate = $request->input('to_date');
+
+        $user = auth()->user();
+        $userId = $user->id;
+        $isOverrideApprover = LeaveApproval::where('leave_override', $userId)->exists();
+
+
+        $reviewOverridenLeaves = LeaveApproval::where(function ($query) use ($user) {
+            $query->where('leave_approved_by', $user->id)
+                ->orWhere('final_approver', $user->id)
+                ->orWhere('leave_override', $user->id);
+        })
+            ->where('level', 3)
+            ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+                $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+                    $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
+                        $q->whereBetween('start_date', [
+                            date('Y-m-d', strtotime($fromDate)),
+                            date('Y-m-d', strtotime($toDate))
+                        ])
+                            ->orWhereBetween('end_date', [
+                                date('Y-m-d', strtotime($fromDate)),
+                                date('Y-m-d', strtotime($toDate))
+                            ])
+                            ->orWhere(function ($q) use ($fromDate, $toDate) {
+                                $q->where('start_date', '<=', date('Y-m-d', strtotime($fromDate)))
+                                    ->where('end_date', '>=', date('Y-m-d', strtotime($toDate)));
+                            });
+                    });
+                });
+            })
+            ->with(['leave','leave.employee.airport' , 'leave.leaveType'])
+            ->get();
+
+//        dd($reviewOverridenLeaves);
+
+        // Map data for DataTables
+        $data = $reviewOverridenLeaves->map(function ($leaveApproval, $index) use ($isOverrideApprover) {
+            $leave = $leaveApproval->leave;
+            $employee = $leave->employee->name;
+
+             $station = $employee->airport->iata_code ?? '';
+
+            return [
+                'DT_RowIndex' => $index + 1,
+                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8"
+                                 data-bs-toggle="modal"data-bs-target="#userApprovalDetails"
+                                 data-leave-id="' . $leave->id . '">
+                                  See Approval
+                                </div>',
+
+                'status' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px"
+                                data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                data-leave-id="' . $leave->id . '">'
+                    . $leaveApproval->status . '
+                            </div>',
+
+                'leave_type' => $leave->leaveType->title ?? 'N/A',
+                'period' => \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') . ' - ' . \Carbon\Carbon::parse($leave->end_date)->format('d-M-y'),
+                'total_days' => $leave->total_leave_days,
+                'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
+                'station' => $station ?? '',
+                'document' => $leave->leave_attachment
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
+                        <i class="fa fa-download"><img src="/uploads/leave-attachment/' . $leave->leave_attachment . '" style="width:20%" alt=""></i>
+                    </a>' : 'N/A',
+                'leave_reason' => $leave->leave_reason,
+                'last_update' => $leave->updated_at->format('d-M-y'),
+                'action' => $isOverrideApprover
+                    ? '<div class="btn-group btn-group-sx" role="group">
+                            <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                data-bs-toggle="modal" data-bs-target="#manageaction"
+                                data-id="' . $leaveApproval->leave_id . '">Manage</button>
+                        </div>'
+                    : '',
+
+
+            ];
+        });
+
+        return response()->json(['data' => $data]);
+
+    }
+
+
+    // InLine Leaves
+    public function inLineLeaves(Request $request)
+    {
+        $user = auth()->user();
+
+        $fromDate = $request->input('from_date');
+        $toDate = $request->input('to_date');
+
+        // Role checks
+        $inlineLeaves = LeaveApproval::where(function ($query) use ($user) {
+            $query->where('final_approver', $user->id);
+        })
+            ->where('status', 'Pending')
+            ->where('level', 1)
+            ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+                $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+                    $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
+                        $q->whereBetween('start_date', [
+                            date('Y-m-d', strtotime($fromDate)),
+                            date('Y-m-d', strtotime($toDate))
+                        ])
+                            ->orWhereBetween('end_date', [
+                                date('Y-m-d', strtotime($fromDate)),
+                                date('Y-m-d', strtotime($toDate))
+                            ])
+                            ->orWhere(function ($q) use ($fromDate, $toDate) {
+                                $q->where('start_date', '<=', date('Y-m-d', strtotime($fromDate)))
+                                    ->where('end_date', '>=', date('Y-m-d', strtotime($toDate)));
+                            });
+                    });
+                });
+            })
+            ->with(['leave','leave.employee.airport' , 'leave.leaveType'])
+            ->get();
+
+        // Map data for DataTables
+        $data = $inlineLeaves->map(function ($leaveApproval, $index) {
+            $leave = $leaveApproval->leave;
+            $employee = $leave->employee->name;
+
+            $station = $employee->airport->iata_code ?? '';
+
+
+            return [
+                'DT_RowIndex' => $index + 1,
+                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8"
+                                 data-bs-toggle="modal"data-bs-target="#userApprovalDetails"
+                                 data-leave-id="' . $leave->id . '">
+                                  See Approval
+                                </div>',
+
+                'status' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px"
+                                data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                data-leave-id="' . $leave->id . '">'
+                    . $leaveApproval->status . '
+                            </div>',
+
+                'leave_type' => $leave->leaveType->title ?? 'N/A',
+                'period' => \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') . ' - ' . \Carbon\Carbon::parse($leave->end_date)->format('d-M-y'),
+                'total_days' => $leave->total_leave_days,
+                'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
+                'station' => $station ?? '',
+                'document' => $leave->leave_attachment
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
+                        <i class="fa fa-download"><img src="/uploads/leave-attachment/' . $leave->leave_attachment . '" style="width:20%" alt=""></i>
+                    </a>' : 'N/A',
+                'leave_reason' => $leave->leave_reason,
+                'last_update' => $leave->updated_at->format('d-M-y'),
+                'action' => '',
+
+
+            ];
+        });
+
+        return response()->json(['data' => $data]);
+
+    }
+
+    // Approved Leaves
+    public function approvedLeaves(Request $request)
+    {
+        $fromDate = $request->input('from_date');
+        $toDate = $request->input('to_date');
+
+        $user = auth()->user();
+        $userId = $user->id;
+
+        // Role checks
+        $isFirstApprover = LeaveApproval::where('leave_approved_by', $userId)->exists();
+        $final_approver = LeaveApproval::where('final_approver', $userId)->exists();
+        $isOverrideApprover = LeaveApproval::where('leave_override', $userId)->exists();
+
+
+        // Fetch appropriate leave approvals
+        if ($final_approver) {
+            $leaveApprovals = LeaveApproval::where('final_approver', $userId)
+                ->where('status', 'Approved')
+                ->where('level', 2)
+                ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+                    $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+                        $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
+                            $q->whereBetween('start_date', [
+                                date('Y-m-d', strtotime($fromDate)),
+                                date('Y-m-d', strtotime($toDate))
+                            ])
+                                ->orWhereBetween('end_date', [
+                                    date('Y-m-d', strtotime($fromDate)),
+                                    date('Y-m-d', strtotime($toDate))
+                                ])
+                                ->orWhere(function ($q) use ($fromDate, $toDate) {
+                                    $q->where('start_date', '<=', date('Y-m-d', strtotime($fromDate)))
+                                        ->where('end_date', '>=', date('Y-m-d', strtotime($toDate)));
+                                });
+                        });
+                    });
+                })
+                ->with(['leave','leave.employee.airport' , 'leave.leaveType'])
+                ->get();
+        } else {
+            $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
+                $query->where('leave_approved_by', $userId)
+                    ->orWhere('final_approver', $userId)
+                    ->orWhere('leave_override', $userId);
+            })
+                ->where('status', 'Approved')
+                ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+                    $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+                        $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
+                            $q->whereBetween('start_date', [
+                                date('Y-m-d', strtotime($fromDate)),
+                                date('Y-m-d', strtotime($toDate))
+                            ])
+                                ->orWhereBetween('end_date', [
+                                    date('Y-m-d', strtotime($fromDate)),
+                                    date('Y-m-d', strtotime($toDate))
+                                ])
+                                ->orWhere(function ($q) use ($fromDate, $toDate) {
+                                    $q->where('start_date', '<=', date('Y-m-d', strtotime($fromDate)))
+                                        ->where('end_date', '>=', date('Y-m-d', strtotime($toDate)));
+                                });
+                        });
+                    });
+                })
+                ->with(['leave','leave.employee.airport' , 'leave.leaveType'])
+                ->get();
+        }
+
+        // Map data for DataTables
+        $data = $leaveApprovals->map(function ($leaveApproval, $index) use ($isOverrideApprover) {
+            $leave = $leaveApproval->leave;
+            $employee = $leave->employee->name;
+
+            $station = $employee->airport->iata_code ?? '';
+
+            return [
+                'DT_RowIndex' => $index + 1,
+                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8"
+                                 data-bs-toggle="modal"data-bs-target="#userApprovalDetails"
+                                 data-leave-id="' . $leave->id . '">
+                                  See Approval
+                                </div>',
+
+                'status' => '<div class="greenBtn text-light text-center rounded w-75px"
+                                data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                data-leave-id="' . $leave->id . '">'
+                    . $leaveApproval->status . '
+                            </div>',
+
+                'leave_type' => $leave->leaveType->title ?? 'N/A',
+                'period' => \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') . ' - ' . \Carbon\Carbon::parse($leave->end_date)->format('d-M-y'),
+                'total_days' => $leave->total_leave_days,
+                'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
+                'station' => $station ?? '',
+                'document' => $leave->leave_attachment
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
+                        <i class="fa fa-download"><img src="/uploads/leave-attachment/' . $leave->leave_attachment . '" style="width:20%" alt=""></i>
+                    </a>' : 'N/A',
+                'leave_reason' => $leave->leave_reason,
+                'last_update' => $leave->updated_at->format('d-M-y'),
+
+                'action' => $isOverrideApprover ? '<div class="btn-group btn-group-sx" role="group">
+                            <button type="button"
+                                class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                data-bs-toggle="modal"
+                                data-bs-target="#manageaction"
+                                data-id="' . $leave->id . '">
+                                Manage
+                            </button>
+                        </div>' : '',
+
+
+            ];
+        });
+
+        return response()->json(['data' => $data]);
+
+    }
+
+    // Declined Leaves
+    public function declinedLeaves(Request $request)
+    {
+        $fromDate = $request->input('from_date');
+        $toDate = $request->input('to_date');
+
+        $user = auth()->user();
+        $userId = $user->id;
+
+        // Role checks
+        $final_approver = LeaveApproval::where('final_approver', $userId)->exists();
+        $isOverrideApprover = LeaveApproval::where('leave_override', $userId)->exists();
+
+
+        // Fetch appropriate leave approvals
+        if ($final_approver) {
+            $leaveApprovals = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('final_approver', $user->id);
+            })
+                ->where('status', 'Declined')
+                ->where('level', 2)
+                ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+                    $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+                        $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
+                            $q->whereBetween('start_date', [
+                                date('Y-m-d', strtotime($fromDate)),
+                                date('Y-m-d', strtotime($toDate))
+                            ])
+                                ->orWhereBetween('end_date', [
+                                    date('Y-m-d', strtotime($fromDate)),
+                                    date('Y-m-d', strtotime($toDate))
+                                ])
+                                ->orWhere(function ($q) use ($fromDate, $toDate) {
+                                    $q->where('start_date', '<=', date('Y-m-d', strtotime($fromDate)))
+                                        ->where('end_date', '>=', date('Y-m-d', strtotime($toDate)));
+                                });
+                        });
+                    });
+                })
+                ->with(['leave','leave.employee.airport' , 'leave.leaveType'])
+                ->get();
+
+        } else {
+            $leaveApprovals = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('leave_approved_by', $user->id)
+                    ->orWhere('final_approver', $user->id)
+                    ->orWhere('leave_override', $user->id);
+            })
+                ->where('status', 'Declined')
+                ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+                    $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+                        $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
+                            $q->whereBetween('start_date', [
+                                date('Y-m-d', strtotime($fromDate)),
+                                date('Y-m-d', strtotime($toDate))
+                            ])
+                                ->orWhereBetween('end_date', [
+                                    date('Y-m-d', strtotime($fromDate)),
+                                    date('Y-m-d', strtotime($toDate))
+                                ])
+                                ->orWhere(function ($q) use ($fromDate, $toDate) {
+                                    $q->where('start_date', '<=', date('Y-m-d', strtotime($fromDate)))
+                                        ->where('end_date', '>=', date('Y-m-d', strtotime($toDate)));
+                                });
+                        });
+                    });
+                })
+                ->with(['leave','leave.employee.airport' , 'leave.leaveType'])
+                ->get();
+        }
+
+        // Map data for DataTables
+        $data = $leaveApprovals->map(function ($leaveApproval, $index) use ($isOverrideApprover) {
+            $leave = $leaveApproval->leave;
+            $employee = $leave->employee->name;
+
+            $station = $employee->airport->iata_code ?? '';
+
+            return [
+                'DT_RowIndex' => $index + 1,
+                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8"
+                                 data-bs-toggle="modal"data-bs-target="#userApprovalDetails"
+                                 data-leave-id="' . $leave->id . '">
+                                  See Approval
+                                </div>',
+
+                'status' => '<div class="bg-danger text-light text-center rounded w-75px"
+                                data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                data-leave-id="' . $leave->id . '">'
+                    . $leaveApproval->status . '
+                            </div>',
+
+                'leave_type' => $leave->leaveType->title ?? 'N/A',
+                'period' => \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') . ' - ' . \Carbon\Carbon::parse($leave->end_date)->format('d-M-y'),
+                'total_days' => $leave->total_leave_days,
+                'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
+                'station' => $station ?? '',
+                'document' => $leave->leave_attachment
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
+                        <i class="fa fa-download"><img src="/uploads/leave-attachment/' . $leave->leave_attachment . '" style="width:20%" alt=""></i>
+                    </a>' : 'N/A',
+                'leave_reason' => $leave->leave_reason,
+                'last_update' => $leave->updated_at->format('d-M-y'),
+
+                'action' => $isOverrideApprover ? '<div class="btn-group btn-group-sx" role="group">
+                            <button type="button"
+                                class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                data-bs-toggle="modal"
+                                data-bs-target="#manageaction"
+                                data-id="' . $leave->id . '">
+                                Manage
+                            </button>
+                        </div>' : '',
+
+
+            ];
+        });
+
+        return response()->json(['data' => $data]);
+
+    }
+
+    // Void Leaves
+    public function voidLeaves(Request $request)
+    {
+        $fromDate = $request->input('from_date');
+        $toDate = $request->input('to_date');
+        $user = auth()->user();
+
+        $voidLeaves = LeaveApproval::where(function ($query) use ($user) {
+            $query->where('leave_approved_by', $user->id)
+                ->orWhere('final_approver', $user->id)
+                ->orWhere('leave_override', $user->id);
+        })
+            ->where('status', 'Cancelled')
+            ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+                $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+                    $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
+                        $q->whereBetween('start_date', [
+                            date('Y-m-d', strtotime($fromDate)),
+                            date('Y-m-d', strtotime($toDate))
+                        ])
+                            ->orWhereBetween('end_date', [
+                                date('Y-m-d', strtotime($fromDate)),
+                                date('Y-m-d', strtotime($toDate))
+                            ])
+                            ->orWhere(function ($q) use ($fromDate, $toDate) {
+                                $q->where('start_date', '<=', date('Y-m-d', strtotime($fromDate)))
+                                    ->where('end_date', '>=', date('Y-m-d', strtotime($toDate)));
+                            });
+                    });
+                });
+            })
+            ->with(['leave','leave.employee.airport' , 'leave.leaveType'])
+            ->get();
+
+        $data = $voidLeaves->map(function ($leaveApproval, $index) {
+            $leave = $leaveApproval->leave;
+            $employee = $leave->employee->name;
+
+            $station = $employee->airport->iata_code ?? '';
+
+            return [
+                'DT_RowIndex' => $index + 1,
+                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8" data-bs-toggle="modal" data-bs-target="#userApprovalDetails" data-leave-id="' . $leaveApproval->id . '">See Approval</div>',
+
+                'status' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px"
+                                data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                data-leave-id="' . $leave->id . '">'
+                                . $leaveApproval->status . '
+                            </div>',
+                'leave_type' => $leave->leaveType->title ?? 'N/A',
+                'period' => \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') . ' - ' . \Carbon\Carbon::parse($leave->end_date)->format('d-M-y'),
+                'total_days' => $leave->total_leave_days ?? 'N/A',
+                'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
+                'station' => $station ?? '',
+                'document' => $leave->leave_attachment ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download><i class="fa fa-download"></i> Download</a>' : 'N/A',
+                'leave_reason' => $leave->leave_reason ?? 'N/A',
+                'last_update' => $leaveApproval->updated_at->format('d-M-y'),
+            ];
+        });
+
+        return response()->json(['data' => $data]);
+    }
+
+    // All Leaves
+    public function allLeaves(Request $request)
+    {
+        $fromDate = $request->input('from_date');
+        $toDate = $request->input('to_date');
+
+        $user = auth()->user();
+        $userId = $user->id;
+
+        // Check if user is involved in approvals
+        $currentApproval = LeaveApproval::where('leave_approved_by', $userId)->exists();
+        $final_approver = LeaveApproval::where('final_approver', $userId)->exists();
+        $isOverrideApprover = LeaveApproval::where('leave_override', $userId)->exists();
+
+        // Fetch all leave approvals where the user is involved
+        $allLeaves = LeaveApproval::where(function ($query) use ($userId) {
+            $query->where('leave_approved_by', $userId)
+                ->orWhere('final_approver', $userId)
+                ->orWhere('leave_override', $userId);
+        })
+            ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+                $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+                    $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
+                        $q->whereBetween('start_date', [
+                            date('Y-m-d', strtotime($fromDate)),
+                            date('Y-m-d', strtotime($toDate))
+                        ])
+                            ->orWhereBetween('end_date', [
+                                date('Y-m-d', strtotime($fromDate)),
+                                date('Y-m-d', strtotime($toDate))
+                            ])
+                            ->orWhere(function ($q) use ($fromDate, $toDate) {
+                                $q->where('start_date', '<=', date('Y-m-d', strtotime($fromDate)))
+                                    ->where('end_date', '>=', date('Y-m-d', strtotime($toDate)));
+                            });
+                    });
+                });
+            })
+            ->with(['leave','leave.employee.airport' , 'leave.leaveType'])
+            ->get();
+
+        if ($allLeaves->isEmpty()) {
+            return response()->json(['data' => []]);
+        }
+
+        $formattedLeaves = [];
+        $i = 1;
+
+        foreach ($allLeaves as $leaveApproval) {
+            $leave = $leaveApproval->leave;
+            $employee = $leave->employee->name;
+
+            $station = $employee->airport->iata_code ?? '';
+
+            // Custom status badge logic based on user role and approval level
+            $status = $leaveApproval->status;
+
+            if ($final_approver && $leaveApproval->level == 1 && $status == 'Approved') {
+                $statusBadge = '<div class="label-warning-ActStaff text-light text-center rounded w-75px"
+                            data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">Pending</div>';
+            } else {
+                $statusBadge = match ($status) {
+                    'Approved' => '<div class="greenBtn text-light text-center rounded w-75px" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
+                    'Declined' => '<div class="bg-danger text-light text-center rounded w-75px" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
+                    'Cancelled' => '<div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
+                    'Pending' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
+                    'review-required' => '<div class="bg-info text-center text-light px-2 rounded text-nowrap" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">Review Required</div>',
+                    default => '<div class="bg-secondary text-light text-center rounded w-75px">Unknown</div>',
+                };
+            }
+
+            // Airport code
+
+            // Attachment download link
+            $attachment = $leave->leave_attachment
+                ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download><i class="fa fa-download"></i> Download</a>'
+                : 'N/A';
+
+            // Manage button logic
+            // Manage button logic
+            $canManage = false;
+
+            if ($currentApproval && $leaveApproval->level == 1) {
+                if (!in_array($status, ['Cancelled', 'Approved', 'Declined', 'review-required'])) {
+                    $canManage = true;
+                }
+            } elseif ($final_approver && $leaveApproval->level == 1) {
+                if (!in_array($status, ['Cancelled', 'review-required', 'Pending'])) {
+                    $canManage = true;
+                }
+            } elseif ($isOverrideApprover) {
+                if ($status != 'Cancelled') {
+                    $canManage = true;
+                }
+            }
+
+            $manageButton = $canManage
+                ? '<div class="btn-group btn-group-sx" role="group">
+                    <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                        data-bs-toggle="modal" data-bs-target="#manageaction"
+                        data-id="' . $leave->id . '">Manage</button>
+                    </div>'
+                : ' ';
+
+
+            // Prepare formatted data
+            $formattedLeaves[] = [
+                'DT_RowIndex' => $i++,
+                'approval' => '<div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8" data-bs-toggle="modal" data-bs-target="#userApprovalDetails" data-leave-id="' . $leave->id . '">See Approval</div>',
+                'status' => $statusBadge,
+                'leave_type' => $leave->leaveType?->title ?? 'N/A',
+                'period' => \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') . ' - ' . \Carbon\Carbon::parse($leave->end_date)->format('d-M-y'),
+                'total_days' => $leave->total_leave_days,
+                'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
+                'station' => $station ?? '',
+                'document' => $attachment,
+                'leave_reason' => $leave->leave_reason,
+                'last_update' => $leave->updated_at->format('d-M-y'),
+                'action' => $manageButton
+            ];
+        }
+
+        return response()->json(['data' => $formattedLeaves]);
+    }
+
+
+
 
 
 }

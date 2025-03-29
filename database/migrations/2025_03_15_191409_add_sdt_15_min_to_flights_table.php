@@ -1,0 +1,30 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('flights', function (Blueprint $table) {
+            if (!Schema::hasColumn('flights', 'sdt_15_min')) {
+                $table->tinyInteger('sdt_15_min')->after('sdt_one_hour')->default(0);
+            }
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('flights', function (Blueprint $table) {
+            $table->dropColumn('sdt_15_min');
+        });
+    }
+};

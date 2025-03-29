@@ -60,16 +60,16 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
                 @can('List')
-                    <li><a href="{{ url('/Library') }}" aria-current="page">Airline Library</a></li>
+                    <li><a href="{{ url('/airline-library-index/' . $airline->id) }}" aria-current="page">Airline Library</a></li>
                 @endcan
-                <li><a href="#" class="w-175px"> Folder Structure</a></li>
+                <li><a href="#" class="w-200px"> Folder Structure</a></li>
             </ul>
         </div>
     </div>
 
     <div class="col">
         <div class="d-flex justify-content-end">
-            <img class="w-90px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
+            <img class="mw-80px mh-35px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
         </div>
     </div>
 

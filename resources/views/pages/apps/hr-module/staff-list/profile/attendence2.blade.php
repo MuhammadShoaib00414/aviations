@@ -1,0 +1,464 @@
+<style>
+    #attendanceTable tr {
+        background: white !important
+    }
+
+    #attendanceTable td {
+        border: 1px solid #ddd !important
+    }
+</style>
+    <div class="card my-2">
+        <div class="card-body py-3 px-5">
+            <div class="row">
+                <h4 class="text-muted">Filter Criteria</h4>
+                <hr class="m-0">
+                <div class="col-lg-2 col-sm-6 mt-3">
+                    <label class="ps-2 mb-0 w-50px">From</label>
+                    <div class="input-group">
+                        <input type="text" id="from_date" name="from_date" autocomplete="off"
+                               class="datetimepicker-input input rounded h-25px">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-6 mt-3">
+                    <label class="ps-2 mb-0 w-50px">To</label>
+                    <div class="input-group">
+                        <input type="text" id="to_date" name="to_date" autocomplete="off"
+                               class="datetimepicker-input input rounded h-25px">
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="card-footer p-1">
+            <div class="col-sm-12 mt-1 ">
+                <div class="d-flex justify-content-end pe-6">
+                    <button type="button" id="resetFilter"
+                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
+                        Reset
+                        <i class="fa-refresh  fa-solid"></i> </button>
+                    <button type="button" id="searchFilter"
+                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                        Search <i class="fa-search  fa-solid"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+
+        <div class="col mt-1 pe-4">
+            <div class="d-flex justify-content-end exportBtns">
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-up fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Export
+                </button>
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="data-table table-responsive">
+        <table class="table dataTable no-footer mt-4 tableStandard" id="attendanceTable">
+            <thead>
+                <tr>
+                    <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                    <th class="text-center align-middle text-nowrap px-5">Date</th>
+                    <th class="text-center align-middle text-nowrap px-5">Day</th>
+                    <th class="text-center align-middle text-nowrap px-5">Clock In</th>
+                    <th class="text-center align-middle text-nowrap px-5">Clock Out</th>
+                    <th class="text-center align-middle text-nowrap px-5">Total Hours</th>
+                    <th class="text-center align-middle text-nowrap px-5">Attendance Info</th>
+                    <th class="text-center align-middle text-nowrap px-5">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+            <tfoot>
+            <tr>
+                <td class="totalTd text-center text-light oceanBg" colspan="4"></td>
+                <td class="totalTd text-light oceanBg">Total</td>
+                <td class="totalTd text-light oceanBg"></td>
+                <td class="totalTd text-light oceanBg" colspan="2"></td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+    <div class="modal fade" id="editmanualEntry" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Manual Entry
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <form id="editAttendanceForm">
+                    @csrf
+
+                    <input type="hidden" id="attendance_id">
+
+                    <div class="modal-body py-2">
+                        <div class="row">
+
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Station</label>
+                                <div class="input-group">
+                                    <select class="input  rounded h-25px" id="att_station_id">
+                                        <option value="">Select Station</option>
+                                        @foreach ($handlingairports as $codes)
+                                            <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
+                                                    data-iata="{{ $codes->iata_code }}">
+                                                {{ $codes->iata_code }} | {{ $codes->icao_code }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Date</label>
+                                <div class="input-group">
+                                    <input class="datetimepicker-input  rounded h-25px" id="date">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-125px">Clock In</label>
+                                <div class="input-group w-80px">
+                                    <input class="input date_time  rounded h-25px input-field w-80px" id="clock_in">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-150px text-end pe-10">Clock Out</label>
+                                <div class="input-group w-80px">
+                                    <input class="input  rounded h-25px input-field date_time w-80px" id="clock_out">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Reason</label>
+                                <div class="input-group">
+                                    <input class=" input  rounded h-25px" id="reason">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Remarks</label>
+                                <div class="input-group">
+                                    <textarea class=" input  rounded " id="remarks"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer pt-0">
+                        <button type="button"
+                            class="submitButton h-30px updateAttendance submitButton-green d-flex justify-content-between align-items-center">Save<i
+                                class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="deviceInfo" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Attendance Info
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2">
+                    {{-- <div class="row">
+                        <div class="w-150px">
+                            <label class="serviceHeading">Attendance Type</label>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                           By Admin
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                          Biometric
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                           Manual Input
+                        </div>
+                    </div> --}}
+                    <div class="row mt-2">
+                        <div class="w-150px">
+                            <label class="serviceHeading">Clock-In Details</label>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <div class="table-responsive">
+                                <table class="table tableStandard">
+                                    <tr >
+                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Device </th>
+                                        <td>Mozilla/5.0 (Windows NT 10.0; Win64; x64)</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Lat/Lng</th>
+                                        <td>41.719276093852535|-86.19034474840234 Address: undefined</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="px-4 text-nowrap" style="text-align:start !important ">IP</th>
+                                        <td>19034474840234</td>
+                                    </tr>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="w-150px">
+                            <label class="serviceHeading">Clock-Out Details</label>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <div class="table-responsive">
+                                <table class="table tableStandard">
+                                    <tr >
+                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Device </th>
+                                        <td>Mozilla/5.0 (Windows NT 10.0; Win64; x64)</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Lat/Lng</th>
+                                        <td>41.719276093852535|-86.19034474840234 Address: undefined</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="px-4 text-nowrap" style="text-align:start !important ">IP</th>
+                                        <td>19034474840234</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+
+    $(document).ready(function() {
+
+        var attendanceTable;
+
+        $(document).on('click','#attendanceTab',function(){
+            initializeattendanceDataTable();
+        });
+
+        function initializeattendanceDataTable() {
+            if ($.fn.DataTable.isDataTable('#attendanceTable')) {
+                $('#attendanceTable').DataTable().destroy();
+            }
+
+            attendanceTable = $('#attendanceTable').DataTable({
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                fixedColumns: {
+                    leftColumns: 2
+                },
+                scrollX: true,
+                ajax: {
+                    url: '/attendance-data',
+                },
+                columns: [
+                    { data: 'DT_RowIndex', name: 'DT_RowIndex', className: 'text-center', orderable: false, searchable: false },
+                    { data: 'date', name: 'date', className: 'text-center' },
+                    { data: 'day', name: 'day', className: 'text-center' },
+                    { data: 'clock_in', name: 'clock_in', className: 'text-center' },
+                    { data: 'clock_out', name: 'clock_out', className: 'text-center' },
+                    { data: 'total_hours', name: 'total_hours', className: 'text-center' },
+                    { data: 'attendance_info', name: 'attendance_info', className: 'text-center', orderable: false, searchable: false },
+                    { data: 'action', name: 'action', className: 'text-center', orderable: false, searchable: false }
+                ],
+                footerCallback: function(row, data, start, end, display) {
+                    var api = this.api();
+
+                    // Function to remove formatting and convert to float
+                    var floatVal = function(i) {
+                        if (typeof i === 'string') {
+                            return parseFloat(i.replace(/[^\d.-]/g, '')) || 0;
+                        }
+                        return typeof i === 'number' ? i : 0;
+                    };
+
+                    // Calculate total hours for the current page/filter
+                    var pageTotal = api
+                        .column(5, { page: 'current' }) // Column index 5 (Total Hours)
+                        .data()
+                        .reduce(function(a, b) {
+                            return floatVal(a) + floatVal(b);
+                        }, 0);
+
+                    // Format the total value for display
+                    var pageTotalFormatted = pageTotal.toFixed(2);
+                    var displayTotal = window.totalAttendanceHours || pageTotalFormatted;
+
+                    // Correctly target footer columns
+                    $(api.column(4).footer()).html('<strong>Total</strong>'); // "Total" text in column 5
+                    $(api.column(5).footer()).html(`<strong>${displayTotal}</strong>`); // Total hours in column 6
+                },
+
+
+            });
+        }
+
+
+        $('#searchFilter').on('click', function () {
+            let fromDate = $('#from_date').val();
+            let toDate = $('#to_date').val();
+
+            // Ensure DataTable is initialized
+            if ($.fn.DataTable.isDataTable('#attendanceTable')) {
+                attendanceTable.ajax.reload();
+            }
+        });
+
+        // Reset Button Click
+        $('#resetFilter').on('click', function () {
+            $('#from_date').val('');
+            $('#to_date').val('');
+
+            if ($.fn.DataTable.isDataTable('#attendanceTable')) {
+                $('#attendanceTable').DataTable().ajax.reload();
+            }
+        });
+
+        // Delete Button Click
+        $(document).on('click', '.delAttendanceBtn', function () {
+            var id = $(this).data('id');
+            if (confirm('Are you sure you want to delete this record?')) {
+                $.ajax({
+                    url: '/attendance/delete/' + id,
+                    type: 'GET',
+                    success: function (response) {
+                        if (response.success) {
+                            $('#flash-message-container').html(response.flasher);
+                            attendanceTable.ajax.reload();
+                        }else{
+                            alert('Error deleting record!');
+                        }
+
+                    },
+                    error: function () {
+                        alert('Error deleting record!');
+                    }
+                });
+            }
+        });
+
+        $(document).on('click', '.editAttendanceBtn', function () {
+            var id = $(this).data('id');
+
+            // Fetch the data using AJAX
+            $.ajax({
+                url: '/attendance/edit/' + id,
+                type: 'GET',
+
+                success: function (response) {
+
+                    // Populate modal fields
+                    $('#attendance_id').val(response.id);
+                    $('#att_station_id').val(response.station_id).trigger('change');
+                    $('#date').val(response.date);
+                    $('#clock_in').val(response.clock_in);
+                    $('#clock_out').val(response.clock_out);
+                    $('#reason').val(response.reason); // Reason
+                    $('#remarks').val(response.remarks); // Remarks
+
+                    // Open the modal
+                    $('#editmanualEntry').modal('show');
+                },
+                error: function () {
+                    alert('Error fetching data!');
+                }
+            });
+        });
+
+        $(document).on('click', '.updateAttendance', function () {
+            var id = $('#attendance_id').val();
+            var station_id = $('#att_station_id').val();
+            var date = $('#date').val();
+            var clock_in = $('#clock_in').val();
+            var clock_out = $('#clock_out').val();
+            var reason = $('#reason').val();
+            var remarks = $('#remarks').val();
+
+            $.ajax({
+                url: '/attendance/update' ,
+                type: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    id  :  id,
+                    station_id: station_id,
+                    date: date,
+                    clock_in: clock_in,
+                    clock_out: clock_out,
+                    reason: reason,
+                    remarks: remarks
+                },
+                success: function (response) {
+                    if (response.success) {
+                        $('#editmanualEntry').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
+                        attendanceTable.ajax.reload();
+                    } else {
+                        alert('Error updating operator!');
+                    }
+                },
+                error: function () {
+                    alert('Error processing request.');
+                }
+            });
+        });
+
+
+        $(".date_time").flatpickr({
+
+            enableTime: true,
+            noCalendar: true,
+            dateFormat: "H:i",
+            time_24hr: true,
+
+        });
+
+
+    });
+
+</script>

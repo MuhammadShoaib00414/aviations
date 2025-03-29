@@ -1,7 +1,13 @@
 <x-default-layout>
     @section('title')
-        Organisation
+    Organisation
     @endsection
+    <!-- <link rel="stylesheet" href="./chart/style.css"> -->
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/sankey.js"></script>
+    <script src="https://code.highcharts.com/modules/organization.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
     <div class="d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -11,12 +17,15 @@
             </ul>
         </div>
     </div>
+    <style>
+        
+    </style>
     <div class="row">
         <div class="col-sm-5 d-flex mt-4">
             <label class="w-125px">Select Department</label>
             <div class="input-group w-150px">
                 <select name="department_id" id="department-select" class="input rounded w-150px">
-                    <option value="">Select</option>
+                    <!-- <option value="">Select</option> -->
                     <option value="all" @if ($id === 'all') selected @endif>All</option>
                     @foreach ($departments as $department)
                         <option value="{{ $department->id }}" @if ($department->id == $id) selected @endif>
@@ -31,224 +40,99 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-lg-3 col-sm-12 mt-5">
-            <div class="border scroll-y h-lg-auto mh-650px p-3" >
-                <h3>
-                    Auto Layout Options
-                </h3>
-                <div class="detailBox">
-                    <h5 class="mt-4">Page Fit Mode</h5>
-                    <div class="form-check">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
-                            id="flexRadioDefault1">
-                        <span class="form-check-label text-dark" for="flexRadioDefault1">
-                            None
-                        </span>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
-                            id="flexRadioDefault2" checked>
-                        <span class="form-check-label text-dark" for="flexRadioDefault2">
-                            Page Width
-                        </span>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
-                            id="flexRadioDefault2" checked>
-                        <span class="form-check-label text-dark" for="flexRadioDefault2">
-                            Page Height
-                        </span>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
-                            id="flexRadioDefault2" checked>
-                        <span class="form-check-label text-dark" for="flexRadioDefault2">
-                            Fit to Page
-                        </span>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
-                            id="flexRadioDefault2" checked>
-                        <span class="form-check-label text-dark" for="flexRadioDefault2">
-                            Print Preview
-                        </span>
-                    </div>
-                </div>
-                <div class="detailBox">
-                    <h5 class="mt-4">Orientation</h5>
-                    <div class="form-check">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
-                            id="flexRadioDefault1">
-                        <span class="form-check-label text-dark" for="flexRadioDefault1">
-                            Top
-                        </span>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
-                            id="flexRadioDefault2" checked>
-                        <span class="form-check-label text-dark" for="flexRadioDefault2">
-                            Bottom
-                        </span>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
-                            id="flexRadioDefault2" checked>
-                        <span class="form-check-label text-dark" for="flexRadioDefault2">
-                            Left
-                        </span>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
-                            id="flexRadioDefault2" checked>
-                        <span class="form-check-label text-dark" for="flexRadioDefault2">
-                            Right
-                        </span>
-                    </div>
-                </div>
-                <div class="detailBox">
-                    <h5 class="mt-4">Items Vertical Alignment</h5>
-                    <div class="form-check">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault4"
-                            id="flexRadioDefault1">
-                        <span class="form-check-label text-dark" for="flexRadioDefault1">
-                            Top
-                        </span>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault4"
-                            id="flexRadioDefault1">
-                        <span class="form-check-label text-dark" for="flexRadioDefault1">
-                            Middle
-                        </span>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault4"
-                            id="flexRadioDefault2" checked>
-                        <span class="form-check-label text-dark" for="flexRadioDefault2">
-                            Bottom
-                        </span>
-                    </div>
-                </div>
-                <div class="detailBox">
-                    <h5 class="mt-4">tems Horizontal Alignment</h5>
-                    <div class="form-check">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault5"
-                            id="flexRadioDefault1">
-                        <span class="form-check-label text-dark" for="flexRadioDefault1">
-                            Auto
-                        </span>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault5"
-                            id="flexRadioDefault2" checked>
-                        <span class="form-check-label text-dark" for="flexRadioDefault2">
-                            Vertical
-                        </span>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault5"
-                            id="flexRadioDefault2" checked>
-                        <span class="form-check-label text-dark" for="flexRadioDefault2">
-                            Horizontal
-                        </span>
-                    </div>
-                </div>
-                <div class="detailBox">
-                    <h5 class="mt-4">Leaves Placement</h5>
-                    <div class="form-check">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
-                            id="flexRadioDefault1">
-                        <span class="form-check-label text-dark" for="flexRadioDefault1">
-                            Auto
-                        </span>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
-                            id="flexRadioDefault2" checked>
-                        <span class="form-check-label text-dark" for="flexRadioDefault2">
-                            Normal
-                        </span>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
-                            id="flexRadioDefault2" checked>
-                        <span class="form-check-label text-dark" for="flexRadioDefault2">
-                            Dot
-                        </span>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
-                            id="flexRadioDefault2" checked>
-                        <span class="form-check-label text-dark" for="flexRadioDefault2">
-                            Line
-                        </span>
-                    </div>
-                </div>
-            </div>
-
+        <div class="col-lg-12 col-sm-12" id="org_chart">
+            <div id="organizational_chart"></div>
         </div>
-        <div class="col-lg-9 col-sm-12">
-            <ol class="level-3-wrapper list-style-none position-relative d-grid my-0 mx-auto ps-0 w-100">
-                @foreach ($heads as $head)
-                    <li class="mt-5">
-                        @if ($head->is_head == 1)
-                            <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
-                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    <!-- Displaying the name of the first employee under the head -->
-                                    @if ($head->employees->isNotEmpty())
-                                        {{ $head->employees->first()->name }} |
-                                    @endif
-                                    FRA
-                                </div>
-                                <div class="d-flex">
-                                    @if ($head->user)
-                                        <img src="{{ asset('uploads/avatar/' . $head->user->avatar) }}" height="35px"
-                                            class="rounded">
-                                    @else
-                                        <img src="/storage/uploads/avatar/avatar.png" height="35px" class="rounded">
-                                    @endif
-                                    <span class="fs-5 text-dark ms-2 mt-2">{{ $head->name }}</span>
-                                </div>
-                            </div>
-                        @endif
-                        <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
-                            @foreach ($head->employees->skip(1) as $employee)
-                                <li>
-                                    <h4
-                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
-                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                            {{ $employee->name }} | FRA
-                                        </div>
-                                        <div class="d-flex">
-                                            @if ($employee->user->avatar)
-                                                <img src="{{ asset('uploads/avatar/' . $employee->user->avatar) }}"
-                                                    height="35px" class="rounded">
-                                            @else
-                                                <img src="/storage/uploads/avatar/avatar.png" height="35px"
-                                                    class="rounded">
-                                            @endif
-                                            <span
-                                                class="fs-7 text-dark ms-2 mt-2">{{ $employee->position->report_to }}</span>
-                                        </div>
-                                    </h4>
-                                </li>
-                            @endforeach
-                        </ol>
-                    </li>
-                @endforeach
-            </ol>
-        </div>
-
-
     </div>
 
 </x-default-layout>
+<!-- <script  src="./chart/script.js"></script> -->
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
+
+    // fetch('/api/get-positions-hierarchy')
+    //     .then(response => response.json())
+    //     .then(data => {
+    //         let formattedData = [];
+
+    //         data.forEach(item => {
+    //             formattedData.push([item.parent || '', item.id]);
+    //         });
+
+    //         Highcharts.chart('organizational_chart', {
+    //             chart: { height: 600, inverted: true },
+    //             title: { text: 'Company Org Chart' },
+    //             series: [{
+    //                 type: 'organization',
+    //                 name: 'Company',
+    //                 keys: ['from', 'to'],
+    //                 data: formattedData,
+    //                 nodes: data.map(item => ({
+    //                     id: item.id,
+    //                     title: item.title,
+    //                     name: item.name
+    //                 })),
+    //                 colorByPoint: false,
+    //                 color: '#007ad0',
+    //                 dataLabels: { color: 'white' },
+    //                 borderColor: 'white',
+    //                 nodeWidth: 65
+    //             }],
+    //             tooltip: { outside: true },
+    //             exporting: { allowHTML: true, sourceWidth: 800, sourceHeight: 600 }
+    //         });
+    //     })
+    //     .catch(error => console.error('Error fetching positions:', error));
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+        Highcharts.chart('organizational_chart', {
+            chart: {
+                height: 1000,
+                inverted: true
+            },
+            title: {
+                text: 'Highcharts Org Chart'
+            },
+            accessibility: {
+                point: {
+                  descriptionFormatter: function (point) {
+                    var nodeName = point.toNode.name,
+                      nodeId = point.toNode.id,
+                      nodeDesc = nodeName === nodeId ? nodeName : nodeName + ', ' + nodeId,
+                      parentDesc = point.fromNode.id;
+                    return point.index + '. ' + nodeDesc + ', reports to ' + parentDesc + '.';
+                  }
+                }
+            },
+            series: [{
+                type: 'organization',
+                name: 'Highsoft',
+                keys: ['from', 'to'],
+                data: @json($chartData['data']??[]),
+                // levels: @json($chartData['levels']??[]),
+                nodes: @json($chartData['nodes']??[]),
+                colorByPoint: @json($chartData['colorByPoint']??[]),
+                color: @json($chartData['color']??[]),
+                dataLabels: @json($chartData['dataLabels']??[]),
+                borderColor: @json($chartData['borderColor']??[]),
+                nodeWidth: @json($chartData['nodeWidth']??[])
+            }],
+    
+            tooltip: {
+                outside: true
+            },
+            exporting: {
+                allowHTML: true,
+                sourceWidth: 800,
+                sourceHeight: 600
+            }
+        });
+    });
+    document.addEventListener('DOMContentLoaded', function () {
         const departmentSelect = document.getElementById('department-select');
         const positionsLink = document.getElementById('positions-link');
 
-        departmentSelect.addEventListener('change', function() {
+        departmentSelect.addEventListener('change', function () {
             const selectedDepartmentId = this.value;
             if (selectedDepartmentId) {
                 positionsLink.href = `/organisation-department/${selectedDepartmentId}`;

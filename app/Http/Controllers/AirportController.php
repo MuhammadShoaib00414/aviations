@@ -6,6 +6,7 @@ use App\Models\Admin\AircraftType;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\Delay;
+use App\Models\Admin\OtherOperator;
 use App\Models\AirportTerminal;
 use App\Models\TimeZone;
 use App\Models\Admin\Airline;
@@ -132,14 +133,32 @@ class AirportController extends Controller
                             </div>';
                 })
                 ->addColumn('actions', function ($row) {
-                    $actions    =   "";
-                    $actions .= '<div class="btn-group btn-group-sm" role="group">
-                            <button type="button" class="blueBtn text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
-                            <button type="button" class="greenBtn text-nowrap ">Licenses Approvals</button>
-                            <button type="button" class="editBtn removeHandlingAirport btn-disable text-nowrap rounded-end" data-url="'.route('admin.airport.remove_handling').'" data-id="'.$row->id.'">Remove</button>
-                        </div>';
+                    $actions = "";
+
+                    $actions .= '<div class="btn-group btn-group-sm" role="group">';
+                    if (auth()->user()->can('Hanling Airport Create')) {
+                        $actions .= '<button type="button" data-id="' . $row->id . '" href="' . route('admin.airport.editAirportForm', $row->id) . '" data-title="' . $row->name . '" class="rounded-start editBtn text-nowrap editAirportBtn w-45px">Edit</button>';
+                    }
+                    if (auth()->user()->can('Hanling Airport Create')) {
+                        $actions .= '<button type="button" class="blueBtn text-nowrap airportTerminal" data-id="' . $row->id . '" airport-name="' . $row->name . '">Edit Terminal</button>';
+                    }
+
+                    if (auth()->user()->can('Hanling Airport Create')) {
+                        $actions .= '<button type="button" class="greenBtn text-nowrap licenseApprovalBtn" 
+                                     data-id="' . $row->id . '" 
+                                     data-iata="' . $row->iata_code . '">Licenses Approvals</button>';
+                    }
+
+                    if (auth()->user()->can('Hanling Airport Delete')) {
+                        $actions .= '<button type="button" class="deleteBtn removeHandlingAirport btn-disable text-nowrap rounded-end" data-url="' . route('admin.airport.remove_handling') . '" data-id="' . $row->id . '">Remove</button>';
+                    }
+
+                    // End the button group
+                    $actions .= '</div>';
+
                     return $actions;
                 })
+
                ->filterColumn('country', function($query, $keyword) {
                     $query->whereHas("country",function ($q) use ($keyword){
                         $q->where("name", $keyword);
@@ -328,13 +347,21 @@ class AirportController extends Controller
                     }
                 })
                 ->addColumn('actions', function ($row) {
-                    $actions = '<div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" data-id="'.$row->id.'" href="'.route('admin.airport.editAirportForm', $row->id).'" data-title="'.$row->name.'" class="rounded-start editBtn text-nowrap editAirport editAirport w-45px">Edit</button>
-                                    <button type="button" class="deleteBtn deleteAirport btn-disable text-nowrap rounded-end w-45px" data-url="'.route('admin.airport.deleteAirport').'" data-id="'.$row->id.'">Delete</button>
-                                </div>';
+                    $actions = '<div class="btn-group btn-group-sm" role="group">';
+
+                    if (auth()->user()->can('All Airport Edit')) {
+                        $actions .= '<button type="button" data-id="' . $row->id . '" href="' . route('admin.airport.editAirportForm', $row->id) . '" data-title="' . $row->name . '" class="rounded-start editBtn text-nowrap editAirport w-45px">Edit</button>';
+                    }
+
+                    if (auth()->user()->can('All Airport Delete')) {
+                        $actions .= '<button type="button" class="deleteBtn deleteAirport btn-disable text-nowrap rounded-end w-45px" data-url="' . route('admin.airport.deleteAirport') . '" data-id="' . $row->id . '">Delete</button>';
+                    }
+
+                    $actions .= '</div>';
 
                     return $actions;
                 })
+
                 ->rawColumns(['sel', 'name', 'city', 'timezone', 'country', 'actions'])
                 ->make(true);
         }
@@ -955,6 +982,7 @@ class AirportController extends Controller
         if ($request->ajax()) {
             $instance = Aircraft::where('airline_id', $id)
                 ->with('aircraft_type.sub_fleet','engine')
+                ->whereNull('type')
                 ->get();
 
             return DataTables::of($instance)
@@ -995,6 +1023,66 @@ class AirportController extends Controller
                 ->addColumn('engine_name', function ($row) {
                     return $row->engine ? $row->engine->name : '';
                 })
+
+                ->rawColumns(['id','actions'])
+                ->make();
+
+        }
+    }
+
+    public function aircraftOtherOperator(Request $request,$id)
+    {
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+
+        if ($request->ajax()) {
+            $instance = Aircraft::where('airline_id', $id)
+                ->with('aircraft_type.sub_fleet','engine')->
+               where('type', 'operator')->get();
+
+            return DataTables::of($instance)
+                ->addIndexColumn()
+
+                ->editColumn('name', function ($row){
+                    return $row->name ?: '-';
+                })
+                ->editColumn('icao', function ($row){
+                    if ($row->aircraft_type) {
+                        return $row->aircraft_type->icao;
+                    } else {
+                        return '-';
+                    }
+                })
+                ->editColumn('iata', function ($row){
+                    if ($row->aircraft_type) {
+                        return $row->aircraft_type->iata_name;
+                    } else {
+                        return '-';
+                    }
+                })
+                ->addColumn('type_subfleet', function ($row) {
+                    return $row->aircraft_type && $row->aircraft_type->sub_fleet
+                        ? $row->aircraft_type->sub_fleet->name
+                        : '-';
+                })
+
+                ->addColumn('owner_operator_name', function ($row) {
+                    $owner_operator_name =  "";
+                    if ($row->owner_operator_id) {
+                        $name = OtherOperator::where('id', $row->owner_operator_id)->value('name');
+                        $owner_operator_name = $name;
+                    }
+                    return $owner_operator_name;
+                })
+                ->addColumn('owner_operator_iata', function ($row) {
+                    $iata = OtherOperator::where('id', $row->owner_operator_id)->value('iata');
+                    return $iata ? $iata : '';
+                })
+                ->addColumn('owner_operator_icao', function ($row) {
+                    $airline_icao = OtherOperator::where('id', $row->owner_operator_id)->value('icao');
+                    return $airline_icao ? $airline_icao : '';
+                })
+
 
                 ->rawColumns(['id','actions'])
                 ->make();
@@ -1120,5 +1208,26 @@ class AirportController extends Controller
             return response()->json(['message' => 'An Error Occurred! Please try again.']);
         }
     }
+
+    public function searchAirport(Request $request)
+    {
+        $query = $request->query('query');
+
+        // Search for airport by ICAO or IATA code
+        $airport = Airport::where('icao_code', strtoupper($query))
+            ->orWhere('iata_code', strtoupper($query))
+            ->first();
+
+        if ($airport) {
+            return response()->json([
+                'id' => $airport->id,
+                'icao_code' => $airport->icao_code,
+                'iata_code' => $airport->iata_code
+            ]);
+        } else {
+            return response()->json(null);
+        }
+    }
+
 
 }

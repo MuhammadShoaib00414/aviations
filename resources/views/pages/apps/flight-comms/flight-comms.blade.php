@@ -49,8 +49,8 @@
             }
 
             /*.tab-pane {
-                animation: slideIn 0.5s ease-in-out;
-            }*/
+                                        animation: slideIn 0.5s ease-in-out;
+                                    }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -85,7 +85,7 @@
                 overflow: hidden;
                 clear: both;
                 max-width: 95% !important;
-                min-width:40%!important;
+                min-width: 40% !important;
             }
 
             .chat-body .answer.left .avatar {
@@ -189,7 +189,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                min-width: 315px;*/
+                                        min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -268,8 +268,9 @@
                 /*  overflow-y: auto;*/
                 max-height: 73vh !important;
             }
+
             .scroll-y.chat_body.h-480px {
-                height:480px!important;
+                height: 64vh !important;
             }
 
             /**************ADD FORM ***************/
@@ -286,14 +287,14 @@
             }
 
             /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                content: "";
-                position: absolute;
-                width: 6px;
-                min-height: 46px;
-                background-color: #0040ff;
-                top: 0px;
-                left: 0px;
-            }*/
+                                        content: "";
+                                        position: absolute;
+                                        width: 6px;
+                                        min-height: 46px;
+                                        background-color: #0040ff;
+                                        top: 0px;
+                                        left: 0px;
+                                    }*/
             .w-350px {
                 width: 370xp !important;
             }
@@ -475,7 +476,7 @@
                 position: absolute;
                 top: -21px;
                 left: 22px;
-                background-color: rgb(255, 255, 179)
+                background-color: rgb(255 255 218);
             }
 
             .ptsLongCol {
@@ -610,16 +611,8 @@
             }
 
             .greysmallFeild {
-                background: #edeff5;
+                background: #edeff5 !important;
                 height: 20px;
-            }
-
-            .checkinUpperField {
-                width: 55.5%;
-            }
-
-            .checkinUpperFieldsmall {
-                width: 40% !important;
             }
 
             .flatpickr-calendar {
@@ -896,8 +889,8 @@
 
             /* Additional styling */
             /*.scroll-y {
-                overflow-y: auto;
-            }*/
+                                        overflow-y: auto;
+                                    }*/
 
             /* Make card-header sticky */
             .sticky {
@@ -946,9 +939,9 @@
             }
 
             /*.cfgHeading, .bkdHeading, .actHeading {
-                font-weight:700!important;
-                color: rgb(12, 175, 85)!important;
-            }*/
+                                        font-weight:700!important;
+                                        color: rgb(12, 175, 85)!important;
+                                    }*/
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important;
@@ -1051,10 +1044,10 @@
                 border: 1px solid #93BAF9;
                 padding: 0px 4px;
                 border-radius: 5px;
-                height: 20px!important;
+                height: 20px !important;
                 margin-top: 3px;
                 font-weight: bolder;
-                display:inline-block;
+                display: inline-block;
             }
 
             .messageFromLeft {
@@ -1097,10 +1090,51 @@
             .timeline-items td {
                 padding: 0px !important;
             }
+
+            .img-thumbnail {
+                cursor: pointer;
+                /* Changes the cursor to a hand icon on hover */
+            }
+
+            .textWrap {
+                white-space: nowrap;
+                width: 98%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                position: absolute;
+            }
+
+            #sodTable tr {
+                background-color: white !important;
+            }
+
+            .numInputWrapper span:after {
+                right: 1px !important;
+            }
         </style>
     @endpush
-    <audio id="sendMessageBeepSound" src="{{asset('assets//media/send_message.mp3')}}"></audio>
+    <audio id="sendMessageBeepSound" src=""></audio>
     <div class="container-fluid">
+        <div class="row justify-content-between align-items-center mt-3 ps-2">
+            <div class="col-lg-2 col-sm-6">   @php
+                $logo = \App\Models\ClientConfiguration::first();
+            @endphp
+                <a href="{{ route('dashboard') }}" class="d-flex">
+                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
+                        class="mh-70px mw-150px">
+                </a>
+            </div>
+
+            {{-- <div class="col-lg-2 col-sm-6">
+                <div class="d-flex justify-content-end">
+                    @php
+                        $logo = \App\Models\ClientConfiguration::first();
+                    @endphp
+                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
+                    class="mh-70px mw-150px">
+                </div>
+            </div> --}}
+        </div>
         <div class="row pt-5">
             <div class="flex-column  mb-10 mb-lg-1 pe-1 leftSide">
                 <div class="card card-flush leftSideSticky">
@@ -1592,9 +1626,8 @@
                     }
                 });
 
-                $(document).on('click','.flightwatchTab',function(){
+                $(document).on('click', '.flightwatchTab', function() {
                     var clickTab = $(this).attr('href');
-                    console.log(clickTab);
                     switch (clickTab) {
                         case '#chkin':
                             $('#chatSaveChangesTop').attr('onclick', 'check_in_save()');
@@ -1627,15 +1660,20 @@
                 });
 
             });
-            
+
             function playSendMessageBeep() {
-                var beep = $('#sendMessageBeepSound')[0]; // Get the audio element
-                beep.currentTime = 0; // Reset the sound to the beginning
-                beep.play(); // Play the beep sound
+                var beep = new Audio("{{ asset('assets//media/send_message.mp3') }}");
+                beep.play();
+
+                // let aud = "{{ asset('assets//media/send_message.mp3') }}";
+                // $("#sendMessageBeepSound").attr('src',aud);
+                // var beep = $('#sendMessageBeepSound')[0]; // Get the audio element
+                // beep.currentTime = 0; // Reset the sound to the beginning
+                // beep.play(); // Play the beep sound
             }
 
-            function toggleTabButton(){
-                if($(".chat_body").hasClass('h-480px')){
+            function toggleTabButton() {
+                if ($(".chat_body").hasClass('h-480px')) {
                     $(".chat_body").removeClass('h-480px');
                     $(".chat_body").addClass('h-100px');
                 } else {
@@ -1698,9 +1736,9 @@
                             initializeAllDataTable(data.all_flights);
                             initializeCencelledDataTable(data.cancelled_flights);
                         }
-                        if(data.newMessageAlert > 0){
-                            var beep = new Audio("{{asset('assets/media/receive_message.mp3')}}");
-                            beep.play();
+                        if (data.newMessageAlert > 0) {
+                            var beepRec = new Audio("{{ asset('assets/media/receive_message.mp3') }}");
+                            beepRec.play();
                         }
                     }
                 });

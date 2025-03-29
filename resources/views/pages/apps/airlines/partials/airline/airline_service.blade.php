@@ -7,20 +7,10 @@
     }
 </style>
 <div class="row mt-2">
-    <div class="col searchCol ">
-        <div class="d-flex align-items-center position-relative">
-            <i>
-                <span class="path1"></span>
-                <span class="path2"></span>
-            </i>
-            <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search"
-                class="input rounded py-2 w-250px ps-4" placeholder="Search">
-        </div>
-    </div>
-    <div class="col-sm-5 mt-1 ">
+    <div class="col-12 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
             @can('Airline Operator Export')
-                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -34,56 +24,16 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard3">Copy to Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcel3">Export to Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsv3">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                    </div>
-                </div>
-            @endCan
-            <div id="kt_datatable_export_buttons" class="d-none"></div>
-            @can('Airline Operator Fillter')
-                <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-filter fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Filters
-                    </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                        id="kt-toolbar-filter">
-                        <div class="px-7 py-5">
-                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                        </div>
-                        <div class="separator border-gray-200"></div>
-                        <div class="px-7 py-5">
-                            <section class="mb-10">
-                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                        id="filter_status">
-
-                                        <option selected="" value="Y">Online</option>
-                                        <option value="N">Offline</option>&gt;
-                                    </select>
-                                </div>
-                            </section>
-
-                            <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                    data-kt-docs-table-filter="filter">Apply</button>
-                            </div>
-                        </div>
+                        <button class="menu-link px-3 tableExportBtns exportPdf3">Export to PDF</button>
                     </div>
                 </div>
             @endCan
@@ -91,74 +41,100 @@
     </div>
 </div>
 <div class="data-table table-responsive align-middle">
-    <table class="table mt-4 align-middle" id="kt_table_handling_airline_service">
-        <thead>
-            <tr>
-                <th class="text-center">No</th>
-                <th class="text-center">Airline</th>
-                <th class="text-center">Name</th>
-                <th class="text-center">IATA</th>
-                <th class="text-center">ICAO</th>
-                <th class="text-center">Airport</th>
-                @foreach ($services as $service)
-                    <th class="text-center">{{ $service->abbr }}</th>
-                @endforeach
-            </tr>
-        </thead>
-        <tbody id="airline_service_body"></tbody>
-    </table>
+    <div id="airline-service-container">
+        <table class="table mt-4 align-middle" id="kt_table_handling_airline_service">
+            <thead>
+                <tr>
+                    <th class="text-center text-nowrap align-middle px-2">No</th>
+                    <th class="text-center text-nowrap align-middle px-2">Airline</th>
+                    {{-- <th class="text-center text-nowrap align-middle px-2">Name</th> --}}
+                    <th class="text-center text-nowrap align-middle px-2">IATA</th>
+                    <th class="text-center text-nowrap align-middle px-2">ICAO</th>
+                    <th class="text-center text-nowrap align-middle px-2">Airport</th>
+                </tr>
+            </thead>
+            {{-- <tbody id="airline_service_body"></tbody> --}}
+        </table>
+    </div>
 </div>
 
 @push('scripts')
     <script>
-        $(document).ready(function() {
+        $(document).on('click', '#airline_service', function() {
+            if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
+                $('#kt_table_handling_airline_service').DataTable().destroy();
+            }
+
+            Airline_Service_tables = $('#kt_table_handling_airline_service').DataTable({
+                reportName: "Export Airline Handling Airports",
+                serverSide: false,
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                scrollX: true,
+                buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Airline Services",
+                        filename: 'Airline_Services_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        title: () => "Airline Information",
+                        text: 'CSV',
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Airline Information",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
+            });
 
             $.ajax({
                 url: "{{ route('admin.airline-service.index') }}",
-                method: "GET",
-                success: function(data) {
-                    let tableBody = '';
-                    let noCounter = 1;
+                method: 'GET',
+                beforeSend: function() {
+                    $('#loader').show();
+                },
+                success: function(response) {
+                    $('#airline-service-container').html(response.html);
 
-                    data.forEach((row, index) => {
-                        tableBody += '<tr class="h-30px">';
+                    if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
+                        $('#kt_table_handling_airline_service').DataTable().destroy();
+                    }
 
-                        if (row.rowspan > 0) {
-                            tableBody +=
-                                `<td class="text-center" rowspan="${row.rowspan}">${noCounter++}</td>`;
-
-                            tableBody += `<td class="text-center" rowspan="${row.rowspan}">
-                                    <a href="${row.picture_link}" target="_blank">
-                                        ${row.picture ? '<img src="' + row.picture + '" style="max-width: 80px; max-height: 35px;">' : ''}
-                                    </a>
-                                </td>`;
-
-                            tableBody +=
-                                `<td class="" rowspan="${row.rowspan}"><a href="${row.name_link}" target="_blank">${row.name ?? ''}</a></td>`;
-
-                            tableBody +=
-                                `<td class="text-center" rowspan="${row.rowspan}"><a href="${row.iata_link}" target="_blank">${row.iata ?? ''}</a></td>`;
-                            tableBody +=
-                                `<td class="text-center" rowspan="${row.rowspan}"><a href="${row.icao_link}" target="_blank">${row.icao ?? ''}</a></td>`;
-
-                        }
-
-
-                        tableBody += `<td class="d-flex text-start">${row.airport}</td>`;
-
-                        let services = @json($services);
-                        services.forEach(service => {
-                            tableBody +=
-                                `<td class="text-center checkbox-container"><input type="checkbox" ${row['service_' + service.id] ? 'checked' : ''} disabled></td>`;
-                        });
-
-                        tableBody += '</tr>';
-                    });
-                    $('#airline_service_body').html(tableBody);
-
-                    $('#kt_table_handling_airline_service').DataTable({
+                    Airline_Service_tables = $('#kt_table_handling_airline_service').DataTable({
+                        reportName: "Export Airline Handling Airports",
+                        serverSide: false,
                         processing: true,
-                        serverSide: true,
                         searching: true,
                         enableExport: true,
                         paging: true,
@@ -168,47 +144,343 @@
                             [10, 25, 50, 100, 500, "All"]
                         ],
                         dom: 'lfrtip',
+                        fixedHeader: true,
                         scrollX: true,
                         fixedColumns: {
-                            leftColumns: 4,
+                            leftColumns: 5
                         },
-                        columns: [{
-                                data: 'DT_RowIndex',
-                                className: 'text-center'
+                        buttons: [{
+                                extend: 'excelHtml5',
+                                title: () => "Airline Services",
+                                filename: 'Airline_Services_' + new Date().toISOString()
+                                    .slice(0, 10),
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
                             },
                             {
-                                data: 'picture',
-                                className: 'text-center',
+                                extend: 'csvHtml5',
+                                title: () => "Airline Information",
+                                text: 'CSV',
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                title: () => "Airline Information",
+                                orientation: 'landscape',
+                                pageSize: 'A2',
+                                customize: (doc) => {
+                                    doc.pageMargins = [10, 10, 10,
+                                    10]; // Reduce margins
+                                    doc.content[1].layout = {
+                                        hLineWidth: () => 0.5,
+                                        vLineWidth: () => 0.1,
+                                        paddingLeft: () => 4,
+                                        paddingRight: () => 4
+                                    };
+                                }
+                            },
+                            {
+                                extend: 'copyHtml5', // Add Copy Button
+                                text: 'Copy to Clipboard', // Customize button text
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            }
+                        ],
+                        ordering: true,
+                        order: [],
+                        columnDefs: [{
+                                targets: 0,
                                 orderable: false
                             },
                             {
-                                data: 'name',
-                                className: 'text-center'
+                                targets: 4,
+                                orderable: true
                             },
                             {
-                                data: 'iata',
-                                className: 'text-center'
-                            },
-                            {
-                                data: 'icao',
-                                className: 'text-center'
-                            },
-                            {
-                                data: 'airport',
-                                className: 'text-center'
-                            },
-                            ...services.map(service => ({
-                                data: 'service_' + service.id,
-                                className: 'text-center checkbox-container',
-                                orderable: false
-                            }))
-                        ]
+                                targets: '_all',
+                                orderable: true
+                            }
+                        ],
+                        initComplete: function() {
+                    // Add order event listener for the Airport column (index 4)
+                    this.api().on('order.dt', (e, settings, order) => {
+                        const columnIndex = order[0].col; // Index of the sorted column
+                        // console.log(columnIndex);
+                        if (order[0].col >= 4) { // Check if sorted by Airport column
+                            const sortColumn = 'airport';
+                            const direction = order[0].dir; // 'asc' or 'desc'
+                            fetchSortedAirportData(direction , sortColumn); // Fetch sorted data
+                            console.log(direction , sortColumn);
+                        }
                     });
                 },
-                error: function(xhr) {
-                    console.error('Error fetching data:', xhr.responseText);
+                //         initComplete: function() {
+                //     // Add order event listener for the Airport column (index 4)
+                //     this.api().on('order.dt', (e, settings, order) => {
+                //         if (order[0].col === 4) { // Check if sorted by Airport column
+                //             const direction = order[0].dir; // 'asc' or 'desc'
+                //             fetchSortedAirportData(direction); // Fetch sorted data
+                //             console.log(direction);
+                //         }
+                //     });
+                // },
+
+                    });
+                },
+
+                error: function(error) {
+                    console.error("Error fetching data", error);
+                    $('#loader').hide();
+                },
+                complete: function() {
+                    $('#loader').hide();
                 }
             });
+            // Export to CSV
+            $('.exportCsv3').on('click', function() {
+                Airline_Service_tables.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
+
+            // Export to Excel
+            $('.exportExcel3').on('click', function() {
+                Airline_Service_tables.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdf3').on('click', function() {
+                Airline_Service_tables.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard3').on('click', function() {
+                Airline_Service_tables.button('.buttons-copy').trigger();
+            });
         });
+
+        function fetchSortedAirportData(direction ,sortColumn) {
+    $.ajax({
+        url: "{{ route('admin.airline-service.index') }}",
+        method: 'GET',
+        data: {
+            sort_column: sortColumn, // Tell server to sort by airport
+            sort_direction: direction // 'asc' or 'desc'
+        },
+        beforeSend: function() {
+            $('#loader').show();
+        },
+        success: function(response) {
+            // Clear existing data and redraw table
+            $('#airline-service-container').html(response.html);
+            if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
+                        $('#kt_table_handling_airline_service').DataTable().destroy();
+                    }
+                    Airline_Service_tables = $('#kt_table_handling_airline_service').DataTable({
+                        reportName: "Export Airline Handling Airports",
+                        serverSide: false,
+                        processing: true,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        scrollX: true,
+                        fixedColumns: {
+                            leftColumns: 5
+                        },
+                        buttons: [{
+                                extend: 'excelHtml5',
+                                title: () => "Airline Services",
+                                filename: 'Airline_Services_' + new Date().toISOString()
+                                    .slice(0, 10),
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            },
+                            {
+                                extend: 'csvHtml5',
+                                title: () => "Airline Information",
+                                text: 'CSV',
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                title: () => "Airline Information",
+                                orientation: 'landscape',
+                                pageSize: 'A2',
+                                customize: (doc) => {
+                                    doc.pageMargins = [10, 10, 10,
+                                    10]; // Reduce margins
+                                    doc.content[1].layout = {
+                                        hLineWidth: () => 0.5,
+                                        vLineWidth: () => 0.1,
+                                        paddingLeft: () => 4,
+                                        paddingRight: () => 4
+                                    };
+                                }
+                            },
+                            {
+                                extend: 'copyHtml5', // Add Copy Button
+                                text: 'Copy to Clipboard', // Customize button text
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            }
+                        ],
+                        ordering: true,
+                        order: [],
+                        columnDefs: [{
+                                targets: 0,
+                                orderable: false
+                            },
+                            {
+                                targets: 4,
+                                orderable: true
+                            },
+                            {
+                                targets: '_all',
+                                orderable: true
+                            }
+                        ],
+                        initComplete: function() {
+                    // Add order event listener for the Airport column (index 4)
+                    this.api().on('order.dt', (e, settings, order) => {
+                        const columnIndex = order[0].col; // Index of the sorted column
+                        // console.log(columnIndex);
+                        if (order[0].col <= 3) { // Check if sorted by Airport column
+                            const sortColumn = 'airline';
+                            const direction = order[0].dir; // 'asc' or 'desc'
+                            fetchSortedAirlineData(direction , sortColumn); // Fetch sorted data
+                            console.log(direction , sortColumn);
+                        }
+                    });
+                },
+
+                    });
+                },
+        error: function(error) {
+            console.error("Error fetching sorted data", error);
+        },
+        complete: function() {
+            $('#loader').hide();
+        }
+    });
+}
+function fetchSortedAirlineData(direction ,sortColumn) {
+    $.ajax({
+        url: "{{ route('admin.airline-service.index') }}",
+        method: 'GET',
+        data: {
+            sort_column: sortColumn, // Tell server to sort by airport
+            sort_direction: direction // 'asc' or 'desc'
+        },
+        beforeSend: function() {
+            $('#loader').show();
+        },
+        success: function(response) {
+            // Clear existing data and redraw table
+            $('#airline-service-container').html(response.html);
+            if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
+                        $('#kt_table_handling_airline_service').DataTable().destroy();
+                    }
+                    Airline_Service_tables = $('#kt_table_handling_airline_service').DataTable({
+                        reportName: "Export Airline Handling Airports",
+                        serverSide: false,
+                        processing: true,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        scrollX: true,
+                        fixedColumns: {
+                            leftColumns: 5
+                        },
+                        buttons: [{
+                                extend: 'excelHtml5',
+                                title: () => "Airline Services",
+                                filename: 'Airline_Services_' + new Date().toISOString()
+                                    .slice(0, 10),
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            },
+                            {
+                                extend: 'csvHtml5',
+                                title: () => "Airline Information",
+                                text: 'CSV',
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                title: () => "Airline Information",
+                                orientation: 'landscape',
+                                pageSize: 'A2',
+                                customize: (doc) => {
+                                    doc.pageMargins = [10, 10, 10,
+                                    10]; // Reduce margins
+                                    doc.content[1].layout = {
+                                        hLineWidth: () => 0.5,
+                                        vLineWidth: () => 0.1,
+                                        paddingLeft: () => 4,
+                                        paddingRight: () => 4
+                                    };
+                                }
+                            },
+                            {
+                                extend: 'copyHtml5', // Add Copy Button
+                                text: 'Copy to Clipboard', // Customize button text
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            }
+                        ],
+                        ordering: true,
+                        order: [],
+                        columnDefs: [{
+                                targets: 0,
+                                orderable: false
+                            },
+                            {
+                                targets: 4,
+                                orderable: true
+                            },
+                            {
+                                targets: '_all',
+                                orderable: true
+                            }
+                        ],
+                        initComplete: function() {
+                    // Add order event listener for the Airport column (index 4)
+                    this.api().on('order.dt', (e, settings, order) => {
+                        const columnIndex = order[0].col; // Index of the sorted column
+                        // console.log(columnIndex);
+                        if (order[0].col >= 4) { // Check if sorted by Airport column
+                            const sortColumn = 'airport';
+                            const direction = order[0].dir; // 'asc' or 'desc'
+                            fetchSortedAirportData(direction , sortColumn); // Fetch sorted data
+                            console.log(direction , sortColumn);
+                        }
+                    });
+                },
+
+                    });
+                },
+        error: function(error) {
+            console.error("Error fetching sorted data", error);
+        },
+        complete: function() {
+            $('#loader').hide();
+        }
+    });
+}
     </script>
 @endpush

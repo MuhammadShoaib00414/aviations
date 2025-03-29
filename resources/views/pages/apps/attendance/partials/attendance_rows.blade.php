@@ -1,0 +1,102 @@
+
+<table class="table dataTable no-footer mt-4 tableStandard" id="attendanceTable">
+    <thead>
+    <tr>
+        <th class="text-center align-middle text-nowrap px-5">No</th>
+        <th class="text-center align-middle text-nowrap px-5">Date</th>
+        <th class="text-center align-middle text-nowrap px-5">Day</th>
+        <th class="text-center align-middle text-nowrap px-5">Staff Name</th>
+        <th class="text-center align-middle text-nowrap px-5">Station</th>
+        <th class="text-center align-middle text-nowrap px-5">Clock In</th>
+        <th class="text-center align-middle text-nowrap px-5">Clock Out</th>
+        <th class="text-center align-middle text-nowrap px-5">Total Hours</th>
+        <th class="text-center align-middle text-nowrap px-5">Updated By</th>
+        <th class="text-center align-middle text-nowrap px-5">Updated At</th>
+        <th class="text-center align-middle text-nowrap px-5">Attendance Info</th>
+        <th class="text-center align-middle text-nowrap px-5">Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    @php
+        $employeeGroups = $attendances->flatten()->groupBy('employee_id');
+        $currentCounter = 1;
+    @endphp
+
+    @foreach ($employeeGroups as $employeeId => $employeeAttendances)
+        @php
+            $employeeName = $employeeAttendances->first()->employee->name ?? '-';
+            $employeeTotal = 0;
+
+            // Regroup by date for this employee
+            $dateGroups = $employeeAttendances->groupBy('date');
+        @endphp
+
+        @foreach ($dateGroups as $date => $dateAttendances)
+            @php
+                $dayName = date('l', strtotime($date));
+                $groupCount = $dateAttendances->count();
+            @endphp
+
+            @foreach ($dateAttendances as $index => $attendance)
+                @php
+                    $hours = 0;
+                    if ($attendance->time_in && $attendance->time_out) {
+                        $hours = (strtotime($attendance->time_out) - strtotime($attendance->time_in)) / 3600;
+                        $employeeTotal += $hours;
+                    }
+                @endphp
+                <tr>
+                    @if ($index === 0)
+                        <td rowspan="{{ $groupCount }}">{{ $currentCounter }}</td>
+                        <td rowspan="{{ $groupCount }}">{{ $date }}</td>
+                        <td rowspan="{{ $groupCount }}">{{ $dayName }}</td>
+                    @else
+                        <!-- Hidden cells for DataTables to maintain column count -->
+                        <td style="display:none;"></td>
+                        <td style="display:none;"></td>
+                        <td style="display:none;"></td>
+                    @endif
+                    <td>{{ $employeeName }}</td>
+                    <td>{{ $attendance->station->iata_code ?? 'FRA' }}</td>
+                    <td>{{ $attendance->time_in ?? '' }}</td>
+                    <td>{{ $attendance->time_out ?? '' }}</td>
+                    <td>{{ number_format($hours, 2) }}</td>
+                    <td>{{ $attendance->updated_by ?? '' }}</td>
+                    <td>{{ $attendance->updated_at ?? '' }}</td>
+                    <td class="text-center">
+                        <button data-bs-toggle="modal" data-bs-target="#deviceInfo"
+                                class="outline-0 border-0 bg-transparent">
+                            <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
+                        </button>
+                    </td>
+                    <td class="text-center">
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button class="editBtn editAttendanceBtn rounded-start w-45px h-20px" data-id="{{$attendance->id}}">Edit</button>
+                            <button class="deleteBtn delAttendanceBtn rounded-end w-45px h-20px" data-id="{{$attendance->id}}">Delete</button>
+
+                        </div>
+                    </td>
+                </tr>
+            @endforeach
+
+            @php $currentCounter++; @endphp
+        @endforeach
+
+        <!-- Employee Total row after each employee's records -->
+        <tr class="summary-row">
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="totalTd text-light oceanBg"></td>
+            <td class="totalTd text-center text-light oceanBg">{{ $employeeName }} Total</td>
+            <td class="totalTd text-light oceanBg">{{ number_format($employeeTotal, 2) }}</td>
+            <td class="totalTd  text-light oceanBg"></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+    @endforeach
+    </tbody>
+</table>

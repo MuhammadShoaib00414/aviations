@@ -11,6 +11,9 @@
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     @endpush
+        @section('title')
+            Modules
+        @endsection
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -33,13 +36,13 @@
         <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
             <li class="nav-item-inner px-0" role="presentation">
                 <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active "
                     data-bs-toggle="tab" href="#modulesList" aria-selected="true" role="tab" tabindex="-1">
                     Module List</button>
             </li>
             <li class="nav-item-inner px-0" role="presentation">
                 <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0  "
                     data-bs-toggle="tab" id="service_sla" href="#modulesMap" aria-selected="false" role="tab"
                     tabindex="-1">
                     Module Map</button>
@@ -51,19 +54,9 @@
         <div class="tab-pane fade show active tableStandard" id="modulesList" role="tabpanel"
             aria-labelledby="flightsTab-tab">
             <div class="row mt-2">
-                <div class="col searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <i  >
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                    </div>
-                </div>
-                <div class="col-sm-5 mt-1 ">
+                <div class="col-sm-12 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
@@ -72,61 +65,21 @@
                             Export
                         </button>
                         <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                            </div>
+                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                         </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
-
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="filter">Apply</button>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
                         </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+                        </div>
+                    </div>
                     </div>
                 </div>
             </div>
@@ -160,7 +113,7 @@
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
@@ -169,61 +122,21 @@
                             Export
                         </button>
                         <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                            </div>
+                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to Clipboard</button>
                         </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
-
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="filter">Apply</button>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
                         </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
+                        </div>
+                    </div>
                     </div>
                 </div>
             </div>
@@ -254,8 +167,8 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td>Dashboard</td>
-                                            <td>
+                                            <td class="w-75">Dashboard</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -264,8 +177,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Airline</td>
-                                            <td>
+                                            <td class="w-75">Airline</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -274,8 +187,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Aircraft</td>
-                                            <td>
+                                            <td class="w-75">Aircraft</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -284,8 +197,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Aircraft Registration</td>
-                                            <td>
+                                            <td class="w-75">Aircraft Registration</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -294,8 +207,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Aircraft Type</td>
-                                            <td>
+                                            <td class="w-75">Aircraft Type</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -304,8 +217,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Delay Codes</td>
-                                            <td>
+                                            <td class="w-75">Delay Codes</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -314,8 +227,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Airline Library</td>
-                                            <td>
+                                            <td class="w-75">Airline Library</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -324,8 +237,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Modules</td>
-                                            <td>
+                                            <td class="w-75">Modules</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -334,8 +247,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Airport</td>
-                                            <td>
+                                            <td class="w-75">Airport</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -344,8 +257,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Department</td>
-                                            <td>
+                                            <td class="w-75">Department</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -354,8 +267,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>License Approval</td>
-                                            <td>
+                                            <td class="w-75">License Approval</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -364,8 +277,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Organisation</td>
-                                            <td>
+                                            <td class="w-75">Organisation</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -374,8 +287,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>User Admin</td>
-                                            <td>
+                                            <td class="w-75">User Admin</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -384,8 +297,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>User Modules</td>
-                                            <td>
+                                            <td class="w-75">User Modules</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -414,8 +327,8 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td>Billing Report</td>
-                                            <td>
+                                            <td class="w-75">Billing Report</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -444,8 +357,8 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td>Aircraft Utilization</td>
-                                            <td>
+                                            <td class="w-75">Aircraft Utilization</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -454,8 +367,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Flight Comms</td>
-                                            <td>
+                                            <td class="w-75">Flight Comms</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -464,8 +377,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Flight Schedule</td>
-                                            <td>
+                                            <td class="w-75">Flight Schedule</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -474,8 +387,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Flight Schedule Upload</td>
-                                            <td>
+                                            <td class="w-75">Flight Schedule Upload</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -484,8 +397,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Flight Tracker</td>
-                                            <td>
+                                            <td class="w-75">Flight Tracker</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -494,8 +407,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Flight Watch</td>
-                                            <td>
+                                            <td class="w-75">Flight Watch</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -504,8 +417,8 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Monthly Statics</td>
-                                            <td>
+                                            <td class="w-75">Monthly Statics</td>
+                                            <td class="text-center">
                                                 <div class="btn-group btn-group-sx" role="group"
                                                     aria-label="Basic example">
                                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
@@ -782,42 +695,6 @@
         </div>
     </div>
 
-    <!-- <div class="modal fade" id="addpermission" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content bg-light">
-                    <div class="modal-header darkbluebg text-white px-2 py-0">
-                        <h5 class="modal-title fs-6 text-white fw-bold">
-                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                            Add Permissions
-                        </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <div class="modal-body py-2">
-                        <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Name</label>
-                                <div class="input-group">
-                                    <input required="" type="text" id="permissionName" name="text" autocomplete="off"
-                                        class="input rounded" value="">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <input type="hidden" id="moduleIds" name="moduleId" value="">
-                    <div class="modal-footer pt-0">
-                        <button class="submitButton-red submitButton" data-bs-target="#editPermissions"
-                            data-bs-toggle="modal">Back</button>
-                        <button id="savePermission" class="submitButton">Save</button>
-                    </div>
-                </div>
-            </div>
-        </div> -->
-
-
 
     <div class="modal fade" id="editpermission" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -846,7 +723,7 @@
                 <!-- Hidden input to store the moduleId -->
                 <input type="hidden" id="moduleIdforupdate" name="moduleId" value="">
                 <div class="modal-footer pt-0">
-                    <button type="button" class="submitButton submitButton-red d-flex justify-content-between align-items-center" data-bs-target="#editPermissions" data-bs-toggle="modal"><i class="fa-arrow-left fa-solid"></i> Back</button>
+                    <button type="button" class="submitButton submitButton-info d-flex justify-content-between align-items-center" data-bs-target="#editPermissions" data-bs-toggle="modal"><i class="fa-arrow-left fa-solid"></i> Back</button>
                     <button id="UpdatePermission" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
@@ -977,11 +854,11 @@
 
                         // Assuming response returns all permissions, map each permission to the module's rights
                         var permissionsList = [
-                            { name: 'view', id: 1, class:'text-center' },
-                            { name: 'create', id: 2, class:'text-center' },
-                            { name: 'edit', id: 3, class:'text-center' },
-                            { name: 'update', id: 4, class:'text-center' },
-                            { name: 'delete', id: 5, class:'text-center' }
+                            { name: 'view', id: 1 },
+                            { name: 'create', id: 2 },
+                            { name: 'edit', id: 3 },
+                            { name: 'update', id: 4 },
+                            { name: 'delete', id: 5 }
                         ];
 
                         // Iterate over each fixed permission and match it with the module-specific rights
@@ -999,7 +876,7 @@
                             // Dynamically generate table rows with pre-checked radio buttons based on the module's rights
                             var row = `
                                                         <tr>
-                                                            <td class="text-center">${fixedPermission.name}</td>
+                                                            <td class="">${fixedPermission.name}</td>
                                                             <td class="text-center"><input type="radio" name="permission_${fixedPermission.id}" value="all" ${checkedAll}></td>
                                                             <td class="text-center"><input type="radio" name="permission_${fixedPermission.id}" value="dept" ${checkedDept}></td>
                                                             <td class="text-center"><input type="radio" name="permission_${fixedPermission.id}" value="none" ${checkedNone}></td>
@@ -1167,11 +1044,52 @@
                     "serverSide": true,
                     "ajax": "{{ route('admin.modules.index') }}",  // Adjust to your route
                     "pageLength": 500,
-                    fixedHeader: true,
-                    scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 2,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    "fixedHeader": true,
+                    dom: 'lfrtip',
+
+                    buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Modules",
+                        filename: 'Modules_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
                     },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Modules"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Modules",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
+                    // fixedColumns: {
+                    //     leftColumns: 2,
+                    // },
                     "columns": [
                         { "data": "id" },  // ID Column
                         { "data": "name", "class": "text-nowrap text-start" },  // Name Column
@@ -1242,7 +1160,25 @@
                         }
                     ]
                 });
+            // Export to CSV
+            $('.exportCsv').on('click', function() {
+                ATtable.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
 
+            // Export to Excel
+            $('.exportExcel').on('click', function() {
+                ATtable.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdf').on('click', function() {
+                ATtable.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard').on('click', function() {
+                ATtable.button('.buttons-copy').trigger();
+            });
                 // Search functionality for DataTable
                 $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
                     var searchText = $(this).val();

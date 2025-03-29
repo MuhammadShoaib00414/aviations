@@ -8,26 +8,58 @@
         <!-- Initial message rendering if available -->
     </div>
 
-    <div class="d-flex align-items-start">
+    <div class="d-flex align-items-center justify-content-between">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
+                @php
+                    $id = request('id');
+                    $GLOBALS['airline'] = $airline->where('id', $id)->first();
+                @endphp
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" aria-current="page">Airline Details</a></li>
+                <li><a href="{{ url('/admin/airlines/list/' . $id . '?mode=edit') }}" aria-current="page">Airline Details</a></li>
                 <li><a href="#">Settings</a></li>
-            </ul>
+            </ul>            
+        </div>
+
+    </div>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
+    <div class="row">
+        <div class="col-lg-2 col-sm-6">
+            @php
+                $id = request('id');
+                $GLOBALS['airline'] = $airline->where('id', $id)->first();
+                $imagePath = $GLOBALS['airline'] ? asset('storage/airline_img/' . $GLOBALS['airline']->picture) : null;
+            @endphp
+
+            <div class="my-3 d-flex justify-content-end align-items-center">
+                <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
+                    @if ($imagePath)
+                        <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
+                            onclick="document.getElementById('secondFileInput').click();" data-bs-toggle="tooltip"
+                            data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
+                            data-bs-title="Click here to upload image" src="{{ $imagePath }}" alt="Uploaded Image">
+                    @else
+                        <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
+                            onclick="document.getElementById('secondFileInput').click();" data-bs-toggle="tooltip"
+                            data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
+                            data-bs-title="Click here to upload image" src="/path/to/default-image.png"
+                            alt="Default Image">
+                    @endif
+
+                    <input type="file" name="profile" id="secondFileInput" style="display: none;" />
+                </div>
+            </div>
         </div>
     </div>
 
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-
-
-    <ul class="nav nav-tabs nav-line-tabs justify-content-between" id="airport-filter" role="tablist" style="border-bottom: none;">
+    <ul class="nav nav-tabs nav-line-tabs justify-content-between" id="airport-filter" role="tablist"
+        style="border-bottom: none;">
         <div class="d-flex w-50">
             @foreach ($handling_airports as $index => $handling_airport)
                 <span role="presentation" class="mr-3 nav-item-inner ms-1">
                     <a role="tab" aria-selected="{{ $index == 0 ? 'true' : 'false' }}" href="javascript:void(0)"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  filter-anchor airport-tab {{ $index == 0 ? 'active' : '' }}"
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0  filter-anchor airport-tab {{ $index == 0 ? 'active' : '' }}"
                         data-airport-id="{{ $handling_airport->id }}" data-airline-id="{{ $airline->id }}"
                         id="airport-tab-{{ $handling_airport->id }}">
                         {{ $handling_airport->iata_code }}
@@ -45,6 +77,17 @@
     <div class="tab-content mt-4" id="airport-fields">
         <div class="airport-form ">
             <div class="row">
+                <div class="col-lg-3 col-sm-6">
+                    <div class="form-group mb-3">
+                        <label for="delay-tolerance">Airports</label>
+                        <select name="selected_handling_airports" id="selected_handling_airports" class="form-control"
+                            multiple="multiple">
+                            @foreach ($handling_airports as $airport)
+                                <option value="{{ $airport->id }}">{{ $airport->iata_code }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
                 <div class="col-lg-3 col-sm-6">
                     <div class="form-group mb-3">
                         <label for="delay-tolerance">Delay Tolerance (In Minutes)</label>
@@ -78,6 +121,8 @@
                             <option value="PSM">PSM</option>
                             <option value="PTM">PTM</option>
                             <option value="PAL">PAL</option>
+                            <option value="PNL">PNL</option>
+                            <option value="PRL">PRL</option>
                             <option value="CAL">CAL</option>
                         </select>
                     </div>
@@ -96,7 +141,7 @@
 
 
             <div class="row mt-4">
-                <h3 class="mb-3">Cabin Class</h3>
+                <h3 class="mb-3">Cabin Configration</h3>
                 <div class="col-lg-3 col-sm-6">
 
                     <!-- First Class Section -->
@@ -124,7 +169,8 @@
                                                 class="input rounded h-25px">
                                                 <option value="">Not Applicable</option>
                                                 <option value="L/H"
-                                                    {{ $cabin->category == 'L/H' ? 'selected' : '' }}>Long Haul</option>
+                                                    {{ $cabin->category == 'L/H' ? 'selected' : '' }}>Long Haul
+                                                </option>
                                                 <option value="S/H"
                                                     {{ $cabin->category == 'S/H' ? 'selected' : '' }}>Short Haul
                                                 </option>
@@ -293,104 +339,6 @@
                     </table>
                 </div>
                 <div class="col-lg-3 col-sm-6">
-                    <!-- Economy Class Section -->
-                    <h4 class="mb-0">
-                        <label>
-                            <input type="checkbox" name="economy_class_enabled" class="cabin-checkbox"
-                                id="economyClassCheckbox" {{ isset($cabins['Economy Class']) ? 'checked' : '' }}>
-                            Economy Class
-                        </label>
-                    </h4>
-                    <table class="table align-middle w-100 tableStandard">
-                        <thead class="text-center">
-                            <tr>
-                                <th class="px-11" nowrap="nowrap">Category</th>
-                                <th class="px-2">Symbol</th>
-                                <th class="px-2">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="economyClassRows">
-                            @if (isset($cabins['Economy Class']))
-                                @foreach ($cabins['Economy Class'] as $cabin)
-                                    <tr class="dynamicRow">
-                                        <td style="padding:2px !important">
-                                            <select name="category_economy_class[]" autocomplete="off"
-                                                class="input rounded h-25px">
-                                                <option value="">Not Applicable</option>
-                                                <option value="L/H"
-                                                    {{ $cabin->category == 'L/H' ? 'selected' : '' }}>
-                                                    Long Haul</option>
-                                                <option value="S/H"
-                                                    {{ $cabin->category == 'S/H' ? 'selected' : '' }}>
-                                                    Short Haul</option>
-                                                <option value="M/H"
-                                                    {{ $cabin->category == 'M/H' ? 'selected' : '' }}>
-                                                    Mid Haul</option>
-                                            </select>
-                                        </td>
-                                        <td style="padding:3px !important">
-                                            <input type="text" name="symbol_economy_class[]"
-                                                class="input rounded h-25px" value="{{ $cabin->symbol }}">
-                                        </td>
-                                        <td style="padding:3px !important">
-                                            <button class="button ms-1 border-0 bg-transparent addRow px-0"
-                                                data-class="economyClassRows">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                    class="icon">
-                                                    <path
-                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                        stroke-width="1.5"></path>
-                                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                                </svg>
-                                            </button>
-                                            <button class="button bg-transparent border-0 removeRow"
-                                                type="button">-</button>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            @else
-                                <!-- Default empty row -->
-                                <tr class="dynamicRow">
-                                    <td style="padding:2px !important">
-                                        <select name="category_economy_class[]" autocomplete="off"
-                                            class="input rounded h-25px">
-                                            <option value="">Not Applicable</option>
-                                            <option value="L/H">Long Haul</option>
-                                            <option value="S/H">Short Haul</option>
-                                            <option value="M/H">Mid Haul</option>
-                                        </select>
-                                    </td>
-                                    <td style="padding:3px !important">
-                                        <input type="text" name="symbol_economy_class[]"
-                                            class="input rounded h-25px">
-                                    </td>
-                                    <td style="padding:3px !important">
-                                        <button class="button ms-1 border-0 bg-transparent addRow px-0"
-                                            data-class="economyClassRows">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                class="icon">
-                                                <path
-                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                    stroke-width="1.5"></path>
-                                                <path d="M8 12H16" stroke-width="1.5"></path>
-                                                <path d="M12 16V8" stroke-width="1.5"></path>
-                                            </svg>
-                                        </button>
-                                        <button class="button border-0 bg-transparent px-0 removeRow">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                class="iconMinus">
-                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                            </svg>
-                                        </button>
-                                    </td>
-                                </tr>
-                            @endif
-                        </tbody>
-                    </table>
-                </div>
-                <div class="col-lg-3 col-sm-6">
                     <!-- Premium Economy Class Section -->
                     <h4 class="mb-0">
                         <label>
@@ -489,6 +437,105 @@
                     </table>
 
                 </div>
+                <div class="col-lg-3 col-sm-6">
+                    <!-- Economy Class Section -->
+                    <h4 class="mb-0">
+                        <label>
+                            <input type="checkbox" name="economy_class_enabled" class="cabin-checkbox"
+                                id="economyClassCheckbox" {{ isset($cabins['Economy Class']) ? 'checked' : '' }}>
+                            Economy Class
+                        </label>
+                    </h4>
+                    <table class="table align-middle w-100 tableStandard">
+                        <thead class="text-center">
+                            <tr>
+                                <th class="px-11" nowrap="nowrap">Category</th>
+                                <th class="px-2">Symbol</th>
+                                <th class="px-2">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="economyClassRows">
+                            @if (isset($cabins['Economy Class']))
+                                @foreach ($cabins['Economy Class'] as $cabin)
+                                    <tr class="dynamicRow">
+                                        <td style="padding:2px !important">
+                                            <select name="category_economy_class[]" autocomplete="off"
+                                                class="input rounded h-25px">
+                                                <option value="">Not Applicable</option>
+                                                <option value="L/H"
+                                                    {{ $cabin->category == 'L/H' ? 'selected' : '' }}>
+                                                    Long Haul</option>
+                                                <option value="S/H"
+                                                    {{ $cabin->category == 'S/H' ? 'selected' : '' }}>
+                                                    Short Haul</option>
+                                                <option value="M/H"
+                                                    {{ $cabin->category == 'M/H' ? 'selected' : '' }}>
+                                                    Mid Haul</option>
+                                            </select>
+                                        </td>
+                                        <td style="padding:3px !important">
+                                            <input type="text" name="symbol_economy_class[]"
+                                                class="input rounded h-25px" value="{{ $cabin->symbol }}">
+                                        </td>
+                                        <td style="padding:3px !important">
+                                            <button class="button ms-1 border-0 bg-transparent addRow px-0"
+                                                data-class="economyClassRows">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                    class="icon">
+                                                    <path
+                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                        stroke-width="1.5"></path>
+                                                    <path d="M8 12H16" stroke-width="1.5"></path>
+                                                    <path d="M12 16V8" stroke-width="1.5"></path>
+                                                </svg>
+                                            </button>
+                                            <button class="button bg-transparent border-0 removeRow"
+                                                type="button">-</button>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            @else
+                                <!-- Default empty row -->
+                                <tr class="dynamicRow">
+                                    <td style="padding:2px !important">
+                                        <select name="category_economy_class[]" autocomplete="off"
+                                            class="input rounded h-25px">
+                                            <option value="">Not Applicable</option>
+                                            <option value="L/H">Long Haul</option>
+                                            <option value="S/H">Short Haul</option>
+                                            <option value="M/H">Mid Haul</option>
+                                        </select>
+                                    </td>
+                                    <td style="padding:3px !important">
+                                        <input type="text" name="symbol_economy_class[]"
+                                            class="input rounded h-25px">
+                                    </td>
+                                    <td style="padding:3px !important">
+                                        <button class="button ms-1 border-0 bg-transparent addRow px-0"
+                                            data-class="economyClassRows">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
+                                        <button class="button border-0 bg-transparent px-0 removeRow">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                class="iconMinus">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                            @endif
+                        </tbody>
+                    </table>
+                </div>
+
 
 
             </div>
@@ -516,12 +563,21 @@
                 // Initialize Select2 for flight numbers (with tags)
                 $('#flight-no-not-parse').select2({
                     tags: true, // Enable tagging
-                    tokenSeparators: [',', ' '], // Allow comma and space as separators
+                    tokenSeparators: [','], // Allow comma and space as separators
                     placeholder: 'Enter flight numbers',
                     width: '100%'
                 });
 
                 $('#flight_auto_created_by').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search: 'Search'
+                    },
+                    search: true,
+                    selectAll: true
+                });
+                $('#selected_handling_airports').multiselect({
                     columns: 1,
                     texts: {
                         placeholder: 'Select',
@@ -536,7 +592,7 @@
                 firstAirportTab.addClass('active'); // Mark the first tab as active
                 var firstAirportId = firstAirportTab.data('airport-id');
                 var firstAirlineId = firstAirportTab.data('airline-id');
-
+                $('#selected_handling_airports').val([firstAirportId]).multiselect('reload');
                 // Fetch data for the first airport by default on page load
                 fetchAirportFields(firstAirportId, firstAirlineId);
 
@@ -550,6 +606,7 @@
 
                     var airportId = $(this).data('airport-id');
                     var airlineId = $(this).data('airline-id');
+                    $('#selected_handling_airports').val([airportId]).multiselect('reload');
 
                     // Fetch data from the backend for the selected tab (airport)
                     fetchAirportFields(airportId, airlineId);
@@ -557,8 +614,9 @@
 
                 // Fetch the fields from the database for the selected airport and airline
                 function fetchAirportFields(airportId, airlineId) {
+                    var airlinegetrecordSettingsUrl = "{{ route('admin.get-airport-settings') }}";
                     $.ajax({
-                        url: '/get-airport-settings', // Update this URL as needed for your route
+                        url: airlinegetrecordSettingsUrl, // Update this URL as needed for your route
                         type: 'GET',
                         data: {
                             airport_id: airportId,
@@ -583,7 +641,7 @@
                             var autoCreatedByArray = response.flight_auto_created_by ? response
                                 .flight_auto_created_by.split(',') : [];
                             $('#flight_auto_created_by').val(autoCreatedByArray).multiselect('reload');
-
+                            $('#selected_handling_airports').val([airportId]).multiselect('reload');
                             // Populate cabins data
                             populateCabins(response.cabins);
                         },
@@ -687,6 +745,7 @@
 
                 // Handle the form submission (Save Changes)
                 $('#save-changes').on('click', function() {
+                    var selectedAirports = $('#selected_handling_airports').val();
                     var airportId = $('.airport-tab.active').data('airport-id');
                     var airlineId = $('.airport-tab.active').data('airline-id');
 
@@ -711,7 +770,6 @@
                     var symbolBusinessClass = $('input[name="symbol_business_class[]"]').map(function() {
                         return $(this).val();
                     }).get();
-
                     var categoryEconomyClass = $('select[name="category_economy_class[]"]').map(function() {
                         return $(this).val();
                     }).get();
@@ -725,43 +783,47 @@
                     var symbolPremiumEconomy = $('input[name="symbol_premium_economy[]"]').map(function() {
                         return $(this).val();
                     }).get();
+                    var settingsData = {
+                        _token: '{{ csrf_token() }}',
+                        airline_id: airlineId,
+                        delay_tolerance: delayTolerance,
+                        flight_numbers: flightNumbers.join(','),
+                        delay_codes: delayCodes,
+                        airline_operations_type: airlineOperationsType,
+                        flight_auto_created_by: flightAutoCreatedBy.join(','),
+                        selected_airports: selectedAirports,
 
+                        category_first_class: categoryFirstClass,
+                        symbol_first_class: symbolFirstClass,
+                        category_business_class: categoryBusinessClass,
+
+                        symbol_business_class: symbolBusinessClass,
+                        category_economy_class: categoryEconomyClass,
+                        category_premium_economy: categoryPremiumEconomy,
+                        symbol_premium_economy: symbolPremiumEconomy,
+                        symbol_economy_class: symbolEconomyClass,
+
+                        // ... (other cabin data)
+                    };
+
+                    var airlineSettingsUrl = "{{ route('admin.save-airport-fields') }}";
                     // AJAX request
                     $.ajax({
-                        url: '/save-airport-fields',
+                        url: airlineSettingsUrl,
                         type: 'POST',
-                        data: {
-                            _token: '{{ csrf_token() }}',
-                            airport_id: airportId,
-                            airline_id: airlineId,
-                            delay_tolerance: delayTolerance,
-                            flight_numbers: flightNumbers.join(','),
-                            delay_codes: delayCodes,
-                            airline_operations_type: airlineOperationsType,
-                            flight_auto_created_by: flightAutoCreatedBy.join(','),
-
-                            // Cabin data
-                            category_first_class: categoryFirstClass,
-                            symbol_first_class: symbolFirstClass,
-                            category_business_class: categoryBusinessClass,
-                            symbol_business_class: symbolBusinessClass,
-                            category_economy_class: categoryEconomyClass,
-                            symbol_economy_class: symbolEconomyClass,
-                            category_premium_economy: categoryPremiumEconomy,
-                            symbol_premium_economy: symbolPremiumEconomy
-                        },
+                        data: settingsData,
                         success: function(response) {
                             if (response.success) {
                                 $.get('/get-flash-message', function(flasherHtml) {
                                     $('#flash-message-container').html(flasherHtml);
                                 });
                             }
-                            $('#save-changes').prop('disabled', false).text('Save Changes');
+                            $('#save-changes').prop('disabled', false);
                         },
                         error: function(xhr) {
                             console.error("Error saving changes:", xhr.responseText);
                             alert('Error saving changes.');
-                            $('#save-changes').prop('disabled', false).text('Save Changes');
+                            $('#save-changes').prop('disabled', false);
                         }
                     });
                 });
@@ -828,6 +890,41 @@
                     var row = $(this).closest('.dynamicRow');
                     row.find('.fromField').val(startTime);
                     row.find('.toField').val(endTime);
+                });
+            });
+
+            document.addEventListener('DOMContentLoaded', function () {
+                // Function to handle checkbox change event
+                function handleCheckboxChange(checkbox, rowsId) {
+                    checkbox.addEventListener('change', function () {
+                        const rows = document.getElementById(rowsId).querySelectorAll('.dynamicRow');
+                        if (!checkbox.checked) {
+                            rows.forEach(row => {
+                                // Set category to "Not Applicable"
+                                const categorySelect = row.querySelector('select');
+                                categorySelect.value = '';
+
+                                // Clear symbol input
+                                const symbolInput = row.querySelector('input[type="text"]');
+                                symbolInput.value = '';
+                            });
+                        }
+                    });
+                }
+
+                // Attach event listeners to all checkboxes
+                const checkboxes = [
+                    { checkboxId: 'firstClassCheckbox', rowsId: 'firstClassRows' },
+                    { checkboxId: 'businessClassCheckbox', rowsId: 'businessClassRows' },
+                    { checkboxId: 'premiumEconomyCheckbox', rowsId: 'premiumEconomyRows' },
+                    { checkboxId: 'economyClassCheckbox', rowsId: 'economyClassRows' }
+                ];
+
+                checkboxes.forEach(item => {
+                    const checkbox = document.getElementById(item.checkboxId);
+                    if (checkbox) {
+                        handleCheckboxChange(checkbox, item.rowsId);
+                    }
                 });
             });
         </script>

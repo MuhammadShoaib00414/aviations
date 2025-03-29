@@ -26,24 +26,28 @@
 
 
 
-<div class="add-button col-sm-6  col-lg-2  text-md-start mt-2">
-    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 addAirport">
-        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-        Add Airport
-    </button>
-</div>
-<div class="row align-items-center mt-4">
-    <div class="col-lg-5 col-sm-6 d-flex align-items-center">
-        <input
-            class="form-check-input border border-1 border-black me-2 select-all-checkbox h-15px w-15px aaSelectAllCheckbox"
-            flight-for="Live" type="checkbox" id="aaSelectAllCheckbox" aria-label="Select All">
-        <label class="fs-5" for="aaSelectAllCheckbox">Select All</label>
-        <button type="button" class="deleteBtn rounded fs-7 py-1 aaDeleteSelectAllCheckbox ms-4 h-30px"
-            action-from="Live">Delete selected airports</button>
+@can('All Airport Create')
+    <div class="add-button col-sm-6  col-lg-2  text-md-start mt-2">
+        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 addAirport">
+            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+            Add Airport
+        </button>
     </div>
+@endcan
+<div class="row align-items-center mt-4">
+    @can('All Airport Delete')
+        <div class="col-lg-5 col-sm-6 d-flex align-items-center">
+            <input
+                class="form-check-input border border-1 border-black me-0 select-all-checkbox h-15px w-15px aaSelectAllCheckbox"
+                flight-for="Live" type="checkbox" id="aaSelectAllCheckbox" aria-label="Select All">
+            <label class="fs-5" for="aaSelectAllCheckbox">Select All</label>
+            <button type="button" class="deleteBtn rounded fs-7 py-1 aaDeleteSelectAllCheckbox ms-4 h-30px"
+                action-from="Live">Delete selected airports</button>
+        </div>
+    @endcan
     <div class="col-lg-7 col-sm-6  ">
         <div class="d-flex justify-content-end exportBtns">
-            <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
                 <i class="ki-duotone ki-exit-up fs-2">
                     <span class="path1"></span>
@@ -55,55 +59,19 @@
                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                 data-kt-menu="true">
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                    <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to Clipboard</button>
                 </div>
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                    <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
                 </div>
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                    <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
                 </div>
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                    <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
                 </div>
             </div>
-            <div id="kt_datatable_export_buttons" class="d-none"></div>
-            <div data-kt-docs-table-toolbar="base">
-                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                    data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-filter fs-2">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
-                    Filters
-                </button>
-                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                    id="kt-toolbar-filter">
-                    <div class="px-7 py-5">
-                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                    </div>
-                    <div class="separator border-gray-200"></div>
-                    <div class="px-7 py-5">
-                        <section class="mb-10">
-                            <label class="form-label fs-5 fw-semibold mb-3">Listing:</label>
-                            <div class="d-flex flex-column flex-wrap fw-semibold">
-                                <select class="form-select form-select-sm form-select-solid" name="listing"
-                                    id="listing">
-                                    <option selected="" value="Paginated">Paginated </option>
-                                    <option value="All">Toggle All</option>&gt;
-                                </select>
-                            </div>
-                        </section>
 
-                        <div class="d-flex justify-content-end">
-                            <button class="listingReset btn btn-sm btn-light btn-active-light-primary me-2"
-                                data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                            <button class="btn btn-sm btn-primary listingApply" data-kt-menu-dismiss="true"
-                                data-kt-docs-table-filter="filter">Apply</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 </div>
@@ -124,7 +92,7 @@
                 <th class="no_export" class="text-nowrap px-5">Actions</th>
             </tr>
         </thead>
-        <tbody></tbody>
+        {{-- <tbody></tbody> --}}
     </table>
 </div>
 
@@ -133,10 +101,12 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white px-2 py-0">
-                <h5 class="modal-title fs-6 text-white fw-bold" id="editAirportTitle">
+                <div class="d-flex align-items-center">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Edit Airport
-                </h5>
+                    <h5 class="modal-title fs-6 text-white fw-bold" id="editAirportTitle">
+                        Add Airport Number
+                    </h5>
+                </div>
                 <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                     aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
@@ -178,7 +148,44 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 dom: 'lfrtip',
+                fixedHeader: true,
                 scrollX: true,
+                buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "All-Airports",
+                        filename: 'All-Airports_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "All-Airports"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "All-Airports",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
                 fixedColumns: {
                     leftColumns: 3,
                     rightColumns: 1,
@@ -238,8 +245,28 @@
                     },
                 ]
             });
-        }
 
+            allAirportTable.fixedHeader.adjust();
+        }
+        // Export to CSV
+        $('.exportCsv2').on('click', function() {
+            allAirportTable.button('.buttons-csv').trigger(); // Trigger CSV export
+        });
+
+        // Export to Excel
+        $('.exportExcel2').on('click', function() {
+            allAirportTable.button('.buttons-excel').trigger(); // Trigger Excel export
+        });
+
+        // Export to PDF
+        $('.exportPdf2').on('click', function() {
+            allAirportTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+        });
+
+        // Trigger Copy to Clipboard
+        $('.copyToClipboard2').on('click', function() {
+            allAirportTable.button('.buttons-copy').trigger();
+        });
         $(document).ready(function() {
             $('#allAirportSearch').on('keyup', function() {
                 allAirportTable.search($('#allAirportSearch').val()).draw();
@@ -350,18 +377,8 @@
 
                             }
                         },
-                        // success: function(response) {
-                        //     if (response.status == false) {
-                        //         toastr.error(response.message);
-                        //     } else {
-                        //         toastr.success(response.message);
-                        //         allAirportTable.ajax.reload();
-                        //     }
-                        // },
                         error: function(xhr, status, error) {
-                            // Handle the error response
                             console.error(error);
-                            // toastr.error(error);
                             $('#flash-message-container').html(response.flasher);
                         }
                     });

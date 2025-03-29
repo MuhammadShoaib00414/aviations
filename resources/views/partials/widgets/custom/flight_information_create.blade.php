@@ -32,7 +32,7 @@
                     </div>
                     <div class="d-flex">
                         <div class="input-group">
-                            <select autocomplete="off" class="form-select fs-8 h-25px input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" name="airline_id" id="airline_id">
+                            <select autocomplete="off" class="form-select fs-8 h-25px input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" name="airline_id" id="airline_id" data-control="select2">
                                 @foreach ($airlines as $airline)
                                     <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
                                         <span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
@@ -1621,7 +1621,7 @@
             <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
                 <div class="col d-flex justify-content-end align-items-end pe-0">
                     <button type="button" class="w-150px mb-0 submitButton-green submitButton me-0" type="button">Merge Flights</button>
-                    
+
                     <button type="button" data-bs-toggle="modal" data-bs-target="#removeFlightModal" class="w-150px mb-0 submitButton-yellow submitButton me-0">Remove Flight</button>
 
                     <button type="button" data-bs-toggle="modal" data-bs-target="#cancelFlightModal" class="submitButton-red w-150px mb-0 submitButton float-end me-0"  id="cancel_flight_div">Cancel Flight</button>
@@ -2007,7 +2007,7 @@
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
                             <button type="submit" class="submitButton ">Add</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-info"
                                 data-bs-dismiss="modal" aria-label="Close">Back</button>
                         </div>
                     </div>
@@ -2059,7 +2059,7 @@
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
                             <button type="submit" class="submitButton lh-lg text-center">Add</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-info"
                                 data-bs-dismiss="modal" aria-label="Close">Back</button>
                         </div>
                     </div>
@@ -2100,7 +2100,7 @@
                 <div class="modal-footer py-1">
                     <div class=" d-flex mt-4">
                         <button id="add_airline" class="submitButton">Add</button>
-                        <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                        <button type="button" aria-hidden="true" class="submitButton submitButton-info"
                             data-bs-dismiss="modal" aria-label="Close">Back</button>
                     </div>
                 </div>
@@ -2140,7 +2140,7 @@
                 <div class="modal-footer py-1">
                     <div class=" d-flex mt-4">
                         <button class="submitButton">Add</button>
-                        <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                        <button type="button" aria-hidden="true" class="submitButton submitButton-info"
                             data-bs-dismiss="modal">Back</button>
                     </div>
                 </div>
@@ -2192,7 +2192,7 @@
                 <div class="modal-footer py-1">
                     <div class=" d-flex mt-4">
                         <button class="submitButton lh-lg text-center" id="add_aircraft_registration">Add</button>
-                        <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                        <button type="button" aria-hidden="true" class="submitButton submitButton-info"
                             data-bs-dismiss="modal" aria-label="Close">Back</button>
                     </div>
                 </div>
@@ -2283,7 +2283,7 @@
                 <div class="modal-footer py-1">
                     <div class=" d-flex mt-4">
                         <button class="submitButton">Update</button>
-                        <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                        <button type="button" aria-hidden="true" class="submitButton submitButton-info"
                             data-bs-dismiss="modal" aria-label="Close">Back</button>
                     </div>
                 </div>
@@ -2327,7 +2327,7 @@
                 <div class="modal-footer py-1">
                     <div class=" d-flex mt-4">
                         <button class="submitButton">Update</button>
-                        <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                        <button type="button" aria-hidden="true" class="submitButton submitButton-info"
                             data-bs-dismiss="modal" aria-label="Close">Back</button>
                     </div>
                 </div>
@@ -2427,7 +2427,7 @@
                 <div class="modal-footer py-1">
                     <div class=" d-flex mt-4">
                         <button class="submitButton">Update</button>
-                        <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                        <button type="button" aria-hidden="true" class="submitButton submitButton-info"
                             data-bs-dismiss="modal" aria-label="Close">Back</button>
                     </div>
                 </div>

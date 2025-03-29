@@ -27,7 +27,7 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
                 <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
-                <li><a href="#" class="w-175px"> Edit Airline Library</a></li>
+                <li><a href="#" class="w-200px pe-0"> Edit Airline Library</a></li>
             </ul>
         </div>
     </div>

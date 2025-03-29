@@ -2,14 +2,58 @@
     @section('title')
         Flights
     @endsection
-        <div id="flash-message-container">
-            {!! Flasher::render() !!}
-            <!-- Initial message rendering if available -->
-        </div>
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
 
     @push('styles')
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <style>
+            .oceanBg {
+                background: #016064d6 !important
+            }
+
+            #loader {
+                text-align: center;
+                background: rgb(0 0 0 / 31%);
+                position: fixed;
+                z-index: 100000;
+                height: 100vh;
+                width: 100%;
+                top: 0px;
+                backdrop-filter: blur(3px);
+                left: 0;
+                display: none;
+            }
+
+            .stLoader {
+                width: 85px;
+                padding: 17px;
+                aspect-ratio: 1;
+                border-radius: 50%;
+                background: #3378b9;
+                --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
+                -webkit-mask: var(--_m);
+                mask: var(--_m);
+                -webkit-mask-composite: source-out;
+                mask-composite: subtract;
+                animation: l3 1s infinite linear;
+                margin: auto;
+                position: relative;
+                top: 50%;
+            }
+
+            @keyframes l3 {
+                to {
+                    transform: rotate(1turn)
+                }
+            }
+
+            .oceanText {
+                color: #016064d6 !important
+            }
+
             label {
                 display: inline-block;
                 max-width: 100%;
@@ -55,6 +99,9 @@
             }
         </style>
     @endpush
+    <div id="loader">
+        <div class="stLoader"></div>
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -69,48 +116,53 @@
                 <div class="row justify-content-center">
                     <h4 class="text-muted">Filter Criteria</h4>
                     <hr class="m-0">
-                    <div class="col mx-4 mt-4 ">
+                    <div class="col me-4 mt-4 ">
                         <label class="mb-0 w-60px ms-2" for="airline_id">Airline</label>
                         <div class="input-group">
-                            <select name="airline_id" multiple id="airline_id" class="multiselect">
-                                @if (isset($airlines) && count($airlines) > 0)
-                                    @foreach ($airlines as $airline)
-                                        <option value="{{ $airline->id }}">
-                                            <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
-                                            <span>{{ $airline->icao }}</span> |
-                                            {{ $airline->name }}</option>
-                                    @endforeach
-                                @endif
-                            </select>
-                            {{--
-                            <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id" multiple="multiple">
+                            <select autocomplete="off" class="input rounded" name="airline_id"
+                                data-close-on-select="false" data-placeholder="Select Options" data-allow-clear="true"
+                                id="airline_id" multiple="multiple">
+                                <option value="select-all" class="airline-option">select all</option>
                                 @foreach ($airlines as $airline)
-                                    <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
-                                        <span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
+                                    <option value="{{ $airline->id }}" class="airline-option"
+                                        data-icao="{{ $airline->icao }}"
+                                        data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                        <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                        <span>{{ $airline->icao }}</span> | {{ $airline->name }}
                                     </option>
                                 @endforeach
                             </select>
-                            --}}
                         </div>
                     </div>
-
-                    <div class="col mx-4 mt-4  ">
+                    <div class="col mx-4 mt-4">
                         <label class="mb-0 w-60px ms-2" for="airport_id">Airport</label>
                         <div class="input-group">
                             <select autocomplete="off" class="input rounded" data-close-on-select="false"
-                                data-placeholder="" data-allow-clear="true" id="airport_id" multiple="multiple">
+                                data-placeholder="Select Airport" data-placeholder="" data-allow-clear="true"
+                                id="airport_id" name="airport_id" multiple="multiple">
                                 @foreach ($airports as $airport)
                                     <option value="{{ $airport->id }}" class="airport-option"
                                         data-icao="{{ $airport->icao_code ?? 'X' }}"
-                                        data-iata="{{ $airport->iata_code ?? 'X' }}"><span>{{ $airport->iata_code ?? 'X' }}</span>
+                                        data-iata="{{ $airport->iata_code ?? 'X' }}">
+                                        <span>{{ $airport->iata_code ?? 'X' }}</span>
                                         <span>{{ $airport->icao_code ?? 'X' }}</span> |
-
                                     </option>
                                 @endforeach
                             </select>
                         </div>
                     </div>
-                    <div class="col mx-4 mt-4  ">
+
+                    <div class="col mx-4 mt-4">
+                        <label class="mb-0 w-60px ms-2">Type</label>
+                        <div class="input-group">
+                            <select class="input ms-2 rounded h-25px type" id="type" name="type">
+                                <option value="departure_airport_id"> Departure </option>
+                                <option value="arrival_airport_id"> Arrival </option>
+                                <option value="all"> All </option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col mx-4 mt-4">
                         <div>
                             <label class=" fs-7 ms-2 mb-0 mt-1" for="from_date">From</label>
                         </div>
@@ -121,7 +173,7 @@
                     </div>
                     <div class="col mx-4 mt-4  ">
                         <div>
-                            <label class=" fs-7 ms-2 mb-0 mt-1" id="to_date">To</label>
+                            <label class=" fs-7 ms-2 mb-0 mt-1" for="to_date">To</label>
                             <div class="input-group">
                                 <input type="text" name="to_date" id="to_date" placeholder="YYYY-MM-DD"
                                     autocomplete="off" class="input rounded h-25px" value="{{ date('Y-m-d') }}">
@@ -135,10 +187,14 @@
             </div>
             <div class="card-footer p-3">
                 <div class="d-flex justify-content-end pe-3">
-                    <button type="submit" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetSearchForm" fdprocessedid="fqx5rw">
+                    <button type="submit" id="reset"
+                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetSearchForm"
+                        fdprocessedid="fqx5rw">
                         Reset
                         <i class="fa-refresh  fa-solid"></i> </button>
-                    <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px" fdprocessedid="69pauh">
+                    <button type="submit"
+                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px"
+                        fdprocessedid="69pauh">
                         Search
                         <i class="fa-search  fa-solid"></i>
                     </button>
@@ -148,51 +204,53 @@
     </div>
 
 
-    <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
-         @can('Live')
-        <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="true" href="#liveFlights" id="liveFlightsTab" data-bs-toggle="tab"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
-                tabindex="-1">
-                Live
-            </a>
-        </li>
+    <ul class="nav nav-tabs nav-line-tabs mt-2 ps-3" role="tablist">
+        @can('Live')
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="true" href="#liveFlights" id="liveFlightsTab" data-bs-toggle="tab"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
+                    tabindex="-1">
+                    Live
+                </a>
+            </li>
         @endcan
         @can('Cancelled')
-        <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#cancelFlights" id="cancelFlightsTab" data-bs-toggle="tab"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                tabindex="-1">
-                Cancelled
-            </a>
-        </li>
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="false" href="#cancelFlights" id="cancelFlightsTab"
+                    data-bs-toggle="tab"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                    tabindex="-1">
+                    Cancelled
+                </a>
+            </li>
         @endcan
         @can('Removed')
-        <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#removeFlights" id="removeFlightsTab" data-bs-toggle="tab"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                tabindex="-1">
-                Removed
-            </a>
-        </li>
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="false" href="#removeFlights" id="removeFlightsTab"
+                    data-bs-toggle="tab"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                    tabindex="-1">
+                    Removed
+                </a>
+            </li>
         @endcan
         @can('Manually Created')
-        <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                role="tab" aria-selected="false" id="manualCreatedFlightsTab" href="#manualCreatedFlights"
-                data-bs-toggle="tab" tabindex="-1">
-                Manually Created
-            </a>
-        </li>
+            <li class="nav-item-inner" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                    role="tab" aria-selected="false" id="manualCreatedFlightsTab" href="#manualCreatedFlights"
+                    data-bs-toggle="tab" tabindex="-1">
+                    Manually Created
+                </a>
+            </li>
         @endcan
         @can('Auto Created')
-        <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                id="autoCreatedFlightsTab" role="tab" aria-selected="false" href="#autoCreatedFlights"
-                data-bs-toggle="tab" tabindex="-1">
-                Auto Created
-            </a>
-        </li>
+            <li class="nav-item-inner" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                    id="autoCreatedFlightsTab" role="tab" aria-selected="false" href="#autoCreatedFlights"
+                    data-bs-toggle="tab" tabindex="-1">
+                    Auto Created
+                </a>
+            </li>
         @endcan
     </ul>
 
@@ -271,8 +329,8 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="button" aria-hidden="true" class="submitButton"
-                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton" data-bs-dismiss="modal"
+                                aria-label="Close">Close</button>
                             <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
@@ -335,8 +393,8 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="button" aria-hidden="true" class="submitButton"
-                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton" data-bs-dismiss="modal"
+                                aria-label="Close">Close</button>
                             <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
@@ -381,8 +439,8 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="button" aria-hidden="true" class="submitButton"
-                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton" data-bs-dismiss="modal"
+                                aria-label="Close">Close</button>
                             <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
@@ -428,9 +486,10 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="button" aria-hidden="true" class="submitButton"
-                            data-bs-dismiss="modal" aria-label="Close">Close</button>
-                            <button type="submit" class="submitButton submitButton-red">Confirm</button>
+                            <button type="button" aria-hidden="true" class="submitButton" data-bs-dismiss="modal"
+                                aria-label="Close">Close</button>
+                            <button type="submit" id="revbtn"
+                                class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -470,8 +529,8 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="button" aria-hidden="true" class="submitButton"
-                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton" data-bs-dismiss="modal"
+                                aria-label="Close">Close</button>
                             <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
@@ -511,8 +570,8 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="button" aria-hidden="true" class="submitButton"
-                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton" data-bs-dismiss="modal"
+                                aria-label="Close">Close</button>
                             <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
@@ -550,7 +609,9 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                            <button type="submit"
+                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                                Changes<i class="fa-save fa-solid"></i></button>
                         </div>
                     </div>
                 </form>
@@ -600,7 +661,13 @@
                     format: 'Y-m-d',
                     timepicker: false
                 });
-
+                $('#reset').on('click', function() {
+                    $('#type').val('departure_airport_id');
+                    $('#to_date').val('');
+                    $('#from_date').val('');
+                    $('#airport_id').val('').trigger('change');
+                    $('#airline_id').val('').trigger('change');
+                });
                 $(".cancellation_received_at").datetimepicker({
                     format: 'Y-m-d H:i',
                     step: 5,
@@ -613,6 +680,61 @@
                         closeOnDateSelect: true,
                     });
                 }
+                $('#airline_id').select2({
+
+                    dropdownAutoWidth: true,
+                    templateResult: formatAirlineOption,
+                    templateSelection: formatAirlineOption,
+                    //closeOnSelect: false // Allow multiple selections without closing the dropdown
+                });
+
+                function formatAirlineOption(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "select all") {
+                        var $option = $('<div class="airline-option">Select All</div>');
+                    } else {
+                        var $option = $(
+                            '<div class="airline-option">' +
+                            '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') +
+                            '</span> | ' +
+                            '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                            option.text.split('|')[2].trim() +
+                            '</div>'
+                        );
+                    }
+                    return $option;
+                }
+
+                $('#airline_id').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $('#airline_id').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.val()?.length || 0;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                    }
+                });
                 // $('#airline_id').select2({
                 //     dropdownAutoWidth : true,
                 //     templateResult: formatAirlineOption,
@@ -645,12 +767,37 @@
                     }
                     var $option = $(
                         '<div class="airport-option">' +
-                        '<span class="airport-option-icao">' + option.element.dataset.icao + '</span> | ' +
-                        '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span>' +
+                        '<span class="airport-option-iata">' + option.element.dataset.iata + '</span> | ' +
+                        '<span class="airport-option-icao">' + (option.element.dataset.icao || ' ') + '</span>' +
                         '</div>'
                     );
                     return $option;
                 }
+
+                $('#airport_id').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $('#airport_id').on('change', function() {
+                    const $select = $(this);
+                    const numSelected = $select.select2('data').length;
+                    const allSelected = $select.find('option').not('[value="select-all"]').length ===
+                        numSelected - 1;
+                    $select.find('option[value="select-all"]').prop('selected', allSelected);
+                    if (numSelected > 0) {
+                        $select.next('span.select2').find('ul').html(function() {
+                            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                        });
+                    }
+                });
+
 
                 $(document).ready(function() {
                     $('.selectAllCheckbox').change(function() {
@@ -786,9 +933,8 @@
                             'sod_completed': sod_completed,
                             'updated_by_id': "{{ \Auth::user()->id }}"
                         },
-                        success: function (response) {
-                            if (response.success)
-                            {
+                        success: function(response) {
+                            if (response.success) {
                                 $("#cancelMultipleFlightModal").modal('hide');
                                 $('#flash-message-container').html(response.flasher);
                                 $("#cancel_multiple_flight_form")[0].reset();
@@ -854,9 +1000,11 @@
                     e.preventDefault();
 
                     var removal_reason = $('#rm_removal_reason').val() ?? '';
-                    var flight_ids = $('#rm_flight_ids').val() ?? '';
+                    var flight_ids = $('#rm_flight_ids').val().split(','); // Convert string to array
                     var action_from = $("#rm_action_from").val() ?? "";
 
+                    $('#revbtn').prop('disabled', true).text(
+                        'Removing...');
                     $.ajax({
                         url: "{{ route('flight-watch.remove_multiple_flights') }}",
                         method: 'POST',
@@ -869,9 +1017,13 @@
                             if (data.status == false) {
                                 toastr.error("Error", data.message, '');
                             } else {
+                                $('#revbtn').prop('disabled', false).text(
+                                    'Confirm');
                                 $("#removeMultipleFlightModal").modal('hide');
                                 $("#remove_multiple_flight_form")[0].reset();
-                                toastr.success("Success", data.message, '');
+                                $('#flash-message-container').html(data.flasher);
+
+                                // toastr.success("Success", data.message, '');
                                 $("." + action_from + "-selectAllCheckbox").prop('checked', false);
                                 if (action_from == "Live") {
                                     loadLiveFlights();
@@ -888,6 +1040,8 @@
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                                 .responseJSON.message : "Failed to remove flight";
                             toastr.error("Error", errorMessage, '');
+                            $('#revbtn').prop('disabled', false).text(
+                                'Confirm');
                         }
                     });
                 });
@@ -896,27 +1050,24 @@
                 //Restore Multiple Flights Begin
                 $(document).on('click', '.restoreFlightMultiple', function() {
                     var action_from = $(this).attr("action-from");
-                    var checkedIds = []; // Array to store checked checkbox IDs
+                    var checkedIds = [];
+
                     $('.' + action_from + '-select-checkbox:checked').each(function() {
-                        checkedIds.push($(this)
-                            .val()); // Push the value (ID) of checked checkboxes into the array
+                        checkedIds.push($(this).val());
                     });
 
                     if (checkedIds.length > 0) {
-                        $('#restoreMultipleFlightModal').modal("show");
-                        $("#restore_m_action_from").val(action_from);
-                        $("#restore_m_flight_ids").val(checkedIds);
-
+                        var confirmRestore = confirm("Are you sure you want to restore " + checkedIds.length +
+                            " flights?");
+                        if (confirmRestore) {
+                            restoreMultipleFlights(checkedIds, action_from);
+                        }
                     } else {
-                        toastr.error("Error", "Please checked the checkbox first", '');
+                        alert("Please select at least one flight first.");
                     }
                 });
 
-                $("#restore_multiple_flight_form").submit(function(e) {
-                    e.preventDefault();
-                    var flight_ids = $('#restore_m_flight_ids').val() ?? '';
-                    var action_from = $("#restore_m_action_from").val() ?? "";
-
+                function restoreMultipleFlights(flight_ids, action_from) {
                     $.ajax({
                         url: "{{ route('flight-watch.restore_multiple_flights') }}",
                         method: 'POST',
@@ -926,30 +1077,86 @@
                         },
                         success: function(data) {
                             if (data.status == false) {
-                                toastr.error("Error", data.message, '');
+                                alert("Error: " + data.message);
                             } else {
-                                $("#restoreMultipleFlightModal").modal('hide');
-                                $("#restore_multiple_flight_form")[0].reset();
-                                toastr.success("Success", data.message, '');
+                                // alert("Success: " + data.message);
+                                $('#flash-message-container').html(data.flasher);
+
                                 $("." + action_from + "-selectAllCheckbox").prop('checked', false);
+
                                 if (action_from == "Live") {
                                     loadLiveFlights();
                                 } else if (action_from == "Cancel") {
                                     loadCancelFlights();
                                 } else if (action_from == "AutoCreated") {
-                                    loadAutoCreatedlights();
+                                    loadAutoCreatedFlights();
                                 } else if (action_from == "Remove") {
                                     loadRemoveFlights();
                                 }
                             }
                         },
-                        error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                .responseJSON.message : "Failed to remove flight";
-                            toastr.error("Error", errorMessage, '');
+                        error: function() {
+                            alert("Error: Failed to restore flights.");
                         }
                     });
-                });
+                }
+
+                // $(document).on('click', '.restoreFlightMultiple', function() {
+                //     var action_from = $(this).attr("action-from");
+                //     var checkedIds = []; // Array to store checked checkbox IDs
+                //     $('.' + action_from + '-select-checkbox:checked').each(function() {
+                //         checkedIds.push($(this)
+                //             .val()); // Push the value (ID) of checked checkboxes into the array
+                //     });
+
+                //     if (checkedIds.length > 0) {
+                //         $('#restoreMultipleFlightModal').modal("show");
+                //         $("#restore_m_action_from").val(action_from);
+                //         $("#restore_m_flight_ids").val(checkedIds);
+
+                //     } else {
+                //         toastr.error("Error", "Please checked the checkbox first", '');
+                //     }
+                // });
+
+                // $("#restore_multiple_flight_form").submit(function(e) {
+                //     e.preventDefault();
+                //     var flight_ids = $('#restore_m_flight_ids').val() ?? '';
+                //     var action_from = $("#restore_m_action_from").val() ?? "";
+
+                //     $.ajax({
+                //         url: "{{ route('flight-watch.restore_multiple_flights') }}",
+                //         method: 'POST',
+                //         data: {
+                //             'flight_ids': flight_ids,
+                //             'updated_by_id': "{{ \Auth::user()->id }}"
+                //         },
+                //         success: function(data) {
+                //             if (data.status == false) {
+                //                 toastr.error("Error", data.message, '');
+                //             } else {
+                //                 $("#restoreMultipleFlightModal").modal('hide');
+                //                 $("#restore_multiple_flight_form")[0].reset();
+                //                 toastr.success("Success", data.message, '');
+                //                 $("." + action_from + "-selectAllCheckbox").prop('checked', false);
+                //                 if (action_from == "Live") {
+                //                     loadLiveFlights();
+                //                 } else if (action_from == "Cancel") {
+                //                     loadCancelFlights();
+                //                 } else if (action_from == "AutoCreated") {
+                //                     loadAutoCreatedlights();
+                //                 } else if (action_from == "Remove") {
+                //                     loadRemoveFlights();
+                //                 }
+                //             }
+                //         },
+                //         error: function(xhr, status, error) {
+                //             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                //                 .responseJSON.message : "Failed to remove flight";
+                //             toastr.error("Error", errorMessage, '');
+                //         }
+                //     });
+                // });
                 //Restore Multiple Flights End
 
                 //Restore Flight Begin
@@ -958,62 +1165,100 @@
                     var flight_datetime = $(this).attr('data-date');
                     var restore_from = $(this).attr('restore-from');
                     var flight_info = $(this).attr('flight-info');
-                    $("#restore_heading").text('Restore Flight (' + flight_info + ')')
-                    $("#r_flight_id").val(flight_id);
-                    $("#r_flight_datetime").val(flight_datetime);
-                    $("#restore_from").val(restore_from);
-                    $('#restoreFlightModal').modal('show');
-                });
 
-                $("#restore_flight_form").submit(function(e) {
-                    e.preventDefault();
-                    var flight_id = $('#r_flight_id').val() ?? '';
-                    var flight_datetime = $('#r_flight_datetime').val() ?? '';
-                    var restore_from = $("#restore_from").val() ?? "";
+                    var confirmRestore = confirm("Are you sure you want to restore flight: " + flight_info +
+                        "?");
 
-                    $.ajax({
-                        url: "{{ route('flight-watch.restore_flight') }}",
-                        method: 'POST',
-                        data: {
-                            'flight_datetime': flight_datetime,
-                            'flight_id': flight_id,
-                            'updated_by_id': "{{ \Auth::user()->id }}"
-                        },
-                        success: function(response) {
-                            if (response.success) {
-                                $("#restoreFlightModal").modal('hide');
-                                $("#restore_flight_form")[0].reset();
-                                $('#flash-message-container').html(response.flasher);
-
-                                if (restore_from == "Live") {
-                                    loadLiveFlights();
-                                } else if (restore_from == "Cancel") {
-                                    loadCancelFlights();
-                                } else if (restore_from == "Remove") {
-                                    loadRemoveFlights();
-                                } else if (restore_from == "AutoCreated") {
-                                    loadAutoCreatedlights();
+                    if (confirmRestore) {
+                        $.ajax({
+                            url: "{{ route('flight-watch.restore_flight') }}",
+                            method: 'POST',
+                            data: {
+                                'flight_datetime': flight_datetime,
+                                'flight_id': flight_id,
+                                'updated_by_id': "{{ \Auth::user()->id }}"
+                            },
+                            success: function(response) {
+                                if (response.success) {
+                                    alert("Flight restored successfully!");
+                                    if (restore_from == "Live") {
+                                        loadLiveFlights();
+                                    } else if (restore_from == "Cancel") {
+                                        loadCancelFlights();
+                                    } else if (restore_from == "Remove") {
+                                        loadRemoveFlights();
+                                    } else if (restore_from == "AutoCreated") {
+                                        loadAutoCreatedlights();
+                                    }
+                                } else {
+                                    alert("Failed to restore flight: " + response.message);
                                 }
-                            }else{
-                                $('#flash-message-container').html(response.flasher);
+                            },
+                            error: function(xhr, status, error) {
+                                alert("Error: Failed to restore flight.");
                             }
-
-                        },
-                        error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                .responseJSON.message : "Failed to remove flight";
-                            $('#flash-message-container').html(response.flasher);
-                        }
-                    });
+                        });
+                    }
                 });
+                // $(document).on('click', '.restoreFlight', function() {
+                //     var flight_id = $(this).attr('data-id');
+                //     var flight_datetime = $(this).attr('data-date');
+                //     var restore_from = $(this).attr('restore-from');
+                //     var flight_info = $(this).attr('flight-info');
+                //     $("#restore_heading").text('Restore Flight (' + flight_info + ')')
+                //     $("#r_flight_id").val(flight_id);
+                //     $("#r_flight_datetime").val(flight_datetime);
+                //     $("#restore_from").val(restore_from);
+                //     $('#restoreFlightModal').modal('show');
+                // });
+
+                // $("#restore_flight_form").submit(function(e) {
+                //     e.preventDefault();
+                //     var flight_id = $('#r_flight_id').val() ?? '';
+                //     var flight_datetime = $('#r_flight_datetime').val() ?? '';
+                //     var restore_from = $("#restore_from").val() ?? "";
+
+                //     $.ajax({
+                //         url: "{{ route('flight-watch.restore_flight') }}",
+                //         method: 'POST',
+                //         data: {
+                //             'flight_datetime': flight_datetime,
+                //             'flight_id': flight_id,
+                //             'updated_by_id': "{{ \Auth::user()->id }}"
+                //         },
+                //         success: function(response) {
+                //             if (response.success) {
+                //                 $("#restoreFlightModal").modal('hide');
+                //                 $("#restore_flight_form")[0].reset();
+                //                 $('#flash-message-container').html(response.flasher);
+
+                //                 if (restore_from == "Live") {
+                //                     loadLiveFlights();
+                //                 } else if (restore_from == "Cancel") {
+                //                     loadCancelFlights();
+                //                 } else if (restore_from == "Remove") {
+                //                     loadRemoveFlights();
+                //                 } else if (restore_from == "AutoCreated") {
+                //                     loadAutoCreatedlights();
+                //                 }
+                //             } else {
+                //                 $('#flash-message-container').html(response.flasher);
+                //             }
+
+                //         },
+                //         error: function(xhr, status, error) {
+                //             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                //                 .responseJSON.message : "Failed to remove flight";
+                //             $('#flash-message-container').html(response.flasher);
+                //         }
+                //     });
+                // });
                 //Restore Flight End
 
                 //Remove Flight Begin
                 $(document).on('click', '.removeFlight', function() {
 
                     var flight_id = $(this).attr('data-id');
-
-
                     var flight_datetime = $(this).attr('data-date');
                     var remove_from = $(this).attr('remove-from');
                     var flight_info = $(this).attr('flight-info');
@@ -1060,7 +1305,7 @@
                                 } else if (remove_from == "AutoCreated") {
                                     loadAutoCreatedlights();
                                 }
-                            }else{
+                            } else {
                                 $('#flash-message-container').html(response.flasher);
                             }
                         },
@@ -1137,7 +1382,7 @@
                                     loadAutoCreatedlights();
                                 }
 
-                            }else{
+                            } else {
                                 $('#flash-message-container').html(response.flasher);
                             }
 

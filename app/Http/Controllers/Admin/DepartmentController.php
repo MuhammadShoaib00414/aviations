@@ -13,9 +13,7 @@ class DepartmentController extends Controller
      */
     public function index()
     {
-        // $departments = Department::all();
         $departments = Department::with('employees')->get();
-        // dd($departments->employee->count());
         return view('pages.apps.Department.index', compact('departments'));
     }
 
@@ -40,6 +38,7 @@ class DepartmentController extends Controller
 
         $department = new Department();
         $department->name = $request->name;
+        $department->abbr = $request->abbr;
         $department->library = $request->has('library');
         $department->sub_department = $request->has('sub_department');
 
@@ -56,26 +55,28 @@ class DepartmentController extends Controller
         return redirect()->back()->with('success', 'Department added successfully!');
     }
 
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit($id)
     {
-        //
+        $department = Department::with('subDepartments')->find($id);
+        if (!$department) {
+            return response()->json(null, 404);
+        }
+
+        return response()->json([
+            'id' => $department->id,
+            'name' => $department->name,
+            'abbr' => $department->abbr,
+            'library' => (bool) $department->library,
+            'sub_department' => $department->subDepartments->isNotEmpty(), // True if there are sub-departments
+            'sub_departments' => $department->subDepartments->pluck('name'), // Returns an array of sub-department names
+        ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
 
-    /**
-     * Update the specified resource in storage.
-     */
+
+
+
+
     public function update(Request $request, $id)
     {
         $request->validate([
@@ -87,6 +88,7 @@ class DepartmentController extends Controller
 
         $department = Department::findOrFail($id);
         $department->name = $request->name;
+        $department->abbr = $request->abbr;
         $department->library = $request->has('library');
         $department->sub_department = $request->has('sub_department');
         $department->save();

@@ -1,0 +1,24 @@
+<div class="card card-flush   h-lg-100">
+    <!--begin::Header-->
+    <div class="card-header pb-0 pt-5">
+        <!--begin::Title-->
+        <h3 class="card-title align-items-start flex-column">
+            <span class="card-label fw-bold text-dark">On-Time Performance (OTP)</span>
+            <span class="text-gray-400 mt-1 fw-semibold fs-6" id="totalFlightsByOTP"></span>
+        </h3>
+        <!--end::Title-->
+    </div>
+    <!--end::Header-->
+    <!--begin::Body-->
+    <div class="card-body pt-0">
+        <div class="row">
+            <div class="col px-0">
+                {{-- <h4 class="ps-12">Above 1 hr</h4> --}}
+                <div id="kt_charts_widget_603" class="h-150px mw-350px">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--end::Body-->
+</div>

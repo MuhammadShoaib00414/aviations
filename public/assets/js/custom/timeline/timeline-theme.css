@@ -113,6 +113,10 @@ div.timeline-groups-axis-onright {
 div.timeline-groups-text {
     padding-left: 10px;
     padding-right: 10px;
+    height: 36px;
+    display: flex
+;    align-items: center;
+    justify-content: center;
 }
 
 div.timeline-currenttime {
@@ -155,3 +159,4 @@ div.timeline-selectable div.timeline-event-content {
 div.timeline-event-selected div.timeline-event-content {
     cursor: move;
 }
+

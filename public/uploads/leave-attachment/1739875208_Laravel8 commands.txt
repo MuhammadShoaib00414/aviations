@@ -1,0 +1,150 @@
+
+!!Create project
+
+composer create-project laravel/laravel....(Project Name) 
+
+
+
+!!Create Table in Database
+
+php artisan make:migration create_students_table --create=students
+
+
+php artisan make:migration create_(tableName)_table --create=(tableName)
+
+$table->id();
+$table->string('studname');
+$table->string('course');
+$table->string('fee');
+
+!! Add new Column in Existing Table
+php artisan make:migration add_column_ 'name'_to_'table name' 
+php artisan make:migration add_catering_column_to_pts_table
+
+
+!!deploy the table data
+
+php artisan migrate
+
+!!Re deploy the table
+
+php artisan migrate:fresh
+
+!! Run Singal table Migration 
+php artisan migrate --path=database\migrations\2024_08_19_212644_create_leave_logs_table.php
+
+
+
+!!Run Project
+php artisan serve
+
+
+!!Web Routing 
+
+// Route::match(['get','post'],'url','path');
+
+
+!!Make Controller
+
+php artisan make:controller....
+
+
+!!Make Model
+
+php artisan make:model.......
+
+
+!!Make MiddleWare 
+
+php artisan make:middleware.....
+
+
+!!Diferent Table Name
+use in Model
+
+
+
+
+ @if ($job->user->payment)
+                                                        <td>{{$job->user->payment->packageinfo->name}}</td>
+                                                        <td>{{$job->user->payment->packageinfo->price}}</td>
+                                                   @else
+                                                        <td>No Package Found</td>
+                                                   @endif
+
+
+protected $table='table name'
+
+
+
+!!Linke Sidebar from page
+
+href="{{url('/admin')}}"
+
+
+
+!!For Login Pagr Authentication
+
+1) composer require laravel/ui
+
+
+2) php artisan ui vue --auth
+
+
+3) npm install
+
+4) npm run development
+
+
+php artisan passport:install --force
+
+
+//Fetch other table data
+
+
+ <?php 
+  $brands=\Illuminate\Support\Facades\DB::table('brands')->get();
+ ?>
+                                                   
+  @foreach($brands as $item)
+
+  <option value="{{$item->title}}">{{$item->title}}</option>
+   @endforeach
+
+
+
+
+
+$2y$10$utOpl2g5sxaaNmogYM2B9Ohr8HAeTuRxN0G9SVts2I9I7pkJetfii
+
+
+->withSuccess('Great! Successfully store data in json format in datbase');
+
+
+
+!! Date And Time Get
+
+{{\Carbon\Carbon::parse($member->from_date)->format('d/m/Y')}}
+
+
+
+!!old Validate
+
+use Validator
+
+public function updatePackage(Request $req,Package $package){
+
+        //   $validator = Validator::make($req->all(),[
+        //     'name' => 'required|name|unique:packages,name,'.$package,
+        //   ]);
+}
+
+
+!! new Validate
+    $package_id = $req->input('pack_id');
+            $data= Package::find($package_id);
+            // dd($package_id);
+
+        $req->validate([
+            'name' => 'required|unique:packages,name,'.$package_id,
+        ]);

@@ -295,6 +295,15 @@ span.label-fleetwatch {
 .fleetwatch-airline-logo {
     max-width: 80px;
     max-height: 35px;
+    position: absolute;
+    top: -2px;
+}
+
+.flight-watch-airline-logo {
+    max-width: 80px;
+    max-height: 35px;
+    position: relative;
+    top: -3px;
 }
 
 .fleetwatch-input-date {
@@ -901,7 +910,7 @@ div.timeline-frame div.delayed-available,
     background: linear-gradient(
         to right,
         #ca0009,
-        #3a3a3a
+        #b75d00
     ); /* Standard syntax */
 
     border-color: #000 !important;

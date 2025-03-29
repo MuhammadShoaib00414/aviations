@@ -1,56 +1,65 @@
- <div class="card-body pt-2">
-        <div class="row">
-            <div class="col-xl-12">
-                <div class="table-responsive">
-                    <table class="table tableStandard" id="pc-dt-simple6">
-                        <thead>
-                            <tr>
-                                <th class="px-4 py-1">{{ __('Year') }}</th>
-                                <th class="px-4 py-1">{{ __('Entitlement (Days)') }}</th>
-                                <th class="px-4 py-1">{{ __('Leave Type') }}</th>
-                                <th class="px-4 py-1">{{ __('Panding (Days)') }}</th>
-                                <th class="px-4 py-1">{{ __('Used (Days)') }}</th>
-                                <th class="px-4 py-1">{{ __('Balance (Days)') }}</th>
-                                <th class="px-4 py-1">{{ __('Leave Reason') }}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tbody>
-                                @foreach ($leaves as $leave)
-                                    <tr>
-                                        <td>{{ \Carbon\Carbon::parse(\Auth::user()->dateFormat($leave->created_at))->format('Y') }}
-                                        </td>
-                                        <td>{{ $leave->leaveType->days }}</td>
-                                        <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
-                                        </td>
+<div class="card-body pt-2">
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="table-responsive">
+                <table class="table tableStandard" id="entitlementTable">
+                    <thead>
+                    <tr>
+                        <th class="px-4 py-1">{{ __('Year') }}</th>
+                        <th class="px-4 py-1">{{ __('Entitlement (Days)') }}</th>
+                        <th class="px-4 py-1">{{ __('Leave Type') }}</th>
+                        <th class="px-4 py-1">{{ __('Pending (Days)') }}</th>
+                        <th class="px-4 py-1">{{ __('Used (Days)') }}</th>
+                        <th class="px-4 py-1">{{ __('Balance (Days)') }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
 
-                                        @if ($leave->status == 'Approved')
-                                            <td>0</td>
-                                        @else
-                                            <td>{{ $leave->total_leave_days }}</td>
-                                        @endif
-
-                                        @if ($leave->status == 'Approved')
-                                            <td>{{ $leave->total_leave_days }}</td>
-                                        @else
-                                            <td>0</td>
-                                        @endif
-
-                                        <td>
-                                            @if ($leave->status == 'Approved')
-                                                {{ $leave->leaveType->days - $leave->total_leave_days }}
-                                            @else
-                                                {{ $leave->leaveType->days }}
-                                            @endif
-                                        </td>
-                                        <td>{{ $leave->leave_reason }}</td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </tbody>
-                    </table>
-                </div>
+                    </tbody>
+                </table>
             </div>
         </div>
-
     </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        var entitlementTable;
+
+        $(document).on('click','#entitlementTab',function(){
+            initializeEntitlementDataTable();
+        });
+
+        function initializeEntitlementDataTable() {
+            if ($.fn.DataTable.isDataTable('#entitlementTable')) {
+                $('#entitlementTable').DataTable().destroy();
+            }
+
+            entitlementTable=  $('#entitlementTable').DataTable({
+                processing: true,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                dom: 'lfrtip',
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                fixedHeader: true,
+                ajax: "{{ url('leave-entitlement-data') }}",
+                columns: [
+                    { data: 'year', name: 'year' },
+                    { data: 'entitlement', name: 'entitlement' },
+                    { data: 'leave_type', name: 'leave_type' },
+                    { data: 'pending', name: 'pending' },
+                    { data: 'used', name: 'used' },
+                    { data: 'balance', name: 'balance' }
+                ],
+                order: [[0, 'desc']]
+            });
+        }
+
+    });
+
+</script>

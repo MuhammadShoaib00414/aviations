@@ -9,113 +9,91 @@ var KTChartsWidget6 = function () {
 
     // Private methods
     var initChart = function(chart) {
-        var element = document.getElementById("kt_charts_widget_6"); 
+        var element = document.getElementById("kt_charts_widget_6");
 
         if (!element) {
             return;
         }
-        
-        var labelColor = KTUtil.getCssVariableValue('--bs-gray-800');    
+
+        var labelColor = KTUtil.getCssVariableValue('--bs-gray-800');
         var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
         var maxValue = 18;
-        
+
         var options = {
             series: [{
-                name: 'Sales',
-                data: [15, 12, 10, 8, 7]                                                                                                             
-            }],           
+                name: 'Time',
+                data: [10, 12, 8, 3]
+            }],
             chart: {
                 fontFamily: 'inherit',
                 type: 'bar',
                 height: 350,
                 toolbar: {
                     show: false
-                }                             
-            },                    
+                }
+            },
             plotOptions: {
                 bar: {
-                    borderRadius: 8,
-                    horizontal: true,
+                    borderRadius: 0,
+                    columnWidth: ['35%'],
+                    vertical: true,
                     distributed: true,
                     barHeight: 50,
                     dataLabels: {
 				        position: 'bottom' // use 'bottom' for left and 'top' for right align(textAnchor)
-			        }                                                       
+			        }
                 }
             },
-            dataLabels: {  // Docs: https://apexcharts.com/docs/options/datalabels/
-                enabled: true,              
-                textAnchor: 'start',  
-                offsetX: 0,                 
-                formatter: function (val, opts) {
-                    var val = val * 1000;
-                    var Format = wNumb({
-                        //prefix: '$',
-                        //suffix: ',-',
-                        thousand: ','
-                    });
-
-                    return Format.to(val);
-                },
-                style: {
-                    fontSize: '14px',
-                    fontWeight: '600',
-                    align: 'left',                                                            
-                }                                       
-            },             
+            // dataLabels: {  // Docs: https://apexcharts.com/docs/options/datalabels/
+            //     enabled: true,
+            //     textAnchor: 'start',
+            //     offsetX: -25,
+			// 	formatter: function (val) {
+			// 		return val + ' mins';
+			// 	}
+            // },
             legend: {
                 show: false
-            },                               
-            colors: ['#3E97FF', '#F1416C', '#50CD89', '#FFC700', '#7239EA'],                                                                      
+            },
+            colors: ['#50CD89', '#3E97FF', '#FFC700', '#F1416C'],
             xaxis: {
-                categories: ["ECR - 90%", "FGI - 82%", 'EOQ - 75%', 'FMG - 60%', 'PLG - 50%'],
+                categories: ["On-Time", "Within 15 min", 'Within 30 min', 'Above 1 hr'],
                 labels: {
-                    formatter: function (val) {
-                        return val + "K"
-                    },
                     style: {
                         colors: [labelColor],
-                        fontSize: '14px',
+                        fontSize: '10px',
                         fontWeight: '600',
-                        align: 'left'                                              
-                    }                  
+                        align: 'left'
+                    }
                 },
                 axisBorder: {
 					show: false
-				}                         
+				}
             },
             yaxis: {
-                labels: {       
-                    formatter: function (val, opt) {
-                        if (Number.isInteger(val)) {
-                            var percentage = parseInt(val * 100 / maxValue) . toString(); 
-                            return val + ' - ' + percentage + '%';
-                        } else {
-                            return val;
-                        }
-                    },            
+                labels: {
                     style: {
                         colors: labelColor,
-                        fontSize: '14px',
-                        fontWeight: '600'                                                                 
+                        fontSize: '11px',
+                        fontWeight: '600'
                     },
                     offsetY: 2,
-                    align: 'left' 
-                }           
+                    align: 'left'
+                }
             },
-            grid: {                
-                borderColor: borderColor,                
+            grid: {
+                borderColor: borderColor,
                 xaxis: {
                     lines: {
                         show: true
                     }
-                },   
+                },
                 yaxis: {
                     lines: {
-                        show: false  
+                        show: false
                     }
                 },
-                strokeDashArray: 4              
+                strokeDashArray: 4
             },
             tooltip: {
                 style: {
@@ -123,19 +101,19 @@ var KTChartsWidget6 = function () {
                 },
                 y: {
                     formatter: function (val) {
-                        return val + 'K';
+                        return val + ' mins';
                     }
                 }
-            }                                 
-        };  
-          
+            }
+        };
+
         chart.self = new ApexCharts(element, options);
 
         // Set timeout to properly get the parent elements width
         setTimeout(function() {
             chart.self.render();
             chart.rendered = true;
-        }, 200);         
+        }, 200);
     }
 
     // Public methods
@@ -144,16 +122,17 @@ var KTChartsWidget6 = function () {
             initChart(chart);
 
             // Update chart on theme mode change
-            KTThemeMode.on("kt.thememode.change", function() {                
+            KTThemeMode.on("kt.thememode.change", function() {
                 if (chart.rendered) {
                     chart.self.destroy();
                 }
 
                 initChart(chart);
             });
-        }   
+        }
     }
 }();
+
 
 // Webpack support
 if (typeof module !== 'undefined') {
@@ -164,6 +143,3 @@ if (typeof module !== 'undefined') {
 KTUtil.onDOMContentLoaded(function() {
     KTChartsWidget6.init();
 });
-
-
- 

@@ -1,0 +1,390 @@
+<?php
+
+namespace App\Exports;
+
+use Illuminate\Contracts\View\View;
+use Maatwebsite\Excel\Concerns\FromView;
+use Maatwebsite\Excel\Events\AfterSheet;
+use Maatwebsite\Excel\Concerns\WithTitle;
+use Maatwebsite\Excel\Concerns\WithStyles;
+use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use Maatwebsite\Excel\Concerns\WithEvents;
+
+class FlightReportExport implements FromView, WithStyles, WithTitle ,WithEvents
+{
+    protected $data;
+    public function __construct($data)
+    {
+        $this->data = $data;
+    }
+
+    public function styles(Worksheet $sheet)
+    {
+        // Apply white borders to all cells
+        $styleArray = [
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['argb' => 'FFFFFF'], // White border
+                ],
+            ],
+        ];
+        if(isset($this->data['eic']) ||isset($this->data['transit']) ){
+            $sheet->getStyle('A1:Q96')->applyFromArray($styleArray);
+        }else{
+            $sheet->getStyle('A1:N96')->applyFromArray($styleArray);
+        }
+    
+        // Apply black borders to specific ranges
+        $styleArray = [
+            'borders' => [
+                'right' => [ // Apply only to the right side
+                    'borderStyle' => Border::BORDER_THIN,
+                    'color' => ['argb' => 'FFD3D3D3'], // Black color
+                ],
+            ],
+        ];
+        $sheet->getStyle('H14:H15')->applyFromArray($styleArray);
+        $sheet->getStyle('J14:J15')->applyFromArray($styleArray);
+        $sheet->getStyle('L14:L15')->applyFromArray($styleArray);
+        // $sheet->getStyle('F21:P27')->applyFromArray($styleArray);
+        // $sheet->getStyle('A29:D37')->applyFromArray($styleArray);
+        // $sheet->getStyle('F29:P37')->applyFromArray($styleArray);
+        // $sheet->getStyle('A39:D51')->applyFromArray($styleArray);
+        // $sheet->getStyle('F39:P51')->applyFromArray($styleArray);
+        // $sheet->getStyle('A53:P85')->applyFromArray($styleArray);
+        // Add company logo
+        if(isset($this->data['eic']) ||isset($this->data['transit']) ){
+            $companylogo = 'O1';
+        }else{
+            $companylogo = 'N1';
+        }
+        if (isset($this->data['companyLogoPath']) && file_exists($this->data['companyLogoPath'])) {
+            $drawing = new Drawing();
+            $drawing->setName('Company Logo');
+            $drawing->setDescription('Company Logo');
+            $drawing->setPath($this->data['companyLogoPath']);
+            $drawing->setCoordinates($companylogo); // Position the logo at cell O1
+            $drawing->setWidth(100); // Set width of the logo (in pixels)
+            $drawing->setHeight(50); // Set height of the logo (in pixels)
+            $drawing->setWorksheet($sheet);
+            $drawing->setOffsetY(5); // Move 10 pixels left
+            $drawing->setOffsetX(-50); // Adjust horizontal position
+
+        }
+    
+        // Add airline logo
+        if (isset($this->data['airlineLogoPath']) && file_exists($this->data['airlineLogoPath'])) {
+            $drawing = new Drawing();
+            $drawing->setName('Airline Logo');
+            $drawing->setDescription('Airline Logo');
+            $drawing->setPath($this->data['airlineLogoPath']);
+            $drawing->setCoordinates('A1'); // Position the logo at cell A1
+            $drawing->setOffsetX(30); // Adjust horizontal position
+            $drawing->setWidth(100); // Set width of the logo (in pixels)
+            $drawing->setHeight(50); // Set height of the logo (in pixels)
+            $drawing->setOffsetY(5); // Move 10 pixels left
+            $drawing->setWorksheet($sheet);
+        }
+    
+        // Insert graph image
+        if (isset($this->data['graphImage'])) {
+            $drawing = new Drawing();
+            $drawing->setName('Graph');
+            $drawing->setDescription('Graph');
+            $drawing->setPath($this->data['graphImage']);
+            $drawing->setCoordinates('G39'); // Starting position
+            $drawing->setResizeProportional(false); 
+            $drawing->setWidth(500);
+            $drawing->setHeight(225);
+            $drawing->setWorksheet($sheet);
+        }
+    
+        // $blueRectanglePath = public_path('images/blue_rectangle.png'); // Path to the image
+
+        // if (file_exists($blueRectanglePath)) {
+        //     $imagePositions = [
+        //         ['cell' => 'B6', 'offsetX' => -14, 'width' => 280, 'height' => 250],
+        //         ['cell' => 'G6', 'offsetX' => -14, 'width' => 500, 'height' => 250],
+
+        //     ];
+        
+        //     foreach ($imagePositions as $position) {
+        //         $drawing = new Drawing();
+        //         $drawing->setName('Blue Rectangle');
+        //         $drawing->setDescription('A blue rectangle shape');
+        //         $drawing->setPath($blueRectanglePath);
+        //         $drawing->setCoordinates($position['cell']); // Set cell position
+        //         $drawing->setOffsetX($position['offsetX']); // Adjust horizontal position
+        //         $drawing->setWidth($position['width']); // Set width
+        //         $drawing->setHeight($position['height']); // Set height
+        //         $drawing->setWorksheet($sheet);
+        //     }
+        // }       
+         $blueRectanglePath = public_path('images/Rectangle1.png'); // Path to the blue rectangle image
+        if (file_exists($blueRectanglePath)) {
+            $drawing = new Drawing();
+            $drawing->setName('Blue Rectangle');
+            $drawing->setDescription('A blue rectangle shape');
+            $drawing->setPath($blueRectanglePath);
+            $drawing->setCoordinates('B6'); // Position the shape at cell A2
+            $drawing->setOffsetX(-14); // Move 10 pixels left
+            $drawing->setResizeProportional(false); 
+            $drawing->setWidth(420); // Width of the rectangle (in pixels)
+            $drawing->setHeight(240); // Height of the rectangle (in pixels)
+
+            $drawing->setWorksheet($sheet);
+        }
+        
+        $blueRectanglePath1 = public_path('images/Rectangle2.png'); // Path to the blue rectangle image
+        if (file_exists($blueRectanglePath)) {
+            $drawing = new Drawing();
+            $drawing->setName('Blue Rectangle');
+            $drawing->setDescription('A blue rectangle shape');
+            $drawing->setPath($blueRectanglePath1);
+            $drawing->setCoordinates('B18'); // Position the shape at cell A2
+            $drawing->setOffsetX(-14); // Move 10 pixels left
+            $drawing->setResizeProportional(false); 
+            $drawing->setWidth(420); // Width of the rectangle (in pixels)
+            $drawing->setHeight(140); // Height of the rectangle (in pixels)
+            $drawing->setWorksheet($sheet);
+        }
+
+        $blueRectanglePath2 = public_path('images/Rectangle3.png'); // Path to the blue rectangle image
+        if (file_exists($blueRectanglePath2)) {
+            $drawing = new Drawing();
+            $drawing->setName('Blue Rectangle');
+            $drawing->setDescription('A blue rectangle shape');
+            $drawing->setPath($blueRectanglePath2);
+            $drawing->setCoordinates('B26'); // Position the shape at cell A2
+            $drawing->setOffsetX(-14); // Move 10 pixels left
+            $drawing->setResizeProportional(false); 
+            $drawing->setWidth(420); // Width of the rectangle (in pixels)
+            $drawing->setHeight(200); // Height of the rectangle (in pixels)
+            $drawing->setWorksheet($sheet);
+        }
+
+        $blueRectanglePath3 = public_path('images/Rectangle4.png'); // Path to the blue rectangle image
+        if (file_exists($blueRectanglePath3)) {
+            $drawing = new Drawing();
+            $drawing->setName('Blue Rectangle');
+            $drawing->setDescription('A blue rectangle shape');
+            $drawing->setPath($blueRectanglePath3);
+            $drawing->setCoordinates('B37'); // Position the shape at cell A2
+            $drawing->setOffsetX(-14); // Move 10 pixels left
+            $drawing->setResizeProportional(false); 
+            $drawing->setWidth(420); // Width of the rectangle (in pixels)
+            $drawing->setHeight(290); // Height of the rectangle (in pixels)
+            $drawing->setWorksheet($sheet);
+        }
+        if(isset($this->data['eic']) ||isset($this->data['transit']) ){
+            $secondblueRectanglePath1 = public_path('images/blue_rectangle_full.png');
+        }else{
+            $secondblueRectanglePath1 = public_path('images/SecondRectangle1.png');
+            $secondblueRectanglePath2 = public_path('images/SecondRectangle2.png');
+            $secondblueRectanglePath3 = public_path('images/SecondRectangle3.png');
+            $secondblueRectanglePath4 = public_path('images/SecondRectangle4.png');
+            $secondblueRectanglePath5 = public_path('images/BigRectangle.png');
+        }
+        if (file_exists($secondblueRectanglePath1)) {
+            $drawing = new Drawing();
+            $drawing->setName('Blue Rectangle');
+            $drawing->setDescription('A blue rectangle shape');
+            $drawing->setPath($secondblueRectanglePath1);
+            $drawing->setCoordinates('G6'); // Position the shape at cell A2
+            $drawing->setOffsetX(-14); // Move 10 pixels left
+            $drawing->setResizeProportional(false); 
+            $drawing->setWidth(580); 
+            $drawing->setHeight(240); 
+            $drawing->setWorksheet($sheet);
+        }
+        if (file_exists($secondblueRectanglePath2)) {
+            $drawing = new Drawing();
+            $drawing->setName('Blue Rectangle');
+            $drawing->setDescription('A blue rectangle shape');
+            $drawing->setPath($secondblueRectanglePath2);
+            $drawing->setCoordinates('G18'); // Position the shape at cell A2
+            $drawing->setOffsetX(-14); // Move 10 pixels left
+            $drawing->setResizeProportional(false); 
+            $drawing->setWidth(580); 
+            $drawing->setHeight(140); 
+            $drawing->setWorksheet($sheet);
+        }
+        if (file_exists($secondblueRectanglePath3)) {
+            $drawing = new Drawing();
+            $drawing->setName('Blue Rectangle');
+            $drawing->setDescription('A blue rectangle shape');
+            $drawing->setPath($secondblueRectanglePath3);
+            $drawing->setCoordinates('G26'); // Position the shape at cell A2
+            $drawing->setOffsetX(-14); // Move 10 pixels left
+            $drawing->setResizeProportional(false); 
+            $drawing->setWidth(580); 
+            $drawing->setHeight(200); 
+            $drawing->setWorksheet($sheet);
+        }
+        if (file_exists($secondblueRectanglePath4)) {
+            $drawing = new Drawing();
+            $drawing->setName('Blue Rectangle');
+            $drawing->setDescription('A blue rectangle shape');
+            $drawing->setPath($secondblueRectanglePath4);
+            $drawing->setCoordinates('G37'); // Position the shape at cell A2
+            $drawing->setOffsetX(-14); // Move 10 pixels left
+            $drawing->setResizeProportional(false); 
+            $drawing->setWidth(580); 
+            $drawing->setHeight(290); 
+            $drawing->setWorksheet($sheet);
+        }
+
+        if (file_exists($secondblueRectanglePath5)) {
+            $drawing = new Drawing();
+            $drawing->setName('Blue Rectangle');
+            $drawing->setDescription('A blue rectangle shape');
+            $drawing->setPath($secondblueRectanglePath5);
+            $drawing->setCoordinates('B52'); // Position the shape at cell A2
+            $drawing->setOffsetX(-14); // Move 10 pixels left
+            $drawing->setResizeProportional(false); 
+            $drawing->setWidth(1030); 
+            $drawing->setHeight(660); 
+            $drawing->setWorksheet($sheet);
+        }
+    }
+    public function view(): View
+    {
+        return view('exports.flight-report', $this->data);
+    }
+    public function registerEvents(): array
+    {
+        return [
+            AfterSheet::class => function (AfterSheet $event) {
+                // // Set column width for column A (index 1) and column C (index 3)
+                // $event->sheet->getColumnDimension('B','D')->setWidth(15); // Column A
+                // $event->sheet->getColumnDimension('C')->setWidth(15); // Column C
+                // $event->sheet->getColumnDimension('I')->setWidth(12); // Column I
+                $columns = [
+                    'A' => 5,
+                    'B' => 15,
+                    'C' => 15,
+                    'D' => 15,
+                    'G' => 13,
+                    'H' => 12,
+                    'M' => 10,
+                    'J' => 15,
+                ];
+                
+                foreach ($columns as $col => $width) {
+                    $event->sheet->getColumnDimension($col)->setWidth($width);
+                }
+                $rows = [
+                    6 => 20, 
+                    7 => 20,  
+                    8 => 20,  
+                    9 => 16,  
+                    10 => 16,  
+                    11 => 20,  
+                    12 => 16,  
+                    13 => 16,  
+                    14 => 16,  
+                    15 => 16,  
+                    18 => 24,  
+                    19 => 16,  
+                    20 => 16,  
+                    21 => 16,  
+                    22 => 16,  
+                    26 => 24,  
+                    27 => 20,  
+                    30 => 20,  
+                    37 => 26,  
+                    38 => 16,  
+                    39 => 16,  
+                    40 => 20,  
+                    41 => 16,  
+                    42 => 16,  
+                    43 => 16,  
+                    44 => 20,   
+                    45 => 16,   
+                    46 => 16,   
+                    47 => 16,   
+                    48 => 16,   
+                    
+                    
+                ];
+    
+                foreach ($rows as $row => $height) {
+                    $event->sheet->getRowDimension($row)->setRowHeight($height);
+                }
+            },
+        ];
+    }
+    public function title(): string
+    {
+        return 'Flight Report';
+    }
+
+    public function __destruct()
+{
+    if (isset($this->data['graphImage'])) {
+        \File::delete($this->data['graphImage']);
+    }
+}
+}
+
+// <?php
+// namespace App\Exports;
+
+// use Maatwebsite\Excel\Concerns\FromView;
+// use Maatwebsite\Excel\Concerns\WithStyles;
+// use Maatwebsite\Excel\Concerns\WithTitle;
+// use Illuminate\Contracts\View\View;
+// use PhpOffice\PhpSpreadsheet\Style\Border;
+// use PhpOffice\PhpSpreadsheet\Style\Color;
+// class FlightReportExport implements FromView, WithStyles, WithTitle
+// {
+//     protected $data;
+
+//     public function __construct($data)
+//     {
+//         $this->data = $data;
+//     }
+
+    
+
+//     public function view(): View
+//     {
+//         return view('exports.flight-report', $this->data);
+//     }
+
+    // public function styles($sheet)
+    // {
+    //     $styleArray = [
+    //         'borders' => [
+    //             'allBorders' => [
+    //                 'borderStyle' => Border::BORDER_THIN,
+    //                 'color' => ['argb' => '000000'], // Black color
+    //             ],
+    //         ],
+    //     ];
+
+    //     $sheet->getStyle('A4:D12')->applyFromArray($styleArray); // Apply borders to the desired range
+    // }
+//     public function styles($sheet)
+// {
+//     $styleArray = [
+//         'borders' => [
+//             'outline' => [
+//                 'borderStyle' => Border::BORDER_THIN,
+//                 'color' => ['argb' => '000000'], // Black color for the border
+//             ],
+//         ],
+//     ];
+
+//     // Apply border around the range (box around the entire table)
+//     $sheet->getStyle('A4:D14')->applyFromArray($styleArray); 
+// }
+
+//     public function title(): string
+//     {
+//         return 'Flight Report';
+//     }
+// }

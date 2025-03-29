@@ -5,7 +5,7 @@
     @if($sub->sender_id == Auth::user()->id )
         @if(!empty($sub->file_name)  || !empty($sub->message) || !empty($sub->other))
         <div class="answer right float-end">
-            <div class="avatar h-30px w-30px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">
                 @if($sub->user?->image)
                     <img src="{{ $sub->user->image }}" class="rounded-circle" alt="{{ $sub->user?->name }}">
                 @else
@@ -52,16 +52,17 @@
                         @endphp
 
                         @if ($ext == 'JPG' || $ext == 'jpg' || $ext == 'jpeg' || $ext == 'JPEG' || $ext == 'PNG' || $ext == 'png')
-                            {{--
-                            <a href="{{asset($sub->attachment)}}" target="_blank"><img src="{{asset($sub->attachment)}}" alt="{{$sub->type}}" class="image-content"></a>
-                            --}}
                             <a href="javascript:void(0);" file-path="{{asset($sub->attachment)}}" class="viewAttachmentBtn"><img src="{{asset($sub->attachment)}}" alt="{{$sub->type}}" class="image-content"></a>
                         @elseif ($ext == 'pdf')
                             <a href="javascript:void(0);" file-path="{{asset($sub->attachment)}}" class="viewAttachmentBtn"><img src="{{asset('assets/media/logo/icon/pdf.png')}}" class="image-content"></a>
                         @elseif ($ext == 'csv')
                             <a href="{{asset($sub->attachment)}}" target="_blank"><img src="{{asset('assets/media/logo/icon/csv.png')}}" class="image-content"></a>
                         @elseif ($ext == 'xlsx')
-                            <a href="{{asset($sub->attachment)}}" target="_blank"><img src="{{asset('assets/media/logo/icon/excel.png')}}" class="image-content"></a>
+                            <a href="javascript:void(0);" file-path="{{asset($sub->attachment)}}" class="viewAttachmentBtn"><img src="{{asset('assets/media/logo/icon/excel.png')}}" class="image-content"></a>
+                        @elseif ($ext == 'doc' || $ext == 'docx')
+                            <a href="javascript:void(0);" file-path="{{asset($sub->attachment)}}" class="viewAttachmentBtn"><img src="{{asset('assets/media/logo/icon/doc.png')}}" class="image-content"></a>
+                        @elseif ($ext == 'txt')
+                            <a href="javascript:void(0);" file-path="{{asset($sub->attachment)}}" class="viewAttachmentBtn"><img src="{{asset('assets/media/logo/icon/text.png')}}" class="image-content"></a>
                         @endif
 
                         <div class="image-caption">{{$sub->type}}</div>
@@ -86,7 +87,7 @@
         @if(!empty($sub->file_name)  || !empty($sub->message) || !empty($sub->other))
             <div class="answer left text-start float-start">
 
-                <div class="avatar h-30px w-30px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">
+                <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">
                     @if($sub->user?->image)
                         <img src="{{ $sub->user->image }}" class="rounded-circle" alt="{{ $sub->user?->name }}">
                     @else
@@ -122,32 +123,28 @@
                         @endif
                     @endif
 
-                    {{--
-                    @if($sameName != $sub->user?->name)
-                        <div class="name text-start" style="border-bottom:1px solid #bcbaae !important;margin-bottom: 3px; padding-top: 3px;padding-bottom: 3px;font-size: 11px!important">{{$sub->user?->name}} - {{$sub->user?->airport->iata_code}}</div>
-                        @php
-                            $sameName = $sub->user?->name
-                        @endphp
-                    @endif
-                    --}}
-
                     {{-- Display the attachment --}}
                     @if(!empty($sub->file_name))
                         <div class="image-box">
                             @php
                                 $fileName = $sub['file_name'];
                                 $fileNameParts = explode('.', $fileName);
-                                $ext = end($fileNameParts);
+                                $e_ext = end($fileNameParts);
+                                $ext = strtolower($e_ext);
                             @endphp
 
                             @if ($ext == 'JPG' || $ext == 'jpg' || $ext == 'jpeg' || $ext == 'JPEG' || $ext == 'PNG' || $ext == 'png')
-                                <img src="{{asset($sub->attachment)}}" alt="{{$sub->type}}" class="image-content">
+                                <a href="javascript:void(0);" file-path="{{asset($sub->attachment)}}" class="viewAttachmentBtn"><img src="{{asset($sub->attachment)}}" alt="{{$sub->type}}" class="image-content"></a>
                             @elseif ($ext == 'pdf')
                                 <a href="javascript:void(0);" file-path="{{asset($sub->attachment)}}" class="viewAttachmentBtn"><img src="{{asset('assets/media/logo/icon/pdf.png')}}" class="image-content"></a>
                             @elseif ($ext == 'csv')
                                 <a href="{{asset($sub->attachment)}}" target="_blank"><img src="{{asset('assets/media/logo/icon/csv.png')}}" class="image-content"></a>
                             @elseif ($ext == 'xlsx')
-                                <a href="{{asset($sub->attachment)}}" target="_blank"><img src="{{asset('assets/media/logo/icon/excel.png')}}" class="image-content"></a>
+                                <a href="javascript:void(0);" file-path="{{asset($sub->attachment)}}" class="viewAttachmentBtn"><img src="{{asset('assets/media/logo/icon/excel.png')}}" class="image-content"></a>
+                            @elseif ($ext == 'doc' || $ext == 'docx')
+                                <a href="javascript:void(0);" file-path="{{asset($sub->attachment)}}" class="viewAttachmentBtn"><img src="{{asset('assets/media/logo/icon/doc.png')}}" class="image-content"></a>
+                            @elseif ($ext == 'txt')
+                                <a href="javascript:void(0);" file-path="{{asset($sub->attachment)}}" class="viewAttachmentBtn"><img src="{{asset('assets/media/logo/icon/text.png')}}" class="image-content"></a>
                             @endif
 
                             <div class="image-caption">{{$sub->type}}</div>

@@ -66,16 +66,11 @@
     <div class="col-lg-3 px-0">
         <div class="input-group">
             <div class="input-group">
-                <select name="aircraft_type_id[0][]" multiple id="e_aircraft_type_id" class="multiselect">
-                    @if(isset($aircraft_types) && count($aircraft_types) > 0)
+                <select name="aircraft_type_id[0][]" multiple id="e_aircraft_type_id" class="form-control select2">
+                    <option value="select-all">Select All</option>
+                    @if (isset($aircraft_types) && count($aircraft_types) > 0)
                         @foreach ($aircraft_types as $aircraft_type)
-                            @php
-                                $selected = "";
-                                if(in_array($aircraft_type->id,$aircraft_type_ids)){
-                                    $selected = "selected";
-                                }
-                            @endphp
-                            <option {{$selected}} value="{{$aircraft_type->id}}">{{$aircraft_type->name}}</option>
+                            <option value="{{ $aircraft_type->id }}">{{ $aircraft_type->name }}</option>
                         @endforeach
                     @endif
                 </select>
@@ -208,3 +203,52 @@
         </button>
     </div>
 </div>
+<script>
+    $('.select2').select2({
+        placeholder: "Select Aircraft Types", // Placeholder text
+        allowClear: true, // Allow clearing selected options
+        width: '100%' // Set width to 100%
+    });
+    $('#e_aircraft_type_id').on('change', function() {
+        const $select = $(this);
+        const selectedValues = $select.val() || [];
+
+        if (selectedValues.includes("select-all")) {
+            // If "Select All" is selected, select all other options
+            $select.find('option').prop('selected', true);
+        } else {
+            // If any option is deselected, make sure "Select All" is also deselected
+            $select.find('option[value="select-all"]').prop('selected', false);
+        }
+
+        // Trigger Select2 update
+        $select.trigger('change.select2');
+    });
+
+    $('#e_aircraft_type_id').on('change', function() {
+            const $select = $(this);
+            const allOptions = $select.find('option:not([value="select-all"])');
+            const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+            const allSelected = selectedOptions === allOptions.length;
+
+            if (allSelected) {
+                $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+            } else {
+                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+            }
+
+            const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+            if (anyOptionUnselected) {
+                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+            }
+
+            if (selectedOptions > 0) {
+                $select.next('span.select2').find('ul').html(
+                    `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                );
+            } else {
+                $select.next('span.select2').find('ul').html('');
+            }
+        });
+    </script>

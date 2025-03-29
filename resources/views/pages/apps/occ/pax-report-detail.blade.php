@@ -4,14 +4,6 @@
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <style>
-        label {
-            display: inline-block;
-            max-width: 100%;
-            margin-bottom: 5px;
-            margin-top: 0.15rem;
-            font-weight: 500;
-        }
-
         .input:focus~label,
         input:valid~label,
         select:valid~label,
@@ -45,7 +37,7 @@
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
                 <div class="col mx-4 mt-4 ">
-                    <label class="mb-0 w-60px">Airline</label>
+                    <label class="mb-0 w-60px ms-2">Airline</label>
                     <select class="input rounded h-25px">
                         <option value="2">
                             4R | SEK | Star East Airlines
@@ -153,7 +145,7 @@
                 </div>
 
                 <div class="col mx-4 mt-4  ">
-                    <label class="mb-0 w-60px">Airport</label>
+                    <label class="mb-0 w-60px ms-2">Airport</label>
                     <select class="input  rounded h-25px">
                         <option>EDDF | FRA</option>
                         <option>EDDH | HAM</option>
@@ -302,12 +294,12 @@
     <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
         <li class="nav-item-inner px-0" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active "
                 data-bs-toggle="tab" href="#Arrival" aria-selected="true" role="tab" tabindex="-1">
                 Arrivals</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                 data-bs-toggle="tab" href="#Departure" aria-selected="false" role="tab" tabindex="-1">
                 Departures</button>
         </li>
@@ -327,7 +319,7 @@
                         </div>
                         <div class="col mt-1 ">
                             <div class="d-flex justify-content-end exportBtns pe-9">
-                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                                     data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
@@ -350,47 +342,6 @@
                                     </div>
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                                    </div>
-                                </div>
-                                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                        data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-filter fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                        Filters
-                                    </button>
-                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                        id="kt-toolbar-filter">
-                                        <div class="px-7 py-5">
-                                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                        </div>
-                                        <div class="separator border-gray-200"></div>
-                                        <div class="px-7 py-5">
-                                            <section class="mb-10">
-                                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                    <select class="form-select form-select-sm form-select-solid"
-                                                        name="filter_status" id="filter_status">
-
-                                                        <option selected="" value="Y">Online</option>
-                                                        <option value="N">Offline</option>&gt;
-                                                    </select>
-                                                </div>
-                                            </section>
-
-                                            <div class="d-flex justify-content-end">
-                                                <button
-                                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="reset">Reset</button>
-                                                <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="filter">Apply</button>
-                                            </div>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -2039,7 +1990,7 @@
                         </div>
                         <div class="col mt-1 ">
                             <div class="d-flex justify-content-end exportBtns pe-9">
-                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                                     data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
@@ -2063,47 +2014,6 @@
                                     </div>
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                                    </div>
-                                </div>
-                                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                        data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-filter fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                        Filters
-                                    </button>
-                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                        id="kt-toolbar-filter">
-                                        <div class="px-7 py-5">
-                                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                        </div>
-                                        <div class="separator border-gray-200"></div>
-                                        <div class="px-7 py-5">
-                                            <section class="mb-10">
-                                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                    <select class="form-select form-select-sm form-select-solid"
-                                                        name="filter_status" id="filter_status">
-
-                                                        <option selected="" value="Y">Online</option>
-                                                        <option value="N">Offline</option>&gt;
-                                                    </select>
-                                                </div>
-                                            </section>
-
-                                            <div class="d-flex justify-content-end">
-                                                <button
-                                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="reset">Reset</button>
-                                                <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="filter">Apply</button>
-                                            </div>
-                                        </div>
                                     </div>
                                 </div>
                             </div>

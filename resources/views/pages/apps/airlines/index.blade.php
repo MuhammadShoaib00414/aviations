@@ -2,6 +2,64 @@
     @section('title')
         Airlines
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+    </div>
+
+    @push('styles')
+        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
+        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.css">
+
+        <style>
+            .oceanBg {
+                background: #016064d6 !important
+            }
+
+            #loader {
+                text-align: center;
+                background: rgb(0 0 0 / 31%);
+                position: fixed;
+                z-index: 100000;
+                height: 100vh;
+                width: 100%;
+                top: 0px;
+                backdrop-filter: blur(3px);
+                left: 0;
+                display: none;
+            }
+            .stLoader {
+                width: 85px;
+                padding: 17px;
+                aspect-ratio: 1;
+                border-radius: 50%;
+                background: #3378b9;
+                --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
+                -webkit-mask: var(--_m);
+                mask: var(--_m);
+                -webkit-mask-composite: source-out;
+                mask-composite: subtract;
+                animation: l3 1s infinite linear;
+                margin: auto;
+                position: relative;
+                top: 50%;
+            }
+
+            @keyframes l3 {
+                to {
+                    transform: rotate(1turn)
+                }
+            }
+            .oceanText{
+                color: #016064d6 !important
+            }
+        </style>
+    @endpush
+    <div id="loader">
+        <div class="stLoader"></div>
+    </div>
+
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -14,29 +72,35 @@
             <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
                 @can('Airline')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <button  class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
-                        data-bs-toggle="tab" href="#handlingairport" aria-selected="true"
+                    <button  class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active " data-bs-toggle="tab" href="#handlingairport" aria-selected="true"
                         role="tab" tabindex="-1">
                         Airlines</button>
                 </li>
                 @endCan
                 @can('Services')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                        data-bs-toggle="tab" id="service_sla" href="#tabstaffloc"
+                    <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 " data-bs-toggle="tab" id="service_sla" href="#tabstaffloc"
                         aria-selected="false" role="tab" tabindex="-1">
                         Services</button>
                 </li>
                 @endCan
                 @can('Airline Reports')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
                             data-bs-toggle="tab" id="report_tab" href="#tabreports" aria-selected="false" role="tab" tabindex="-1">
                         Reports
                     </button>
                 </li>
                 @endCan
-              
+
+                <li class="nav-item-inner px-0" role="presentation">
+                    <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
+                            data-bs-toggle="tab" id="other_operator" href="#other_operator_tab" aria-selected="false" role="tab" tabindex="-1">
+                        Other Operators
+                    </button>
+                </li>
+
+
             </ul>
         </div>
 
@@ -52,6 +116,11 @@
             <div class="tab-pane fade tableStandard" id="tabreports" role="tabpanel" aria-labelledby="flightsTab-tab">
                 @include('pages.apps.airlines.partials.reports')
             </div>
+
+            <div class="tab-pane fade tableStandard" id="other_operator_tab" role="tabpanel" aria-labelledby="other_operator">
+                @include('pages.apps.airlines.partials.other_operator')
+            </div>
+
         </div>
 @push('script')
         <script>

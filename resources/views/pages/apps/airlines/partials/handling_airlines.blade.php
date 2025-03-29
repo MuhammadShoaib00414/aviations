@@ -8,7 +8,7 @@
 </div>
 @endCan
 
-<ul class="nav nav-tabs nav-line-tabs" role="tablist">
+<ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
     @can('Airline Operator')
     <li class="nav-item-inner" role="presentation">
         <a role="tab" aria-selected="true" href="#tabactype" data-bs-toggle="tab"
@@ -21,8 +21,7 @@
     @can('Airline Info')
     <li class="nav-item-inner ms-3" role="presentation">
         <a role="tab" aria-selected="false" href="#tabsubfleet" data-bs-toggle="tab" id="airline_info"
-            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-            Airline Info
+            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">Airline Info
             <span class="underline"></span>
         </a>
     </li>
@@ -30,8 +29,7 @@
     @can('Airline Service')
     <li class="nav-item-inner ms-3" role="presentation">
         <a role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" id="airline_service"
-            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-            Airline Services
+            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"> Airline Services
             <span class="underline"></span>
         </a>
     </li>
@@ -39,18 +37,13 @@
     @can('Airline Handling Airport')
     <li class="nav-item-inner ms-3" role="presentation">
         <a role="tab" aria-selected="false" href="#airline_handling_airports_tab" data-bs-toggle="tab"
-            id="airline_handling_airports"
-            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
+            id="airline_handling_airports" class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
             Airline Handling Airports
             <span class="underline"></span>
         </a>
     </li>
     @endCan
-
 </ul>
-
-
-
 <div class="tab-content mb-2">
     <div class="tab-pane fade show active" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
         @include('pages.apps.airlines.partials.airline.airline_operator')
@@ -64,7 +57,7 @@
 
     <div class="tab-pane fade" id="airline_handling_airports_tab" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="d-flex justify-content-end">
-            <div class="form-check form-switch d-flex align-items-center" style="position: absolute;top: 265px;">
+            <div class="form-check form-switch d-flex align-items-center" style="position: absolute;top: 280px;">
                 <label class="form-check-label fw-medium" for="ahaSwitch"
                     style="color: var(--bs-body-color); margin-right: 55px;">
                     Edit Airline Handling Airport
@@ -81,6 +74,7 @@
             @include('pages.apps.airlines.partials.airline.edit_airline_handling_airports')
         </div>
     </div>
+
 </div>
 <div class="modal fade" id="addairline" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -134,10 +128,18 @@
                 $("#edit_airline_handling_airports").click();
                 $("#viewAHA").css('display', 'none');
                 $('#editAHA').css('display', 'block');
+
+                setTimeout(function () {
+            $('#kt_table_edit_airline_handling_airports').DataTable().columns.adjust().responsive.recalc();
+        }, 500); // Small delay ensures visibility
             } else {
                 airline_handling_airports();
                 $("#editAHA").css('display', 'none');
                 $('#viewAHA').css('display', 'block');
+
+                setTimeout(function () {
+            $('#kt_table_handling_airline_listing').DataTable().columns.adjust().responsive.recalc();
+        }, 500);
             }
         });
 

@@ -3,28 +3,6 @@
     Payroll Hours Report
     @endsection
     <style>
-        label {
-            display: inline-block;
-            max-width: 100%;
-            margin-bottom: 5px;
-            text-align: end;
-            margin-top: 0.15rem;
-            padding-right: 8px;
-            font-weight: 500;
-        }
-
-        .input:focus~label,
-        input:valid~label,
-        select:valid~label,
-        textarea:valid~label {
-            display: inline-block !important;
-            max-width: 100% !important;
-            text-align: end !important;
-            padding-right: 8px !important;
-            font-weight: 500 !important;
-            color: black
-        }
-
         .mt-1-3 {
             margin-top: 0.35rem
         }
@@ -42,8 +20,8 @@
             <div class="row justify-content-center">
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
-                <div class="col mx-4 mt-4  ">
-                    <label class="mb-0 w-60px">Airport</label>
+                <div class="col me-4 mt-4  ">
+                    <label class="ms-2 mb-0 w-60px">Airport</label>
                     <select class="input  rounded h-25px">
                         <option>FRA | EDDF</option>
                         <option>HAM | EDDH</option>
@@ -140,8 +118,8 @@
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
-            <div class="d-flex justify-content-end exportBtns pe-lg-8">
-                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+            <div class="d-flex justify-content-end exportBtns">
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
@@ -166,38 +144,6 @@
                             PDF</a>
                     </div>
                 </div>
-                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-filter fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Filters
-                    </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
-                        <div class="px-7 py-5">
-                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                        </div>
-                        <div class="separator border-gray-200"></div>
-                        <div class="px-7 py-5">
-                            <section class="mb-10">
-                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
-                                        <option selected="" value="Y">Online</option>
-                                        <option value="N">Offline</option>&gt;
-                                    </select>
-                                </div>
-                            </section>
-
-                            <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
@@ -205,17 +151,17 @@
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
             <thead class="text-center">
                 <tr>
-                    <th nowrap="nowrap" class="px-5">Staff No</th>
-                    <th class="px-5" nowrap="nowrap">First Name</th>
-                    <th nowrap="nowrap" class="px-5">Last Name</th>
-                    <th class="px-5" nowrap="nowrap">Base</th>
-                    <th nowrap="nowrap" class="px-5">Cost Centter</th>
-                    <th class="px-5" nowrap="nowrap">Company</th>
-                    <th class="px-5" nowrap="nowrap">Works Type</th>
-                    <th class="px-5" nowrap="nowrap">Total Hours</th>
-                    <th nowrap="nowrap" class="px-5">Night Shift (NS)</th>
-                    <th class="px-5" nowrap="nowrap">Weekend (WE)</th>
-                    <th class="px-5" nowrap="nowrap">Public Holiday (PH)</th>
+                    <th nowrap="nowrap" class="px-5 align-middle">No</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">First Name</th>
+                    <th nowrap="nowrap" class="px-5 align-middle">Last Name</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Base</th>
+                    <th nowrap="nowrap" class="px-5 align-middle">Cost Centter</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Company</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Works Type</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Total Hours</th>
+                    <th nowrap="nowrap" class="px-5 align-middle">Night Shift (NS)</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Weekend (WE)</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Public Holiday (PH)</th>
 
 
 

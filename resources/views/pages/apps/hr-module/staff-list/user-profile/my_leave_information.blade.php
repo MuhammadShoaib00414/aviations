@@ -5,19 +5,19 @@
                 <thead>
                 <tr>
                     @if (\Auth::user()->type != 'employee')
-                        <th class="px-4 text-nowrap py-1">{{ __('Employee') }}</th>
+                        <th class="px-4 align-middle text-nowrap py-1">{{ __('Employee') }}</th>
                     @endif
-                    <th class="px-4 py-1">{{ __('Notes') }}</th>
-                    <th class="px-4 py-1 text-nowrap">{{ __('Status') }}</th>
-                    <th class="px-4 py-1 text-nowrap">{{ __('Leave Type') }}</th>
-                    <th class="px-4 py-1 text-nowrap">{{ __('Total Days') }}</th>
-                    <th class="px-4 py-1 text-nowrap">{{ __('Applied On') }}</th>
-                    <th class="px-4 py-1 text-nowrap">{{ __('Start Date') }}</th>
-                    <th class="px-4 py-1 text-nowrap">{{ __('End Date') }}</th>
-                    <th class="px-4 py-1 text-nowrap">{{ __('Document') }}</th>
-                    <th class="px-4 py-1 text-nowrap">{{ __('Leave Reason') }}</th>
-                    <th class="px-4 py-1 text-nowrap">{{ __('Last Update') }}</th>
-                    <th class="px-4 py-1 text-nowrap" width="200px">{{ __('Action') }}</th>
+                    <th class="px-4 align-middle py-1">{{ __('Notes') }}</th>
+                    <th class="px-4 align-middle py-1 text-nowrap">{{ __('Status') }}</th>
+                    <th class="px-4 align-middle py-1 text-nowrap">{{ __('Leave Type') }}</th>
+                    <th class="px-4 align-middle py-1 text-nowrap">{{ __('Total Days') }}</th>
+                    <th class="px-4 align-middle py-1 text-nowrap">{{ __('Applied On') }}</th>
+                    <th class="px-4 align-middle py-1 text-nowrap">{{ __('Start Date') }}</th>
+                    <th class="px-4 align-middle py-1 text-nowrap">{{ __('End Date') }}</th>
+                    <th class="px-4 align-middle py-1 text-nowrap">{{ __('Document') }}</th>
+                    <th class="px-4 align-middle py-1 text-nowrap">{{ __('Leave Reason') }}</th>
+                    <th class="px-4 align-middle py-1 text-nowrap">{{ __('Last Update') }}</th>
+                    <th class="px-4 align-middle py-1 text-nowrap" width="200px">{{ __('Action') }}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -604,7 +604,7 @@
                                     'label-warning-ActStaff text-center text-light rounded w-75px';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn bg-info text-center text-light rounded w-115px fs-8';
                             } else if (detail.status === 'Declined') {
                                 statusClass =
                                     'action-btn bg-danger text-center text-light rounded w-75px fs-8';

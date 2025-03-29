@@ -6,7 +6,6 @@
     @push('styles')
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <style>
-
             label {
                 display: inline-block;
                 max-width: 100%;
@@ -14,7 +13,6 @@
                 margin-top: 0.15rem;
                 font-weight: 500;
             }
-
             .input:focus~label,
             input:valid~label,
             select:valid~label,
@@ -106,65 +104,67 @@
     <div class="card my-2">
         <form action="javascript:void(0)" id="searchForm">
             <div class="card-body py-3 px-5">
-                <div class="row justify-content-center">
+                <div class="row">
                     <h4 class="text-muted">Filter Criteria</h4>
                     <hr class="m-0">
-                    <div class="col col-md-3 mx-4 mt-4 ">
-                        <label class="mb-0 w-60px" for="airline_id">Airline</label>
-                        <select name="airline_id" multiple id="airline_id" class="multiselect">
-                            @if (isset($airlines) && count($airlines) > 0)
-                                @foreach ($airlines as $airline)
-                                    <option {{ in_array($airline->id, $airlineIds) ? 'selected' : '' }}
-                                        value="{{ $airline->id }}"><span>{{ $airline->icao }}</span> |
-                                        <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
-                                        {{ $airline->name }}
-                                    </option>
-                                @endforeach
-                            @endif
+                    <div class="col-lg-2 col-sm-6 mt-4 ">
+                        <label class="mb-0 ps-2 w-60px" for="airline_id">Airline</label>
+                        <select autocomplete="off" class="input rounded" name="airline_id" data-close-on-select="false"
+                            data-placeholder="Select Airline" data-allow-clear="true" id="airline_id"
+                            multiple="multiple">
+                            <option value="select-all" class="airline-option">select all</option>
+                            @foreach ($airlines as $airline)
+                                <option value="{{ $airline->id }}" class="airline-option"
+                                    data-icao="{{ $airline->icao }}"
+                                    data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                    <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                    <span>{{ $airline->icao }}</span> | {{ $airline->name }}
+                                </option>
+                            @endforeach
                         </select>
                     </div>
 
-                    <div class="col col-md-2 mx-4 mt-4  ">
-                        <label class="mb-0 w-60px" for="airport_id">Airport</label>
-                        <select name="airport_id" multiple id="airport_id" class="multiselect">
-                            @if (isset($airports) && count($airports) > 0)
-                                @foreach ($airports as $airport)
-                                    <option {{ in_array($airport->id, $airportIds) ? 'selected' : '' }}
-                                        value="{{ $airport->id }}"><span>{{ $airport->icao_code ?? 'X' }}</span> |
-                                        <span>{{ $airport->iata_code ?? 'X' }}</span>
-                                    </option>
-                                @endforeach
-                            @endif
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-7">
+                        <label class="mb-0 ps-2 w-60px" for="airport_id">Airport</label>
+                        <select class="input rounded h-25px" id="airport_id" name="airport_id"
+                            data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
+                            multiple="multiple">
+                            <option value="select-all">Select All</option>
+                            @foreach ($airports as $airport)
+                                <option value="{{ $airport->id }}" data-icao="{{ $airport->icao_code }}"
+                                    data-iata="{{ $airport->iata_code }}">
+                                    {{ $airport->icao_code }} | {{ $airport->iata_code }}
+                                </option>
+                            @endforeach
                         </select>
                     </div>
-
-                    <div class="col mx-4 mt-4 col-md-2">
+                    <div class="col-lg-2 col-sm-6 mt-4 col-md-2">
                         <div>
-                            <label class=" fs-7 ms-3 mb-0 mt-1 ms-7" for="flight_no">Flight Number</label>
+                            <label class=" fs-7 ms-3 mb-0 mt-1 ms-9" for="flight_no">Flight Number</label>
                         </div>
                         <div class="d-flex">
-                            <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                            <input class="form-check-input w-17px h-15px mt-1-3 me-3" type="radio">
 
-                            <select name="flight_no" multiple id="flight_no" class="multiselect">
+                            <select name="flight_no" multiple id="flight_no" class="multiselect ms-2">
                                 <option value="">Select</option>
                             </select>
 
                         </div>
                     </div>
 
-                    <div class="col mx-4 mt-4 ">
+                    <div class="col-lg-2 col-sm-6 mt-4">
                         <div>
-                            <label class=" fs-7 my-0 ms-7" for="start_date">From</label>
+                            <label class=" fs-7 my-0 ms-9" for="start_date">From</label>
                         </div>
                         <div class="d-flex">
-                            <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                            <input id="start_date" name="start_date" class="datepicker  input  rounded h-25px ms-2  "
+                            <input class="form-check-input w-17px h-15px mt-1-3 me-2" type="radio">
+                            <input id="start_date" name="start_date" class="datepicker  input  rounded h-25px"
                                 value="{{ $startDate ?? date('Y-m-d') }}">
                         </div>
                     </div>
 
-                    <div class="col mx-4 mt-4   ">
-                        <label class="my-0" for="end_date">To </label>
+                    <div class="col-lg-2 col-sm-6 mt-4 ps-lg-7">
+                        <label class="my-0 ps-2" for="end_date">To </label>
                         <input id="end_date" name="end_date" class="datepicker input  rounded h-25px"
                             value="{{ $endDate ?? date('Y-m-d') }}">
                     </div>
@@ -193,14 +193,14 @@
             <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active "
                         data-bs-toggle="tab" href="#flights" aria-selected="true" role="tab" tabindex="-1">
                         Flights</button>
                 </li>
                 @can('Flights Messages View')
                     <li class="nav-item-inner px-0" role="presentation">
                         <button
-                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
                             data-bs-toggle="tab" href="#flightMessagesTab" aria-selected="false" role="tab"
                             tabindex="-1"> Flight Messages</button>
                     </li>
@@ -210,7 +210,7 @@
             <div class="tab-content">
                 <div class="tab-pane show active" id="flights" role="tabpanel">
 
-                    <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+                    <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
                         <li class="nav-item-inner ms-2" role="presentation">
                             <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative active"
                                 role="tab" aria-selected="false" href="#allFlightsTab" data-bs-toggle="tab"
@@ -244,10 +244,9 @@
                         <div class="tab-pane fade show active bg-color-white  w-100" id="allFlightsTab">
                             <div class="row">
                                 <div class="col-12 mt-1 mb-0">
-                                    <div class="d-flex justify-content-end exportBtns">
-                                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                            fdprocessedid="4xjyo5">
+                                    <div class="d-flex justify-content-end exportBtns mt-1">
+                                        <button type="button" class="btn btn-primary btn-sm w-95px"
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-up fs-2">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
@@ -258,63 +257,20 @@
                                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                                             data-kt-menu="true">
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy
-                                                    to clipboard</a>
+                                                <button class="menu-link px-3 tableExportBtns copyToClipboard1">Copy to
+                                                    Clipboard</button>
                                             </div>
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3"
-                                                    data-kt-export="excel">Export as Excel</a>
+                                                <button class="menu-link px-3 tableExportBtns exportExcel1">Export to
+                                                    Excel</button>
                                             </div>
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export
-                                                    as CSV</a>
+                                                <button class="menu-link px-3 tableExportBtns exportCsv1">Export to
+                                                    CSV</button>
                                             </div>
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export
-                                                    as PDF</a>
-                                            </div>
-                                        </div>
-                                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                        <div data-kt-docs-table-toolbar="base">
-                                            <button type="button" class="btn btn-primary btn-sm w-95px"
-                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                                fdprocessedid="fiq64q">
-                                                <i class="ki-duotone ki-filter fs-2">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                                Filters
-                                            </button>
-                                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                                data-kt-menu="true" id="kt-toolbar-filter">
-                                                <div class="px-7 py-5">
-                                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                                </div>
-                                                <div class="separator border-gray-200"></div>
-                                                <div class="px-7 py-5">
-                                                    <section class="mb-10">
-                                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                            <select
-                                                                class="form-select form-select-sm form-select-solid"
-                                                                name="filter_status" id="filter_status">
-
-                                                                <option selected="" value="Y">Online</option>
-                                                                <option value="N">Offline</option>&gt;
-                                                            </select>
-                                                        </div>
-                                                    </section>
-
-                                                    <div class="d-flex justify-content-end">
-                                                        <button
-                                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                            data-kt-menu-dismiss="true"
-                                                            data-kt-docs-table-filter="reset">Reset</button>
-                                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                            data-kt-menu-dismiss="true"
-                                                            data-kt-docs-table-filter="filter">Apply</button>
-                                                    </div>
-                                                </div>
+                                                <button class="menu-link px-3 tableExportBtns exportPdf1">Export to
+                                                    PDF</button>
                                             </div>
                                         </div>
                                     </div>
@@ -363,10 +319,9 @@
                         <div class="tab-pane fade show  bg-color-white  w-100" id="departureTab">
                             <div class="row">
                                 <div class="col-12 mt-1 mb-0">
-                                    <div class="d-flex justify-content-end exportBtns">
-                                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                            fdprocessedid="4xjyo5">
+                                    <div class="d-flex justify-content-end exportBtns mt-1">
+                                        <button type="button" class="btn btn-primary btn-sm w-95px"
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-up fs-2">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
@@ -377,63 +332,20 @@
                                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                                             data-kt-menu="true">
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy
-                                                    to clipboard</a>
+                                                <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
+                                                    Clipboard</button>
                                             </div>
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3"
-                                                    data-kt-export="excel">Export as Excel</a>
+                                                <button class="menu-link px-3 tableExportBtns exportExcel2">Export to
+                                                    Excel</button>
                                             </div>
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export
-                                                    as CSV</a>
+                                                <button class="menu-link px-3 tableExportBtns exportCsv2">Export to
+                                                    CSV</button>
                                             </div>
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export
-                                                    as PDF</a>
-                                            </div>
-                                        </div>
-                                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                        <div data-kt-docs-table-toolbar="base">
-                                            <button type="button" class="btn btn-primary btn-sm w-95px"
-                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                                fdprocessedid="fiq64q">
-                                                <i class="ki-duotone ki-filter fs-2">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                                Filters
-                                            </button>
-                                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                                data-kt-menu="true" id="kt-toolbar-filter">
-                                                <div class="px-7 py-5">
-                                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                                </div>
-                                                <div class="separator border-gray-200"></div>
-                                                <div class="px-7 py-5">
-                                                    <section class="mb-10">
-                                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                            <select
-                                                                class="form-select form-select-sm form-select-solid"
-                                                                name="filter_status" id="filter_status">
-
-                                                                <option selected="" value="Y">Online</option>
-                                                                <option value="N">Offline</option>&gt;
-                                                            </select>
-                                                        </div>
-                                                    </section>
-
-                                                    <div class="d-flex justify-content-end">
-                                                        <button
-                                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                            data-kt-menu-dismiss="true"
-                                                            data-kt-docs-table-filter="reset">Reset</button>
-                                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                            data-kt-menu-dismiss="true"
-                                                            data-kt-docs-table-filter="filter">Apply</button>
-                                                    </div>
-                                                </div>
+                                                <button class="menu-link px-3 tableExportBtns exportPdf2">Export to
+                                                    PDF</button>
                                             </div>
                                         </div>
                                     </div>
@@ -482,10 +394,9 @@
                         <div class="tab-pane fade show bg-color-white  w-100" id="arrivalTab">
                             <div class="row">
                                 <div class="col-12 mt-1 mb-0">
-                                    <div class="d-flex justify-content-end exportBtns">
-                                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                            fdprocessedid="4xjyo5">
+                                    <div class="d-flex justify-content-end exportBtns mt-1">
+                                        <button type="button" class="btn btn-primary btn-sm w-95px"
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-up fs-2">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
@@ -496,63 +407,20 @@
                                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                                             data-kt-menu="true">
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy
-                                                    to clipboard</a>
+                                                <button class="menu-link px-3 tableExportBtns copyToClipboard3">Copy to
+                                                    Clipboard</button>
                                             </div>
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3"
-                                                    data-kt-export="excel">Export as Excel</a>
+                                                <button class="menu-link px-3 tableExportBtns exportExcel3">Export to
+                                                    Excel</button>
                                             </div>
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export
-                                                    as CSV</a>
+                                                <button class="menu-link px-3 tableExportBtns exportCsv3">Export to
+                                                    CSV</button>
                                             </div>
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export
-                                                    as PDF</a>
-                                            </div>
-                                        </div>
-                                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                        <div data-kt-docs-table-toolbar="base">
-                                            <button type="button" class="btn btn-primary btn-sm w-95px"
-                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                                fdprocessedid="fiq64q">
-                                                <i class="ki-duotone ki-filter fs-2">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                                Filters
-                                            </button>
-                                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                                data-kt-menu="true" id="kt-toolbar-filter">
-                                                <div class="px-7 py-5">
-                                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                                </div>
-                                                <div class="separator border-gray-200"></div>
-                                                <div class="px-7 py-5">
-                                                    <section class="mb-10">
-                                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                            <select
-                                                                class="form-select form-select-sm form-select-solid"
-                                                                name="filter_status" id="filter_status">
-
-                                                                <option selected="" value="Y">Online</option>
-                                                                <option value="N">Offline</option>&gt;
-                                                            </select>
-                                                        </div>
-                                                    </section>
-
-                                                    <div class="d-flex justify-content-end">
-                                                        <button
-                                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                            data-kt-menu-dismiss="true"
-                                                            data-kt-docs-table-filter="reset">Reset</button>
-                                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                            data-kt-menu-dismiss="true"
-                                                            data-kt-docs-table-filter="filter">Apply</button>
-                                                    </div>
-                                                </div>
+                                                <button class="menu-link px-3 tableExportBtns exportPdf3">Export to
+                                                    PDF</button>
                                             </div>
                                         </div>
                                     </div>
@@ -604,10 +472,9 @@
                 <div class="tab-pane" id="flightMessagesTab" role="tabpanel">
                     <div class="row">
                         <div class="col-12 mt-1 mb-0">
-                            <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                    fdprocessedid="4xjyo5">
+                            <div class="d-flex justify-content-end exportBtns mt-1">
+                                <button type="button" class="btn btn-primary btn-sm w-95px"
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -618,63 +485,20 @@
                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                                     data-kt-menu="true">
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy
-                                            to clipboard</a>
+                                        <button class="menu-link px-3 tableExportBtns copyToClipboard4">Copy to
+                                            Clipboard</button>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3"
-                                            data-kt-export="excel">Export as Excel</a>
+                                        <button class="menu-link px-3 tableExportBtns exportExcel4">Export to
+                                            Excel</button>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export
-                                            as CSV</a>
+                                        <button class="menu-link px-3 tableExportBtns exportCsv4">Export to
+                                            CSV</button>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export
-                                            as PDF</a>
-                                    </div>
-                                </div>
-                                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm w-95px"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                        fdprocessedid="fiq64q">
-                                        <i class="ki-duotone ki-filter fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                        Filters
-                                    </button>
-                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                        data-kt-menu="true" id="kt-toolbar-filter">
-                                        <div class="px-7 py-5">
-                                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                        </div>
-                                        <div class="separator border-gray-200"></div>
-                                        <div class="px-7 py-5">
-                                            <section class="mb-10">
-                                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                    <select
-                                                        class="form-select form-select-sm form-select-solid"
-                                                        name="filter_status" id="filter_status">
-
-                                                        <option selected="" value="Y">Online</option>
-                                                        <option value="N">Offline</option>&gt;
-                                                    </select>
-                                                </div>
-                                            </section>
-
-                                            <div class="d-flex justify-content-end">
-                                                <button
-                                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="reset">Reset</button>
-                                                <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="filter">Apply</button>
-                                            </div>
-                                        </div>
+                                        <button class="menu-link px-3 tableExportBtns exportPdf4">Export to
+                                            PDF</button>
                                     </div>
                                 </div>
                             </div>
@@ -730,6 +554,130 @@
     @push('scripts')
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
+            $('#airport_id').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatAirportOption,
+                templateSelection: formatAirportSelection,
+                closeOnSelect: false
+            });
+
+            function formatAirportOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "Select All") {
+                    return $('<div class="airport-option">Select All</div>');
+                } else {
+                    return $(
+                        '<div class="airport-option">' +
+                        '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                        '</span> | ' +
+                        '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                        '</div>'
+                    );
+                }
+            }
+
+
+            function formatAirportSelection(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "Select All") {
+                    return "Select All";
+                } else {
+                    return option.element.dataset.iata + ' | ' + option.element.dataset.icao; // Display ICAO | IATA
+                }
+            }
+
+
+            $('#airport_id').on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                        true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+
+
+            $('#airport_id').on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.val()?.length || 0;
+                const allSelected = selectedOptions === allOptions.length;
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("Unselect All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                }
+            });
+
+
+
+            $('#airline_id').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatAirlineOption,
+                templateSelection: formatAirlineOption,
+                closeOnSelect: false
+            });
+
+            function formatAirlineOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "select all") {
+                    var $option = $('<div class="airline-option">Select All</div>');
+                } else {
+                    var $option = $(
+                        '<div class="airline-option">' +
+                        '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                        '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                        option.text.split('|')[2].trim() +
+                        '</div>'
+                    );
+                }
+                return $option;
+            }
+
+            $('#airline_id').on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                    console.log(selectedValue)
+                }
+            });
+
+            $('#airline_id').on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.val()?.length || 0;
+                const allSelected = selectedOptions === allOptions.length;
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                }
+            });
+
             jQuery(document).ready(function() {
                 var baseUrl = "{{ asset('') }}";
 
@@ -836,12 +784,16 @@
                 loadFlights();
 
                 var flightColumns = [{
-                        "data": null,
-                        "title": "Airline",
-                        className: "p-2 text-center",
-                        "render": function(data) {
-                            var url = "/storage/airline_img/" + data.logo;
-                            return "<img class='w-65px mh-21px' src='" + url + "' alt='Airline Logo'/>";
+                    "data": null,
+        "title": "Airline",
+        className: "p-2 text-center",
+        "render": function (data) {
+            var url = "/storage/airline_img/" + data.logo;
+            var airlineUrl = "/admin/airline-list?id=" + data.id + "&mode=edit"; // Adjust as needed
+
+            return '<a target="_blank" href="' + airlineUrl + '">' +
+                   '<img class="w-75px mh-35px" src="' + url + '" alt="Airline Logo"/>' +
+                   '</a>';
                         }
                     },
                     {
@@ -1010,6 +962,44 @@
                                 fixedColumns: {
                                     leftColumns: 2,
                                 },
+                                buttons: [{
+                                        extend: 'excelHtml5',
+                                        title: () => "Flight-Tracker-Departure",
+                                        filename: 'Flight-Tracker-Departure_' + new Date().toISOString()
+                                            .slice(0,
+                                                10),
+                                        exportOptions: {
+                                            columns: ':visible' // Export only visible columns
+                                        }
+                                    },
+                                    {
+                                        extend: 'csvHtml5',
+                                        text: 'CSV',
+                                        title: () => "Flight-Tracker-Departure"
+                                    },
+                                    {
+                                        extend: 'pdfHtml5',
+                                        title: () => "Flight-Tracker-Departure",
+                                        orientation: 'landscape',
+                                        pageSize: 'A2',
+                                        customize: (doc) => {
+                                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                            doc.content[1].layout = {
+                                                hLineWidth: () => 0.5,
+                                                vLineWidth: () => 0.1,
+                                                paddingLeft: () => 4,
+                                                paddingRight: () => 4
+                                            };
+                                        }
+                                    },
+                                    {
+                                        extend: 'copyHtml5', // Add Copy Button
+                                        text: 'Copy to Clipboard', // Customize button text
+                                        exportOptions: {
+                                            columns: ':visible' // Export only visible columns
+                                        }
+                                    }
+                                ],
                                 processing: true,
                                 searching: true,
                                 paging: true,
@@ -1022,7 +1012,25 @@
                                 fixedHeader: true,
                                 columns: flightColumns
                             });
+                            // Export to CSV
+                            $('.exportCsv2').on('click', function() {
+                                table_1.button('.buttons-csv').trigger(); // Trigger CSV export
+                            });
 
+                            // Export to Excel
+                            $('.exportExcel2').on('click', function() {
+                                table_1.button('.buttons-excel').trigger(); // Trigger Excel export
+                            });
+
+                            // Export to PDF
+                            $('.exportPdf2').on('click', function() {
+                                table_1.button('.buttons-pdf').trigger(); // Trigger PDF export
+                            });
+
+                            // Trigger Copy to Clipboard
+                            $('.copyToClipboard2').on('click', function() {
+                                table_1.button('.buttons-copy').trigger();
+                            });
                             $('#mySearchButtonDeparture').on('keyup', function() {
                                 table_1.search($('#mySearchButtonDeparture').val()).draw();
                             });
@@ -1045,9 +1053,66 @@
                                     [10, 25, 50, 100, 500, -1],
                                     [10, 25, 50, 100, 500, "All"]
                                 ],
+                                buttons: [{
+                                        extend: 'excelHtml5',
+                                        title: () => "Flight-Tracker-Arrival",
+                                        filename: 'Flight-Tracker-Arrival_' + new Date().toISOString()
+                                            .slice(0,
+                                                10),
+                                        exportOptions: {
+                                            columns: ':visible' // Export only visible columns
+                                        }
+                                    },
+                                    {
+                                        extend: 'csvHtml5',
+                                        text: 'CSV',
+                                        title: () => "Flight-Tracker-Arrival"
+                                    },
+                                    {
+                                        extend: 'pdfHtml5',
+                                        title: () => "Flight-Tracker-Arrival",
+                                        orientation: 'landscape',
+                                        pageSize: 'A2',
+                                        customize: (doc) => {
+                                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                            doc.content[1].layout = {
+                                                hLineWidth: () => 0.5,
+                                                vLineWidth: () => 0.1,
+                                                paddingLeft: () => 4,
+                                                paddingRight: () => 4
+                                            };
+                                        }
+                                    },
+                                    {
+                                        extend: 'copyHtml5', // Add Copy Button
+                                        text: 'Copy to Clipboard', // Customize button text
+                                        exportOptions: {
+                                            columns: ':visible' // Export only visible columns
+                                        }
+                                    }
+                                ],
                                 dom: 'lfrtip',
                                 fixedHeader: true,
                                 columns: flightColumns
+                            });
+                            // Export to CSV
+                            $('.exportCsv3').on('click', function() {
+                                table_2.button('.buttons-csv').trigger(); // Trigger CSV export
+                            });
+
+                            // Export to Excel
+                            $('.exportExcel3').on('click', function() {
+                                table_2.button('.buttons-excel').trigger(); // Trigger Excel export
+                            });
+
+                            // Export to PDF
+                            $('.exportPdf3').on('click', function() {
+                                table_2.button('.buttons-pdf').trigger(); // Trigger PDF export
+                            });
+
+                            // Trigger Copy to Clipboard
+                            $('.copyToClipboard3').on('click', function() {
+                                table_2.button('.buttons-copy').trigger();
                             });
                             $('#mySearchButtonArrival').on('keyup', function() {
                                 table_2.search($('#mySearchButtonArrival').val()).draw();
@@ -1072,9 +1137,66 @@
                                     [10, 25, 50, 100, 500, -1],
                                     [10, 25, 50, 100, 500, "All"]
                                 ],
+                                buttons: [{
+                                        extend: 'excelHtml5',
+                                        title: () => "Flight-Tracker-All",
+                                        filename: 'Flight-Tracker-All_' + new Date().toISOString()
+                                            .slice(0,
+                                                10),
+                                        exportOptions: {
+                                            columns: ':visible' // Export only visible columns
+                                        }
+                                    },
+                                    {
+                                        extend: 'csvHtml5',
+                                        text: 'CSV',
+                                        title: () => "Flight-Tracker-All"
+                                    },
+                                    {
+                                        extend: 'pdfHtml5',
+                                        title: () => "Flight-Tracker-All",
+                                        orientation: 'landscape',
+                                        pageSize: 'A2',
+                                        customize: (doc) => {
+                                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                            doc.content[1].layout = {
+                                                hLineWidth: () => 0.5,
+                                                vLineWidth: () => 0.1,
+                                                paddingLeft: () => 4,
+                                                paddingRight: () => 4
+                                            };
+                                        }
+                                    },
+                                    {
+                                        extend: 'copyHtml5', // Add Copy Button
+                                        text: 'Copy to Clipboard', // Customize button text
+                                        exportOptions: {
+                                            columns: ':visible' // Export only visible columns
+                                        }
+                                    }
+                                ],
                                 dom: 'lfrtip',
                                 fixedHeader: true,
                                 columns: flightColumns
+                            });
+                            // Export to CSV
+                            $('.exportCsv1').on('click', function() {
+                                table_3.button('.buttons-csv').trigger(); // Trigger CSV export
+                            });
+
+                            // Export to Excel
+                            $('.exportExcel1').on('click', function() {
+                                table_3.button('.buttons-excel').trigger(); // Trigger Excel export
+                            });
+
+                            // Export to PDF
+                            $('.exportPdf1').on('click', function() {
+                                table_3.button('.buttons-pdf').trigger(); // Trigger PDF export
+                            });
+
+                            // Trigger Copy to Clipboard
+                            $('.copyToClipboard1').on('click', function() {
+                                table_3.button('.buttons-copy').trigger();
                             });
                             $('#mySearchButtonAllFlights').on('keyup', function() {
                                 table_3.search($('#mySearchButtonAllFlights').val()).draw();
@@ -1124,6 +1246,43 @@
                             fixedColumns: {
                                 leftColumns: 2,
                             },
+                            buttons: [{
+                                    extend: 'excelHtml5',
+                                    title: () => "Flight-Messages",
+                                    filename: 'Flight-Messages_' + new Date().toISOString().slice(0,
+                                        10),
+                                    exportOptions: {
+                                        columns: ':visible' // Export only visible columns
+                                    }
+                                },
+                                {
+                                    extend: 'csvHtml5',
+                                    text: 'CSV',
+                                    title: () => "Flight-Messages"
+                                },
+                                {
+                                    extend: 'pdfHtml5',
+                                    title: () => "Flight-Messages",
+                                    orientation: 'landscape',
+                                    pageSize: 'A2',
+                                    customize: (doc) => {
+                                        doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                        doc.content[1].layout = {
+                                            hLineWidth: () => 0.5,
+                                            vLineWidth: () => 0.1,
+                                            paddingLeft: () => 4,
+                                            paddingRight: () => 4
+                                        };
+                                    }
+                                },
+                                {
+                                    extend: 'copyHtml5', // Add Copy Button
+                                    text: 'Copy to Clipboard', // Customize button text
+                                    exportOptions: {
+                                        columns: ':visible' // Export only visible columns
+                                    }
+                                }
+                            ],
                             processing: true,
                             searching: true,
                             paging: true,
@@ -1246,6 +1405,25 @@
                                     }
                                 },
                             ]
+                        });
+                        // Export to CSV
+                        $('.exportCsv4').on('click', function() {
+                            table.button('.buttons-csv').trigger(); // Trigger CSV export
+                        });
+
+                        // Export to Excel
+                        $('.exportExcel4').on('click', function() {
+                            table.button('.buttons-excel').trigger(); // Trigger Excel export
+                        });
+
+                        // Export to PDF
+                        $('.exportPdf4').on('click', function() {
+                            table.button('.buttons-pdf').trigger(); // Trigger PDF export
+                        });
+
+                        // Trigger Copy to Clipboard
+                        $('.copyToClipboard4').on('click', function() {
+                            table.button('.buttons-copy').trigger();
                         });
                         $('#mySearchButtonMessages').on('keyup', function() {
                             table.search($('#mySearchButtonMessages').val()).draw();

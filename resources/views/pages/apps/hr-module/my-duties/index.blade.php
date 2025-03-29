@@ -13,7 +13,7 @@
         </div>
     </div>
     <form method="GET" action="{{ url('/hr/my-duties') }}">
-        <div class="row ps-2 mt-3">
+        <div class="row ps-lg-7 mt-3">
             <div class="col-lg-2 col-sm-6 d-flex">
                 <div class="w-60px mt-2">From</div>
                 <div class="input-group mt-2">
@@ -31,9 +31,9 @@
             <div class="col-lg-2 col-sm-6">
                 <button type="submit" class="submitButton h-25px" fdprocessedid="1m7a86">Submit</button>
             </div>
-            <div class="col-sm-6 mt-1 pe-0">
+            <div class="col-sm-6 mt-1">
                 <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm  me-2" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-exit-up fs-2">
                             <span class="path1"></span>
@@ -61,14 +61,13 @@
                                 PDF</a>
                         </div>
                     </div>
-                    <div id="kt_datatable_export_buttons" class="d-none"></div>
                 </div>
             </div>
         </div>
     </form>
     <div class="table-responsive">
-        <table id="myDutyTable" class="table mt-4 tableStandard" id="">
-            <thead class="text-center">
+        <table id="myDutyTable" class="table mt-4 tableStandard" >
+            <thead class="text-center h-25px">
                 <tr>
                     <th class="px-5 align-middle align-middle text-center w-1" rowspan="2">No.</th>
                     <th class="px-5 align-middle" scope="col" rowspan="2">Details</th>
@@ -85,8 +84,8 @@
                     <th class="px-5 align-middle" scope="col" rowspan="2">Actions</th>
                 </tr>
                 <tr>
-                    <th>From</th>
-                    <th> To</th>
+                    <th class="px-5">From</th>
+                    <th class="px-5">To</th>
                 </tr>
             </thead>
             <tbody>
@@ -117,7 +116,17 @@
 
                         $rosterService = $rosEmployee->rosterService;
 
-                        $slaService = $rosterService->slaService;
+                        if ($rosterService) {
+                            $slaService = $rosterService->slaService;
+
+                            if ($slaService) {
+                                $turnaround_service = $slaService->turnaround_service ?? null;
+                                $departure_service = $slaService->departure_service ?? null;
+                                $arrival_service = $slaService->arrival_service ?? null;
+                            }
+                        }
+
+
 
                         $flight = $rosterService->flight;
 
@@ -136,7 +145,7 @@
                             $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
                             $airline_icao_codes_str = $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name;
                         } else {
-                            $flight_info = 'N/A';
+                            $flight_info = '';
                             $departureAirport = 'N/A';
                             $arrivalAirport = 'N/A';
                             $airline_icao_codes_str = '-';
@@ -144,12 +153,18 @@
 
                         //office Duty Airline
                         $offAirline = \App\Models\HRM\Airline::where('id', $rosEmployee->airline_id)->first();
-                        $offAirline_icao_codes_str =
-                            ($offAirline->iata ?? '-') .
-                            ' | ' .
-                            ($offAirline->icao ?? '-') .
-                            ' | ' .
-                            ($offAirline->name ?? '-');
+
+
+                        $offAirline_icao_codes = array_filter([
+                            $offAirline->iata ?? null,
+                            $offAirline->icao ?? null,
+                            $offAirline->name ?? null
+                        ]);
+
+                        $offAirline_icao_codes_str = !empty($offAirline_icao_codes)
+                            ? implode(' | ', $offAirline_icao_codes)
+                            : '-';
+
 
                         // Show Break Time
                         $breaks = \App\Models\HRM\StaffBreak::where(
@@ -166,22 +181,23 @@
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         @if ($roster->type == 1)
-                            <td>{{ $flight_info }} {{ $departureAirport->iata_code }} -
-                                {{ $arrivalAirport->iata_code }}<br>
+                            <td>{{ $flight_info }} {{ $departureAirport?->iata_code ?? ' ' }} -
+                                {{ $arrivalAirport?->iata_code ?? '' }}<br>
                                 <div class="d-flex">
-                                    @if ($slaService->turnaround_service == 1)
+                                    @if ($slaService && $slaService->turnaround_service == 1)
                                         <div
                                             class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
                                             TURNAROUND
                                         </div>
                                         {{ date('d-M-Y h:i', strtotime($flight->scheduled_departure_time)) }}
-                                    @elseif($slaService->departure_service == 1)
+                                    @elseif($slaService && $slaService->departure_service == 1)
                                         <div
                                             class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
                                             DEPARTURE
                                         </div>
-                                        {{ date('d-M-Y h:i', strtotime($flight->scheduled_departure_time)) }}
-                                    @elseif ($slaService->arrival_service == 1)
+                                        {{ $flight?->scheduled_departure_time ? date('d-M-Y h:i', strtotime($flight->scheduled_departure_time)) : '' }}
+
+                                    @elseif ($slaService && $slaService->arrival_service == 1)
                                         <div
                                             class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
                                             ARRIVAL
@@ -196,12 +212,39 @@
                         @endif
 
                         @if ($roster->type == 1)
-                            <td>{{ $airline_icao_codes_str }}</td>
+                    
+                    <td>
+                        @php
+                        $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
+                    @endphp
+                        @if ($airline)
+                            <a target="_blank" href="{{ route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit']) }}">
+                                {{ $airline_icao_codes_str }}
+                            </a>
                         @else
-                            <td>{{ $offAirline_icao_codes_str }}</td>
+                            {{ $airline_icao_codes_str }} {{-- Display text without a link if airline not found --}}
+                        @endif
+                    </td>
+                    
+                        
+                        @else
+                    
+                    <td>
+                        @php
+                        $offAirline = \App\Models\HRM\Airline::where('id', $rosEmployee->airline_id)->first();
+                    @endphp
+                        @if ($offAirline)
+                            <a target="_blank" href="{{ route('admin.airline-list.index', ['id' => $offAirline->id, 'mode' => 'edit']) }}">
+                                {{ $offAirline_icao_codes_str }}  {{-- Assuming 'icao_code' is the correct column in the database --}}
+                            </a>
+                        @else
+                            {{ $offAirline_icao_codes_str }} {{-- Display existing string if no airline found --}}
+                        @endif
+                    </td>
+                    
                         @endif
                         @if ($roster->type == 1)
-                            <td>{{ $slaService->abbr }}</td>
+                            <td>{{$slaService && $slaService->abbr }}</td>
                         @elseif($roster->type == 2)
                             <td>{{ $service_abbr }}</td>
                         @endif
@@ -239,10 +282,10 @@
                             <div class="btn-group btn-group-sm" role="group">
                                 <button class="editBtn inputBtn rounded" data-bs-toggle="modal"
                                     data-bs-target="#inputTime" data-roster-id="{{ $rosEmployee->id }}"
-                                    @if ($roster->type == 1) data-service-name="{{ $slaService->abbr }}"
-                                    data-flight-info="{{ $flight->flight_info }}"
-                                    data-departure-airport="{{ $departureAirport->iata_code }}"
-                                    data-arrival-airport="{{ $arrivalAirport->iata_code }}"
+                                    @if ($roster->type == 1) data-service-name="{{$slaService && $slaService->abbr }}"
+                                    data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
+                                    data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
+                                    data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
                                     @elseif($roster->type == 2)
                                         data-condition-name="{{ $condition_name }}"
                                     data-services-name="{{ $service_abbr }}" @endif
@@ -440,7 +483,6 @@
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     dom: 'lfrtip',
-                    fixedHeader: true,
                     fixedHeader: true,
                     scrollX: true, // Enable horizontal scrolling
                     fixedColumns: {

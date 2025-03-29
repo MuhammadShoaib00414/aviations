@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 use Rappasoft\LaravelAuthenticationLog\Traits\AuthenticationLoggable;
 use Spatie\Permission\Traits\HasRoles;
+use Spatie\Permission\Models\Role as ModelsRole;
+use Spatie\Permission\Models\Role;
 
 class User extends Authenticatable
 {
@@ -28,6 +30,7 @@ class User extends Authenticatable
         'gender',
         'dob',
         'doj',
+        'airport_id',
         'location_id',
         'work_type',
         'designated_approver',
@@ -99,6 +102,15 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'last_login_at' => 'datetime',
     ];
+    public function role()
+    {
+        return $this->hasOne(Role::class, 'name', 'type');
+    }
+
+    public function employee()
+    {
+        return $this->hasOne(Employee::class, 'user_id', 'id');
+    }
 
     public function getProfilePhotoUrlAttribute()
     {
@@ -151,6 +163,6 @@ class User extends Authenticatable
         return date($settings['site_date_format'], strtotime($date));
     }
 
-   
+
 
 }

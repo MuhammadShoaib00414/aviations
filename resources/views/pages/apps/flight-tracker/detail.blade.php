@@ -80,7 +80,7 @@
     </div>
 
     <div class="card my-2">
-        <form action="{{ route('admin.flight-tracker.index') }}" id="searchForm">
+        <form action="{{ route('occ.flight-tracker.index') }}" id="searchForm">
             <div class="card-body py-3 px-5">
                 <div class="row justify-content-center">
                     <h4 class="text-muted">Filter Criteria</h4>
@@ -250,14 +250,14 @@
             @can('Single Airline Flights View')
                 <li class="nav-item-inner" role="presentation">
                     <a role="tab" aria-selected="true" href="#tabactype" data-bs-toggle="tab"
-                        class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
+                        class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0">
                         Flight
                     </a>
                 </li>
             @endcan
             @can('Single Airline Flight Messages View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         role="tab" aria-selected="false" href="#tabmess" data-bs-toggle="tab" tabindex="-1">
                         Flight Messages
                     </a>
@@ -266,7 +266,7 @@
 
             @can('Single Airline Flight PRL View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'PRL') !!} role="tab" aria-selected="false" href="#kt_tab_pane_1"
                         data-bs-toggle="tab" tabindex="-1" id="prl_tab">PRL</a>
                 </li>
@@ -274,7 +274,7 @@
 
             @can('Single Airline Flight PNL View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'PNL') !!} role="tab" aria-selected="false" href="#kt_tab_pane_2"
                         data-bs-toggle="tab" tabindex="-1" id="pnl_tab">PNL</a>
                 </li>
@@ -282,7 +282,7 @@
 
             @can('Single Airline Flight MVT View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, ['MVT', 'MVA', 'DIV']) !!} role="tab" aria-selected="false" id="mvt_tab"
                         href="#kt_tab_pane_3" data-bs-toggle="tab" tabindex="-1">MVT</a>
                 </li>
@@ -290,7 +290,7 @@
 
             @can('Single Airline Flight LDM View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'LDM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_4"
                         data-bs-toggle="tab" tabindex="-1" id="ldm_tab">LDM</a>
                 </li>
@@ -298,7 +298,7 @@
 
             @can('Single Airline Flight LIR View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'LIR') !!} role="tab" aria-selected="false" href="#kt_tab_pane_5"
                         data-bs-toggle="tab" tabindex="-1" id="lir_tab">LIR</a>
                 </li>
@@ -306,7 +306,7 @@
 
             @can('Single Airline Flight LDS View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'LDS') !!} role="tab" aria-selected="false" href="#kt_tab_pane_6"
                         data-bs-toggle="tab" tabindex="-1" id="lds_tab">LDS</a>
                 </li>
@@ -314,7 +314,7 @@
 
             @can('Single Airline Flight NOCTOC View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'NOTOC') !!} role="tab" aria-selected="false" href="#kt_tab_pane_7"
                         data-bs-toggle="tab" tabindex="-1" id="notoc_tab">NOTOC</a>
                 </li>
@@ -322,7 +322,7 @@
 
             @can('Single Airline Flight PAL CAL View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, ['PAL', 'CAL']) !!} role="tab" aria-selected="false" href="#kt_tab_pane_9"
                         data-bs-toggle="tab" tabindex="-1" id="pal_cal_tab">PAL CAL</a>
                 </li>
@@ -330,7 +330,7 @@
 
             @can('Single Airline Flight CPM View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'CPM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_8"
                         data-bs-toggle="tab" tabindex="-1" id="cpm_tab">CPM</a>
                 </li>
@@ -338,7 +338,7 @@
 
             @can('Single Airline Flight PSM View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'PSM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_10"
                         data-bs-toggle="tab" tabindex="-1" id="psm_tab">PSM</a>
                 </li>
@@ -346,7 +346,7 @@
 
             @can('Single Airline Flight PTM View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'PTM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_11"
                         data-bs-toggle="tab" tabindex="-1" id="ptm_tab">PTM</a>
                 </li>
@@ -354,7 +354,7 @@
 
             @can('Single Airline Flight UCM View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'UCM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_12"
                         data-bs-toggle="tab" tabindex="-1" id="ucm_tab">UCM</a>
                 </li>
@@ -362,7 +362,7 @@
 
             @can('Single Airline Flight TPM View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'TPM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_13"
                         data-bs-toggle="tab" tabindex="-1" id="tpm_tab">TPM</a>
                 </li>
@@ -370,7 +370,7 @@
 
             @can('Single Airline Flight CREW View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'CREW') !!} role="tab" aria-selected="false" href="#kt_tab_pane_14"
                         data-bs-toggle="tab" tabindex="-1" id="crew_tab">CREW</a>
                 </li>
@@ -378,7 +378,7 @@
 
             @can('Single Airline Flight ACDM View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'ACDM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_17"
                         data-bs-toggle="tab" tabindex="-1" id="acdm_tab">ACDM</a>
                 </li>
@@ -386,7 +386,7 @@
 
             @can('Single Airline Flight OTHS View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'OTHS') !!} role="tab" aria-selected="false" href="#kt_tab_pane_15"
                         data-bs-toggle="tab" tabindex="-1" id="oths_tab">OTHS</a>
                 </li>
@@ -394,7 +394,7 @@
 
             @can('Single Airline Flight SOD View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         {!! check_msg_available($flight_messages, 'SOD') !!} role="tab" aria-selected="false" href="#kt_tab_pane_16"
                         data-bs-toggle="tab" tabindex="-1" id="sod_tab">SOD</a>
                 </li>
@@ -416,7 +416,7 @@
             <div class="row">
                 <div class="col-12 mt-1 mb-0">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
@@ -442,46 +442,6 @@
                             <div class="menu-item px-3">
                                 <a class="menu-link px-3" data-kt-export="pdf" id="flight_arrival_pdf">Export as
                                     PDF</a>
-                            </div>
-                        </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end" fdprocessedid="zvnjzn">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset
-                                        </button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply
-                                        </button>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -533,7 +493,7 @@
             <div class="row">
                 <div class="col-12 mt-1 mb-0">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
@@ -559,46 +519,6 @@
                             <div class="menu-item px-3">
                                 <a class="menu-link px-3" data-kt-export="pdf" id="flight_arrival_pdf">Export as
                                     PDF</a>
-                            </div>
-                        </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end" fdprocessedid="zvnjzn">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset
-                                        </button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply
-                                        </button>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -1408,7 +1328,7 @@
                         className: "p-2 text-center",
                         "render": function(data) {
                             var url = "/storage/airline_img/" + data.logo;
-                            return "<img class='w-65px mh-21px' src='" + url + "' alt='Airline Logo'/>";
+                            return "<img class='w-75px mh-35px' src='" + url + "' alt='Airline Logo'/>";
                         }
                     },
                     {

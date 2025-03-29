@@ -1,12 +1,25 @@
 <x-default-layout>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/css/select2.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/js/select2.min.js"></script>
 
     @section('title')
         Assets
     @endsection
+    <style>
+        .select2-results__options {
+            max-height: 200px;
+            /* Adjust as needed */
+            overflow-y: auto;
+        }
 
+        .modal-body {
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+    </style>
     <div id="flash-message-container">
         {!! Flasher::render() !!}
-        <!-- Initial message rendering if available -->
     </div>
 
     <div class=" d-flex align-items-start">
@@ -22,34 +35,34 @@
             <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a role="tab" aria-selected="false" href="#Staff-Assets" data-bs-toggle="tab"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
                         tabindex="-1">Staff Assets
                     </a>
                 </li>
-                <li class="nav-item-inner ms-2" role="presentation">
+                <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" href="#Equipments" data-bs-toggle="tab"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         tabindex="-1">
                         Equipments
                     </a>
                 </li>
-                {{-- <li class="nav-item-inner ms-2" role="presentation">
+                {{-- <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" href="#AllAssets" data-bs-toggle="tab"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         tabindex="-1">
                         All
                     </a>
                 </li> --}}
-                <li class="nav-item-inner ms-2" role="presentation">
+                <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" href="#AssetType" data-bs-toggle="tab"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         tabindex="-1">
                         Asset Type
                     </a>
                 </li>
-                <li class="nav-item-inner ms-2" role="presentation">
+                <li class="nav-item-inner ms-1" role="presentation">
                     <a role="tab" aria-selected="false" href="#EquipmentType" data-bs-toggle="tab"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                         tabindex="-1">
                         Equipment Type
                     </a>
@@ -58,7 +71,7 @@
         </div>
         <div class="col-lg-2 d-flex justify-content-end">
             <a href="{{ url('Admin-Inventory') }}" target="_blank">
-                <button class="submitButton w-150px" fdprocessedid="4h9q9">Asset Inventory Report</button>
+                <button class="submitButton w-150px me-0" fdprocessedid="4h9q9">Asset Inventory Report</button>
             </a>
             {{-- <a href="{{url('Admin-Inventory')}}" target="_blank">
                 <button class="submitButton submitButton-orange w-90px" fdprocessedid="4h9q9">Asset Type</button>
@@ -67,23 +80,17 @@
     </div>
     <div class="tab-content">
         <div class="tab-pane fade show active" id="Staff-Assets" role="tabpanel">
-            <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addNewAsset" id="addAsset">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Assets
-                </button>
-            </div>
-            <div class="row mt-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4"
-                            placeholder="Search">
-                    </div>
+            <div class="row">
+                <div class="add-button  col-11  col-lg-3 mt-1 text-md-start">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                        data-bs-target="#addNewAsset" id="addAsset">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add New Assets
+                    </button>
                 </div>
-                <div class="col-sm-5 mt-1 ">
+                <div class="col mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
@@ -107,55 +114,15 @@
                                 <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
                             </div>
                         </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
 
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="filter">Apply</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="assetTable">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset ID</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Type</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Name</th>
@@ -201,24 +168,18 @@
             </div>
         </div>
         <div class="tab-pane fade" id="Equipments" role="tabpanel">
-            <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addNewEquipment">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Equipment
-                </button>
-            </div>
-            <div class="row mt-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <input type="text" id="search-input-EquipTable" class="input rounded py-2 w-250px ps-4"
-                            placeholder="Search">
-                    </div>
+            <div class="row">
+                <div class="add-button  col-11  col-lg-3 mt-1 text-md-start">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addmewequip"
+                        data-bs-toggle="modal" data-bs-target="#addNewEquipment">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add New Equipment
+                    </button>
                 </div>
-                <div class="col-sm-5 mt-1 ">
+                <div class="col mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
-                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -241,72 +202,32 @@
                                 <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
                             </div>
                         </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
 
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="filter">Apply</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="EquipnmentTable">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5 w-1" rowspan="2">No</th>
-                            <th class="text-center align-middle text-nowrap px-5" colspan="13">Equipment Identification
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Equipment ID</th>
+
+                            <th class="text-center align-middle text-nowrap px-5" colspan="12">Equipment
+                                Identification
                             </th>
+                            <th colspan="4" class="text-center align-middle text-nowrap px-5">Accountability</th>
                             <th class="text-center align-middle text-nowrap px-5" colspan="5">Ownership and
                                 Location</th>
                             <th class="text-center align-middle text-nowrap px-5" colspan="4">Specifications</th>
                             <th class="text-center align-middle text-nowrap px-5" colspan="3">Financial Details
                             </th>
-                            {{-- <th class="text-center align-middle text-nowrap px-5" colspan="4">Maintenance and --}}
-                                {{-- Safety</th> --}}
-                            {{-- <th class="text-center align-middle text-nowrap px-5" colspan="3">Usage Tracking</th> --}}
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Equipment Status</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Action</th>
 
                         </tr>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5">Equipment ID</th>
                             <th class="text-center align-middle text-nowrap px-5">Equipment Type</th>
                             <th class="text-center align-middle text-nowrap px-5">Owner/Company Name</th>
                             <th class="text-center align-middle text-nowrap px-5">Equipment Name</th>
@@ -319,6 +240,10 @@
                             <th class="text-center align-middle text-nowrap px-5">Authorised By</th>
                             <th class="text-center align-middle text-nowrap px-5">Order By</th>
                             <th class="text-center align-middle text-nowrap px-5">Receive By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Department</th>
+                            <th class="text-center align-middle text-nowrap px-5">Position</th>
+                            <th class="text-center align-middle text-nowrap px-5">Employee</th>
+                            <th class="text-center align-middle text-nowrap px-5">Document</th>
                             <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
                             <th class="text-center align-middle text-nowrap px-5">Assigned Department</th>
                             <th class="text-center align-middle text-nowrap px-5">Assigned Position</th>
@@ -331,320 +256,28 @@
                             <th class="text-center align-middle text-nowrap px-5">Purchase Cost</th>
                             <th class="text-center align-middle text-nowrap px-5">Current Value</th>
                             <th class="text-center align-middle text-nowrap px-5">Asset Life Span</th>
-                            {{-- <th class="text-center align-middle text-nowrap px-5">Last Maintenance Date</th> --}}
-                            {{-- <th class="text-center align-middle text-nowrap px-5">Maintenance Schedule</th> --}}
-                            {{-- <th class="text-center align-middle text-nowrap px-5">Condition</th> --}}
-                            {{-- <th class="text-center align-middle text-nowrap px-5">Tracking Number</th> --}}
-                            {{-- <th class="text-center align-middle text-nowrap px-5">Operating Hours</th> --}}
-                            {{-- <th class="text-center align-middle text-nowrap px-5">Mileage/Usage Count</th> --}}
-                            {{-- <th class="text-center align-middle text-nowrap px-5">Fuel Consumption</th> --}}
-
                         </tr>
                     </thead>
                     <tbody>
-                    {{-- <tr>
-                    <td class="">1</td>
-                    <td class="">ASSET001</td>
-                    <td class="">Ground Support Equipment</td>
-                    <td class="">Sky Ground Services Ltd.</td>
-                    <td class="">Pushback Tug</td>
-                    <td class="">TLD TMX-150</td>
-                    <td class="">TMX15020231234</td>
-                    <td class="">REG12345TG</td>
-                    <td class="">https://example.com/asset/ASSET001</td>
-                    <td class="">2023-01-15</td>
-                    <td class="">2025-01-14</td>
-                    <td class="">Abdul Rehman Lodhi</td>
-                    <td class="">Adelina Alexandra Gutui</td>
-                    <td class="">Adelina Alexandra Gutui</td>
-                    <td class="">FRA</td>
-                    <td class="">Passenger Handling Services (PHS)</td>
-                    <td class="">Passenger Handling - Passenger Service Agent</td>
-                    <td class="">Cherish Monilio</td>
-                    <td><button class="blueBtn rounded">Upload</button></td>
-                    <td class="">2022</td>
-                    <td class="">Max Tow Weight: 150,000 lbs, Speed: 25 mph</td>
-                    <td class="">Diesel</td>
-                    <td class="">Towing Aircraft</td>
-                    <td class="">$125,000</td>
-                    <td class="">$100,000</td>
-                    <td class="">10 years</td>
-                    <td class="">2024-11-01</td>
-                    <td class="">Quarterly</td>
-                    <td class="">Good</td>
-                    <td class="">GPS enabled</td>
-                    <td class="">3,000 hrs</td>
-                    <td class="">50,000 miles</td>
-                    <td class="">15 MPG</td>
-                    <td class="">In Use</td>
-                    <td class="">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start w-45px">Edit</button>
-                            <button class="deleteBtn rounded-end w-45px">Delete</button>
-                        </div>
-                    </td>
-                </tr>  --}}
+
                     </tbody>
                 </table>
 
-            </div>
-        </div>
-        <div class="tab-pane fade" id="AllAssets" role="tabpanel">
-            <div class="row mt-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4"
-                            placeholder="Search">
-                    </div>
-                </div>
-                <div class="col-sm-5 mt-1 ">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
-                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                            </div>
-                        </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
-
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="filter">Apply</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Device Data Table -->
-            <div class="data-table table-responsive">
-                <table class="table dataTable no-footer mt-4 tableStandard">
-                    <thead>
-                        <tr>
-                            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Asset ID</th>
-                            <th class="text-center align-middle text-nowrap px-5">Asset Type</th>
-                            <th class="text-center align-middle text-nowrap px-5">Asset Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
-                            <th class="text-center align-middle text-nowrap px-5">Warranty Expiry Date</th>
-                            <th class="text-center align-middle text-nowrap px-5">Purchase Cost/Value</th>
-                            <th class="text-center align-middle text-nowrap px-5">Condition </th>
-                            <th class="text-center align-middle text-nowrap px-5">Department</th>
-                            <th class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th class="text-center align-middle text-nowrap px-5">Accountability</th>
-                            <th class="text-center align-middle text-nowrap px-5">Asset Status</th>
-                            <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
-                            <th class="text-center align-middle text-nowrap px-5">Employee Assigned to</th>
-                            <th class="text-center align-middle text-nowrap px-5">Assignment Date</th>
-                            <th class="text-center align-middle text-nowrap px-5">Usage Purpose </th>
-                            <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="">1</td>
-                            <td class="">ASSET001</td>
-                            <td class="">Ground Support Equipment</td>
-                            <td class="">Pushback Tug</td>
-                            <td class="">2023-01-15</td>
-                            <td class="">2025-01-14</td>
-                            <td class="">$125,000</td>
-                            <td class="">Good</td>
-                            <td class="">Passenger Handling Services (PHS)</td>
-                            <td class="">Passenger Handling - Passenger Service Agent</td>
-                            <td class="">Cherish Monilio</td>
-                            <td class="">In Use</td>
-                            <td class="">Cherish Monilio</td>
-                            <td class="">Max Tow</td>
-                            <td class="">2024-11-01</td>
-                            <td class=""></td>
-                            <td class="">FRA</td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">2</td>
-                            <td class="">C78901</td>
-                            <td class="">Vehicle</td>
-                            <td class="">Toyota Camry 2023</td>
-                            <td class="">2024-01-10</td>
-                            <td class="">2027-01-10</td>
-                            <td class="">$30,000</td>
-                            <td class="">New</td>
-                            <td class="">Head Office (HDQ)</td>
-                            <td class="">Director Operations</td>
-                            <td class="">Carmelio Foller</td>
-                            <td class="">In Use</td>
-                            <td class="">Carmelio Foller</td>
-                            <td class="">Pamanop Kamigo</td>
-                            <td class="">2024-12-15</td>
-                            <td class="">travel</td>
-                            <td class="">remote location</td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">3</td>
-                            <td class="">ASSET002</td>
-                            <td class="">Ground Support Equipment</td>
-                            <td class="">Aircraft Loader</td>
-                            <td class="">2022-08-10</td>
-                            <td class="">2024-08-10</td>
-                            <td class="">$80,000</td>
-                            <td class="">Excellent</td>
-                            <td class="">Security Services (SEC)</td>
-                            <td class="">Security Agent</td>
-                            <td class="">Vasakoda Leta</td>
-                            <td class="">In Stock</td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class="">HAM</td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="blueBtn w-50px" data-bs-toggle="modal"
-                                        data-bs-target="#assignAsset">Assign</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">4</td>
-                            <td class="">A12345</td>
-                            <td class="">Laptop</td>
-                            <td class="">Toyota Camry 2023</td>
-                            <td class="">2024-01-15</td>
-                            <td class="">2026-01-14</td>
-                            <td class="">$1,200</td>
-                            <td class="">New</td>
-                            <td class="">Head Office (HDQ)</td>
-                            <td class="">Manager Operational Safety and Quality</td>
-                            <td class="">Linea Keblucia</td>
-                            <td class="">In Use</td>
-                            <td class="">Linea Keblucia</td>
-                            <td class="">Olevia Ostiologorm</td>
-                            <td class="">2024-11-15</td>
-                            <td class="">office work</td>
-                            <td class="">office</td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">5</td>
-                            <td class="">P45678</td>
-                            <td class="">Smartphone</td>
-                            <td class="">iPhone 15 Pro</td>
-                            <td class="">2024-10-01</td>
-                            <td class="">2025-10-01</td>
-                            <td class="">$1,300</td>
-                            <td class="">New</td>
-                            <td class="">Operations Control Center (OCC)</td>
-                            <td class="">Operation Control Center - Controller</td>
-                            <td class="">Ander Romaniaka</td>
-                            <td class="">In Stock</td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="blueBtn w-50px" data-bs-toggle="modal"
-                                        data-bs-target="#assignAsset">Assign</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
         </div>
         <div class="tab-pane fade" id="AssetType" role="tabpanel">
-            <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addNewType" id="addAssetType">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Asset Type
-                </button>
-            </div>
-            <div class="row mt-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <input type="text" id="search-input-type" class="input rounded py-2 w-250px ps-4"
-                            placeholder="Search">
-                    </div>
+            <div class="row">
+                <div class="add-button  col-11  col-lg-3 mt-1 text-md-start">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                        data-bs-target="#addNewType" id="addAssetType">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add New Asset Type
+                    </button>
                 </div>
-                <div class="col-sm-5 mt-1 ">
+                <div class="col mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
-                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -667,54 +300,14 @@
                                 <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
                             </div>
                         </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
 
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="filter">Apply</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="assetTypeTable">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5 w-1" rowspan="2">No</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Name</th>
@@ -736,24 +329,18 @@
             </div>
         </div>
         <div class="tab-pane fade" id="EquipmentType" role="tabpanel">
-            <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addEquipmentsNewType" id="addAssetType">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Equipment Type
-                </button>
-            </div>
-            <div class="row mt-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <input type="text" id="search-input-equipment" class="input rounded py-2 w-250px ps-4"
-                            placeholder="Search">
-                    </div>
+            <div class="row">
+                <div class="add-button  col-11  col-lg-3 mt-1 text-md-start">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                        data-bs-target="#addEquipmentsNewType" id="addAssetType">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add New Equipment Type
+                    </button>
                 </div>
-                <div class="col-sm-5 mt-1 ">
+                <div class="col mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
-                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -776,54 +363,14 @@
                                 <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
                             </div>
                         </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
 
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="filter">Apply</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="equipmentTypeTable">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5 w-1" rowspan="2">No</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Name</th>
@@ -845,15 +392,17 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="addNewAsset" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
+    <div class="modal fade" id="addNewAsset" tabindex="-1" aria-labelledby="addNewAssetLabel" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-md">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
+                    <div class="d-flex align-items-center">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add New Asset
-                    </h5>
+                        <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
+                            Add New Asset
+                        </h5>
+                    </div>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
@@ -868,16 +417,17 @@
                             </span>
                             <div class="col-sm-12 d-flex mt-4">
                                 <input type="hidden" name="asset_id" id="assetId">
+                                <input type="hidden" name="id" id="assetId2">
 
                                 <label class="w-250px">Asset Type</label>
-                                <div class="input-group">
+                                <div class="input-group flex-nowrap">
                                     {{-- <select class="input rounded h-25px w-250px" name="asset_type" id="assetTypeDropdown">
                                         <option value="">Select Asset Type</option>
                                         @foreach ($assetTypes as $item)
                                             <option value="{{ $item->name }}">{{ $item->name }}</option>
                                         @endforeach
                                     </select> --}}
-                                    <select class="input rounded h-25px" style="width: 170px" name="asset_type" id="assetTypeDropdown">
+                                    <select class="input rounded h-25px" name="asset_type" id="assetTypeDropdown">
                                         <option value="">Select Asset Type</option>
                                     </select>
                                     <button type="button" class=" bg-transparent border-0 pe-0"
@@ -896,78 +446,78 @@
                                 <label class="w-250px">Asset ID</label>
                                 <div class="input-group">
                                     <input required="" type="text" autocomplete="off" class="input rounded"
-                                        value="" name="asset" readonly>
+                                        value="" name="asset" id="asset_id" readonly>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Asset Name</label>
                                 <div class="input-group">
                                     <input required="" type="text" autocomplete="off" class="input rounded"
-                                        value="" name="asset_name">
+                                        value="" name="asset_name" id="asset_name">
                                     <span class="text-danger" id="nameError"></span>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Brand</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off" class="input rounded"
-                                        value="" name="brand">
+                                    <input type="text" autocomplete="off" class="input rounded" value=""
+                                        name="brand" id="brand">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Model</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off" class="input rounded"
-                                        value="" name="model">
+                                    <input type="text" autocomplete="off" class="input rounded" value=""
+                                        name="model" id="model">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Serial Number</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off" class="input rounded"
-                                        value="" name="serial_number">
+                                    <input type="text" autocomplete="off" class="input rounded" value=""
+                                        name="serial_number" id="serial_number">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Details</label>
                                 <div class="input-group">
-                                    <textarea class="input rounded" rows="1" name="details"> </textarea>
+                                    <textarea class="input rounded" rows="1" id="details" name="details"> </textarea>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Purchase Date</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off"
-                                        class="input rounded datepicker" value="" name="purchase_date">
+                                    <input type="text" autocomplete="off" class="input rounded datepicker"
+                                        value="" name="purchase_date" id="purchase_date">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Warranty Date</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off"
-                                        class="input rounded datepicker" value="" name="warranty_expiry_date">
+                                    <input type="text" autocomplete="off" class="input rounded datepicker"
+                                        value="" name="warranty_expiry_date" id="warranty_expiry_date">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Purchase Cost</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off" class="input rounded"
-                                        value="" name="purchase_cost">
+                                    <input type="text" autocomplete="off" class="input rounded" value=""
+                                        name="purchase_cost" id="purchase_cost">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Condition</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off" class="input rounded"
-                                        value="" name="condition">
+                                    <input type="text" autocomplete="off" class="input rounded" value=""
+                                        name="condition" id="condition">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Current Location</label>
                                 <div class="input-group">
-                                    {{-- <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="" name="current_location"> --}}
-                                    <select autocomplete="off" class="input rounded h-25px" name="current_location">
+
+                                    <select autocomplete="off" class="input rounded h-25px location"
+                                        name="current_location">
                                         <option value="" selected disabled>Select Location</option>
                                         @foreach ($handling as $item)
                                             <option value="{{ $item->iata_code }}">{{ $item->iata_code }}</option>
@@ -978,9 +528,9 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Authorised By</label>
                                 <div class="input-group">
-                                    {{-- <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="" name="authorised_by"> --}}
-                                    <select autocomplete="off" class="input rounded h-25px" name="authorised_by">
+
+                                    <select autocomplete="off" class="input rounded h-25px auth"
+                                        name="authorised_by">
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employee as $item)
                                             <option value="{{ $item->name }}">{{ $item->name }}</option>
@@ -991,9 +541,8 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Order By</label>
                                 <div class="input-group">
-                                    {{-- <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="" name="purchased_by"> --}}
-                                    <select autocomplete="off" class="input rounded h-25px" name="order_by">
+
+                                    <select autocomplete="off" class="input rounded h-25px order" name="order_by">
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employee as $item)
                                             <option value="{{ $item->name }}">{{ $item->name }}</option>
@@ -1005,9 +554,8 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Receive By</label>
                                 <div class="input-group">
-                                    {{-- <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="" name="purchased_by"> --}}
-                                    <select autocomplete="off" class="input rounded h-25px" name="receive_by">
+
+                                    <select autocomplete="off" class="input rounded h-25px recive" name="receive_by">
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employee as $item)
                                             <option value="{{ $item->name }}">{{ $item->name }}</option>
@@ -1039,9 +587,9 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="submit"
-                    class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButtonasset"
-                    id="nextAssetButton" data-bs-toggle="modal" data-bs-target="#allocateStaff">
+                    <button type="submit" disabled value="Next"
+                        class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButtonasset"
+                        id="nextAssetButton">
                         Next
                         <i class="fa-arrow-right fa-solid"></i>
                     </button>
@@ -1055,279 +603,285 @@
             </form>
         </div>
     </div>
-    <div class="modal fade" id="addNewEquipment" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
+    <div class="modal fade" id="addNewEquipment" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold" id="eqEditModalTitle">
+                    <div class="d-flex align-items-center">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add New Equipment
-                    </h5>
+                        <h5 class="modal-title fs-6 text-white fw-bold" id="eqEditModalTitle">
+                            Add New Equipment
+                        </h5>
+                    </div>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
                 <form id="EquipmentsForm">
-                <div class="modal-body py-2">
-                    <div class="row">
-                        <div class="col-6">
-                            <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
-                                <div class="serviceHead d-flex mb-2">
-                                    <div class="w-150px">
-                                        <label class="serviceHeading">Asset Identification</label>
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
+                                    <div class="serviceHead d-flex mb-2">
+                                        <div class="w-150px">
+                                            <label class="serviceHeading">Asset Identification</label>
+                                        </div>
                                     </div>
-                                </div>
-                                <input type="hidden" id="Equipment_ID" name="Equipment_ID" value="">
+                                    <input type="hidden" id="Equipment_ID" name="Equipment_ID" value="">
 
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Equipment Type</label>
-                                    <div class="input-group">
-                                        <select class="input rounded h-25px" style="width: 170px" name="equipment_type" id="equipmentTypeDropdown">
-                                            <option value="">Select Equipment Type</option>
-                                        </select>
-                                        <button type="button" class=" bg-transparent border-0 pe-0"
-                                            data-bs-toggle="modal" data-bs-target="#addEquipmentsNewType">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                class="icon">
-                                                <path
-                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                    stroke-width="1.5"></path>
-                                                <path d="M8 12H16" stroke-width="1.5"></path>
-                                                <path d="M12 16V8" stroke-width="1.5"></path>
-                                            </svg>
-                                        </button>
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Equipment Type</label>
+                                        <div class="input-group flex-nowrap">
+                                            <select class="input rounded h-25px" name="equipment_type"
+                                                id="equipmentTypeDropdown">
+                                                <option value="">Select Equipment Type</option>
+                                            </select>
+                                            <button type="button" class=" bg-transparent border-0 pe-0"
+                                                data-bs-toggle="modal" data-bs-target="#addEquipmentsNewType">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                    class="icon">
+                                                    <path
+                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                        stroke-width="1.5"></path>
+                                                    <path d="M8 12H16" stroke-width="1.5"></path>
+                                                    <path d="M12 16V8" stroke-width="1.5"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Equipment ID</label>
-                                    <div class="input-group">
-                                        <input required="" type="text" autocomplete="off" class="input rounded"
-                                            value="" name="equipment" readonly>
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Equipment ID</label>
+                                        <div class="input-group">
+                                            <input required="" type="text" autocomplete="off"
+                                                class="input rounded" value="" name="equipment"
+                                                id="equipment_idrd" readonly>
+                                        </div>
                                     </div>
-                                </div>
 
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Equipment Name</label>
-                                    <div class="input-group">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded" value=""  name="Equipment_name">
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Equipment Name</label>
+                                        <div class="input-group">
+                                            <input required="" type="text" autocomplete="off"
+                                                class="input rounded" value="" name="Equipment_name"
+                                                id="Equipment_name">
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Company Name</label>
-                                    <div class="input-group w-200px h-25px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px h-25px" value="" name="Company_name">
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Company Name</label>
+                                        <div class="input-group h-25px">
+                                            <input required="" type="text" autocomplete="off"
+                                                class="input rounded" value="" name="Company_name"
+                                                id="Company_name">
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Model</label>
-                                    <div class="input-group">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded" value="" name="Model">
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Model</label>
+                                        <div class="input-group">
+                                            <input type="text" autocomplete="off" class="input rounded"
+                                                value="" name="Model" id="Model">
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Serial Number</label>
-                                    <div class="input-group">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded" value="" name="Serial_number">
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Serial Number</label>
+                                        <div class="input-group">
+                                            <input type="text" autocomplete="off" class="input rounded"
+                                                value="" name="Serial_number" id="Serial_number">
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Registration Number</label>
-                                    <div class="input-group">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded" value="" name="Registration_number">
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Registration Number</label>
+                                        <div class="input-group">
+                                            <input type="text" autocomplete="off" class="input rounded"
+                                                value="" name="Registration_number" id="Registration_number">
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">QR Code</label>
-                                    <div class="input-group">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded" value="" name="QR_code">
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">QR Code</label>
+                                        <div class="input-group">
+                                            <input type="text" autocomplete="off" class="input rounded"
+                                                value="" name="QR_code" id="QR_code">
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Purchase Date</label>
-                                    <div class="input-group">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded datepicker" value="" name="Purchase_date">
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Purchase Date</label>
+                                        <div class="input-group">
+                                            <input type="text" autocomplete="off" class="input rounded datepicker"
+                                                value="" name="Purchase_date" id="Purchase_date">
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Warranty Date</label>
-                                    <div class="input-group">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded datepicker" value="" name="Warranty_date">
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Warranty Date</label>
+                                        <div class="input-group">
+                                            <input type="text" autocomplete="off" class="input rounded datepicker"
+                                                value="" name="Warranty_date" id="Warranty_date">
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Authorised By</label>
-                                    <div class="input-group">
-                                        {{-- <input required="" type="text" autocomplete="off" class="input rounded"
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Authorised By</label>
+                                        <div class="input-group">
+                                            {{-- <input required="" type="text" autocomplete="off" class="input rounded"
                                         value="" name="authorised_by"> --}}
-                                        <select autocomplete="off" class="input rounded h-25px"
-                                            name="authorised_by">
-                                            <option value="" selected disabled>Select Staff</option>
-                                            @foreach ($employee as $item)
-                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
-                                            @endforeach
-                                        </select>
+                                            <select autocomplete="off" class="input rounded h-25px"
+                                                name="authorised_by" id="authselect2">
+                                                <option value="" selected disabled>Select Staff</option>
+                                                @foreach ($employee as $item)
+                                                    <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Order By</label>
-                                    <div class="input-group">
-                                        {{-- <input required="" type="text" autocomplete="off" class="input rounded"
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Order By</label>
+                                        <div class="input-group">
+                                            {{-- <input required="" type="text" autocomplete="off" class="input rounded"
                                         value="" name="purchased_by"> --}}
-                                        <select autocomplete="off" class="input rounded h-25px" name="order_by">
-                                            <option value="" selected disabled>Select Staff</option>
-                                            @foreach ($employee as $item)
-                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
-                                            @endforeach
-                                        </select>
+                                            <select autocomplete="off" class="input rounded h-25px" name="order_by"
+                                                id="orderselect2">
+                                                <option value="" selected disabled>Select Staff</option>
+                                                @foreach ($employee as $item)
+                                                    <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
                                     </div>
-                                </div>
 
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Receive By</label>
-                                    <div class="input-group">
-                                        {{-- <input required="" type="text" autocomplete="off" class="input rounded"
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Receive By</label>
+                                        <div class="input-group">
+                                            {{-- <input required="" type="text" autocomplete="off" class="input rounded"
                                         value="" name="purchased_by"> --}}
-                                        <select autocomplete="off" class="input rounded h-25px" name="receive_by">
-                                            <option value="" selected disabled>Select Staff</option>
-                                            @foreach ($employee as $item)
-                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
-                                            @endforeach
-                                        </select>
+                                            <select autocomplete="off" class="input rounded h-25px" name="receive_by"
+                                                id="reciveselect2">
+                                                <option value="" selected disabled>Select Staff</option>
+                                                @foreach ($employee as $item)
+                                                    <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-6 pe-0 ">
-                            <div class="row">
-                                <div class="col-12">
-                                    <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
-                                        <div class="serviceHead d-flex mb-2">
-                                            <div class="w-250px">
-                                                <label class="serviceHeading">Specifications</label>
+                            <div class="col-6 pe-0 ">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
+                                            <div class="serviceHead d-flex mb-2">
+                                                <div class="w-250px">
+                                                    <label class="serviceHeading">Specifications</label>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col-sm-12 d-flex mt-4">
-                                            <label class="w-250px">Year of Manufacture</label>
-                                            <div class="input-group">
-                                                <input required="" type="text" autocomplete="off"
-                                                    class="input rounded" value="" name="year_of_manufacture">
+                                            <div class="col-sm-12 d-flex mt-4">
+                                                <label class="w-250px">Year of Manufacture</label>
+                                                <div class="input-group">
+                                                    <input type="text" autocomplete="off" class="input rounded"
+                                                        value="" name="year_of_manufacture"
+                                                        id="year_of_manufacture">
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col-sm-12 d-flex mt-4">
-                                            <label class="w-250px">Details</label>
-                                            <div class="input-group">
-                                                <textarea required="" type="text" autocomplete="off" class="input rounded" rows="1"
-                                                    value="" name="details"></textarea>
+                                            <div class="col-sm-12 d-flex mt-4">
+                                                <label class="w-250px">Details</label>
+                                                <div class="input-group">
+                                                    <textarea type="text" id="detailseq" autocomplete="off" class="input rounded" rows="1" value=""
+                                                        name="details"></textarea>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col-sm-12 d-flex mt-4">
-                                            <label class="w-250px">Fuel Type</label>
-                                            <div class="input-group">
-                                                <input required="" type="text" autocomplete="off"
-                                                    class="input rounded" value="" name="fuel_type">
+                                            <div class="col-sm-12 d-flex mt-4">
+                                                <label class="w-250px">Fuel Type</label>
+                                                <div class="input-group">
+                                                    <input type="text" autocomplete="off" class="input rounded"
+                                                        value="" name="fuel_type" id="fuel_type">
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col-sm-12 d-flex mt-4">
-                                            <label class="w-250px">Operational Use</label>
-                                            <div class="input-group">
-                                                <input required="" type="text" autocomplete="off"
-                                                    class="input rounded" value="" name="operational_use">
+                                            <div class="col-sm-12 d-flex mt-4">
+                                                <label class="w-250px">Operational Use</label>
+                                                <div class="input-group">
+                                                    <input type="text" autocomplete="off" class="input rounded"
+                                                        value="" name="operational_use" id="operational_use">
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
 
-                            </div>
-                            <div class="row">
-                                <div class="col-12">
-                                    <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
-                                        <div class="serviceHead d-flex mb-2">
-                                            <div class="w-250px">
-                                                <label class="serviceHeading">Financial Details</label>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
+                                            <div class="serviceHead d-flex mb-2">
+                                                <div class="w-250px">
+                                                    <label class="serviceHeading">Financial Details</label>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col-sm-12 d-flex mt-4">
-                                            <label class="w-250px">Purchase Cost</label>
-                                            <div class="input-group">
-                                                <input required="" type="text" autocomplete="off"
-                                                    class="input rounded" value="" name="purchase_cost">
+                                            <div class="col-sm-12 d-flex mt-4">
+                                                <label class="w-250px">Purchase Cost</label>
+                                                <div class="input-group">
+                                                    <input type="text" autocomplete="off" class="input rounded"
+                                                        value="" name="purchase_cost" id="purchase_costeq">
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col-sm-12 d-flex mt-4">
-                                            <label class="w-250px">Current Value</label>
-                                            <div class="input-group">
-                                                <input required="" type="text" autocomplete="off"
-                                                    class="input rounded" value="" name="current_value">
+                                            <div class="col-sm-12 d-flex mt-4">
+                                                <label class="w-250px">Current Value</label>
+                                                <div class="input-group">
+                                                    <input type="text" autocomplete="off" class="input rounded"
+                                                        value="" name="current_value" id="current_value">
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col-sm-12 d-flex mt-4">
-                                            <label class="w-250px">Asset Life Span</label>
-                                            <div class="input-group">
-                                                <input required="" type="text" autocomplete="off"
-                                                    class="input rounded" value="" name="asset_life_span">
+                                            <div class="col-sm-12 d-flex mt-4">
+                                                <label class="w-250px">Asset Life Span</label>
+                                                <div class="input-group">
+                                                    <input type="text" autocomplete="off" class="input rounded"
+                                                        value="" name="asset_life_span" id="asset_life_span">
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
 
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-175px">Do you want to allocate?</label>
-                                    <div class="d-flex">
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-175px">Do you want to allocate?</label>
                                         <div class="d-flex">
-                                            <input class="h-20px" type="radio" name="allocate_now2"
-                                                id="flexRadioDefault3" value="0" checked>
-                                            <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
-                                                for="flexRadioDefault3">
-                                                No
-                                            </label>
-                                        </div>
-                                        <div class="d-flex ms-3">
-                                            <input class="h-20px" type="radio" name="allocate_now2"
-                                                id="flexRadioDefault4" value="1">
-                                            <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
-                                                for="flexRadioDefault4">
-                                                Yes
-                                            </label>
+                                            <div class="d-flex">
+                                                <input class="h-20px" type="radio" name="allocate_now2"
+                                                    id="flexRadioDefault3" value="0" checked>
+                                                <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
+                                                    for="flexRadioDefault3">
+                                                    No
+                                                </label>
+                                            </div>
+                                            <div class="d-flex ms-3">
+                                                <input class="h-20px" type="radio" name="allocate_now2"
+                                                    id="flexRadioDefault4" value="1">
+                                                <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
+                                                    for="flexRadioDefault4">
+                                                    Yes
+                                                </label>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+
+
                     </div>
-
-
-                </div>
-                <div class="modal-footer pt-0">
-                    <button type="submit"
-                        class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButton"
-                        data-bs-toggle="modal" data-bs-target="#allocateEquipmentStaff">
-                        Next
-                        <i class="fa-arrow-right fa-solid"></i>
-                    </button>
-                    <button type="submit" id="BtnSubmit"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
-                        Save
-                        <i class="fa-save fa-solid"></i>
-                    </button>
-                </div>
+                    <div class="modal-footer pt-0">
+                        <button type="submit" disabled id="nextEquipBtn"
+                            class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButton">
+                            Next
+                            <i class="fa-arrow-right fa-solid"></i>
+                        </button>
+                        <button type="submit" id="BtnSubmit"
+                            class=" euipsbmbtn submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
+                            Save
+                            <i class="fa-save fa-solid"></i>
+                        </button>
+                    </div>
             </div>
-        </form>
+            </form>
         </div>
     </div>
-    <div class="modal fade" id="UnassignStaff" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
+    <div class="modal fade" id="UnassignStaff" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -1348,32 +902,32 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Asset Name</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off"
-                                        class="input rounded" value="" name="asset_name" readonly="">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="asset_name" readonly="">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Returned From</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off"
-                                        class="input rounded" value="" name="returned_from"
-                                        readonly="">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="returned_from" readonly="">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Attachment</label>
                                 <div class="input-group">
-                                    <input required="" type="file" autocomplete="off"
-                                        class="input rounded" value="" name="return_attachment">
+                                    <input required="" type="file" autocomplete="off" class="input rounded"
+                                        value="" name="return_attachment">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Department Returned to</label>
                                 <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px" name="department_id" id="d_id">
+                                    <select autocomplete="off" class="input rounded h-25px dep" name="department_id"
+                                        id="d_id">
                                         <option value="" selected disabled>Select Department</option>
                                         @foreach ($department as $item)
-                                            <option value="{{ $item->id }}" >{{ $item->name }}</option>
+                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -1381,10 +935,13 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Position Returned To</label>
                                 <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px" name="position_id" id="p_id">
+                                    <select autocomplete="off" class="input rounded h-25px pos" name="position_id"
+                                        id="p_id">
                                         <option value="" selected disabled>Select Postion</option>
                                         @foreach ($position as $item)
-                                            <option value="{{ $item->id }}" data-department="{{ $item->department_id }}">{{ $item->name }}</option>
+                                            <option value="{{ $item->id }}"
+                                                data-department="{{ $item->department_id }}">{{ $item->name }}
+                                            </option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -1392,10 +949,13 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Employee Returned To</label>
                                 <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px" name="employee_id" id="e_id">
+                                    <select autocomplete="off" class="input rounded h-25px" name="employee_id"
+                                        id="e_id">
                                         <option value="" selected disabled>Select employee</option>
                                         @foreach ($employee as $item)
-                                            <option value="{{ $item->id }}" data-position="{{ $item->designation_id }}">{{ $item->name }}</option>
+                                            <option value="{{ $item->id }}"
+                                                data-position="{{ $item->designation_id }}">{{ $item->name }}
+                                            </option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -1410,8 +970,8 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Reason Of Return</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off"
-                                        class="input rounded" value="" name="Return_Reason">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="Return_Reason">
                                 </div>
                             </div>
                         </div>
@@ -1443,10 +1003,12 @@
                     @csrf
                     <div class="modal-body py-2">
                         <div class="row">
-                            <input type="hidden" id="actionType" name="actionType" value="add"> <!-- Add or Edit -->
-                            <input type="hidden" id="assetTypeId" name="id" value=""> <!-- ID for editing -->
+                            <input type="hidden" id="actionType" name="actionType" value="add">
+                            <!-- Add or Edit -->
+                            <input type="hidden" id="assetTypeId" name="id" value="">
+                            <!-- ID for editing -->
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-250px" >Asset Type</label>
+                                <label class="w-250px">Asset Type</label>
                                 <div class="input-group">
                                     <input required="" name="name" type="text" autocomplete="off"
                                         class="input rounded" value="" id="name">
@@ -1459,7 +1021,7 @@
 
                     <div class="modal-footer pt-0">
                         <button type="button" id="typeBackBtn"
-                            class="submitButton submitButton-red d-flex justify-content-between align-items-center"
+                            class="submitButton submitButton-info d-flex justify-content-between align-items-center"
                             data-bs-toggle="modal" data-bs-target="#addNewAsset"><i
                                 class="fa-arrow-left fa-solid"></i> Back</button>
                         <button type="submit" id="btnSubmit"
@@ -1470,8 +1032,8 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="addEquipmentsNewType" tabindex="-1" role="dialog"
-        aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal fade" id="addEquipmentsNewType" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -1490,30 +1052,30 @@
                     <div class="modal-body py-2">
                         <input type="hidden" id="ActionMethod" name="ActionMethod" value="add">
                         <input type="hidden" id="equipmentTypeId" name="equipmentTypeId" value="">
-                    <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Equipment Type</label>
-                            <div class="input-group">
-                                <input required="" name="name" type="text" autocomplete="off"
-                                    class="input rounded" value="" id="Ename">
-                                <span class="text-danger" id="nameError"></span>
+                        <div class="row">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Equipment Type</label>
+                                <div class="input-group">
+                                    <input required="" name="name" type="text" autocomplete="off"
+                                        class="input rounded" value="" id="Ename">
+                                    <span class="text-danger" id="nameError"></span>
+                                </div>
                             </div>
                         </div>
+
                     </div>
+                    <span id="output" class="alert alert-success p-2 rounded" style="display: none"></span>
 
-                </div>
-                <span id="output" class="alert alert-success p-2 rounded" style="display: none"></span>
-
-                <div class="modal-footer pt-0">
-                    <button type="button" id="typeBackBtn"
-                        class="submitButton submitButton-red d-flex justify-content-between align-items-center"
-                        data-bs-toggle="modal" data-bs-target="#addNewEquipment"><i
-                            class="fa-arrow-left fa-solid"></i> Back</button>
-                    <button type="submit"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
-                        <i class="fa-save fa-solid"></i></button>
-                </div>
-            </form>
+                    <div class="modal-footer pt-0">
+                        <button type="button" id="typeBackBtn"
+                            class="submitButton submitButton-info d-flex justify-content-between align-items-center"
+                            data-bs-toggle="modal" data-bs-target="#addNewEquipment"><i
+                                class="fa-arrow-left fa-solid"></i> Back</button>
+                        <button type="submit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                            <i class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
             </div>
 
         </div>
@@ -1522,26 +1084,25 @@
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
-                <form id="assignAssetForm" enctype="multipart/form-data" class="p-4 border rounded">
+
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Assign Asset
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <form id="assignAssetForm" enctype="multipart/form-data" class="">
                     @csrf
                     <input type="hidden" name="asset_id" id="asset_id" value="" />
-
-                    <div class="modal-header darkbluebg text-white px-2 py-0">
-                        <h5 class="modal-title fs-6 text-white fw-bold">
-                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                                height="35px">
-                            Assign Asset
-                        </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn"
-                            data-bs-dismiss="modal" aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
-                    </div>
-
+                    <input type="hidden" name="asset_id" id="asset_id_new" value="" />
                     <div class="modal-body py-2">
                         <div class="d-flex mt-3">
                             <input class="h-15px w-15px" type="checkbox" name="flexCheckAccountability"
-                                id="flexCheckDefault" value="1">
+                                id="flexCheckDefault" value="">
                             <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
                                 for="flexCheckDefault">
                                 Asset Accountability
@@ -1558,7 +1119,8 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Department</label>
                                 <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px" id="department_id" name="department_id">
+                                    <select autocomplete="off" class="input rounded h-25px" id="department_id"
+                                        name="department_id">
                                         <option value="" selected disabled>Select Department</option>
                                         @foreach ($department as $item)
                                             <option value="{{ $item->id }}">{{ $item->name }}</option>
@@ -1572,10 +1134,13 @@
                                     {{-- <select autocomplete="off" class="input rounded h-25px" id="position_id" name="position_id" disabled>
                                         <option value="" selected disabled>Select Position</option>
                                     </select> --}}
-                                    <select autocomplete="off" class="input rounded h-25px" id="position_id" name="position_id">
+                                    <select autocomplete="off" class="input rounded h-25px" id="position_id"
+                                        name="position_id">
                                         <option value="" selected disabled>Select Postion</option>
                                         @foreach ($position as $item)
-                                            <option value="{{ $item->id }}" data-department="{{ $item->department_id }}">{{ $item->name }}</option>
+                                            <option value="{{ $item->id }}"
+                                                data-department="{{ $item->department_id }}">{{ $item->name }}
+                                            </option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -1586,10 +1151,14 @@
                                     {{-- <select autocomplete="off" class="input rounded h-25px" id="staff_id" name="staff_id" disabled>
                                         <option value="" selected disabled>Select Staff</option>
                                     </select> --}}
-                                    <select autocomplete="off" class="input rounded h-25px" id="staff_id" name="staff_id">
+                                    <select autocomplete="off" class="input rounded h-25px" id="staff_id"
+                                        name="staff_id">
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employee as $item)
-                                            <option value="{{ $item->id }}" data-department="{{ $item->department_id }}" data-position="{{ $item->designation_id }}">{{ $item->name }}</option>
+                                            <option value="{{ $item->id }}"
+                                                data-department="{{ $item->department_id }}"
+                                                data-position="{{ $item->designation_id }}">{{ $item->name }}
+                                            </option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -1604,7 +1173,7 @@
                         </div>
                         <div class="d-flex mt-3">
                             <input class="h-15px w-15px" type="checkbox" name="flexCheckstaff"
-                                id="flexCheckDefault2" value="1">
+                                id="flexCheckDefault2" value="">
                             <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
                                 for="flexCheckDefault">
                                 Asset assign to staff
@@ -1622,7 +1191,8 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Employee</label>
                                 <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px" id="employee_id" name="employee_id">
+                                    <select autocomplete="off" class="input rounded h-25px" id="employee_id"
+                                        name="employee_id" value="">
                                         <option value="" selected disabled>Select Employee</option>
                                         @foreach ($employee as $item)
                                             <option value="{{ $item->id }}">{{ $item->name }}</option>
@@ -1647,17 +1217,17 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Usage Purpose</label>
                                 <div class="input-group">
-                                    <input type="text" autocomplete="off" id="usage_purpose" class="input rounded"
-                                        value="" name="usage_purpose">
+                                    <input type="text" autocomplete="off" id="usage_purpose"
+                                        class="input rounded" value="" name="usage_purpose">
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="modal-footer pt-0">
                         <button type="button"
-                            class="submitButton submitButton-red d-flex justify-content-between align-items-center"
-                            data-bs-toggle="modal" data-bs-target="#addNewAsset" id="BackBtn"><i
-                                class="fa-arrow-left fa-solid"></i> Back</button>
+                            class="submitButton submitButton-info d-flex justify-content-between align-items-center"
+                            {{-- data-bs-toggle="modal" data-bs-target="#addNewAsset" --}} id="BackBtnassign"><i class="fa-arrow-left fa-solid"></i>
+                            Back</button>
                         <button type="submit" id="btnsub"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                             <i class="fa-save fa-solid"></i></button>
@@ -1682,207 +1252,305 @@
                     </button>
                 </div>
                 <form id="equipmentassign">
-                <div class="modal-body py-2">
-                    <div class="row">
-                        <div class="col-12 d-flex justify-content-end">
-                            <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
-                                <div class="serviceHead d-flex mb-2">
-                                    <div class="w-175px">
-                                        <label class="serviceHeading">Ownership and Location</label>
+                    <div class="modal-body py-2">
+                                <div class="row">
+
+                                    <input type="hidden" name="equipment_ids" id="equipment_id_new"
+                                        value="" />
+
+                                    <div class="d-flex mt-3">
+                                        <input class="h-15px w-15px" type="checkbox" name="accountability"
+                                               id="accountability" value="yes">
+                                        <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
+                                               for="accountability">
+                                            Equipment Accountability
+                                        </label>
                                     </div>
-                                </div>
+                                        <div class="col-sm-12 d-flex mt-4">
+                                            <label class="w-250px">Attachment</label>
+                                            <div class="input-group">
+                                                <input type="file" autocomplete="off" class="input rounded"
+                                                       value="" name="acc_attachment">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-4">
+                                            <label class="w-250px">Department</label>
+                                            <div class="input-group">
+                                                <select autocomplete="off" class="input rounded h-25px"
+                                                        id="acc_department" name="acc_department">
+                                                    <option value="" selected disabled>Select Department</option>
+                                                    @foreach ($department as $item)
+                                                        <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-4">
+                                            <label class="w-250px">Position</label>
+                                            <div class="input-group">
+                                                <select autocomplete="off" class="input rounded h-25px" id="acc_position"
+                                                        name="acc_position">
+                                                    <option value="" selected disabled>Select Postion</option>
+                                                    @foreach ($position as $item)
+                                                        <option value="{{ $item->id }}"
+                                                                data-department="{{ $item->department_id }}">{{ $item->name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-4">
+                                            <label class="w-250px">Accountable (Staff)</label>
+                                            <div class="input-group">
+                                                <select autocomplete="off" class="input rounded h-25px" id="acc_staff"
+                                                        name="acc_staff">
+                                                    <option value="" selected disabled>Select Staff</option>
+                                                    @foreach ($employee as $item)
+                                                        <option value="{{ $item->id }}"
+                                                                data-department="{{ $item->department_id }}"
+                                                                data-position="{{ $item->designation_id }}">{{ $item->name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
 
-                                <input type="hidden" name="equipment_id" id="equipment_id" value="" />
+                                    <div class="d-flex mt-3">
+                                        <input class="h-15px w-15px" type="checkbox" name="assign_staff"
+                                               id="assign_staff" value="yes">
+                                        <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
+                                               for="assign_staff">
+                                            Equipment Assign to Staff
+                                        </label>
+                                    </div>
 
 
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Asset Location</label>
-                                    <div class="input-group h-25px">
-                                        {{-- <input required="" type="text" autocomplete="off"
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Asset Location</label>
+                                        <div class="input-group h-25px">
+                                            {{-- <input required="" type="text" autocomplete="off"
                                             class="input rounded h-25px" value="" name="asset_location"> --}}
-                                            <select autocomplete="off" class="input rounded h-25px" name="asset_location" id="asset_location">
+                                            <select autocomplete="off" class="input rounded h-25px"
+                                                name="asset_location" id="asset_location" tabindex="1">
                                                 <option value="" selected disabled>Select Location</option>
                                                 @foreach ($handling as $item)
-                                                    <option value="{{ $item->iata_code }}">{{ $item->iata_code }}</option>
+                                                    <option value="{{ $item->iata_code }}">{{ $item->iata_code }}
+                                                    </option>
                                                 @endforeach
                                             </select>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Attachment</label>
-                                    <div class="input-group">
-                                        <input type="file" autocomplete="off"
-                                            class="input rounded h-25px" value="" name="attachment">
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Attachment</label>
+                                        <div class="input-group">
+                                            <input type="file" autocomplete="off" class="input rounded"
+                                                value="" name="attachment">
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Assigned Department</label>
-                                    <div class="input-group h-25px">
-                                        {{-- <select autocomplete="off" class="input rounded h-25px" name="department_id" id="departmentid">
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Assigned Department</label>
+                                        <div class="input-group h-25px">
+                                            {{-- <select autocomplete="off" class="input rounded h-25px" name="department_id" id="departmentid">
                                             <option value="" selected disabled>Select Department</option>
                                             @foreach ($department as $item)
                                                 <option value="{{ $item->id }}">{{ $item->name }}</option>
                                             @endforeach
                                         </select> --}}
-                                        <select autocomplete="off" class="input rounded h-25px" name="department_id" id="departmentid">
-                                            <option value="" selected disabled>Select Department</option>
-                                            @foreach ($department as $department)
-                                                <option value="{{ $department->id }}">{{ $department->name }}</option>
-                                            @endforeach
-                                        </select>
+                                            <select autocomplete="off" class="input rounded h-25px"
+                                                name="department_id" id="departmentid">
+                                                <option value="" selected disabled>Select Department</option>
+                                                @foreach ($department as $department)
+                                                    <option value="{{ $department->id }}">{{ $department->name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Assigned Position</label>
-                                    <div class="input-group h-25px">
-                                        <select autocomplete="off" class="input rounded h-25px" name="position_id" id="positionid">
-                                            <option value="" selected disabled>Select Postion</option>
-                                            @foreach ($position as $item)
-                                                <option value="{{ $item->id }}" data-department="{{ $item->department_id }}">{{ $item->name }}</option>
-                                            @endforeach
-                                        </select>
-                                        {{-- <select autocomplete="off" class="input rounded h-25px" name="position_id" id="positionid">
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Assigned Position</label>
+                                        <div class="input-group h-25px">
+                                            <select autocomplete="off" class="input rounded h-25px"
+                                                name="position_id" id="positionid">
+                                                <option value="" selected disabled>Select Postion</option>
+                                                @foreach ($position as $item)
+                                                    <option value="{{ $item->id }}"
+                                                        data-department="{{ $item->department_id }}">
+                                                        {{ $item->name }}</option>
+                                                @endforeach
+                                            </select>
+                                            {{-- <select autocomplete="off" class="input rounded h-25px" name="position_id" id="positionid">
                                             <option value="" selected disabled>Select Position</option>
                                         </select> --}}
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Assigned Employee</label>
-                                    <div class="input-group h-25px">
-                                        <select autocomplete="off" class="input rounded h-25px" name="employee_id" id="employeeid">
-                                            <option value="" selected disabled>Select Employee</option>
-                                            @foreach ($employee as $item)
-                                                <option value="{{ $item->id }}" data-position="{{ $item->designation_id }}">{{ $item->name }}</option>
-                                            @endforeach
-                                        </select>
-                                        {{-- <select autocomplete="off" class="input rounded h-25px" name="employee_id" id="employeeid">
+
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Assigned Employee</label>
+                                        <div class="input-group h-25px">
+                                            <select autocomplete="off" class="input rounded h-25px"
+                                                name="employee_id" id="employeeid">
+                                                <option value="" selected disabled>Select Employee</option>
+                                                @foreach ($employee as $item)
+                                                    <option value="{{ $item->id }}"
+                                                        data-position="{{ $item->designation_id }}">
+                                                        {{ $item->name }}</option>
+                                                @endforeach
+                                            </select>
+                                            {{-- <select autocomplete="off" class="input rounded h-25px" name="employee_id" id="employeeid">
                                             <option value="" selected disabled>Select Employee</option>
                                         </select> --}}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-250px">Assignment Date</label>
+                                        <div class="input-group h-25px">
+                                            <input required="" type="text" autocomplete="off"
+                                                class="input rounded h-25px datepicker" value=""
+                                                name="assignment_date" id="assignment_date">
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Assignment Date</label>
-                                    <div class="input-group h-25px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded h-25px datepicker" value="" name="assignment_date" id="assignment_date">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        
                     </div>
-                </div>
-                <div class="modal-footer pt-0">
-                    <button type="button"
-                        class="submitButton submitButton-red d-flex justify-content-between align-items-center"
-                        data-bs-toggle="modal" data-bs-target="#addNewEquipment" id="BackBtn"><i
-                            class="fa-arrow-left fa-solid"></i> Back</button>
-                    <button type="submit" id="BtnSubmit"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
-                        <i class="fa-save fa-solid"></i></button>
-                </div>
+                    <div class="modal-footer pt-0">
+                        <button type="button"
+                            class="submitButton submitButton-info d-flex justify-content-between align-items-center"
+                            data-bs-toggle="modal" data-bs-target="#addNewEquipment" id="BackBtn"><i
+                                class="fa-arrow-left fa-solid"></i> Back</button>
+                        <button type="submit" id="BtnSubmit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                            <i class="fa-save fa-solid"></i></button>
+                    </div>
             </div>
         </div>
-    </form>
+        </form>
     </div>
     <div id="documentModal" class="modal" tabindex="-1">
         <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Document Viewer</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            Document Viewer
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <img id="documentImage" src="" alt="Document" class="img-fluid">
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Close</button>
                 </div>
             </div>
         </div>
     </div>
     <div id="editDocumentModal" class="modal" tabindex="-1">
         <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Edit Document</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            Edit Document
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form id="editDocumentForm" enctype="multipart/form-data">
                         <input type="hidden" name="assignment_id" id="documentId">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Upload New File</label>
-                            <input type="file" class="form-control" name="attachmentD" id="documentFile"
+                            <input type="file" class="input rounded h-25px" name="attachmentD" id="documentFile"
                                 required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary" id="saveDocument">Save</button>
+                    <button type="submit" class="submitButton submitButton-green" id="saveDocument">Save</button>
                 </div>
             </div>
         </div>
     </div>
     <div id="uploadDocumentModal" class="modal" tabindex="-1">
         <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Upload Document</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
+                           Upload Document
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form id="uploadDocumentForm" enctype="multipart/form-data">
                         <input type="hidden" name="assignment_id" id="uploadDocumentId">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Choose File</label>
-                            <input type="file" class="form-control" name="attachmentD" id="documentFile"
+                            <input type="file" class="input rounded h-25px" name="attachmentD" id="documentFile"
                                 required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary" id="uploadDocumentButton">Upload</button>
+                    <button type="submit" class="submitButton submitButton-green" id="uploadDocumentButton">Upload</button>
                 </div>
             </div>
         </div>
     </div>
     <div id="editDocumentModalE" class="modal" tabindex="-1">
         <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Edit Document</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            Edit Document
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form id="editDocumentFormE" enctype="multipart/form-data">
                         <input type="hidden" name="assignment_id" id="documentIdE">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Upload New File</label>
-                            <input type="file" class="form-control" name="attachmentE" id="documentFile"
+                            <input type="file" class="input rounded h-25px" name="attachmentE" id="documentFile"
                                 required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary" id="saveDocumentE">Save</button>
+                    <button type="submit" class="submitButton submitButton-green" id="saveDocumentE">Save</button>
                 </div>
             </div>
         </div>
     </div>
     <div id="editDocumentModalEQ" class="modal" tabindex="-1">
         <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Edit Document</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            Edit Document
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form id="editDocumentFormEQ" enctype="multipart/form-data">
@@ -1890,26 +1558,31 @@
                         <input type="hidden" name="equipment_id" id="equipmentid">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Upload New File</label>
-                            <input type="file" class="form-control" name="attachment" id="documentFile"
+                            <input type="file" class="input rounded h-25px" name="attachment" id="documentFile"
                                 required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary" id="saveDocumentEQ">Save</button>
+                    <button type="submit" class="submitButton submitButton-green" id="saveDocumentEQ">Save</button>
                 </div>
             </div>
         </div>
     </div>
-
     <div id="EQuploadDocumentModal" class="modal" tabindex="-1">
         <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Upload Document</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            Upload Document
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form id="uploadDocumentFormEQ" enctype="multipart/form-data">
@@ -1917,358 +1590,378 @@
                         <input type="hidden" name="equipment_id" id="equipmentids">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Choose File</label>
-                            <input type="file" class="form-control" name="attachment" id="documentFile"
+                            <input type="file" class="input rounded h-25px" name="attachment" id="documentFile"
                                 required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary" id="EQuploadDocumentButton">Upload</button>
+                    <button type="submit" class="submitButton submitButton-green" id="EQuploadDocumentButton">Upload</button>
                 </div>
             </div>
         </div>
     </div>
     <div id="uploadDocumentModalE" class="modal" tabindex="-1">
         <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Upload Document</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            Upload Document
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form id="uploadDocumentFormE" enctype="multipart/form-data">
                         <input type="hidden" name="assignment_id" id="uploadDocumentIdE">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Choose File</label>
-                            <input type="file" class="form-control" name="attachmentE" id="documentFile"
+                            <input type="file" class="input rounded h-25px" name="attachmentE" id="documentFile"
                                 required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary" id="uploadDocumentButtonE">Upload</button>
+                    <button type="submit" class="submitButton submitButton-green" id="uploadDocumentButtonE">Upload</button>
                 </div>
             </div>
         </div>
     </div>
     @push('scripts')
         <script>
-
-$(document).ready(function () {
-    // Trigger when the Department is selected
-    $('#departmentid').on('change', function () {
-        const departmentId = $(this).val(); // Get the selected department ID
-
-        // Filter positions
-        $('#positionid option').each(function () {
-            const isMatching = $(this).data('department') == departmentId; // Check if position belongs to the selected department
-            $(this).toggle(isMatching || $(this).val() === ""); // Show/hide options
-        });
-
-        // Reset the position and employee dropdowns
-        $('#positionid').val("").prop('disabled', false); // Enable position dropdown
-        $('#employeeid').val("").prop('disabled', true); // Disable employee dropdown
-    });
-
-    // Trigger when the Position is selected
-    $('#positionid').on('change', function () {
-        const positionId = $(this).val(); // Get the selected position ID
-
-        // Filter employees
-        $('#employeeid option').each(function () {
-            const isMatching = $(this).data('position') == positionId; // Check if employee belongs to the selected position
-            $(this).toggle(isMatching || $(this).val() === ""); // Show/hide options
-        });
-
-        // Enable the employee dropdown
-        $('#employeeid').prop('disabled', false);
-    });
-});
+            $(document).ready(function() {
+                $(".location").select2({
+                    dropdownParent: $("#addNewAsset"),
+                });
+                $(".auth").select2({
+                    dropdownParent: $("#addNewAsset")
+                });
+                $(".order").select2({
+                    dropdownParent: $("#addNewAsset")
+                });
+                $(".recive").select2({
+                    dropdownParent: $("#addNewAsset")
+                });
+                applySelect2WithEllipsis(".auth", "#addNewAsset", 30);
+                applySelect2WithEllipsis(".order", "#addNewAsset", 30);
+                applySelect2WithEllipsis(".recive", "#addNewAsset", 30);
 
 
 
-            // Trigger when the Department is selected
-            $('#d_id').on('change', function () {
-    const departmentId = $(this).val(); // Get the selected department ID
+            });
 
-    // Filter positions
-    $('#p_id option').each(function () {
-        const isMatching = $(this).data('department') == departmentId; // Check if position belongs to the selected department
-        $(this).toggle(isMatching || $(this).val() === ""); // Show/hide options
-    });
+            function applySelect2WithEllipsis(selector, parentSelector = null, charLimit = 15) {
+                $(selector).select2({
+                    dropdownParent: parentSelector ? $(parentSelector) : null,
+                    templateSelection: function(data) {
+                        if (!data.id) return data.text;
 
-    // Reset the position and employee dropdowns
-    $('#p_id').val("").prop('disabled', false); // Enable position dropdown
-    $('#e_id').val("").prop('disabled', true); // Disable employee dropdown
-});
-
-// Trigger when the Position is selected
-$('#p_id').on('change', function () {
-    const positionId = $(this).val(); // Get the selected position ID
-
-    // Filter employees
-    $('#e_id option').each(function () {
-        const isMatching = $(this).data('position') == positionId; // Check if employee belongs to the selected position
-        $(this).toggle(isMatching || $(this).val() === ""); // Show/hide options
-    });
-
-    // Enable the employee dropdown
-    $('#e_id').prop('disabled', false);
-});
-
-
-$('#department_id').on('change', function () {
-    const departmentId = $(this).val();
-
-    // Filter positions
-    $('#position_id option').each(function () {
-        const isMatching = $(this).data('department') == departmentId;
-        $(this).toggle(isMatching || $(this).val() === "");
-    });
-
-    // Reset position and staff dropdowns
-    $('#position_id').val("").prop('disabled', false);
-    $('#staff_id').val("").prop('disabled', true);
-});
-
-$('#position_id').on('change', function () {
-    const positionId = $(this).val();
-
-    // Filter employees
-    $('#staff_id option').each(function () {
-        const isMatching = $(this).data('position') == positionId;
-        $(this).toggle(isMatching || $(this).val() === "");
-    });
-
-    // Enable staff dropdown
-    $('#staff_id').prop('disabled', false);
-});
-// $(document).ready(function () {
-//     // Fetch positions on department change
-//     $('#department_id').change(function () {
-//         const departmentId = $(this).val();
-//         // $('#position_id').empty().append('<option value="" disabled selected>Loading...</option>');
-//         // $('#staff_id').empty().append('<option value="" disabled selected>Loading...</option>');
-
-//         $.ajax({
-//             url: `/get-positions-by-department/${departmentId}`,
-//             type: 'GET',
-//             // success: function (response) {
-//             //     $('#position_id').empty().append('<option value="" disabled selected>Select Position</option>');
-//             //     response.positions.forEach(function (position) {
-//             //         $('#position_id').append(`<option value="${position.id}">${position.name}</option>`);
-//             //     });
-//             // },
-//             success: function (response) {
-//                     $('#position_id').prop('disabled', false).html('<option value="" selected disabled>Select Position</option>');
-//                     response.positions.forEach(function (position) {
-//                         $('#position_id').append(`<option value="${position.id}">${position.name}</option>`);
-//                     });
-//                 },
-//             error: function () {
-//                 alert('Failed to fetch positions.');
-//             }
-//         });
-//     });
-
-//     // Fetch employees on position change
-//     $('#position_id').change(function () {
-//         const departmentId = $('#department_id').val();
-//         const positionId = $(this).val();
-//         $('#staff_id').empty().append('<option value="" disabled selected>Loading...</option>');
-
-//         $.ajax({
-//             url: `/get-employees-by-department-and-position`,
-//             type: 'GET',
-//             data: { department_id: departmentId, position_id: positionId },
-//             // success: function (response) {
-//             //     $('#staff_id').empty().append('<option value="" disabled selected>Select Staff</option>');
-//             //     response.employees.forEach(function (employee) {
-//             //         $('#staff_id').append(`<option value="${employee.id}">${employee.name}</option>`);
-//             //     });
-//             // },
-//             success: function (response) {
-//                     $('#staff_id').prop('disabled', false).html('<option value="" selected disabled>Select Staff</option>');
-//                     response.employees.forEach(function (employee) {
-//                         $('#staff_id').append(`<option value="${employee.id}">${employee.name}</option>`);
-//                     });
-//                 },
-//             error: function () {
-//                 alert('Failed to fetch employees.');
-//             }
-//         });
-//     });
-// });
-// $(document).ready(function () {
-//     // Listen for changes in the Department dropdown
-//     $('#department_id').on('change', function () {
-//         const departmentId = $(this).val();
-
-//         // Clear and disable the Position and Staff dropdowns while loading
-//         $('#position_id').html('<option value="" selected disabled>Loading...</option>').prop('disabled', true);
-//         $('#staff_id').html('<option value="" selected disabled>Loading...</option>').prop('disabled', true);
-
-//         if (departmentId) {
-//             // Fetch related positions
-//             $.ajax({
-//                 url: '/get-positions-by-department/' + departmentId, // Your backend route for fetching positions
-//                 type: 'GET',
-//                 success: function (response) {
-//                     $('#position_id').prop('disabled', false).html('<option value="" selected disabled>Select Position</option>');
-//                     response.positions.forEach(function (position) {
-//                         $('#position_id').append(`<option value="${position.id}">${position.name}</option>`);
-//                     });
-//                 },
-//                 error: function () {
-//                     alert('Failed to load positions. Please try again.');
-//                 },
-//             });
-//         } else {
-//             // Reset the dropdowns if no department is selected
-//             $('#position_id').html('<option value="" selected disabled>Select Position</option>').prop('disabled', true);
-//             $('#staff_id').html('<option value="" selected disabled>Select Staff</option>').prop('disabled', true);
-//         }
-//     });
-//     $('#position_id').on('change', function () {
-//         const positionId = $(this).val();
-//          $.ajax({
-//                 url: '/get-staff-by-department/' + positionId, // Your backend route for fetching staff
-//                 type: 'GET',
-//                 success: function (response) {
-//                     $('#staff_id').prop('disabled', false).html('<option value="" selected disabled>Select Staff</option>');
-//                     response.staff.forEach(function (staff) {
-//                         $('#staff_id').append(`<option value="${staff.id}">${staff.name}</option>`);
-//                     });
-//                 },
-//                 error: function () {
-//                     alert('Failed to load staff. Please try again.');
-//                 },
-//             });
-//         });
-
-// });
-// $(document).ready(function () {
-//         // Handle department selection
-//         $('#departmentid').change(function () {
-//             let departmentId = $(this).val();
-
-//             if (departmentId) {
-//                 // Fetch positions
-//                 $.ajax({
-//                     url: '/get-positions', // Backend route for fetching positions
-//                     method: 'GET',
-//                     data: { department_id: departmentId },
-//                     success: function (response) {
-//                         // Populate the position dropdown
-//                         $('#positionid').empty().append('<option value="" selected disabled>Select Position</option>');
-//                         response.positions.forEach(position => {
-//                             $('#positionid').append(`<option value="${position.id}">${position.name}</option>`);
-//                         });
-
-//                         // Reset the employee dropdown
-//                         $('#employeeid').empty().append('<option value="" selected disabled>Select Employee</option>');
-//                     },
-//                     error: function () {
-//                         alert('Failed to fetch positions.');
-//                     }
-//                 });
-
-//                 // Fetch employees
-//                 $.ajax({
-//                     url: '/get-employees', // Backend route for fetching employees
-//                     method: 'GET',
-//                     data: { department_id: departmentId },
-//                     success: function (response) {
-//                         // Populate the employee dropdown
-//                         $('#employeeid').empty().append('<option value="" selected disabled>Select Employee</option>');
-//                         response.employees.forEach(employee => {
-//                             $('#employeeid').append(`<option value="${employee.id}">${employee.name}</option>`);
-//                         });
-//                     },
-//                     error: function () {
-//                         alert('Failed to fetch employees.');
-//                     }
-//                 });
-//             }
-//         });
-//     });
-
+                        let text = data.text;
+                        return text.length > charLimit ? text.substring(0, charLimit) + "..." : text;
+                    }
+                });
+            }
 
             $(document).ready(function() {
-                $("#flexRadioDefault2").on("change", function() {
-                    if ($(this).is(":checked")) {
-                        $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
-                    }
+
+                $('#departmentid').select2({
+                    dropdownParent: $('#allocateEquipmentStaff'),
+                    placeholder: "Select Department",
+                    allowClear: true,
                 });
-                $("#flexRadioDefault1").on("change", function() {
-                    if ($(this).is(":checked")) {
-                        $(".nextButtonasset").addClass("disabled").attr("disabled", "true");
-                    }
+                $('#positionid').select2({
+                    dropdownParent: $('#allocateEquipmentStaff'),
+                    placeholder: "Select Position",
+                    allowClear: true,
                 });
-                $("#flexRadioDefault4").on("change", function() {
-                    if ($(this).is(":checked")) {
-                        $(".nextButton").removeClass("disabled").removeAttr("disabled");
-                    }
+                $('#employeeid').select2({
+                    dropdownParent: $('#allocateEquipmentStaff'),
+                    placeholder: "Select Employee",
+                    allowClear: true,
                 });
-                $("#flexRadioDefault3").on("change", function() {
-                    if ($(this).is(":checked")) {
-                        $(".nextButton").addClass("disabled").attr("disabled", "true");
-                    }
+
+                $('#acc_staff').select2({
+                    dropdownParent: $('#allocateEquipmentStaff'),
+                    placeholder: "Select Employee",
+                    allowClear: true,
                 });
-                $('#assignToStaff').on('click', function() {
-                    $('#BackBtn').addClass('d-none');
+
+                $('#acc_position').select2({
+                    dropdownParent: $('#allocateEquipmentStaff'),
+                    placeholder: "Select Position",
+                    allowClear: true,
                 });
-                $('#addAssetType').on('click', function() {
-                    $('#typeBackBtn').addClass('d-none');
+
+                $('#acc_department').select2({
+                    dropdownParent: $('#allocateEquipmentStaff'),
+                    placeholder: "Select Deparment",
+                    allowClear: true,
                 });
-                $('#addAsset').on('click', function() {
-                    $('#BackBtn').removeClass('d-none');
-                    $('#typeBackBtn').removeClass('d-none');
+
+
+
+
+                const allPositions = $('#positionid option').clone();
+                const allEmployees = $('#employeeid option').clone();
+
+                $('#departmentid').on('change', function() {
+                    const departmentId = $(this).val();
+
+                    const filteredPositions = allPositions.filter(function() {
+                        return $(this).data('department') == departmentId || $(this).val() === "";
+                    });
+
+                    $('#positionid')
+                        .html(filteredPositions)
+                        .val("")
+                        .trigger('change');
+
+                    $('#employeeid')
+                        .html('<option value="" selected disabled>Select Employee</option>')
+                        .val("")
+                        .trigger('change')
+                        .prop('disabled', true);
+                });
+
+                $('#positionid').on('change', function() {
+                    const positionId = $(this).val();
+                    const filteredEmployees = allEmployees.filter(function() {
+                        return $(this).data('position') == positionId || $(this).val() === "";
+                    });
+
+                    $('#employeeid')
+                        .html(filteredEmployees)
+                        .val("")
+                        .trigger('change')
+                        .prop('disabled', false);
                 });
             });
 
 
 
-            $(document).on('click', '#nextAssetButton', function () {
-    const assetId = $('#assetId').val(); // Ensure you have asset ID in a hidden input field.
-
-    // Fetch and populate data for the #allocateStaff modal
-    $.ajax({
-        url: `/assets/${assetId}`, // Your route for fetching asset data
-        type: 'GET',
-        success: function (response) {
-            // Populate fields in #allocateStaff modal
-            $('#asset_id').val(response.id);
-            $('select[name="department_id"]').val(response.department_id).trigger('change');
-            $('select[name="position_id"]').val(response.position_id).trigger('change');
-            $('select[name="staff_id"]').val(response.staff_id).trigger('change');
-            $('input[name="assigning_date"]').val(response.assigning_date);
-            $('input[name="review_date"]').val(response.review_date);
-            $('input[name="usage_purpose"]').val(response.usage_purpose);
-
-            // Check if department is not null and update the checkbox
-            if (response.department_id) {
-                $('#flexCheckDefault').prop('checked', true);
-            } else {
-                $('#flexCheckDefault').prop('checked', false);
-            }
-        },
-        error: function (xhr) {
-            console.error('Error fetching asset details:', xhr);
-        },
-    });
-
-    // Open the next modal
-    $('#allocateStaff').modal('show');
-});
 
 
 
 
-                $('#EquipnmentTable').on('click', '.deleteEquipnment', function() {
+
+            $(document).ready(function() {
+
+                $('#d_id').select2({
+                    dropdownParent: $("#UnassignStaff"),
+                    placeholder: "Select Department",
+                    allowClear: true,
+                });
+                $('#p_id').select2({
+                    dropdownParent: $("#UnassignStaff"),
+                    placeholder: "Select Position",
+                    allowClear: true,
+                });
+                $('#e_id').select2({
+                    dropdownParent: $("#UnassignStaff"),
+                    placeholder: "Select Employee",
+                    allowClear: true,
+                });
+
+
+
+                const allPositions = $('#p_id option').clone();
+                const allEmployees = $('#e_id option').clone();
+
+
+                $('#d_id').on('change', function() {
+                    const departmentId = $(this).val();
+
+                    const filteredPositions = allPositions.filter(function() {
+                        return $(this).data('department') == departmentId || $(this).val() === "";
+                    });
+
+
+                    $('#p_id')
+                        .html(filteredPositions)
+                        .val("")
+                        .trigger('change');
+
+                    $('#e_id')
+                        .html('<option value="" selected disabled>Select Employee</option>')
+                        .val("")
+                        .trigger('change')
+                        .prop('disabled', true);
+                });
+
+
+                $('#p_id').on('change', function() {
+                    const positionId = $(this).val();
+
+                    const filteredEmployees = allEmployees.filter(function() {
+                        return $(this).data('position') == positionId || $(this).val() === "";
+                    });
+
+
+                    $('#e_id')
+                        .html(filteredEmployees)
+                        .val("")
+                        .trigger('change')
+                        .prop('disabled', false);
+                });
+            });
+
+            $(document).ready(function() {
+                $('#authselect2').select2({
+                    dropdownParent: $('#addNewEquipment'),
+                    allowClear: true
+                });
+
+                $('#orderselect2').select2({
+                    dropdownParent: $('#addNewEquipment'),
+                    allowClear: true
+                });
+
+                $('#reciveselect2').select2({
+                    dropdownParent: $('#addNewEquipment'),
+                    allowClear: true
+                });
+
+                applySelect2WithEllipsis("#authselect2", "#addNewEquipment", 20);
+                applySelect2WithEllipsis("#orderselect2", "#addNewEquipment", 20);
+                applySelect2WithEllipsis("#reciveselect2", "#addNewEquipment", 20);
+            });
+
+
+            $(document).ready(function() {
+
+                $('#department_id').select2({
+                    dropdownParent: $('#allocateStaff'),
+                    placeholder: "Select Department",
+                    allowClear: true,
+                });
+                $('#position_id').select2({
+                    dropdownParent: $('#allocateStaff'),
+                    placeholder: "Select Position",
+                    allowClear: true,
+                });
+                $('#staff_id').select2({
+                    dropdownParent: $('#allocateStaff'),
+                    placeholder: "Select staff",
+                    allowClear: true,
+                });
+                $('#employee_id').select2({
+                    dropdownParent: $('#allocateStaff'),
+                    placeholder: "Select Employee",
+                    allowClear: true,
+                });
+
+                const allPositions = $('#position_id option').clone();
+                const allEmployees = $('#staff_id option').clone();
+
+                $('#department_id').on('change', function() {
+                    const departmentId = $(this).val();
+
+                    const filteredPositions = allPositions.filter(function() {
+                        return $(this).data('department') == departmentId || $(this).val() === "";
+                    });
+
+                    $('#position_id')
+                        .html(filteredPositions)
+                        .val("")
+                        .trigger('change');
+
+                    $('#staff_id')
+                        .html('<option value="" selected disabled>Select Employee</option>')
+                        .val("")
+                        .trigger('change')
+                        .prop('disabled', true);
+                });
+
+                $('#position_id').on('change', function() {
+                    const positionId = $(this).val();
+                    const filteredEmployees = allEmployees.filter(function() {
+                        return $(this).data('position') == positionId || $(this).val() === "";
+                    });
+
+                    $('#staff_id')
+                        .html(filteredEmployees)
+                        .val("")
+                        .trigger('change')
+                        .prop('disabled', false);
+                });
+            });
+
+            $(document).ready(function() {
+                $("#flexRadioDefault2").on("change", function() {
+                    if ($(this).is(":checked")) {
+                        $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
+                        $("#btnSubmit").addClass("disabled").attr("disabled", "true");
+                    }
+                });
+                $("#flexRadioDefault1").on("change", function() {
+                    if ($(this).is(":checked")) {
+                        $(".nextButtonasset").addClass("disabled").attr("disabled", "true");
+                        $("#btnSubmit").removeClass("disabled").removeAttr("disabled");
+
+                    }
+                });
+                $("#flexRadioDefault4").on("change", function() {
+                    if ($(this).is(":checked")) {
+                        $(".nextButton").removeClass("disabled").removeAttr("disabled");
+                        $(".euipsbmbtn").addClass("disabled").attr("disabled", "true");
+
+                    }
+                });
+                $("#flexRadioDefault3").on("change", function() {
+                    if ($(this).is(":checked")) {
+                        $(".nextButton").addClass("disabled").attr("disabled", "true");
+                        $(".euipsbmbtn").removeClass("disabled").removeAttr("disabled");
+
+                    }
+                });
+                $('#assignToStaff').on('click', function() {
+                    $('#BackBtnassign').addClass('d-none');
+                });
+                $('#addAssetType').on('click', function() {
+                    $('#typeBackBtn').addClass('d-none');
+                });
+                $('#addAsset').on('click', function() {
+                    sessionStorage.removeItem('assignAssetData');                   
+
+                    $('#BackBtn').removeClass('d-none');
+                    $('#typeBackBtn').removeClass('d-none');
+                });
+
+                $('#addmewequip').on('click', function() {
+                    sessionStorage.removeItem('assignEquipData');
+                    // $('#BackBtn').removeClass('d-none');
+                    // $('#typeBackBtn').removeClass('d-none');
+                });
+                $('input[name="flexCheckstaff"]').on('change', function() {
+                    if ($(this).is(':checked')) {
+                        $(this).val('1');
+                    } else {
+                        $(this).val(null);
+                    }
+                });
+                $('input[name="flexCheckAccountability"]').on('change', function() {
+                    if ($(this).is(':checked')) {
+                        $(this).val('1'); // Set value to 1 when checked
+                    } else {
+                        $(this).val(null); // Set value to null when unchecked
+                    }
+                });
+                // $('#nextAssetButton').on('click', function() {
+                //     // $('#addNewAsset').addClass('d-none');
+                //     // $('#typeBackBtn').removeClass('d-none');
+                // });
+            });
+
+
+
+
+
+            $('#EquipnmentTable').on('click', '.deleteEquipnment', function() {
                 const equipmentId = $(this).data('id'); // Get the asset ID from the button's data-id attribute
                 if (confirm("Are you sure you want to delete this?")) {
 
@@ -2289,7 +1982,7 @@ $('#position_id').on('change', function () {
             });
 
 
-           $('#EquipnmentTable').on('click', '.deleteDocumentEQ', function() {
+            $('#EquipnmentTable').on('click', '.deleteDocumentEQ', function() {
                 const id = $(this).data('id');
 
                 if (confirm("Are you sure you want to delete this?")) {
@@ -2298,7 +1991,7 @@ $('#position_id').on('change', function () {
                         url: `/equipment/${id}/delete-document`,
                         type: 'DELETE',
                         headers: {
-                       'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
                         success: function(response) {
 
@@ -2314,7 +2007,7 @@ $('#position_id').on('change', function () {
             });
 
 
-// Uplaod Equipment Documnet
+            // Uplaod Equipment Documnet
 
             $(document).on('click', '.EQuploadDocument', function() {
                 const id = $(this).data('id');
@@ -2323,15 +2016,14 @@ $('#position_id').on('change', function () {
 
                 $('#equipmentids').val(id);
 
-                // Show the modal
                 $('#EQuploadDocumentModal').modal('show');
             });
 
-             $('#EQuploadDocumentButton').on('click', function() {
+            $('#EQuploadDocumentButton').on('click', function() {
                 const formData = new FormData($('#uploadDocumentFormEQ')[0]);
 
                 $.ajax({
-                    url: '/upload-equipment-document', // Backend route for upload
+                    url: '/upload-equipment-document',
                     type: 'POST',
                     data: formData,
                     processData: false,
@@ -2341,7 +2033,7 @@ $('#position_id').on('change', function () {
 
                         // alert('Document uploaded successfully!');
                         $('#EQuploadDocumentModal').modal('hide');
-                        $('#EquipnmentTable').DataTable().ajax.reload(); // Reload the DataTable
+                        $('#EquipnmentTable').DataTable().ajax.reload();
                         $('#uploadDocumentFormEQ')[0].reset();
                     },
                     error: function(xhr) {
@@ -2353,15 +2045,14 @@ $('#position_id').on('change', function () {
             $(document).on('click', '.editDocumentEq', function() {
                 const id = $(this).data('id');
                 console.log(id);
-                $('#equipmentid').val(id); // Populate the modal form with the document ID
+                $('#equipmentid').val(id);
                 $('#editDocumentModalEQ').modal('show');
             });
-           // Save updated document
-           $('#saveDocumentEQ').on('click', function() {
+            $('#saveDocumentEQ').on('click', function() {
                 const formData = new FormData($('#editDocumentFormEQ')[0]);
 
                 $.ajax({
-                    url: '/equipment.edit-document', // Backend route for editing
+                    url: '/equipment.edit-document',
                     type: 'POST',
                     data: formData,
                     processData: false,
@@ -2371,7 +2062,6 @@ $('#position_id').on('change', function () {
                         $('#flash-message-container').html(response.flasher);
 
                         $('#EquipnmentTable').DataTable().ajax.reload();
-                        // location.reload(); // Optionally refresh the table
                         $('#editDocumentModalEQ')[0].reset();
 
                     },
@@ -2380,859 +2070,1072 @@ $('#position_id').on('change', function () {
                     },
                 });
             });
+            $(document).ready(function() {
+                let isTableInitialized = false;
+                $('a[href="#Equipments"]').on('shown.bs.tab', function() {
+                    if (!isTableInitialized) {
+                        isTableInitialized = true;
+                        if ($.fn.DataTable.isDataTable('#EquipnmentTable')) {
+                            $('#EquipnmentTable').DataTable().destroy();
+                        }
+                        getEquipmentDetails();
+                    }
+                });
+            });
 
-
-                $(document).ready(function() {
-    // Initialize DataTable
-    $('#EquipnmentTable').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: {
-            url: "/equipment/data", // URL to fetch data
-        },
-        columns: [
-            {
-            data: null, // Use null to indicate that the data is derived
-            name: 'serial',
-            render: function (data, type, row, meta) {
-                return meta.row + 1; // meta.row provides the row index
-            }
-        },
-            { data: 'equipment_id', name: 'equipment_id', defaultContent: 'N/A'},
-    { data: 'equipment_type', name: 'equipment_type' , defaultContent: 'N/A'},
-    { data: 'company_name', name: 'company_name', defaultContent: 'N/A' },
-    { data: 'equipment_name', name: 'equipment_name' , defaultContent: 'N/A'},
-    { data: 'model', name: 'model' , defaultContent: 'N/A'},
-    { data: 'serial_number', name: 'serial_number' , defaultContent: 'N/A'},
-    { data: 'registration_number', name: 'registration_number', defaultContent: 'N/A' },
-    { data: 'qr_code', name: 'qr_code', defaultContent: 'N/A' },
-    { data: 'purchase_date', name: 'purchase_date' , defaultContent: 'N/A'},
-    { data: 'warranty_date', name: 'warranty_date', defaultContent: 'N/A' },
-    { data: 'authorised_by', name: 'authorised_by' , defaultContent: 'N/A'},
-    { data: 'order_by', name: 'order_by' , defaultContent: 'N/A'},
-    { data: 'receive_by', name: 'receive_by' , defaultContent: 'N/A'},
-    { data: 'asset_location', name: 'asset_location', defaultContent: 'N/A'},
-    { data: 'department', name: 'department' , defaultContent: 'N/A'},
-    { data: 'position', name: 'position' , defaultContent: 'N/A'},
-    { data: 'employee', name: 'employee' , defaultContent: 'N/A'},
-    {
+            function getEquipmentDetails() {
+                if ($.fn.DataTable.isDataTable('#EquipnmentTable')) {
+                    $('#EquipnmentTable').DataTable().destroy();
+                }
+                $('#EquipnmentTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    scrollX: true,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    ajax: {
+                        url: "/equipment/data",
+                    },
+                    fixedColumns: {
+                        leftColumns: 2,
+                    },
+                    fixedHeader: true,
+                    columns: [{
+                            data: null,
+                            name: 'serial',
+                            render: function(data, type, row, meta) {
+                                return meta.row + 1;
+                            }
+                        },
+                        {
+                            data: 'equipment_id',
+                            name: 'equipment_id',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'equipment_type',
+                            name: 'equipment_type',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'company_name',
+                            name: 'company_name',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'equipment_name',
+                            name: 'equipment_name',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'model',
+                            name: 'model',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'serial_number',
+                            name: 'serial_number',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'registration_number',
+                            name: 'registration_number',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'qr_code',
+                            name: 'qr_code',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'purchase_date',
+                            name: 'purchase_date',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'warranty_date',
+                            name: 'warranty_date',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'authorised_by',
+                            name: 'authorised_by',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'order_by',
+                            name: 'order_by',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'receive_by',
+                            name: 'receive_by',
+                            defaultContent: 'N/A'
+                        },
+                        {data: 'acc_department', name: 'department', defaultContent: ''},
+                        {data: 'acc_position', name: 'position', defaultContent: ''},
+                        {data: 'acc_staff', name: 'employee', defaultContent: ''},
+                        {
+                            data: 'acc_attachment',
+                            name: 'attachment',
+                            render: function (data, type, row) {
+                                if (row.employee && data && data !== 'N/A') {
+                                    return `
+                                      <div class="btn-group btn-group-sm" role="group">
+                                          <button class="greenBtn w-45px viewDocument" data-url="${data}">View</button>
+                                          <button class="editBtn w-45px editDocumentEq" data-id="${row.id}">Edit</button>
+                                          <button class="deleteBtn w-45px deleteDocumentEQ" data-id="${row.id}">Delete</button>
+                                      </div>`;
+                                } else if (row.employee) {
+                                    return `<button class="blueBtn rounded EQuploadDocument" data-id="${row.id}">Upload</button>`;
+                                } else {
+                                    return ''; // Return empty string if employee data is null
+                                }
+                            },
+                            defaultContent: '',
+                        },
+                        {
+                            data: 'asset_location',
+                            name: 'asset_location',
+                            defaultContent: ''
+                        },
+                        {
+                            data: 'department',
+                            name: 'department',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'position',
+                            name: 'position',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'employee',
+                            name: 'employee',
+                            defaultContent: 'N/A'
+                        },
+                        {
                             data: 'attachment',
                             name: 'attachment',
+                            class: 'text-center',
                             render: function(data, type, row) {
                                 if (row.employee && data && data !== 'N/A') {
                                     return `
                           <div class="btn-group btn-group-sm" role="group">
-                              <button class="greenBtn w-45px viewDocument" data-url="${data}">View</button>
+                              <button class="greenBtn w-45px viewDocument rounded-start" data-url="${data}">View</button>
                               <button class="editBtn w-45px editDocumentEq" data-id="${row.id}">Edit</button>
-                              <button class="deleteBtn w-45px deleteDocumentEQ" data-id="${row.id}">Delete</button>
+                              <button class="deleteBtn w-45px deleteDocumentEQ rounded-end" data-id="${row.id}">Delete</button>
                           </div>`;
                                 } else if (row.employee) {
                                     return `<button class="blueBtn rounded EQuploadDocument" data-id="${row.id}">Upload</button>`;
+                                } else {
+                                    return '';
                                 }
-                                else {
-                                  return ''; // Return empty string if employee data is null
-                               }
                             },
                             defaultContent: '',
                         },
-    { data: 'year_of_manufacture', name: 'year_of_manufacture', defaultContent: 'N/A' },
-    { data: 'details', name: 'details', defaultContent: 'N/A' },
-    { data: 'fuel_type', name: 'fuel_type' },
-    { data: 'operational_use', name: 'operational_use' , defaultContent: 'N/A'},
-    { data: 'purchase_cost', name: 'purchase_cost', defaultContent: 'N/A' },
-    { data: 'current_value', name: 'current_value' , defaultContent: 'N/A'},
-    { data: 'asset_life_span', name: 'asset_life_span' , defaultContent: 'N/A'},
-    { data: 'equipment_status', name: 'equipment_status' , defaultContent: 'N/A'},
-    {
-      data: 'action', name: 'action',
-           render: function(data, type, row) {
-             // Check if the asset is assigned
-             if (row.employee) {
-              return `
+                        {
+                            data: 'year_of_manufacture',
+                            name: 'year_of_manufacture',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'details',
+                            name: 'details',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'fuel_type',
+                            name: 'fuel_type'
+                        },
+                        {
+                            data: 'operational_use',
+                            name: 'operational_use',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'purchase_cost',
+                            name: 'purchase_cost',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'current_value',
+                            name: 'current_value',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'asset_life_span',
+                            name: 'asset_life_span',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'equipment_status',
+                            name: 'equipment_status',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'action',
+                            class: 'text-center',
+                            name: 'action',
+                            render: function(data, type, row) {
+                                // Check if the asset is assigned
+                                if (row.employee) {
+                                    return `
                 <div class="btn-group btn-group-sm" role="group">
                     <button class="editBtn editequipment rounded-start w-45px" data-id="${row.id}">Edit</button>
                     <button class="deleteBtn deleteEquipnment rounded-end w-45px" data-id="${row.id}">Delete</button>
                 </div>`;
-               } else {
-                return `
+                                } else {
+                                    return `
                 <div class="btn-group btn-group-sm" role="group">
                     <button class="editBtn editequipment rounded-start w-45px" data-id="${row.id}">Edit</button>
                     <button class="deleteBtn deleteEquipnment rounded-end w-45px" data-id="${row.id}">Delete</button>
                 </div>`;
-                   }
-             },
-         defaultContent: ''
-      }
-]
-    });
+                                }
+                            },
+                            defaultContent: ''
+                        }
+                    ],
+                    initComplete: function() {
+                        $(window).trigger('resize');
+                        this.api().columns.adjust();
+                    }
+                });
 
-    var table = $('#EquipnmentTable').DataTable();
-    $('#search-input-EquipTable').on('keyup', function() {
+                var table = $('#EquipnmentTable').DataTable();
+                $('#search-input-EquipTable').on('keyup', function() {
                     table.search(this.value).draw();
                 });
-});
 
-                $(document).ready(function(){
-                    $("#equipmentassign").submit(function(event){
-                        event.preventDefault();
-                        var form = $("#equipmentassign")[0];
-                        var formData = new FormData(form)
+            };
 
-                        $.ajax({
-                            url: '/equipment-assign',
-                            type: 'POST',
-                            data: formData,
-                            processData: false,
-                            contentType: false,
-                            success: function(data){
+            $(document).ready(function() {
+                $("#equipmentassign").submit(function(event) {
+                    event.preventDefault();
+                    var form = $("#equipmentassign")[0];
+                    var formData = new FormData(form)
 
-                                $('#flash-message-container').html(data.flasher);
+                    $.ajax({
+                        url: '/equipment-assign',
+                        type: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function(data) {
 
-                              $("#allocateEquipmentStaff").modal('hide');
-                              $("#equipmentassign")[0].reset();
-                              $('#EquipnmentTable').DataTable().ajax.reload(null, false);
+                            $('#flash-message-container').html(data.flasher);
 
-                              },
-                              error: function (xhr) {
-    let errorMessage = 'Failed to save the equipment.';
+                            $("#allocateEquipmentStaff").modal('hide');
+                            $("#equipmentassign")[0].reset();
+                            $('#EquipnmentTable').DataTable().ajax.reload(null, false);
 
-    // Check for server response JSON
-    if (xhr.responseJSON) {
-        const serverMessage = xhr.responseJSON.message || '';
-        const errors = xhr.responseJSON.errors;
+                        },
+                        error: function(xhr) {
+                            let errorMessage = 'Failed to save the equipment.';
 
-        // Use detailed server error message if available
-        if (serverMessage) {
-            errorMessage = serverMessage;
-        }
+                            if (xhr.responseJSON) {
+                                const serverMessage = xhr.responseJSON.message || '';
+                                const errors = xhr.responseJSON.errors;
 
-        // Append validation errors if present
-        if (errors) {
-            errorMessage += '\n' + Object.values(errors).map(err => err[0]).join('\n');
-        }
+                                if (serverMessage) {
+                                    errorMessage = serverMessage;
+                                }
 
-        // Update the flash message container with the server-provided flasher
-        if (xhr.responseJSON.flasher) {
-            $('#flash-message-container').html(xhr.responseJSON.flasher);
-        }
-    }
-    // Re-enable the submit button
-    $("#BtnSubmit").prop("disabled", false);
-},
-                        });
+                                if (errors) {
+                                    errorMessage += '\n' + Object.values(errors).map(err => err[0])
+                                        .join('\n');
+                                }
+
+                                if (xhr.responseJSON.flasher) {
+                                    $('#flash-message-container').html(xhr.responseJSON.flasher);
+                                }
+                            }
+                            $("#BtnSubmit").prop("disabled", false);
+                        },
+                    });
+                });
+            });
+
+
+            $(document).ready(function() {
+                $("#EquipmentsForm").submit(function(event) {
+                    event.preventDefault();
+
+                    const form = $("#EquipmentsForm")[0];
+                    const formData = new FormData(form);
+
+                    const equipmentid = $('#Equipment_ID').val();
+                    const url = equipmentid ? `/new-equipment/${equipmentid}` : '/new-equipment';
+                    const method = equipmentid ? 'POST' : 'POST';
+                    console.log(equipmentid);
+                    if (equipmentid) {
+                        formData.append('_method', 'PUT');
+                    }
+
+                    $("#BtnSubmit").prop("disabled", true);
+
+                    $.ajax({
+                        url: url,
+                        type: method,
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function(response) {
+                            if (response.success) {
+
+                                if (response.redirect_to_assignment) {
+                                    $('#allocateEquipmentStaff').modal('show');
+
+                                    $('#equipment_id_new').val(response.equipment_id);
+
+                                    $('#acc_department').val(response.acc_department).trigger('change');
+                                    $('#acc_position').val(response.acc_position).trigger('change');
+                                    $('#acc_staff').val(response.acc_staff).trigger('change');
+                                    $('#assign_staff').prop('checked', !!response.assign_staff);
+                                    $('#accountability').prop('checked', !!response.accountability);
+
+                                    // $('#asset_location').val(response.asset_location);
+                                    // $('#departmentid').val(response.department_id);
+                                    // $('#positionid').val(response.position_id);
+                                    // $('#employeeid').val(response.employee_id);
+                                    // $('#assignment_date').val(response.assignment_date);
+                                    $('#addNewEquipment').modal('hide');
+                                    sessionStorage.setItem('equipFormData', JSON.stringify(response
+                                        .data));
+
+                                }
+                                if (!response.redirect_to_assignment) {
+                                    $('#flash-message-container').html(response.flasher);
+                                    $('#addNewEquipment').modal('hide');
+                                }
+                            } else {
+                                // $('#addNewEquipment').modal('hide');
+                                $('#flash-message-container').html(response.flasher);
+                            }
+
+                            // $('#addNewComment').modal('hide');
+                            $('#EquipnmentTable').DataTable().ajax.reload(null, false);
+
+                            $("#BtnSubmit").prop("disabled", false);
+                        },
+
+                        error: function(xhr) {
+                            if (xhr.status === 422) {
+                                const errors = xhr.responseJSON.errors;
+                                if (xhr.responseJSON.flasher) {
+                                    $('#flash-message-container').html(xhr.responseJSON.flasher);
+                                }
+                                if (errors.equipment) {
+                                    $('#equipmentError').text(errors.equipment[0]);
+                                }
+                            } else {
+                                if (xhr.responseJSON.flasher) {
+                                    $('#flash-message-container').html(xhr.responseJSON.flasher);
+                                }
+                            }
+                            $("#BtnSubmit").prop("disabled", false);
+                        },
+
+                    });
+                });
+
+                $('#BackBtn').click(function() {
+                    let savedData = sessionStorage.getItem('equipFormData');
+
+                    if (savedData) {
+                        try {
+                            let equipData = JSON.parse(savedData); // Ensure it's valid JSON
+                            console.log(equipData);
+
+                            // Fill the first form with saved data
+                            $('#equipmentTypeDropdown').val(equipData.equipment_type);
+                            $('#equipment_idrd').val(equipData.equipment_id);
+                            $('#Equipment_name').val(equipData.Equipment_name);
+                            $('#Company_name').val(equipData.Company_name);
+                            $('#Model').val(equipData.Model);
+                            $('#Serial_number').val(equipData.Serial_number);
+                            $('#Registration_number').val(equipData.Registration_number);
+                            $('#QR_code').val(equipData.QR_code);
+                            $('#Purchase_date').val(equipData.Purchase_date);
+                            $('#Warranty_date').val(equipData.Warranty_date);
+                            $('#authselect2').val(equipData.authorised_by).trigger('change');
+                            $('#orderselect2').val(equipData.order_by).trigger('change');
+                            $('#reciveselect2').val(equipData.receive_by).trigger('change');
+                            $('#year_of_manufacture').val(equipData.year_of_manufacture);
+                            $('#detailseq').val(equipData.details);
+                            $('#fuel_type').val(equipData.fuel_type);
+                            $('#operational_use').val(equipData.operational_use);
+                            $('#purchase_costeq').val(equipData.purchase_cost);
+                            $('#current_value').val(equipData.current_value);
+                            $('#asset_life_span').val(equipData.asset_life_span);
+                            if (equipData.allocate_now == "1") {
+                                $('#flexRadioDefault4').prop('checked', true);
+                                $('#nextEquipBtn').prop('disabled', false);
+                                // $('#addNewEquipment #euipsbmbtn').prop('disabled', true);
+                            }
+                            // $('#asset_id').val(assetData.asset_id);
+                            $('#flexRadioDefault4').prop('checked', equipData.allocate_now2 == "1");
+
+                        } catch (error) {
+                            console.error("Invalid JSON in sessionStorage:", error);
+                        }
+                    }
+                });
+
+                $('#allocateEquipmentStaff').on('hidden.bs.modal', function() {
+                    $('#equipmentassign')[0].reset();
+                    $('#departmentid').val('').trigger('change');
+                    $('#positionid').val('').trigger('change');
+                    $('#employeeid').val('').trigger('change');
+
+                    $('#equipment_id').val('');
+                    $('.text-danger').text('');
+                    $("#BtnSubmit").prop("disabled", false);
+                });
+
+                $('#addNewEquipment').on('hidden.bs.modal', function() {
+                    $('#eqEditModalTitle').text('Add New Equipment');
+                    $('#EquipmentsForm')[0].reset();
+                    $('#authselect2').val('').trigger('change');
+                    $('#orderselect2').val('').trigger('change');
+                    $('#reciveselect2').val('').trigger('change');
+                    $('#Equipment_ID').val('');
+                    $('.text-danger').text('');
+                    $("#BtnSubmit").prop("disabled", false);
+                });
+
+                $('#BackBtn').on('click', function() {
+                    let formData = {};
+                    $('#equipmentassign :input').each(function() {
+                        let name = $(this).attr('name');
+                        if (name) {
+                            formData[name] = $(this).val();
+                        }
+                    });
+                    sessionStorage.setItem('assignEquipData', JSON.stringify(formData));
+                    let assetData = JSON.parse(sessionStorage.getItem('assignEquipData'));
+                    console.log('equip', assetData);
+                });
+
+
+                $('#nextEquipBtn').click(function() {
+                    let savedData = sessionStorage.getItem('assignEquipData');
+                    if (savedData) {
+                        try {
+                            let assetData = JSON.parse(savedData);
+                            console.log(assetData);
+                            $('#asset_location').val(assetData.asset_location).trigger('change');
+                            $('#departmentid').val(assetData.department_id).trigger('change');
+                            $('#positionid').val(assetData.position_id).trigger('change');
+                            $('#employeeid').val(assetData.employee_id).trigger('change');
+
+                            $('input[name="equipment_id"]').val(assetData.equipment_id);
+                            $('input[name="assignment_date"]').val(assetData.assignment_date);
+                            // $('#allocateStaff').find('input[name="assigning_date"]').val(rowData.usage_purpose ||
+                            // '');
+                        } catch (error) {
+                            console.error("Invalid JSON in sessionStorage:", error);
+                        }
+                    }
+                });
+
+                $('#EquipnmentTable').on('click', '.editequipment', function() {
+                    const rowData = $('#EquipnmentTable').DataTable().row($(this).closest('tr')).data();
+                    console.log('Row Data:', rowData);
+                    // $('#BackBtnassign').addClass('d-none');
+                    sessionStorage.removeItem('assignEquipData');
+
+                    if (rowData) {
+                        $('#allocateEquipmentStaff').find('select[name="asset_location"]').val(rowData
+                            .asset_location ||
+                            '').trigger('change');
+                        $('#allocateEquipmentStaff').find('select[name="department_id"]').val(rowData
+                                .departmentid || '')
+                            .trigger('change');
+                        $('#allocateEquipmentStaff').find('select[name="position_id"]').val(rowData
+                                .positionid || '')
+                            .trigger('change');
+                        $('#allocateEquipmentStaff').find('select[name="employee_id"]').val(rowData
+                                .employeeid || '')
+                            .trigger('change');
+
+                        $('#allocateEquipmentStaff').find('input[name="assignment_date"]').val(rowData
+                            .assignment_date || '');
+                    } else {
+                        console.error('Failed to fetch row data.');
+                    }
+                });
+
+
+
+                function loadEquiptData(storedEuiptId) {
+                    $('#eqEditModalTitle').text('Update Equipment');
+                    const equipmentid = storedEuiptId;
+
+                    $.get(`/equipment/${equipmentid}/edit`, function(data) {
+                        console.log(data); // Ensure `data.id` exists
+                        $('#Equipment_ID').val(data.id);
+                        $('select[name="equipment_type"]').val(data.equipment_type);
+                        $('input[name="equipment"]').val(data.equipment_id);
+                        $('input[name="Equipment_name"]').val(data.equipment_name);
+                        $('input[name="Company_name"]').val(data.company_name);
+                        $('input[name="Model"]').val(data.model);
+                        $('input[name="Serial_number"]').val(data.serial_number);
+                        $('input[name="Registration_number"]').val(data.registration_number);
+                        $('input[name="QR_code"]').val(data.qr_code);
+                        $('input[name="Purchase_date"]').val(data.purchase_date);
+                        $('input[name="Warranty_date"]').val(data.warranty_date);
+                        $('select[name="authorised_by"]').val(data.authorised_by).trigger('change');
+                        $('select[name="order_by"]').val(data.order_by).trigger('change');
+                        $('select[name="receive_by"]').val(data.receive_by).trigger('change');
+                        $('input[name="year_of_manufacture"]').val(data.year_of_manufacture);
+                        $('textarea[name="details"]').val(data.details);
+                        $('input[name="fuel_type"]').val(data.fuel_type);
+                        $('input[name="operational_use"]').val(data.operational_use);
+                        $('input[name="purchase_cost"]').val(data.purchase_cost);
+                        $('input[name="current_value"]').val(data.current_value);
+                        $('input[name="asset_life_span"]').val(data.asset_life_span);
+                    });
+                    $('#addNewEquipment').modal('show');
+
+                }
+
+                // Attach to click event
+                $(document).on('click', '#BackBtn', function() {
+                    let storedEuiptId = sessionStorage.getItem('tempEquipId');
+                    console.log('back', storedEuiptId);
+                    loadEquiptData(storedEuiptId);
+                });
+
+                $('#EquipnmentTable').on('click', '.editequipment', function() {
+                    const equipmentid = $(this).data('id');
+                    $('#eqEditModalTitle').text('Update Equipment');
+                    sessionStorage.setItem('tempEquipId', $(this).data('id'));
+
+                    $.get(`/equipment/${equipmentid}/edit`, function(data) {
+                        console.log(data); // Ensure `data.id` exists
+                        $('#Equipment_ID').val(data.id);
+                        $('select[name="equipment_type"]').val(data.equipment_type);
+                        $('input[name="equipment"]').val(data.equipment_id);
+                        $('input[name="Equipment_name"]').val(data.equipment_name);
+                        $('input[name="Company_name"]').val(data.company_name);
+                        $('input[name="Model"]').val(data.model);
+                        $('input[name="Serial_number"]').val(data.serial_number);
+                        $('input[name="Registration_number"]').val(data.registration_number);
+                        $('input[name="QR_code"]').val(data.qr_code);
+                        $('input[name="Purchase_date"]').val(data.purchase_date);
+                        $('input[name="Warranty_date"]').val(data.warranty_date);
+                        $('select[name="authorised_by"]').val(data.authorised_by).trigger('change');
+                        $('select[name="order_by"]').val(data.order_by).trigger('change');
+                        $('select[name="receive_by"]').val(data.receive_by).trigger('change');
+                        $('input[name="year_of_manufacture"]').val(data.year_of_manufacture);
+                        $('textarea[name="details"]').val(data.details);
+                        $('input[name="fuel_type"]').val(data.fuel_type);
+                        $('input[name="operational_use"]').val(data.operational_use);
+                        $('input[name="purchase_cost"]').val(data.purchase_cost);
+                        $('input[name="current_value"]').val(data.current_value);
+                        $('input[name="asset_life_span"]').val(data.asset_life_span);
+
+
+                        $('#addNewEquipment').modal('show');
+                    });
+                });
+            });
+
+            function refreshEquipmentTypeDropdown() {
+
+
+                $.ajax({
+                    url: '/equipment-types',
+                    type: 'GET',
+                    success: function(response) {
+                        if (response.success) {
+
+                            let options = '<option value="">Select Equipment Type</option>';
+                            response.data.forEach(function(type) {
+                                options += `<option value="${type.id}">${type.name}</option>`;
+                            });
+                            $('#equipmentTypeDropdown').html(options);
+                        }
+                    },
+                    error: function() {
+                        alert('Failed to load equipment types.');
+                    },
+                });
+            }
+            refreshEquipmentTypeDropdown()
+
+
+
+
+            function refreshAssetTypeDropdown() {
+
+                $.ajax({
+                    url: '/asset-types',
+                    type: 'GET',
+                    success: function(response) {
+                        if (response.success) {
+
+                            let options = '<option value="">Select Asset Type</option>';
+                            response.data.forEach(function(type) {
+                                options += `<option value="${type.id}">${type.name}</option>`;
+                            });
+                            $('#assetTypeDropdown').html(options);
+                        }
+                    },
+                    error: function() {
+                        alert('Failed to load asset types.');
+                    },
+                });
+            }
+            refreshAssetTypeDropdown()
+
+            $(document).ready(function() {
+                $('#addEquipmentsNewType').on('hidden.bs.modal', function() {
+
+                    $('#Equipment_type')[0].reset();
+
+
+                    $('#nameError').text('');
+
+
+                    $('#ActionMethod').val('add');
+                    $('#equipmentTypeId').val('');
+
+
+                    $('#output').hide().text('');
+                });
+            });
+            $(document).ready(function() {
+
+                $("#addNewEquipment").click(function() {
+                    $("#Equipment_type")[0].reset();
+                    $("#ActionMethod").val("add");
+                    $("#equipmentTypeId").val("");
+                    // $("#btnSubmit").text("Add Equipment Type"); // Update button text
+                    // $('#addEquipmentsNewType').modal('show'); // Show the modal
+                });
+
+                $('#equipmentTypeTable').on('click', '.edit-btn', function() {
+                    const id = $(this).data('id');
+
+
+                    $.ajax({
+                        url: `/equipment-types/${id}/edit`,
+                        type: 'GET',
+                        success: function(response) {
+                            const equipmentType = response.equipmentType;
+
+                            if (equipmentType) {
+                                $("#Ename").val(equipmentType.name);
+                                $("#ActionMethod").val("edit");
+                                $("#equipmentTypeId").val(equipmentType.id);
+                                $("#btnSubmit").text("Update Equipment Type");
+                                $('#addEquipmentsNewType').modal('show');
+                            }
+                        },
+                        error: function(xhr) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'Unable to fetch equipment type data.',
+                            });
+                        },
                     });
                 });
 
 
-     $(document).ready(function () {
-    // Handle form submission
-    $("#EquipmentsForm").submit(function (event) {
-        event.preventDefault(); // Prevent default form submission
-
-        const form = $("#EquipmentsForm")[0];
-        const formData = new FormData(form);
-
-        const equipmentid = $('#Equipment_ID').val(); // Check for comment ID (to distinguish between create and update)
-        const url = equipmentid ? `/new-equipment/${equipmentid}` : '/new-equipment';
-        const method = equipmentid ? 'POST' : 'POST'; // Always use POST, add _method for PUT
-        console.log(equipmentid);
-        if (equipmentid) {
-            formData.append('_method', 'PUT'); // Add _method for PUT requests (update)
-        }
-
-        $("#BtnSubmit").prop("disabled", true); // Disable submit button to prevent duplicates
-
-        $.ajax({
-            url: url,
-            type: method,
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function (response) {
-                // Display success feedback
-                if (response.success) {
-
-                if (response.redirect_to_assignment) {
-                                $('#equipment_id').val(response.equipment_id);
-                                $('#asset_location').val(response.asset_location);
-                                $('#departmentid').val(response.department_id);
-                                $('#positionid').val(response.position_id);
-                                $('#employeeid').val(response.employee_id);
-                                $('#assignment_date').val(response.assignment_date);
-
-                            }
-                            if (!response.redirect_to_assignment) {
-                                $('#flash-message-container').html(response.flasher);
-                                $('#addNewEquipment').modal('hide');
-                            }
-                        }else{
-                            // $('#addNewEquipment').modal('hide');
-                            $('#flash-message-container').html(response.flasher);
-                        }
-
-                // Hide modal and reload DataTable
-                // $('#addNewComment').modal('hide');
-                $('#EquipnmentTable').DataTable().ajax.reload(null, false);
-
-                // Reset form and re-enable submit button
-                // $('#comments')[0].reset();
-                $("#BtnSubmit").prop("disabled", false);
-            },
-
-            error: function (xhr) {
-    if (xhr.status === 422) {
-        const errors = xhr.responseJSON.errors;
-        // Populate flash message container
-        if (xhr.responseJSON.flasher) {
-            $('#flash-message-container').html(xhr.responseJSON.flasher);
-        }
-        // Handle specific field error display
-        if (errors.equipment) {
-            $('#equipmentError').text(errors.equipment[0]); // Example field-specific error handling
-        }
-    } else {
-        // General error handling
-        if (xhr.responseJSON.flasher) {
-            $('#flash-message-container').html(xhr.responseJSON.flasher);
-        }
-    }
-    // Re-enable the submit button
-    $("#BtnSubmit").prop("disabled", false);
-},
-
-        });
-    });
-    $('#allocateEquipmentStaff').on('hidden.bs.modal', function () {
-        $('#equipmentassign')[0].reset(); // Reset form fields
-        $('#equipment_id').val(''); // Clear the comment ID field
-        $('.text-danger').text(''); // Clear validation error messages
-        $("#BtnSubmit").prop("disabled", false); // Re-enable submit button
-    });
-    // Reset form and clear errors when modal is closed
-    $('#addNewEquipment').on('hidden.bs.modal', function () {
-        $('#eqEditModalTitle').text('Add New Equipment');
-        $('#EquipmentsForm')[0].reset(); // Reset form fields
-        $('#Equipment_ID').val(''); // Clear the comment ID field
-        $('.text-danger').text(''); // Clear validation error messages
-        $("#BtnSubmit").prop("disabled", false); // Re-enable submit button
-    });
-
-    // Edit button logic
-    $('#EquipnmentTable').on('click', '.editequipment', function () {
-        const equipmentid = $(this).data('id');
-        $('#eqEditModalTitle').text('Update Equipment');
-
-        $.get(`/equipment/${equipmentid}/edit`, function (data) {
-            console.log(data); // Ensure `data.id` exists
-            $('#Equipment_ID').val(data.id);
-            // $('textarea[name="comment"]').val(data.comment);
-            $('select[name="equipment_type"]').val(data.equipment_type);
-            $('input[name="equipment"]').val(data.equipment_id);
-            $('input[name="Equipment_name"]').val(data.equipment_name);
-            $('input[name="Company_name"]').val(data.company_name);
-            $('input[name="Model"]').val(data.model);
-            $('input[name="Serial_number"]').val(data.serial_number);
-            $('input[name="Registration_number"]').val(data.registration_number);
-            $('input[name="QR_code"]').val(data.qr_code);
-            $('input[name="Purchase_date"]').val(data.purchase_date);
-            $('input[name="Warranty_date"]').val(data.warranty_date);
-            $('select[name="authorised_by"]').val(data.authorised_by);
-            $('select[name="order_by"]').val(data.order_by);
-            $('select[name="receive_by"]').val(data.receive_by);
-            $('input[name="year_of_manufacture"]').val(data.year_of_manufacture);
-            $('textarea[name="details"]').val(data.details);
-            $('input[name="fuel_type"]').val(data.fuel_type);
-            $('input[name="operational_use"]').val(data.operational_use);
-            $('input[name="purchase_cost"]').val(data.purchase_cost);
-            $('input[name="current_value"]').val(data.current_value);
-            $('input[name="asset_life_span"]').val(data.asset_life_span);
-
-            // Show modal
-            $('#addNewEquipment').modal('show');
-        });
-    });
-});
-//                 $(document).ready(function () {
-//     $('#EquipmentsForm').submit(function (event) {
-//         event.preventDefault(); // Prevent the default form submission
-
-//         const formData = new FormData(this);
-
-//         $.ajax({
-//             url: '/new-equipment', // Route to the controller method
-//             type: 'POST',
-//             data: formData,
-//             processData: false, // Prevent jQuery from processing the FormData
-//             contentType: false, // Prevent jQuery from setting content type
-//             success: function (response) {
-//                 if (response.redirect_to_assignment) {
-//                   $('#equipment_id').val(response.equipment_id);
-//                  }
-//                  if (!response.redirect_to_assignment) {
-//                  Swal.fire({
-//                  icon: 'success',
-//                  title: 'Added!',
-//                  text: response.message,
-//                  });
-//                 }
-//                 // Optionally reset the form
-//                 $('#EquipmentsForm')[0].reset();
-
-//                 // Refresh dropdown or other related UI if needed
-//                 refreshEquipmentTypeDropdown();
-//             },
-//             error: function (xhr) {
-//                 const errors = xhr.responseJSON.errors;
-//                 let errorMessage = 'Failed to save the equipment.';
-
-//                 // Display validation errors if present
-//                 if (errors) {
-//                     errorMessage = Object.values(errors).map(err => err[0]).join('\n');
-//                 }
-
-//                 Swal.fire({
-//                     icon: 'error',
-//                     title: 'Error!',
-//                     text: errorMessage,
-//                 });
-//             },
-//         });
-//     });
-// });
-
-function refreshEquipmentTypeDropdown() {
-
-    // Fetch equipment types on page load
-    $.ajax({
-        url: '/equipment-types', // Backend route
-        type: 'GET',
-        success: function (response) {
-            if (response.success) {
-                // Populate the dropdown
-                let options = '<option value="">Select Equipment Type</option>';
-                response.data.forEach(function (type) {
-                    options += `<option value="${type.id}">${type.name}</option>`;
-                });
-                $('#equipmentTypeDropdown').html(options);
-            }
-        },
-        error: function () {
-            alert('Failed to load equipment types.');
-        },
-    });
-}
-refreshEquipmentTypeDropdown()
-
-
-//                 $(document).ready(function () {
-//     $("#Equipment_type").on("submit", function (e) {
-//         e.preventDefault(); // Prevent default form submission
-
-//         let formData = $(this).serialize();
-
-//         $.ajax({
-//             url: "/equipment-types", // Update the route accordingly
-//             type: "POST",
-//             data: formData,
-//             success: function (response) {
-//                 if (response.success) {
-//                     Swal.fire({
-//                                     icon: 'success',
-//                                     title: 'Added!',
-//                                     text: response.message,
-//                                 });
-
-//                     // Reset the form
-
-//                     $("#Equipment_type")[0].reset();
-//                     $('#addEquipmentsNewType').modal('hide');
-//                     refreshEquipmentTypeDropdown()
-//                 }
-//             },
-//             error: function (xhr) {
-//                 let errors = xhr.responseJSON.errors;
-//                 if (errors.name) {
-//                     Swal.fire({
-//                                     icon: 'error',
-//                                     title: 'error!',
-//                                     text: xhr.responseJSON.errors,
-//                                 });
-//                     $("#nameError").text(errors.name[0]);
-//                 }
-//             },
-//         });
-//     });
-// });
-function refreshAssetTypeDropdown() {
-
-// Fetch equipment types on page load
-$.ajax({
-    url: '/asset-types', // Backend route
-    type: 'GET',
-    success: function (response) {
-        if (response.success) {
-            // Populate the dropdown
-            let options = '<option value="">Select Asset Type</option>';
-            response.data.forEach(function (type) {
-                options += `<option value="${type.id}">${type.name}</option>`;
-            });
-            $('#assetTypeDropdown').html(options);
-        }
-    },
-    error: function () {
-        alert('Failed to load asset types.');
-    },
-});
-}
-refreshAssetTypeDropdown()
-
-$(document).ready(function () {
-    // Reset the form and validation messages when the modal is closed
-    $('#addEquipmentsNewType').on('hidden.bs.modal', function () {
-        // Reset the form
-        $('#Equipment_type')[0].reset();
-
-        // Clear validation error messages
-        $('#nameError').text('');
-
-        // Clear hidden input values
-        $('#ActionMethod').val('add');
-        $('#equipmentTypeId').val('');
-
-        // Clear output alert if present
-        $('#output').hide().text('');
-    });
-});
-$(document).ready(function () {
-    // Open the modal for "Add New Equipment Type"
-    $("#addNewEquipment").click(function () {
-        $("#Equipment_type")[0].reset(); // Reset the form
-        $("#ActionMethod").val("add"); // Set action to "add"
-        $("#equipmentTypeId").val(""); // Clear ID
-        // $("#btnSubmit").text("Add Equipment Type"); // Update button text
-        // $('#addEquipmentsNewType').modal('show'); // Show the modal
-    });
-
-    // Open the modal for "Edit Equipment Type"
-    $('#equipmentTypeTable').on('click', '.edit-btn', function () {
-        const id = $(this).data('id');
-
-        // Fetch the equipment type data
-        $.ajax({
-            url: `/equipment-types/${id}/edit`,
-            type: 'GET',
-            success: function (response) {
-                const equipmentType = response.equipmentType;
-
-                if (equipmentType) {
-                    $("#Ename").val(equipmentType.name); // Populate form
-                    $("#ActionMethod").val("edit"); // Set action to "edit"
-                    $("#equipmentTypeId").val(equipmentType.id); // Set ID
-                    $("#btnSubmit").text("Update Equipment Type"); // Update button text
-                    $('#addEquipmentsNewType').modal('show'); // Show modal
-                }
-            },
-            error: function (xhr) {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Error',
-                    text: 'Unable to fetch equipment type data.',
-                });
-            },
-        });
-    });
-
-    // Handle form submission (Add or Edit)
-    $("#Equipment_type").on("submit", function (e) {
-        e.preventDefault();
-
-        const ActionMethod = $("#ActionMethod").val(); // Determine action
-        const id = $("#equipmentTypeId").val();
-        const formData = $(this).serialize();
-        const url = ActionMethod === "edit" ? `/equipment-types/${id}` : "/equipment-types";
-        const method = ActionMethod === "edit" ? "PUT" : "POST";
-
-        $("#btnSubmit").prop("disabled", true); // Disable the button to prevent multiple submissions
-
-        $.ajax({
-            url: url,
-            type: method,
-            data: formData,
-            success: function (response) {
-                $('#flash-message-container').html(response.flasher);
-
-                    $('#addEquipmentsNewType').modal('hide'); // Hide modal
-                    $("#Equipment_type")[0].reset(); // Reset the form
-                    $("#btnSubmit").prop("disabled", false);
-                    $('#equipmentTypeTable').DataTable().ajax.reload(null,
-                    false);
-                refreshEquipmentTypeDropdown()
-            },
-            error: function (xhr) {
-        $("#btnSubmit").prop("disabled", false);
-
-        if (xhr.status === 422) {
-            const errors = xhr.responseJSON.errors;
-
-            // Display validation errors
-            if (errors && errors.name) {
-                $('#flash-message-container').html(xhr.responseJSON.flasher); // Show flasher message
-                $("#nameError").text(errors.name[0]); // Inline error display
-            }
-        } else {
-            $('#flash-message-container').html('<div class="alert alert-danger">Something went wrong!</div>');
-        }
-    }
-        });
-    });
-});
-
-
-
-
-
-//                 $(document).ready(function () {
-//     $("#asset-type").on("submit", function (e) {
-//         e.preventDefault(); // Prevent default form submission
-
-//         let formData = $(this).serialize();
-//         $("#btnSubmit").prop("disabled", true); // Disable the button to prevent multiple submissions
-
-//         $.ajax({
-//             url: "{{ route('Assets.type') }}", // Ensure this route is correct in your Laravel routes
-//             type: "POST",
-//             data: formData,
-//             success: function (response) {
-//                 console.log(response); // Debugging: Check the server response
-//                 if (response.message) {
-//                     Swal.fire({
-//                         icon: 'success',
-//                         title: 'Added!',
-//                         text: response.message,
-//                     }).then(() => {
-//                         // Reset the form and hide the modal after confirmation
-//                         $("#asset-type")[0].reset();
-//                         $('#addNewType').modal('hide');
-//                         refreshAssetTypeDropdown(); // Refresh dropdown or table (if implemented)
-//                     });
-//                 } else {
-//                     Swal.fire({
-//                         icon: 'error',
-//                         title: 'Error!',
-//                         text: 'Unexpected response. Please try again.',
-//                     });
-//                 }
-//                 $("#btnSubmit").prop("disabled", false);
-//             },
-//             error: function (xhr) {
-//                 console.log(xhr); // Debugging: Check the error response
-//                 $("#btnSubmit").prop("disabled", false); // Re-enable the button
-
-//                 if (xhr.status === 422) {
-//                     let errors = xhr.responseJSON.errors;
-
-//                     if (errors && errors.name) {
-//                         Swal.fire({
-//                             icon: 'error',
-//                             title: 'Validation Error!',
-//                             text: errors.name[0],
-//                         });
-
-//                         $("#nameError").text(errors.name[0]); // Show error on form
-//                     }
-//                 } else {
-//                     Swal.fire({
-//                         icon: 'error',
-//                         title: 'Oops...',
-//                         text: 'Something went wrong. Please try again later.',
-//                     });
-//                 }
-//             },
-//         });
-//     });
-// });
-
-$(document).ready(function () {
-    // Reset the form and validation messages when the modal is closed
-    $('#addNewType').on('hidden.bs.modal', function () {
-        // Reset the form
-        $('#asset-type')[0].reset();
-
-        // Clear validation error messages
-        $('#nameError').text('');
-
-        // Clear hidden input values
-        $('#actionType').val('add');
-        $('#assetTypeId').val('');
-
-        // Clear output alert if present
-        $('#output').hide().text('');
-    });
-});
-
-$(document).ready(function () {
-    // Open the modal for "Add New" (Reset Fields)
-    $("#addNewTypeBtn").click(function () {
-        $("#asset-type")[0].reset();
-        $("#actionType").val("add"); // Set action type to "add"
-        $("#assetTypeId").val(""); // Clear asset type ID
-        $("#btnSubmit").text("Add Asset Type"); // Update button text
-        $('#addNewType').modal('show'); // Show the modal
-    });
-
-    // Open the modal for "Edit"
-    $('#assetTypeTable').on('click', '.edit-btn', function () {
-        const id = $(this).data('id');
-
-        // Fetch the data for the selected asset type
-        $.ajax({
-            url: `/asset-types/${id}/edit`, // Laravel route to fetch the asset type
-            type: 'GET',
-            success: function (response) {
-                const assetType = response.assetType; // Adjust key based on response structure
-                $("#name").val(assetType.name); // Populate name field
-                $("#actionType").val("edit"); // Set action type to "edit"
-                $("#assetTypeId").val(assetType.id); // Set the ID
-                $("#btnSubmit").text("Update Asset Type"); // Update button text
-                $('#addNewType').modal('show'); // Show the modal
-                refreshAssetTypeDropdown()
-
-            },
-            error: function (xhr) {
-                console.log(xhr);
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Oops...',
-                    text: 'Failed to fetch asset type data.',
-                });
-            },
-        });
-    });
-
-    // Handle form submission (Add or Edit)
-    $("#asset-type").on("submit", function (e) {
-        e.preventDefault();
-
-        const actionType = $("#actionType").val(); // Determine action
-        const id = $("#assetTypeId").val();
-        const formData = $(this).serialize();
-        const url = actionType === "edit" ? `/asset-types/${id}` : "{{ route('Assets.type') }}";
-        const method = actionType === "edit" ? "PUT" : "POST";
-
-        $("#btnSubmit").prop("disabled", true);
-
-        $.ajax({
-            url: url,
-            type: method,
-            data: formData,
-            success: function (response) {
-    if (response.success) {
-        // Display the flash message
-        $('#flash-message-container').html(response.flasher);
-
-        // Hide the modal
-        $('#addNewType').modal('hide');
-
-        // Reset the form
-        $("#asset-type")[0].reset();
-
-        // Enable the submit button
-        $("#btnSubmit").prop("disabled", false);
-
-        refreshAssetTypeDropdown()
-
-        // Refresh the DataTable
-        const table = $('#assetTypeTable').DataTable();
-        table.ajax.reload(null, false); // Reload the DataTable without resetting pagination
-    }
-},
-error: function (xhr) {
-        if (xhr.status === 422) {
-            const errors = xhr.responseJSON.errors;
-
-            // Display validation errors
-            if (errors.name) {
-                $('#nameError').text(errors.name[0]);
-            }
-
-            // Inject the Flasher script into the DOM
-            $('#flash-message-container').html(xhr.responseJSON.flasher);
-        }
-    },
-        });
-    });
-});
-
-$(document).ready(function () {
-    const assetTypeTable = $('#assetTypeTable').DataTable({
-        processing: true,
-        serverSide: false, // Set to true if fetching large data from the server
-        ajax: {
-            url: '/asset-types-data', // Replace with your route
-            type: 'GET',
-        },
-        columns: [
-            {
-            data: null, // Use null to indicate that the data is derived
-            name: 'serial',
-            render: function (data, type, row, meta) {
-                return meta.row + 1; // meta.row provides the row index
-            }
-        },            { data: 'name', name: 'name' },
-            { data: 'created_by', name: 'created_by' },
-            { data: 'created_date', name: 'created_date' },
-            { data: 'updated_by', name: 'updated_by' },
-            { data: 'updated_date', name: 'updated_date' },
-            { data: 'actions', name: 'actions', orderable: false, searchable: false },
-        ],
-    });
-    var table = $('#assetTypeTable').DataTable();
-    $('#search-input-type').on('keyup', function() {
-                    table.search(this.value).draw();
-                });
-    // Handle Delete Button Click
-    $('#assetTypeTable').on('click', '.delete-btn', function () {
-        const id = $(this).data('id');
-        if (confirm("Are you sure you want to delete this?")) {
-
-                          $.ajax({
-                url: `/assets-types/${id}/delete`,
-                type: 'DELETE',
-                success: function (response) {
-                    $('#flash-message-container').html(response.flasher);
-                    assetTypeTable.ajax.reload(); // Refresh table
-                },
-                error: function (xhr) {
-                    alert('Error deleting asset type');
-                },
-            });
-        }
-    });
-});
-
-
-$(document).ready(function () {
-    const equipmentTypeTable = $('#equipmentTypeTable').DataTable({
-        processing: true,
-        serverSide: false, // Set to true if fetching large data from the server
-        ajax: {
-            url: '/equipment-types-data', // Replace with your route
-            type: 'GET',
-        },
-        columns: [
-            {
-            data: null, // Use null to indicate that the data is derived
-            name: 'serial',
-            render: function (data, type, row, meta) {
-                return meta.row + 1; // meta.row provides the row index
-            }
-        },
-            { data: 'name', name: 'name' },
-            { data: 'created_by', name: 'created_by' },
-            { data: 'created_date', name: 'created_date' },
-            { data: 'updated_by', name: 'updated_by' },
-            { data: 'updated_date', name: 'updated_date' },
-            { data: 'actions', name: 'actions', orderable: false, searchable: false },
-        ],
-    });
-    var table = $('#equipmentTypeTable').DataTable();
-    $('#search-input-equipment').on('keyup', function() {
-                    table.search(this.value).draw();
-                });
-
-    // Handle Delete Button Click
-    $('#equipmentTypeTable').on('click', '.delete-btn', function () {
-        const id = $(this).data('id');
-        console.log(id);
-
-        if (confirm("Are you sure you want to delete this?")) {
-
-             $.ajax({
-                url: `/equipment-types/${id}/delete`,
-                type: 'DELETE',
-                success: function (response) {
-                    $('#flash-message-container').html(response.flasher);
-                     equipmentTypeTable.ajax.reload(); // Refresh table
-                },
-
-                error: function (xhr) {
-                    alert('Error deleting asset type');
-                },
-            });
-        }
-    });
-});
-
-
-</script>
-        <script>
-            $(document).ready(function() {
-                $("#addasset").submit(function(event) {
-                    event.preventDefault(); // Prevent the default form submission
-
-                    // Prepare the form data
-                    var form = $("#addasset")[0];
-                    var formData = new FormData(form);
-
-                    $("#btnSubmit").prop("disabled",true);
-                    // Add _method field for PUT requests
-                    const assetId = $('#assetId').val();
-                    if (assetId) {
-                        formData.append('_method', 'PUT'); // Laravel requires this for PUT
-                    }
-
-                    const url = assetId ? `/assets/${assetId}` : '{{ route('new.assets') }}';
-                    const method = assetId ? 'POST' : 'POST'; // Always use POST for compatibility
+                $("#Equipment_type").on("submit", function(e) {
+                    e.preventDefault();
+
+                    const ActionMethod = $("#ActionMethod").val();
+                    const id = $("#equipmentTypeId").val();
+                    const formData = $(this).serialize();
+                    const url = ActionMethod === "edit" ? `/equipment-types/${id}` : "/equipment-types";
+                    const method = ActionMethod === "edit" ? "PUT" : "POST";
+
+                    $("#btnSubmit").prop("disabled", true);
 
                     $.ajax({
-                        url: url, // Laravel route
+                        url: url,
                         type: method,
                         data: formData,
-                        processData: false, // Prevent jQuery from automatically processing the FormData
-                        contentType: false, // Prevent jQuery from setting contentType (it needs to be multipart/form-data)
+                        success: function(response) {
+                            $('#flash-message-container').html(response.flasher);
+
+                            $('#addEquipmentsNewType').modal('hide');
+                            $("#Equipment_type")[0].reset();
+                            $("#btnSubmit").prop("disabled", false);
+                            $('#equipmentTypeTable').DataTable().ajax.reload(null,
+                                false);
+                            refreshEquipmentTypeDropdown()
+                        },
+                        error: function(xhr) {
+                            $("#btnSubmit").prop("disabled", false);
+
+                            if (xhr.status === 422) {
+                                const errors = xhr.responseJSON.errors;
+
+
+                                if (errors && errors.name) {
+                                    $('#flash-message-container').html(xhr.responseJSON
+                                        .flasher); // Show flasher message
+                                    $("#nameError").text(errors.name[0]);
+                                }
+                            } else {
+                                $('#flash-message-container').html(
+                                    '<div class="alert alert-danger">Something went wrong!</div>'
+                                );
+                            }
+                        }
+                    });
+                });
+            });
+
+
+
+            $(document).ready(function() {
+
+                $('#addNewType').on('hidden.bs.modal', function() {
+
+                    $('#asset-type')[0].reset();
+                    $('#nameError').text('');
+                    $('#actionType').val('add');
+                    $('#assetTypeId').val('');
+                    $('#output').hide().text('');
+                });
+            });
+
+            $(document).ready(function() {
+
+                $("#addNewTypeBtn").click(function() {
+                    $("#asset-type")[0].reset();
+                    $("#actionType").val("add");
+                    $("#assetTypeId").val("");
+                    // $("#btnSubmit").text("Add Asset Type"); // Update button text
+                    $('#addNewType').modal('show');
+                });
+
+
+                $('#assetTypeTable').on('click', '.edit-btn', function() {
+                    const id = $(this).data('id');
+
+
+                    $.ajax({
+                        url: `/asset-types/${id}/edit`,
+                        type: 'GET',
+                        success: function(response) {
+                            const assetType = response.assetType;
+                            $("#name").val(assetType.name);
+                            $("#actionType").val("edit");
+                            $("#assetTypeId").val(assetType.id);
+                            // $("#btnSubmit").text("Update Asset Type"); // Update button text
+                            $('#addNewType').modal('show');
+                            refreshAssetTypeDropdown()
+
+                        },
+                        error: function(xhr) {
+                            console.log(xhr);
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Oops...',
+                                text: 'Failed to fetch asset type data.',
+                            });
+                        },
+                    });
+                });
+
+
+                $("#asset-type").on("submit", function(e) {
+                    e.preventDefault();
+
+                    const actionType = $("#actionType").val();
+                    const id = $("#assetTypeId").val();
+                    const formData = $(this).serialize();
+                    const url = actionType === "edit" ? `/asset-types/${id}` : "{{ route('Assets.type') }}";
+                    const method = actionType === "edit" ? "PUT" : "POST";
+
+                    $("#btnSubmit").prop("disabled", true);
+
+                    $.ajax({
+                        url: url,
+                        type: method,
+                        data: formData,
                         success: function(response) {
                             if (response.success) {
-                            // $('#flash-message-container').html(response.flasher);
 
-                            // Hide modal and reload DataTable
-                            $('#addNewAsset').modal('hide');
-                            $('#assetTable').DataTable().ajax.reload(null,
-                                false); // Reload without resetting pagination
-                            // Show assignment form if applicable
-                            if (response.redirect_to_assignment) {
-                                $('#asset_id').val(response.asset_id);
-                                $('#department_id').val(response.department_id);
-                                $('#position_id').val(response.position_id);
-                                $('#staff_id').val(response.staff_id);
-                                $('#employee_id').val(response.employee_id);
-                                $('#assigning_date').val(response.assigning_date);
-                                $('#review_date').val(response.review_date);
-                                $('#usage_purpose').val(response.usage_purpose);
-                                                // Add department-based checkbox logic
-                               $('#flexCheckDefault').prop('checked', !!response.department_id);
-                               $('#flexCheckDefault2').prop('checked', !!response.employee_id);
+                                $('#flash-message-container').html(response.flasher);
 
+                                $('#addNewType').modal('hide');
+
+                                $("#asset-type")[0].reset();
+
+                                $("#btnSubmit").prop("disabled", false);
+
+                                refreshAssetTypeDropdown()
+
+                                const table = $('#assetTypeTable').DataTable();
+                                table.ajax.reload(null, false);
                             }
-                            if (!response.redirect_to_assignment) {
-                            $('#flash-message-container').html(response.flasher);
-                            }
-
-                            $('#addNewAsset').modal('hide');
-
-                            $("#btnSubmit").prop("disabled",false);
-
-                            $('#addasset')[0].reset(); // Reset the form
-                        }
-
                         },
                         error: function(xhr) {
                             if (xhr.status === 422) {
                                 const errors = xhr.responseJSON.errors;
 
-                                // Display validation errors
+                                if (errors.name) {
+                                    $('#nameError').text(errors.name[0]);
+                                }
+
+                                $('#flash-message-container').html(xhr.responseJSON.flasher);
+                            }
+                        },
+                    });
+                });
+            });
+
+            $(document).ready(function() {
+                const assetTypeTable = $('#assetTypeTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    ajax: {
+                        url: '/asset-types-data',
+                        type: 'GET',
+                    },
+                    columns: [{
+                            data: null,
+                            name: 'serial',
+                            render: function(data, type, row, meta) {
+                                return meta.row + 1;
+                            }
+                        },
+                        {
+                            data: 'name',
+                            name: 'name'
+                        },
+                        {
+                            data: 'created_by',
+                            name: 'created_by'
+                        },
+                        {
+                            data: 'created_date',
+                            name: 'created_date'
+                        },
+                        {
+                            data: 'updated_by',
+                            name: 'updated_by'
+                        },
+                        {
+                            data: 'updated_date',
+                            name: 'updated_date'
+                        },
+                        {
+                            data: 'actions',
+                            name: 'actions',
+                            class: 'text-center',
+                            orderable: false,
+                            searchable: false
+                        },
+                    ],
+                });
+                var table = $('#assetTypeTable').DataTable();
+                $('#search-input-type').on('keyup', function() {
+                    table.search(this.value).draw();
+                });
+
+                $('#assetTypeTable').on('click', '.delete-btn', function() {
+                    const id = $(this).data('id');
+                    if (confirm("Are you sure you want to delete this?")) {
+
+                        $.ajax({
+                            url: `/assets-types/${id}/delete`,
+                            type: 'DELETE',
+                            success: function(response) {
+                                $('#flash-message-container').html(response.flasher);
+                                assetTypeTable.ajax.reload();
+                            },
+                            error: function(xhr) {
+                                alert('Error deleting asset type');
+                            },
+                        });
+                    }
+                });
+            });
+
+
+            $(document).ready(function() {
+                const equipmentTypeTable = $('#equipmentTypeTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    ajax: {
+                        url: '/equipment-types-data',
+                        type: 'GET',
+                    },
+                    columns: [{
+                            data: null,
+                            name: 'serial',
+                            render: function(data, type, row, meta) {
+                                return meta.row + 1;
+                            }
+                        },
+                        {
+                            data: 'name',
+                            name: 'name'
+                        },
+                        {
+                            data: 'created_by',
+                            name: 'created_by'
+                        },
+                        {
+                            data: 'created_date',
+                            name: 'created_date'
+                        },
+                        {
+                            data: 'updated_by',
+                            name: 'updated_by'
+                        },
+                        {
+                            data: 'updated_date',
+                            name: 'updated_date'
+                        },
+                        {
+                            data: 'actions',
+                            name: 'actions',
+                            class: 'text-center',
+                            orderable: false,
+                            searchable: false
+                        },
+                    ],
+                });
+                var table = $('#equipmentTypeTable').DataTable();
+                $('#search-input-equipment').on('keyup', function() {
+                    table.search(this.value).draw();
+                });
+
+
+                $('#equipmentTypeTable').on('click', '.delete-btn', function() {
+                    const id = $(this).data('id');
+                    console.log(id);
+
+                    if (confirm("Are you sure you want to delete this?")) {
+
+                        $.ajax({
+                            url: `/equipment-types/${id}/delete`,
+                            type: 'DELETE',
+                            success: function(response) {
+                                $('#flash-message-container').html(response.flasher);
+                                equipmentTypeTable.ajax.reload();
+                            },
+
+                            error: function(xhr) {
+                                alert('Error deleting asset type');
+                            },
+                        });
+                    }
+                });
+            });
+        </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <script>
+            $(document).ready(function() {
+                $("#addasset").submit(function(event) {
+                    event.preventDefault();
+
+
+                    var form = $("#addasset")[0];
+                    var formData = new FormData(form);
+
+                    $("#btnSubmit").prop("disabled", true);
+
+                    const assetId = $('#assetId').val();
+                    if (assetId) {
+                        formData.append('_method', 'PUT');
+                    }
+
+                    const url = assetId ? `/assets/${assetId}` : '{{ route('new.assets') }}';
+                    const method = assetId ? 'POST' : 'POST';
+
+                    $.ajax({
+                        url: url,
+                        type: method,
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function(response) {
+                            if (response.success) {
+                                // $('#flash-message-container').html(response.flasher);
+
+                                $('#addNewAsset').modal('hide');
+                                $('#assetTable').DataTable().ajax.reload(null,
+                                    false);
+                                if (response.redirect_to_assignment) {
+                                    $('#allocateStaff').modal('show');
+                                    $('input[name="asset_id_new"]').val(response.asset_id_new);
+                                    // $('input[name="department_id"]').val(response.department_id);
+                                    // $('input[name="position_id"]').val(response.position_id);
+                                    // $('input[name="staff_id"]').val(response.staff_id);
+                                    // $('input[name="employee_id"]').val(response.employee_id);
+                                    // $('input[name="assigning_date"]').val(response.assigning_date);
+                                    // $('input[name="review_date"]').val(response.review_date);
+                                    // $('input[name="usage_purpose"]').val(response.usage_purpose);
+                                    sessionStorage.setItem('assetFormData', JSON.stringify(response
+                                        .data));
+
+                                }
+                                if (!response.redirect_to_assignment) {
+                                    $('#flash-message-container').html(response.flasher);
+
+                                }
+
+                                $('#addNewAsset').modal('hide');
+                                //    $('#addNewAsset').addClass('d-none');
+
+                                $("#btnSubmit").prop("disabled", false);
+
+                                // $('#addasset')[0].reset();
+                            }
+
+                        },
+                        error: function(xhr) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
+
+                            if (xhr.status === 422) {
+                                const errors = xhr.responseJSON.errors;
+
                                 if (errors.asset_name) {
                                     $('#nameError').text(errors.asset_name[
-                                        0]); // Example error field
+                                        0]);
                                 }
                                 $('#flash-message-container').html(xhr.responseJSON.flasher);
                             }
@@ -3244,66 +3147,169 @@ $(document).ready(function () {
                 });
             });
 
-                // Reset form and clear errors when modal is closed
-    $('#addNewAsset').on('hidden.bs.modal', function () {
-        $('#addEditModalTitle').text('Add New Asset');
-        $('#addasset')[0].reset(); // Reset form fields
-        $('#asset_id').val(''); // Clear the comment ID field
-        $('.text-danger').text(''); // Clear validation error messages
-        $("#btnSubmit").prop("disabled", false); // Re-enable submit button
-    });
-    $('#allocateStaff').on('hidden.bs.modal', function () {
-        $('#assignAssetForm')[0].reset(); // Reset form fields
-        $('#asset_id').val(''); // Clear the comment ID field
-        $('.text-danger').text(''); // Clear validation error messages
-        $("#btnsub").prop("disabled", false); // Re-enable submit button
-    });
+            $('#BackBtnassign').click(function() {
+                let savedData = sessionStorage.getItem('assetFormData');
+
+                if (savedData) {
+                    try {
+                        let assetData = JSON.parse(savedData);
+                        console.log(assetData);
+
+                        $('#assetTypeDropdown').val(assetData.asset_type);
+                        $('#asset_name').val(assetData.asset_name);
+                        $('#brand').val(assetData.brand);
+                        $('#model').val(assetData.model);
+                        $('#serial_number').val(assetData.serial_number);
+                        $('#details').val(assetData.details);
+                        $('#purchase_date').val(assetData.purchase_date);
+                        $('#warranty_expiry_date').val(assetData.warranty_expiry_date);
+                        $('#purchase_cost').val(assetData.purchase_cost);
+                        $('#condition').val(assetData.condition);
+                        $('.location').val(assetData.current_location).trigger('change');
+                        $('.auth').val(assetData.authorised_by).trigger('change');
+                        $('.order').val(assetData.order_by).trigger('change');
+                        $('.recive').val(assetData.receive_by).trigger('change');
+
+                        if (assetData.allocate_now == "1") {
+                            $('#flexRadioDefault2').prop('checked', true);
+                            $('#nextAssetButton').prop('disabled', false);
+                        }
+
+                        if(assetData.asset_id){
+                            $('#asset_id').val(assetData.asset_id);
+                            console.log('Assetid',assetData.asset_id);
+                        }
+
+
+                        // Check "allocate now" if applicable
+                        $('#allocate_now').prop('checked', assetData.allocate_now == "1");
+
+                    } catch (error) {
+                        console.error("Invalid JSON in sessionStorage:", error);
+                    }
+                }
+                $('#allocateStaff').modal('hide');
+                $('#addNewAsset').modal('show');
+            });
+
+            $('#nextAssetButton').on('click', function() {
+                let formData = {};
+                $('#addasset :input').each(function() {
+                    let name = $(this).attr('name');
+                    if (name) {
+                        formData[name] = $(this).val();
+                    }
+                });
+                sessionStorage.setItem('AssetData', JSON.stringify(formData));
+                let assetData = JSON.parse(sessionStorage.getItem('AssetData'));
+                console.log('asset', assetData);
+            });
+
+
+            $('#addNewAsset').on('hidden.bs.modal', function() {
+                // $('#addEditModalTitle').text('Add New Asset');
+                $('#addasset')[0].reset();
+                $('#asset_id').val('');
+                $('.order').val('').trigger('change');
+                $('.location').val('').trigger('change');
+                $('.auth').val('').trigger('change');
+                $('.recive').val('').trigger('change');
+                $('.text-danger').text('');
+                $("#btnSubmit").prop("disabled", false);
+                $("#nextAssetButton").prop("disabled", true);
+            });
+            $('#allocateStaff').on('hidden.bs.modal', function() {
+                $('#BackBtnassign').removeClass('d-none');
+                $('#assignAssetForm')[0].reset();
+                $('#department_id').val('').trigger('change');
+                $('#position_id').val('').trigger('change');
+                $('#staff_id').val('').trigger('change');
+                $('#employee_id').val('').trigger('change');
+                $('#asset_id').val('');
+                $('.text-danger').text('');
+                $("#btnsub").prop("disabled", false);
+            });
+
+            $('#BackBtnassign').on('click', function() {
+                let formData = {};
+                $('#assignAssetForm :input').each(function() {
+                    let name = $(this).attr('name');
+                    if (name) {
+                        formData[name] = $(this).val();
+                    }
+                });
+                sessionStorage.setItem('assignAssetData', JSON.stringify(formData));
+                let assetData = JSON.parse(sessionStorage.getItem('assignAssetData'));
+                console.log('check', assetData);
+            });
+
+
+            $('#nextAssetButton').click(function() {
+                let savedData = sessionStorage.getItem('assignAssetData');
+
+                if (savedData) {
+                    try {
+                        let assetData = JSON.parse(savedData);
+                        console.log('assetdata',assetData);
+                        $('#employee_id').val(assetData.employee_id).trigger('change');
+                        $('#department_id').val(assetData.department_id).trigger('change');
+                        $('#position_id').val(assetData.position_id).trigger('change');
+                        $('#staff_id').val(assetData.staff_id).trigger('change');
+                        $('#flexCheckDefault2').prop('checked', assetData.flexCheckstaff === "1");
+                        $('#flexCheckDefault').prop('checked', assetData.flexCheckAccountability === "1");
+                        $('input[name="asset_id_new"]').val(assetData.asset_id_new);
+                        $('input[name="assigning_date"]').val(assetData.assigning_date);
+                        $('input[name="review_date"]').val(assetData.review_date);
+                        $('input[name="usage_purpose"]').val(assetData.usage_purpose);
+                    } catch (error) {
+                        console.error("Invalid JSON in sessionStorage:", error);
+                    }
+                }
+            });
         </script>
 
         <script>
             $(document).ready(function() {
                 $("#assignAssetForm").submit(function(event) {
-                    event.preventDefault(); // Prevent form from refreshing the page
+                    event.preventDefault();
 
                     var form = $("#assignAssetForm")[0];
-                    var formData = new FormData(form); // Use FormData to capture all fields, including files
+                    var formData = new FormData(form);
                     $("#btnSubmit").prop("disabled", true);
 
                     $.ajax({
-                        url: "{{ route('assign.asset') }}", // Laravel route
+                        url: "{{ route('assign.asset') }}",
                         type: "POST",
                         data: formData,
-                        processData: false, // Prevent jQuery from processing the data
-                        contentType: false, // Use content type set by FormData
+                        processData: false,
+                        contentType: false,
                         success: function(response) {
                             console.log(response.message);
-                            $('#allocateStaff').modal('hide'); // Hide modal
+                            $('#allocateStaff').modal('hide');
                             $("#btnSubmit").prop("disabled", false);
                             $('#assetTable').DataTable().ajax.reload(null,
-                                false); // Reload without resetting pagination
-                                $('#flash-message-container').html(response.flasher);
+                                false);
+                            $('#flash-message-container').html(response.flasher);
                         },
-                        error: function (xhr) {
-    $("#btnSubmit").prop("disabled", false);
+                        error: function(xhr) {
+                            $("#btnSubmit").prop("disabled", false);
 
-    if (xhr.status === 422) {
-        const errors = xhr.responseJSON.errors;
+                            if (xhr.status === 422) {
+                                const errors = xhr.responseJSON.errors;
 
-        // Display validation errors
-        if (errors.employee_id) {
-            $('#employeeError').text(errors.employee_id[0]); // Inline error
-        }
+                                if (errors.employee_id) {
+                                    $('#employeeError').text(errors.employee_id[0]);
+                                }
 
-        // Optional: Display Flasher message
-        if (xhr.responseJSON.flasher) {
-            $('#flash-message-container').html(xhr.responseJSON.flasher);
-        }
-    } else {
-        console.error("Unexpected Error: " + xhr.responseText);
-        $('#flash-message-container').html("Something went wrong");
+                                if (xhr.responseJSON.flasher) {
+                                    $('#flash-message-container').html(xhr.responseJSON.flasher);
+                                }
+                            } else {
+                                console.error("Unexpected Error: " + xhr.responseText);
+                                $('#flash-message-container').html("Something went wrong");
 
-    }
-}
+                            }
+                        }
                     });
                 });
             });
@@ -3312,19 +3318,29 @@ $(document).ready(function () {
         <script>
             $(document).ready(function() {
                 $('#assetTable').DataTable({
-                    processing: true,
-                    serverSide: true,
                     ajax: "{{ route('asset.assignments.data') }}",
-                    pageLength: 100, // Set default entries per page
-                    columns: [
-                         {
-            data: null,
-            orderable: false,
-            searchable: false,
-            render: function (data, type, row, meta) {
-                return meta.row + 1;
-            }
-        },
+                    processing: true,
+                    searching: true,
+                    scrollX: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedColumns: {
+                        leftColumns: 2,
+                    },
+                    fixedHeader: true,
+                    columns: [{
+                            data: null,
+                            orderable: false,
+                            searchable: false,
+                            render: function(data, type, row, meta) {
+                                return meta.row + 1;
+                            }
+                        },
                         {
                             data: 'asset_id',
                             name: 'asset_id',
@@ -3418,20 +3434,20 @@ $(document).ready(function () {
                         {
                             data: 'documentD',
                             name: 'documentD',
+                            class: 'text-center',
                             render: function(data, type, row) {
                                 if (row.department_acc && data && data !== 'N/A') {
                                     return `
                           <div class="btn-group btn-group-sm" role="group">
-                              <button class="greenBtn w-45px viewDocument" data-url="${data}">View</button>
+                              <button class="greenBtn w-45px viewDocument rounded-start" data-url="${data}">View</button>
                               <button class="editBtn w-45px editDocument" data-id="${row.id}">Edit</button>
-                              <button class="deleteBtn w-45px deleteDocument" data-id="${row.id}">Delete</button>
+                              <button class="deleteBtn w-45px deleteDocument rounded-end" data-id="${row.id}">Delete</button>
                           </div>`;
                                 } else if (row.department_acc) {
                                     return `<button class="blueBtn rounded uploadDocument" data-id="${row.id}">Upload</button>`;
+                                } else {
+                                    return '';
                                 }
-                                else {
-                                  return ''; // Return empty string if employee data is null
-                               }
                             },
                             defaultContent: '',
                         },
@@ -3464,19 +3480,20 @@ $(document).ready(function () {
                         {
                             data: 'documentE',
                             name: 'documentE',
+                            class: 'text-center',
                             render: function(data, type, row) {
                                 if (row.employee && data && data !== 'N/A') {
-        return `
+                                    return `
             <div class="btn-group btn-group-sm" role="group">
-            <button class="greenBtn w-45px viewDocument" data-url="${data}">View</button>
+            <button class="greenBtn w-45px viewDocument rounded-start" data-url="${data}">View</button>
             <button class="editBtn w-45px editDocumentE" data-id="${row.id}">Edit</button>
-            <button class="deleteBtn w-45px deleteDocumentE" data-id="${row.id}">Delete</button>
+            <button class="deleteBtn w-45px deleteDocumentE rounded-end" data-id="${row.id}">Delete</button>
             </div>`;
-    } else if (row.employee) {
-        return `<button class="blueBtn rounded uploadDocumentE" data-id="${row.id}">Upload</button>`;
-    } else {
-        return ''; // Return empty string if employee data is null
-    }
+                                } else if (row.employee) {
+                                    return `<button class="blueBtn rounded uploadDocumentE" data-id="${row.id}">Upload</button>`;
+                                } else {
+                                    return '';
+                                }
                             },
                             defaultContent: '',
                         },
@@ -3503,9 +3520,10 @@ $(document).ready(function () {
                         },
                         {
                             data: 'action',
+                            class: 'text-center',
                             name: 'action',
                             render: function(data, type, row) {
-                                // Check if the asset is assigned
+
                                 if (row.is_assigned) {
                                     return `
                 <div class="btn-group btn-group-sm" role="group">
@@ -3534,22 +3552,16 @@ $(document).ready(function () {
             });
 
 
-
-            $(document).on('click', '.editasset', function() {
-                const assetId = $(this).data('id'); // Get the asset ID from the button
-
-                // Update modal title
+            function loadAssetData(storedAssetId) {
                 $('#addEditModalTitle').text('Edit Asset');
 
-                // Fetch asset details
                 $.ajax({
-                    url: `/assets/${assetId}`, // Adjust this URL as per your routes
+                    url: `/assets/${storedAssetId}`,
                     type: 'GET',
                     success: function(response) {
-                        // Populate form fields
+                        console.log('resposne',response)
                         $('#assetId').val(response.id);
-                        $('select[name="asset_type"]').val(response.asset_type).trigger(
-                            'change'); // Use trigger for Select2
+                        $('select[name="asset_type"]').val(response.asset_type).trigger('change');
                         $('input[name="asset"]').val(response.asset_id);
                         $('input[name="asset_name"]').val(response.asset_name);
                         $('input[name="brand"]').val(response.brand);
@@ -3559,6 +3571,53 @@ $(document).ready(function () {
                         $('input[name="purchase_date"]').val(response.purchase_date);
                         $('input[name="warranty_expiry_date"]').val(response.warranty_expiry_date);
                         $('input[name="purchase_cost"]').val(response.purchase_cost);
+                        $('input[name="condition"]').val(response.condition);
+                        $('select[name="current_location"]').val(response.current_location).trigger('change');
+                        $('select[name="authorised_by"]').val(response.authorised_by).trigger('change');
+                        $('select[name="order_by"]').val(response.order_by).trigger('change');
+                        $('select[name="receive_by"]').val(response.receive_by).trigger('change');
+                    },
+                    error: function(xhr) {
+                        console.error('Error fetching asset details:', xhr);
+                    }
+                });
+
+                $('#addNewAsset').modal('show');
+            }
+
+            // Attach to click event
+            $(document).on('click', '#BackBtnassign', function() {
+                let storedAssetId = sessionStorage.getItem('tempAssetId');
+                console.log(storedAssetId);
+                loadAssetData(storedAssetId);
+            });
+
+
+            $(document).on('click', '.editasset', function() {
+                const assetId = $(this).data('id');
+                sessionStorage.setItem('tempAssetId', $(this).data('id'));
+
+
+                $('#addEditModalTitle').text('Edit Asset');
+
+                $.ajax({
+                    url: `/assets/${assetId}`,
+                    type: 'GET',
+                    success: function(response) {
+                        console.log(response);
+                        $('#assetId').val(response.id);
+                        $('select[name="asset_type"]').val(response.asset_type).trigger(
+                            'change');
+                        $('input[name="asset"]').val(response.asset_id);
+                        $('input[name="asset_name"]').val(response.asset_name);
+                        $('input[name="brand"]').val(response.brand);
+                        $('input[name="model"]').val(response.model);
+                        $('input[name="serial_number"]').val(response.serial_number);
+                        $('textarea[name="details"]').val(response.details);
+                        $('input[name="purchase_date"]').val(response.purchase_date);
+                        $('input[name="warranty_expiry_date"]').val(response.warranty_expiry_date);
+                        $('input[name="purchase_cost"]').val(response.purchase_cost);
+                        console.log(response.order_by);
                         $('input[name="condition"]').val(response.condition);
                         $('select[name="current_location"]').val(response.current_location).trigger(
                             'change');
@@ -3573,7 +3632,7 @@ $(document).ready(function () {
                     }
                 });
 
-                // Open the modal
+
                 $('#addNewAsset').modal('show');
             });
 
@@ -3594,12 +3653,12 @@ $(document).ready(function () {
 
                 if (confirm("Are you sure you want to delete this?")) {
                     $.ajax({
-                        url: `/assets/${assetId}`, // Your API endpoint for deleting assets
+                        url: `/assets/${assetId}`,
                         type: 'DELETE',
                         success: function(response) {
                             $('#flash-message-container').html(response.flasher);
 
-                            $('#assetTable').DataTable().ajax.reload(); // Reload the DataTable
+                            $('#assetTable').DataTable().ajax.reload();
                         },
                         error: function(xhr) {
                             alert('Error: Unable to delete the asset.');
@@ -3610,68 +3669,115 @@ $(document).ready(function () {
 
 
             $(document).ready(function() {
-                // Handle Unassign button click
+
                 $('#assetTable').on('click', 'button[data-bs-target="#UnassignStaff"]', function() {
-                    // Get the row data from DataTable
+
                     const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
 
-                    // Populate the modal fields with the row data
+
                     $('#UnassignStaff').find('input[name="asset_name"]').val(rowData.asset_name);
                     $('#UnassignStaff').find('input[name="returned_from"]').val(rowData.employee);
                     $('#UnassignStaff').find('input[name="asset_id"]').val(rowData.id);
-                    // Open the modal (Bootstrap automatically handles this via data-bs-target)
+
+                });
+                $('#assetTable').on('click', '.editasset', function() {
+
+                    const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
+                    console.log('Row Data:', rowData);
+                    // $('#BackBtnassign').addClass('d-none');
+                    sessionStorage.removeItem('assignAssetData'); // Clear stored data
+
+                    if (rowData) {
+                        if (rowData.department_id) {
+                            $('#flexCheckDefault').prop('checked', true).val('1'); // Check and set value to 1
+                        } else {
+                            $('#flexCheckDefault').prop('checked', false).val(''); // Uncheck and clear value
+                        }
+
+                        if (rowData.employee_id) {
+                            $('#flexCheckDefault2').prop('checked', true).val('1'); // Check and set value to 1
+                        } else {
+                            $('#flexCheckDefault2').prop('checked', false).val(''); // Uncheck and clear value
+                        }
+
+                        $('#allocateStaff').find('select[name="department_id"]').val(rowData.department_id ||
+                            '').trigger('change');
+                        $('#allocateStaff').find('select[name="position_id"]').val(rowData.position_id || '')
+                            .trigger('change');
+                        $('#allocateStaff').find('select[name="staff_id"]').val(rowData.staff_id_uni || '')
+                            .trigger('change');
+                        $('#allocateStaff').find('select[name="employee_id"]').val(rowData.employee_id || '')
+                            .trigger('change');
+                        $('#allocateStaff').find('input[name="assigning_date"]').val(rowData.assignment_date ||
+                            '');
+                        $('#allocateStaff').find('input[name="review_date"]').val(rowData.review_date || '');
+                        $('#allocateStaff').find('input[name="usage_purpose"]').val(rowData.usage_purpose ||
+                            '');
+                        $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id || '');
+
+                    } else {
+                        console.error('Failed to fetch row data.');
+                    }
                 });
 
-                // Handle Assign button click
                 $('#assetTable').on('click', 'button[data-bs-target="#allocateStaff"]', function() {
-    // Get the row data from DataTable
-    const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
-    console.log('Row Data:', rowData); // Debugging: Log the row data
+                    const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
+                    console.log('Row Data:', rowData);
+                    // $('#BackBtnassign').addClass('d-none');
 
-    if (rowData) {
+                    if (rowData) {
 
-        if (rowData.department_id) {
-        $('#flexCheckDefault').prop('checked', true);
-    } else {
-        $('#flexCheckDefault').prop('checked', false);
-    }
-    if (rowData.employee_id) {
-        $('#flexCheckDefault2').prop('checked', true);
-    } else {
-        $('#flexCheckDefault2').prop('checked', false);
-    }
-        // Populate the Assign modal fields with the row data
-        $('#allocateStaff').find('select[name="department_id"]').val(rowData.department_id || '').trigger('change');
-        $('#allocateStaff').find('select[name="position_id"]').val(rowData.position_id || '').trigger('change');
-        $('#allocateStaff').find('select[name="staff_id"]').val(rowData.staff_id_uni || '').trigger('change');
-        $('#allocateStaff').find('select[name="employee_id"]').val(rowData.employee_id || '').trigger('change');
-        $('#allocateStaff').find('input[name="assigning_date"]').val(rowData.usage_purpose || '');
-        $('#allocateStaff').find('input[name="review_date"]').val(rowData.review_date || '');
-        $('#allocateStaff').find('input[name="usage_purpose"]').val(rowData.usage_purpose || '');
-        $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id || '');
-    } else {
-        console.error('Failed to fetch row data.');
-    }
-});
+                        if (rowData.department_id) {
+                            $('#flexCheckDefault').prop('checked', true);
+                            $(this).val('1'); // Set value to 1 when checked
+                        } else {
+                            $('#flexCheckDefault').prop('checked', false);
+                        }
+                        if (rowData.employee_id) {
+                            $('#flexCheckDefault2').prop('checked', true);
+                            $(this).val('1'); // Set value to 1 when checked
+                        } else {
+                            $('#flexCheckDefault2').prop('checked', false);
+                        }
+
+                        $('#allocateStaff').find('select[name="department_id"]').val(rowData.department_id ||
+                            '').trigger('change');
+                        $('#allocateStaff').find('select[name="position_id"]').val(rowData.position_id || '')
+                            .trigger('change');
+                        $('#allocateStaff').find('select[name="staff_id"]').val(rowData.staff_id_uni || '')
+                            .trigger('change');
+                        $('#allocateStaff').find('select[name="employee_id"]').val(rowData.employee_id || '')
+                            .trigger('change');
+                        $('#allocateStaff').find('input[name="assigning_date"]').val(rowData.assignment_date ||
+                            '');
+                        $('#allocateStaff').find('input[name="review_date"]').val(rowData.review_date || '');
+                        $('#allocateStaff').find('input[name="usage_purpose"]').val(rowData.usage_purpose ||
+                            '');
+                        $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id || '');
+
+                    } else {
+                        console.error('Failed to fetch row data.');
+                    }
+                });
             });
 
 
             $(document).ready(function() {
-                // Handle Unassign button click
-                $('#assetTable').on('click', '.editasset', function() {
-                    // Get the row data from DataTable
-                    const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
 
-                    // Populate the modal fields with the row data
-                    $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id);
-                    $('#allocateStaff').find('select[name="department_id"]').val(rowData.department);
-                    $('#allocateStaff').find('input[name="position_id"]').val(rowData.asset_name);
-                    // Open the modal (Bootstrap automatically handles this via data-bs-target)
-                });
+                // $('#assetTable').on('click', '.editasset', function() {
 
-                // Handle Assign button click
+                //     const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
+
+
+                //     $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id);
+                //     $('#allocateStaff').find('select[name="department_id"]').val(rowData.department);
+                //     $('#allocateStaff').find('input[name="position_id"]').val(rowData.asset_name);
+
+                // });
+
+
                 $('#assetTable').on('click', 'button#allocateStaff', function() {
-                    // Get the row data from DataTable
+
                     const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
 
                     // Populate the Assign modal fields with the row data
@@ -3683,20 +3789,22 @@ $(document).ready(function () {
             });
 
 
-// clear retrun form
+            // clear retrun form
 
-    $(document).ready(function () {
-    // Clear the form fields when the modal is closed
-    $('#UnassignStaff').on('hidden.bs.modal', function () {
-        // Reset the form
-        $('#returnForm')[0].reset();
-
-        // Clear specific fields if needed
-        $('#returnForm input[type="hidden"]').val('');
-        $('#returnForm select').prop('selectedIndex', 0);
-        $('#returnForm input').val('');
-    });
-});
+            $(document).ready(function() {
+                // Clear the form fields when the modal is closed
+                $('#UnassignStaff').on('hidden.bs.modal', function() {
+                    // Reset the form
+                    $('#returnForm')[0].reset();
+                    $('#p_id').empty();
+                    $('#d_id').empty();
+                    $('#e_id').empty();
+                    // Clear specific fields if needed
+                    $('#returnForm input[type="hidden"]').val('');
+                    $('#returnForm select').prop('selectedIndex', 0);
+                    $('#returnForm input').val('');
+                });
+            });
 
 
 
@@ -3722,7 +3830,7 @@ $(document).ready(function () {
                     },
                     error: function(xhr) {
                         alert('Error updating the document.');
-                      $("#returnsubmit").prop("disabled", false);
+                        $("#returnsubmit").prop("disabled", false);
                     },
                 });
             });
@@ -3766,21 +3874,21 @@ $(document).ready(function () {
 
                 if (confirm("Are you sure you want to delete this?")) {
 
-                        // Perform the delete operation via AJAX
-                        $.ajax({
-                            url: `/asset-assignment/${id}/delete-documentE`, // Backend route for deleting the document
-                            type: 'DELETE',
-                            success: function(response) {
-                                $('#flash-message-container').html(response.flasher);
+                    // Perform the delete operation via AJAX
+                    $.ajax({
+                        url: `/asset-assignment/${id}/delete-documentE`, // Backend route for deleting the document
+                        type: 'DELETE',
+                        success: function(response) {
+                            $('#flash-message-container').html(response.flasher);
 
-                                $('#assetTable').DataTable().ajax.reload(); // Reload the DataTable
-                            },
-                            error: function(xhr) {
-                                $('#flash-message-container').html('There was an error deleting the document.');
-                            },
-                        });
-                    }
-                });
+                            $('#assetTable').DataTable().ajax.reload(); // Reload the DataTable
+                        },
+                        error: function(xhr) {
+                            $('#flash-message-container').html('There was an error deleting the document.');
+                        },
+                    });
+                }
+            });
 
 
 
@@ -3884,26 +3992,26 @@ $(document).ready(function () {
 
                 if (confirm("Are you sure you want to delete this?")) {
 
-                        $.ajax({
-                            url: `/asset-assignment/${id}/delete-document`,
-                            type: 'DELETE',
-                            success: function(response) {
-                                // Show success popup
-                                $('#flash-message-container').html(response.flasher);
+                    $.ajax({
+                        url: `/asset-assignment/${id}/delete-document`,
+                        type: 'DELETE',
+                        success: function(response) {
+                            // Show success popup
+                            $('#flash-message-container').html(response.flasher);
 
-                                // Reload the DataTable
-                                $('#assetTable').DataTable().ajax.reload();
-                            },
-                            error: function(xhr) {
-                                $('#flash-message-container').html('Failed to delete the document. Please try again.');
-                            },
-                        });
-                    }
-                });
+                            // Reload the DataTable
+                            $('#assetTable').DataTable().ajax.reload();
+                        },
+                        error: function(xhr) {
+                            $('#flash-message-container').html(
+                                'Failed to delete the document. Please try again.');
+                        },
+                    });
+                }
+            });
+        </script>
 
- </script>
-
-            <script>
+        <script>
             $(document).on('click', '.uploadDocument', function() {
                 const id = $(this).data('id');
                 console.log('Upload document for ID:', id);
@@ -3964,29 +4072,29 @@ $(document).ready(function () {
                 });
             });
 
-            document.addEventListener('DOMContentLoaded', function () {
-    const equipmentTypeDropdown = document.querySelector('select[name="equipment_type"]');
-    const equipmentIdInput = document.querySelector('input[name="equipment"]');
+            document.addEventListener('DOMContentLoaded', function() {
+                const equipmentTypeDropdown = document.querySelector('select[name="equipment_type"]');
+                const equipmentIdInput = document.querySelector('input[name="equipment"]');
 
-    equipmentTypeDropdown.addEventListener('change', function () {
-        const equipmentType = equipmentTypeDropdown.value;
+                equipmentTypeDropdown.addEventListener('change', function() {
+                    const equipmentType = equipmentTypeDropdown.value;
 
-        if (equipmentType) {
-            // Make an AJAX request to fetch the next equipment ID
-            fetch(`/get-next-equipment-id/${equipmentType}`)
-                .then(response => response.json())
-                .then(data => {
-                    if (data.nextEquipmentId) {
-                        // Update the input field with the next equipment ID
-                        equipmentIdInput.value = data.nextEquipmentId;
+                    if (equipmentType) {
+                        // Make an AJAX request to fetch the next equipment ID
+                        fetch(`/get-next-equipment-id/${equipmentType}`)
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.nextEquipmentId) {
+                                    // Update the input field with the next equipment ID
+                                    equipmentIdInput.value = data.nextEquipmentId;
+                                }
+                            })
+                            .catch(error => console.error('Error fetching equipment ID:', error));
+                    } else {
+                        equipmentIdInput.value = ''; // Clear input if no equipment type is selected
                     }
-                })
-                .catch(error => console.error('Error fetching equipment ID:', error));
-        } else {
-            equipmentIdInput.value = ''; // Clear input if no equipment type is selected
-        }
-    });
-});
+                });
+            });
         </script>
     @endpush
 

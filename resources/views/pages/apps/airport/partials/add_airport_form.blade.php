@@ -91,11 +91,11 @@
         <div class="col-sm-12 d-flex mt-5">
 
             <label class="w-200px t-lable">Terminal:</label>
-            <div class="input-group ps-2">
-                <input type="text" name="terminals[]" autocomplete="off" class="input rounded terminals3"
+            <div class="input-group ps-3">
+                <input type="text" name="terminals[]" autocomplete="off" class="input rounded h-25px terminals3"
                     value="">
             </div>
-            <div class="d-flex mt-2">
+            <div class="d-flex mt-1">
                 <a href="javascript:void(0)" class="button ms-1 border-0 bg-transparent addMoreTerminal " style="margin-top: -2px;"
                     fdprocessedid="r7bcqs">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
@@ -118,42 +118,42 @@
 
 
     <div class="col-sm-12 d-flex mt-5">
-        <label class="w-200px" for="handling_airport">Handling Airport</label>
-        <div class="input-group">
+        <label class="w-175px" for="handling_airport">Handling Airport</label>
+        <div class="input-group ps-5">
             <input type="checkbox" name="handling_airport" id="handling_airport" autocomplete="off"
-                class="input rounded" value="1" style="width:24px;">
+                class="input rounded w-15px h-20px" value="1">
         </div>
     </div>
     <div class="col-sm-12 d-flex mt-5">
-        <label class="w-200px" for="operated">Operated</label>
-        <div class="input-group">
-            <input type="checkbox" name="operated" id="operated" autocomplete="off" class="input rounded"
-                value="1" style="width:24px;">
+        <label class="w-175px" for="operated">Operated</label>
+        <div class="input-group ps-5">
+            <input type="checkbox" name="operated" id="operated" autocomplete="off" class="input rounded w-15px h-20px"
+                value="1">
         </div>
     </div>
 
 
     <div class="col-sm-12 d-flex mt-5">
-        <label class="w-200px" for="flight_watch">Flight Watch</label>
-        <div class="input-group">
-            <input type="checkbox" name="flight_watch" id="flight_watch" autocomplete="off" class="input rounded"
-                value="1" style="width:24px;">
-        </div>
-    </div>
-
-    <div class="col-sm-12 d-flex mt-5">
-        <label class="w-200px" for="email_hub">Email Hub</label>
-        <div class="input-group">
-            <input type="checkbox" name="email_hub" id="email_hub" autocomplete="off" class="input rounded"
-                value="1" style="width:24px;">
+        <label class="w-175px" for="flight_watch">Flight Watch</label>
+        <div class="input-group ps-5">
+            <input type="checkbox" name="flight_watch" id="flight_watch" autocomplete="off" class="input rounded w-15px h-20px"
+                value="1">
         </div>
     </div>
 
     <div class="col-sm-12 d-flex mt-5">
-        <label class="w-200px" for="stop_emails">Stop Email Forwarding</label>
-        <div class="input-group">
-            <input type="checkbox" name="stop_emails" id="stop_emails" autocomplete="off" class="input rounded"
-                value="1" style="width:24px;">
+        <label class="w-175px" for="email_hub">Email Hub</label>
+        <div class="input-group ps-5">
+            <input type="checkbox" name="email_hub" id="email_hub" autocomplete="off" class="input rounded w-15px h-20px"
+                value="1">
+        </div>
+    </div>
+
+    <div class="col-sm-12 d-flex mt-5">
+        <label class="w-175px" for="stop_emails">Stop Email Forwarding</label>
+        <div class="input-group ps-5">
+            <input type="checkbox" name="stop_emails" id="stop_emails" autocomplete="off" class="input rounded w-15px h-20px"
+                value="1">
         </div>
     </div>
 </div>

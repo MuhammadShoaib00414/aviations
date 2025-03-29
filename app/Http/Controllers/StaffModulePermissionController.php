@@ -27,7 +27,7 @@ class StaffModulePermissionController extends Controller
 
     public function index($id)
     {
-        $id = Crypt::decrypt($id);
+        // $id = Crypt::decrypt($id);
         // dd($id);
         $user = Employee::where('id', $id)->select('user_id')->first();
 
@@ -43,7 +43,8 @@ class StaffModulePermissionController extends Controller
                   //  'airports' => $group->map(fn($item) => $item->airport->iata_code . ' | ' . $item->airport->icao_code)->toArray(), // Replace 'name' with the actual column for airport name
                 ];
             });
-// dd($employeeAirlineAirport);
+
+
 
         $documents = Document::where('created_by', \Auth::user()->creatorId())->get();
         $branches = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
@@ -74,8 +75,8 @@ class StaffModulePermissionController extends Controller
         $airports = DB::table('airports')->where('handling_airport', 1)->get();
         $airlines = Airline::all();
 
-        return view('pages.apps.hr-module.staff-list.module-permissions', compact('employeeAirlineAirport', 'employee', 'airports', 'airlines', 'employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
-
+        // return view('pages.apps.hr-module.staff-list.module-permissions', compact('employeeAirlineAirport', 'employee', 'airports', 'airlines', 'employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+        return  compact('employeeAirlineAirport', 'employee', 'airports', 'airlines', 'employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employeesId', 'branches', 'departments', 'designations', 'documents');
     }
     /**
      * Display a listing of the resource.
@@ -119,6 +120,18 @@ class StaffModulePermissionController extends Controller
         //     \Log::error('Error saving airlines: ' . $e->getMessage());
         //     return response()->json(['message' => 'An error occurred while saving airlines.'], 500);
         // }
+    }
+
+
+    public function deleteEmployeeAirline($id)
+    {
+        $staffAirport = StaffAirport::find($id);
+        if (!$staffAirport) {
+            return response()->json(['error' => 'Record not found'], 404);
+        }
+
+        $staffAirport->delete();
+        return response()->json(['success' => 'Record deleted successfully']);
     }
 
     // public function saveAirlinesAndAirports(Request $request)

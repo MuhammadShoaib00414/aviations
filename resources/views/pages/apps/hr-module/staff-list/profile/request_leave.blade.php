@@ -24,8 +24,8 @@
                 </button>
             </div>
             <div class="col-sm-5 mt-1 ">
-                <div class="d-flex justify-content-end exportBtns pe-9">
-                    <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                <div class="d-flex justify-content-end exportBtns pe-6">
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end" fdprocessedid="9raz7">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -49,92 +49,26 @@
                         <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
                     </div>
                 </div>
-                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end" fdprocessedid="47k6a">
-                        <i class="ki-duotone ki-filter fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Filters
-                    </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                         id="kt-toolbar-filter">
-                        <div class="px-7 py-5">
-                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                        </div>
-                        <div class="separator border-gray-200"></div>
-                        <div class="px-7 py-5">
-                            <section class="mb-10">
-                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid"
-                                            name="filter_status" id="filter_status">
-
-                                        <option selected="" value="Y">Online</option>
-                                        <option value="N">Offline</option>&gt;
-                                    </select>
-                                </div>
-                            </section>
-
-                            <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                        data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                        data-kt-docs-table-filter="filter">Apply</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
         <div class="row">
             <div class="col-xl-12">
                 <div class="table-responsive">
-                    <table class="table tableStandard" id="pc-dt-simple6">
+                    <table class="table tableStandard" id="leaveRequestTable">
                         <thead>
                             <tr>
-                                <th class="px-4 py-1">{{ __('Year') }}</th>
-                                <th class="px-4 py-1">{{ __('Entitlement (Days)') }}</th>
-                                <th class="px-4 py-1">{{ __('Leave Type') }}</th>
-                                <th class="px-4 py-1">{{ __('Pending (Days)') }}</th>
-                                <th class="px-4 py-1">{{ __('Used (Days)') }}</th>
-                                <th class="px-4 py-1">{{ __('Balance (Days)') }}</th>
-                                <th class="px-4 py-1">{{ __('Leave Reason)') }}</th>
+                                <th class="px-4 py-1 align-middle">{{ __('No') }}</th>
+                                <th class="px-4 py-1 align-middle">{{ __('Year') }}</th>
+                                <th class="px-4 py-1 align-middle">{{ __('Entitlement (Days)') }}</th>
+                                <th class="px-4 py-1 align-middle">{{ __('Leave Type') }}</th>
+                                <th class="px-4 py-1 align-middle">{{ __('Pending (Days)') }}</th>
+                                <th class="px-4 py-1 align-middle">{{ __('Used (Days)') }}</th>
+                                <th class="px-4 py-1 align-middle">{{ __('Balance (Days)') }}</th>
+                                <th class="px-4 py-1 align-middle">{{ __('Leave Reason)') }}</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($leaves as $leave)
-                                <tr>
-                                    <td>{{ \Carbon\Carbon::parse(\Auth::user()->dateFormat($leave->created_at))->format('Y') }}
-                                    </td>
-                                    <td>{{ $leave->leaveType->days }}</td>
-                                    <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
-                                    </td>
 
-                            @if ($leave->status == 'Approved')
-                                <td>0</td>
-                            @else
-                                <td>{{ $leave->total_leave_days }}</td>
-                            @endif
-
-                            @if ($leave->status == 'Approved')
-                                <td>{{ $leave->total_leave_days }}</td>
-                            @else
-                                <td>0</td>
-                            @endif
-
-                                    <td>
-                                        @if ($leave->status == 'Approved')
-                                            {{ $leave->leaveType->days - $leave->total_leave_days }}
-                                        @else
-                                            {{ $leave->leaveType->days }}
-                                        @endif
-                                    </td>
-                                    <td>{{ $leave->leave_reason }}</td>
-                                </tr>
-                            @endforeach
                         </tbody>
                     </table>
                 </div>
@@ -210,9 +144,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="submitButton submitButton-red"
-                        data-bs-dismiss="modal">{{ __('Close') }}</button>
-                <input type="submit" value="{{ __('Create') }}" class="submitButton submitButton-green">
+                <input type="submit" value="{{ __('Apply') }}" class="submitButton submitButton-green">
             </div>
         </div>
         {{ Form::close() }}
@@ -221,6 +153,52 @@
 
 <script>
     $(document).ready(function() {
+        var leaveRequestTable;
+
+        $(document).on('click','#requestLeaveTab',function(){
+           initializeRequestLeaveDataTable();
+        });
+
+        function initializeRequestLeaveDataTable() {
+            if ($.fn.DataTable.isDataTable('#leaveRequestTable')) {
+                $('#leaveRequestTable').DataTable().destroy();
+            }
+
+            leaveRequestTable= $('#leaveRequestTable').DataTable({
+                processing: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                fixedColumns: {
+                    leftColumns: 2
+                },
+                scrollX: true,
+
+                ajax: {
+                    url: "{{ url('leave-request-data') }}",
+                    type: "GET",
+                },
+                columns: [
+                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                    { data: 'year', name: 'year' },
+                    { data: 'entitlement', name: 'entitlement' },
+                    { data: 'leave_type', name: 'leave_type' },
+                    { data: 'pending', name: 'pending' },
+                    { data: 'used', name: 'used' },
+                    { data: 'balance', name: 'balance' },
+                    { data: 'leave_reason', name: 'leave_reason' }
+                ],
+                order: [[1, 'asc']],
+            });
+        }
+
         // Trigger change for employee_id
         setTimeout(() => {
             var employee_id = $('#employee_id').val();

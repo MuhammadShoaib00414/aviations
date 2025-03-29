@@ -198,7 +198,7 @@ input.dataTable-input {
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns pe-9">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -223,38 +223,7 @@ input.dataTable-input {
                                     PDF</a>
                             </div>
                         </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
 
-                                    <div class="d-flex justify-content-end">
-                                        <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -283,209 +252,6 @@ input.dataTable-input {
                     </thead>
                     <tbody>
 
-                        <tr>
-                            <td>1</td>
-                            <td>
-                                <img src="assets/media/avatars/300-15.jpg" height="35px" alt="Donald Image">
-                            </td>
-                            <td><a href="{{ url('/Staff-profile') }}">Donald</a></td>
-                            <td>Liam</td>
-                            <td>FRA</td>
-                            <td class="text-nowrap">my Company</td>
-                            <td class="text-nowrap">Passenger Handling Services (PHS)</td>
-                            <td class="text-nowrap">Passenger Handling - Passenger Services Agent</td>
-                            <td>593</td>
-                            <td>DonaldLiam@gmail.com<br>
-                                <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example"><button type="button" class="greenBtn rounded-start rounded-end ">Login as User</button></div>
-                            </td>
-
-                            <td class="text-nowrap">23-03-01</td>
-                            <td>150</td>
-                            <td>170</td>
-                            <td>
-                                <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                                    <button type="button" class="greenBtn rounded-start ">View</button>
-                                    <button type="button" class="editBtn">Edit</button>
-                                    <button type="button" class="deleteBtn">Delete</button>
-                                    <button type="button" class="blueBtn rounded-end">History</button>
-                                </div>
-                            </td>
-
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>
-                                <img src="assets/media/avatars/300-10.jpg" height="35px" alt="Adaora Image">
-                            </td>
-                            <td><a href="{{ url('/Staff-profile') }}">Adaora</a></td>
-                            <td>Lens</td>
-                            <td>FRA</td>
-                            <td class="text-nowrap">my Company</td>
-                            <td class="text-nowrap">Passenger Handling Services (PHS)</td>
-                            <td class="text-nowrap">Passenger Handling - Passenger Services Agent</td>
-                            <td>593</td>
-                            <td>AdaoraLens@gmail.com<br>
-                                <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example"><button type="button" class="greenBtn rounded-start rounded-end ">Login as User</button></div>
-                            </td>
-
-                            <td class="text-nowrap">23-03-01</td>
-                            <td>150</td>
-                            <td>170</td>
-                            <td>
-                                <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                                    <button type="button" class="greenBtn rounded-start ">View</button>
-                                    <button type="button" class="editBtn">Edit</button>
-                                    <button type="button" class="deleteBtn">Delete</button>
-                                    <button type="button" class="blueBtn rounded-end">History</button>
-                                </div>
-                            </td>
-
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>
-                                <img src="assets/media/avatars/300-13.jpg" height="35px" alt="Ali Image">
-                            </td>
-                            <td><a href="{{ url('/Staff-profile') }}">Ali</a></td>
-                            <td>Khan</td>
-                            <td>FRA</td>
-                            <td class="text-nowrap">my Company</td>
-                            <td class="text-nowrap">Passenger Handling Services (PHS)</td>
-                            <td class="text-nowrap">Passenger Handling - Passenger Services Agent</td>
-                            <td>593</td>
-                            <td>AliKhan001@gmail.com<br>
-                                <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example"><button type="button" class="greenBtn rounded-start rounded-end ">Login as User</button></div>
-                            </td>
-
-                            <td class="text-nowrap">23-03-01</td>
-                            <td>150</td>
-                            <td>170</td>
-                            <td>
-                                <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                                    <button type="button" class="greenBtn rounded-start ">View</button>
-                                    <button type="button" class="editBtn">Edit</button>
-                                    <button type="button" class="deleteBtn">Delete</button>
-                                    <button type="button" class="blueBtn rounded-end">History</button>
-                                </div>
-                            </td>
-
-                        </tr>
-                        <tr>
-                            <td>4</td>
-                            <td>
-                                <img src="assets/media/avatars/300-18.jpg" height="35px" alt="Linda Image">
-                            </td>
-                            <td><a href="{{ url('/Staff-profile') }}">Linda</a></td>
-                            <td>John</td>
-                            <td>FRA</td>
-                            <td class="text-nowrap">my Company</td>
-                            <td class="text-nowrap">Passenger Handling Services (PHS)</td>
-                            <td class="text-nowrap">Passenger Handling - Passenger Services Agent</td>
-                            <td>593</td>
-                            <td>LindaJohn@gmail.com<br>
-                                <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example"><button type="button" class="greenBtn rounded-start rounded-end ">Login as User</button></div>
-                            </td>
-
-                            <td class="text-nowrap">23-03-01</td>
-                            <td>150</td>
-                            <td>170</td>
-                            <td>
-                                <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                                    <button type="button" class="greenBtn rounded-start ">View</button>
-                                    <button type="button" class="editBtn">Edit</button>
-                                    <button type="button" class="deleteBtn">Delete</button>
-                                    <button type="button" class="blueBtn rounded-end">History</button>
-                                </div>
-                            </td>
-
-                        </tr>
-                        <tr>
-                            <td>5</td>
-                            <td>
-                                <img src="assets/media/avatars/300-29.jpg" height="35px" alt="Jackie Image">
-                            </td>
-                            <td><a href="{{ url('/Staff-profile') }}">Jackie</a></td>
-                            <td>Chan</td>
-                            <td>FRA</td>
-                            <td class="text-nowrap">my Company</td>
-                            <td class="text-nowrap">Passenger Handling Services (PHS)</td>
-                            <td class="text-nowrap">Passenger Handling - Passenger Services Agent</td>
-                            <td>593</td>
-                            <td>JackieChan@gmail.com<br>
-                                <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example"><button type="button" class="greenBtn rounded-start rounded-end ">Login as User</button></div>
-                            </td>
-
-                            <td class="text-nowrap">23-03-01</td>
-                            <td>150</td>
-                            <td>170</td>
-                            <td>
-                                <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                                    <button type="button" class="greenBtn rounded-start ">View</button>
-                                    <button type="button" class="editBtn">Edit</button>
-                                    <button type="button" class="deleteBtn">Delete</button>
-                                    <button type="button" class="blueBtn rounded-end">History</button>
-                                </div>
-                            </td>
-
-                        </tr>
-                        <tr>
-                            <td>6</td>
-                            <td>
-                                <img src="assets/media/avatars/300-12.jpg" height="35px" alt="Jennifer Image">
-                            </td>
-                            <td><a href="{{ url('/Staff-profile') }}">Jennifer</a></td>
-                            <td>Jack</td>
-                            <td>FRA</td>
-                            <td class="text-nowrap">my Company</td>
-                            <td class="text-nowrap">Passenger Handling Services (PHS)</td>
-                            <td class="text-nowrap">Passenger Handling - Passenger Services Agent</td>
-                            <td>593</td>
-                            <td>JenniferJack@gmail.com<br>
-                                <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example"><button type="button" class="greenBtn rounded-start rounded-end ">Login as User</button></div>
-                            </td>
-
-                            <td class="text-nowrap">23-03-01</td>
-                            <td>150</td>
-                            <td>170</td>
-                            <td>
-                                <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                                    <button type="button" class="greenBtn rounded-start ">View</button>
-                                    <button type="button" class="editBtn">Edit</button>
-                                    <button type="button" class="deleteBtn">Delete</button>
-                                    <button type="button" class="blueBtn rounded-end">History</button>
-                                </div>
-                            </td>
-
-                        </tr>
-                        <tr>
-                            <td>7</td>
-                            <td>
-                                <img src="assets/media/avatars/300-19.jpg" height="35px" alt="Peter Image">
-                            </td>
-                            <td><a href="{{ url('/Staff-profile') }}">Peter</a></td>
-                            <td>Krause</td>
-                            <td>FRA</td>
-                            <td class="text-nowrap">my Company</td>
-                            <td class="text-nowrap">Passenger Handling Services (PHS)</td>
-                            <td class="text-nowrap">Passenger Handling - Passenger Services Agent</td>
-                            <td>593</td>
-                            <td>PeterKrause@gmail.com<br>
-                                <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example"><button type="button" class="greenBtn rounded-start rounded-end ">Login as User</button></div>
-                            </td>
-
-                            <td class="text-nowrap">23-03-01</td>
-                            <td>150</td>
-                            <td>170</td>
-                            <td>
-                                <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                                    <button type="button" class="greenBtn rounded-start ">View</button>
-                                    <button type="button" class="editBtn">Edit</button>
-                                    <button type="button" class="deleteBtn">Delete</button>
-                                    <button type="button" class="blueBtn rounded-end">History</button>
-                                </div>
-                            </td>
-
-                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -541,7 +307,7 @@ input.dataTable-input {
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns pe-9">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -566,38 +332,7 @@ input.dataTable-input {
                                     PDF</a>
                             </div>
                         </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
 
-                                    <div class="d-flex justify-content-end">
-                                        <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -885,7 +620,7 @@ input.dataTable-input {
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns pe-9">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -910,38 +645,7 @@ input.dataTable-input {
                                     PDF</a>
                             </div>
                         </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
 
-                                    <div class="d-flex justify-content-end">
-                                        <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -1118,7 +822,7 @@ input.dataTable-input {
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns pe-9">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -1143,38 +847,7 @@ input.dataTable-input {
                                     PDF</a>
                             </div>
                         </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
 
-                                    <div class="d-flex justify-content-end">
-                                        <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>

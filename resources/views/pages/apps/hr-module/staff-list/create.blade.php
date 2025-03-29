@@ -102,7 +102,7 @@
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-6">
                                                 {{ Form::label('dob', __('Date of Birth'), ['class' => 'col-text-dark']) }}<span
-                                                    class="text-danger pl-1"> *</span>
+                                                    class="text-danger pl-1"></span>
                                             </div>
                                             <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="form-icon-user">
@@ -115,7 +115,7 @@
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-6 pe-0">
                                                 {{ Form::label('company_doj', __('Date of Joining'), ['class' => 'col-text-dark']) }}
-                                                <span class="text-danger pl-1"> *</span>
+                                                <span class="text-danger pl-1"></span>
                                             </div>
                                             <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="form-icon-user">
@@ -134,6 +134,7 @@
                                                 {!! Form::email('email', old('email'), [
                                                     'class' => 'input h-25px rounded',
                                                     'placeholder' => '',
+                                                    'autocomplete' => 'off', // Disable autofill
                                                 ]) !!}
                                             </div>
                                         </div>
@@ -141,12 +142,13 @@
                                     <div class=" col-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-6">
-                                                {!! Form::label('password', __('Password'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"> *</span>
+                                                {!! Form::label('password', __('Password'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"></span>
                                             </div>
                                             <div class="col-lg-7 col-sm-6 px-0">
                                                 {!! Form::password('password', [
                                                     'class' => 'input h-25px rounded',
                                                     'placeholder' => '',
+                                                    'autocomplete' => 'new-password', // Disable autofill
                                                 ]) !!}
                                             </div>
                                         </div>
@@ -158,7 +160,9 @@
                                             </div>
                                             <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="form-icon-user">
-                                                    {{ Form::number('annual_leave', $leaveType[0]['days'], ['class' => 'input h-25px rounded', 'placeholder' => __(''), 'step' => '0.01']) }}
+                                                    {{ Form::number('annual_leave', null, ['class' => 'input h-25px rounded', 'placeholder' => __(''), 'step' => '0.01']) }}
+
+                                                    {{--{{ Form::number('annual_leave', $leaveType[0]['days'], ['class' => 'input h-25px rounded', 'placeholder' => __(''), 'step' => '0.01']) }}--}}
                                                 </div>
                                             </div>
                                         </div>
@@ -197,26 +201,26 @@
                                     <div class="col-12 px-6 mt-6">
                                         <div class="row w-100">
                                             <div class="col-lg-5 col-sm-6 pe-0">
-                                                {!! Form::label('gender', __('Gender'), ['class' => 'text-dark']) !!} <span class="text-danger pl-1"> *</span>
+                                                {!! Form::label('gender', __('Gender'), ['class' => 'text-dark']) !!} <span class="text-danger pl-1"></span>
                                             </div>
                                             <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="d-flex mt-n3">
                                                     <div class="form-check d-flex ps-2">
                                                         <input type="radio" id="g_male" value="Male"
                                                             name="gender" class="h-40px">
-                                                        <label class="form-check-label bg-transparent mt-5 fs-5"
+                                                        <label class="form-check-label bg-transparent mt-4 fs-5"
                                                             for="g_male">{{ __('Male') }}</label>
                                                     </div>
                                                     <div class="form-check d-flex ps-5">
                                                         <input type="radio" id="g_female" value="Female"
                                                             name="gender" class="h-40px">
-                                                        <label class="form-check-label bg-transparent mt-5 fs-5"
+                                                        <label class="form-check-label bg-transparent mt-4 fs-5"
                                                             for="g_female">{{ __('Female') }}</label>
                                                     </div>
                                                     <div class="form-check d-flex ps-5">
                                                         <input type="radio" id="g_diver" value="Diver"
                                                             name="gender" class="h-40px">
-                                                        <label class="form-check-label bg-transparent mt-5 fs-5"
+                                                        <label class="form-check-label bg-transparent mt-4 fs-5"
                                                             for="g_diver">{{ __('Diver') }}</label>
                                                     </div>
                                                 </div>
@@ -277,7 +281,7 @@
                                                     {{ Form::text('id_card_expiry', null, [
                                                         'class' => 'input h-25px rounded d_week current_date datepicker',
                                                         'autocomplete' => 'off',
-                                                        'required' => 'required',
+
                                                     ]) }}
                                                 </div>
                                             </div>
@@ -414,7 +418,7 @@
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {{ Form::label('department', __(''), ['class' => 'text-dark']) }}
-                                                <span class="text-danger pl-1"> *</span>
+                                                <span class="text-danger pl-1"></span>
                                             </div>
                                             <div class="col-lg-7 col-sm-12 px-0">
                                                 <div class="form-icon-user">
@@ -438,6 +442,21 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <input type="hidden" id="role_name" name="role_name" value="">
+
+                                    <!-- <div class="col-md-12 px-6 mt-6">
+                                        <div class="row">
+                                            <div class="col-lg-5 col-sm-12">
+                                                {{ Form::label('designation_id', __('Position Role'), ['class' => 'text-dark']) }}
+                                            </div>
+                                            <div class="col-lg-7 col-sm-12 px-0">
+                                                <div class="form-icon-user">
+                                                <div id="role_display">Role will appear here</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div> -->
+
 
                                     <div class="col-md-12 px-6 mt-6">
                                         <div class="row">
@@ -471,7 +490,6 @@
                                             </div>
                                         </div>
                                     </div>
-
 
                                     <div class="col-md-12 px-6 mt-6">
                                         <div class="row">
@@ -560,14 +578,14 @@
                                                             'class' => 'h-40px',
                                                             'id' => 'contractor_yes',
                                                         ]) !!}
-                                                        {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-5 fs-5']) !!}
+                                                        {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-4 fs-5']) !!}
                                                     </div>
                                                     <div class="d-flex">
                                                         {!! Form::radio('contractor', 'no', old('contractor') === 'no', [
                                                             'class' => 'h-40px',
                                                             'id' => 'contractor_no',
                                                         ]) !!}
-                                                        {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-5 fs-5']) !!}
+                                                        {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-4 fs-5']) !!}
                                                     </div>
                                                 </div>
                                             </div>
@@ -726,7 +744,7 @@
                 </div>
             </div>
             <div class="float-end">
-                <button type="submit" id="validateAndSubmitBtn" class="submitButton">{{ 'Save' }}</button>
+                <button type="submit" id="validateAndSubmitBtn" class="submitButton submitButton-green">{{ 'Save' }}</button>
             </div>
             </form>
         </div>
@@ -753,7 +771,7 @@
     // Function to initialize intlTelInput for a given input element and hidden input
     function initializeIntlTelInput(inputElement, hiddenInputElement) {
         let itiInstance = window.intlTelInput(inputElement, {
-            initialCountry: "auto",
+            initialCountry: "de",
             separateDialCode: true,
             preferredCountries: ["DE", "ES"],
             utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",
@@ -870,7 +888,6 @@
                             .name + '</option>');
                     });
                 } else {
-                    // Clear the "Reports To" and "Alternate Reports To" if no positions are available
                     $('#report_id').empty().append('<option value="">{{ __('N/A') }}</option>');
                     $('#alternate_report_to').empty().append(
                         '<option value="">{{ __('N/A') }}</option>');
@@ -881,6 +898,34 @@
             }
         });
     }
+
+
+    $('#designation_id').change(function() {
+    var positionId = $(this).val();
+
+    if (positionId) {
+        $.ajax({
+            url: '{{ route('hr.getRoleForPosition') }}', // Adjust the route as needed
+            type: 'GET',
+            data: {
+                "position_id": positionId,
+                "_token": "{{ csrf_token() }}",
+            },
+            success: function(data) {
+                if (data && data.role) {
+                    // Set the role name in the hidden input field instead of role_id
+                    $('#role_name').val(data.role.name); // Set the role name here
+                } else {
+                    $('#role_name').val(''); // Clear if no role is found
+                }
+            }
+        });
+    }
+});
+
+
+
+
 
     function getReportsto(did) {
         if (did) {
