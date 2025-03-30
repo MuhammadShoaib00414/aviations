@@ -13,6 +13,9 @@
     width: 100%;
     padding: 2px 8px;
 }
+.timeline-groups-text .item-employee {
+    display: block;
+}
 </style>
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="mb-0">
@@ -909,7 +912,7 @@ function handleDragAndDrop(selector = ".timeline-groups-text.timeline-groups", c
                         });
                         
                     }
-                }, 1000);
+                }, 500);
 
                 activeElement = null;
             }
