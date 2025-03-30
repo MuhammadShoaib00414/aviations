@@ -806,16 +806,17 @@ class StaffWatchController extends Controller
                     $context= 'context-menu-three';
                     $isEmployee = 1;
                     $row_id= $roster_service->employee_id;
+                    $line_type= 'item-employee';
                 }else{
                     $isEmployee = 0;
                     $row_id=$roster_service->row;
-
+                    $line_type = 'item-line';
                     $context='context-menu-one';
                 }
                 $jsonData[] = [
                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                     'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
-                    "group"      => "<span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two item-line' >{$employee_name}</span>",
+                    "group"      => "<span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}' >{$employee_name}</span>",
                     'className'  => $abbr,
                     'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                 ];
