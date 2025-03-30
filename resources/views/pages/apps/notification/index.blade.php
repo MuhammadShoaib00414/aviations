@@ -63,6 +63,7 @@
                     <th class="text-center align-middle text-nowrap px-5">Ttile</th>
                     <th class="text-center align-middle text-nowrap px-5">Notification</th>
                     <th class="text-center align-middle text-nowrap px-5">Date time</th>
+
                     {{-- <th class="text-center align-middle text-nowrap px-5">Status</th> --}}
                     {{-- <th class="text-center align-middle text-nowrap px-5">Action</th> --}}
                 </tr>
@@ -73,14 +74,10 @@
                     <td class="">New Read and Sign Added</td>
                     <td class="">2025-03-26 10:26</td>
                     <td class="">Jane Moris</td>
-                    <td class="d-flex justify-content-center align-items-center">
-                        <p
-                            class="label-warning-PlnStaff text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">
-                            Pending</p>
-                    </td>
+
                     <td class="text-center">
                         <div class="btn-group btn-group-sm" role="group">
-                            <button class="blueBtn rounded h-20px">Mark As Read</button>
+                            <button class="greenBtn rounded h-20px">View</button>
                         </div>
                     </td>
                 </tr>
@@ -89,13 +86,9 @@
                     <td class="">New Appication Recieved</td>
                     <td class="">2025-03-24 15:30</td>
                     <td class="">Alex Norph</td>
-                    <td class="d-flex justify-content-center align-items-center">
-                        <p class="label-red text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">
-                            Inactive</p>
-                    </td>
                     <td class="text-center">
                         <div class="btn-group btn-group-sm" role="group">
-                            <button class="blueBtn rounded h-20px">Mark As Read</button>
+                            <button class="greenBtn rounded h-20px">View</button>
                         </div>
                     </td>
                 </tr> --}}

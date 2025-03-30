@@ -339,9 +339,12 @@ class AirlineLibraryController extends Controller
                     return $position->name ?? '-';
                 })
                 ->addColumn('staff', function ($row) {
-                    $user_id = $row->readAndSign->first()->user_id;
-                    $user = User::where('id', $user_id)->first();
-                    return $user->name ?? '-';
+                    $user = $row->readAndSign->first()?->user; // Using Eloquent relationship
+                    if ($user) {
+                        $encryptedId = \Illuminate\Support\Facades\Crypt::encrypt($user->id);
+                        return '<a href="' . route('hr.profile.user', ['id' => $encryptedId]) . '" target="_blank">' . e($user->name) . '</a>';
+                    }
+                    return '-';
                 })
                 ->addColumn('user_name', function ($row) {  // Show the name of the user who assigned the task
                     return $row->created_by_user ?? '-';
@@ -349,6 +352,7 @@ class AirlineLibraryController extends Controller
                 ->addColumn('created_at', function ($row) {
                     return $row->created_at;  // Show the creation date/time
                 })
+                ->rawColumns(['staff']) 
                 ->make(true);
         }
 

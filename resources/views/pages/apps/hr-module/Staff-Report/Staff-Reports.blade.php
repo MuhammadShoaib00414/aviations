@@ -808,7 +808,9 @@
                                 <tr>
                                     <th nowrap="nowrap" class="px-5 align-middle w-1">No</th>
                                     <th class="px-5 align-middle" nowrap="nowrap">Logo</th>
-                                    <th nowrap="nowrap" class="px-5 align-middle">Airline</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+{{--                                    <th nowrap="nowrap" class="px-5 align-middle">Airline</th>--}}
                                     <th nowrap="nowrap" class="px-5 align-middle">Planned Hours</th>
                                     <th nowrap="nowrap" class="px-5 align-middle">Actual Hours</th>
                                 </tr>
@@ -2310,6 +2312,16 @@
                     //     class: 'text-start',
                     //     title: 'Airline'
                     // },
+                    {
+                        data: 'iata',
+                        class: 'text-start',
+                        title: 'IATA'
+                    },
+                    {
+                        data: 'icao',
+                        class: 'text-start',
+                        title: 'ICAO'
+                    },
                     {
                         data: 'planned_hours',
                         class: 'text-center',

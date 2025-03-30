@@ -3,7 +3,8 @@
     <form>
         <!--begin::Header-->
         <div class="d-flex flex-column pt-6 pb-4 bgi-size-cover bgi-no-repeat rounded-top"
-            style="background-image: url(storage/uploads/sample/bg-1.jpg)">
+        style="background-image: url('{{ asset('storage/uploads/sample/bg-1.jpg') }}');">
+   
             <!--begin::Title-->
             <h4 class="d-flex flex-center rounded-top">
                 <span class="text-white">User Notifications</span>
@@ -40,6 +41,7 @@
 
         <!--begin::Content-->
         <!--begin::Tabpane-->
+
         <div id="user-notifications">
             <div class="scroll pr-7 mr-n7 ps" data-scroll="true" data-height="300" data-mobile-height="200"
                 style="height: 300px; overflow-y: auto;">
