@@ -805,7 +805,6 @@ class StaffWatchController extends Controller
 
                     $context= 'context-menu-three';
                     $isEmployee = 1;
-
                     $row_id= $roster_service->employee_id;
                     $line_type= 'item-employee';
                 }else{
